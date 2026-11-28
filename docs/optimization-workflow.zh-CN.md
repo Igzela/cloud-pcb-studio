@@ -135,7 +135,7 @@ artifacts/optimization/runs/<UTC时间>-<label>/
 
 七板冻结走线重建后，独立解析均获得四层地铜证据，Case 11 顶层与未舍入铜的异或面积约 0.000136 mm²。KiCad 9.0.2 的原生导出试验无法加载重建板及两个旧板对照，原生兼容性仍需独立检查。[七板重建](../artifacts/optimization/diagnostics/20261128-case11-zone-serialization/seven-board-topology-serialization-replay.json) · [原生导出对照](../artifacts/optimization/diagnostics/20261128-case11-zone-serialization/native-gerber-export.txt)
 
-旧版 Board 1 路径将内层地铜写为带铜层标签的实际填充，并沿用 0.1 mm² 最小孤岛规则。冻结走线重建后，KiCad 9.0.2 成功导出两个内层。每层地铜为 2206.6204 mm²，KiCad 读回与独立计算的已保存铜面完全一致，25 个反焊盘孔均保留。实板制造及完整 DRC 仍按各自证据复核。[重建、反焊盘与原生读回](../artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/reconstruction-audit.json)
+旧版 Board 1 路径将内层地铜写为带铜层标签的实际填充，并沿用 0.1 mm² 最小孤岛规则。冻结走线重建后，KiCad 9.0.2 成功导出两个内层。每层地铜为 2206.6204 mm²，KiCad 读回与独立计算的已保存铜面完全一致，25 个反焊盘孔均保留。原生 DRC 使用测试目录的规则执行，返回 62 项间距错误、1 项器件外框重叠错误和零未连接。这些错误仍需按项目要求逐项对照。[重建、反焊盘与原生读回](../artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/reconstruction-audit.json) · [原生 DRC 原始报告](../artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/native-drc.json)
 
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
