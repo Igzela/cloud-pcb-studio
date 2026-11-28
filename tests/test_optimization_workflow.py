@@ -306,7 +306,8 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         dict(id='board', split='regression', spec=spec.name, spec_sha256=digest(spec)),
     ])))
     monkeypatch.setattr(workflow, 'source_snapshot', lambda _: {source.name: digest(source)})
-    monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: ({'board': measurement(opens=1, unrouted=1)}, {}, {}))
+    monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
+        {'board': measurement(opens=1, unrouted=1)}, {}, {'board': {'artifact_directory': 'frozen'}}))
     monkeypatch.setattr(workflow, 'report_metrics', lambda *_: measurement())
     audited = []
 
@@ -376,3 +377,6 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         assert state['active_baseline']['sha256'] == digest(path)
         assert state['history'][0]['previous'] == old_pointer
         assert workflow.verify_manifest(state['active_baseline']) == manifest
+        comparison = directory / 'board/reference_pour_comparison.json'
+        assert json.loads(comparison.read_text())['status'] == 'UNKNOWN'
+        assert manifest['cases'][0]['artifacts'][str(comparison.relative_to(tmp_path))] == digest(comparison)
