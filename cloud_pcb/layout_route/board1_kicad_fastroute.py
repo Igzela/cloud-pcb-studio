@@ -9,6 +9,7 @@ import json
 import math
 import subprocess
 import time
+from copy import copy
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -35,6 +36,7 @@ from shapely.geometry import Point as ShpPoint
 from shapely.geometry import Polygon as ShpPolygon
 from shapely.ops import unary_union
 
+from cloud_pcb.general_solver.geometry import drill_geometry
 from cloud_pcb.layout_route.dsn_ses_bridge import board_to_dsn, merge_ses_into_board, parse_ses
 from contracts.schemas import NetClassRule, RoutingBenchmark, StackupProfile, save_json
 
@@ -556,8 +558,19 @@ def build_board1_kicad() -> Board:
     return board
 
 
+def _antipad_buffer(geometry: Any, clearance_mm: float) -> ShpPolygon:
+    # The fill writer rounds both coordinates to 0.1 µm. Leave room for that
+    # move and for chord error, including a partial arc at a polygon corner.
+    rounding_mm = math.hypot(0.00005, 0.00005)
+    quad_segs = 32
+    chord_ratio = math.cos(math.pi / (2 * quad_segs))
+    return geometry.buffer((clearance_mm + rounding_mm) / chord_ratio, quad_segs=quad_segs)
+
+
 def _build_shapely_gnd_pours(board: Board) -> tuple[ShpPolygon | Any, dict[str, Any]]:
     """Compute Shapely-trimmed solid GND copper pours for L2 (In1.Cu) and L3 (In2.Cu)."""
+    from cloud_pcb.general_solver.run_blind import _pad_world_polygon_kicad
+
     edge = BOARD1_STACKUP.copper_to_edge_mm  # 0.50 mm
     base_poly = ShpPolygon(
         [
@@ -585,24 +598,42 @@ def _build_shapely_gnd_pours(board: Board) -> tuple[ShpPolygon | Any, dict[str, 
     # Subtract NPTH mounting holes and non-GND PTH pads
     gnd_net = next((n.number for n in board.nets if n.name == "GND"), 1)
     for fp in board.footprints:
-        fx, fy = float(fp.position.X), float(fp.position.Y)
         for pad in fp.pads:
-            px, py = fx + float(pad.position.X), fy + float(pad.position.Y)
-            if pad.type == "np_thru_hole":
-                drill_d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else 2.2
-                r = drill_d / 2.0 + 0.50
-                cutouts.append(ShpPoint(px, py).buffer(r, resolution=32))
-            elif pad.type == "thru_hole":
-                pnet = pad.net.number if pad.net else 0
-                if pnet != gnd_net:
-                    r = max(float(pad.size.X), float(pad.size.Y)) / 2.0 + 0.25
-                    cutouts.append(ShpPoint(px, py).buffer(r, resolution=24))
+            if pad.type not in ("np_thru_hole", "thru_hole"):
+                continue
+            plated = pad.type == "thru_hole"
+            if plated and pad.net and pad.net.number == gnd_net:
+                continue
+
+            clearance = 0.25 if plated else 0.50
+            pad_cutouts = []
+            if plated:
+                if pad.shape not in ("circle", "oval", "rect", "roundrect") or pad.customPadPrimitives:
+                    raise ValueError(f"Unsupported plated pad geometry: pad {pad.number} ({pad.shape})")
+                copper = _pad_world_polygon_kicad(fp, pad)
+                # The shared pad geometry uses 16 segments per quadrant for
+                # rounded shapes. Restore the radial error of that polygon.
+                radius_bound = max(float(pad.size.X), float(pad.size.Y)) / 2.0
+                pad_error = radius_bound * (1 - math.cos(math.pi / 64)) if pad.shape != "rect" else 0.0
+                pad_cutouts.append(_antipad_buffer(copper, clearance + pad_error))
+            elif not pad.drill or not pad.drill.diameter:
+                # Legacy Board 1 mounting holes use the 2.2 mm fixture drill.
+                pad = copy(pad)
+                pad.drill = DrillDefinition(diameter=2.2)
+            if pad.drill and pad.drill.diameter:
+                diameter = float(pad.drill.diameter)
+                if pad.drill.oval and pad.drill.width:
+                    diameter = min(diameter, float(pad.drill.width))
+                drill_error = diameter / 2 * (1 - math.cos(math.pi / 128))
+                pad_cutouts.append(_antipad_buffer(drill_geometry(fp, pad), clearance + drill_error))
+            cutouts.append(unary_union(pad_cutouts))
 
     # Subtract non-GND routing vias (antipads)
     for item in board.traceItems:
         if isinstance(item, Via) and int(item.net) != gnd_net:
-            r = float(item.size) / 2.0 + 0.25
-            cutouts.append(ShpPoint(float(item.position.X), float(item.position.Y)).buffer(r, resolution=24))
+            radius = float(item.size) / 2.0
+            center = ShpPoint(float(item.position.X), float(item.position.Y))
+            cutouts.append(_antipad_buffer(center, radius + 0.25))
 
     poured = base_poly.difference(unary_union(cutouts))
     area_mm2 = float(poured.area)

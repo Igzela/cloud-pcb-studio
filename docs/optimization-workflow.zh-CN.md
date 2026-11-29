@@ -139,6 +139,8 @@ artifacts/optimization/runs/<UTC时间>-<label>/
 
 逐项复核发现，52 项顶层记录采用 KiCad 默认的 0.200 mm 阈值，实测值均达到这些铜对象在 Board 1 布线契约中的 0.150 mm 要求。其余 10 项为 0.250 mm 内层地铜净空规则。八项实测 0.2494 mm，另两项来自同一个 3.3 V 方形镀通焊盘，其角部与每层内层地铜各重叠约 0.04342 mm²。该几何冲突来自既有的圆形反焊盘算法，须按实际焊盘轮廓修复。[原生告警分组与独立覆铜复算](../artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/native-clearance-review.json)
 
+修复使用板坐标下的实际焊盘与钻孔轮廓，并计入圆弧离散和坐标舍入的误差。异网铜及非镀通孔仍分别采用 0.250 和 0.500 mm 净空。冻结走线重建后，每层 30 项独立净空检查全部达到要求。最小实测值分别为镀通焊盘 0.25025 mm、过孔 0.25050 mm 和非镀通孔 0.50063 mm。KiCad 9 的 10 项相关内层错误均消失，其他原生告警逐项一致，未连接为零。原生与独立读取的两层地铜一致，各保留 25 个反焊盘孔。[独立净空与原生复核](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/inner-clearances.json) · [原生 DRC 对照](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/native-comparison.json)
+
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。
