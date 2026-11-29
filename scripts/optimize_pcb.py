@@ -13,6 +13,7 @@ import os
 import platform
 import re
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -20,6 +21,7 @@ import tarfile
 import time
 import traceback
 from datetime import datetime,timezone
+from importlib.metadata import distributions
 from pathlib import Path
 
 from cloud_pcb.general_solver.optimization import atomic_json,compare_candidate,digest,input_conflicts,report_metrics,triage,write_review
@@ -153,8 +155,11 @@ def sourced_process(argv,log,timeout):
 def inspect_browser(directory):
     from PIL import Image
     import numpy as np
-    rc=sourced_process(['node','scripts/inspect_assembly.mjs',directory],directory/'browser.log',180)
     path=directory/'assembly_browser_report.json'
+    path.unlink(missing_ok=True)
+    for view in ('oblique', 'top', 'side', 'black'):
+        (directory / f'assembly_{view}.png').unlink(missing_ok=True)
+    rc=sourced_process(['node','scripts/inspect_assembly.mjs',directory],directory/'browser.log',180)
     report=json.loads(path.read_text()) if path.exists() else dict(passed=False,error='browser report missing')
     for view in ('oblique','top','side'):
         image=directory/f'assembly_{view}.png';report[view+'_pixel_std']=float(np.asarray(Image.open(image).convert('RGB'),dtype=float).std()) if image.exists() else 0.
@@ -186,6 +191,114 @@ def write_round_record(directory, manifest, result, source_archive):
     return dict(format='optimization_round', manifest=str(path.relative_to(ROOT)), sha256=digest(path))
 
 
+def round_runtime():
+    packages = sorted((dist.metadata.get('Name', ''), str(dist.version), dist.read_text('RECORD') or '')
+                      for dist in distributions())
+    tools = {}
+    for name in ('python', 'fastroute', 'freerouting-cli'):
+        executable = shutil.which(name)
+        tools[name] = digest(executable) if executable else None
+    return dict(python=sys.version, platform=platform.platform(),
+                python_executable_sha256=digest(sys.executable), python_packages_sha256=digest_bytes(packages),
+                solver_executables_sha256=tools)
+
+
+def resume_file(path):
+    if path.resolve() != path or not path.is_file():
+        raise ValueError(f'resume evidence must be a regular file inside the donor: {path}')
+    return path
+
+
+def resume_inventory(directory):
+    if directory.resolve() != directory or not directory.is_dir():
+        raise ValueError(f'resume case directory is missing or linked: {directory}')
+    files = {}
+    for path in directory.rglob('*'):
+        if path.is_symlink():
+            raise ValueError(f'resume case contains a linked artifact: {path}')
+        if not path.is_dir():
+            files[str(path.relative_to(ROOT))] = resume_file(path)
+    return files
+
+
+def read_resume_donor(name, runs, experiment, pointer, runtime):
+    donor = ROOT / name
+    if donor.parent != runs or donor.resolve() != donor:
+        raise ValueError('resume donor must be a direct run directory in artifacts/optimization/runs')
+    path = resume_file(donor / 'manifest.json')
+    content = path.read_bytes()
+    manifest = json.loads(content)
+    if manifest.get('status') not in ('running', 'incomplete'):
+        raise ValueError('resume donor must be running or incomplete')
+    if (manifest.get('experiment_key') != digest_bytes(experiment)
+            or manifest.get('code') != experiment['code'] or manifest.get('variant') != experiment['variant']
+            or manifest.get('case_timeout_s') != experiment['case_timeout_s']
+            or manifest.get('selected_inputs') != experiment['inputs']):
+        raise ValueError('resume donor experiment does not match source, selected inputs or settings')
+    if manifest.get('baseline') != pointer:
+        raise ValueError('resume donor baseline does not match the active baseline')
+    if (any(manifest.get(key) != value for key, value in runtime.items())
+            or manifest.get('freerouting_runtime') != experiment.get('freerouting_runtime')):
+        raise ValueError('resume donor runtime does not match the current toolchain')
+    if digest(resume_file(donor / 'source.tar.gz')) != manifest['source_archive_sha256']:
+        raise ValueError('resume donor source archive hash changed')
+    tests = manifest['tests']
+    if tests.get('passed') is not True or tests.get('returncode') != 0:
+        raise ValueError('resume donor lacks a successful pytest checkpoint')
+    if digest(resume_file(donor / 'pytest.log')) != tests['sha256']:
+        raise ValueError('resume donor pytest log hash changed')
+
+    cases = {}
+    seen = set()
+    for entry in manifest['cases']:
+        case_id = entry['id']
+        if case_id not in experiment['inputs'] or case_id in seen:
+            raise ValueError('resume donor has an unexpected or duplicate case: ' + case_id)
+        seen.add(case_id)
+        if entry['status'] == 'failed':
+            continue
+        if entry['status'] != 'complete':
+            raise ValueError('resume donor has an invalid case checkpoint: ' + case_id)
+        directory = donor / case_id
+        expected_sha = experiment['inputs'][case_id]
+        copied = resume_file(donor / 'inputs' / (case_id + '.json'))
+        if (entry['spec_sha256'] != expected_sha
+                or manifest['inputs'].get(str(copied.relative_to(ROOT))) != expected_sha):
+            raise ValueError('resume donor case input does not match the suite: ' + case_id)
+        read_copied_input(copied, expected_sha)
+        files = resume_inventory(directory)
+        expected_files = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html',
+                          'assembly_browser_report.json', 'metrics.json'}
+        if (entry['outdir'] != str(directory.relative_to(ROOT))
+                or not expected_files.issubset(str(file.relative_to(directory)) for file in files.values())
+                or set(files) != set(entry['artifacts'])):
+            raise ValueError('resume donor case artifact file set changed: ' + case_id)
+        for key, file in files.items():
+            if digest(file) != entry['artifacts'][key]:
+                raise ValueError('resume donor case artifact hash changed: ' + key)
+        cases[case_id] = entry['artifacts']
+    if not cases:
+        raise ValueError('resume donor has no complete cases')
+    return dict(directory=str(donor.relative_to(ROOT)), manifest_sha256=hashlib.sha256(content).hexdigest()), cases
+
+
+def copy_resume_case(resumed_from, case_id, artifacts, out, expected_sha):
+    donor = ROOT / resumed_from['directory']
+    if digest(resume_file(donor / 'manifest.json')) != resumed_from['manifest_sha256']:
+        raise ValueError('resume donor manifest changed during the round')
+    read_copied_input(resume_file(donor / 'inputs' / (case_id + '.json')), expected_sha)
+    directory = donor / case_id
+    files = resume_inventory(directory)
+    if set(files) != set(artifacts):
+        raise ValueError('resume donor case artifact file set changed: ' + case_id)
+    for key, source in files.items():
+        target = out / source.relative_to(directory)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(resume_file(source), target)
+        if digest(target) != artifacts[key]:
+            raise ValueError('resume donor case artifact hash changed: ' + key)
+
+
 def run_round(args):
     suite=read_suite(args.suite);pointer=active_pointer(suite)
     all_ids={c['id'] for c in suite['cases'] if c['split']=='regression'}
@@ -200,7 +313,10 @@ def run_round(args):
         jvm_runtime = resolve_freerouting_jvm(ROOT).provenance
         experiment['freerouting_runtime'] = jvm_runtime
     experiment_key = digest_bytes(experiment)
+    runtime = round_runtime()
     runs=ROOT/'artifacts/optimization/runs';runs.mkdir(parents=True,exist_ok=True)
+    resume_from = getattr(args, 'resume_from', None)
+    resumed_from, reusable = read_resume_donor(resume_from, runs, experiment, pointer, runtime) if resume_from else (None, {})
     for previous in runs.glob('*/manifest.json'):
         record=json.loads(previous.read_text())
         if record.get('experiment_key')==experiment_key and record.get('status')=='complete':raise ValueError('identical experiment already completed: '+str(previous.parent.relative_to(ROOT))+'; edit a concrete hypothesis implementation before starting another round')
@@ -209,12 +325,16 @@ def run_round(args):
     source_archive=directory/'source.tar.gz'
     with tarfile.open(source_archive,'w:gz') as archive:
         for name in sorted(snapshot):archive.add(ROOT/name,arcname=name,recursive=False)
-    manifest=dict(schema_version=1,status='running',started_at=now(),hypothesis=args.hypothesis,variant=args.variant,experiment_key=experiment_key,code=snapshot,source_archive_sha256=digest(source_archive),baseline=pointer,python=sys.version,platform=platform.platform(),cases=[])
+    manifest=dict(schema_version=1,status='running',started_at=now(),hypothesis=args.hypothesis,variant=args.variant,experiment_key=experiment_key,code=snapshot,source_archive_sha256=digest(source_archive),baseline=pointer,cases=[],case_timeout_s=args.case_timeout,selected_inputs=experiment['inputs'],**runtime)
     if jvm_runtime is not None:
         manifest['freerouting_runtime'] = jvm_runtime
+    if resumed_from is not None:
+        manifest['resumed_from'] = resumed_from
     atomic_json(directory/'manifest.json',manifest)
     baseline,reports,details=baseline_measurements(suite,pointer)
     result=dict(status='running',hypothesis=args.hypothesis,baseline=pointer,measurements={},case_details={},tasks=[],failures=[])
+    if resumed_from is not None:
+        result['resumed_from'] = resumed_from
     print(json.dumps(dict(event='round_start',directory=str(directory.relative_to(ROOT)),cases=sorted(selected))),flush=True)
     start=time.monotonic()
     tests_rc=sourced_process(['python','-m','pytest','-v'],directory/'pytest.log',600)
@@ -249,7 +369,12 @@ def run_round(args):
                 if args.variant == 'dense-escape-repair':
                     command.append('--dense-escape-repair')
                 read_copied_input(copied, expected_sha)
-                rc=sourced_process(command,out/'solver.log',args.case_timeout)
+                if case_id in reusable:
+                    copy_resume_case(resumed_from, case_id, reusable[case_id], out, expected_sha)
+                    entry['reused_from'] = str(Path(resumed_from['directory']) / case_id)
+                    rc = 0
+                else:
+                    rc=sourced_process(command,out/'solver.log',args.case_timeout)
                 spec_bytes = read_copied_input(copied, expected_sha)
                 if rc!=0:raise RuntimeError('solver process exit '+str(rc))
                 report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(spec_bytes);browser=inspect_browser(out)
@@ -263,6 +388,8 @@ def run_round(args):
                         metrics['evidence_errors'].append('Freerouting comparison did not complete: '+comparison.get('error','missing comparison'))
                 conflicts=input_conflicts(spec);result['measurements'][case_id]=metrics
                 result['case_details'][case_id]=dict(ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],artifact_directory=str(out.relative_to(ROOT)),electrical_derivations=report.get('electrical_derivations',[]),input_conflicts=conflicts)
+                if 'reused_from' in entry:
+                    result['case_details'][case_id]['reused_from'] = entry['reused_from']
                 result['tasks'].extend(triage(case_id,report,metrics,conflicts));atomic_json(out/'metrics.json',metrics)
                 entry.update(status='complete',browser_passed=browser['passed'])
             except Exception as exc:
@@ -313,6 +440,7 @@ def main():
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('status');sub.add_parser('history')
     run=sub.add_parser('run');run.add_argument('--label',required=True);run.add_argument('--hypothesis',required=True);run.add_argument('--cases',default='all');run.add_argument('--case-timeout',type=int,default=900);run.add_argument('--variant',choices=('stable','supply-semantics','scoped-supply','octagonal-fanout','value-normalize','freerouting-jvm','direct-repair','placement-recovery','two-sided-recovery','dense-escape-repair'),default='stable')
+    run.add_argument('--resume-from', type=Path, help='reuse verified case checkpoints from an unfinalized run directory')
     args=parser.parse_args()
     if os.environ.get('PCB_STUDIO_ROOT')!=str(ROOT):parser.error('run source scripts/env.sh before invoking Python')
     if args.command=='history':
