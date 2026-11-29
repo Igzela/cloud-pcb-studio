@@ -135,6 +135,8 @@ artifacts/optimization/runs/<UTC时间>-<label>/
 
 七板冻结文件的副本仅更改这两个格式字段后，KiCad 9.0.2 均可加载。按 KiCad 的 1 nm 坐标单位复核，32 个网与铜层组合的铜面差异面积为零。独立覆铜拓扑复核仍单独记录。历史 Board 1 文件还有内层覆铜记录与反焊盘问题，需另行验证。[原生解析对照](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/cli-status.json) · [七板铜面复核](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/seven-board-native-fill-audit.json)
 
+Case 1 和完成覆铜精度修复的 Case 11 都通过了 KiCad 9.0.2 原生加载、另存与重读。按 1 nm 精度对照，网络绑定、焊盘与钻孔、走线及各层保存铜面一致，独立 LVS 开短路和非热焊盘内过孔均保持为零。KiCad 清除了 Case 1 四个无网络安装孔的编号，并规范化了坐标文本。[1 nm 往返对照](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/roundtrip-precision.json) · [独立审计](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/roundtrip-host.json)
+
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。

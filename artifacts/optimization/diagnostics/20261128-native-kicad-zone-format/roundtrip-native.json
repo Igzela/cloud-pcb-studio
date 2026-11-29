@@ -1,0 +1,215 @@
+{
+  "kicad_build": "9.0.2+dfsg-1",
+  "boards": {
+    "case1": {
+      "source": ".run/native-kicad-parse.COjLML/case1-omit-mode-modern-fill.kicad_pcb",
+      "source_sha256": "e5d835eee227f41ebebfa971556ee3a56d84beb061bbeec4078e60863c2f0829",
+      "output": "/workspace/cloud-pcb-studio/.run/native-kicad-roundtrip.hFjDOL/case1-native.kicad_pcb",
+      "native_sha256": "79955f237d8bac28917c989cb03b574045e593e408824762a3a9974bec9d75d0",
+      "before": [
+        {
+          "name": "GND_B_Cu",
+          "net": "GND",
+          "layer": "B.Cu",
+          "polygon_count": 55,
+          "area_mm2": 2081.212858145,
+          "coordinate_digest": "46f90628b317c6fb34349039474fcac4e1b06f0636d699e6fc4332ad076af30e"
+        },
+        {
+          "name": "GND_F_Cu",
+          "net": "GND",
+          "layer": "F.Cu",
+          "polygon_count": 58,
+          "area_mm2": 1702.718332445,
+          "coordinate_digest": "a0f7db9d252c76e3370b6cfda5d75b0a1398673aee127a9339eee958ff7f5ed2"
+        },
+        {
+          "name": "GND_In1_Cu",
+          "net": "GND",
+          "layer": "In1.Cu",
+          "polygon_count": 44,
+          "area_mm2": 2113.338389785,
+          "coordinate_digest": "f943c64d9401f9e80df53345aa21ce2726d032e8bd28c8ca3338420d306a0e82"
+        },
+        {
+          "name": "POWER_island",
+          "net": "+5V",
+          "layer": "In2.Cu",
+          "polygon_count": 9,
+          "area_mm2": 347.5825851889185,
+          "coordinate_digest": "cd895f3aeba4755abd1e549dd4ffd3c3da1c8b4b6ec66dc405cb6f7fca22a51c"
+        },
+        {
+          "name": "GND_In2_Cu",
+          "net": "GND",
+          "layer": "In2.Cu",
+          "polygon_count": 33,
+          "area_mm2": 1555.63853829,
+          "coordinate_digest": "74304788e4b364c9ca27126016b40f40fe093d21dae579a01ae7ff577ec767e2"
+        }
+      ],
+      "after": [
+        {
+          "name": "GND_B_Cu",
+          "net": "GND",
+          "layer": "B.Cu",
+          "polygon_count": 55,
+          "area_mm2": 2081.212858145,
+          "coordinate_digest": "46f90628b317c6fb34349039474fcac4e1b06f0636d699e6fc4332ad076af30e"
+        },
+        {
+          "name": "GND_F_Cu",
+          "net": "GND",
+          "layer": "F.Cu",
+          "polygon_count": 58,
+          "area_mm2": 1702.718332445,
+          "coordinate_digest": "a0f7db9d252c76e3370b6cfda5d75b0a1398673aee127a9339eee958ff7f5ed2"
+        },
+        {
+          "name": "GND_In1_Cu",
+          "net": "GND",
+          "layer": "In1.Cu",
+          "polygon_count": 44,
+          "area_mm2": 2113.338389785,
+          "coordinate_digest": "f943c64d9401f9e80df53345aa21ce2726d032e8bd28c8ca3338420d306a0e82"
+        },
+        {
+          "name": "POWER_island",
+          "net": "+5V",
+          "layer": "In2.Cu",
+          "polygon_count": 9,
+          "area_mm2": 347.5825851889185,
+          "coordinate_digest": "cd895f3aeba4755abd1e549dd4ffd3c3da1c8b4b6ec66dc405cb6f7fca22a51c"
+        },
+        {
+          "name": "GND_In2_Cu",
+          "net": "GND",
+          "layer": "In2.Cu",
+          "polygon_count": 33,
+          "area_mm2": 1555.63853829,
+          "coordinate_digest": "74304788e4b364c9ca27126016b40f40fe093d21dae579a01ae7ff577ec767e2"
+        }
+      ],
+      "zone_geometry_equal": true,
+      "source_inventory": {
+        "tracks": {
+          "PCB_TRACK": 515,
+          "PCB_VIA": 82
+        },
+        "footprints": 50
+      },
+      "native_inventory": {
+        "tracks": {
+          "PCB_TRACK": 515,
+          "PCB_VIA": 82
+        },
+        "footprints": 50
+      }
+    },
+    "case11_reconstructed": {
+      "source": ".run/native-kicad-parse.COjLML/case11_reconstructed-omit-mode-modern-fill.kicad_pcb",
+      "source_sha256": "b316278262dd4d47b8b01ff6a5c9737f9ca291ab3888a0bdbe46c22648523968",
+      "output": "/workspace/cloud-pcb-studio/.run/native-kicad-roundtrip.hFjDOL/case11_reconstructed-native.kicad_pcb",
+      "native_sha256": "e6f623d8c0f1a4d5bc2101ca708bba8c7c5a7539e434323d0e053c952d3cc010",
+      "before": [
+        {
+          "name": "GND_B_Cu",
+          "net": "GND",
+          "layer": "B.Cu",
+          "polygon_count": 69,
+          "area_mm2": 2551.10717037,
+          "coordinate_digest": "6338e7641cd5a979eea6ad9a3ddb7c03304be3c435efc1ccab487c446c3c4ed5"
+        },
+        {
+          "name": "GND_F_Cu",
+          "net": "GND",
+          "layer": "F.Cu",
+          "polygon_count": 76,
+          "area_mm2": 1911.720583595757,
+          "coordinate_digest": "f5fae62069cb8b2ca2e9c94fd337c5131595717c4fac12ffb90f1c53350d3813"
+        },
+        {
+          "name": "GND_In1_Cu",
+          "net": "GND",
+          "layer": "In1.Cu",
+          "polygon_count": 56,
+          "area_mm2": 2728.455235065,
+          "coordinate_digest": "4ea6d86c56c5eae556c1e7283ef76ef5828bce2ba4e36edf2675bd479735c05f"
+        },
+        {
+          "name": "POWER_island",
+          "net": "+3.3V",
+          "layer": "In2.Cu",
+          "polygon_count": 13,
+          "area_mm2": 285.3028807136435,
+          "coordinate_digest": "2bcbc8cb74dbc54d09fb4d2d041bb169fab816d65ae00e6d70dfd9dbc3f9db5d"
+        },
+        {
+          "name": "GND_In2_Cu",
+          "net": "GND",
+          "layer": "In2.Cu",
+          "polygon_count": 57,
+          "area_mm2": 2168.018971495,
+          "coordinate_digest": "9bedccd0a2b79d9616d1855dc69d84b4dc2d5fbeb32a84f6bc9b618b3e78e47e"
+        }
+      ],
+      "after": [
+        {
+          "name": "GND_B_Cu",
+          "net": "GND",
+          "layer": "B.Cu",
+          "polygon_count": 69,
+          "area_mm2": 2551.10717037,
+          "coordinate_digest": "6338e7641cd5a979eea6ad9a3ddb7c03304be3c435efc1ccab487c446c3c4ed5"
+        },
+        {
+          "name": "GND_F_Cu",
+          "net": "GND",
+          "layer": "F.Cu",
+          "polygon_count": 76,
+          "area_mm2": 1911.720583595757,
+          "coordinate_digest": "f5fae62069cb8b2ca2e9c94fd337c5131595717c4fac12ffb90f1c53350d3813"
+        },
+        {
+          "name": "GND_In1_Cu",
+          "net": "GND",
+          "layer": "In1.Cu",
+          "polygon_count": 56,
+          "area_mm2": 2728.455235065,
+          "coordinate_digest": "4ea6d86c56c5eae556c1e7283ef76ef5828bce2ba4e36edf2675bd479735c05f"
+        },
+        {
+          "name": "POWER_island",
+          "net": "+3.3V",
+          "layer": "In2.Cu",
+          "polygon_count": 13,
+          "area_mm2": 285.3028807136435,
+          "coordinate_digest": "2bcbc8cb74dbc54d09fb4d2d041bb169fab816d65ae00e6d70dfd9dbc3f9db5d"
+        },
+        {
+          "name": "GND_In2_Cu",
+          "net": "GND",
+          "layer": "In2.Cu",
+          "polygon_count": 57,
+          "area_mm2": 2168.018971495,
+          "coordinate_digest": "9bedccd0a2b79d9616d1855dc69d84b4dc2d5fbeb32a84f6bc9b618b3e78e47e"
+        }
+      ],
+      "zone_geometry_equal": true,
+      "source_inventory": {
+        "tracks": {
+          "PCB_TRACK": 827,
+          "PCB_VIA": 132
+        },
+        "footprints": 71
+      },
+      "native_inventory": {
+        "tracks": {
+          "PCB_TRACK": 827,
+          "PCB_VIA": 132
+        },
+        "footprints": 71
+      }
+    }
+  }
+}
