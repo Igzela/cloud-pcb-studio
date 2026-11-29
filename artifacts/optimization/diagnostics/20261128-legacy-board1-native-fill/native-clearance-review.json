@@ -1,0 +1,866 @@
+{
+  "case": "Legacy Board 1, Pipeline B, native saved fill",
+  "native_kicad_version": "9.0.2",
+  "native_drc_date": "2026-11-28T16:33:44+0000",
+  "native_coordinate_units": "mm",
+  "original_board": "artifacts/board1_kicad_fastroute/routed.kicad_pcb",
+  "original_board_sha256": "1013aee35edc4a0b6b6393ff5ad932575208e261d299879108e0f28e0e25dc6f",
+  "raw_evidence_sha256": {
+    "artifacts/board1_kicad_fastroute/routed.kicad_pcb": "1013aee35edc4a0b6b6393ff5ad932575208e261d299879108e0f28e0e25dc6f",
+    "artifacts/board1_kicad_fastroute/board.dsn": "f08e74754e66d2cdf5a6f69c9b96ced37c178b815c09afa6f8b515e7971d2783",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/reconstructed.kicad_pcb": "29847968f4d95fe768c111299ce66b4128a2443adcdc9c3848b6a910091d4324",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/native-drc.json": "7bccd3ee07370b60d0f12c71794ebb335d0dea4448e5bd6edede4d87ed98e8f3",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/native-drc.txt": "2581547818aba7b8d04c555f6dd5f48c28364167986bd1c17342967ffc9d295c",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/source-evidence.json": "58c130c93c531e24bf331122235e36ebb0b19238f2b417eb7971cae6bd3f4398",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/reconstruction-audit.json": "6d2962d9c2d35a05cd3acce35cc397774c3de943435c70d66274c938fcd48ed6",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/In1_Cu.gbr": "93c0acfa7e0e73418acc2ba7a94499f7b4dbc7aeea5f94a46db76ceee85ea44f",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/In2_Cu.gbr": "fd24d35d2206a1efc519ed450670a5201cdafc20a99c38e0af3ba6d2daeb131e",
+    "cloud_pcb/layout_route/board1_kicad_fastroute.py": "afa882efdca674d0adde20d7e195059724c5195e81044e163980d2e34d1e87fb",
+    "cloud_pcb/verify_gate/gerber_drc.py": "e659637e333b05753849ce268500eed93b750362c4e472c609fac75c0b215560"
+  },
+  "findings_total": 159,
+  "findings_by_type_and_severity": [
+    {
+      "type": "clearance",
+      "severity": "error",
+      "count": 62
+    },
+    {
+      "type": "courtyards_overlap",
+      "severity": "error",
+      "count": 1
+    },
+    {
+      "type": "isolated_copper",
+      "severity": "warning",
+      "count": 22
+    },
+    {
+      "type": "lib_footprint_issues",
+      "severity": "warning",
+      "count": 35
+    },
+    {
+      "type": "silk_over_copper",
+      "severity": "warning",
+      "count": 3
+    },
+    {
+      "type": "silk_overlap",
+      "severity": "warning",
+      "count": 1
+    },
+    {
+      "type": "text_height",
+      "severity": "warning",
+      "count": 35
+    }
+  ],
+  "original_routed_tracks_and_vias_unchanged": true,
+  "rule_sources": {
+    "native_solid_copper": "KiCad Default netclass 0.2000 mm in native report",
+    "native_plane": "KiCad GND zone clearance 0.2500 mm in native report and saved board",
+    "board1_explicit_rule_sources": [
+      "artifacts/board1_kicad_fastroute/board.dsn",
+      "cloud_pcb/layout_route/board1_kicad_fastroute.py"
+    ],
+    "board1_route_clearances_mm": {
+      "POWER_VBUS": 0.15,
+      "DIFF_USB_90": 0.127,
+      "RF_50": 0.2,
+      "POWER_3V3": 0.15,
+      "DEFAULT": 0.15
+    },
+    "board1_stackup_min_space_mil": 3.5,
+    "board1_verifygate_min_space_mm": 0.0889,
+    "historical_verify_gate_source": "cloud_pcb/verify_gate/gerber_drc.py"
+  },
+  "native_default_group": {
+    "count": 52,
+    "required_mm": 0.2,
+    "layer": "F.Cu",
+    "min_mm": 0.1517,
+    "max_mm": 0.1988,
+    "all_meet_explicit_board1_class_rules": true,
+    "measurements": [
+      {
+        "value": 0.1517,
+        "count": 15
+      },
+      {
+        "value": 0.1518,
+        "count": 1
+      },
+      {
+        "value": 0.153,
+        "count": 2
+      },
+      {
+        "value": 0.1542,
+        "count": 1
+      },
+      {
+        "value": 0.1544,
+        "count": 1
+      },
+      {
+        "value": 0.1563,
+        "count": 1
+      },
+      {
+        "value": 0.1569,
+        "count": 1
+      },
+      {
+        "value": 0.1602,
+        "count": 1
+      },
+      {
+        "value": 0.1621,
+        "count": 1
+      },
+      {
+        "value": 0.1633,
+        "count": 1
+      },
+      {
+        "value": 0.1657,
+        "count": 2
+      },
+      {
+        "value": 0.1675,
+        "count": 2
+      },
+      {
+        "value": 0.1697,
+        "count": 2
+      },
+      {
+        "value": 0.17,
+        "count": 3
+      },
+      {
+        "value": 0.174,
+        "count": 1
+      },
+      {
+        "value": 0.1779,
+        "count": 1
+      },
+      {
+        "value": 0.178,
+        "count": 1
+      },
+      {
+        "value": 0.1785,
+        "count": 1
+      },
+      {
+        "value": 0.1787,
+        "count": 1
+      },
+      {
+        "value": 0.1799,
+        "count": 2
+      },
+      {
+        "value": 0.1818,
+        "count": 1
+      },
+      {
+        "value": 0.1842,
+        "count": 1
+      },
+      {
+        "value": 0.1857,
+        "count": 1
+      },
+      {
+        "value": 0.1904,
+        "count": 1
+      },
+      {
+        "value": 0.1907,
+        "count": 1
+      },
+      {
+        "value": 0.1919,
+        "count": 1
+      },
+      {
+        "value": 0.1939,
+        "count": 4
+      },
+      {
+        "value": 0.1988,
+        "count": 1
+      }
+    ],
+    "object_pairs": [
+      {
+        "value": "PTH × Track",
+        "count": 3
+      },
+      {
+        "value": "Pad × Pad",
+        "count": 2
+      },
+      {
+        "value": "Pad × Track",
+        "count": 33
+      },
+      {
+        "value": "Track × Track",
+        "count": 3
+      },
+      {
+        "value": "Track × Via",
+        "count": 11
+      }
+    ],
+    "class_pairs": [
+      {
+        "value": [
+          "DEFAULT",
+          "DEFAULT"
+        ],
+        "count": 28
+      },
+      {
+        "value": [
+          "DEFAULT",
+          "NO_NET"
+        ],
+        "count": 1
+      },
+      {
+        "value": [
+          "DEFAULT",
+          "POWER_3V3"
+        ],
+        "count": 19
+      },
+      {
+        "value": [
+          "DEFAULT",
+          "POWER_VBUS"
+        ],
+        "count": 2
+      },
+      {
+        "value": [
+          "NO_NET",
+          "NO_NET"
+        ],
+        "count": 1
+      },
+      {
+        "value": [
+          "NO_NET",
+          "POWER_3V3"
+        ],
+        "count": 1
+      }
+    ],
+    "net_pairs": [
+      {
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "count": 8,
+        "min_mm": 0.1517,
+        "max_mm": 0.1818
+      },
+      {
+        "nets": [
+          "3V3",
+          "BUCK_FB"
+        ],
+        "count": 6,
+        "min_mm": 0.1517,
+        "max_mm": 0.1842
+      },
+      {
+        "nets": [
+          "GND",
+          "VANA_2V5"
+        ],
+        "count": 5,
+        "min_mm": 0.1517,
+        "max_mm": 0.1988
+      },
+      {
+        "nets": [
+          "3V3",
+          "MCU_NRST"
+        ],
+        "count": 4,
+        "min_mm": 0.1517,
+        "max_mm": 0.17
+      },
+      {
+        "nets": [
+          "ADC_IN1",
+          "ADC_IN2"
+        ],
+        "count": 4,
+        "min_mm": 0.1779,
+        "max_mm": 0.1939
+      },
+      {
+        "nets": [
+          "BUCK_FB",
+          "GND"
+        ],
+        "count": 4,
+        "min_mm": 0.1517,
+        "max_mm": 0.178
+      },
+      {
+        "nets": [
+          "PWM_ACT1",
+          "PWM_ACT2"
+        ],
+        "count": 3,
+        "min_mm": 0.1621,
+        "max_mm": 0.1787
+      },
+      {
+        "nets": [
+          "ADC_IN1",
+          "VANA_2V5"
+        ],
+        "count": 2,
+        "min_mm": 0.1939,
+        "max_mm": 0.1939
+      },
+      {
+        "nets": [
+          "BUCK_EN",
+          "BUCK_FB"
+        ],
+        "count": 2,
+        "min_mm": 0.1517,
+        "max_mm": 0.1517
+      },
+      {
+        "nets": [
+          "GND",
+          "VBUS"
+        ],
+        "count": 2,
+        "min_mm": 0.1563,
+        "max_mm": 0.1657
+      },
+      {
+        "nets": [
+          "LED_STAT",
+          "PWM_ACT1"
+        ],
+        "count": 2,
+        "min_mm": 0.1517,
+        "max_mm": 0.1799
+      },
+      {
+        "nets": [
+          "3V3",
+          "<no net>"
+        ],
+        "count": 1,
+        "min_mm": 0.17,
+        "max_mm": 0.17
+      },
+      {
+        "nets": [
+          "<no net>",
+          "<no net>"
+        ],
+        "count": 1,
+        "min_mm": 0.1697,
+        "max_mm": 0.1697
+      },
+      {
+        "nets": [
+          "<no net>",
+          "PWM_ACT2"
+        ],
+        "count": 1,
+        "min_mm": 0.1697,
+        "max_mm": 0.1697
+      },
+      {
+        "nets": [
+          "ADC_IN2",
+          "LED_STAT"
+        ],
+        "count": 1,
+        "min_mm": 0.1904,
+        "max_mm": 0.1904
+      },
+      {
+        "nets": [
+          "BUCK_BST",
+          "GND"
+        ],
+        "count": 1,
+        "min_mm": 0.1799,
+        "max_mm": 0.1799
+      },
+      {
+        "nets": [
+          "BUCK_SW",
+          "GND"
+        ],
+        "count": 1,
+        "min_mm": 0.1675,
+        "max_mm": 0.1675
+      },
+      {
+        "nets": [
+          "CC1",
+          "GND"
+        ],
+        "count": 1,
+        "min_mm": 0.1633,
+        "max_mm": 0.1633
+      },
+      {
+        "nets": [
+          "CC2",
+          "GND"
+        ],
+        "count": 1,
+        "min_mm": 0.1517,
+        "max_mm": 0.1517
+      },
+      {
+        "nets": [
+          "GND",
+          "PWM_ACT2"
+        ],
+        "count": 1,
+        "min_mm": 0.1857,
+        "max_mm": 0.1857
+      },
+      {
+        "nets": [
+          "LED_ANODE",
+          "PWM_ACT2"
+        ],
+        "count": 1,
+        "min_mm": 0.174,
+        "max_mm": 0.174
+      }
+    ]
+  },
+  "native_plane_group": {
+    "count": 10,
+    "required_mm": 0.25,
+    "measurements": [
+      {
+        "value": 0.0,
+        "count": 2
+      },
+      {
+        "value": 0.2494,
+        "count": 8
+      }
+    ],
+    "objects": [
+      {
+        "index": 74,
+        "actual_mm": 0.0,
+        "required_mm": 0.25,
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "items": [
+          "PTH pad 1 [3V3] of J_ACT",
+          "Zone [GND] on In1.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In1.Cu",
+        "pin": 1
+      },
+      {
+        "index": 75,
+        "actual_mm": 0.0,
+        "required_mm": 0.25,
+        "nets": [
+          "3V3",
+          "GND"
+        ],
+        "items": [
+          "PTH pad 1 [3V3] of J_ACT",
+          "Zone [GND] on In2.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In2.Cu",
+        "pin": 1
+      },
+      {
+        "index": 76,
+        "actual_mm": 0.2494,
+        "required_mm": 0.25,
+        "nets": [
+          "GND",
+          "PWM_ACT1"
+        ],
+        "items": [
+          "PTH pad 3 [PWM_ACT1] of J_ACT",
+          "Zone [GND] on In1.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In1.Cu",
+        "pin": 3
+      },
+      {
+        "index": 77,
+        "actual_mm": 0.2494,
+        "required_mm": 0.25,
+        "nets": [
+          "GND",
+          "PWM_ACT1"
+        ],
+        "items": [
+          "PTH pad 3 [PWM_ACT1] of J_ACT",
+          "Zone [GND] on In2.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In2.Cu",
+        "pin": 3
+      },
+      {
+        "index": 78,
+        "actual_mm": 0.2494,
+        "required_mm": 0.25,
+        "nets": [
+          "GND",
+          "PWM_ACT2"
+        ],
+        "items": [
+          "PTH pad 4 [PWM_ACT2] of J_ACT",
+          "Zone [GND] on In1.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In1.Cu",
+        "pin": 4
+      },
+      {
+        "index": 79,
+        "actual_mm": 0.2494,
+        "required_mm": 0.25,
+        "nets": [
+          "GND",
+          "PWM_ACT2"
+        ],
+        "items": [
+          "PTH pad 4 [PWM_ACT2] of J_ACT",
+          "Zone [GND] on In2.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In2.Cu",
+        "pin": 4
+      },
+      {
+        "index": 80,
+        "actual_mm": 0.2494,
+        "required_mm": 0.25,
+        "nets": [
+          "GND",
+          "SENSE_1"
+        ],
+        "items": [
+          "PTH pad 5 [SENSE_1] of J_ACT",
+          "Zone [GND] on In1.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In1.Cu",
+        "pin": 5
+      },
+      {
+        "index": 81,
+        "actual_mm": 0.2494,
+        "required_mm": 0.25,
+        "nets": [
+          "GND",
+          "SENSE_1"
+        ],
+        "items": [
+          "PTH pad 5 [SENSE_1] of J_ACT",
+          "Zone [GND] on In2.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In2.Cu",
+        "pin": 5
+      },
+      {
+        "index": 82,
+        "actual_mm": 0.2494,
+        "required_mm": 0.25,
+        "nets": [
+          "GND",
+          "SENSE_2"
+        ],
+        "items": [
+          "PTH pad 6 [SENSE_2] of J_ACT",
+          "Zone [GND] on In1.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In1.Cu",
+        "pin": 6
+      },
+      {
+        "index": 83,
+        "actual_mm": 0.2494,
+        "required_mm": 0.25,
+        "nets": [
+          "GND",
+          "SENSE_2"
+        ],
+        "items": [
+          "PTH pad 6 [SENSE_2] of J_ACT",
+          "Zone [GND] on In2.Cu"
+        ],
+        "types": "PTH × Zone",
+        "layer": "In2.Cu",
+        "pin": 6
+      }
+    ],
+    "per_pad_independent_geometry": [
+      {
+        "reference": "J_ACT",
+        "pad": "1",
+        "net": "3V3",
+        "pad_type": "thru_hole",
+        "pad_shape": "rect",
+        "center_mm": [
+          52.5,
+          19.15
+        ],
+        "bounds_mm": [
+          51.65,
+          18.299999999999997,
+          53.35,
+          20.0
+        ],
+        "pad_size_mm": [
+          1.7,
+          1.7
+        ],
+        "drill_mm": 1,
+        "modeled_layers": [
+          "*.Cu",
+          "*.Mask"
+        ],
+        "legacy_cutout_radius_mm": 1.1,
+        "intended_plane": {
+          "gap_mm": 0.0,
+          "overlap_mm2": 0.043411744889415856
+        },
+        "saved_plane_by_layer": {
+          "In1.Cu": {
+            "gap_mm": 0.0,
+            "overlap_mm2": 0.04342237969365688,
+            "pad_center_inside_ground": false
+          },
+          "In2.Cu": {
+            "gap_mm": 0.0,
+            "overlap_mm2": 0.04342237969365688,
+            "pad_center_inside_ground": false
+          }
+        }
+      },
+      {
+        "reference": "J_ACT",
+        "pad": "3",
+        "net": "PWM_ACT1",
+        "pad_type": "thru_hole",
+        "pad_shape": "circle",
+        "center_mm": [
+          52.49999999999996,
+          24.230000000000015
+        ],
+        "bounds_mm": [
+          51.65000000000001,
+          23.38000000000001,
+          53.350000000000016,
+          25.080000000000013
+        ],
+        "pad_size_mm": [
+          1.7,
+          1.7
+        ],
+        "drill_mm": 1,
+        "modeled_layers": [
+          "*.Cu",
+          "*.Mask"
+        ],
+        "legacy_cutout_radius_mm": 1.1,
+        "intended_plane": {
+          "gap_mm": 0.249411046223985,
+          "overlap_mm2": 0.0
+        },
+        "saved_plane_by_layer": {
+          "In1.Cu": {
+            "gap_mm": 0.24938661027475792,
+            "overlap_mm2": 0.0,
+            "pad_center_inside_ground": false
+          },
+          "In2.Cu": {
+            "gap_mm": 0.24938661027475792,
+            "overlap_mm2": 0.0,
+            "pad_center_inside_ground": false
+          }
+        }
+      },
+      {
+        "reference": "J_ACT",
+        "pad": "4",
+        "net": "PWM_ACT2",
+        "pad_type": "thru_hole",
+        "pad_shape": "circle",
+        "center_mm": [
+          52.49999999999996,
+          26.769999999999982
+        ],
+        "bounds_mm": [
+          51.65000000000001,
+          25.92000000000001,
+          53.350000000000016,
+          27.62000000000001
+        ],
+        "pad_size_mm": [
+          1.7,
+          1.7
+        ],
+        "drill_mm": 1,
+        "modeled_layers": [
+          "*.Cu",
+          "*.Mask"
+        ],
+        "legacy_cutout_radius_mm": 1.1,
+        "intended_plane": {
+          "gap_mm": 0.249411046223985,
+          "overlap_mm2": 0.0
+        },
+        "saved_plane_by_layer": {
+          "In1.Cu": {
+            "gap_mm": 0.24938661027475792,
+            "overlap_mm2": 0.0,
+            "pad_center_inside_ground": false
+          },
+          "In2.Cu": {
+            "gap_mm": 0.24938661027475792,
+            "overlap_mm2": 0.0,
+            "pad_center_inside_ground": false
+          }
+        }
+      },
+      {
+        "reference": "J_ACT",
+        "pad": "5",
+        "net": "SENSE_1",
+        "pad_type": "thru_hole",
+        "pad_shape": "circle",
+        "center_mm": [
+          52.49999999999996,
+          29.309999999999988
+        ],
+        "bounds_mm": [
+          51.65000000000001,
+          28.459999999999994,
+          53.350000000000016,
+          30.159999999999997
+        ],
+        "pad_size_mm": [
+          1.7,
+          1.7
+        ],
+        "drill_mm": 1,
+        "modeled_layers": [
+          "*.Cu",
+          "*.Mask"
+        ],
+        "legacy_cutout_radius_mm": 1.1,
+        "intended_plane": {
+          "gap_mm": 0.2494110462239865,
+          "overlap_mm2": 0.0
+        },
+        "saved_plane_by_layer": {
+          "In1.Cu": {
+            "gap_mm": 0.2493866102747608,
+            "overlap_mm2": 0.0,
+            "pad_center_inside_ground": false
+          },
+          "In2.Cu": {
+            "gap_mm": 0.2493866102747608,
+            "overlap_mm2": 0.0,
+            "pad_center_inside_ground": false
+          }
+        }
+      },
+      {
+        "reference": "J_ACT",
+        "pad": "6",
+        "net": "SENSE_2",
+        "pad_type": "thru_hole",
+        "pad_shape": "circle",
+        "center_mm": [
+          52.49999999999993,
+          31.849999999999987
+        ],
+        "bounds_mm": [
+          51.649999999999956,
+          30.999999999999982,
+          53.34999999999996,
+          32.69999999999998
+        ],
+        "pad_size_mm": [
+          1.7,
+          1.7
+        ],
+        "drill_mm": 1,
+        "modeled_layers": [
+          "*.Cu",
+          "*.Mask"
+        ],
+        "legacy_cutout_radius_mm": 1.1,
+        "intended_plane": {
+          "gap_mm": 0.24941104622395516,
+          "overlap_mm2": 0.0
+        },
+        "saved_plane_by_layer": {
+          "In1.Cu": {
+            "gap_mm": 0.24938661027473005,
+            "overlap_mm2": 0.0,
+            "pad_center_inside_ground": false
+          },
+          "In2.Cu": {
+            "gap_mm": 0.24938661027473005,
+            "overlap_mm2": 0.0,
+            "pad_center_inside_ground": false
+          }
+        }
+      }
+    ]
+  },
+  "method": {
+    "rebuilt_plane": "Clean serialized zone rings with buffer(0), union holes and shells per In1.Cu/In2.Cu",
+    "pth_copper": "Use pad dimensions and pad-to-world transform. Square is exact polygon. Circular witness uses 256 segments per quadrant.",
+    "original_intent": "Apply unchanged legacy ground builder read-only to frozen source board.",
+    "curve_tessellation_note": "The legacy 96-sided, 1.10 mm radius circular cutout has inward chord sag before coordinate serialization.",
+    "chord_sag_mm": 0.0005889537759977471
+  },
+  "remediation": {
+    "scope": "Both legacy ground planes, using actual layer-aware plated-pad geometry and conservative 0.2500 mm offset with quantified curve and coordinate rounding guard.",
+    "controls": [
+      "Preserve every original track, via, net assignment and footprint pose.",
+      "Regression witnesses cover square and circular connector pads, a rotated noncircular pad, plane serialization and exact minimum gap.",
+      "Use the same frozen board and raw native DRC preset. Read back both native Gerber and saved fills, independently check four-layer shorts and clearance, retained area and same-net ground connectivity.",
+      "Keep KiCad default report as observed. Check separately against explicit Board 1 routing classes and retain original RF/USB and zone thresholds."
+    ]
+  }
+}
