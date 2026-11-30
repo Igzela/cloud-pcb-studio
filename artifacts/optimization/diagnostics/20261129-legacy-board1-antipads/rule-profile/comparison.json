@@ -1,0 +1,450 @@
+{
+  "kicad_version": "9.0.2",
+  "argv_template": [
+    "kicad-cli",
+    "pcb",
+    "drc",
+    "--format",
+    "json",
+    "--exit-code-violations",
+    "--output",
+    "REPORT",
+    "BOARD"
+  ],
+  "input_and_evidence_sha256": {
+    "artifacts/board1_kicad_fastroute/board.dsn": "f08e74754e66d2cdf5a6f69c9b96ced37c178b815c09afa6f8b515e7971d2783",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/native-drc.json": "7bccd3ee07370b60d0f12c71794ebb335d0dea4448e5bd6edede4d87ed98e8f3",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/stock/native-drc.json": "0f6b583614509c5f74dfd509075296b3e00f956fc5359b735433335ab985a1e2",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/explicit/native-drc.json": "8c06f436002164d6fa14b36416f6567da592a3ca9a8b95a13418e12223f22bbd",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/fixed-stock/native-drc.json": "e893f2c16c28468ec8028c1910e31a65006b7c853d2f4719c890736324c84b03",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/fixed-explicit/native-drc.json": "d2fbd8fc92472dab9ed4784508d72447b4ae5581de7231eb8a1127e9e82f0f7b",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/witness/native-drc.json": "d67c3c0b59e96dd68fc5702e7a8615cfdfded28448245757765e2a7d7b6a0347",
+    "artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/reconstructed.kicad_pcb": "29847968f4d95fe768c111299ce66b4128a2443adcdc9c3848b6a910091d4324",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/reconstructed.kicad_pcb": "64ba0102b5a2965bbc250bb89d1ddb674d96e475b7d88950c589deb15fd6572a",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/design-intent.kicad_pro": "dd00bb6e9b8a6a9b99027f91e6d8a9d5f17d29d468dcf663f28dc03eb68f6d1c",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/witness/board.kicad_pcb": "fb831a91793697b1c466c98fcac4c69a15e1f5df06c8ac82da38d3f035406b9c",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/profile-evidence.json": "b90cc8e6a9b26d37375f744dde404f07af2a17e354725c2d9fe98c0675963ed6",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/inner-clearances.json": "fb730c11c2e547b275a4404042da5b48b497747a1d69153eead46574547ae8ca",
+    "artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/native-comparison.json": "ecff85163a452239ae43a9700ee705cd0f255ea3a6822e020f144d7d012f71ec"
+  },
+  "comparison_method": "Marker type, full description, severity, each item description and position. Import-generated UUIDs and marker ordering vary across unchanged boards.",
+  "original_stock_replays_frozen_marker_multiset": true,
+  "all_nonclearance_markers_unchanged": true,
+  "all_250_um_plane_markers_retained_on_unchanged_positive_control": true,
+  "profile": {
+    "source": "artifacts/board1_kicad_fastroute/board.dsn",
+    "exact_assignments": {
+      "VBUS": [
+        "POWER_VBUS"
+      ],
+      "USB_DM": [
+        "DIFF_USB_90"
+      ],
+      "USB_DP": [
+        "DIFF_USB_90"
+      ],
+      "TELEM_RF": [
+        "RF_50"
+      ],
+      "3V3": [
+        "POWER_3V3"
+      ],
+      "BUCK_SW": [
+        "POWER_3V3"
+      ],
+      "ADC_IN1": [
+        "Default"
+      ],
+      "ADC_IN2": [
+        "Default"
+      ],
+      "BUCK_BST": [
+        "Default"
+      ],
+      "BUCK_EN": [
+        "Default"
+      ],
+      "BUCK_FB": [
+        "Default"
+      ],
+      "CC1": [
+        "Default"
+      ],
+      "CC2": [
+        "Default"
+      ],
+      "GND": [
+        "Default"
+      ],
+      "LED_ANODE": [
+        "Default"
+      ],
+      "LED_STAT": [
+        "Default"
+      ],
+      "MCU_NRST": [
+        "Default"
+      ],
+      "PWM_ACT1": [
+        "Default"
+      ],
+      "PWM_ACT2": [
+        "Default"
+      ],
+      "SENSE_1": [
+        "Default"
+      ],
+      "SENSE_2": [
+        "Default"
+      ],
+      "VANA_2V5": [
+        "Default"
+      ],
+      "VBUS_TVS": [
+        "Default"
+      ]
+    },
+    "default_fallback_nets": [],
+    "class_clearance_mm": {
+      "POWER_VBUS": 0.15,
+      "DIFF_USB_90": 0.127,
+      "RF_50": 0.2,
+      "POWER_3V3": 0.15,
+      "Default": 0.15
+    },
+    "object_specific_dsn_rules_mm": {
+      "default_smd": 0.15,
+      "smd_smd": 0.05
+    },
+    "pcb_zone_clearance_mm": {
+      "GND_In1_Cu": 0.25,
+      "GND_In2_Cu": 0.25
+    }
+  },
+  "board_scans": {
+    "stock": {
+      "total": 159,
+      "errors": 63,
+      "warnings": 96,
+      "unconnected": 0,
+      "clearance": 62,
+      "clearance_by_rule": [
+        {
+          "rule": "Clearance violation (netclass 'Default' clearance 0.2000 mm",
+          "count": 52
+        },
+        {
+          "rule": "Clearance violation (zone clearance 0.2500 mm",
+          "count": 10
+        }
+      ],
+      "nonclearance_by_type": {
+        "isolated_copper": 22,
+        "courtyards_overlap": 1,
+        "lib_footprint_issues": 35,
+        "text_height": 35,
+        "silk_over_copper": 3,
+        "silk_overlap": 1
+      }
+    },
+    "explicit": {
+      "total": 107,
+      "errors": 11,
+      "warnings": 96,
+      "unconnected": 0,
+      "clearance": 10,
+      "clearance_by_rule": [
+        {
+          "rule": "Clearance violation (zone clearance 0.2500 mm",
+          "count": 10
+        }
+      ],
+      "nonclearance_by_type": {
+        "isolated_copper": 22,
+        "courtyards_overlap": 1,
+        "lib_footprint_issues": 35,
+        "text_height": 35,
+        "silk_over_copper": 3,
+        "silk_overlap": 1
+      }
+    },
+    "fixed-stock": {
+      "total": 149,
+      "errors": 53,
+      "warnings": 96,
+      "unconnected": 0,
+      "clearance": 52,
+      "clearance_by_rule": [
+        {
+          "rule": "Clearance violation (netclass 'Default' clearance 0.2000 mm",
+          "count": 52
+        }
+      ],
+      "nonclearance_by_type": {
+        "isolated_copper": 22,
+        "courtyards_overlap": 1,
+        "lib_footprint_issues": 35,
+        "text_height": 35,
+        "silk_over_copper": 3,
+        "silk_overlap": 1
+      }
+    },
+    "fixed-explicit": {
+      "total": 97,
+      "errors": 1,
+      "warnings": 96,
+      "unconnected": 0,
+      "clearance": 0,
+      "clearance_by_rule": [],
+      "nonclearance_by_type": {
+        "isolated_copper": 22,
+        "courtyards_overlap": 1,
+        "lib_footprint_issues": 35,
+        "text_height": 35,
+        "silk_over_copper": 3,
+        "silk_overlap": 1
+      }
+    }
+  },
+  "old_pin1_positive_short_marks": [
+    {
+      "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+      "items": [
+        {
+          "description": "PTH pad 1 [3V3] of J_ACT",
+          "pos": {
+            "x": 52.5,
+            "y": 19.15
+          },
+          "uuid": "6d2ca28c-4225-4c5a-aec9-765d1eb6d8db"
+        },
+        {
+          "description": "Zone [GND] on In1.Cu",
+          "pos": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "uuid": "495f8114-b1d2-418f-8c63-534b0d2b2857"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (zone clearance 0.2500 mm; actual 0.0000 mm)",
+      "items": [
+        {
+          "description": "PTH pad 1 [3V3] of J_ACT",
+          "pos": {
+            "x": 52.5,
+            "y": 19.15
+          },
+          "uuid": "6d2ca28c-4225-4c5a-aec9-765d1eb6d8db"
+        },
+        {
+          "description": "Zone [GND] on In2.Cu",
+          "pos": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "uuid": "d97b635f-71b7-4053-a30b-65465f1bdfcc"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    }
+  ],
+  "fixed_inner_independent_clearances": {
+    "In1.Cu": {
+      "minimum_gap_mm_by_kind": {
+        "copper_keepout": 0.25,
+        "foreign_pth_copper": 0.25024968437392014,
+        "foreign_pth_drill": 0.6003585026362324,
+        "foreign_via": 0.25050345393647544,
+        "npth_drill": 0.5006332146487753
+      },
+      "area_mm2": 2205.5135328100014,
+      "holes": 25,
+      "J_ACT_pad_1": [
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.25024968437392014,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.6003999999999969,
+          "required_mm": 0.25,
+          "passed": true
+        }
+      ]
+    },
+    "In2.Cu": {
+      "minimum_gap_mm_by_kind": {
+        "copper_keepout": 0.25,
+        "foreign_pth_copper": 0.25024968437392014,
+        "foreign_pth_drill": 0.6003585026362324,
+        "foreign_via": 0.25050345393647544,
+        "npth_drill": 0.5006332146487753
+      },
+      "area_mm2": 2205.5135328100014,
+      "holes": 25,
+      "J_ACT_pad_1": [
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.25024968437392014,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.6003999999999969,
+          "required_mm": 0.25,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "remaining_fixed_explicit_errors": [
+    {
+      "description": "Courtyards overlap",
+      "items": [
+        {
+          "description": "Footprint J_RF",
+          "pos": {
+            "x": 49.5,
+            "y": 17.0
+          },
+          "uuid": "1892cebd-6525-4dbc-bc2e-a6b42fb04e14"
+        },
+        {
+          "description": "Footprint J_ACT",
+          "pos": {
+            "x": 52.5,
+            "y": 25.5
+          },
+          "uuid": "95bf5bdf-c9c0-4b99-8c5c-76bb20b2a68c"
+        }
+      ],
+      "severity": "error",
+      "type": "courtyards_overlap"
+    }
+  ],
+  "exact_rules_witness": [
+    {
+      "label": "ordinary_under",
+      "y_mm": 4.0,
+      "nets": [
+        "ADC_IN1",
+        "GND"
+      ],
+      "actual_gap_mm": 0.14,
+      "expected_violation_rule_mm": 0.15,
+      "observed_clearance_markers": [
+        {
+          "rule_mm": 0.15,
+          "gap_mm": 0.14,
+          "description": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1400 mm)"
+        }
+      ]
+    },
+    {
+      "label": "ordinary_above",
+      "y_mm": 8.0,
+      "nets": [
+        "ADC_IN1",
+        "GND"
+      ],
+      "actual_gap_mm": 0.16,
+      "expected_violation_rule_mm": null,
+      "observed_clearance_markers": []
+    },
+    {
+      "label": "usb_under",
+      "y_mm": 12.0,
+      "nets": [
+        "USB_DP",
+        "USB_DM"
+      ],
+      "actual_gap_mm": 0.12,
+      "expected_violation_rule_mm": 0.127,
+      "observed_clearance_markers": [
+        {
+          "rule_mm": 0.127,
+          "gap_mm": 0.12,
+          "description": "Clearance violation (netclass 'DIFF_USB_90' clearance 0.1270 mm; actual 0.1200 mm)"
+        }
+      ]
+    },
+    {
+      "label": "usb_above",
+      "y_mm": 16.0,
+      "nets": [
+        "USB_DP",
+        "USB_DM"
+      ],
+      "actual_gap_mm": 0.13,
+      "expected_violation_rule_mm": null,
+      "observed_clearance_markers": []
+    },
+    {
+      "label": "rf_strict",
+      "y_mm": 20.0,
+      "nets": [
+        "TELEM_RF",
+        "GND"
+      ],
+      "actual_gap_mm": 0.18,
+      "expected_violation_rule_mm": 0.2,
+      "observed_clearance_markers": [
+        {
+          "rule_mm": 0.2,
+          "gap_mm": 0.18,
+          "description": "Clearance violation (netclass 'RF_50' clearance 0.2000 mm; actual 0.1800 mm)"
+        }
+      ]
+    },
+    {
+      "label": "rf_similar_name",
+      "y_mm": 24.0,
+      "nets": [
+        "TELEM_RF_EXTRA",
+        "GND"
+      ],
+      "actual_gap_mm": 0.18,
+      "expected_violation_rule_mm": null,
+      "observed_clearance_markers": []
+    },
+    {
+      "label": "usb_to_default_strict",
+      "y_mm": 28.0,
+      "nets": [
+        "USB_DP",
+        "GND"
+      ],
+      "actual_gap_mm": 0.14,
+      "expected_violation_rule_mm": 0.15,
+      "observed_clearance_markers": [
+        {
+          "rule_mm": 0.15,
+          "gap_mm": 0.14,
+          "description": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.1400 mm)"
+        }
+      ]
+    }
+  ],
+  "profile_scope_limits": [
+    "Exact netclass assignment and class clearances only. No custom rule, exclusion, severity override, or board edit.",
+    "DSN pad-to-pad 0.050 mm special rule and route-layer policies are not mirrored by these netclasses. Continue scenario-specific diagnostics and separate independent RF, manufacturing and USB checks."
+  ],
+  "official_sources": [
+    "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html",
+    "https://github.com/KiCad/kicad-source-mirror/blob/9.0.2/common/project/net_settings.cpp#L246-L281",
+    "https://github.com/KiCad/kicad-source-mirror/blob/9.0.2/common/project/net_settings.cpp#L685-L721"
+  ]
+}

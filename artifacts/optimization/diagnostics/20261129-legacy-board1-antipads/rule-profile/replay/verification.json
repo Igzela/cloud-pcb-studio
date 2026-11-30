@@ -1,0 +1,52 @@
+{
+  "version": "9.0.2",
+  "records": {
+    "stock": {
+      "total": 159,
+      "errors": 63,
+      "warnings": 96,
+      "clearance": 62,
+      "unconnected": 0,
+      "marker_multisets_match": true,
+      "replay_native_drc_sha256": "78698668ad72034c46ca710679d62ab1f20f98e0ea20905183084ef3197bbef0"
+    },
+    "explicit": {
+      "total": 107,
+      "errors": 11,
+      "warnings": 96,
+      "clearance": 10,
+      "unconnected": 0,
+      "marker_multisets_match": true,
+      "replay_native_drc_sha256": "767c470d79767d54d56364471c2e711a692a3d3b41d17d3b84dadd1197a8a9c8"
+    },
+    "fixed-stock": {
+      "total": 149,
+      "errors": 53,
+      "warnings": 96,
+      "clearance": 52,
+      "unconnected": 0,
+      "marker_multisets_match": true,
+      "replay_native_drc_sha256": "e05f950bbe28d73a51a17b4f391d69c569207faf750e1346b2e53f387a03f3ff"
+    },
+    "fixed-explicit": {
+      "total": 97,
+      "errors": 1,
+      "warnings": 96,
+      "clearance": 0,
+      "unconnected": 0,
+      "marker_multisets_match": true,
+      "replay_native_drc_sha256": "774f2230f083b91371282edbb98caaa4d5d6a5e62b80dfb600433f5337b62280"
+    },
+    "witness": {
+      "total": 18,
+      "errors": 4,
+      "warnings": 14,
+      "clearance": 4,
+      "unconnected": 8,
+      "marker_multisets_match": true,
+      "replay_native_drc_sha256": "0fad179e58115ee6ef32b8a3ac823ce027c2c3b36e80c1b102271a9dd5547e2f"
+    }
+  },
+  "prior_manifest_hashes_verified": 20,
+  "replay_notes": "Five replays against separate byte-identical PCB and same-stem project copies. Marker identities are type, severity, description and ordered-by-value item descriptions and coordinates. KiCad UUIDs and report time are ignored."
+}
