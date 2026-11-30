@@ -139,6 +139,12 @@ Case 1 和完成覆铜精度修复的 Case 11 都通过了 KiCad 9.0.2 原生加
 
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
+### 制造文件的镀通铜盘
+
+内部 Gerber 按 KiCad 板的铜层声明输出镀通焊盘。`*.Cu` 覆盖实际叠层，`F&B.Cu` 只覆盖外层，具体层名按声明输出。普通贯穿过孔在其贯穿的各铜层输出铜盘，包括非 GND 网络和无网过孔。当前 Excellon 包支持全深度镀通孔与非镀通孔。遇到盲孔、埋孔、依赖连接情况删除铜盘的配置或不支持的镀通焊盘形状时，导出报错并指明对象。
+
+原生 KiCad 9.0.2 对照在 Case 1、2、3 的旧 Gerber 中分别发现每个内层少 64、72、108 个铜盘。样例测试对照源板铜层、Gerber 图形及 Excellon 钻孔，并用真实 KiCad 绘图复核。Case 1、2 冻结板重导后，80 个镀通焊盘及 212 个贯穿过孔的铜盘位置、光圈形状与原生 Gerber 逐层匹配，两份钻孔文件在各板上均维持原 SHA256。完整七板回归及放行仍需单独验证。[旧版缺盘的独立测量](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/old-and-native-land-probe.json) · [重导对照](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/real-replay.json)
+
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。
 
 ## 过孔保护几何实验与路由器日志

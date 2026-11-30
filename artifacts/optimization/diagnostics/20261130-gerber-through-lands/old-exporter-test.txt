@@ -1,0 +1,69 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_plated_copper_uses_pad_masks_and_via_span ________________
+
+controlled_board = Board(version='20211014', generator='kiutils', general=GeneralSettings(thickness=1.6), paper=PageSettings(paperSize='A..., keepEndLayers=False, free=False, net=0, tstamp=None)], zones=[], dimensions=[], targets=[], groups=[], filePath=None)
+tmp_path = PosixPath('/workspace/pcb-inner-lands/.run/inner-land-control/before-fix-pytest/test_plated_copper_uses_pad_ma0')
+
+    def test_plated_copper_uses_pad_masks_and_via_span(controlled_board, tmp_path):
+        _export_blind_gerbers(controlled_board, box(0, 0, 10, HEIGHT), {}, HEIGHT, tmp_path)
+        via_flashes = {(7, y, "CircleAperture", 0.8, None, None) for y in (2, 4, 6)}
+        pad_y_by_layer = {
+            "F_Cu": (2, 4, 6, 8, 10),
+            "In1_Cu": (2, 4, 6, 10),
+            "In2_Cu": (2, 4, 6),
+            "B_Cu": (2, 4, 6, 8, 10),
+        }
+        for layer, pad_ys in pad_y_by_layer.items():
+            pads = {(2, y, "RectangleAperture", None, 1.4, 1.2) for y in pad_ys}
+>           assert _flash_signatures(tmp_path / f"{layer}.gbr", HEIGHT) == via_flashes | pads
+E           AssertionError: assert {(2.0, 4.0, '..., None, None)} == {(2, 2, 'Rect...e, None), ...}
+E
+E             Extra items in the right set:
+E             (2, 6, 'RectangleAperture', None, 1.4, 1.2)
+E             (7, 2, 'CircleAperture', 0.8, None, None)
+E             (2, 2, 'RectangleAperture', None, 1.4, 1.2)
+E             (7, 6, 'CircleAperture', 0.8, None, None)
+E             (2, 10, 'RectangleAperture', None, 1.4, 1.2)
+E             Use -v to get more diff
+
+tests/test_general_gerber_plated_lands.py:76: AssertionError
+____________________ test_plated_copper_matches_native_plot ____________________
+
+controlled_board = Board(version='20211014', generator='kiutils', general=GeneralSettings(thickness=1.6), paper=PageSettings(paperSize='A..., keepEndLayers=False, free=False, net=0, tstamp=None)], zones=[], dimensions=[], targets=[], groups=[], filePath=None)
+tmp_path = PosixPath('/workspace/pcb-inner-lands/.run/inner-land-control/before-fix-pytest/test_plated_copper_matches_nat0')
+
+    def test_plated_copper_matches_native_plot(controlled_board, tmp_path):
+        if not (cli := which("kicad-cli")):
+            pytest.skip("native KiCad plotter unavailable")
+        pcb_path = tmp_path / "control.kicad_pcb"
+        controlled_board.to_file(str(pcb_path))
+        native = tmp_path / "native"
+        result = run([
+            cli, "pcb", "export", "gerbers", "--no-protel-ext", "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu",
+            "--output", str(native), str(pcb_path),
+        ], capture_output=True, text=True, timeout=30)
+        assert result.returncode == 0, result.stdout + result.stderr
+
+        custom = tmp_path / "custom"
+        board = Board.from_file(str(pcb_path))
+        _export_blind_gerbers(board, box(0, 0, 10, HEIGHT), {}, HEIGHT, custom)
+        for layer in COPPER_NAMES:
+>           assert _flash_signatures(custom / f"{layer}.gbr", HEIGHT) == _flash_signatures(
+                native / f"control-{layer}.gbr", 0,
+            )
+E           AssertionError: assert {(2.0, 4.0, '..., None, None)} == {(2.0, 2.0, '...e, None), ...}
+E
+E             Extra items in the right set:
+E             (2.0, 6.0, 'RectangleAperture', None, 1.4, 1.2)
+E             (2.0, 2.0, 'RectangleAperture', None, 1.4, 1.2)
+E             (7.0, 2.0, 'CircleAperture', 0.8, None, None)
+E             (7.0, 6.0, 'CircleAperture', 0.8, None, None)
+E             (2.0, 10.0, 'RectangleAperture', None, 1.4, 1.2)
+E             Use -v to get more diff
+
+tests/test_general_gerber_plated_lands.py:100: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_general_gerber_plated_lands.py::test_plated_copper_uses_pad_masks_and_via_span
+FAILED tests/test_general_gerber_plated_lands.py::test_plated_copper_matches_native_plot
+2 failed in 2.81s
