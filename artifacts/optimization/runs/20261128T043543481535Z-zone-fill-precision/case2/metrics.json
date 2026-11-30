@@ -1,0 +1,109 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 1,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 59,
+    "cap_distance_mm": 7.706,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 1248.608
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes",
+    "rf_all_four_layers_clear"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 628,
+    "violations": [],
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": false,
+    "pairs": [
+      {
+        "pos_net": "/usb+",
+        "neg_net": "/usb-",
+        "paths": {
+          "/usb+": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          },
+          "/usb-": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          }
+        },
+        "max_skew_mm": null,
+        "status": "UNKNOWN",
+        "reason": "distinct pair nets and a finite non-negative skew limit are required"
+      },
+      {
+        "pos_net": "/usb_mcu+",
+        "neg_net": "/usb_mcu-",
+        "paths": {
+          "/usb_mcu+": {
+            "length_mm": 31.014213368655618,
+            "pad_alignment_bound_mm": 7.105427357601002e-15,
+            "terminals": [
+              {
+                "pad": "R12-1",
+                "route_vertex": [
+                  "F.Cu",
+                  28.124,
+                  36.869
+                ]
+              },
+              {
+                "pad": "U3-5",
+                "route_vertex": [
+                  "F.Cu",
+                  46.31,
+                  21.135
+                ]
+              }
+            ]
+          },
+          "/usb_mcu-": {
+            "length_mm": 25.05273595293309,
+            "pad_alignment_bound_mm": 7.105427357601002e-15,
+            "terminals": [
+              {
+                "pad": "R13-1",
+                "route_vertex": [
+                  "F.Cu",
+                  31.866,
+                  36.597
+                ]
+              },
+              {
+                "pad": "U3-6",
+                "route_vertex": [
+                  "F.Cu",
+                  46.31,
+                  22.405
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": null,
+        "status": "UNKNOWN",
+        "reason": "distinct pair nets and a finite non-negative skew limit are required"
+      }
+    ]
+  }
+}

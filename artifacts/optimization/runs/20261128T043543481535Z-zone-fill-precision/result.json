@@ -1,0 +1,207 @@
+{
+  "status": "incomplete",
+  "hypothesis": "Use one KiCad-compatible coordinate precision across each saved ground zone and fall back to six decimals when four would change ring or copper topology. Expect Case 11 top fill to read as valid after serialization with no routing, manufacturing, or comparable quality regressions across all seven exposed cases.",
+  "baseline": {
+    "format": "optimization_round",
+    "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+    "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
+  },
+  "measurements": {
+    "case1": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 46,
+        "cap_distance_mm": 3.345,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 953.306
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 515,
+        "violations": [],
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "CAN_H",
+            "neg_net": "CAN_L",
+            "paths": {
+              "CAN_H": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "CAN_L": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          }
+        ]
+      }
+    },
+    "case2": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 1,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 59,
+        "cap_distance_mm": 7.706,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1248.608
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes",
+        "rf_all_four_layers_clear"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 628,
+        "violations": [],
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/usb+",
+            "neg_net": "/usb-",
+            "paths": {
+              "/usb+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/usb-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          },
+          {
+            "pos_net": "/usb_mcu+",
+            "neg_net": "/usb_mcu-",
+            "paths": {
+              "/usb_mcu+": {
+                "length_mm": 31.014213368655618,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R12-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      28.124,
+                      36.869
+                    ]
+                  },
+                  {
+                    "pad": "U3-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.31,
+                      21.135
+                    ]
+                  }
+                ]
+              },
+              "/usb_mcu-": {
+                "length_mm": 25.05273595293309,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R13-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      31.866,
+                      36.597
+                    ]
+                  },
+                  {
+                    "pad": "U3-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.31,
+                      22.405
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          }
+        ]
+      }
+    }
+  },
+  "case_details": {
+    "case1": {
+      "artifact_directory": "artifacts/optimization/runs/20261128T043543481535Z-zone-fill-precision/case1",
+      "ground_fill_ratio": 0.8649
+    },
+    "case2": {
+      "artifact_directory": "artifacts/optimization/runs/20261128T043543481535Z-zone-fill-precision/case2",
+      "ground_fill_ratio": 0.9154
+    }
+  },
+  "tasks": [],
+  "failures": [
+    {
+      "case": "case3",
+      "error": "Original process was absent after workspace restart. Case 3 produced a PCB before its case completion and browser evidence were finalized."
+    }
+  ],
+  "decision": {
+    "eligible_for_baseline": false,
+    "hard_gates_passed": false,
+    "engineering_pass": null,
+    "full_suite": false,
+    "tests_passed": true,
+    "reason": "Original process was absent after workspace restart. Case 3 produced a PCB before its case completion and browser evidence were finalized.",
+    "invalid": [
+      {
+        "case": "case3",
+        "reason": "Original process was absent after workspace restart. Case 3 produced a PCB before its case completion and browser evidence were finalized."
+      }
+    ]
+  },
+  "interrupted_observed_at": "2026-11-28T16:21:03.114814+00:00"
+}

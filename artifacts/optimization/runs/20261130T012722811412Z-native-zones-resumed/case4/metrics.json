@@ -1,0 +1,95 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 108,
+    "cap_distance_mm": 13.875,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 3237.298
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 1439,
+    "violations": [],
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": true,
+    "pairs": [
+      {
+        "pos_net": "/USB_D+",
+        "neg_net": "/USB_D-",
+        "paths": {
+          "/USB_D+": {
+            "length_mm": 5.821488936815994,
+            "pad_alignment_bound_mm": 0.0005000000000023874,
+            "terminals": [
+              {
+                "pad": "U1-14",
+                "route_vertex": [
+                  "F.Cu",
+                  46.675,
+                  17.47
+                ]
+              },
+              {
+                "pad": "R3-2",
+                "route_vertex": [
+                  "F.Cu",
+                  41.625,
+                  15.878
+                ]
+              }
+            ]
+          },
+          "/USB_D-": {
+            "length_mm": 5.692532722495603,
+            "pad_alignment_bound_mm": 0.0005000000000023874,
+            "terminals": [
+              {
+                "pad": "R4-2",
+                "route_vertex": [
+                  "F.Cu",
+                  42.174,
+                  13.488
+                ]
+              },
+              {
+                "pad": "U1-13",
+                "route_vertex": [
+                  "F.Cu",
+                  46.675,
+                  16.2
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 0.12895621432039128,
+        "skew_interval_mm": [
+          0.1279562143203865,
+          0.12995621432039606
+        ]
+      }
+    ]
+  }
+}

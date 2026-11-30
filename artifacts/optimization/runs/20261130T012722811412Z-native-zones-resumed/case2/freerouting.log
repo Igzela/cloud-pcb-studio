@@ -1,0 +1,30 @@
+2026-11-29 02:30:01.590 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-11-29 02:30:01.909 INFO   Hardware: 2 CPU cores, 341 CPU score, 2048 MB RAM
+2026-11-29 02:30:01.911 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-11-29 02:30:01.915 INFO   Configured network proxy: proxy:8080
+2026-11-29 02:30:03.222 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-29 02:30:03.505 INFO   [C1B40D\66E6DA] Loading board file 'board_freerouting.dsn'...
+2026-11-29 02:30:03.563 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-29 02:30:03.779 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-29 02:30:03.852 INFO   [C1B40D\66E6DA] Job 'C1B40D\66E6DA' started at 2026-11-29T02:30:03.851816222Z.
+2026-11-29 02:30:04.018 WARN   Design Warning: Board has 2 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 2 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 2 pin-to-pin clearance violations:
+          - J9.B12 <-> J9.A1
+          - J9.B1 <-> J9.A12
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 2 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-11-29 02:30:04.067 INFO   [C1B40D\66E6DA] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-11-29 02:30:04.250 INFO   [C1B40D\66E6DA] Fanout stage started on board '7b48f14c0ed819b5abf9ab8d141a645b' with 131 of 226 SMD pins needing fanout (0 already connected, 95 netless).
+2026-11-29 02:30:07.407 INFO   [C1B40D\66E6DA] Fanout pass #1 on board '6c04b7178a5f8d5f3d9d887e28711349' completed in 3.09 seconds with 39 SMD pins fanouted, 89 not routed, 0 insert errors, +3 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-11-29 02:30:08.232 INFO   [C1B40D\66E6DA] Fanout pass #2 on board '194d4db3bb16d43708c6178938c39056' completed in 0.78 seconds with 3 SMD pins fanouted, 45 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-11-29 02:30:08.634 INFO   [C1B40D\66E6DA] Fanout pass #3 on board '194d4db3bb16d43708c6178938c39056' completed in 0.30 seconds with 0 SMD pins fanouted, 8 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-11-29 02:30:08.652 INFO   [C1B40D\66E6DA] Fanout stage completed: started with 131 total SMD pins, completed in 4.38 seconds, escaped pins: 60/131 (45.8%), using 3.88 total CPU seconds, 0.89 GB total allocated, and 143.4 MB peak heap usage.
+2026-11-29 02:30:08.841 INFO   [C1B40D\66E6DA] Auto-routing stage started on board '194d4db3bb16d43708c6178938c39056' with baseline score 270.55 for 60 unrouted items.
+2026-11-29 02:30:19.950 INFO   [C1B40D\66E6DA] Auto-routing pass #1 on board '194d4db3bb16d43708c6178938c39056' was completed in 11.01 seconds with score 947.12 (4 unrouted and 2 violations), using 14.81 CPU seconds and the job allocated 4.94 GB of memory so far.
+2026-11-29 02:30:20.196 INFO   [C1B40D\66E6DA] Auto-routing stage completed: started with 99 unrouted nets, completed in 16.05 seconds, final score: 947.12 (4 unrouted and 2 violations), using 14.81 total CPU seconds, 4.94 GB total allocated, and 202.8 MB peak heap usage.
+2026-11-29 02:30:20.231 INFO   [C1B40D\66E6DA] Job 'C1B40D\66E6DA' finished with state: COMPLETED (elapsed: 16.38 seconds, finished at UTC: 2026-11-29T02:30:20.230228504Z).
+2026-11-29 02:30:20.234 INFO   Saving output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case2/board_freerouting.ses' (SES)...
+2026-11-29 02:30:20.236 INFO   Successfully saved output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case2/board_freerouting.ses' (54542 bytes).
+

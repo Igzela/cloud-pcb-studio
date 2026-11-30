@@ -1,0 +1,55 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 46,
+    "cap_distance_mm": 3.345,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 953.306
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 515,
+    "violations": [],
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": false,
+    "pairs": [
+      {
+        "pos_net": "CAN_H",
+        "neg_net": "CAN_L",
+        "paths": {
+          "CAN_H": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          },
+          "CAN_L": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          }
+        },
+        "max_skew_mm": null,
+        "status": "UNKNOWN",
+        "reason": "distinct pair nets and a finite non-negative skew limit are required"
+      }
+    ]
+  }
+}

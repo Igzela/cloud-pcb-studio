@@ -1,0 +1,85 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.003 INFO  parsed 'board.dsn' in 2.9 ms: 4 layers, 64 components, 50 nets, 0 wires
+    0.014 INFO  net class 'DIFF_PAIR_000': no neck-down
+    0.014 INFO  net class 'DIFF_PAIR_001': no neck-down
+    0.027 WARN  Board has 2 pre-existing clearance violation(s) in the loaded design (2 unfixable).
+    0.028 INFO  built board in 24.5 ms: 538 items (266 pins, 0 vias, 0 traces)
+    0.028 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.028 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+    4.715 INFO  diff pair /usb+//usb- (pre-routed): coupled 1.10 -> 1.10 mm of 5.22 mm, skew +3.03 mm (no improvement)
+    4.715 INFO  diff pair /usb_mcu+//usb_mcu- (pre-routed): coupled 0.00 -> 27.88 mm of 38.53 mm, skew +2.26 mm
+    4.715 INFO  diff pairs pre-routed in 4.69 s (7 items fixed during routing)
+    4.716 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+    5.227 INFO  Fanout pass #1 completed in 0.51 seconds with 43 SMD pins fanouted, 77 not routed, 0 insert errors, +12 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+    6.145 INFO  Fanout pass #2 completed in 0.92 seconds with 2 SMD pins fanouted, 101 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+    6.828 INFO  Fanout pass #3 completed in 0.65 seconds with 0 SMD pins fanouted, 103 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+    6.828 INFO  Fanout stage completed: 3 passes, completed in 2.11 seconds.
+    6.846 INFO  checkpoint: best board so far (60 unrouted, 2 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses'
+    6.846 INFO  Auto-routing stage started with baseline score 270.53 for 60 unrouted items.
+   10.680 INFO  Auto-routing pass #1 was completed in 3.83 seconds with score 973.46 (2 unrouted and 3 violations, 2 of them pre-existing between fixed items) (routed 62, failed 3, ripped 3).
+   10.684 INFO  checkpoint: best board so far (2 unrouted, 3 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses'
+   12.582 INFO  Auto-routing pass #2 was completed in 1.90 seconds with score 986.66 (1 unrouted and 3 violations, 2 of them pre-existing between fixed items) (routed 1, failed 2, ripped 0).
+   12.587 INFO  checkpoint: best board so far (1 unrouted, 3 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses'
+   12.593 INFO  Auto-routing pass #3 was completed in 0.00 seconds with score 986.66 (1 unrouted and 3 violations, 2 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+   12.594 INFO  Auto-routing stage completed: started with 93 unrouted nets, completed in 5.75 seconds, final score: 986.66 (1 unrouted and 3 violations, 2 of them pre-existing between fixed items).
+   12.594 INFO  2 item(s) cannot be routed even on the board as loaded (blocked by pins, keepouts or fixed wiring); they were skipped after their second failure.
+   12.629 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+   13.433 INFO  Fanout pass #1 completed in 0.80 seconds with 43 SMD pins fanouted, 77 not routed, 0 insert errors, +12 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+   13.916 INFO  Fanout pass #2 completed in 0.48 seconds with 2 SMD pins fanouted, 101 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+   14.491 INFO  Fanout pass #3 completed in 0.57 seconds with 0 SMD pins fanouted, 103 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+   14.491 INFO  Fanout stage completed: 3 passes, completed in 1.86 seconds.
+   14.507 INFO  Auto-routing stage started with baseline score 270.53 for 60 unrouted items.
+   18.604 INFO  Auto-routing pass #1 was completed in 4.10 seconds with score 894.29 (8 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 64, failed 3, ripped 12).
+   20.686 INFO  Auto-routing pass #2 was completed in 2.08 seconds with score 960.30 (3 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 7, failed 3, ripped 2).
+   20.814 INFO  Auto-routing pass #3 was completed in 0.13 seconds with score 986.70 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 2, failed 0, ripped 0).
+   20.818 INFO  checkpoint: best board so far (1 unrouted, 2 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses'
+   20.820 INFO  Auto-routing pass #4 was completed in 0.00 seconds with score 986.70 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+   20.845 INFO  Auto-routing stage completed: started with 93 unrouted nets, completed in 6.34 seconds, final score: 986.70 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).
+   20.845 INFO  2 item(s) cannot be routed even on the board as loaded (blocked by pins, keepouts or fixed wiring); they were skipped after their second failure.
+   20.896 INFO  Multi-start variant 1: 1 unrouted, 2 violations, router score 986.70.
+   20.896 INFO  Multi-start: variant 1 is better (1 unrouted, 2 violations; first run 1 unrouted, 3 violations).
+   20.917 INFO  Optimization stage started. Baseline router score: 986.70, optimizer score: 722.24, incomplete connections: 1, clearance violations: 2.
+   20.917 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+   37.416 INFO  Optimizer greedy phase stopped after 43 of 102 candidates (3.6 s, no further improvements).
+   37.421 INFO  Optimizer pass #1: applied 8 more improving candidate(s).
+   37.493 INFO  Optimizer pass #1 was completed in 16.58 seconds (160 of 160 candidates) with the score of 762.53 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).
+   37.505 INFO  checkpoint: best board so far (1 unrouted, 2 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses'
+   37.505 INFO  Optimizer pass #1: optimizer score 722.24 -> 762.53 (IMPROVED, 5.5785%), router score: 986.70, incomplete connections: 1, clearance violations: 2.
+   63.003 INFO  Optimizer greedy phase stopped after 21 of 86 candidates (2.8 s, no further improvements).
+   63.003 INFO  Optimizer pass #2: applied 3 more improving candidate(s).
+   63.016 INFO  Optimizer pass #2 was completed in 25.51 seconds (149 of 149 candidates) with the score of 769.42 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).
+   63.019 INFO  checkpoint: best board so far (1 unrouted, 2 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses'
+   63.019 INFO  Optimizer pass #2: optimizer score 762.53 -> 769.42 (IMPROVED, 0.9039%), router score: 986.70, incomplete connections: 1, clearance violations: 2.
+   63.019 INFO  Stopping optimizer because the improvement in this pass (0.9039%) is below the threshold (2.50%).
+   63.019 INFO  Optimization stage completed: Baseline router score: 986.70, baseline optimizer score: 722.24, final router score: 986.70, final optimizer score: 769.42, completed in 42.10 seconds.
+   63.020 INFO  diff pairs released: 1 connections unrouted with the pairs fixed, routing again
+   63.020 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+   63.024 INFO  Fanout pass #1 completed in 0.00 seconds with 0 SMD pins fanouted, 2 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+   63.024 INFO  Fanout stage completed: 1 passes, completed in 0.00 seconds.
+   63.037 INFO  Auto-routing stage started with baseline score 986.70 for 1 unrouted item.
+   63.120 INFO  Auto-routing pass #1 was completed in 0.08 seconds with score 986.70 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 1, failed 0, ripped 1).
+   63.193 INFO  Auto-routing pass #2 was completed in 0.07 seconds with score 999.90 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 1, failed 0, ripped 0).
+   63.194 INFO  checkpoint: best board so far (0 unrouted, 2 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses'
+   63.195 INFO  Auto-routing pass #3 was completed in 0.00 seconds with score 999.90 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items) (routed 0, failed 0, ripped 0).
+   63.195 INFO  Auto-routing stage completed: started with 1 unrouted nets, completed in 0.16 seconds, final score: 999.90 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items).
+   63.219 INFO  Optimization stage started. Baseline router score: 999.90, optimizer score: 769.42, incomplete connections: 0, clearance violations: 2.
+   63.219 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+   73.042 INFO  Optimizer greedy phase stopped after 18 of 91 candidates (1.6 s, no further improvements).
+   73.042 INFO  Optimizer pass #1: applied 2 more improving candidate(s).
+   73.100 INFO  Optimizer pass #1 was completed in 9.88 seconds (156 of 156 candidates) with the score of 780.08 (0 unrouted and 2 violations, 2 of them pre-existing between fixed items).
+   73.101 INFO  checkpoint: best board so far (0 unrouted, 2 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses'
+   73.101 INFO  Optimizer pass #1: optimizer score 769.42 -> 780.08 (IMPROVED, 1.3844%), router score: 999.90, incomplete connections: 0, clearance violations: 2.
+   73.101 INFO  Stopping optimizer because the improvement in this pass (1.3844%) is below the threshold (2.50%).
+   73.101 INFO  Optimization stage completed: Baseline router score: 999.90, baseline optimizer score: 769.42, final router score: 999.90, final optimizer score: 780.08, completed in 9.88 seconds.
+   73.106 INFO  routing finished in 68.39 s
+   78.332 INFO  diff pair /usb+//usb- (after routing): coupled 1.10 -> 1.10 mm of 5.22 mm, skew +3.03 mm (no improvement)
+   78.332 INFO  diff pair /usb_mcu+//usb_mcu- (after routing): coupled 1.51 -> 16.83 mm of 33.73 mm, skew -5.96 mm
+   78.396 INFO  diff pair /usb+ / /usb-: length difference +3.026 -> +0.100 mm (tolerance 0.20)
+   78.396 INFO  diff pair /usb_mcu+ / /usb_mcu-: length difference -5.961 -> -5.961 mm (tolerance 0.20): no room for the meanders
+   78.396 INFO  diff pairs finished in 5.29 s
+   78.416 WARN  2 clearance violation(s) in the result:
+   78.416 WARN    F.Cu at (9.940, 42.050) mm: clearance 0.050 mm, actual 0.000 mm (pre-existing, unfixable): pin J9 [] / pin J9 []
+   78.416 WARN    F.Cu at (9.940, 48.450) mm: clearance 0.050 mm, actual 0.000 mm (pre-existing, unfixable): pin J9 [] / pin J9 []
+   78.417 INFO  saved '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/board_fastroute.ses' (54416 bytes)
+   78.503 INFO  report written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/case2/fastroute_report.json'

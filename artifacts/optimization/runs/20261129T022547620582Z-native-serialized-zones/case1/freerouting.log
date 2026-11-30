@@ -1,0 +1,22 @@
+2026-11-29 02:28:18.943 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-11-29 02:28:19.275 INFO   Hardware: 2 CPU cores, 300 CPU score, 2048 MB RAM
+2026-11-29 02:28:19.278 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-11-29 02:28:19.287 INFO   Configured network proxy: proxy:8080
+2026-11-29 02:28:20.542 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-29 02:28:20.901 INFO   [D24AF1\0503C5] Loading board file 'board_freerouting.dsn'...
+2026-11-29 02:28:20.993 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-29 02:28:21.239 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-11-29 02:28:21.265 INFO   [D24AF1\0503C5] Job 'D24AF1\0503C5' started at 2026-11-29T02:28:21.264978175Z.
+2026-11-29 02:28:21.519 INFO   [D24AF1\0503C5] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-11-29 02:28:21.624 INFO   [D24AF1\0503C5] Fanout stage started on board '4f24d9e2de9c704efb63b5b30c6371ee' with 89 of 124 SMD pins needing fanout (0 already connected, 35 netless).
+2026-11-29 02:28:23.930 INFO   [D24AF1\0503C5] Fanout pass #1 on board '69b1aace00e7fd24071b31e74d436103' completed in 2.26 seconds with 36 SMD pins fanouted, 48 not routed, 0 insert errors, +4 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-11-29 02:28:24.625 INFO   [D24AF1\0503C5] Fanout pass #2 on board '29a1007850f4cb2ed4e4f36a925860d8' completed in 0.67 seconds with 7 SMD pins fanouted, 38 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-11-29 02:28:24.776 INFO   [D24AF1\0503C5] Fanout pass #3 on board '29a1007850f4cb2ed4e4f36a925860d8' completed in 0.14 seconds with 0 SMD pins fanouted, 10 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-11-29 02:28:24.792 INFO   [D24AF1\0503C5] Fanout stage completed: started with 89 total SMD pins, completed in 3.16 seconds, escaped pins: 46/89 (51.7%), using 2.45 total CPU seconds, 0.81 GB total allocated, and 153.2 MB peak heap usage.
+2026-11-29 02:28:24.983 INFO   [D24AF1\0503C5] Auto-routing stage started on board '29a1007850f4cb2ed4e4f36a925860d8' with baseline score 260.16 for 50 unrouted items.
+2026-11-29 02:28:30.406 INFO   [D24AF1\0503C5] Auto-routing pass #1 on board '29a1007850f4cb2ed4e4f36a925860d8' was completed in 5.36 seconds with score 951.22 (3 unrouted and 0 violations), using 7.50 CPU seconds and the job allocated 4.07 GB of memory so far.
+2026-11-29 02:28:30.569 INFO   [D24AF1\0503C5] Auto-routing stage completed: started with 82 unrouted nets, completed in 9.00 seconds, final score: 951.22 (3 unrouted and 0 violations), using 7.50 total CPU seconds, 4.07 GB total allocated, and 287.4 MB peak heap usage.
+2026-11-29 02:28:30.584 INFO   [D24AF1\0503C5] Job 'D24AF1\0503C5' finished with state: COMPLETED (elapsed: 9.32 seconds, finished at UTC: 2026-11-29T02:28:30.583490551Z).
+2026-11-29 02:28:30.628 INFO   Saving output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case1/board_freerouting.ses' (SES)...
+2026-11-29 02:28:30.633 INFO   Successfully saved output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case1/board_freerouting.ses' (41963 bytes).
+

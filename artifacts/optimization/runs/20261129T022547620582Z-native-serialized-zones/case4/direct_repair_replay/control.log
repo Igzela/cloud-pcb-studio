@@ -1,0 +1,16 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.007 INFO  parsed 'board.dsn' in 6.1 ms: 4 layers, 117 components, 98 nets, 0 wires
+    0.029 INFO  net class 'DIFF_PAIR_000': no neck-down
+    0.044 INFO  initial session '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/board_fastroute.ses': 759 wires and 125 vias imported (0 errors)
+    0.070 WARN  Board has 2 pre-existing clearance violation(s) in the loaded design (2 unfixable).
+    0.074 INFO  58 trace ends inside a pad but off its center joined to the center
+    0.074 INFO  built board in 67.3 ms: 1964 items (562 pins, 125 vias, 812 traces)
+    0.075 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.075 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+    0.075 INFO  routing finished in 0.00 s
+    0.100 WARN  2 clearance violation(s) in the result:
+    0.100 WARN    F.Cu at (23.910, 7.345) mm: clearance 0.050 mm, actual 0.000 mm (pre-existing, unfixable): pin J1 [] / pin J1 []
+    0.100 WARN    F.Cu at (17.410, 7.345) mm: clearance 0.050 mm, actual 0.000 mm (pre-existing, unfixable): pin J1 [] / pin J1 []
+    0.103 INFO  saved '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/control.ses' (129152 bytes)
+    0.167 INFO  report written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/control.json'

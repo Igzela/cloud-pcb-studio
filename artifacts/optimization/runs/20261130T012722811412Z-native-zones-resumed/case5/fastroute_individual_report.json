@@ -1,0 +1,25 @@
+{
+  "fastroute": "0.1.14",
+  "input": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case5/board.dsn",
+  "time_s": {"load": 0.0345, "route": 110.345, "total": 110.4212, "diagnose": null},
+  "stats": {"layers": 4, "components": 52, "nets": 43, "pins": 186, "connections": 100, "unrouted": 14, "unrouted_ignored_classes": 0, "violations": 0, "violations_unfixable": 0, "vias": 60, "vias_blind": 0, "vias_buried": 0, "traces": 309, "trace_length_mm": 838.9292, "bends_90": 4, "bends_45": 330, "bends_other": 0, "router_score": 813.3333, "optimizer_score": 569.8925},
+  "unrouted": [
+    {"net": "+3V3", "length_mm": 1.2, "from": {"kind": "pin", "component": "U3", "pin": "25", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [28.733, 10.75], "to": {"kind": "pin", "component": "U3", "pin": "28", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [28.734, 9.55]},
+    {"net": "/M0_P", "length_mm": 10.5022, "from": {"kind": "pin", "component": "U3", "pin": "2", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [22.767, 6.75], "to": {"kind": "pin", "component": "LAN1", "pin": "1", "layers": ["F.Cu", "B.Cu"]}, "to_xy": [12.692, 3.785]},
+    {"net": "/M1_N", "length_mm": 7.5717, "from": {"kind": "pin", "component": "U3", "pin": "6", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [22.766, 8.35], "to": {"kind": "pin", "component": "LAN1", "pin": "4", "layers": ["F.Cu", "B.Cu"]}, "to_xy": [15.232, 7.595]},
+    {"net": "/M1_P", "length_mm": 10.2042, "from": {"kind": "pin", "component": "U3", "pin": "5", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [22.766, 7.95], "to": {"kind": "pin", "component": "LAN1", "pin": "3", "layers": ["F.Cu", "B.Cu"]}, "to_xy": [12.692, 6.325]},
+    {"net": "/M2_P", "length_mm": 10.418, "from": {"kind": "pin", "component": "U3", "pin": "7", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [22.766, 8.75], "to": {"kind": "pin", "component": "LAN1", "pin": "7", "layers": ["F.Cu", "B.Cu"]}, "to_xy": [12.692, 11.405]},
+    {"net": "/M3_P", "length_mm": 10.8372, "from": {"kind": "pin", "component": "U3", "pin": "10", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [22.766, 9.95], "to": {"kind": "pin", "component": "LAN1", "pin": "9", "layers": ["F.Cu", "B.Cu"]}, "to_xy": [12.692, 13.945]},
+    {"net": "/U2_P", "length_mm": 10.6005, "from": {"kind": "pin", "component": "U3", "pin": "23", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [27.55, 11.534], "to": {"kind": "pin", "component": "R2", "pin": "1", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [37.739, 8.609]},
+    {"net": "/U3SRX_N", "length_mm": 22.35, "from": {"kind": "pin", "component": "USB1", "pin": "8", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [46.7, 11.5], "to": {"kind": "pin", "component": "U3", "pin": "15", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [24.35, 11.533]},
+    {"net": "/U3TX_N", "length_mm": 15.0916, "from": {"kind": "pin", "component": "U3", "pin": "19", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [25.95, 11.534], "to": {"kind": "pin", "component": "C2", "pin": "1", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [40.548, 7.706]},
+    {"net": "/U3TX_P", "length_mm": 15.5944, "from": {"kind": "pin", "component": "U3", "pin": "18", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [25.55, 11.534], "to": {"kind": "pin", "component": "C1", "pin": "1", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [41.141, 11.859]},
+    {"net": "/V12", "length_mm": 1.6, "from": {"kind": "pin", "component": "U3", "pin": "46", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [24.35, 5.566], "to": {"kind": "pin", "component": "U3", "pin": "42", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [25.95, 5.566]},
+    {"net": "/V12", "length_mm": 2.5388, "from": {"kind": "pin", "component": "U3", "pin": "4", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [22.766, 7.55], "to": {"kind": "pin", "component": "U3", "pin": "46", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [24.35, 5.566]},
+    {"net": "/V12", "length_mm": 3.2791, "from": {"kind": "pin", "component": "U3", "pin": "31", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [28.734, 8.35], "to": {"kind": "pin", "component": "U3", "pin": "24", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [27.95, 11.534]},
+    {"net": "Net-(U3-CKXTAL1)", "length_mm": 9.3094, "from": {"kind": "via", "layers": ["F.Cu", "B.Cu"]}, "from_xy": [26.3944, 14.7919], "to": {"kind": "pin", "component": "U3", "pin": "44", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [25.15, 5.566]}
+  ],
+  "clearance_violations": [
+
+  ]
+}

@@ -1,0 +1,24 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.038 INFO  parsed 'board.dsn' in 2.4 ms: 4 layers, 52 components, 43 nets, 34 wires
+    0.736 INFO  net class 'DIFF_PAIR_004': no neck-down
+    0.737 INFO  net class 'DIFF_PAIR_007': no neck-down
+    1.050 INFO  1 trace ends inside a pad but off its center joined to the center
+    1.050 INFO  built board in 1010.9 ms: 256 items (186 pins, 33 vias, 35 traces)
+    1.050 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    1.050 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+  111.054 WARN  --max-time (110 s) reached: finishing with the best result so far
+  111.084 INFO  diff pair /M0_P//M0_N (pre-routed): coupled 0.38 -> 0.37 mm of 11.40 mm, skew -1.99 mm (no improvement)
+  111.084 INFO  diff pair /M1_P//M1_N (pre-routed): coupled 0.00 -> 0.29 mm of 12.63 mm, skew -3.72 mm
+  111.084 INFO  diff pair /M2_P//M2_N (pre-routed): coupled 0.47 -> 7.42 mm of 12.74 mm, skew -2.19 mm
+  111.084 INFO  diff pair /M3_P//M3_N (pre-routed): coupled 0.37 -> 4.83 mm of 15.82 mm, skew -2.87 mm
+  111.084 INFO  diff pair /U2D_P//U2D_N (pre-routed): coupled 0.00 -> 0.00 mm of 7.99 mm, skew -0.14 mm (no improvement)
+  111.084 INFO  diff pair /U2_P//U2_N (pre-routed): coupled 0.27 -> 7.81 mm of 16.74 mm, skew +1.48 mm
+  111.084 INFO  diff pair /U3SRX_P//U3SRX_N (pre-routed): coupled 0.69 -> 4.70 mm of 29.05 mm, skew +0.28 mm
+  111.084 INFO  diff pair /U3STX_P//U3STX_N (pre-routed): coupled 0.00 -> 0.00 mm of 13.62 mm, skew -1.68 mm
+  111.084 INFO  diff pair /U3TX_P//U3TX_N (pre-routed): coupled 0.00 -> 10.58 mm of 27.75 mm, skew +4.26 mm
+  111.084 INFO  diff pairs pre-routed in 110.03 s (89 items fixed during routing)
+  111.085 INFO  routing finished in 0.00 s
+  111.085 INFO  note: a board time limit fired (WallClock)
+  111.276 INFO  saved '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case5/dense_escape_candidate/board_fastroute.ses' (20306 bytes)
+  111.747 INFO  report written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case5/dense_escape_candidate/fastroute_report.json'
