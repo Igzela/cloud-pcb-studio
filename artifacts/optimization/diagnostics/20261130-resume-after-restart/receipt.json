@@ -1,0 +1,74 @@
+{
+  "donor_directory": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones",
+  "donor_manifest_sha256": "38cb6e035fa951d319828f68059df875c6ca72bb829e89d7a067f99dedda63aa",
+  "donor_recorded_status": "running",
+  "resumed_directory": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed",
+  "resumed_manifest_snapshot_sha256": "d5d591840aa1e5aa128eacc1ebac3db78dd869a4cf74365814b09b258f6b80da",
+  "resumed_status_at_capture": "running",
+  "integration_commit": "e81fe88f629945fe35a1743920b6948c8ccd4b3b",
+  "experiment_key": "c4c6a74d737a23ae5c1c1b4d513be455dbcf4fe6eceac00d1ab0e8d1e5f715b7",
+  "baseline": {
+    "format": "optimization_round",
+    "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+    "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
+  },
+  "tests": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "================ 383 passed, 5165 warnings in 116.74s (0:01:56) ================",
+    "sha256": "89d98e902aea392ffc3eda198037128572e6558cea2d15587cc69b38362342c1"
+  },
+  "same_frozen_code_and_inputs": true,
+  "same_experiment_key": true,
+  "reused_cases": [
+    {
+      "id": "case1",
+      "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case1",
+      "browser_passed": true,
+      "runtime_s": 16.919,
+      "original_runtime_s": 68.561,
+      "artifact_count": 39,
+      "original_artifact_count": 39,
+      "changed_artifact_hashes_after_reaudit": [],
+      "pcb_sha256": "fd352f8f1b5d24e8da92ac454040a99f274ff1c0be49be2c8a8edc289f0c68d5",
+      "native_plot_passed": true,
+      "native_plot_input_matches_checkpoint": true
+    },
+    {
+      "id": "case2",
+      "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case2",
+      "browser_passed": true,
+      "runtime_s": 19.441,
+      "original_runtime_s": 131.042,
+      "artifact_count": 39,
+      "original_artifact_count": 39,
+      "changed_artifact_hashes_after_reaudit": [],
+      "pcb_sha256": "f242faa94061a25ef2352d19921ba155db1ce9e272c6329fb8229539b6dd2dd7",
+      "native_plot_passed": true,
+      "native_plot_input_matches_checkpoint": true
+    },
+    {
+      "id": "case3",
+      "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case3",
+      "browser_passed": true,
+      "runtime_s": 20.318,
+      "original_runtime_s": 508.011,
+      "artifact_count": 63,
+      "original_artifact_count": 63,
+      "changed_artifact_hashes_after_reaudit": [],
+      "pcb_sha256": "e534daa97945c2f098b1b57b5bb62f5e1abde940ce8c94ed344321646e3c9897",
+      "native_plot_passed": true,
+      "native_plot_input_matches_checkpoint": true
+    }
+  ],
+  "pending_at_capture": [
+    "case10",
+    "case11",
+    "case4",
+    "case5"
+  ],
+  "native_plot_scope": "KiCad 9.0.2 opened the exact saved PCB and plotted all four copper layers without legacy-zone conversion warnings. No DRC or equivalent manufactured copper is inferred.",
+  "status_scope": "This is an in-flight checkpoint capture; baseline eligibility and full-round result are determined only after the remaining boards finish.",
+  "original_source_archive_sha256": "da92e28f2b62179dc5fc4afd0eb4a5b5ebd158f02660e04d22ad53e17060b0dc",
+  "resumed_source_archive_sha256": "3614c9ca8c71d425a7c0f88de16500b9b3fd442741b45745c1f74b60f2181201"
+}
