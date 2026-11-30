@@ -39,11 +39,11 @@
 
 工程输入复核已定位两个 Case 5 USB1065 外壳焊盘，当前板边铜距均为 0.30 mm，槽中心到板边比厂家图的标称基准少 0.35 mm。几何对照得到 0.65 mm，输入改动需先核对连接器插接、公差和壳体。Case 2 的标称天线区已按厂家图对齐，三次单板布线均实现四层天线投影零铜和 50 网全部布通。最短的天线候选线长为 1323.326 mm，仍高于活动基线的 1248.608 mm。只移动冲突邻件的对照增加了使能、串口和供电线长。后续按实测逐网代价调整模块及相关功能邻件，同时保留馈点周边、各层参考铜与壳体检查。[工程输入证据 PR #14](https://github.com/Igzela/cloud-pcb-studio/pull/14)
 
-KiCad 原生覆铜格式修复可读回保存的铜面，坐标精度修复用于保持孔洞和独立铜岛。综合轮次在环境重启后复用 Case 1–3，共 141 个文件完成复制和复验。383 项 pytest 通过。Case 4 从头完成，独立 LVS、真实间距检查及原生覆铜读回均通过，七板比较仍在进行。[覆铜精度 PR #15](https://github.com/Igzela/cloud-pcb-studio/pull/15) · [原生格式 PR #17](https://github.com/Igzela/cloud-pcb-studio/pull/17) · [续跑 PR #19](https://github.com/Igzela/cloud-pcb-studio/pull/19)
+KiCad 原生覆铜格式修复可读回保存的铜面，坐标精度修复用于保持孔洞和独立铜岛。综合轮次在环境重启后复用 Case 1–3，共 141 个文件完成复制和复验。383 项 pytest 通过，Case 4 与 Case 5 从头完成，前五板原生覆铜读回均与独立解析一致。Case 4 线长增加 10.713 mm，Case 5 独立 LVS 开路由 1 增至 2。随后环境在 Case 10 求解期间中断，活动基线保持原轮次。[覆铜精度 PR #15](https://github.com/Igzela/cloud-pcb-studio/pull/15) · [原生格式 PR #17](https://github.com/Igzela/cloud-pcb-studio/pull/17) · [续跑 PR #19](https://github.com/Igzela/cloud-pcb-studio/pull/19) · [完整研发交接](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-verification-integrity/docs/research-status.zh-CN.md)
 
-原生 Gerber 对照确认旧导出遗漏内层铜盘。修复后，Case 1、2 重导的铜盘逐层匹配原生 KiCad，镀通和非镀通钻孔哈希不变。下一步用独立检查器查验实际制造文件并复查新增铜盘的净空。综合覆铜轮次使用旧导出，Gerber 修复需单独跑七板。[逐层铜盘导出 PR #21](https://github.com/Igzela/cloud-pcb-studio/pull/21)
+七块活动基线板的旧 Gerber 共遗漏 1,532 个内层铜盘，修复重导后逐层匹配原生 KiCad 的 5,584 项铜盘位置和形状。独立检查器已通过 22 项测试。实板删除一个铜盘时准确检出一项缺失。下一轮接入独立检查并用修复版重新求解全部七板。[逐层铜盘导出 PR #21](https://github.com/Igzela/cloud-pcb-studio/pull/21) · [独立检查器 PR #22](https://github.com/Igzela/cloud-pcb-studio/pull/22)
 
-旧版 Board 1 的内层反焊盘按实际焊盘形状和钻孔重建后，两层各 30 项独立净空检查通过。原生 DRC 消除全部 10 项相关错误，包括 3.3 V 方形焊盘与地铜的实际重叠。用项目网类复跑后铜间距错误和未连接均为 0。剩余的连接器庭院重叠实测 0.0726 mm²，两个连接器的实际装配间隙仍需确切料号及图纸。[旧版内层覆铜 PR #18](https://github.com/Igzela/cloud-pcb-studio/pull/18) · [旧版反焊盘修复 PR #20](https://github.com/Igzela/cloud-pcb-studio/pull/20)
+旧版 Board 1 的内层反焊盘按实际焊盘形状和钻孔重建后，两层各 30 项独立净空检查通过。原生 DRC 消除全部 10 项相关错误，包括 3.3 V 方形焊盘与地铜的实际重叠。用项目网类复跑后铜间距错误和未连接均为 0。剩余的连接器庭院重叠实测 0.0726 mm²，实际装配间隙仍需确切料号及图纸。22 条孤铜警告已复现为共边分片导致的原生误报，保存格式修复仍需保留真孤岛对照。[旧版内层覆铜 PR #18](https://github.com/Igzela/cloud-pcb-studio/pull/18) · [旧版反焊盘修复 PR #20](https://github.com/Igzela/cloud-pcb-studio/pull/20)
 
 Case 1–5、10–11 用于回归。Case 6–9、12–13 和新留出样本保持密封，由独立保管者依照盲测协议冻结、验证和解封。已公布的历史对照只供结果审阅。新泛化结果来自独立密封实验。[回归工作约定](../AGENTS.md) · [独立盲测流程](holdout-cohorts.zh-CN.md)
 
