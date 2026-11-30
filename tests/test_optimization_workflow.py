@@ -288,3 +288,192 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         assert state['active_baseline']['sha256'] == digest(path)
         assert state['history'][0]['previous'] == old_pointer
         assert workflow.verify_manifest(state['active_baseline']) == manifest
+
+
+@pytest.fixture
+def resume_round(tmp_path, monkeypatch):
+    monkeypatch.setattr(workflow, 'ROOT', tmp_path)
+    monkeypatch.setattr(workflow, 'STATE', tmp_path / 'state.json')
+    source = tmp_path / 'source.py'
+    source.write_text('frozen source')
+    spec = tmp_path / 'spec.json'
+    spec.write_text(json.dumps(supply_spec()))
+    suite = tmp_path / 'suite.json'
+    previous = tmp_path / 'old_manifest.json'
+    previous.write_text(json.dumps({'status': 'frozen', 'cases': []}))
+    baseline = {'format': 'optimization_round', 'manifest': previous.name, 'sha256': digest(previous)}
+    selected = {case: digest(spec) for case in ('case1', 'case3')}
+    suite.write_text(json.dumps({'schema_version': 1, 'baseline': baseline, 'cases': [
+        {'id': case, 'split': 'regression', 'spec': spec.name, 'spec_sha256': sha}
+        for case, sha in selected.items()
+    ]}))
+    monkeypatch.setattr(workflow, 'source_snapshot', lambda _: {source.name: digest(source), suite.name: digest(suite)})
+    monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
+        {case: measurement(opens=1, unrouted=1) for case in selected}, {}, {},
+    ))
+    monkeypatch.setattr(workflow, 'report_metrics', lambda *_: measurement())
+    audits = []
+
+    def inspect(out):
+        audits.append(out.name)
+        (out / 'assembly_browser_report.json').write_text('{"passed": true, "new": true}')
+        return {'passed': True}
+
+    monkeypatch.setattr(workflow, 'inspect_browser', inspect)
+    commands = []
+
+    def run_child(argv, log, _timeout):
+        commands.append((argv[2], log.parent.name))
+        log.write_text('1 passed in 0.01s')
+        if argv[2] != 'pytest':
+            (log.parent / 'blind_run_report.json').write_text(json.dumps(report()))
+            (log.parent / 'routed.kicad_pcb').write_text('fresh board')
+        return 0
+
+    monkeypatch.setattr(workflow, 'sourced_process', run_child)
+    donor = tmp_path / 'artifacts/optimization/runs/interrupted'
+    inputs = donor / 'inputs'
+    inputs.mkdir(parents=True)
+    saved_input = inputs / 'case1.json'
+    saved_input.write_bytes(spec.read_bytes())
+    complete = donor / 'case1'
+    complete.mkdir()
+    files = {
+        'blind_run_report.json': json.dumps(report()), 'routed.kicad_pcb': 'checked donor board',
+        'solver.log': 'donor solver log', 'assembly.html': '<html></html>',
+        'assembly_browser_report.json': '{"passed": true}', 'metrics.json': '{}',
+        'nested/router.log': 'nested provenance',
+    }
+    for name, contents in files.items():
+        path = complete / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents)
+    partial = donor / 'case3'
+    partial.mkdir()
+    (partial / 'routed.kicad_pcb').write_text('uncheckpointed board')
+    archive = donor / 'source.tar.gz'
+    archive.write_bytes(b'frozen example archive')
+    pytest_log = donor / 'pytest.log'
+    pytest_log.write_text('previous tests passed')
+    code = workflow.source_snapshot(suite)
+    experiment = {'code': code, 'variant': 'stable', 'inputs': selected, 'case_timeout_s': 1}
+    manifest = donor / 'manifest.json'
+    manifest.write_text(json.dumps({
+        'schema_version': 1, 'status': 'running', 'baseline': baseline, 'code': code,
+        'variant': 'stable', 'experiment_key': workflow.digest_bytes(experiment),
+        'selected_inputs': selected, 'case_timeout_s': 1, 'source_archive_sha256': digest(archive),
+        'tests': {'passed': True, 'returncode': 0, 'sha256': digest(pytest_log)},
+        'inputs': {str(saved_input.relative_to(tmp_path)): selected['case1']},
+        'cases': [{'id': 'case1', 'status': 'complete', 'spec_sha256': selected['case1'],
+                   'outdir': str(complete.relative_to(tmp_path)),
+                   'artifacts': {str(path.relative_to(tmp_path)): digest(path)
+                                 for path in complete.rglob('*') if path.is_file()}}],
+        **workflow.round_runtime(),
+    }))
+    args = SimpleNamespace(suite=suite, cases='all', label='resumed', hypothesis='same experiment',
+                           case_timeout=1, variant='stable', resume_from=donor)
+    return SimpleNamespace(donor=donor, manifest=manifest, complete=complete, saved_input=saved_input,
+                           source=source, args=args, commands=commands, audits=audits)
+
+
+@pytest.mark.parametrize('status', ['running', 'incomplete'])
+def test_resume_copies_complete_cases_and_reaudits_all(tmp_path, resume_round, status):
+    attempt = resume_round
+    donor_manifest = json.loads(attempt.manifest.read_text())
+    donor_manifest['status'] = status
+    attempt.manifest.write_text(json.dumps(donor_manifest))
+    donor_files = {path: digest(path) for path in attempt.donor.rglob('*') if path.is_file()}
+    assert workflow.run_round(attempt.args) == 0
+    pointer = json.loads((attempt.donor.parent.parent / 'last_run.json').read_text())
+    new = tmp_path / pointer['directory']
+    assert new != attempt.donor and pointer['promoted'] is True
+    assert attempt.commands == [('pytest', new.name), ('cloud_pcb.general_solver.run_blind', 'case3')]
+    assert attempt.audits == ['case1', 'case3']
+    assert (new / 'case1/solver.log').read_text() == 'donor solver log'
+    assert (new / 'case1/nested/router.log').read_text() == 'nested provenance'
+    assert (new / 'case1/routed.kicad_pcb').read_text() == 'checked donor board'
+    assert (new / 'case3/routed.kicad_pcb').read_text() == 'fresh board'
+    assert (new / 'case1/routed.kicad_pcb').stat().st_ino != (attempt.complete / 'routed.kicad_pcb').stat().st_ino
+    result = json.loads((new / 'result.json').read_text())
+    manifest = workflow.verify_manifest(json.loads(workflow.STATE.read_text())['active_baseline'])
+    assert manifest['resumed_from'] == result['resumed_from'] == {
+        'directory': str(attempt.donor.relative_to(tmp_path)), 'manifest_sha256': digest(attempt.manifest),
+    }
+    assert manifest['cases'][0]['reused_from'] == result['case_details']['case1']['reused_from']
+    assert 'reused_from' not in manifest['cases'][1]
+    assert {path: digest(path) for path in attempt.donor.rglob('*') if path.is_file()} == donor_files
+
+
+def test_resume_rechecks_artifact_bytes_after_pytest(tmp_path, monkeypatch, resume_round):
+    attempt = resume_round
+    run_child = workflow.sourced_process
+
+    def mutate_checkpoint_after_tests(argv, log, timeout):
+        rc = run_child(argv, log, timeout)
+        if argv[2] == 'pytest':
+            (attempt.complete / 'routed.kicad_pcb').write_text('changed after donor preflight')
+        return rc
+
+    monkeypatch.setattr(workflow, 'sourced_process', mutate_checkpoint_after_tests)
+    assert workflow.run_round(attempt.args) == 1
+    pointer = json.loads((attempt.donor.parent.parent / 'last_run.json').read_text())
+    new_directory = tmp_path / pointer['directory']
+    result = json.loads((new_directory / 'result.json').read_text())
+    assert not pointer['promoted'] and result['status'] == 'incomplete'
+    assert 'resume donor case artifact hash changed' in result['failures'][0]['error']
+    assert attempt.audits == ['case3']
+
+
+def test_browser_recheck_requires_fresh_evidence(tmp_path, monkeypatch):
+    (tmp_path / 'assembly_browser_report.json').write_text('{"passed": true}')
+    (tmp_path / 'assembly_oblique.png').write_text('stale screenshot')
+    monkeypatch.setattr(workflow, 'sourced_process', lambda *_: 0)
+    assert workflow.inspect_browser(tmp_path)['passed'] is False
+    assert not (tmp_path / 'assembly_oblique.png').exists()
+
+
+@pytest.mark.parametrize(('drift', 'error'), [
+    ('source', 'resume donor experiment does not match'),
+    ('settings', 'resume donor experiment does not match'),
+    ('input', 'copied blind input hash changed'),
+    ('artifact', 'resume donor case artifact hash changed'),
+    ('extra', 'resume donor case artifact file set changed'),
+    ('link', 'resume case contains a linked artifact'),
+    ('baseline', 'resume donor baseline does not match'),
+    ('runtime', 'resume donor runtime does not match'),
+    ('invalidated', 'resume donor must be running or incomplete'),
+    ('complete', 'resume donor must be running or incomplete'),
+    ('wrong_path', 'resume donor must be a direct run directory'),
+])
+def test_resume_rejects_incompatible_donor_before_work(resume_round, drift, error):
+    attempt = resume_round
+    if drift == 'source':
+        attempt.source.write_text('changed source')
+    elif drift == 'settings':
+        attempt.args.case_timeout += 1
+    elif drift == 'input':
+        attempt.saved_input.write_text('changed copied input')
+    elif drift == 'artifact':
+        (attempt.complete / 'routed.kicad_pcb').write_text('changed board')
+    elif drift == 'extra':
+        (attempt.complete / 'extra').touch()
+    elif drift == 'link':
+        path = attempt.complete / 'routed.kicad_pcb'
+        path.unlink()
+        path.symlink_to(attempt.source)
+    elif drift == 'wrong_path':
+        attempt.args.resume_from = attempt.complete
+    else:
+        manifest = json.loads(attempt.manifest.read_text())
+        if drift == 'baseline':
+            manifest['baseline']['sha256'] = 'different'
+        elif drift == 'runtime':
+            manifest['python_packages_sha256'] = 'different'
+        else:
+            manifest['status'] = drift
+        attempt.manifest.write_text(json.dumps(manifest))
+
+    with pytest.raises(ValueError, match=error):
+        workflow.run_round(attempt.args)
+    assert list(attempt.donor.parent.iterdir()) == [attempt.donor]
+    assert not attempt.commands
