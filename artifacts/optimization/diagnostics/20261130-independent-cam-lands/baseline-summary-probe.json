@@ -1,0 +1,372 @@
+{
+  "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+  "manifest_sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418",
+  "cases": {
+    "case1": {
+      "board": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case1/routed.kicad_pcb",
+      "board_sha256": "35b0a778be5799106f383b49df64685c3b7a4ad8e1584d565dd7b2cdcd74bbd2",
+      "layers": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case1/gerbers/F_Cu.gbr",
+          "sha256": "9eeb8511607504bdfc4cc7dbe93978da369f80b3e37a4e015a945074eed82074",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing": {},
+          "unexpected": 0
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case1/gerbers/In1_Cu.gbr",
+          "sha256": "857e60bc65e0b1fcabfdfbb708a152db4b173546101fb07d950a22cffbf27a07",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing": {
+            "pth": 29,
+            "via": 35
+          },
+          "unexpected": 0
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case1/gerbers/In2_Cu.gbr",
+          "sha256": "7016cda6387abc18b479634974cb0fe2ed120eda4b6ccf850cf66f92ca5aa06d",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing": {
+            "pth": 29,
+            "via": 35
+          },
+          "unexpected": 0
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case1/gerbers/B_Cu.gbr",
+          "sha256": "d753d0e6b326049ecee426384d85f128e2ffd9a24c77ead3bb37e67bca50ab5e",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case2": {
+      "board": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case2/routed.kicad_pcb",
+      "board_sha256": "212b07c54088375faa9927d3f6f4d284ee06f65021ac523fd8e77cff7f4d1ee6",
+      "layers": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case2/gerbers/F_Cu.gbr",
+          "sha256": "2968dc973ade759c91e0dc1824e906c974b457c85b743e8483d9c819ed71e9f1",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing": {},
+          "unexpected": 0
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case2/gerbers/In1_Cu.gbr",
+          "sha256": "474b342efcce88758a6b0bf3aaff4f2dac0828a6514a9407a909d7a42ad64e99",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing": {
+            "pth": 19,
+            "via": 53
+          },
+          "unexpected": 0
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case2/gerbers/In2_Cu.gbr",
+          "sha256": "547ca7eb48bb80345be6c045bc5c35d8280020e82492af278a65e228f25a344d",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing": {
+            "pth": 19,
+            "via": 53
+          },
+          "unexpected": 0
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case2/gerbers/B_Cu.gbr",
+          "sha256": "eb6946d2a11701696208c5036d11545bbd63e06258168f6bb2a01f86985e8ce9",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case3": {
+      "board": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case3/routed.kicad_pcb",
+      "board_sha256": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+      "layers": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case3/gerbers/F_Cu.gbr",
+          "sha256": "2d7daa9b68bee9161e1c7aaa5a8a609c3ea17e97bd38169b01504862b282d5dd",
+          "expected": {
+            "pth": 28,
+            "via": 155
+          },
+          "missing": {},
+          "unexpected": 0
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case3/gerbers/In1_Cu.gbr",
+          "sha256": "e0a4445f1e76a29cb77ba8f7a78b00ec5b614ac4de95c34104f4bb0925ef5446",
+          "expected": {
+            "pth": 28,
+            "via": 155
+          },
+          "missing": {
+            "pth": 26,
+            "via": 81
+          },
+          "unexpected": 0
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case3/gerbers/In2_Cu.gbr",
+          "sha256": "1fac57b8e88b509d058fdab93dfc3084cbf929ce9d01820b2ad1faa04061d849",
+          "expected": {
+            "pth": 28,
+            "via": 155
+          },
+          "missing": {
+            "pth": 26,
+            "via": 81
+          },
+          "unexpected": 0
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case3/gerbers/B_Cu.gbr",
+          "sha256": "fa7f596fb474ebcbfec945f6ff675fe07650d25198accc9618ae256c020d1ebe",
+          "expected": {
+            "pth": 28,
+            "via": 155
+          },
+          "missing": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case4": {
+      "board": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/routed.kicad_pcb",
+      "board_sha256": "44b5ecd296be056606c4ba7fefe4be4dffa2e84cae3bde4f9d928af2ccc301e8",
+      "layers": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers/F_Cu.gbr",
+          "sha256": "60a427eab94ea10c190aee6a41b6aeb6eec11ce890e0c26d5e38ec5a013306ad",
+          "expected": {
+            "pth": 122,
+            "via": 302
+          },
+          "missing": {},
+          "unexpected": 0
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers/In1_Cu.gbr",
+          "sha256": "067babac40072d38c82bde9def6dd43f6dd5ff1129d2ef74dec7a0d0d59337a6",
+          "expected": {
+            "pth": 122,
+            "via": 302
+          },
+          "missing": {
+            "pth": 95,
+            "via": 118
+          },
+          "unexpected": 0
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers/In2_Cu.gbr",
+          "sha256": "0f85a70dacf5dbd03a69c71e075f734574a0caf10537f9a41b9c3012353061fa",
+          "expected": {
+            "pth": 122,
+            "via": 302
+          },
+          "missing": {
+            "pth": 95,
+            "via": 118
+          },
+          "unexpected": 0
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers/B_Cu.gbr",
+          "sha256": "ee79355bd25835be443b6c5d89ec6319432d725656602609d6a3c5e3fc698e58",
+          "expected": {
+            "pth": 122,
+            "via": 302
+          },
+          "missing": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case5": {
+      "board": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/routed.kicad_pcb",
+      "board_sha256": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+      "layers": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/gerbers/F_Cu.gbr",
+          "sha256": "eafbfaf209b7ac763d84002c63c305d8f320d6a10e489c96a52a5a5cb6bcce23",
+          "expected": {
+            "pth": 23,
+            "via": 114
+          },
+          "missing": {},
+          "unexpected": 0
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/gerbers/In1_Cu.gbr",
+          "sha256": "3038aa5e8d30b01a362d66634e2e3dfa5b73a40bc75587374d8d2281a2a71c50",
+          "expected": {
+            "pth": 23,
+            "via": 114
+          },
+          "missing": {
+            "pth": 18,
+            "via": 80
+          },
+          "unexpected": 0
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/gerbers/In2_Cu.gbr",
+          "sha256": "ecb648d6ae2632766e7b2ea96b92bc74822b7f79bcd8305a90e2a91f2d8caeb1",
+          "expected": {
+            "pth": 23,
+            "via": 114
+          },
+          "missing": {
+            "pth": 18,
+            "via": 80
+          },
+          "unexpected": 0
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/gerbers/B_Cu.gbr",
+          "sha256": "2d6f0c68171e2a605a0c925ab955587748ba0be7cee1630dfdeedeafe5d07930",
+          "expected": {
+            "pth": 23,
+            "via": 114
+          },
+          "missing": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case10": {
+      "board": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case10/routed.kicad_pcb",
+      "board_sha256": "687acf8fbb8d0dd313c1e500b675e00f7dbacfc6df0ffc50a563c1c53c2250c8",
+      "layers": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case10/gerbers/F_Cu.gbr",
+          "sha256": "6684498824f5f60e6d07e2b32acadc33e9a12c8b09b9557ab02b2a51fabaabfa",
+          "expected": {
+            "pth": 55,
+            "via": 120
+          },
+          "missing": {},
+          "unexpected": 0
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case10/gerbers/In1_Cu.gbr",
+          "sha256": "150d5e1635c69c9134278c7106ac8590fda25ae88bd89572897bbd9f19ba5ca1",
+          "expected": {
+            "pth": 55,
+            "via": 120
+          },
+          "missing": {
+            "pth": 29,
+            "via": 79
+          },
+          "unexpected": 0
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case10/gerbers/In2_Cu.gbr",
+          "sha256": "3aef32567438021cd4126cfd6765f05631b2003f2cb680577f28f4ed6f3006a7",
+          "expected": {
+            "pth": 55,
+            "via": 120
+          },
+          "missing": {
+            "pth": 29,
+            "via": 79
+          },
+          "unexpected": 0
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case10/gerbers/B_Cu.gbr",
+          "sha256": "f1718c5df38b10e99f9503585d06c8d708dbe5ebd83ee53107aa87f619dbcc52",
+          "expected": {
+            "pth": 55,
+            "via": 120
+          },
+          "missing": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case11": {
+      "board": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case11/routed.kicad_pcb",
+      "board_sha256": "3060bcabf6bd3cc770f3611bec2ef7c973ab5b766fd7e812927ffe056ae47861",
+      "layers": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case11/gerbers/F_Cu.gbr",
+          "sha256": "5b01ee26b63af5ce8a76cea9ba2af6dc4bb0702bdaf2d2496a47c490a4efb3e9",
+          "expected": {
+            "pth": 53,
+            "via": 132
+          },
+          "missing": {},
+          "unexpected": 0
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case11/gerbers/In1_Cu.gbr",
+          "sha256": "b351593e50000b19e271fc44cd1ad4079a56525d0bd5a0df88a218af64fa5658",
+          "expected": {
+            "pth": 53,
+            "via": 132
+          },
+          "missing": {
+            "pth": 26,
+            "via": 78
+          },
+          "unexpected": 0
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case11/gerbers/In2_Cu.gbr",
+          "sha256": "9f9cda8e94c9f67a7269befa695a0c447255f8d037dc5819714a0a73a6bed5b8",
+          "expected": {
+            "pth": 53,
+            "via": 132
+          },
+          "missing": {
+            "pth": 26,
+            "via": 78
+          },
+          "unexpected": 0
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case11/gerbers/B_Cu.gbr",
+          "sha256": "7300b27dfde918ce65a74933bc814733872c7f81b5a33cfbc9b509e07fe8a11d",
+          "expected": {
+            "pth": 53,
+            "via": 132
+          },
+          "missing": {},
+          "unexpected": 0
+        }
+      }
+    }
+  },
+  "source": "Independent KiCad and Gerber primitive probe",
+  "inner_layer_instances_missing": 1532
+}

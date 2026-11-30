@@ -1,0 +1,178 @@
+"""Exercise plated-land verification from separately authored PCB and CAM files."""
+
+import math
+
+import pytest
+from gerbonara.apertures import CircleAperture, ObroundAperture, RectangleAperture
+from gerbonara.graphic_objects import Flash, Line, Region
+from gerbonara.rs274x import GerberFile
+from gerbonara.utils import MM
+from kiutils.board import Board
+from kiutils.footprint import DrillDefinition, Footprint, Pad
+from kiutils.items.brditems import LayerToken, Via
+from kiutils.items.common import Position
+from shapely.geometry import Point, box
+
+from cloud_pcb.verify_gate.fabrication_lands import audit_fabrication_lands
+from cloud_pcb.verify_gate.gerber_drc import _gerber_layer_union
+
+
+def _write_layer(path, objects):
+    original = GerberFile(objects=objects).write_to_bytes().decode()
+    cleaned = [line + "*" if line == "G75" else line.replace("**", "*")
+               for line in original.splitlines()]
+    path.write_text("\n".join(cleaned) + "\n")
+
+
+@pytest.fixture
+def board_and_artwork(tmp_path):
+    board = Board.create_new()
+    board.layers[1:1] = [LayerToken(ordinal=1, name="In1.Cu", type="signal"),
+                         LayerToken(ordinal=2, name="In2.Cu", type="signal")]
+    fp = Footprint(entryName="land-control", layer="F.Cu",
+                   position=Position(X=5, Y=5, angle=90), properties={"Reference": "U1"})
+    for number, x, shape, width, height, angle, layers in [
+        ("1", 0, "circle", 1.1, 1.1, 0, ["*.Cu", "*.Mask"]),
+        ("2", 2, "oval", 1.6, 1.0, 90, ["F&B.Cu", "*.Mask"]),
+        ("3", 4, "rect", 1.2, 1, 0, ["F.Cu", "In2.Cu", "B.Cu", "*.Mask"]),
+        ("4", 6, "rect", 1.5, 0.8, 45, ["*.Cu", "*.Mask"]),
+    ]:
+        fp.pads.append(Pad(number=number, type="thru_hole", shape=shape,
+                           position=Position(X=x, Y=0, angle=angle),
+                           size=Position(X=width, Y=height), layers=layers,
+                           drill=DrillDefinition(diameter=.4)))
+    fp.pads.append(Pad(number="", type="np_thru_hole", shape="circle", size=Position(X=2, Y=2),
+                       position=Position(X=1, Y=2), layers=["*.Cu", "*.Mask"],
+                       drill=DrillDefinition(diameter=2)))
+    board.footprints.append(fp)
+    board.traceItems.append(Via(position=Position(X=10, Y=8), size=.6, drill=.3, layers=["F.Cu", "B.Cu"]))
+    pcb = tmp_path / "control.kicad_pcb"
+    board.to_file(str(pcb))
+    gerbers = tmp_path / "gerbers"
+    gerbers.mkdir()
+
+    pth1 = Flash(5, 15, CircleAperture(1.1, unit=MM), unit=MM)
+    pth2 = Flash(5, 17, ObroundAperture(1.0, 1.6, unit=MM), unit=MM)
+    pth3 = Flash(5, 19, RectangleAperture(1.2, 1, unit=MM), unit=MM)
+    pth4_outline = [(5 + (x-y) / math.sqrt(2), 21 + (x+y) / math.sqrt(2))
+                    for x, y in ((-.75, -.4), (.75, -.4), (.75, .4), (-.75, .4))]
+    pth4 = Region(pth4_outline, unit=MM)
+    via = Flash(10, 12, CircleAperture(.6, unit=MM), unit=MM)
+    geometry = {"F_Cu": [pth1, pth2, pth3, pth4, via], "In1_Cu": [pth1, pth4, via],
+                "In2_Cu": [pth1, pth3, pth4, via], "B_Cu": [pth1, pth2, pth3, pth4, via]}
+    for layer, objects in geometry.items():
+        _write_layer(gerbers / (layer + ".gbr"), objects)
+    return pcb, gerbers, geometry
+
+
+def test_saved_layer_mask_and_via_positive(board_and_artwork):
+    pcb, gerbers, _ = board_and_artwork
+    report = audit_fabrication_lands(pcb, gerbers, y_flip_mm=20)
+    assert report["status"] == "PASS" and report["passed"]
+    assert {name: layer["matched_count"] for name, layer in report["layers"].items()} == {
+        "F.Cu": 5, "In1.Cu": 3, "In2.Cu": 4, "B.Cu": 5,
+    }
+    assert len(report["sha256"]) == 5 and not report["issues"]
+
+
+@pytest.mark.parametrize(("replacement", "expected_reason"), [
+    ("omit", "missing_land"), ("wide_trace", "missing_land"), ("plane", "missing_land"),
+    ("undersize", "missing_land"), ("shift", "missing_land"), ("duplicate", "ambiguous_land"),
+    ("clear", "cleared_land"), ("extra_on_forbidden_layer", "unexpected_land"),
+])
+def test_internal_land_false_pass_controls(board_and_artwork, replacement, expected_reason):
+    pcb, gerbers, geometry = board_and_artwork
+    *others, via = geometry["In1_Cu"]
+    clear = Region.from_rectangle(9.9, 11.5, .2, 1, unit=MM)
+    clear.polarity_dark = False
+    injected = {
+        "omit": [],
+        "wide_trace": [Line(8, 12, 12, 12, CircleAperture(1, unit=MM), unit=MM)],
+        "plane": [Region.from_rectangle(9, 11, 2, 2, unit=MM)],
+        "undersize": [Flash(10, 12, CircleAperture(.59, unit=MM), unit=MM)],
+        "shift": [Flash(10.001, 12, CircleAperture(.6, unit=MM), unit=MM)],
+        "duplicate": [via, via],
+        "clear": [via, clear],
+        "extra_on_forbidden_layer": [via, geometry["F_Cu"][1]],
+    }[replacement]
+    layer_path = gerbers / "In1_Cu.gbr"
+    _write_layer(layer_path, [*others, *injected])
+    if replacement in ("wide_trace", "plane"):
+        copper, _, _ = _gerber_layer_union(layer_path)
+        assert copper.covers(Point(10, 12).buffer(.3))
+    report = audit_fabrication_lands(pcb, gerbers, y_flip_mm=20)
+    assert report["status"] == "FAIL" and not report["passed"] and not report["issues"]
+    finding, = report["layers"]["In1.Cu"]["findings"]
+    assert finding["reason"] == expected_reason
+    if replacement == "extra_on_forbidden_layer":
+        assert finding["source"]["pad"] == "2"
+    else:
+        assert finding["source"]["board_xy_mm"] == [10, 8]
+    if replacement == "clear":
+        assert finding["overwritten_object_indices"]
+
+
+@pytest.mark.parametrize("clear_position", ["away", "before"])
+def test_unrelated_or_later_restored_clear_does_not_mask_good_land(board_and_artwork, clear_position):
+    pcb, gerbers, geometry = board_and_artwork
+    *others, via = geometry["In1_Cu"]
+    x = 9.95 if clear_position == "before" else 15
+    clear = Region.from_rectangle(x, 11.5, .1, 1, unit=MM)
+    clear.polarity_dark = False
+    objects = [*others, via, clear]
+    if clear_position == "before":
+        objects.append(via)
+    _write_layer(gerbers / "In1_Cu.gbr", objects)
+    assert audit_fabrication_lands(pcb, gerbers, y_flip_mm=20)["passed"]
+
+
+@pytest.mark.parametrize("unsupported", ["missing_gerber", "transform", "unknown_aperture",
+                                         "pad_strip", "via_span", "padstack", "chamfer", "custom_geometry",
+                                         "malformed_board", "nonfinite_datum"])
+def test_unsupported_or_unreadable_evidence_is_unknown(board_and_artwork, unsupported):
+    pcb, gerbers, _ = board_and_artwork
+    datum = 20
+    path = gerbers / "In1_Cu.gbr"
+    if unsupported == "missing_gerber":
+        path.unlink()
+    elif unsupported == "transform":
+        path.write_text(path.read_text().replace("%IPPOS*%", "%IPPOS*%\n%MIA1B0*%"))
+    elif unsupported == "unknown_aperture":
+        path.write_text(path.read_text().replace("D10*\n", "D99*\n"))
+    elif unsupported in ("pad_strip", "via_span", "padstack", "chamfer", "custom_geometry"):
+        board = Board.from_file(str(pcb))
+        if unsupported == "pad_strip":
+            board.footprints[0].pads[0].removeUnusedLayers = True
+        elif unsupported == "via_span":
+            board.traceItems[0].layers = ["F.Cu", "In1.Cu"]
+        elif unsupported == "chamfer":
+            board.footprints[0].pads[0].chamfer = ["top_left"]
+            board.footprints[0].pads[0].chamferRatio = 0.1
+        elif unsupported == "custom_geometry":
+            board.footprints[0].pads[0].shape = "custom"
+        board.to_file(str(pcb))
+        if unsupported == "padstack":
+            pcb.write_text(pcb.read_text().replace("(pad \"1\" thru_hole circle ", "(pad \"1\" thru_hole circle (padstack (mode custom)) "))
+    elif unsupported == "malformed_board":
+        pcb.write_text(pcb.read_text()[:-20])
+    elif unsupported == "nonfinite_datum":
+        datum = float("nan")
+    report = audit_fabrication_lands(pcb, gerbers, y_flip_mm=datum)
+    assert report["status"] == "UNKNOWN" and not report["passed"] and report["issues"]
+
+
+def test_default_roundrect_uses_local_dark_region(board_and_artwork):
+    pcb, gerbers, geometry = board_and_artwork
+    board = Board.from_file(str(pcb))
+    fp = Footprint(entryName="roundrect-control", layer="F.Cu",
+                   position=Position(X=15, Y=4), properties={"Reference": "U2"})
+    fp.pads.append(Pad(number="1", type="thru_hole", shape="roundrect",
+                       size=Position(X=1.6, Y=1.2), layers=["*.Cu", "*.Mask"],
+                       drill=DrillDefinition(diameter=.5)))
+    board.footprints.append(fp)
+    board.to_file(str(pcb))
+
+    region = Region(list(box(14.5, 15.7, 15.5, 16.3).buffer(.3).exterior.coords), unit=MM)
+    for layer, objects in geometry.items():
+        _write_layer(gerbers / (layer + ".gbr"), [*objects, region])
+    assert audit_fabrication_lands(pcb, gerbers, y_flip_mm=20)["passed"]
