@@ -1,0 +1,1152 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T01:43:57+0000",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "board.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint J_RF",
+                    "pos": {
+                        "x": 49.5,
+                        "y": 17.0
+                    },
+                    "uuid": "df6dc9e9-6012-4441-ada2-667f79bb535c"
+                },
+                {
+                    "description": "Footprint J_ACT",
+                    "pos": {
+                        "x": 52.5,
+                        "y": 25.5
+                    },
+                    "uuid": "efac0050-c350-408e-9107-3f6eee6c3cac"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint D_BUCK",
+                    "pos": {
+                        "x": 26.5,
+                        "y": 14.0
+                    },
+                    "uuid": "055d7f0b-0ed2-4729-8b52-fc712e865740"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_FB1",
+                    "pos": {
+                        "x": 26.5,
+                        "y": 6.5
+                    },
+                    "uuid": "171d486a-f7ae-4081-8c3f-34e958b1f134"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_OUT1",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 9.5
+                    },
+                    "uuid": "17c59cf7-266c-418a-a394-0f7eb2746c67"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint D_LED",
+                    "pos": {
+                        "x": 46.0,
+                        "y": 24.5
+                    },
+                    "uuid": "190e42b8-33ad-4216-8422-cd0f20d0be26"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 3.5,
+                        "y": 37.0
+                    },
+                    "uuid": "1d9cc628-5308-46b4-82cd-7d4545c3361a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint L_BUCK",
+                    "pos": {
+                        "x": 28.5,
+                        "y": 10.0
+                    },
+                    "uuid": "2264bf2e-021d-4fd6-8824-48d5f2c9264b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 37.0
+                    },
+                    "uuid": "28222fcd-0ff7-4e96-b22d-83976393ccc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_ANA1",
+                    "pos": {
+                        "x": 45.2,
+                        "y": 8.8
+                    },
+                    "uuid": "2a1efa2d-0ef7-4f7f-8688-2655cb46e12c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint U_LDO",
+                    "pos": {
+                        "x": 42.2,
+                        "y": 9.5
+                    },
+                    "uuid": "2a91878c-be39-436d-9e6a-82be93ec0dbf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_ADC1",
+                    "pos": {
+                        "x": 37.5,
+                        "y": 27.0
+                    },
+                    "uuid": "30b106a4-a36a-4d2d-8f3c-1618a4fcff1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_ANA2",
+                    "pos": {
+                        "x": 45.2,
+                        "y": 11.8
+                    },
+                    "uuid": "30ba7322-62d4-4ce3-874f-0cfed161bc95"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_TVS_PWR",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 16.0
+                    },
+                    "uuid": "32998c87-f36a-4af5-9c7c-f9862a9f285e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_NRST",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 15.2
+                    },
+                    "uuid": "4e111c57-82f7-4da0-af3f-baee4d0d20f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_EN",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 14.8
+                    },
+                    "uuid": "575899ae-a703-40f0-b622-46388ef5c2ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_MCU_ANA",
+                    "pos": {
+                        "x": 31.0,
+                        "y": 25.0
+                    },
+                    "uuid": "6b8d1504-2ef2-4bd2-baf6-5196c0ebe531"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint J_USB",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 20.0
+                    },
+                    "uuid": "6bb12ab6-27dc-4d66-a79e-5f12e49f1cee"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 3.0
+                    },
+                    "uuid": "6db81fe7-fc5a-4abc-a44f-cfad974cf05f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint D_TVS",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 20.0
+                    },
+                    "uuid": "79b485b0-215a-4b2f-802d-64d6d860f643"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_LED",
+                    "pos": {
+                        "x": 42.5,
+                        "y": 24.5
+                    },
+                    "uuid": "8ce913be-0291-426f-97e3-49ba4db839ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_BST",
+                    "pos": {
+                        "x": 23.0,
+                        "y": 7.0
+                    },
+                    "uuid": "9a9db55b-0895-4127-bb48-131f6d54ad09"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_IN2",
+                    "pos": {
+                        "x": 18.8,
+                        "y": 11.5
+                    },
+                    "uuid": "9cf79e11-8610-46bc-9307-998833826b57"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 3.5,
+                        "y": 3.0
+                    },
+                    "uuid": "9f9b6808-78aa-472f-a8c2-7f5e94ae38ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_MCU2",
+                    "pos": {
+                        "x": 36.5,
+                        "y": 15.8
+                    },
+                    "uuid": "aedf00d6-4af7-4b95-81e6-1e0db4d0b1f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_IN1",
+                    "pos": {
+                        "x": 15.5,
+                        "y": 11.5
+                    },
+                    "uuid": "b106b0d9-edc6-462a-96ea-763ad73aee55"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_FB2",
+                    "pos": {
+                        "x": 26.5,
+                        "y": 4.2
+                    },
+                    "uuid": "b66b3ca5-7fdf-4d0b-84ff-2bd6cb63c878"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_OUT2",
+                    "pos": {
+                        "x": 36.2,
+                        "y": 9.5
+                    },
+                    "uuid": "b8cb1ab3-0ef6-427b-96d2-58f9cda87dc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_LDO_IN",
+                    "pos": {
+                        "x": 39.2,
+                        "y": 9.5
+                    },
+                    "uuid": "d87404c6-b3ec-4002-bce2-95f3e6ae3878"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_CC2",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 26.0
+                    },
+                    "uuid": "d8d5851e-2d00-44a8-b9e1-71a5757e70e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_ADC2",
+                    "pos": {
+                        "x": 37.5,
+                        "y": 30.0
+                    },
+                    "uuid": "d9f65f9a-4e0e-47f7-9840-3db50e30a5a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint C_MCU1",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 15.5
+                    },
+                    "uuid": "dbbc65a7-394e-4d32-bdaa-48e3f96782c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint J_RF",
+                    "pos": {
+                        "x": 49.5,
+                        "y": 17.0
+                    },
+                    "uuid": "df6dc9e9-6012-4441-ada2-667f79bb535c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint U_BUCK",
+                    "pos": {
+                        "x": 23.0,
+                        "y": 11.0
+                    },
+                    "uuid": "e7aa15ea-3ce7-483f-b5e5-e0ca45335952"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint R_CC1",
+                    "pos": {
+                        "x": 7.5,
+                        "y": 9.0
+                    },
+                    "uuid": "e97218be-0455-44da-a601-8f416bc032b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint J_ACT",
+                    "pos": {
+                        "x": 52.5,
+                        "y": 25.5
+                    },
+                    "uuid": "efac0050-c350-408e-9107-3f6eee6c3cac"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+            "items": [
+                {
+                    "description": "Footprint U_MCU",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 20.0
+                    },
+                    "uuid": "f6f49bbd-ee57-4ef5-a1af-38f86b5dcdb9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of D_BUCK",
+                    "pos": {
+                        "x": 26.5,
+                        "y": 12.45
+                    },
+                    "uuid": "7a9ffc1b-7373-4405-ab25-a82ddb3f8953"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_FB1",
+                    "pos": {
+                        "x": 26.5,
+                        "y": 5.28
+                    },
+                    "uuid": "7494d196-3d21-4104-b4f8-04535cd998d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_OUT1",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 7.025
+                    },
+                    "uuid": "d7a27d24-980d-4b61-b205-ac98d1ee36f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of D_LED",
+                    "pos": {
+                        "x": 46.0,
+                        "y": 23.15
+                    },
+                    "uuid": "66568d78-2fca-4951-9996-a2e0825bcc49"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of H2",
+                    "pos": {
+                        "x": 3.5,
+                        "y": 35.0
+                    },
+                    "uuid": "02894080-592f-4870-893d-c16802f6aee8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of L_BUCK",
+                    "pos": {
+                        "x": 28.5,
+                        "y": 8.4
+                    },
+                    "uuid": "76739184-6823-4a6c-8c85-930d59862286"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of H4",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 35.0
+                    },
+                    "uuid": "c2d4e631-dcb5-4d70-a368-59d2bd8c2ee7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_ANA1",
+                    "pos": {
+                        "x": 45.2,
+                        "y": 7.07
+                    },
+                    "uuid": "f441c74d-10a7-481e-a5f1-d48c76f5abca"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_LDO",
+                    "pos": {
+                        "x": 42.2,
+                        "y": 7.2
+                    },
+                    "uuid": "1fe8fe5b-5153-42df-ae16-2214dff4d51b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_ADC1",
+                    "pos": {
+                        "x": 37.5,
+                        "y": 25.78
+                    },
+                    "uuid": "8b95d336-dd64-40ff-8a31-adbc496e5ea6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_ANA2",
+                    "pos": {
+                        "x": 45.2,
+                        "y": 10.07
+                    },
+                    "uuid": "3c76d07e-5070-497a-9fab-750003be1c29"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_TVS_PWR",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 14.65
+                    },
+                    "uuid": "2e544652-6f9b-456a-90fb-85f070a46296"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_NRST",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 13.98
+                    },
+                    "uuid": "9f29b7c2-c970-4efd-b2df-387a55be60a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_EN",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 13.45
+                    },
+                    "uuid": "d5e20d13-a807-4958-b65f-39a504c68481"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_MCU_ANA",
+                    "pos": {
+                        "x": 31.0,
+                        "y": 23.78
+                    },
+                    "uuid": "c7f18af8-9f39-4e55-89d8-70d015a2ec41"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J_USB",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 14.0
+                    },
+                    "uuid": "2ed6c56c-c614-4db2-8a2a-5c9f9c0fac57"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of H3",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 1.0
+                    },
+                    "uuid": "73f3765b-d3fe-4435-b090-b64cb8c95886"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of D_TVS",
+                    "pos": {
+                        "x": 11.0,
+                        "y": 17.7
+                    },
+                    "uuid": "39b2f087-d76f-427a-898a-ffbe869f4f3e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_LED",
+                    "pos": {
+                        "x": 42.5,
+                        "y": 23.28
+                    },
+                    "uuid": "b1706c93-0c6d-45fc-83a2-f10e7ae094c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_BST",
+                    "pos": {
+                        "x": 23.0,
+                        "y": 5.78
+                    },
+                    "uuid": "641ccea3-8872-4e3d-81fe-af23c56985a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_IN2",
+                    "pos": {
+                        "x": 18.8,
+                        "y": 9.025
+                    },
+                    "uuid": "38d31d7c-6730-4f64-b26d-962e281a1680"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of H1",
+                    "pos": {
+                        "x": 3.5,
+                        "y": 1.0
+                    },
+                    "uuid": "df319f2b-a01d-4c91-af51-2e7359d94e10"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_MCU2",
+                    "pos": {
+                        "x": 36.5,
+                        "y": 14.58
+                    },
+                    "uuid": "1460955d-e205-4160-97d6-5b5361aef71c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_IN1",
+                    "pos": {
+                        "x": 15.5,
+                        "y": 9.025
+                    },
+                    "uuid": "e500bdf1-4a64-4e3b-847c-7b01fb785131"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_FB2",
+                    "pos": {
+                        "x": 26.5,
+                        "y": 2.98
+                    },
+                    "uuid": "48a980a2-cc4a-4cb4-935b-0fe153303e34"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_OUT2",
+                    "pos": {
+                        "x": 36.2,
+                        "y": 7.025
+                    },
+                    "uuid": "3b5255e1-84a7-4a22-a3c4-d7976acaf692"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_LDO_IN",
+                    "pos": {
+                        "x": 39.2,
+                        "y": 7.77
+                    },
+                    "uuid": "d9173907-a9c0-4abc-8a33-87ae456caab8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_CC2",
+                    "pos": {
+                        "x": 10.5,
+                        "y": 24.78
+                    },
+                    "uuid": "90d25dc3-56db-49d3-aeb8-247ba6162a63"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_ADC2",
+                    "pos": {
+                        "x": 37.5,
+                        "y": 28.78
+                    },
+                    "uuid": "1c46d4a2-2eff-4d62-a8e2-dcdcb51f1ee6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C_MCU1",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 14.28
+                    },
+                    "uuid": "85c973c3-acb7-4ed2-8899-42b160308e7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J_RF",
+                    "pos": {
+                        "x": 49.5,
+                        "y": 14.1
+                    },
+                    "uuid": "14d356f9-7340-4f5b-8200-dc82d5439bc8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_BUCK",
+                    "pos": {
+                        "x": 23.0,
+                        "y": 8.7
+                    },
+                    "uuid": "af667cc5-cc75-4417-afd9-1ff1edb1d247"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R_CC1",
+                    "pos": {
+                        "x": 7.5,
+                        "y": 7.78
+                    },
+                    "uuid": "76710261-3fbe-4551-a701-09e017bb8c6f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J_ACT",
+                    "pos": {
+                        "x": 52.5,
+                        "y": 17.08
+                    },
+                    "uuid": "50a2eeb8-f8a7-4218-aad3-a350b81a9498"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U_MCU",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 16.7
+                    },
+                    "uuid": "e4b80549-6d28-4897-ba6f-9788a5d3f089"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C_ANA2",
+                    "pos": {
+                        "x": 45.2,
+                        "y": 10.07
+                    },
+                    "uuid": "3c76d07e-5070-497a-9fab-750003be1c29"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of J_USB",
+                    "pos": {
+                        "x": 4.5,
+                        "y": 14.0
+                    },
+                    "uuid": "2ed6c56c-c614-4db2-8a2a-5c9f9c0fac57"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C_MCU1",
+                    "pos": {
+                        "x": 29.0,
+                        "y": 14.28
+                    },
+                    "uuid": "85c973c3-acb7-4ed2-8899-42b160308e7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Reference field of U_LDO",
+                    "pos": {
+                        "x": 42.2,
+                        "y": 7.2
+                    },
+                    "uuid": "1fe8fe5b-5153-42df-ae16-2214dff4d51b"
+                },
+                {
+                    "description": "Reference field of C_LDO_IN",
+                    "pos": {
+                        "x": 39.2,
+                        "y": 7.77
+                    },
+                    "uuid": "d9173907-a9c0-4abc-8a33-87ae456caab8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        }
+    ]
+}

@@ -1,0 +1,364 @@
+{
+  "kicad_version": "9.0.2",
+  "method": "Read saved Board 1 layer and through-land shapes via pcbnew. Join slices independently in Shapely. Verify shared line boundaries and positive through-land annulus contact. Hold all other native geometry byte-identical between native resave and one-outline native-fracture transform. Run native DRC on both plus three synthetic witnesses.",
+  "native_drc_argv": [
+    "kicad-cli",
+    "pcb",
+    "drc",
+    "--format",
+    "json",
+    "--exit-code-violations",
+    "--output",
+    "native-drc.json",
+    "board.kicad_pcb"
+  ],
+  "original": {
+    "violations": 97,
+    "errors": 1,
+    "warnings": 96,
+    "isolated_copper": 22,
+    "unconnected_items": 0,
+    "marker_groups": [
+      {
+        "count": 11,
+        "description": "Zone [GND] on In1.Cu",
+        "position_mm": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "count": 11,
+        "description": "Zone [GND] on In2.Cu",
+        "position_mm": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "native_drc_sha256": "d2fbd8fc92472dab9ed4784508d72447b4ae5581de7231eb8a1127e9e82f0f7b"
+  },
+  "no_op_native_resave": {
+    "violations": 97,
+    "errors": 1,
+    "warnings": 96,
+    "isolated_copper": 22,
+    "unconnected_items": 0,
+    "marker_groups": [
+      {
+        "count": 11,
+        "description": "Zone [GND] on In1.Cu",
+        "position_mm": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "count": 11,
+        "description": "Zone [GND] on In2.Cu",
+        "position_mm": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  "native_single_outline_after_join_and_fracture": {
+    "violations": 75,
+    "errors": 1,
+    "warnings": 74,
+    "isolated_copper": 0,
+    "unconnected_items": 0
+  },
+  "all_nonfill_kicad_board_text_byte_identical_between_native_controls": true,
+  "all_nonisolation_drc_marker_multisets_identical": true,
+  "layer_measurements": {
+    "In1.Cu": {
+      "saved_outline_count": 19,
+      "saved_explicit_island_flags": [],
+      "directly_anchored_outline_indices_zero_based": [
+        2,
+        3,
+        7,
+        8,
+        9,
+        15,
+        17,
+        18
+      ],
+      "edge_joined_anchored_outline_count": 19,
+      "shared_edge_pairs": 19,
+      "min_shared_boundary_length_mm": 3.5481999999999996,
+      "shapely_joined_components": 1,
+      "shapely_joined_holes": 25,
+      "shapely_joined_area_mm2": 2205.5135328100014,
+      "shapely_xor_after_native_refracture_mm2": 2.325000004718921e-08,
+      "shapely_boundary_hausdorff_after_native_refracture_mm": 4.961389375448633e-07,
+      "native_union_outline_count": 1,
+      "native_union_holes": [
+        25
+      ],
+      "native_union_xor_against_saved_mm2": 0.0,
+      "native_fractured_outline_count": 1,
+      "native_fractured_holes": [
+        0
+      ],
+      "native_fractured_area_mm2": 2205.51353280655,
+      "native_fractured_unfractured_xor_against_saved_mm2": 5.85e-09,
+      "gnd_through_land_annulus_intersections_mm2": {
+        "J_USB.9": {
+          "position_mm": [
+            3.0,
+            14.2
+          ],
+          "area_mm2": 1.1305672621159992
+        },
+        "J_USB.10": {
+          "position_mm": [
+            3.0,
+            25.8
+          ],
+          "area_mm2": 1.1305672621160001
+        },
+        "J_USB.11": {
+          "position_mm": [
+            6.5,
+            14.2
+          ],
+          "area_mm2": 1.130567262115999
+        },
+        "J_USB.12": {
+          "position_mm": [
+            6.5,
+            25.8
+          ],
+          "area_mm2": 1.1305672621160006
+        },
+        "J_ACT.2": {
+          "position_mm": [
+            52.5,
+            21.69
+          ],
+          "area_mm2": 1.4839578034940009
+        },
+        "via@[32.45, 19.45]": {
+          "position_mm": [
+            32.45,
+            19.45
+          ],
+          "area_mm2": 0.16675815707999975
+        },
+        "via@[33.55, 19.45]": {
+          "position_mm": [
+            33.55,
+            19.45
+          ],
+          "area_mm2": 0.16675815707999975
+        },
+        "via@[32.45, 20.55]": {
+          "position_mm": [
+            32.45,
+            20.55
+          ],
+          "area_mm2": 0.16675815707999975
+        },
+        "via@[33.55, 20.55]": {
+          "position_mm": [
+            33.55,
+            20.55
+          ],
+          "area_mm2": 0.16675815707999975
+        },
+        "via@[8.7383, 20.0]": {
+          "position_mm": [
+            8.7383,
+            20.0
+          ],
+          "area_mm2": 0.16675815708000083
+        }
+      }
+    },
+    "In2.Cu": {
+      "saved_outline_count": 19,
+      "saved_explicit_island_flags": [],
+      "directly_anchored_outline_indices_zero_based": [
+        2,
+        3,
+        7,
+        8,
+        9,
+        15,
+        17,
+        18
+      ],
+      "edge_joined_anchored_outline_count": 19,
+      "shared_edge_pairs": 19,
+      "min_shared_boundary_length_mm": 3.5481999999999996,
+      "shapely_joined_components": 1,
+      "shapely_joined_holes": 25,
+      "shapely_joined_area_mm2": 2205.5135328100014,
+      "shapely_xor_after_native_refracture_mm2": 2.325000004718921e-08,
+      "shapely_boundary_hausdorff_after_native_refracture_mm": 4.961389375448633e-07,
+      "native_union_outline_count": 1,
+      "native_union_holes": [
+        25
+      ],
+      "native_union_xor_against_saved_mm2": 0.0,
+      "native_fractured_outline_count": 1,
+      "native_fractured_holes": [
+        0
+      ],
+      "native_fractured_area_mm2": 2205.51353280655,
+      "native_fractured_unfractured_xor_against_saved_mm2": 5.85e-09,
+      "gnd_through_land_annulus_intersections_mm2": {
+        "J_USB.9": {
+          "position_mm": [
+            3.0,
+            14.2
+          ],
+          "area_mm2": 1.1305672621159992
+        },
+        "J_USB.10": {
+          "position_mm": [
+            3.0,
+            25.8
+          ],
+          "area_mm2": 1.1305672621160001
+        },
+        "J_USB.11": {
+          "position_mm": [
+            6.5,
+            14.2
+          ],
+          "area_mm2": 1.130567262115999
+        },
+        "J_USB.12": {
+          "position_mm": [
+            6.5,
+            25.8
+          ],
+          "area_mm2": 1.1305672621160006
+        },
+        "J_ACT.2": {
+          "position_mm": [
+            52.5,
+            21.69
+          ],
+          "area_mm2": 1.4839578034940009
+        },
+        "via@[32.45, 19.45]": {
+          "position_mm": [
+            32.45,
+            19.45
+          ],
+          "area_mm2": 0.16675815707999975
+        },
+        "via@[33.55, 19.45]": {
+          "position_mm": [
+            33.55,
+            19.45
+          ],
+          "area_mm2": 0.16675815707999975
+        },
+        "via@[32.45, 20.55]": {
+          "position_mm": [
+            32.45,
+            20.55
+          ],
+          "area_mm2": 0.16675815707999975
+        },
+        "via@[33.55, 20.55]": {
+          "position_mm": [
+            33.55,
+            20.55
+          ],
+          "area_mm2": 0.16675815707999975
+        },
+        "via@[8.7383, 20.0]": {
+          "position_mm": [
+            8.7383,
+            20.0
+          ],
+          "area_mm2": 0.16675815708000083
+        }
+      }
+    }
+  },
+  "synthetic_geometry": "The unsplit and touching 1\u201319 mm by 1\u20139 mm fill is identical copper with two pads anchored on the left. The positive island control adds a 0.2 mm air gap to the same split near x=10 mm.",
+  "synthetic_native_drc": {
+    "unsplit": {
+      "violations": 1,
+      "errors": 0,
+      "warnings": 1,
+      "isolated_copper": 0,
+      "unconnected_items": 0,
+      "copper_area_mm2": 144,
+      "physical_copper_components": 1,
+      "isolated_marker_geometry": []
+    },
+    "touching": {
+      "violations": 2,
+      "errors": 0,
+      "warnings": 2,
+      "isolated_copper": 1,
+      "unconnected_items": 0,
+      "copper_area_mm2": 144,
+      "physical_copper_components": 1,
+      "isolated_marker_geometry": [
+        {
+          "count": 1,
+          "description": "Zone [GND] on In1.Cu",
+          "position_mm": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "separated": {
+      "violations": 2,
+      "errors": 0,
+      "warnings": 2,
+      "isolated_copper": 1,
+      "unconnected_items": 0,
+      "copper_area_mm2": 142.4,
+      "physical_copper_components": 2,
+      "isolated_marker_geometry": [
+        {
+          "count": 1,
+          "description": "Zone [GND] on In1.Cu",
+          "position_mm": [
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    }
+  },
+  "finding": "The 22 Board 1 warning instances are fill-representation artifacts. Boundary-connected stored fragments form one electrical copper component per layer, each with direct and indirect plated GND access.",
+  "recommendation": "Encode each physically connected region as one native fractured outline, preserving all holes and area. Verify against both touching and truly separated test controls and retain the original warning evidence.",
+  "scratch_evidence_sha256": {
+    "native.py": "d23241d875bd17c85cc3db8b6fc6bfff921462ea55b4e2aabe4358f92de54e9d",
+    "measure.py": "8aa235a229ee6fdc389f7e939cd0a884ada445498cc5dcc9cf35c9a797433f9e",
+    "raw-native.json": "af6fcfafc709caa2188c38ca11a030cf9e45c6f4ee2da2bd3235dc6c304e6130",
+    "input/board.kicad_pcb": "64ba0102b5a2965bbc250bb89d1ddb674d96e475b7d88950c589deb15fd6572a",
+    "input/board.kicad_pro": "dd00bb6e9b8a6a9b99027f91e6d8a9d5f17d29d468dcf663f28dc03eb68f6d1c",
+    "resave/board.kicad_pro": "dd00bb6e9b8a6a9b99027f91e6d8a9d5f17d29d468dcf663f28dc03eb68f6d1c",
+    "joined/board.kicad_pro": "dd00bb6e9b8a6a9b99027f91e6d8a9d5f17d29d468dcf663f28dc03eb68f6d1c",
+    "resave/board.kicad_pcb": "64a475b2c6ba498b61515f42a718f20bda95d726ec63f9bb5f4986e9a244ddca",
+    "resave/native-drc.json": "e33390520f111b6d91c6e5409c800f7e9d306a46f96b54f8be0ef3a60191afb0",
+    "resave/console.txt": "7727f3399ffe542c0f2456c52de58a3d4600e53064fa830f151af43e6ca10cb2",
+    "joined/board.kicad_pcb": "19bbf1251758c6d9fbcbf38c301a35f30ac746ae2e949ddececad5c0f49890bb",
+    "joined/native-drc.json": "be120b83c56dd073156aca503990bd7e7198ab8d415a2fa24b6bcd78bb993259",
+    "joined/console.txt": "19c09a836ebd46192cd20f6b7c38eaec79e57e9435efb5ca94ca59bd4eb83793",
+    "synthetic-unsplit/board.kicad_pcb": "43de13f4ff50124a517d60d342b441e354545b0c15ebb231dedc10f075e2a6c9",
+    "synthetic-unsplit/native-drc.json": "32e598a22b5c52ff86305b4d8334cf03c04f5360ac68c197e6e763c0f27e2b8c",
+    "synthetic-unsplit/console.txt": "d6806a21878a1cccbb2aed0aafc7a9a8a8e9164274b859cacdb1a8161b01d098",
+    "synthetic-touching/board.kicad_pcb": "d9beb8e92e279c746af2f2da03f5566b9daa75073c80aff34d7b84d84a19edba",
+    "synthetic-touching/native-drc.json": "e6e8b20df4b520504bf7c9526de38cb78dc0ef3dd76687741352cd235a3e0325",
+    "synthetic-touching/console.txt": "c3910b43ef5e0f4f41b41edde49c6cd1addd392768541d1b8de7206c1dc9af2b",
+    "synthetic-separated/board.kicad_pcb": "0ae7b47ef119ba4d48a89481c3f70bbc5c948c4294fd8061c226f3765f955bd3",
+    "synthetic-separated/native-drc.json": "6a7c99d0268c2e3fb0fc6950093d61ae9b605c0b00dae737d69de73bf6ed9ad6",
+    "synthetic-separated/console.txt": "c3910b43ef5e0f4f41b41edde49c6cd1addd392768541d1b8de7206c1dc9af2b"
+  }
+}

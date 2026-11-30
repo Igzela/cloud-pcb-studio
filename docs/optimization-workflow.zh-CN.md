@@ -147,6 +147,8 @@ artifacts/optimization/runs/<UTC时间>-<label>/
 
 显式配置仍报告 1 项错误和 96 项警告。唯一错误来自 `J_RF` 和 `J_ACT` 保存的顶层器件庭院相交。KiCad 测得交集为 0.060 × 1.210 mm，面积 0.0726 mm²，修复前后相同。现有封装和 BOM 无法确定两个连接器的具体料号，器件本体、插头和线束的实际间隙仍待核验。[原生庭院测量及来源](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/courtyard-evidence.json)
 
+其中 22 条孤铜警告来自覆铜分片的原生连通性判定。两个内层各存有 19 个共边轮廓，合并后各形成一个有 25 个孔的连续铜区，每层与 5 个镀通焊盘和 5 个 GND 过孔的环形铜有正面积接触。原样另存仍有 22 条。诊断副本用 KiCad 原生桥接轮廓表示同一铜区后，22 条警告消失，其他 75 条记录完全匹配，铜边界最大偏移 0.496 nm。合成样例同时保留真实 0.2 mm 间隙形成的孤铜告警。生产写入仍需兼容独立覆铜读取并约束几何误差。[分片、通孔接地和原生 DRC 对照](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/fill-isolation/isolation-evidence.json)
+
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。
