@@ -139,6 +139,16 @@ artifacts/optimization/runs/<UTC时间>-<label>/
 
 逐项复核发现，52 项顶层记录采用 KiCad 默认的 0.200 mm 阈值，实测值均达到这些铜对象在 Board 1 布线契约中的 0.150 mm 要求。其余 10 项为 0.250 mm 内层地铜净空规则。八项实测 0.2494 mm，另两项来自同一个 3.3 V 方形镀通焊盘，其角部与每层内层地铜各重叠约 0.04342 mm²。该几何冲突来自既有的圆形反焊盘算法，须按实际焊盘轮廓修复。[原生告警分组与独立覆铜复算](../artifacts/optimization/diagnostics/20261128-legacy-board1-native-fill/native-clearance-review.json)
 
+修复使用板坐标下的实际焊盘与钻孔轮廓，并计入圆弧离散和坐标舍入的误差。异网铜及非镀通孔仍分别采用 0.250 和 0.500 mm 净空。冻结走线重建后，每层 30 项独立净空检查全部达到要求。最小实测值分别为镀通焊盘 0.25025 mm、过孔 0.25050 mm 和非镀通孔 0.50063 mm。KiCad 9 的 10 项相关内层错误均消失，其他原生告警逐项一致，未连接为零。原生与独立读取的两层地铜一致，各保留 25 个反焊盘孔。[独立净空与原生复核](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/inner-clearances.json) · [原生 DRC 对照](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/native-comparison.json)
+
+用冻结 DSN 的 23 个精确网类归属复跑 KiCad 9.0.2。默认和电源净空为 0.150 mm，RF 为 0.200 mm，USB 为 0.127 mm，保存的地铜区继续要求 0.250 mm。修复前，KiCad 默认配置报告 62 项间距错误，显式配置保留全部 10 项内层错误。修复后，默认配置报告 52 项间距错误，显式配置为零。四次均未报告未连接，其他类型的标记逐项一致。合成验证板确认原生检查分别使用三种网类阈值。该诊断配置只表达网类净空，DSN 的 0.050 mm 特殊焊盘间距规则及布线分层仍需单独验证。[四组原生 DRC 对照](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/comparison.json) · [诊断项目配置](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/design-intent.kicad_pro)
+
+复跑时，在独立目录中将冻结或修复后的 `reconstructed.kicad_pcb` 复制为 `board.kicad_pcb`。显式配置组将 `design-intent.kicad_pro` 复制为同目录的 `board.kicad_pro`，默认组只放板文件。运行 `kicad-cli pcb drc --format json --exit-code-violations --output native-drc.json board.kicad_pcb`，有违规时按原始报告检查。四组实板加一组合成板独立复跑后，按类型、描述、严重级别和坐标比较的标记完全一致。[独立原生复跑](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/replay/verification.json)
+
+显式配置仍报告 1 项错误和 96 项警告。唯一错误来自 `J_RF` 和 `J_ACT` 保存的顶层器件庭院相交。KiCad 测得交集为 0.060 × 1.210 mm，面积 0.0726 mm²，修复前后相同。现有封装和 BOM 无法确定两个连接器的具体料号，器件本体、插头和线束的实际间隙仍待核验。[原生庭院测量及来源](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/rule-profile/courtyard-evidence.json)
+
+其中 22 条孤铜警告来自覆铜分片的原生连通性判定。两个内层各存有 19 个共边轮廓，合并后各形成一个有 25 个孔的连续铜区，每层与 5 个镀通焊盘和 5 个 GND 过孔的环形铜有正面积接触。原样另存仍有 22 条。诊断副本用 KiCad 原生桥接轮廓表示同一铜区后，22 条警告消失，其他 75 条记录完全匹配，铜边界最大偏移 0.496 nm。合成样例同时保留真实 0.2 mm 间隙形成的孤铜告警。生产写入仍需兼容独立覆铜读取并约束几何误差。[分片、通孔接地和原生 DRC 对照](../artifacts/optimization/diagnostics/20261129-legacy-board1-antipads/fill-isolation/isolation-evidence.json)
+
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。

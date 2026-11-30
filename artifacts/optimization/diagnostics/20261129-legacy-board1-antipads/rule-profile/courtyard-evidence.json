@@ -1,0 +1,261 @@
+{
+  "kicad_version": "9.0.2",
+  "kicad_footprints_package_version": "9.0.2-1",
+  "method": "Read-only KiCad pcbnew LoadBoard, Footprint.BuildCourtyardCaches, GetCourtyard(F_CrtYd) and SHAPE_POLY_SET.BooleanIntersection. The written outline measurement uses the stored rectangle edge centerlines. The native cache reduces the written outline by 0.005 mm on every side for each of these footprints.",
+  "coordinate_system": "KiCad front side board coordinates in mm, positive y down.",
+  "input_sha256": {
+    "explicit/board.kicad_pcb": "29847968f4d95fe768c111299ce66b4128a2443adcdc9c3848b6a910091d4324",
+    "fixed-explicit/board.kicad_pcb": "64ba0102b5a2965bbc250bb89d1ddb674d96e475b7d88950c589deb15fd6572a",
+    "fixed-explicit/native-drc.json": "d2fbd8fc92472dab9ed4784508d72447b4ae5581de7231eb8a1127e9e82f0f7b"
+  },
+  "same_measurements_before_and_after_plane_fix": true,
+  "footprints": {
+    "J_ACT": {
+      "footprint_id": "cloud_pcb:PinHeader_1x06_P2.54mm",
+      "anchor_mm": [
+        52.5,
+        25.5
+      ],
+      "orientation_deg": 0.0,
+      "fields": {
+        "Reference": "J_ACT",
+        "Value": "Header_1x6_2.54mm",
+        "Datasheet": "",
+        "Description": ""
+      },
+      "written_courtyard": {
+        "bounds_mm": [
+          [
+            51.23,
+            17.88
+          ],
+          [
+            53.77,
+            33.12
+          ]
+        ],
+        "stroke_mm": 0.12
+      },
+      "native_courtyard": {
+        "bounds_mm": [
+          [
+            51.235,
+            17.885
+          ],
+          [
+            53.765,
+            33.115
+          ]
+        ],
+        "area_mm2": 38.5319
+      },
+      "fab_body_shapes": 0,
+      "models": 0
+    },
+    "J_RF": {
+      "footprint_id": "cloud_pcb:Conn_Coax_UFL",
+      "anchor_mm": [
+        49.5,
+        17.0
+      ],
+      "orientation_deg": 0.0,
+      "fields": {
+        "Reference": "J_RF",
+        "Value": "UFL_RF_50",
+        "Datasheet": "",
+        "Description": ""
+      },
+      "written_courtyard": {
+        "bounds_mm": [
+          [
+            47.7,
+            14.9
+          ],
+          [
+            51.3,
+            19.1
+          ]
+        ],
+        "stroke_mm": 0.12
+      },
+      "native_courtyard": {
+        "bounds_mm": [
+          [
+            47.705,
+            14.905
+          ],
+          [
+            51.295,
+            19.095
+          ]
+        ],
+        "area_mm2": 15.0421
+      },
+      "fab_body_shapes": 0,
+      "models": 0
+    }
+  },
+  "written_outline_intersection": {
+    "bounds_mm": [
+      [
+        51.23,
+        17.88
+      ],
+      [
+        51.3,
+        19.1
+      ]
+    ],
+    "width_mm": 0.07,
+    "height_mm": 1.22,
+    "area_mm2": 0.0854
+  },
+  "kicad_cached_courtyard_intersection": {
+    "bounds_mm": [
+      [
+        51.235,
+        17.885
+      ],
+      [
+        51.295,
+        19.095
+      ]
+    ],
+    "area_mm2": 0.0726,
+    "width_mm": 0.06,
+    "height_mm": 1.21
+  },
+  "drc_courtyard_marker": {
+    "description": "Courtyards overlap",
+    "items": [
+      {
+        "description": "Footprint J_RF",
+        "pos": {
+          "x": 49.5,
+          "y": 17.0
+        },
+        "uuid": "1892cebd-6525-4dbc-bc2e-a6b42fb04e14"
+      },
+      {
+        "description": "Footprint J_ACT",
+        "pos": {
+          "x": 52.5,
+          "y": 25.5
+        },
+        "uuid": "95bf5bdf-c9c0-4b99-8c5c-76bb20b2a68c"
+      }
+    ],
+    "severity": "error",
+    "type": "courtyards_overlap"
+  },
+  "drc_library_warnings": [
+    {
+      "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+      "items": [
+        {
+          "description": "Footprint J_RF",
+          "pos": {
+            "x": 49.5,
+            "y": 17.0
+          },
+          "uuid": "1892cebd-6525-4dbc-bc2e-a6b42fb04e14"
+        }
+      ],
+      "severity": "warning",
+      "type": "lib_footprint_issues"
+    },
+    {
+      "description": "The current configuration does not include the footprint library 'cloud_pcb'.",
+      "items": [
+        {
+          "description": "Footprint J_ACT",
+          "pos": {
+            "x": 52.5,
+            "y": 25.5
+          },
+          "uuid": "95bf5bdf-c9c0-4b99-8c5c-76bb20b2a68c"
+        }
+      ],
+      "severity": "warning",
+      "type": "lib_footprint_issues"
+    }
+  ],
+  "source_search": {
+    "layout_generator": "cloud_pcb/layout_route/board1_kicad_fastroute.py",
+    "layout_generator_lines": [
+      144,
+      170,
+      172,
+      511,
+      530
+    ],
+    "tsx_alternate_layout": "cloud_pcb/layout_route/board1.tsx",
+    "tsx_alternate_layout_lines": [
+      368,
+      385
+    ],
+    "connector_evidence": "The KiCad source emits custom F.CrtYd rectangles and generic values. The TSX alternate represents J_RF by its three pad sizes and positions and J_ACT with a generic six-pin 2.54 mm pinheader. The two Board 1 BOM reports contain neither matching designator nor a mapping for these connectors.",
+    "checked_source_sha256": {
+      "artifacts/spec/bom_jlcpcb.csv": "53130d30d252efe620c6079feb82c9a3decf50a6c63de16b91145f83cb0ae056",
+      "artifacts/spec/bom_verified.json": "acaca8fc52a4ffbe3f70fad1e610f756eb33dfe92b232f074b48dc8671f80163",
+      "cloud_pcb/layout_route/board1_kicad_fastroute.py": "ee13c17f0e53db6d9cd33e1de71269ff6ad38acfbb6941c6a305d7631b432fe6",
+      "cloud_pcb/layout_route/board1.tsx": "ac99b8783dd3b23a1e757692b217c653319f6c55ee52ccf4fd08305e9f3e4d37"
+    }
+  },
+  "library_comparisons_for_diagnosis_only": {
+    "J_RF": {
+      "source": "Connector_Coaxial.pretty/U.FL_Hirose_U.FL-R-SMT-1_Vertical.kicad_mod",
+      "sha256": "ccd686e3e0c2f74cea7236adaad05eafe5da2de547e58b4658fc4f5a1083850c",
+      "pad_number_positions_sizes_drills_and_shapes_match_after_pin1_translation": false,
+      "written_courtyard_bounds_mm_aligned_to_pin1": [
+        [
+          47.33,
+          14.5
+        ],
+        [
+          51.63,
+          19.5
+        ]
+      ],
+      "fab_shape_bounds_mm_aligned_to_pin1": [
+        [
+          48.275,
+          15.5
+        ],
+        [
+          51.125,
+          18.5
+        ]
+      ]
+    },
+    "J_ACT": {
+      "source": "Connector_PinHeader_2.54mm.pretty/PinHeader_1x06_P2.54mm_Vertical.kicad_mod",
+      "sha256": "332033cecf3bbc2c5a78c85d064fd71ad2fe8c3badd287ceba3fd13c45f62ea8",
+      "pad_number_positions_sizes_drills_and_shapes_match_after_pin1_translation": true,
+      "written_courtyard_bounds_mm_aligned_to_pin1": [
+        [
+          50.73,
+          17.38
+        ],
+        [
+          54.27,
+          33.62
+        ]
+      ],
+      "fab_shape_bounds_mm_aligned_to_pin1": [
+        [
+          51.23,
+          17.88
+        ],
+        [
+          53.77,
+          33.12
+        ]
+      ]
+    }
+  },
+  "remaining_mechanical_evidence": [
+    "Identify the exact connector parts and qualify the land patterns and footprint datums against the manufacturer drawings.",
+    "Obtain body, mating-plug and cable or harness access envelopes before evaluating placement and assembly feasibility."
+  ]
+}

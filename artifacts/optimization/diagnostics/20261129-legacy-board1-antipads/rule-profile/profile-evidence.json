@@ -1,0 +1,90 @@
+{
+  "source": "artifacts/board1_kicad_fastroute/board.dsn",
+  "exact_assignments": {
+    "VBUS": [
+      "POWER_VBUS"
+    ],
+    "USB_DM": [
+      "DIFF_USB_90"
+    ],
+    "USB_DP": [
+      "DIFF_USB_90"
+    ],
+    "TELEM_RF": [
+      "RF_50"
+    ],
+    "3V3": [
+      "POWER_3V3"
+    ],
+    "BUCK_SW": [
+      "POWER_3V3"
+    ],
+    "ADC_IN1": [
+      "Default"
+    ],
+    "ADC_IN2": [
+      "Default"
+    ],
+    "BUCK_BST": [
+      "Default"
+    ],
+    "BUCK_EN": [
+      "Default"
+    ],
+    "BUCK_FB": [
+      "Default"
+    ],
+    "CC1": [
+      "Default"
+    ],
+    "CC2": [
+      "Default"
+    ],
+    "GND": [
+      "Default"
+    ],
+    "LED_ANODE": [
+      "Default"
+    ],
+    "LED_STAT": [
+      "Default"
+    ],
+    "MCU_NRST": [
+      "Default"
+    ],
+    "PWM_ACT1": [
+      "Default"
+    ],
+    "PWM_ACT2": [
+      "Default"
+    ],
+    "SENSE_1": [
+      "Default"
+    ],
+    "SENSE_2": [
+      "Default"
+    ],
+    "VANA_2V5": [
+      "Default"
+    ],
+    "VBUS_TVS": [
+      "Default"
+    ]
+  },
+  "default_fallback_nets": [],
+  "class_clearance_mm": {
+    "POWER_VBUS": 0.15,
+    "DIFF_USB_90": 0.127,
+    "RF_50": 0.2,
+    "POWER_3V3": 0.15,
+    "Default": 0.15
+  },
+  "object_specific_dsn_rules_mm": {
+    "default_smd": 0.15,
+    "smd_smd": 0.05
+  },
+  "pcb_zone_clearance_mm": {
+    "GND_In1_Cu": 0.25,
+    "GND_In2_Cu": 0.25
+  }
+}

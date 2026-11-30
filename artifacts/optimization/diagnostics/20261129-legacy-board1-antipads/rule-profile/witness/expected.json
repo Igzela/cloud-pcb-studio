@@ -1,0 +1,72 @@
+[
+  {
+    "label": "ordinary_under",
+    "y_mm": 4.0,
+    "nets": [
+      "ADC_IN1",
+      "GND"
+    ],
+    "actual_gap_mm": 0.14,
+    "expected_violation_rule_mm": 0.15
+  },
+  {
+    "label": "ordinary_above",
+    "y_mm": 8.0,
+    "nets": [
+      "ADC_IN1",
+      "GND"
+    ],
+    "actual_gap_mm": 0.16,
+    "expected_violation_rule_mm": null
+  },
+  {
+    "label": "usb_under",
+    "y_mm": 12.0,
+    "nets": [
+      "USB_DP",
+      "USB_DM"
+    ],
+    "actual_gap_mm": 0.12,
+    "expected_violation_rule_mm": 0.127
+  },
+  {
+    "label": "usb_above",
+    "y_mm": 16.0,
+    "nets": [
+      "USB_DP",
+      "USB_DM"
+    ],
+    "actual_gap_mm": 0.13,
+    "expected_violation_rule_mm": null
+  },
+  {
+    "label": "rf_strict",
+    "y_mm": 20.0,
+    "nets": [
+      "TELEM_RF",
+      "GND"
+    ],
+    "actual_gap_mm": 0.18,
+    "expected_violation_rule_mm": 0.2
+  },
+  {
+    "label": "rf_similar_name",
+    "y_mm": 24.0,
+    "nets": [
+      "TELEM_RF_EXTRA",
+      "GND"
+    ],
+    "actual_gap_mm": 0.18,
+    "expected_violation_rule_mm": null
+  },
+  {
+    "label": "usb_to_default_strict",
+    "y_mm": 28.0,
+    "nets": [
+      "USB_DP",
+      "GND"
+    ],
+    "actual_gap_mm": 0.14,
+    "expected_violation_rule_mm": 0.15
+  }
+]

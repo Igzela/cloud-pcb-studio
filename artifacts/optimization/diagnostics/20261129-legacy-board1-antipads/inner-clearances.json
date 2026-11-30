@@ -1,0 +1,1278 @@
+{
+  "input_sha256": "1013aee35edc4a0b6b6393ff5ad932575208e261d299879108e0f28e0e25dc6f",
+  "original_saved_board_sha256": "29847968f4d95fe768c111299ce66b4128a2443adcdc9c3848b6a910091d4324",
+  "reconstructed_board_sha256": "64ba0102b5a2965bbc250bb89d1ddb674d96e475b7d88950c589deb15fd6572a",
+  "corrected_plane_stats": {
+    "pour_area_mm2": 2205.514,
+    "board_area_mm2": 2400.0,
+    "fill_ratio": 0.919,
+    "antipad_cutouts": 25,
+    "is_empty": false
+  },
+  "baseline": {
+    "In1.Cu": {
+      "area_mm2": 2206.620353589998,
+      "holes": 25,
+      "checks_by_kind": {
+        "npth_drill": 4,
+        "foreign_pth_copper": 5,
+        "foreign_pth_drill": 5,
+        "foreign_via": 15,
+        "copper_keepout": 1
+      },
+      "minimum_gap_mm_by_kind": {
+        "copper_keepout": 0.25,
+        "foreign_pth_copper": 0.0,
+        "foreign_pth_drill": 0.599384944997494,
+        "foreign_via": 0.2496899754558778,
+        "npth_drill": 0.49948407069566647
+      },
+      "failures": [
+        {
+          "kind": "npth_drill",
+          "identity": "H1-1",
+          "gap_mm": 0.49948407069566647,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H2-1",
+          "gap_mm": 0.4994840706956669,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H3-1",
+          "gap_mm": 0.4994840706956669,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H4-1",
+          "gap_mm": 0.4994840706956676,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.0,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.24938494499749575,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.24938494499749575,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.24938494499749486,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.24938494499749486,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 36.3428,19.9353",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 40.1983,11.1359",
+          "gap_mm": 0.24968997545587857,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 32.25,22.8231",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 35.1732,27",
+          "gap_mm": 0.249689975455879,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 24.4501,8.8075",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 27.55,8.9232",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 23.09,10.425",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 8.288,18.5037",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 7.4617,9.7092",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 34.9767,23.222",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 33.3811,23.1546",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 31.0858,24.2248",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 41.9776,12.3554",
+          "gap_mm": 0.24968997545587857,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 13.2285,20",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 15.25,16.8456",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        }
+      ],
+      "checks": [
+        {
+          "kind": "npth_drill",
+          "identity": "H1-1",
+          "gap_mm": 0.49948407069566647,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H2-1",
+          "gap_mm": 0.4994840706956669,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H3-1",
+          "gap_mm": 0.4994840706956669,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H4-1",
+          "gap_mm": 0.4994840706956676,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.0,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.599384944997494,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.24938494499749575,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.5993849449974957,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.24938494499749575,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.5993849449974957,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.24938494499749486,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.5993849449974948,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.24938494499749486,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.5993849449974948,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 36.3428,19.9353",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 40.1983,11.1359",
+          "gap_mm": 0.24968997545587857,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 32.25,22.8231",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 35.1732,27",
+          "gap_mm": 0.249689975455879,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 24.4501,8.8075",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 27.55,8.9232",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 23.09,10.425",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 8.288,18.5037",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 7.4617,9.7092",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 34.9767,23.222",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 33.3811,23.1546",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 31.0858,24.2248",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 41.9776,12.3554",
+          "gap_mm": 0.24968997545587857,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 13.2285,20",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 15.25,16.8456",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "copper_keepout",
+          "identity": "RF_KEEPOUT",
+          "gap_mm": 0.25,
+          "required_mm": 0.25,
+          "passed": true
+        }
+      ]
+    },
+    "In2.Cu": {
+      "area_mm2": 2206.620353589998,
+      "holes": 25,
+      "checks_by_kind": {
+        "npth_drill": 4,
+        "foreign_pth_copper": 5,
+        "foreign_pth_drill": 5,
+        "foreign_via": 15,
+        "copper_keepout": 1
+      },
+      "minimum_gap_mm_by_kind": {
+        "copper_keepout": 0.25,
+        "foreign_pth_copper": 0.0,
+        "foreign_pth_drill": 0.599384944997494,
+        "foreign_via": 0.2496899754558778,
+        "npth_drill": 0.49948407069566647
+      },
+      "failures": [
+        {
+          "kind": "npth_drill",
+          "identity": "H1-1",
+          "gap_mm": 0.49948407069566647,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H2-1",
+          "gap_mm": 0.4994840706956669,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H3-1",
+          "gap_mm": 0.4994840706956669,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H4-1",
+          "gap_mm": 0.4994840706956676,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.0,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.24938494499749575,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.24938494499749575,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.24938494499749486,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.24938494499749486,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 36.3428,19.9353",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 40.1983,11.1359",
+          "gap_mm": 0.24968997545587857,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 32.25,22.8231",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 35.1732,27",
+          "gap_mm": 0.249689975455879,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 24.4501,8.8075",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 27.55,8.9232",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 23.09,10.425",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 8.288,18.5037",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 7.4617,9.7092",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 34.9767,23.222",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 33.3811,23.1546",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 31.0858,24.2248",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 41.9776,12.3554",
+          "gap_mm": 0.24968997545587857,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 13.2285,20",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 15.25,16.8456",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        }
+      ],
+      "checks": [
+        {
+          "kind": "npth_drill",
+          "identity": "H1-1",
+          "gap_mm": 0.49948407069566647,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H2-1",
+          "gap_mm": 0.4994840706956669,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H3-1",
+          "gap_mm": 0.4994840706956669,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H4-1",
+          "gap_mm": 0.4994840706956676,
+          "required_mm": 0.5,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.0,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.599384944997494,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.24938494499749575,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.5993849449974957,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.24938494499749575,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.5993849449974957,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.24938494499749486,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.5993849449974948,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.24938494499749486,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.5993849449974948,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 36.3428,19.9353",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 40.1983,11.1359",
+          "gap_mm": 0.24968997545587857,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 32.25,22.8231",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 35.1732,27",
+          "gap_mm": 0.249689975455879,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 24.4501,8.8075",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 27.55,8.9232",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 23.09,10.425",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 8.288,18.5037",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 7.4617,9.7092",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 34.9767,23.222",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 33.3811,23.1546",
+          "gap_mm": 0.2496899754558778,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 31.0858,24.2248",
+          "gap_mm": 0.24968997545587945,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 41.9776,12.3554",
+          "gap_mm": 0.24968997545587857,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 13.2285,20",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 15.25,16.8456",
+          "gap_mm": 0.24968997545588012,
+          "required_mm": 0.25,
+          "passed": false
+        },
+        {
+          "kind": "copper_keepout",
+          "identity": "RF_KEEPOUT",
+          "gap_mm": 0.25,
+          "required_mm": 0.25,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "In1.Cu": {
+      "area_mm2": 2205.5135328100014,
+      "holes": 25,
+      "checks_by_kind": {
+        "npth_drill": 4,
+        "foreign_pth_copper": 5,
+        "foreign_pth_drill": 5,
+        "foreign_via": 15,
+        "copper_keepout": 1
+      },
+      "minimum_gap_mm_by_kind": {
+        "copper_keepout": 0.25,
+        "foreign_pth_copper": 0.25024968437392014,
+        "foreign_pth_drill": 0.6003585026362324,
+        "foreign_via": 0.25050345393647544,
+        "npth_drill": 0.5006332146487753
+      },
+      "failures": [],
+      "checks": [
+        {
+          "kind": "npth_drill",
+          "identity": "H1-1",
+          "gap_mm": 0.5006332146487755,
+          "required_mm": 0.5,
+          "passed": true
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H2-1",
+          "gap_mm": 0.5006332146487753,
+          "required_mm": 0.5,
+          "passed": true
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H3-1",
+          "gap_mm": 0.5006332146487753,
+          "required_mm": 0.5,
+          "passed": true
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H4-1",
+          "gap_mm": 0.5006332146487755,
+          "required_mm": 0.5,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.25024968437392014,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.6003999999999969,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.2503585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.6003585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.2503585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.6003585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.2503585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.6003585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.2503585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.6003585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 36.3428,19.9353",
+          "gap_mm": 0.25050345393647544,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 40.1983,11.1359",
+          "gap_mm": 0.25050345393647677,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 32.25,22.8231",
+          "gap_mm": 0.2505034539364792,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 35.1732,27",
+          "gap_mm": 0.2505034539364792,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 24.4501,8.8075",
+          "gap_mm": 0.2505034539364791,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 27.55,8.9232",
+          "gap_mm": 0.2505034539364791,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 23.09,10.425",
+          "gap_mm": 0.2505034539364793,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 8.288,18.5037",
+          "gap_mm": 0.25050345393647855,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 7.4617,9.7092",
+          "gap_mm": 0.25050345393647955,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 34.9767,23.222",
+          "gap_mm": 0.25050345393647666,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 33.3811,23.1546",
+          "gap_mm": 0.25050345393647544,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 31.0858,24.2248",
+          "gap_mm": 0.250503453936478,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 41.9776,12.3554",
+          "gap_mm": 0.25050345393647677,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 13.2285,20",
+          "gap_mm": 0.25050345393648044,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 15.25,16.8456",
+          "gap_mm": 0.25050345393647977,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "copper_keepout",
+          "identity": "RF_KEEPOUT",
+          "gap_mm": 0.25,
+          "required_mm": 0.25,
+          "passed": true
+        }
+      ]
+    },
+    "In2.Cu": {
+      "area_mm2": 2205.5135328100014,
+      "holes": 25,
+      "checks_by_kind": {
+        "npth_drill": 4,
+        "foreign_pth_copper": 5,
+        "foreign_pth_drill": 5,
+        "foreign_via": 15,
+        "copper_keepout": 1
+      },
+      "minimum_gap_mm_by_kind": {
+        "copper_keepout": 0.25,
+        "foreign_pth_copper": 0.25024968437392014,
+        "foreign_pth_drill": 0.6003585026362324,
+        "foreign_via": 0.25050345393647544,
+        "npth_drill": 0.5006332146487753
+      },
+      "failures": [],
+      "checks": [
+        {
+          "kind": "npth_drill",
+          "identity": "H1-1",
+          "gap_mm": 0.5006332146487755,
+          "required_mm": 0.5,
+          "passed": true
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H2-1",
+          "gap_mm": 0.5006332146487753,
+          "required_mm": 0.5,
+          "passed": true
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H3-1",
+          "gap_mm": 0.5006332146487753,
+          "required_mm": 0.5,
+          "passed": true
+        },
+        {
+          "kind": "npth_drill",
+          "identity": "H4-1",
+          "gap_mm": 0.5006332146487755,
+          "required_mm": 0.5,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.25024968437392014,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-1",
+          "gap_mm": 0.6003999999999969,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.2503585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-3",
+          "gap_mm": 0.6003585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.2503585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-4",
+          "gap_mm": 0.6003585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.2503585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-5",
+          "gap_mm": 0.6003585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_copper",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.2503585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_pth_drill",
+          "identity": "J_ACT-6",
+          "gap_mm": 0.6003585026362324,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 36.3428,19.9353",
+          "gap_mm": 0.25050345393647544,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "3V3 @ 40.1983,11.1359",
+          "gap_mm": 0.25050345393647677,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 32.25,22.8231",
+          "gap_mm": 0.2505034539364792,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "ADC_IN1 @ 35.1732,27",
+          "gap_mm": 0.2505034539364792,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 24.4501,8.8075",
+          "gap_mm": 0.2505034539364791,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 27.55,8.9232",
+          "gap_mm": 0.2505034539364791,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "BUCK_SW @ 23.09,10.425",
+          "gap_mm": 0.2505034539364793,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 8.288,18.5037",
+          "gap_mm": 0.25050345393647855,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "CC1 @ 7.4617,9.7092",
+          "gap_mm": 0.25050345393647955,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 34.9767,23.222",
+          "gap_mm": 0.25050345393647666,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "LED_STAT @ 33.3811,23.1546",
+          "gap_mm": 0.25050345393647544,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 31.0858,24.2248",
+          "gap_mm": 0.250503453936478,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VANA_2V5 @ 41.9776,12.3554",
+          "gap_mm": 0.25050345393647677,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 13.2285,20",
+          "gap_mm": 0.25050345393648044,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "foreign_via",
+          "identity": "VBUS_TVS @ 15.25,16.8456",
+          "gap_mm": 0.25050345393647977,
+          "required_mm": 0.25,
+          "passed": true
+        },
+        {
+          "kind": "copper_keepout",
+          "identity": "RF_KEEPOUT",
+          "gap_mm": 0.25,
+          "required_mm": 0.25,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

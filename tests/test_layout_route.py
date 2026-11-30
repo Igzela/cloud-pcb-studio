@@ -10,9 +10,12 @@ import pytest
 from gerbonara.excellon import ExcellonFile
 from gerbonara.rs274x import GerberFile
 from kiutils.board import Board
+from kiutils.footprint import DrillDefinition, Footprint, Pad
 from kiutils.items.brditems import LayerToken, Segment, Via
-from kiutils.items.common import Net
-from shapely.geometry import MultiPolygon, Polygon, box
+from kiutils.items.common import Net, Position
+from kiutils.items.gritems import GrLine
+from shapely.affinity import rotate
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box
 from shapely.ops import unary_union
 
 from cloud_pcb.layout_route.board1_kicad_fastroute import (
@@ -20,6 +23,7 @@ from cloud_pcb.layout_route.board1_kicad_fastroute import (
     BOARD_W,
     BOARD1_STACKUP,
     DEFAULT_OUTDIR as PIPELINE_B_DIR,
+    _build_shapely_gnd_pours,
     _inject_gnd_zones,
 )
 from cloud_pcb.layout_route.board1_tscircuit import (
@@ -107,6 +111,67 @@ def test_board1_saved_inner_ground_fills_preserve_antipads_and_island_cutoff(tmp
         copper = unary_union([Polygon([(point.X, point.Y) for point in piece.coordinates])
                              for piece in zone.filledPolygons])
         assert copper.equals(MultiPolygon([plane, retained]))
+
+
+def test_board1_saved_antipads_clear_rotated_plated_pads_and_offset_slots(tmp_path: Path) -> None:
+    board = Board.create_new()
+    board.layers[1:1] = [LayerToken(ordinal=1, name="In1.Cu", type="power"),
+                         LayerToken(ordinal=2, name="In2.Cu", type="power")]
+    net = Net(2, "POWER")
+    board.nets = [Net(0, ""), Net(1, "GND"), net]
+    footprint = Footprint("antipad-controls", position=Position(X=14, Y=16, angle=90))
+    footprint.pads = [
+        Pad(number="1", type="thru_hole", shape="rect", net=net, layers=["*.Cu", "*.Mask"],
+            position=Position(X=2, Y=3, angle=30), size=Position(X=2.4, Y=1.4),
+            drill=DrillDefinition(diameter=0.9)),
+        Pad(number="2", type="np_thru_hole", shape="oval", layers=["*.Cu", "*.Mask"],
+            position=Position(X=5, Y=9, angle=90), size=Position(X=1, Y=3),
+            drill=DrillDefinition(oval=True, diameter=1, width=3, offset=Position(X=0.5, Y=-0.2))),
+        Pad(number="3", type="thru_hole", shape="circle", net=net, layers=["*.Cu", "*.Mask"],
+            position=Position(X=1, Y=14), size=Position(X=1.7, Y=1.7),
+            drill=DrillDefinition(diameter=1)),
+        Pad(number="4", type="thru_hole", shape="circle", net=board.nets[1], layers=["*.Cu", "*.Mask"],
+            position=Position(X=2, Y=16), size=Position(X=1.7, Y=1.7),
+            drill=DrillDefinition(diameter=1)),
+        Pad(number="5", type="thru_hole", shape="rect", net=net, layers=["*.Cu", "*.Mask"],
+            position=Position(X=1, Y=21, angle=0), size=Position(X=1.3, Y=1.3),
+            drill=DrillDefinition(oval=True, diameter=1.0, width=2.0, offset=Position(X=0.1, Y=0.2))),
+    ]
+    board.footprints.append(footprint)
+    board.traceItems.append(Via(position=Position(X=38, Y=10), size=.55, drill=.30,
+                                layers=["F.Cu", "B.Cu"], net=net.number,
+                                tstamp="00000000-0000-4000-8000-000000000001"))
+    poured, _ = _build_shapely_gnd_pours(board)
+    _inject_gnd_zones(board, poured)
+    destination = tmp_path / "antipads.kicad_pcb"
+    board.to_file(str(destination))
+    saved = Board.from_file(str(destination))
+
+    rectangular_pad = rotate(box(15.8, 13.3, 18.2, 14.7), -30, origin=(17, 14))
+    mounting_slot = LineString([(21.8, 10.5), (23.8, 10.5)])
+    plated_slot = LineString([(35.1, 14.7), (35.1, 15.7)])
+    assert [zone.layers for zone in saved.zones] == [["In1.Cu"], ["In2.Cu"]]
+    for zone in saved.zones:
+        copper = unary_union([Polygon([(p.X, p.Y) for p in fill.coordinates]) for fill in zone.filledPolygons])
+        assert rectangular_pad.distance(copper) >= .25
+        assert mounting_slot.distance(copper) - .5 >= .50
+        assert plated_slot.distance(copper) - .5 >= .25
+        assert Point(28, 15).distance(copper) - .85 >= .25
+        assert Point(38, 10).distance(copper) - .275 >= .25
+        assert copper.contains(Point(30, 14))  # Same-net plated pad stays grounded.
+        assert copper.contains(Point(22.8, 11.51))  # The NPTH slot guard stays local.
+
+
+@pytest.mark.parametrize(("shape", "primitives"), [("trapezoid", []), ("rect", [GrLine()])])
+def test_board1_antipads_reject_unsupported_plated_copper(shape: str, primitives: list) -> None:
+    board = Board.create_new()
+    net = Net(2, "POWER")
+    board.nets = [Net(0, ""), Net(1, "GND"), net]
+    pad = Pad(number="1", type="thru_hole", shape=shape, net=net, customPadPrimitives=primitives,
+              layers=["*.Cu", "*.Mask"], size=Position(X=2, Y=2), drill=DrillDefinition(diameter=1))
+    board.footprints.append(Footprint("unsupported", position=Position(X=8, Y=8), pads=[pad]))
+    with pytest.raises(ValueError, match="Unsupported plated pad geometry"):
+        _build_shapely_gnd_pours(board)
 
 
 def test_pipeline_a_tscircuit_artifacts_and_physics() -> None:
