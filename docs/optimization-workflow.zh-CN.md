@@ -137,6 +137,8 @@ artifacts/optimization/runs/<UTC时间>-<label>/
 
 Case 1 和完成覆铜精度修复的 Case 11 都通过了 KiCad 9.0.2 原生加载、另存与重读。按 1 nm 精度对照，网络绑定、焊盘与钻孔、走线及各层保存铜面一致，独立 LVS 开短路和非热焊盘内过孔均保持为零。KiCad 清除了 Case 1 四个无网络安装孔的编号，并规范化了坐标文本。[1 nm 往返对照](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/roundtrip-precision.json) · [独立审计](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/roundtrip-host.json)
 
+综合回归在环境重启后复用 Case 1–3，随后从头完成 Case 4 和 5。383 项 pytest 通过。五板的原生绘图各导出四个铜层，KiCad 与 KiUtils 独立读回的 23 个网与铜层组合在 1 nm 网格上完全一致。逐板比较发现 Case 3 线长从 1123.486 降至 1115.612 mm，Case 4 从 3226.585 增至 3237.298 mm，Case 5 独立开路从 1 增至 2。轮次中断于 Case 10，Case 11 尚未开始，活动基线继续使用原轮次。综合回归使用铜盘修复之前的内部 Gerber 导出器。[前四个检查点的比较](../artifacts/optimization/diagnostics/20261130-native-zone-resumed-checkpoints/checkpoint-comparison.json) · [Case 5 原生铜面数据](../artifacts/optimization/diagnostics/20261130-native-zone-resumed-checkpoints/geometry/case5.json) · [综合回归归档](https://github.com/Igzela/cloud-pcb-studio/tree/work/pcb-verification-integrity)
+
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。

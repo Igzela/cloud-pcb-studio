@@ -1,0 +1,43 @@
+{
+  "case": "case3",
+  "board_sha256": "e534daa97945c2f098b1b57b5bb62f5e1abde940ce8c94ed344321646e3c9897",
+  "native_version": "9.0.2",
+  "grid_mm": 1e-06,
+  "native_stderr": "",
+  "copper": [
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "independent_area_mm2": 2120.396096364997,
+      "native_area_mm2": 2120.396096364997,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "independent_area_mm2": 1789.7486622350011,
+      "native_area_mm2": 1789.7486622350011,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    },
+    {
+      "net": "GND",
+      "layer": "In1.Cu",
+      "independent_area_mm2": 2244.9755781350013,
+      "native_area_mm2": 2244.9755781350013,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    },
+    {
+      "net": "GND",
+      "layer": "In2.Cu",
+      "independent_area_mm2": 2083.1210618600003,
+      "native_area_mm2": 2083.1210618600003,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    }
+  ],
+  "passed": true,
+  "scope": "Saved zone fills only. Native KiCad API versus independent KiUtils/Shapely; no refill, DRC, or fabrication signoff."
+}
