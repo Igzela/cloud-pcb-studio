@@ -1,0 +1,719 @@
+{
+  "case": "case4",
+  "scope": "Read-only audit of two exposed Case 4 artifact sets. No rerouting or changes to either board.",
+  "hashes": {
+    "baseline": {
+      "directory": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4",
+      "fastroute_executable_sha256": "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+      "platform": "Linux-6.12.105+-x86_64-with-glibc2.36",
+      "python": "3.12.16 (main, Nov 11 2026, 00:15:59) [Clang 23.1.3 ]",
+      "artifacts_sha256": {
+        "effective_spec.json": "481d3b427c5f11aa2832d76cbe6271684c6d069e9c491145b11f08db2eaaa9dc",
+        "board.dsn": "0df22ceffc1a0b1f250b79ae23381ccb815741303cde4f069b0e64563267a69e",
+        "board_freerouting.dsn": "ad31e9af721c3b5174dae6d8efeb7050287ea119013186f04c86a6bb2fe9e131",
+        "diff_pairs.txt": "693e4555fe43dd33d6c0a2df88b17627f2e3d4da97871345f7c0d05535bc9f11",
+        "pair_tuning.txt": "0225f4eed7dc2903393b629ec7685bc6a37a7af86b69d3a998051fc44f31a2b3",
+        "board_fastroute_individual.ses": "30711e899c878fe50c8fe66439a991f6dad54b28a9d4cc18a553826f7f8a337f",
+        "board_freerouting.ses": "a652060fc64be7975664a1cf88df56d3d7f9be803f7412801f63b1aa6f188b4e",
+        "direct_repair_replay/fixed.dsn": "4ff1a3e07689d4c384dad341888a3e37f3d64f5596d75ecf332942c044230234",
+        "routed.kicad_pcb": "44b5ecd296be056606c4ba7fefe4be4dffa2e84cae3bde4f9d928af2ccc301e8",
+        "board_unrouted.kicad_pcb": "4527c59e4501b7c38eb4dee8bc690fe40a08ef85f73c675b358a6888572d14a6",
+        "board_fastroute.ses": "083dcae3253a9f5653fef8a9761176c8fa2a47e26682db93c710dd2213644d21",
+        "fastroute_primary.log": "78c5b110dc09107ec9ebba256a3a46279f5f15c26c96ddfbc87c89e4269d55e1",
+        "direct_repair_replay/fixed.ses": "efe39d28e30784ad5055c4af3d9488391ed5765e7ec5a074cc2616b15cdf2609",
+        "fastroute_before_direct_repair_report.json": "026acbf73861f288665a100ffeb670321db23effb2ff332967e8782716d39f17",
+        "blind_run_report.json": "7a6c44d5d09b7c8a57a4bea62e1921bd12fc46022ef3026c608802ac16172ae9",
+        "metrics.json": "c4675693cac4c1d4c0863881603e0883be649b60d59e5fc484c9b35dc8d17a5d"
+      }
+    },
+    "candidate": {
+      "directory": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case4",
+      "fastroute_executable_sha256": "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "artifacts_sha256": {
+        "effective_spec.json": "481d3b427c5f11aa2832d76cbe6271684c6d069e9c491145b11f08db2eaaa9dc",
+        "board.dsn": "0df22ceffc1a0b1f250b79ae23381ccb815741303cde4f069b0e64563267a69e",
+        "board_freerouting.dsn": "ad31e9af721c3b5174dae6d8efeb7050287ea119013186f04c86a6bb2fe9e131",
+        "diff_pairs.txt": "693e4555fe43dd33d6c0a2df88b17627f2e3d4da97871345f7c0d05535bc9f11",
+        "pair_tuning.txt": "0225f4eed7dc2903393b629ec7685bc6a37a7af86b69d3a998051fc44f31a2b3",
+        "board_fastroute_individual.ses": "30711e899c878fe50c8fe66439a991f6dad54b28a9d4cc18a553826f7f8a337f",
+        "board_freerouting.ses": "a652060fc64be7975664a1cf88df56d3d7f9be803f7412801f63b1aa6f188b4e",
+        "direct_repair_replay/fixed.dsn": "4ff1a3e07689d4c384dad341888a3e37f3d64f5596d75ecf332942c044230234",
+        "routed.kicad_pcb": "5062cce8c0e673ee6a80720f77e4231011b04ea09ba86dfa1f9e2f2a827c0405",
+        "board_unrouted.kicad_pcb": "87bce74c81d3c73064121f8559235179b611ea3ad21aefc525232e73e09acbbc",
+        "board_fastroute.ses": "57c292ddfb4b6724194c72896bdcf503d8369a7cef51007066c5a3abe24cc3b0",
+        "fastroute_primary.log": "a58d0648e8663c4633ebeb39277969144888fdd835662420cc9dba2e3e9e0a80",
+        "direct_repair_replay/fixed.ses": "41821679aef6b1507e766dbc51ddc56c1f5b32aa2ec4d1f78703ba8836af1e5d",
+        "fastroute_before_direct_repair_report.json": "ff27ca75e0e80ef7d9aca49f4ddba8f772aa5a965f35a07b212d547571aab755",
+        "blind_run_report.json": "55269a844feae980288989a801b5844c4219b27b28488bea152374a2199d59b6",
+        "metrics.json": "f79003c4127f15843dd1eaa5fbd13b6d98bcdf2ce265b12b85d69f41887e1a2e"
+      }
+    }
+  },
+  "identical_file_content": [
+    "effective_spec.json",
+    "board.dsn",
+    "board_freerouting.dsn",
+    "diff_pairs.txt",
+    "pair_tuning.txt",
+    "board_fastroute_individual.ses",
+    "board_freerouting.ses",
+    "direct_repair_replay/fixed.dsn"
+  ],
+  "footprint_poses_and_pad_declarations_identical": true,
+  "footprint_count": 117,
+  "primary_command_flags": [
+    "fastroute",
+    "-de",
+    "<case4-sandbox>/board.dsn",
+    "-do",
+    "<case4-sandbox>/board_fastroute.ses",
+    "--report=<case4-sandbox>/fastroute_report.json",
+    "--max-time=110",
+    "--multi-start=2",
+    "--router.autorouter.max_threads=2",
+    "--router.neck_width_um=160",
+    "--router.min_trace_width_um=125",
+    "--layer-heights=0.035,0.245,1.328,1.591",
+    "--router.copper_to_edge_clearance_um=500",
+    "--no-neckdown-classes=DIFF_PAIR_000",
+    "--pairs=<case4-sandbox>/diff_pairs.txt"
+  ],
+  "selected_routing_mode": "coupled_pairs",
+  "identical_direct_repair": {
+    "status": "accepted",
+    "proposals": [
+      {
+        "net": "Net-(D3-K)",
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "start_xy": [
+          14.96,
+          87.02
+        ],
+        "end_xy": [
+          17.5,
+          87.02
+        ]
+      }
+    ],
+    "original_unrouted": 1,
+    "verified_unrouted": 0,
+    "original_lvs_opens": 1,
+    "verified_lvs_opens": 0
+  },
+  "observed_primary_log_phases": {
+    "baseline": [
+      "   17.853 INFO  Multi-start variant 1: 1 unrouted, 2 violations, router score 995.64.",
+      "   17.886 INFO  Optimization stage started. Baseline router score: 995.64, optimizer score: 710.56, incomplete connections: 1, clearance violations: 2.",
+      "   17.886 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).",
+      "   48.287 INFO  Optimizer pass #1 was completed in 30.40 seconds (391 of 391 candidates) with the score of 729.24 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).",
+      "   77.236 INFO  Optimizer pass #2 was completed in 28.94 seconds (379 of 379 candidates) with the score of 745.85 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).",
+      "   77.240 INFO  Optimization stage completed: Baseline router score: 995.64, baseline optimizer score: 710.56, final router score: 995.64, final optimizer score: 745.85, completed in 59.35 seconds.",
+      "   77.377 INFO  Multi-start variant 1: 1 unrouted, 2 violations, router score 995.64.",
+      "   77.405 INFO  Optimization stage started. Baseline router score: 995.64, optimizer score: 745.85, incomplete connections: 1, clearance violations: 2.",
+      "   77.405 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).",
+      "   84.179 INFO  Optimizer pass #1 was completed in 6.77 seconds (89 of 382 candidates) with the score of 748.81 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).",
+      "   84.182 INFO  Optimization stage completed: Baseline router score: 995.64, baseline optimizer score: 745.85, final router score: 995.64, final optimizer score: 748.81, completed in 6.78 seconds.",
+      "   84.183 INFO  routing finished in 83.96 s",
+      "   84.317 INFO  diff pair /USB_D+ / /USB_D-: length difference -0.017 -> -0.017 mm (tolerance 0.20)",
+      "   84.317 INFO  diff pairs finished in 0.13 s"
+    ],
+    "candidate": [
+      "   23.835 INFO  Multi-start variant 1: 1 unrouted, 2 violations, router score 995.64.",
+      "   23.873 INFO  Optimization stage started. Baseline router score: 995.64, optimizer score: 710.56, incomplete connections: 1, clearance violations: 2.",
+      "   23.873 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).",
+      "   61.414 INFO  Optimizer pass #1 was completed in 37.54 seconds (391 of 391 candidates) with the score of 729.24 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).",
+      "   83.938 INFO  Optimizer stage timed out.",
+      "   85.276 INFO  Optimizer pass #2 was completed in 23.86 seconds (280 of 379 candidates) with the score of 733.39 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).",
+      "   85.278 INFO  Optimization stage completed with timeout: Baseline router score: 995.64, baseline optimizer score: 710.56, final router score: 995.64, final optimizer score: 733.39, completed in 61.41 seconds.",
+      "   85.436 INFO  Multi-start variant 1: 1 unrouted, 2 violations, router score 995.64.",
+      "   85.471 INFO  Optimization stage started. Baseline router score: 995.64, optimizer score: 733.39, incomplete connections: 1, clearance violations: 2.",
+      "   85.471 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).",
+      "  110.044 WARN  --max-time (110 s) reached: finishing with the best result so far",
+      "  110.088 INFO  Optimizer pass #1 was completed in 24.62 seconds (264 of 379 candidates) with the score of 731.61 (1 unrouted and 2 violations, 2 of them pre-existing between fixed items).",
+      "  110.088 INFO  Optimizer pass #1 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 733.39, incomplete connections: 1, clearance violations: 2).",
+      "  110.138 INFO  Optimization stage interrupted: Baseline router score: 995.64, baseline optimizer score: 733.39, final router score: 995.64, final optimizer score: 733.39, completed in 24.67 seconds.",
+      "  110.141 INFO  routing finished in 109.88 s"
+    ]
+  },
+  "before_direct_repair_router_stats": {
+    "baseline": {
+      "unrouted": 1,
+      "violations": 2,
+      "vias": 120,
+      "traces": 763,
+      "trace_length_mm": 3116.0337,
+      "router_score": 995.6376,
+      "optimizer_score": 748.8138
+    },
+    "candidate": {
+      "unrouted": 1,
+      "violations": 2,
+      "vias": 128,
+      "traces": 763,
+      "trace_length_mm": 3126.7468,
+      "router_score": 995.6376,
+      "optimizer_score": 733.3926
+    }
+  },
+  "saved_board_metrics": {
+    "baseline": {
+      "unrouted": 0,
+      "opens": 0,
+      "shorts": 0,
+      "spacing": 0,
+      "via_in_pad": 0,
+      "gerber_failures": 0,
+      "annular_failures": 0,
+      "silk_overlap_mm2": 0.0,
+      "edge_deficit_mm": 0.0,
+      "rf_failures": 0,
+      "mechanical_collisions": 0,
+      "unverified_envelopes": 108,
+      "cap_distance_mm": 13.875,
+      "ground_fill_deficit": 0.0,
+      "wirelength_mm": 3226.585
+    },
+    "candidate": {
+      "unrouted": 0,
+      "opens": 0,
+      "shorts": 0,
+      "spacing": 0,
+      "via_in_pad": 0,
+      "gerber_failures": 0,
+      "annular_failures": 0,
+      "silk_overlap_mm2": 0.0,
+      "edge_deficit_mm": 0.0,
+      "rf_failures": 0,
+      "mechanical_collisions": 0,
+      "unverified_envelopes": 108,
+      "cap_distance_mm": 13.875,
+      "ground_fill_deficit": 0.0,
+      "wirelength_mm": 3237.298
+    }
+  },
+  "saved_tracks_length_mm": {
+    "baseline": 3226.584513,
+    "candidate": 3237.297848,
+    "net_deltas": [
+      {
+        "name": "/M1_CS",
+        "baseline": 34.524517,
+        "candidate": 22.732906,
+        "delta": -11.791612
+      },
+      {
+        "name": "/3V3",
+        "baseline": 232.715467,
+        "candidate": 240.73563,
+        "delta": 8.020162
+      },
+      {
+        "name": "/M4_CS_ADC",
+        "baseline": 31.335472,
+        "candidate": 34.776533,
+        "delta": 3.441061
+      },
+      {
+        "name": "/VMOT",
+        "baseline": 176.451891,
+        "candidate": 173.227444,
+        "delta": -3.224447
+      },
+      {
+        "name": "/3V3_M1",
+        "baseline": 50.048955,
+        "candidate": 47.395183,
+        "delta": -2.653772
+      },
+      {
+        "name": "/ENCB_M3",
+        "baseline": 31.318173,
+        "candidate": 33.869888,
+        "delta": 2.551715
+      },
+      {
+        "name": "Net-(U4-A2)",
+        "baseline": 20.520267,
+        "candidate": 22.259021,
+        "delta": 1.738754
+      },
+      {
+        "name": "/M4_CS",
+        "baseline": 21.625393,
+        "candidate": 23.21902,
+        "delta": 1.593627
+      },
+      {
+        "name": "/M4_PWM_ESP",
+        "baseline": 17.579785,
+        "candidate": 18.969719,
+        "delta": 1.389934
+      },
+      {
+        "name": "/M3_INA",
+        "baseline": 13.520082,
+        "candidate": 14.870365,
+        "delta": 1.350282
+      },
+      {
+        "name": "/SEL_1_CTRL",
+        "baseline": 13.130044,
+        "candidate": 14.413012,
+        "delta": 1.282968
+      },
+      {
+        "name": "/ESP_EN",
+        "baseline": 74.327315,
+        "candidate": 75.432429,
+        "delta": 1.105114
+      },
+      {
+        "name": "/M3_CS",
+        "baseline": 29.427475,
+        "candidate": 30.360978,
+        "delta": 0.933503
+      },
+      {
+        "name": "/Red_LED",
+        "baseline": 23.241441,
+        "candidate": 23.812934,
+        "delta": 0.571493
+      },
+      {
+        "name": "/I2C_SDA",
+        "baseline": 50.401446,
+        "candidate": 50.927014,
+        "delta": 0.525568
+      },
+      {
+        "name": "/M1_CS_ADC",
+        "baseline": 40.8281,
+        "candidate": 40.344811,
+        "delta": -0.483289
+      },
+      {
+        "name": "Net-(U3-BST)",
+        "baseline": 22.657573,
+        "candidate": 23.108452,
+        "delta": 0.45088
+      },
+      {
+        "name": "/5V_USB",
+        "baseline": 51.116569,
+        "candidate": 51.534969,
+        "delta": 0.4184
+      },
+      {
+        "name": "/M3_PWM",
+        "baseline": 20.309252,
+        "candidate": 20.724223,
+        "delta": 0.414971
+      },
+      {
+        "name": "/3V3_m3",
+        "baseline": 52.358991,
+        "candidate": 52.766581,
+        "delta": 0.40759
+      },
+      {
+        "name": "/M3_INB_ESP32",
+        "baseline": 23.54796,
+        "candidate": 23.945591,
+        "delta": 0.397632
+      },
+      {
+        "name": "/I2C_SCL",
+        "baseline": 67.469886,
+        "candidate": 67.834363,
+        "delta": 0.364476
+      },
+      {
+        "name": "Net-(U3-SW)",
+        "baseline": 30.738159,
+        "candidate": 31.052785,
+        "delta": 0.314626
+      },
+      {
+        "name": "/M1_INA",
+        "baseline": 18.812269,
+        "candidate": 19.12085,
+        "delta": 0.308581
+      },
+      {
+        "name": "/M4_INB",
+        "baseline": 7.172907,
+        "candidate": 7.430242,
+        "delta": 0.257336
+      },
+      {
+        "name": "/M4_PWM",
+        "baseline": 26.666118,
+        "candidate": 26.868752,
+        "delta": 0.202633
+      },
+      {
+        "name": "/M3_OUTA",
+        "baseline": 47.703276,
+        "candidate": 47.898478,
+        "delta": 0.195202
+      },
+      {
+        "name": "/ENCA_M3",
+        "baseline": 31.516727,
+        "candidate": 31.69838,
+        "delta": 0.181652
+      },
+      {
+        "name": "/SEL_0",
+        "baseline": 70.655049,
+        "candidate": 70.825923,
+        "delta": 0.170874
+      },
+      {
+        "name": "/3v3_light",
+        "baseline": 32.440736,
+        "candidate": 32.603468,
+        "delta": 0.162731
+      },
+      {
+        "name": "/M1_INB",
+        "baseline": 10.351342,
+        "candidate": 10.482851,
+        "delta": 0.131509
+      },
+      {
+        "name": "/USB_D+",
+        "baseline": 5.709428,
+        "candidate": 5.821489,
+        "delta": 0.112061
+      },
+      {
+        "name": "/M2_CS_ADC",
+        "baseline": 47.633525,
+        "candidate": 47.522581,
+        "delta": -0.110944
+      },
+      {
+        "name": "Net-(U4-A1)",
+        "baseline": 22.57906,
+        "candidate": 22.638107,
+        "delta": 0.059047
+      },
+      {
+        "name": "/M3_INB",
+        "baseline": 7.493171,
+        "candidate": 7.437997,
+        "delta": -0.055173
+      },
+      {
+        "name": "/M1_INA_ESP32",
+        "baseline": 24.360645,
+        "candidate": 24.339958,
+        "delta": -0.020686
+      },
+      {
+        "name": "/SEL_1",
+        "baseline": 67.280961,
+        "candidate": 67.279718,
+        "delta": -0.001243
+      },
+      {
+        "name": "/M2_CS",
+        "baseline": 29.929024,
+        "candidate": 29.929082,
+        "delta": 5.9e-05
+      },
+      {
+        "name": "/M3_OUTB",
+        "baseline": 48.316058,
+        "candidate": 48.316116,
+        "delta": 5.9e-05
+      }
+    ],
+    "layer_deltas": [
+      {
+        "name": "F.Cu",
+        "baseline": 1699.037752,
+        "candidate": 1616.324959,
+        "delta": -82.712793
+      },
+      {
+        "name": "In2.Cu",
+        "baseline": 1032.573006,
+        "candidate": 1092.467917,
+        "delta": 59.894911
+      },
+      {
+        "name": "B.Cu",
+        "baseline": 494.973755,
+        "candidate": 528.504973,
+        "delta": 33.531217
+      }
+    ],
+    "changed_copper_net_count": 46,
+    "changed_segment_arc_via_multiset_count": 707
+  },
+  "primary_ses_tracks_length_mm": {
+    "baseline": 3116.033459,
+    "candidate": 3126.746795,
+    "net_deltas": [
+      {
+        "name": "/M1_CS",
+        "baseline": 34.524517,
+        "candidate": 22.732906,
+        "delta": -11.791612
+      },
+      {
+        "name": "/3V3",
+        "baseline": 232.715467,
+        "candidate": 240.73563,
+        "delta": 8.020162
+      },
+      {
+        "name": "/M4_CS_ADC",
+        "baseline": 31.335472,
+        "candidate": 34.776533,
+        "delta": 3.441061
+      },
+      {
+        "name": "/VMOT",
+        "baseline": 176.451891,
+        "candidate": 173.227444,
+        "delta": -3.224447
+      },
+      {
+        "name": "/3V3_M1",
+        "baseline": 50.048955,
+        "candidate": 47.395183,
+        "delta": -2.653772
+      },
+      {
+        "name": "/ENCB_M3",
+        "baseline": 31.318173,
+        "candidate": 33.869888,
+        "delta": 2.551715
+      },
+      {
+        "name": "Net-(U4-A2)",
+        "baseline": 20.520267,
+        "candidate": 22.259021,
+        "delta": 1.738754
+      },
+      {
+        "name": "/M4_CS",
+        "baseline": 21.625393,
+        "candidate": 23.21902,
+        "delta": 1.593627
+      },
+      {
+        "name": "/M4_PWM_ESP",
+        "baseline": 17.579785,
+        "candidate": 18.969719,
+        "delta": 1.389934
+      },
+      {
+        "name": "/M3_INA",
+        "baseline": 13.520082,
+        "candidate": 14.870365,
+        "delta": 1.350282
+      },
+      {
+        "name": "/SEL_1_CTRL",
+        "baseline": 13.130044,
+        "candidate": 14.413012,
+        "delta": 1.282968
+      },
+      {
+        "name": "/ESP_EN",
+        "baseline": 74.327315,
+        "candidate": 75.432429,
+        "delta": 1.105114
+      },
+      {
+        "name": "/M3_CS",
+        "baseline": 29.427475,
+        "candidate": 30.360978,
+        "delta": 0.933503
+      },
+      {
+        "name": "/Red_LED",
+        "baseline": 23.241441,
+        "candidate": 23.812934,
+        "delta": 0.571493
+      },
+      {
+        "name": "/I2C_SDA",
+        "baseline": 50.401446,
+        "candidate": 50.927014,
+        "delta": 0.525568
+      },
+      {
+        "name": "/M1_CS_ADC",
+        "baseline": 40.8281,
+        "candidate": 40.344811,
+        "delta": -0.483289
+      },
+      {
+        "name": "Net-(U3-BST)",
+        "baseline": 22.657573,
+        "candidate": 23.108452,
+        "delta": 0.45088
+      },
+      {
+        "name": "/5V_USB",
+        "baseline": 51.116569,
+        "candidate": 51.534969,
+        "delta": 0.4184
+      },
+      {
+        "name": "/M3_PWM",
+        "baseline": 20.309252,
+        "candidate": 20.724223,
+        "delta": 0.414971
+      },
+      {
+        "name": "/3V3_m3",
+        "baseline": 52.358991,
+        "candidate": 52.766581,
+        "delta": 0.40759
+      },
+      {
+        "name": "/M3_INB_ESP32",
+        "baseline": 23.54796,
+        "candidate": 23.945591,
+        "delta": 0.397632
+      },
+      {
+        "name": "/I2C_SCL",
+        "baseline": 67.469886,
+        "candidate": 67.834363,
+        "delta": 0.364476
+      },
+      {
+        "name": "Net-(U3-SW)",
+        "baseline": 30.738159,
+        "candidate": 31.052785,
+        "delta": 0.314626
+      },
+      {
+        "name": "/M1_INA",
+        "baseline": 18.812269,
+        "candidate": 19.12085,
+        "delta": 0.308581
+      },
+      {
+        "name": "/M4_INB",
+        "baseline": 7.172907,
+        "candidate": 7.430242,
+        "delta": 0.257336
+      },
+      {
+        "name": "/M4_PWM",
+        "baseline": 26.666118,
+        "candidate": 26.868752,
+        "delta": 0.202633
+      },
+      {
+        "name": "/M3_OUTA",
+        "baseline": 47.703276,
+        "candidate": 47.898478,
+        "delta": 0.195202
+      },
+      {
+        "name": "/ENCA_M3",
+        "baseline": 31.516727,
+        "candidate": 31.69838,
+        "delta": 0.181652
+      },
+      {
+        "name": "/SEL_0",
+        "baseline": 70.655049,
+        "candidate": 70.825923,
+        "delta": 0.170874
+      },
+      {
+        "name": "/3v3_light",
+        "baseline": 32.440736,
+        "candidate": 32.603468,
+        "delta": 0.162731
+      },
+      {
+        "name": "/M1_INB",
+        "baseline": 10.351342,
+        "candidate": 10.482851,
+        "delta": 0.131509
+      },
+      {
+        "name": "/USB_D+",
+        "baseline": 5.709428,
+        "candidate": 5.821489,
+        "delta": 0.112061
+      },
+      {
+        "name": "/M2_CS_ADC",
+        "baseline": 47.633525,
+        "candidate": 47.522581,
+        "delta": -0.110944
+      },
+      {
+        "name": "Net-(U4-A1)",
+        "baseline": 22.57906,
+        "candidate": 22.638107,
+        "delta": 0.059047
+      },
+      {
+        "name": "/M3_INB",
+        "baseline": 7.493171,
+        "candidate": 7.437997,
+        "delta": -0.055173
+      },
+      {
+        "name": "/M1_INA_ESP32",
+        "baseline": 24.360645,
+        "candidate": 24.339958,
+        "delta": -0.020686
+      },
+      {
+        "name": "/SEL_1",
+        "baseline": 67.280961,
+        "candidate": 67.279718,
+        "delta": -0.001243
+      },
+      {
+        "name": "/M2_CS",
+        "baseline": 29.929024,
+        "candidate": 29.929082,
+        "delta": 5.9e-05
+      },
+      {
+        "name": "/M3_OUTB",
+        "baseline": 48.316058,
+        "candidate": 48.316116,
+        "delta": 5.9e-05
+      }
+    ],
+    "layer_deltas": [
+      {
+        "name": "F.Cu",
+        "baseline": 1588.486698,
+        "candidate": 1505.773905,
+        "delta": -82.712793
+      },
+      {
+        "name": "In2.Cu",
+        "baseline": 1032.573006,
+        "candidate": 1092.467917,
+        "delta": 59.894911
+      },
+      {
+        "name": "B.Cu",
+        "baseline": 494.973755,
+        "candidate": 528.504973,
+        "delta": 33.531217
+      }
+    ]
+  }
+}

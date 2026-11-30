@@ -1,0 +1,39 @@
+{
+  "case": "case4",
+  "version": "9.0.2",
+  "pcb_sha256": "5062cce8c0e673ee6a80720f77e4231011b04ea09ba86dfa1f9e2f2a827c0405",
+  "command": [
+    "kicad-cli",
+    "pcb",
+    "export",
+    "gerbers",
+    "--no-protel-ext",
+    "--layers",
+    "F.Cu,In1.Cu,In2.Cu,B.Cu",
+    "--output",
+    "/workspace/cloud-pcb-studio/.run/verification-integrity/native-zones-resumed-kicad/case4/gerbers",
+    "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case4/routed.kicad_pcb"
+  ],
+  "exit_code": 0,
+  "artifacts": {
+    "F_Cu": {
+      "sha256": "d22f80e0cee503b7eea0051307bf0a991c1ffa32ab2a570d522cd20ed9118f49",
+      "size": 856256
+    },
+    "In1_Cu": {
+      "sha256": "3f3859616859eb538cc9ccb958633649592ff3705da9a8662b531832f42f4baf",
+      "size": 532556
+    },
+    "In2_Cu": {
+      "sha256": "374c231aeb5cf916cf7d14c57a2df980498f719dbca9eaf21c2c92c04be22c76",
+      "size": 482891
+    },
+    "B_Cu": {
+      "sha256": "46116a9574a3097837dc33faca32f606a0f1e94e48915acc4f29b084009f8233",
+      "size": 489886
+    }
+  },
+  "legacy_conversion": false,
+  "passed": true,
+  "diagnostics": "Plotted to '/workspace/cloud-pcb-studio/.run/verification-integrity/native-zones-resumed-kicad/case4/gerbers/routed-F_Cu.gbr'.\nPlotted to '/workspace/cloud-pcb-studio/.run/verification-integrity/native-zones-resumed-kicad/case4/gerbers/routed-In1_Cu.gbr'.\nPlotted to '/workspace/cloud-pcb-studio/.run/verification-integrity/native-zones-resumed-kicad/case4/gerbers/routed-In2_Cu.gbr'.\nPlotted to '/workspace/cloud-pcb-studio/.run/verification-integrity/native-zones-resumed-kicad/case4/gerbers/routed-B_Cu.gbr'.\n"
+}

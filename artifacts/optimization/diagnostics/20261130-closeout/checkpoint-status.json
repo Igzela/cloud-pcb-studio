@@ -1,0 +1,602 @@
+{
+  "closeout_date_utc": "2026-11-30",
+  "source_commit_of_last_two_rounds": "e81fe88f629945fe35a1743920b6948c8ccd4b3b",
+  "active_baseline": {
+    "format": "optimization_round",
+    "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+    "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
+  },
+  "promotion_occurred": false,
+  "regression_attempts": [
+    {
+      "directory": "artifacts/optimization/runs/20261128T043543481535Z-zone-fill-precision",
+      "manifest_sha256": "2521f266b14b4a53a5ebe5bc3eeaaa3418e1cbdeb17473eabda51214624386f2",
+      "recorded_status": "incomplete",
+      "observed_closeout_status": "incomplete",
+      "tests": {
+        "returncode": 0,
+        "passed": true,
+        "summary": "================ 363 passed, 5165 warnings in 93.74s (0:01:33) =================",
+        "sha256": "5d607ff17866ca3fe553a67d4bc80afc27bae0d629eadf32c6690259665669ae"
+      },
+      "cases": {
+        "case1": {
+          "status": "complete",
+          "artifacts_verified": 39,
+          "runtime_s": 64.037,
+          "reused_from": null
+        },
+        "case2": {
+          "status": "complete",
+          "artifacts_verified": 39,
+          "runtime_s": 110.128,
+          "reused_from": null
+        },
+        "case3": {
+          "status": "failed",
+          "artifacts_verified": 55,
+          "runtime_s": null,
+          "reused_from": null
+        }
+      },
+      "unfinalized_case_files": {},
+      "cases_not_started": [
+        "case10",
+        "case11",
+        "case4",
+        "case5"
+      ]
+    },
+    {
+      "directory": "artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart",
+      "manifest_sha256": "c3ce4a5f8604d1bbce23a1503cd5b527f05639a850bc9d4ed6072c6b1bb61f8e",
+      "recorded_status": "incomplete",
+      "observed_closeout_status": "incomplete",
+      "tests": {
+        "returncode": 0,
+        "passed": true,
+        "summary": "================ 363 passed, 5165 warnings in 81.24s (0:01:21) =================",
+        "sha256": "1ce972cb97934b0ed4bc4e9f177d623dc74dabef8a670cc2bac880fc0bcbc936"
+      },
+      "cases": {
+        "case1": {
+          "status": "complete",
+          "artifacts_verified": 39,
+          "runtime_s": 65.753,
+          "reused_from": null
+        },
+        "case2": {
+          "status": "complete",
+          "artifacts_verified": 39,
+          "runtime_s": 221.862,
+          "reused_from": null
+        },
+        "case3": {
+          "status": "complete",
+          "artifacts_verified": 63,
+          "runtime_s": 478.083,
+          "reused_from": null
+        },
+        "case4": {
+          "status": "failed",
+          "artifacts_verified": 43,
+          "runtime_s": null,
+          "reused_from": null
+        }
+      },
+      "unfinalized_case_files": {},
+      "cases_not_started": [
+        "case10",
+        "case11",
+        "case5"
+      ]
+    },
+    {
+      "directory": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones",
+      "manifest_sha256": "38cb6e035fa951d319828f68059df875c6ca72bb829e89d7a067f99dedda63aa",
+      "recorded_status": "running",
+      "observed_closeout_status": "interrupted",
+      "tests": {
+        "returncode": 0,
+        "passed": true,
+        "summary": "================ 383 passed, 5165 warnings in 108.83s (0:01:48) ================",
+        "sha256": "3318fb9e1bcc33f68dc136c39edbd7342d2dc40086dc9552cd2c7e0751c20cd4"
+      },
+      "cases": {
+        "case1": {
+          "status": "complete",
+          "artifacts_verified": 39,
+          "runtime_s": 68.561,
+          "reused_from": null
+        },
+        "case2": {
+          "status": "complete",
+          "artifacts_verified": 39,
+          "runtime_s": 131.042,
+          "reused_from": null
+        },
+        "case3": {
+          "status": "complete",
+          "artifacts_verified": 63,
+          "runtime_s": 508.011,
+          "reused_from": null
+        }
+      },
+      "unfinalized_case_files": {
+        "case4": {
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/assembly.html": "ee0d763579fb5f80dd7406b461a71804ef7ca31cb31ea1ea171a8b3bb1eb18ca",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/assembly_scene.json": "cf2374d970da43b73e69f777638c7cf2d5da8dbe9bf3ffcf1033dc157648c14a",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/blind_run_report.json": "a64a7b209cb0169d7659c8c95ceb91f1380141c3f7e879118bbd2d6a50308a7c",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/board.dsn": "0df22ceffc1a0b1f250b79ae23381ccb815741303cde4f069b0e64563267a69e",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/board_fastroute.ses": "fb4e7a1d60c1bd5ac246965749e9389a60b99884cd1693b9f255f2047c4f4541",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/board_fastroute_individual.ses": "30711e899c878fe50c8fe66439a991f6dad54b28a9d4cc18a553826f7f8a337f",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/board_freerouting.dsn": "ad31e9af721c3b5174dae6d8efeb7050287ea119013186f04c86a6bb2fe9e131",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/board_freerouting.ses": "a652060fc64be7975664a1cf88df56d3d7f9be803f7412801f63b1aa6f188b4e",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/board_unrouted.kicad_pcb": "8cb379158846409cf14af50849a1a97da9340eb8413efe80c80d4bd69a35c8ac",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/diff_pairs.txt": "693e4555fe43dd33d6c0a2df88b17627f2e3d4da97871345f7c0d05535bc9f11",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair.json": "600c13aee6a7b4e4078d8d8304c648e5050252d8d5bcbe9c27e9d1c7940e95d7",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/control.json": "458ea06bfca5d9fbc8649a9cc79f39e19f42cb3f9f796ea6caab78e5275efafd",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/control.log": "31596ea5d7a90b3fac05e19630ec5e1ee7b2c4f86740828c916584cf79b2f2cd",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/control.ses": "8ec8e21ee06c2ba5d55108a30fda22fbed8af5a94bdcfe9e9dc39e64eead3440",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/fixed.dsn": "4ff1a3e07689d4c384dad341888a3e37f3d64f5596d75ecf332942c044230234",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/fixed.json": "4bdeabdafcc6248aeec0f2323cf74c843485b947ed21c1c8ad74e345629e7855",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/fixed.log": "f312f64df592b12ab57770ff7971d48a3991944fc11356785322e40f11fb1260",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/direct_repair_replay/fixed.ses": "350ab92f0193413ebe7c8d28cf45a015ce30582cee2e80da401b60e580e7d46d",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/effective_spec.json": "481d3b427c5f11aa2832d76cbe6271684c6d069e9c491145b11f08db2eaaa9dc",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/fastroute_before_direct_repair_report.json": "568412a92bd4887c777e7906172e7a5197da8d6e9ed10339298f7c7d99d759bf",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/fastroute_individual.log": "073c3aeff345e469b91b5b3917292262128fc8d91b02dd900c053958e1bf99f3",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/fastroute_individual_report.json": "7952729f15d60d079c1e8465f4abb184a37195154233326f676963d7c3a32dac",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/fastroute_primary.log": "0fb408e8e3365d401090507fb263d903709861ecbcb3d844df53c80b0b1512e9",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/fastroute_report.json": "4bdeabdafcc6248aeec0f2323cf74c843485b947ed21c1c8ad74e345629e7855",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/freerouting.log": "72e7d4c9da284094f7ab4a51a42f970ca7b23f34ba1df7fdef8d9a24c4b8206a",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/freerouting_comparison.json": "8bc164d5912a708cf1a1baf42820ba50a45bd5d521bed7453fe1f41a8dfc16d1",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/B_Cu.gbr": "9b762de0201917062368b4cdedf1801969375ba164478b82228f8eaa7d4f8837",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/B_Mask.gbr": "95607b16574a35ac91131369446da74cbd95f7a26e529f2422a16ab57848972f",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/Edge_Cuts.gbr": "d2dc4b7eadc752dff82502ba3bf39a7d3aa0e8db3d90d7c34fa88297f27dbfdd",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/F_Cu.gbr": "272eb115054036cb37403fcd660dc2c22da1d8c92c7e6c2335a75f09b0735776",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/F_Mask.gbr": "8878a8a58f1b8e0f774bd352b448daa3cafe6480c5de9a358cdc687df125a9e0",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/F_Paste.gbr": "92f838da1df5cd5e493e4e4862628fa51b626353b8f424f145162b2aff50cc47",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/F_SilkS.gbr": "f9c9334ae7d32bef0a4ce2c17e3dae14192b15137e3466e955a0fec0c6e4a241",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/In1_Cu.gbr": "1d1516645248080fb3d0a62e9ad03d8da3a8c7402ec2fab26b9bb7c2e02f90a0",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/In2_Cu.gbr": "39acedfb398d778c729bd2de9adae648200591a29c9adc0a4339f7c0cdd0f7ef",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/NPTH.drl": "aac7df53d4427879efd26e3fee45567bdcf8fd5916dff79fbf0a9d765f21e40b",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/gerbers/PTH.drl": "206a12644e54ebe8f0d83c5570b7296047e8fda600b6c0ab685a0976994eea2a",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/pair_tuning.txt": "0225f4eed7dc2903393b629ec7685bc6a37a7af86b69d3a998051fc44f31a2b3",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/routed.kicad_pcb": "9ed8f48f9b6c9346fc8dc85ce3d9d02f783acddc369d68e84245062158971e38",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/router_processes.json": "5b027d3542718f39c6d8ec96bee41f5066cd66b08833d3ccb5100b95f001f65f",
+          "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case4/solver.log": "65b7d3963ac283f9ae0be2be42cb355d8f44715eefdc29505580ff48d953449a"
+        }
+      },
+      "cases_not_started": [
+        "case10",
+        "case11",
+        "case5"
+      ]
+    },
+    {
+      "directory": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed",
+      "manifest_sha256": "31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b",
+      "recorded_status": "running",
+      "observed_closeout_status": "interrupted",
+      "tests": {
+        "returncode": 0,
+        "passed": true,
+        "summary": "================ 383 passed, 5165 warnings in 116.74s (0:01:56) ================",
+        "sha256": "89d98e902aea392ffc3eda198037128572e6558cea2d15587cc69b38362342c1"
+      },
+      "cases": {
+        "case1": {
+          "status": "complete",
+          "artifacts_verified": 39,
+          "runtime_s": 16.919,
+          "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case1",
+          "native_filled_net_layers_at_1nm": 5,
+          "native_gerber_copper_layers": 4,
+          "engineering_metrics": {
+            "unrouted": 0,
+            "opens": 0,
+            "shorts": 0,
+            "spacing": 0,
+            "via_in_pad": 0,
+            "gerber_failures": 0,
+            "annular_failures": 0,
+            "silk_overlap_mm2": 0.0,
+            "edge_deficit_mm": 0.0,
+            "rf_failures": 0,
+            "mechanical_collisions": 0,
+            "unverified_envelopes": 46,
+            "cap_distance_mm": 3.345,
+            "ground_fill_deficit": 0.0,
+            "wirelength_mm": 953.306
+          }
+        },
+        "case2": {
+          "status": "complete",
+          "artifacts_verified": 39,
+          "runtime_s": 19.441,
+          "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case2",
+          "native_filled_net_layers_at_1nm": 6,
+          "native_gerber_copper_layers": 4,
+          "engineering_metrics": {
+            "unrouted": 0,
+            "opens": 0,
+            "shorts": 0,
+            "spacing": 0,
+            "via_in_pad": 0,
+            "gerber_failures": 0,
+            "annular_failures": 0,
+            "silk_overlap_mm2": 0.0,
+            "edge_deficit_mm": 0.0,
+            "rf_failures": 1,
+            "mechanical_collisions": 0,
+            "unverified_envelopes": 59,
+            "cap_distance_mm": 7.706,
+            "ground_fill_deficit": 0.0,
+            "wirelength_mm": 1248.608
+          }
+        },
+        "case3": {
+          "status": "complete",
+          "artifacts_verified": 63,
+          "runtime_s": 20.318,
+          "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case3",
+          "native_filled_net_layers_at_1nm": 4,
+          "native_gerber_copper_layers": 4,
+          "engineering_metrics": {
+            "unrouted": 0,
+            "opens": 0,
+            "shorts": 0,
+            "spacing": 0,
+            "via_in_pad": 0,
+            "gerber_failures": 0,
+            "annular_failures": 0,
+            "silk_overlap_mm2": 0.0,
+            "edge_deficit_mm": 0.0,
+            "rf_failures": 0,
+            "mechanical_collisions": 0,
+            "unverified_envelopes": 74,
+            "cap_distance_mm": 3.949,
+            "ground_fill_deficit": 0.0,
+            "wirelength_mm": 1115.612
+          }
+        },
+        "case4": {
+          "status": "complete",
+          "artifacts_verified": 51,
+          "runtime_s": 541.197,
+          "reused_from": null,
+          "native_filled_net_layers_at_1nm": 4,
+          "native_gerber_copper_layers": 4,
+          "engineering_metrics": {
+            "unrouted": 0,
+            "opens": 0,
+            "shorts": 0,
+            "spacing": 0,
+            "via_in_pad": 0,
+            "gerber_failures": 0,
+            "annular_failures": 0,
+            "silk_overlap_mm2": 0.0,
+            "edge_deficit_mm": 0.0,
+            "rf_failures": 0,
+            "mechanical_collisions": 0,
+            "unverified_envelopes": 108,
+            "cap_distance_mm": 13.875,
+            "ground_fill_deficit": 0.0,
+            "wirelength_mm": 3237.298
+          }
+        },
+        "case5": {
+          "status": "complete",
+          "artifacts_verified": 88,
+          "runtime_s": 775.882,
+          "reused_from": null,
+          "native_filled_net_layers_at_1nm": 4,
+          "native_gerber_copper_layers": 4,
+          "engineering_metrics": {
+            "unrouted": 2,
+            "opens": 2,
+            "shorts": 0,
+            "spacing": 0,
+            "via_in_pad": 0,
+            "gerber_failures": 0,
+            "annular_failures": 0,
+            "silk_overlap_mm2": 0.0,
+            "edge_deficit_mm": 0.2,
+            "rf_failures": 0,
+            "mechanical_collisions": 0,
+            "unverified_envelopes": 52,
+            "cap_distance_mm": 6.884,
+            "ground_fill_deficit": 0.06220000000000003,
+            "wirelength_mm": 924.163
+          }
+        }
+      },
+      "unfinalized_case_files": {
+        "case10": {
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/assembly.html": "4d868b20d7db18adca70297658b816b23d76f59e5d2519fdb1c24f65577987b7",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/assembly_scene.json": "c0b41e819df9cab157ca054cee797c352c3972533632bf9237ad8bc71838610d",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/blind_run_report.json": "cc177a060edc93b904652e583df69404f7f7d1771190429baf898a3f8e9ed9df",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/board.dsn": "31623d631d4f95db05d94fc7e3543db3f11be876d05136ac6f6ad6867b0e1aa8",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/board_fastroute.ses": "61d342624b62fe1c412399328b29ed1e12e851b21b60ff4705233b60e3c611a7",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/board_fastroute_coupled.ses": "16d20d4419f4e2d18310f38d6d1cd3f60e533a43a323f049972c1c457206f64f",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/board_fastroute_individual.ses": "9db373ca0b61e7749d183df26df7df5e08224ce58ae2ebab5724594ac7ac24a8",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/board_freerouting.dsn": "a5926e822461ecf3756dd0fb2f9c97de47c215a789a3a6e508736b787794c13e",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/board_freerouting.ses": "68b7bb94f234a509db0c4e645dd66bac46312821dac2337995e5154d7e747332",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/board_unrouted.kicad_pcb": "6ef53f598574add8269f62833a2e212277c5decb25bf61eec5187039a47d523e",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape.json": "1ca909c4a01be377c32e649a6721630121e1118db2d2af6a606835c6a02b09f6",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/board.dsn": "31623d631d4f95db05d94fc7e3543db3f11be876d05136ac6f6ad6867b0e1aa8",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/board_fastroute.ses": "61d342624b62fe1c412399328b29ed1e12e851b21b60ff4705233b60e3c611a7",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/board_fastroute_coupled.ses": "80ea6e0c2f7d9da2f8784700b6a58493b4510b85ba35666aa8a1a0a805c09ef9",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/board_fastroute_individual.ses": "61d342624b62fe1c412399328b29ed1e12e851b21b60ff4705233b60e3c611a7",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/board_unrouted.kicad_pcb": "6ef53f598574add8269f62833a2e212277c5decb25bf61eec5187039a47d523e",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/direct_repair_replay/control.json": "29ac9ef9338af44bc38fca155b438b628e36bee915b73739857da2bb89b57303",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/direct_repair_replay/control.log": "d42d11229387e7737155eca5df995721c8312b052d36bb11ec51f79713c46065",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/direct_repair_replay/control.ses": "d84d3b13a1c5f66ff88307bfc848542b36b68e415386df2e268c62d1600238be",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/direct_repair_replay/fixed.dsn": "2082f050ead348905f1127f657814cebe0e6f629964686cde9404f56548a83d9",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/direct_repair_replay/fixed.json": "538b8b9048c915b6bfa36ac3a63ce5dc7d805b3a27cde531034f36f4f67940e8",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/direct_repair_replay/fixed.log": "1db3397b8232e31afab6050e145c8d2730b7fa39ccf9fc7069b7d9811bf444bf",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/direct_repair_replay/fixed.ses": "189b596da8a10d103e4b30511f31209fdee50e4bb1795c8865fb13f12abafc77",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/exact_geometry_replay/control.json": "11a57d9662dd1c5cf95d5f54d276985156cc8737ac8b8289cf801bf79640b382",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/exact_geometry_replay/control.log": "60be79527cb33885a3517cb1b092ddd666acdb2629231997d866d1a4a937ec17",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/exact_geometry_replay/control.ses": "189b596da8a10d103e4b30511f31209fdee50e4bb1795c8865fb13f12abafc77",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/exact_geometry_replay/exact.dsn": "9f16d28221b7f5c34d05d1e12be04eedd44f2aa92454a748287032b7f7e387f4",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/exact_geometry_replay/exact.json": "478fa378cd26b27b1d3e1504c6448dc9a676025e8da34a6e2f17307140b36dc0",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/exact_geometry_replay/exact.log": "3d23b38f0294337451bfdfd87a82ecd682b46a4dc5f4a236dc61102517f44e0f",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/exact_geometry_replay/exact.ses": "c0ff3f2eed425025d305d0909b6cb4ab1008a4e4e7a23c41e1c5bc357f42b706",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/fastroute_45deg_report.json": "538b8b9048c915b6bfa36ac3a63ce5dc7d805b3a27cde531034f36f4f67940e8",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/fastroute_before_direct_repair_report.json": "14907d9e8865d0df1ac52c7fa564e712162e613076a59190ff800dca79c22a5f",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/fastroute_coupled_report.json": "10abb90f8d3887e96021daf6b6212c6d7b0d7fdf8b282f296e6eed8c2cd890a0",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/fastroute_individual.log": "3e0b1bd38abb187c8470dc46f49e9d74c61864caba7634c33739a808523d4a45",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/fastroute_individual_report.json": "14907d9e8865d0df1ac52c7fa564e712162e613076a59190ff800dca79c22a5f",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/fastroute_primary.log": "da52a1b986dbc94a48fd68706e8dcd3482a9e3343271b171ae368818e8c612e9",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/fastroute_report.json": "478fa378cd26b27b1d3e1504c6448dc9a676025e8da34a6e2f17307140b36dc0",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/B_Cu.gbr": "2edad479c064a7312fc22f2ad491706e285a354547c3013bf30c3209284ba2d3",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/B_Mask.gbr": "cc3dfeec5212206a8387c14312f578a488948579762094b2201cf8ccc9b3f07e",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/B_Paste.gbr": "cf11d9d82ad16e840fa30f7b99d4afcc73ac8fd49c4741ce34026c432587f3cb",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/B_SilkS.gbr": "a5fc7d21e664aab70052e08963b3b31f87372ad7935472e61ec54a73a59b7fcd",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/Edge_Cuts.gbr": "f16f664692ba5044568c7b845e891aa45f45f6b792e5f90c45f6934e04bb9c10",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/F_Cu.gbr": "2e3e61e5163cb5e9c4bbb33873e9cc48cbe8f67e6b828df5002d372a3bf4b25e",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/F_Mask.gbr": "f5399efc8cf4ab660c46fac619ac68101f4d6924b76793b343d7722759ec4bde",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/F_Paste.gbr": "fa2d4d6e0f4862ba5a7b525f0a3bdf2bb076444fff34189f730c0ab9244206df",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/F_SilkS.gbr": "ad66752228d426457cc6aec8be072542ce867eb454549bd0e5b9e407b19e1f20",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/In1_Cu.gbr": "bae611a34b93db6feec3c7642e8f3527c12fb5789296d65660f5db4ed8b2e12a",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/In2_Cu.gbr": "3db32a7e4b672adf2b94f33d303bfceb7281df5b0f0aa0bb70f6df42bcc24e62",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/NPTH.drl": "e3bf0cc8dc9f210bd30bc8612b81f3a4d209cef00bdd3b3d50b16c42787485a9",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/gerbers/PTH.drl": "46da55fc066b4a167963dfeb9e0cb319ef25f62f68ea92ba50bc6e3527d8608c",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/dense_escape_candidate/pair_tuning.txt": "76e57cc06efd15a3fc5bb8c4846b1e405aab6d73b82fb9e21d8e5023cdbf66ce",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/diff_pairs.txt": "90590a0ec13bd9da920d6eb9c514f3f65ea449db5fa7dedb29b03c19ef9e62be",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/direct_repair.json": "0c533d3608464ddc2fd5644030beb23fcb7e3a8747ce85235f4570f547ad61e5",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/direct_repair_replay/control.json": "86abf5f2ac687ebef3747348f5fcad126742b093b4cf185d60534d37853ce727",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/direct_repair_replay/control.log": "db96e2277e7d92153c7b8335e3ca0280987dd2b3f943083ec5b577ddbb0b9d2c",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/direct_repair_replay/control.ses": "26c1e1a70bb5b72fc4820abb95b570ea8aeed78e8d075dfd637b2ece349744d8",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/direct_repair_replay/fixed.dsn": "3d21918e3546dd495e3fc1d7f1f8ef960c171a2a89d98d84de8aa8672b9075c2",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/direct_repair_replay/fixed.json": "473569fa0a365da456ced0610f4232f3eec4bc034fe2a208924024dc343c10cd",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/direct_repair_replay/fixed.log": "21ef176b1a9415fd7077f1392fb43013c7047e2a78e0f749294adf80257799a9",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/direct_repair_replay/fixed.ses": "907f62de25806b5324239e19171af24b37e8fdf993b7e8ed6a46e4239d5527c6",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/effective_spec.json": "9582e7478360ad636123a43ca5d1607f09885c4977f6163de17ac1a2ba7885f0",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/fastroute_45deg_report.json": "538b8b9048c915b6bfa36ac3a63ce5dc7d805b3a27cde531034f36f4f67940e8",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/fastroute_before_direct_repair_report.json": "e37c09f6099b938d2f0339bc6ee12baa157c73b49f35cfd35cde504faafa00a4",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/fastroute_coupled_report.json": "cc3e4a27965e766f568bc41f5cea50be89353f04583b07e2137fd059b92791b7",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/fastroute_individual.log": "4587e1384735ff9703b2bd3fc2aa5242f27b66af19abf009dc28a3b591a06119",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/fastroute_individual_report.json": "e37c09f6099b938d2f0339bc6ee12baa157c73b49f35cfd35cde504faafa00a4",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/fastroute_primary.log": "e1b203429b5c0d724ed43c4fcb023d89b3c2618fb12f6905ceb0cb15bced738e",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/fastroute_report.json": "478fa378cd26b27b1d3e1504c6448dc9a676025e8da34a6e2f17307140b36dc0",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/freerouting.log": "e49fd31a838158d6e73ed0c068c46ceb479ab76af350b3e042284bb54d374bd1",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/freerouting_comparison.json": "557e21101a6177a26375a954aafb2dd8b8fd2788ce77ce6044a6aed55b7da55a",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/B_Cu.gbr": "2edad479c064a7312fc22f2ad491706e285a354547c3013bf30c3209284ba2d3",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/B_Mask.gbr": "cc3dfeec5212206a8387c14312f578a488948579762094b2201cf8ccc9b3f07e",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/B_Paste.gbr": "cf11d9d82ad16e840fa30f7b99d4afcc73ac8fd49c4741ce34026c432587f3cb",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/B_SilkS.gbr": "a5fc7d21e664aab70052e08963b3b31f87372ad7935472e61ec54a73a59b7fcd",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/Edge_Cuts.gbr": "f16f664692ba5044568c7b845e891aa45f45f6b792e5f90c45f6934e04bb9c10",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/F_Cu.gbr": "2e3e61e5163cb5e9c4bbb33873e9cc48cbe8f67e6b828df5002d372a3bf4b25e",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/F_Mask.gbr": "f5399efc8cf4ab660c46fac619ac68101f4d6924b76793b343d7722759ec4bde",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/F_Paste.gbr": "fa2d4d6e0f4862ba5a7b525f0a3bdf2bb076444fff34189f730c0ab9244206df",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/F_SilkS.gbr": "ad66752228d426457cc6aec8be072542ce867eb454549bd0e5b9e407b19e1f20",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/In1_Cu.gbr": "bae611a34b93db6feec3c7642e8f3527c12fb5789296d65660f5db4ed8b2e12a",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/In2_Cu.gbr": "3db32a7e4b672adf2b94f33d303bfceb7281df5b0f0aa0bb70f6df42bcc24e62",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/NPTH.drl": "e3bf0cc8dc9f210bd30bc8612b81f3a4d209cef00bdd3b3d50b16c42787485a9",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/gerbers/PTH.drl": "46da55fc066b4a167963dfeb9e0cb319ef25f62f68ea92ba50bc6e3527d8608c",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/pair_tuning.txt": "76e57cc06efd15a3fc5bb8c4846b1e405aab6d73b82fb9e21d8e5023cdbf66ce",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/routed.kicad_pcb": "b6dd21222fbc78f3a6aaeca4804debc17deeb5511d8e460832450ddb00ca3dda",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/router_processes.json": "982a1c9096892b3c7843dda53cfe577578a6b07a1c429c1f2427fd6c6411f0c2",
+          "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case10/solver.log": "343b38eb3d590d58ad9828d4b50342bda10e3d4c9593d9143b6d260d9f617127"
+        }
+      },
+      "cases_not_started": [
+        "case11"
+      ],
+      "comparison_of_finalized_cases": {
+        "eligible_for_baseline": false,
+        "hard_gates_passed": false,
+        "engineering_pass": null,
+        "engineering_acceptance": "not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence",
+        "regressions": [
+          {
+            "case": "case4",
+            "metric": "wirelength_mm",
+            "before": 3226.585,
+            "after": 3237.298
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/U2_P",
+              "/U2_N"
+            ],
+            "metric": "differential_skew_excess_mm",
+            "before": [
+              0.8187750985530766,
+              0.8207750985530826
+            ],
+            "after": [
+              2.3457027073365824,
+              2.3477027073365884
+            ]
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/U3TX_P",
+              "/U3TX_N"
+            ],
+            "metric": "differential_skew_excess_mm",
+            "before": [
+              2.784938805776611,
+              2.786938805776628
+            ],
+            "after": [
+              6.047508762995451,
+              6.049508762995468
+            ]
+          },
+          {
+            "case": "case5",
+            "metric": "unrouted",
+            "before": 1,
+            "after": 2
+          },
+          {
+            "case": "case5",
+            "metric": "opens",
+            "before": 1,
+            "after": 2
+          },
+          {
+            "case": "case5",
+            "metric": "ground_fill_deficit",
+            "before": 0.06140000000000001,
+            "after": 0.06220000000000003
+          }
+        ],
+        "improvements": [
+          {
+            "case": "case3",
+            "metric": "wirelength_mm",
+            "before": 1123.486,
+            "after": 1115.612
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/M0_P",
+              "/M0_N"
+            ],
+            "metric": "differential_skew_excess_mm",
+            "before": [
+              2.9302786499210933,
+              2.9342786499210733
+            ],
+            "after": [
+              0.37500792872993854,
+              0.37900792872991856
+            ]
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/M1_P",
+              "/M1_N"
+            ],
+            "metric": "differential_skew_excess_mm",
+            "before": [
+              3.925942972440155,
+              3.9299429724401493
+            ],
+            "after": [
+              1.2920538659213066,
+              1.2960538659213008
+            ]
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/M2_P",
+              "/M2_N"
+            ],
+            "metric": "differential_skew_excess_mm",
+            "before": [
+              2.029659424169469,
+              2.033659424169463
+            ],
+            "after": [
+              1.310500543508032,
+              1.3145005435080261
+            ]
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/U2D_P",
+              "/U2D_N"
+            ],
+            "metric": "differential_skew_excess_mm",
+            "before": [
+              0.9353039241165615,
+              0.9353039241165899
+            ],
+            "after": [
+              0.25494115523229083,
+              0.25494115523231925
+            ]
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/U3SRX_P",
+              "/U3SRX_N"
+            ],
+            "metric": "differential_skew_excess_mm",
+            "before": [
+              2.416332232299882,
+              2.418332232299913
+            ],
+            "after": [
+              0.23796665349956853,
+              0.2399666534995994
+            ]
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/U3STX_P",
+              "/U3STX_N"
+            ],
+            "metric": "differential_skew_excess_mm",
+            "before": [
+              3.941990481741496,
+              3.9419904817415388
+            ],
+            "after": [
+              3.889679752861414,
+              3.889679752861457
+            ]
+          }
+        ],
+        "invalid": [
+          {
+            "case": "case5",
+            "reason": "candidate evidence errors",
+            "details": [
+              "Freerouting comparison did not complete: Freerouting process did not finish successfully (rc=-1)"
+            ]
+          },
+          {
+            "case": "case5",
+            "pair": [
+              "/M3_P",
+              "/M3_N"
+            ],
+            "reason": "known differential path evidence unavailable or changed"
+          }
+        ],
+        "full_suite": false,
+        "tests_passed": true,
+        "policy": "per-case Pareto: every safety/QoR metric non-worse; incomplete wire length never rewarded; improvement is not engineering acceptance"
+      }
+    }
+  ],
+  "formal_resume_donor": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed",
+  "scope": "The last two recorded running manifests remain byte-for-byte unchanged. No corresponding process survived the restarts. Incomplete boards have no final metrics or pass status."
+}

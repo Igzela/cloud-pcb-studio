@@ -1,0 +1,42 @@
+# Cloud PCB Studio 研发交接
+
+2026 年 11 月 30 日。活动基线继续使用 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。全部成果按主题保留在草稿 PR，综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
+
+## 完成并验证的工作
+
+| 工作 | 验证结果 | GitHub |
+| --- | --- | --- |
+| 镀通铜盘导出 | 七个冻结制造包共有 1,532 处内层铜盘遗漏。修复版与 KiCad 9.0.2 各通过 5,584 项逐层铜盘匹配。每板只改变两张内层 Gerber，其余 77 个文件逐字节一致。38 项聚焦测试通过。 | [导出修复 #21](https://github.com/Igzela/cloud-pcb-studio/pull/21) |
+| 独立 Gerber 验收 | 保存的 PCB 与实际铜图分别读取。Case 3 修复包四层各匹配 184 个铜盘，删除一个实际铜盘时精确报告一项失败。22 项测试通过。独立入口为 `python -m scripts.verify_fabrication_lands`，尚未接入自动晋升。 | [独立检查器 #22](https://github.com/Igzela/cloud-pcb-studio/pull/22) |
+| KiCad 覆铜兼容 | 修正保存格式并保护舍入后的孔洞和连通性。七块旧版冻结板的格式对照中，32 个网与层组合在 1 nm 网格上等价。续跑后前五块板的 23 个网与层组合也与独立读取一致，各自成功导出四张原生铜图。 | [覆铜精度 #15](https://github.com/Igzela/cloud-pcb-studio/pull/15) · [原生格式 #17](https://github.com/Igzela/cloud-pcb-studio/pull/17) |
+| 运行恢复与证据 | 支持未完成状态显示及哈希验证后续跑。实际重启后复用 Case 1–3 共 141 个文件，重新跑完 383 项 pytest，另从头求解 Case 4 和 5。 | [中断状态 #16](https://github.com/Igzela/cloud-pcb-studio/pull/16) · [续跑 #19](https://github.com/Igzela/cloud-pcb-studio/pull/19) |
+| 旧版 Board 1 | 修复两个内层的反焊盘，按板的设计间距复查后铜间距违规及未连接均为 0。`J_RF` 和 `J_ACT` 的已保存庭院交叠 0.0726 mm²，实际装配间隙仍缺确切料号和图纸。22 条孤铜告警由共边分片触发，诊断副本用 KiCad 原生桥接轮廓保存后消除，真实间隙对照仍能触发告警。 | [实际内层覆铜 #18](https://github.com/Igzela/cloud-pcb-studio/pull/18) · [反焊盘与 DRC 证据 #20](https://github.com/Igzela/cloud-pcb-studio/pull/20) |
+| 路由、制造与回归 | 补齐制造孔证据、GitHub 回归、受保护布线、差分端到端比较、最小线宽和分层参考铜报告。Case 5 已实现单板闭合对照，仍有参考铜与差分指标需要逐板保留。Case 2 的实验板已实现四层天线投影零铜且全部布通，线长仍较活动基线增加。 | [局部预布线 #7](https://github.com/Igzela/cloud-pcb-studio/pull/7) · [制造 #8](https://github.com/Igzela/cloud-pcb-studio/pull/8) · [CI #9](https://github.com/Igzela/cloud-pcb-studio/pull/9) · [保护 #10](https://github.com/Igzela/cloud-pcb-studio/pull/10) · [差分 #11](https://github.com/Igzela/cloud-pcb-studio/pull/11) · [线宽 #12](https://github.com/Igzela/cloud-pcb-studio/pull/12) · [参考铜 #13](https://github.com/Igzela/cloud-pcb-studio/pull/13) · [工程输入 #14](https://github.com/Igzela/cloud-pcb-studio/pull/14) |
+
+## 已保存的四次回归尝试
+
+| 轮次 | 已完成板 | 中断位置 |
+| --- | --- | --- |
+| [覆铜舍入首次](../artifacts/optimization/runs/20261128T043543481535Z-zone-fill-precision/manifest.json) | Case 1–2 | Case 3 |
+| [覆铜舍入重试](../artifacts/optimization/runs/20261128T162012517700Z-zone-fill-precision-restart/manifest.json) | Case 1–3 | Case 4 |
+| [原生格式首次](../artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/manifest.json) | Case 1–3 | Case 4 |
+| [环境重启后的续跑](../artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/manifest.json) | Case 1–5 | Case 10 保留 87 个未验收文件。Case 11 尚未开始。 |
+
+最后一轮的 383 项 pytest 用时 116.74 秒。Case 1–5 的原始板、Gerber、钻孔、求解器日志、浏览器检查、原生覆铜测量及逐板指标均已保存。Case 4 线长从 3226.585 增至 3237.298 mm。同一布线输入在本轮触及 FastRoute 的 110 秒上限，变化已出现在原始路由会话。Case 5 未完成连接和独立开路各从 1 增至 2，两组差分的长度差退步，且 Freerouting 对照未完成。候选保留作诊断，活动基线未变。[状态、退步及逐板证据哈希](../artifacts/optimization/diagnostics/20261130-closeout/checkpoint-status.json) · [Case 4 分阶段日志对照](../artifacts/optimization/diagnostics/20261130-closeout/case4-route-budget/comparison.json)
+
+原清单中的 `running` 是写盘时的状态。对应进程随环境重启终止。保留原始清单字节以便核验和续跑，当前观察状态单独记录为 `interrupted`。Case 10 的文件用于定位中断位置，续跑时重新求解 Case 10 和 11。[最新快速定位日志](../artifacts/optimization/diagnostics/20261130-closeout/round-console/native-zones-resumed.txt)
+
+## 接续顺序
+
+1. 如需完成已经中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上启动下面的命令。最新检查点清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`。续跑会重新验证五块完整检查点并保留已知退步。
+2. 制造输出的优先任务是将独立铜盘验收接入综合轮次，在固定源码和输入下用修复版重跑全七板。接入时保留历史报告，并对历史制造包据实复测，保留缺盘和未知状态。
+3. 继续 Case 5 的独立开路和回流问题。Case 4 可用一次固定 DSN、单独调整优化阶段时间预算的有界对照验证上限影响，保留原的路由日志和板级门禁。
+4. 复核旧版 Board 1 两个连接器的确切料号和装配包络。生产覆铜只在真实孤岛仍可检出、保存铜面和孔洞独立复查通过后再采用单轮廓编码。所有新泛化结论仍需单独的密封批次实验。
+
+```bash
+source scripts/env.sh
+python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
+  --case-timeout 900 --label native-zones-closeout-resume \
+  --resume-from artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed \
+  --hypothesis 'Complete the interrupted native zone regression with validated checkpoints and unchanged source, inputs, and tools.'
+```
