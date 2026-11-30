@@ -1,0 +1,1215 @@
+{
+  "case1": {
+    "pcb_sha256": "fd352f8f1b5d24e8da92ac454040a99f274ff1c0be49be2c8a8edc289f0c68d5",
+    "production_audit_source_sha256": "7bfdfcbafeaa8e02f1e8c0d5b516c5cb5524917870534fca8dfcafbaa408d99a",
+    "production_cam": {
+      "pygerber_all_ok": {
+        "original": true,
+        "corrected": true
+      },
+      "pth_hole_count": {
+        "original": 122,
+        "corrected": 122
+      },
+      "npth_hole_count": {
+        "original": 4,
+        "corrected": 4
+      },
+      "min_annular_ring_mm": {
+        "original": 0.1247,
+        "corrected": 0.1247
+      },
+      "annular_ring_violations": {
+        "original": 0,
+        "corrected": 0
+      },
+      "silk_to_mask_overlap_mm2": {
+        "original": 0.0,
+        "corrected": 0.0
+      },
+      "copper_edge_margins_mm": {
+        "original": {
+          "F_Cu.gbr": 0.5,
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5,
+          "B_Cu.gbr": 0.5
+        },
+        "corrected": {
+          "F_Cu.gbr": 0.4999,
+          "In1_Cu.gbr": 0.4999,
+          "In2_Cu.gbr": 0.4999,
+          "B_Cu.gbr": 0.4999
+        }
+      },
+      "lvs_shorts": {
+        "original": [],
+        "corrected": []
+      },
+      "lvs_opens": {
+        "original": [],
+        "corrected": [
+          "GND (65 islands)"
+        ]
+      },
+      "min_inter_net_clearance_mm": {
+        "original": 0.1317,
+        "corrected": 0.1317
+      }
+    },
+    "drill_reports_identical": true,
+    "independent_board_lvs_shorts": [],
+    "independent_board_lvs_opens": [],
+    "newly_represented_inner_land_clearances": {
+      "In1.Cu": {
+        "restored_lands": 64,
+        "tested": 64,
+        "overlap_pairs": [],
+        "nearest": {
+          "land": "via:30.4677,22.3815",
+          "net": "TIM1_CH1",
+          "nearest": "via:30.1063,21.7698",
+          "nearest_net": "TIM1_CH2",
+          "distance_mm": 0.16053126885012647
+        },
+        "below_015": [],
+        "below_020": [
+          {
+            "land": "via:21.5711,22.5981",
+            "net": "IMU_CLK",
+            "nearest": "via:22.1352,23.05",
+            "nearest_net": "UART2_TX",
+            "distance_mm": 0.17289502532464043
+          },
+          {
+            "land": "via:30.4677,22.3815",
+            "net": "TIM1_CH1",
+            "nearest": "via:30.1063,21.7698",
+            "nearest_net": "TIM1_CH2",
+            "distance_mm": 0.16053126885012647
+          },
+          {
+            "land": "via:30.1063,21.7698",
+            "net": "TIM1_CH2",
+            "nearest": "via:30.4677,22.3815",
+            "nearest_net": "TIM1_CH1",
+            "distance_mm": 0.16053126885012647
+          },
+          {
+            "land": "via:22.1352,23.05",
+            "net": "UART2_TX",
+            "nearest": "via:21.5711,22.5981",
+            "nearest_net": "IMU_CLK",
+            "distance_mm": 0.17289502532464043
+          }
+        ]
+      },
+      "In2.Cu": {
+        "restored_lands": 64,
+        "tested": 64,
+        "overlap_pairs": [],
+        "nearest": {
+          "land": "pad:J17-4#3",
+          "net": "IMU_SDI",
+          "nearest": "track:(21.1725, 6.2617)",
+          "nearest_net": "IMU_IDO",
+          "distance_mm": 0.13169999999999948
+        },
+        "below_015": [
+          {
+            "land": "pad:J16-3#2",
+            "net": "TIM1_CH2",
+            "nearest": "track:(31.1539, 41.9799)",
+            "nearest_net": "Net-(J11-Pin_2)",
+            "distance_mm": 0.14390000000000214
+          },
+          {
+            "land": "pad:J17-4#3",
+            "net": "IMU_SDI",
+            "nearest": "track:(21.1725, 6.2617)",
+            "nearest_net": "IMU_IDO",
+            "distance_mm": 0.13169999999999948
+          },
+          {
+            "land": "via:29.907,19.85",
+            "net": "CAN_RX",
+            "nearest": "track:(28.4222, 20.6326)",
+            "nearest_net": "/NRST",
+            "distance_mm": 0.14153038174919855
+          },
+          {
+            "land": "via:24.2489,9.7101",
+            "net": "IMU_CLK",
+            "nearest": "track:(24.7472, 9.9032)",
+            "nearest_net": "IMU_IDO",
+            "distance_mm": 0.1338936285123803
+          },
+          {
+            "land": "via:30.4677,22.3815",
+            "net": "TIM1_CH1",
+            "nearest": "track:(30.9624, 22.7061)",
+            "nearest_net": "TIM1_CH2",
+            "distance_mm": 0.13970000000000127
+          },
+          {
+            "land": "via:23.3118,26.5303",
+            "net": "UART2_CTS",
+            "nearest": "track:(23.7471, 25.4067)",
+            "nearest_net": "UART2_RX",
+            "distance_mm": 0.13170159749070656
+          }
+        ],
+        "below_020": [
+          {
+            "land": "pad:J13-1#0",
+            "net": "+5V",
+            "nearest": "track:(31.3942, 39.2452)",
+            "nearest_net": "TIM1_CH3",
+            "distance_mm": 0.17579999999999887
+          },
+          {
+            "land": "pad:J14-2#1",
+            "net": "UART2_TX",
+            "nearest": "track:(21.8, 39.4517)",
+            "nearest_net": "+5V",
+            "distance_mm": 0.15169999999999817
+          },
+          {
+            "land": "pad:J14-3#2",
+            "net": "UART2_RX",
+            "nearest": "track:(21.8, 39.4517)",
+            "nearest_net": "+5V",
+            "distance_mm": 0.15169999999999817
+          },
+          {
+            "land": "pad:J16-3#2",
+            "net": "TIM1_CH2",
+            "nearest": "track:(31.1539, 41.9799)",
+            "nearest_net": "Net-(J11-Pin_2)",
+            "distance_mm": 0.14390000000000214
+          },
+          {
+            "land": "pad:J17-4#3",
+            "net": "IMU_SDI",
+            "nearest": "track:(21.1725, 6.2617)",
+            "nearest_net": "IMU_IDO",
+            "distance_mm": 0.13169999999999948
+          },
+          {
+            "land": "pad:J17-5#4",
+            "net": "IMU_CS",
+            "nearest": "track:(23.7511, 4.0997)",
+            "nearest_net": "IMU_SDI",
+            "distance_mm": 0.17029999999999745
+          },
+          {
+            "land": "via:32.856,17.2507",
+            "net": "/SWCLK",
+            "nearest": "track:(32.3451, 5.8566)",
+            "nearest_net": "/SWDIO",
+            "distance_mm": 0.15590000000000256
+          },
+          {
+            "land": "via:32.8645,18.0422",
+            "net": "/SWDIO",
+            "nearest": "track:(33.0537, 18.5745)",
+            "nearest_net": "/NRST",
+            "distance_mm": 0.1551775426260972
+          },
+          {
+            "land": "via:29.907,19.85",
+            "net": "CAN_RX",
+            "nearest": "track:(28.4222, 20.6326)",
+            "nearest_net": "/NRST",
+            "distance_mm": 0.14153038174919855
+          },
+          {
+            "land": "via:32.8621,19.1094",
+            "net": "CAN_TX",
+            "nearest": "track:(30.4803, 18.5745)",
+            "nearest_net": "/NRST",
+            "distance_mm": 0.1799000000000035
+          },
+          {
+            "land": "via:21.5711,22.5981",
+            "net": "IMU_CLK",
+            "nearest": "via:22.1352,23.05",
+            "nearest_net": "UART2_TX",
+            "distance_mm": 0.17289502532464043
+          },
+          {
+            "land": "via:24.2489,9.7101",
+            "net": "IMU_CLK",
+            "nearest": "track:(24.7472, 9.9032)",
+            "nearest_net": "IMU_IDO",
+            "distance_mm": 0.1338936285123803
+          },
+          {
+            "land": "via:25.8684,21.4961",
+            "net": "IMU_CS",
+            "nearest": "track:(26.8041, 23.159)",
+            "nearest_net": "IMU_IDO",
+            "distance_mm": 0.15920805127886226
+          },
+          {
+            "land": "via:26.9375,23.159",
+            "net": "IMU_IDO",
+            "nearest": "track:(22.8982, 19.85)",
+            "nearest_net": "/NRST",
+            "distance_mm": 0.1614000823005396
+          },
+          {
+            "land": "via:27.9,23.2616",
+            "net": "IMU_SDI",
+            "nearest": "track:(26.823, 23.7748)",
+            "nearest_net": "/NRST",
+            "distance_mm": 0.15820000000000078
+          },
+          {
+            "land": "via:30.4677,22.3815",
+            "net": "TIM1_CH1",
+            "nearest": "track:(30.9624, 22.7061)",
+            "nearest_net": "TIM1_CH2",
+            "distance_mm": 0.13970000000000127
+          },
+          {
+            "land": "via:30.1063,21.7698",
+            "net": "TIM1_CH2",
+            "nearest": "via:30.4677,22.3815",
+            "nearest_net": "TIM1_CH1",
+            "distance_mm": 0.16053126885012647
+          },
+          {
+            "land": "via:32.8591,20.65",
+            "net": "TIM1_CH3",
+            "nearest": "track:(33.3685, 26.7903)",
+            "nearest_net": "CAN_TX",
+            "distance_mm": 0.15440000000000256
+          },
+          {
+            "land": "via:25.4506,12.0582",
+            "net": "TIM2_CH2",
+            "nearest": "track:(25.9745, 11.7243)",
+            "nearest_net": "IMU_CS",
+            "distance_mm": 0.16890000000000072
+          },
+          {
+            "land": "via:23.3118,26.5303",
+            "net": "UART2_CTS",
+            "nearest": "track:(23.7471, 25.4067)",
+            "nearest_net": "UART2_RX",
+            "distance_mm": 0.13170159749070656
+          },
+          {
+            "land": "via:22.1352,23.05",
+            "net": "UART2_TX",
+            "nearest": "via:21.5711,22.5981",
+            "nearest_net": "IMU_CLK",
+            "distance_mm": 0.17289502532464043
+          }
+        ]
+      }
+    }
+  },
+  "case2": {
+    "pcb_sha256": "f242faa94061a25ef2352d19921ba155db1ce9e272c6329fb8229539b6dd2dd7",
+    "production_audit_source_sha256": "7bfdfcbafeaa8e02f1e8c0d5b516c5cb5524917870534fca8dfcafbaa408d99a",
+    "production_cam": {
+      "pygerber_all_ok": {
+        "original": true,
+        "corrected": true
+      },
+      "pth_hole_count": {
+        "original": 170,
+        "corrected": 170
+      },
+      "npth_hole_count": {
+        "original": 5,
+        "corrected": 5
+      },
+      "min_annular_ring_mm": {
+        "original": 0.1247,
+        "corrected": 0.1247
+      },
+      "annular_ring_violations": {
+        "original": 0,
+        "corrected": 0
+      },
+      "silk_to_mask_overlap_mm2": {
+        "original": 0.0,
+        "corrected": 0.0
+      },
+      "copper_edge_margins_mm": {
+        "original": {
+          "F_Cu.gbr": 0.5,
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5,
+          "B_Cu.gbr": 0.5
+        },
+        "corrected": {
+          "F_Cu.gbr": 0.5,
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5,
+          "B_Cu.gbr": 0.5
+        }
+      },
+      "lvs_shorts": {
+        "original": [],
+        "corrected": []
+      },
+      "lvs_opens": {
+        "original": [],
+        "corrected": [
+          "GND (73 islands)"
+        ]
+      },
+      "min_inter_net_clearance_mm": {
+        "original": 0.1267,
+        "corrected": 0.1267
+      }
+    },
+    "drill_reports_identical": true,
+    "independent_board_lvs_shorts": [],
+    "independent_board_lvs_opens": [],
+    "newly_represented_inner_land_clearances": {
+      "In1.Cu": {
+        "restored_lands": 72,
+        "tested": 72,
+        "overlap_pairs": [],
+        "nearest": {
+          "land": "pad:BZ1-2#1",
+          "net": "+3V3",
+          "nearest": "zone:GND_In1_Cu",
+          "nearest_net": "GND",
+          "distance_mm": 0.2496577191216497
+        },
+        "below_015": [],
+        "below_020": []
+      },
+      "In2.Cu": {
+        "restored_lands": 72,
+        "tested": 72,
+        "overlap_pairs": [],
+        "nearest": {
+          "land": "via:35.7419,10.9925",
+          "net": "Net-(U4-REGOUT)",
+          "nearest": "track:(35.2168, 10.8363)",
+          "nearest_net": "CH6",
+          "distance_mm": 0.12675185002239803
+        },
+        "below_015": [
+          {
+            "land": "via:16.7734,40.9638",
+            "net": "/usb_esd-",
+            "nearest": "track:(12.6851, 41.4532)",
+            "nearest_net": "Net-(R12-Pad2)",
+            "distance_mm": 0.13440000000000651
+          },
+          {
+            "land": "via:37.7808,22.7575",
+            "net": "BUZZER",
+            "nearest": "track:(37.2441, 22.9201)",
+            "nearest_net": "GND",
+            "distance_mm": 0.13947977208375464
+          },
+          {
+            "land": "via:23.3572,31.076",
+            "net": "ESC4",
+            "nearest": "track:(23.8568, 44.7315)",
+            "nearest_net": "ESC3",
+            "distance_mm": 0.14460000000000406
+          },
+          {
+            "land": "via:34.8985,5.7792",
+            "net": "Net-(U1-EN)",
+            "nearest": "track:(35.3803, 5.1988)",
+            "nearest_net": "CH4",
+            "distance_mm": 0.1268000000000029
+          },
+          {
+            "land": "via:35.7419,10.9925",
+            "net": "Net-(U4-REGOUT)",
+            "nearest": "track:(35.2168, 10.8363)",
+            "nearest_net": "CH6",
+            "distance_mm": 0.12675185002239803
+          }
+        ],
+        "below_020": [
+          {
+            "land": "pad:J4-6#5",
+            "net": "CH6",
+            "nearest": "track:(38.9883, 3.6654)",
+            "nearest_net": "+5V",
+            "distance_mm": 0.18829999999999814
+          },
+          {
+            "land": "via:16.7734,40.9638",
+            "net": "/usb_esd-",
+            "nearest": "track:(12.6851, 41.4532)",
+            "nearest_net": "Net-(R12-Pad2)",
+            "distance_mm": 0.13440000000000651
+          },
+          {
+            "land": "via:37.7808,22.7575",
+            "net": "BUZZER",
+            "nearest": "track:(37.2441, 22.9201)",
+            "nearest_net": "GND",
+            "distance_mm": 0.13947977208375464
+          },
+          {
+            "land": "via:26.1931,25.996",
+            "net": "CH2",
+            "nearest": "track:(36.3843, 26.6812)",
+            "nearest_net": "+5V",
+            "distance_mm": 0.16020000000000323
+          },
+          {
+            "land": "via:26.1984,23.456",
+            "net": "CH3",
+            "nearest": "track:(25.6808, 5.5159)",
+            "nearest_net": "CH2",
+            "distance_mm": 0.1626000000000012
+          },
+          {
+            "land": "via:35.8638,25.996",
+            "net": "CH4",
+            "nearest": "track:(36.3843, 26.6812)",
+            "nearest_net": "+5V",
+            "distance_mm": 0.16020000000000323
+          },
+          {
+            "land": "via:35.8798,18.4069",
+            "net": "CH5",
+            "nearest": "track:(36.5634, 26.5021)",
+            "nearest_net": "+5V",
+            "distance_mm": 0.15859999999999982
+          },
+          {
+            "land": "via:35.8407,16.995",
+            "net": "CH6",
+            "nearest": "track:(36.5634, 26.5021)",
+            "nearest_net": "+5V",
+            "distance_mm": 0.19770000000000465
+          },
+          {
+            "land": "via:26.1745,28.536",
+            "net": "ESC2",
+            "nearest": "track:(26.7263, 44.3946)",
+            "nearest_net": "ESC1",
+            "distance_mm": 0.19680000000000322
+          },
+          {
+            "land": "via:23.3572,31.076",
+            "net": "ESC4",
+            "nearest": "track:(23.8568, 44.7315)",
+            "nearest_net": "ESC3",
+            "distance_mm": 0.14460000000000406
+          },
+          {
+            "land": "via:34.8985,5.7792",
+            "net": "Net-(U1-EN)",
+            "nearest": "track:(35.3803, 5.1988)",
+            "nearest_net": "CH4",
+            "distance_mm": 0.1268000000000029
+          },
+          {
+            "land": "via:39.6774,11.6743",
+            "net": "Net-(U4-CPOUT)",
+            "nearest": "track:(37.5331, 10.296)",
+            "nearest_net": "SCL",
+            "distance_mm": 0.18664379438889675
+          },
+          {
+            "land": "via:35.7419,10.9925",
+            "net": "Net-(U4-REGOUT)",
+            "nearest": "track:(35.2168, 10.8363)",
+            "nearest_net": "CH6",
+            "distance_mm": 0.12675185002239803
+          },
+          {
+            "land": "via:41.3482,18.4515",
+            "net": "SCL",
+            "nearest": "track:(42.345, 18.1933)",
+            "nearest_net": "BUZZER",
+            "distance_mm": 0.16726906858438914
+          }
+        ]
+      }
+    }
+  },
+  "case3": {
+    "pcb_sha256": "e534daa97945c2f098b1b57b5bb62f5e1abde940ce8c94ed344321646e3c9897",
+    "production_audit_source_sha256": "7bfdfcbafeaa8e02f1e8c0d5b516c5cb5524917870534fca8dfcafbaa408d99a",
+    "production_cam": {
+      "pygerber_all_ok": {
+        "original": true,
+        "corrected": true
+      },
+      "pth_hole_count": {
+        "original": 184,
+        "corrected": 184
+      },
+      "npth_hole_count": {
+        "original": 0,
+        "corrected": 0
+      },
+      "min_annular_ring_mm": {
+        "original": 0.1247,
+        "corrected": 0.1247
+      },
+      "annular_ring_violations": {
+        "original": 0,
+        "corrected": 0
+      },
+      "silk_to_mask_overlap_mm2": {
+        "original": 0.0,
+        "corrected": 0.0
+      },
+      "copper_edge_margins_mm": {
+        "original": {
+          "F_Cu.gbr": 0.5,
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5,
+          "B_Cu.gbr": 0.5
+        },
+        "corrected": {
+          "F_Cu.gbr": 0.5,
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5,
+          "B_Cu.gbr": 0.5
+        }
+      },
+      "lvs_shorts": {
+        "original": [],
+        "corrected": []
+      },
+      "lvs_opens": {
+        "original": [],
+        "corrected": [
+          "GND (109 islands)"
+        ]
+      },
+      "min_inter_net_clearance_mm": {
+        "original": 0.1317,
+        "corrected": 0.1317
+      }
+    },
+    "drill_reports_identical": true,
+    "independent_board_lvs_shorts": [],
+    "independent_board_lvs_opens": [],
+    "newly_represented_inner_land_clearances": {
+      "In1.Cu": {
+        "restored_lands": 108,
+        "tested": 108,
+        "overlap_pairs": [],
+        "nearest": {
+          "land": "via:29.0256,25.7959",
+          "net": "/M2_FAULT",
+          "nearest": "via:29.6649,25.8551",
+          "nearest_net": "/~{M2_SLEEP}",
+          "distance_mm": 0.14207340177168562
+        },
+        "below_015": [
+          {
+            "land": "via:29.0256,25.7959",
+            "net": "/M2_FAULT",
+            "nearest": "via:29.6649,25.8551",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.14207340177168562
+          },
+          {
+            "land": "via:30.0523,34.9444",
+            "net": "/Right Driver/HNA",
+            "nearest": "via:29.4126,35.0234",
+            "nearest_net": "Net-(D3-K)",
+            "distance_mm": 0.14471019227543008
+          },
+          {
+            "land": "via:29.6649,25.8551",
+            "net": "/~{M2_SLEEP}",
+            "nearest": "via:29.0256,25.7959",
+            "nearest_net": "/M2_FAULT",
+            "distance_mm": 0.14207340177168562
+          },
+          {
+            "land": "via:29.4126,35.0234",
+            "net": "Net-(D3-K)",
+            "nearest": "via:30.0523,34.9444",
+            "nearest_net": "/Right Driver/HNA",
+            "distance_mm": 0.14471019227543008
+          }
+        ],
+        "below_020": [
+          {
+            "land": "via:22.7363,22.7604",
+            "net": "/M1_PWM",
+            "nearest": "via:22.0682,22.9159",
+            "nearest_net": "/M1_TACHO",
+            "distance_mm": 0.1860874265750298
+          },
+          {
+            "land": "via:32.922,21.2005",
+            "net": "/M1_PWM",
+            "nearest": "via:32.4408,20.7013",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.19350164458874072
+          },
+          {
+            "land": "via:22.0682,22.9159",
+            "net": "/M1_TACHO",
+            "nearest": "via:22.7363,22.7604",
+            "nearest_net": "/M1_PWM",
+            "distance_mm": 0.1860874265750298
+          },
+          {
+            "land": "via:29.0256,25.7959",
+            "net": "/M2_FAULT",
+            "nearest": "via:29.6649,25.8551",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.14207340177168562
+          },
+          {
+            "land": "via:34.1171,30.3679",
+            "net": "/Right Driver/ADVANCE",
+            "nearest": "via:34.2605,31.0114",
+            "nearest_net": "/Right Driver/FGSEL",
+            "distance_mm": 0.15943402917018487
+          },
+          {
+            "land": "via:34.2605,31.0114",
+            "net": "/Right Driver/FGSEL",
+            "nearest": "via:34.1171,30.3679",
+            "nearest_net": "/Right Driver/ADVANCE",
+            "distance_mm": 0.15943402917018487
+          },
+          {
+            "land": "via:30.0523,34.9444",
+            "net": "/Right Driver/HNA",
+            "nearest": "via:29.4126,35.0234",
+            "nearest_net": "Net-(D3-K)",
+            "distance_mm": 0.14471019227543008
+          },
+          {
+            "land": "via:29.6649,25.8551",
+            "net": "/~{M2_SLEEP}",
+            "nearest": "via:29.0256,25.7959",
+            "nearest_net": "/M2_FAULT",
+            "distance_mm": 0.14207340177168562
+          },
+          {
+            "land": "via:32.4408,20.7013",
+            "net": "/~{M2_SLEEP}",
+            "nearest": "via:32.922,21.2005",
+            "nearest_net": "/M1_PWM",
+            "distance_mm": 0.19350164458874072
+          },
+          {
+            "land": "via:29.4126,35.0234",
+            "net": "Net-(D3-K)",
+            "nearest": "via:30.0523,34.9444",
+            "nearest_net": "/Right Driver/HNA",
+            "distance_mm": 0.14471019227543008
+          }
+        ]
+      },
+      "In2.Cu": {
+        "restored_lands": 108,
+        "tested": 108,
+        "overlap_pairs": [],
+        "nearest": {
+          "land": "via:29.8725,24.0385",
+          "net": "/M1_FAULT",
+          "nearest": "track:(29.6649, 24.4838)",
+          "nearest_net": "/~{M2_SLEEP}",
+          "distance_mm": 0.13167001743669493
+        },
+        "below_015": [
+          {
+            "land": "pad:J1-1#0",
+            "net": "/M1_BRAKE",
+            "nearest": "track:(41.3362, 31.8497)",
+            "nearest_net": "/Right Driver/W",
+            "distance_mm": 0.1416779759019832
+          },
+          {
+            "land": "pad:J1-3#2",
+            "net": "/M1_DIR",
+            "nearest": "track:(43.7228, 29.5203)",
+            "nearest_net": "/Right Driver/V",
+            "distance_mm": 0.1477999999999966
+          },
+          {
+            "land": "pad:J1-4#3",
+            "net": "/M2_DIR",
+            "nearest": "track:(43.7228, 29.5203)",
+            "nearest_net": "/Right Driver/V",
+            "distance_mm": 0.1477999999999966
+          },
+          {
+            "land": "via:25.53,20.4051",
+            "net": "/Left Driver/HALL_W",
+            "nearest": "track:(24.0965, 19.6245)",
+            "nearest_net": "/Left Driver/CP",
+            "distance_mm": 0.13167001743669682
+          },
+          {
+            "land": "via:22.1406,20.2267",
+            "net": "/Left Driver/MODE",
+            "nearest": "track:(22.6024, 19.832)",
+            "nearest_net": "/M1_DIR",
+            "distance_mm": 0.13180000000000194
+          },
+          {
+            "land": "via:31.6991,24.139",
+            "net": "/Left Driver/V",
+            "nearest": "track:(31.8858, 23.6727)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.1363000000000021
+          },
+          {
+            "land": "via:34.0801,21.709",
+            "net": "/M1_DIR",
+            "nearest": "track:(33.6012, 23.7425)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.1489000000000047
+          },
+          {
+            "land": "via:29.8725,24.0385",
+            "net": "/M1_FAULT",
+            "nearest": "track:(29.6649, 24.4838)",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.13167001743669493
+          },
+          {
+            "land": "via:38.4079,29.0497",
+            "net": "/M2_BRAKE",
+            "nearest": "track:(36.7631, 29.5203)",
+            "nearest_net": "/Right Driver/V",
+            "distance_mm": 0.14059999999999917
+          },
+          {
+            "land": "via:35.5492,28.7938",
+            "net": "/M2_DIR",
+            "nearest": "track:(35.0875, 28.985)",
+            "nearest_net": "/Right Driver/W",
+            "distance_mm": 0.1316700174366967
+          },
+          {
+            "land": "via:29.0256,25.7959",
+            "net": "/M2_FAULT",
+            "nearest": "via:29.6649,25.8551",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.14207340177168562
+          },
+          {
+            "land": "via:37.979,25.2851",
+            "net": "/M2_FAULT",
+            "nearest": "track:(38.1703, 25.7468)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.13170000000000215
+          },
+          {
+            "land": "via:35.9044,25.3985",
+            "net": "/M2_TACHO",
+            "nearest": "track:(35.432, 26.3)",
+            "nearest_net": "/Right Driver/CP",
+            "distance_mm": 0.14240000000000208
+          },
+          {
+            "land": "via:35.432,26.3",
+            "net": "/Right Driver/CP",
+            "nearest": "track:(35.2617, 26.794)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.1397310347422257
+          },
+          {
+            "land": "via:32.5,39.996",
+            "net": "/Right Driver/HALL_V",
+            "nearest": "track:(31.677, 40.4625)",
+            "nearest_net": "/Right Driver/FGSEL",
+            "distance_mm": 0.1364999999999981
+          },
+          {
+            "land": "via:30.0523,34.9444",
+            "net": "/Right Driver/HNA",
+            "nearest": "via:29.4126,35.0234",
+            "nearest_net": "Net-(D3-K)",
+            "distance_mm": 0.14471019227543008
+          },
+          {
+            "land": "via:29.6649,25.8551",
+            "net": "/~{M2_SLEEP}",
+            "nearest": "via:29.0256,25.7959",
+            "nearest_net": "/M2_FAULT",
+            "distance_mm": 0.14207340177168562
+          },
+          {
+            "land": "via:29.4126,35.0234",
+            "net": "Net-(D3-K)",
+            "nearest": "track:(28.9466, 40.8821)",
+            "nearest_net": "/Right Driver/HALL_W",
+            "distance_mm": 0.13600000000000279
+          },
+          {
+            "land": "via:30.5223,22.074",
+            "net": "Net-(D7-K)",
+            "nearest": "track:(29.4108, 23.8473)",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.13796326778925574
+          },
+          {
+            "land": "via:30.528,11.304",
+            "net": "Net-(D7-K)",
+            "nearest": "track:(30.7275, 10.8402)",
+            "nearest_net": "/M1_DIR",
+            "distance_mm": 0.1338000000000008
+          }
+        ],
+        "below_020": [
+          {
+            "land": "pad:J1-1#0",
+            "net": "/M1_BRAKE",
+            "nearest": "track:(41.3362, 31.8497)",
+            "nearest_net": "/Right Driver/W",
+            "distance_mm": 0.1416779759019832
+          },
+          {
+            "land": "pad:J1-3#2",
+            "net": "/M1_DIR",
+            "nearest": "track:(43.7228, 29.5203)",
+            "nearest_net": "/Right Driver/V",
+            "distance_mm": 0.1477999999999966
+          },
+          {
+            "land": "pad:J1-4#3",
+            "net": "/M2_DIR",
+            "nearest": "track:(43.7228, 29.5203)",
+            "nearest_net": "/Right Driver/V",
+            "distance_mm": 0.1477999999999966
+          },
+          {
+            "land": "pad:J1-8#7",
+            "net": "/M2_FAULT",
+            "nearest": "track:(41.0742, 22.11)",
+            "nearest_net": "+6V",
+            "distance_mm": 0.16999999999999815
+          },
+          {
+            "land": "pad:J1-9#8",
+            "net": "/M1_TACHO",
+            "nearest": "track:(43.425, 19.57)",
+            "nearest_net": "+6V",
+            "distance_mm": 0.16999999999999815
+          },
+          {
+            "land": "pad:J1-10#9",
+            "net": "/M2_TACHO",
+            "nearest": "track:(41.23, 19.8617)",
+            "nearest_net": "+6V",
+            "distance_mm": 0.16999999999999463
+          },
+          {
+            "land": "pad:J1-11#10",
+            "net": "/~{M1_SLEEP}",
+            "nearest": "track:(43.425, 19.57)",
+            "nearest_net": "+6V",
+            "distance_mm": 0.16999999999999815
+          },
+          {
+            "land": "pad:J1-12#11",
+            "net": "/~{M2_SLEEP}",
+            "nearest": "track:(40.9607, 17.03)",
+            "nearest_net": "+3V3",
+            "distance_mm": 0.16999999999999815
+          },
+          {
+            "land": "pad:J1-13#12",
+            "net": "/WAVEARM_PWM_1",
+            "nearest": "track:(41.2483, 9.6264)",
+            "nearest_net": "+3V3",
+            "distance_mm": 0.15169999999999817
+          },
+          {
+            "land": "pad:J1-14#13",
+            "net": "unassigned:J1-14#13",
+            "nearest": "track:(40.9607, 17.03)",
+            "nearest_net": "+3V3",
+            "distance_mm": 0.17000000000000173
+          },
+          {
+            "land": "pad:J1-15#14",
+            "net": "/WAVEARM_PWM_2",
+            "nearest": "track:(41.2483, 9.6264)",
+            "nearest_net": "+3V3",
+            "distance_mm": 0.15169999999999817
+          },
+          {
+            "land": "pad:J1-16#15",
+            "net": "unassigned:J1-16#15",
+            "nearest": "track:(41.2483, 9.6264)",
+            "nearest_net": "+3V3",
+            "distance_mm": 0.18829999999999814
+          },
+          {
+            "land": "pad:J1-17#16",
+            "net": "+6V",
+            "nearest": "track:(41.2483, 9.6264)",
+            "nearest_net": "+3V3",
+            "distance_mm": 0.15169999999999817
+          },
+          {
+            "land": "pad:J1-18#17",
+            "net": "unassigned:J1-18#17",
+            "nearest": "track:(41.2483, 9.6264)",
+            "nearest_net": "+3V3",
+            "distance_mm": 0.18829999999999814
+          },
+          {
+            "land": "pad:J1-19#18",
+            "net": "+3V3",
+            "nearest": "track:(43.7825, 7.0866)",
+            "nearest_net": "+6V",
+            "distance_mm": 0.18249999999999744
+          },
+          {
+            "land": "via:35.7857,18.4614",
+            "net": "+3V3",
+            "nearest": "track:(35.3055, 17.6065)",
+            "nearest_net": "Net-(D5-K)",
+            "distance_mm": 0.16769999999999644
+          },
+          {
+            "land": "via:22.9503,17.14",
+            "net": "+6V",
+            "nearest": "track:(22.4701, 15.4357)",
+            "nearest_net": "/M1_DIR",
+            "distance_mm": 0.16769999999999996
+          },
+          {
+            "land": "via:23.6883,25.3451",
+            "net": "+6V",
+            "nearest": "track:(23.4973, 25.8878)",
+            "nearest_net": "/Left Driver/CP",
+            "distance_mm": 0.1888042453565718
+          },
+          {
+            "land": "via:25.53,20.4051",
+            "net": "/Left Driver/HALL_W",
+            "nearest": "track:(24.0965, 19.6245)",
+            "nearest_net": "/Left Driver/CP",
+            "distance_mm": 0.13167001743669682
+          },
+          {
+            "land": "via:23.0655,15.9177",
+            "net": "/Left Driver/HNA",
+            "nearest": "track:(23.1638, 15.4357)",
+            "nearest_net": "/M1_DIR",
+            "distance_mm": 0.15199999999999925
+          },
+          {
+            "land": "via:22.1406,20.2267",
+            "net": "/Left Driver/MODE",
+            "nearest": "track:(22.6024, 19.832)",
+            "nearest_net": "/M1_DIR",
+            "distance_mm": 0.13180000000000194
+          },
+          {
+            "land": "via:31.6991,24.139",
+            "net": "/Left Driver/V",
+            "nearest": "track:(31.8858, 23.6727)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.1363000000000021
+          },
+          {
+            "land": "via:33.1145,23.06",
+            "net": "/Left Driver/W",
+            "nearest": "track:(33.6012, 23.7425)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.15670000000000073
+          },
+          {
+            "land": "via:34.0801,21.709",
+            "net": "/M1_DIR",
+            "nearest": "track:(33.6012, 23.7425)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.1489000000000047
+          },
+          {
+            "land": "via:29.8725,24.0385",
+            "net": "/M1_FAULT",
+            "nearest": "track:(29.6649, 24.4838)",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.13167001743669493
+          },
+          {
+            "land": "via:22.7363,22.7604",
+            "net": "/M1_PWM",
+            "nearest": "via:22.0682,22.9159",
+            "nearest_net": "/M1_TACHO",
+            "distance_mm": 0.1860874265750298
+          },
+          {
+            "land": "via:32.922,21.2005",
+            "net": "/M1_PWM",
+            "nearest": "via:32.4408,20.7013",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.19350164458874072
+          },
+          {
+            "land": "via:22.0682,22.9159",
+            "net": "/M1_TACHO",
+            "nearest": "via:22.7363,22.7604",
+            "nearest_net": "/M1_PWM",
+            "distance_mm": 0.1860874265750298
+          },
+          {
+            "land": "via:36.6933,28.7445",
+            "net": "/M2_BRAKE",
+            "nearest": "track:(36.013, 28.7702)",
+            "nearest_net": "/Right Driver/V",
+            "distance_mm": 0.16921738751770374
+          },
+          {
+            "land": "via:38.4079,29.0497",
+            "net": "/M2_BRAKE",
+            "nearest": "track:(36.7631, 29.5203)",
+            "nearest_net": "/Right Driver/V",
+            "distance_mm": 0.14059999999999917
+          },
+          {
+            "land": "via:35.5492,28.7938",
+            "net": "/M2_DIR",
+            "nearest": "track:(35.0875, 28.985)",
+            "nearest_net": "/Right Driver/W",
+            "distance_mm": 0.1316700174366967
+          },
+          {
+            "land": "via:29.0256,25.7959",
+            "net": "/M2_FAULT",
+            "nearest": "via:29.6649,25.8551",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.14207340177168562
+          },
+          {
+            "land": "via:37.979,25.2851",
+            "net": "/M2_FAULT",
+            "nearest": "track:(38.1703, 25.7468)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.13170000000000215
+          },
+          {
+            "land": "via:35.9044,25.3985",
+            "net": "/M2_TACHO",
+            "nearest": "track:(35.432, 26.3)",
+            "nearest_net": "/Right Driver/CP",
+            "distance_mm": 0.14240000000000208
+          },
+          {
+            "land": "via:30.8454,27.1",
+            "net": "/Right Driver/+5V",
+            "nearest": "track:(31.0385, 26.5816)",
+            "nearest_net": "/Right Driver/MODE",
+            "distance_mm": 0.17310647481422686
+          },
+          {
+            "land": "via:29.9773,34.0243",
+            "net": "/Right Driver/+5V",
+            "nearest": "track:(29.4851, 34.3772)",
+            "nearest_net": "/Right Driver/HNA",
+            "distance_mm": 0.16220000000000212
+          },
+          {
+            "land": "via:34.1171,30.3679",
+            "net": "/Right Driver/ADVANCE",
+            "nearest": "via:34.2605,31.0114",
+            "nearest_net": "/Right Driver/FGSEL",
+            "distance_mm": 0.15943402917018487
+          },
+          {
+            "land": "via:35.432,26.3",
+            "net": "/Right Driver/CP",
+            "nearest": "track:(35.2617, 26.794)",
+            "nearest_net": "/M1_FAULT",
+            "distance_mm": 0.1397310347422257
+          },
+          {
+            "land": "via:34.2605,31.0114",
+            "net": "/Right Driver/FGSEL",
+            "nearest": "via:34.1171,30.3679",
+            "nearest_net": "/Right Driver/ADVANCE",
+            "distance_mm": 0.15943402917018487
+          },
+          {
+            "land": "via:29.0231,27.5491",
+            "net": "/Right Driver/HALL_U",
+            "nearest": "track:(29.4848, 28.4476)",
+            "nearest_net": "/Right Driver/MODE",
+            "distance_mm": 0.16043258837776958
+          },
+          {
+            "land": "via:32.5,39.996",
+            "net": "/Right Driver/HALL_V",
+            "nearest": "track:(31.677, 40.4625)",
+            "nearest_net": "/Right Driver/FGSEL",
+            "distance_mm": 0.1364999999999981
+          },
+          {
+            "land": "via:30.4725,29.3567",
+            "net": "/Right Driver/HNA",
+            "nearest": "track:(31.1242, 27.3788)",
+            "nearest_net": "/Right Driver/+5V",
+            "distance_mm": 0.15169999999999817
+          },
+          {
+            "land": "via:30.0523,34.9444",
+            "net": "/Right Driver/HNA",
+            "nearest": "via:29.4126,35.0234",
+            "nearest_net": "Net-(D3-K)",
+            "distance_mm": 0.14471019227543008
+          },
+          {
+            "land": "via:29.6649,25.8551",
+            "net": "/~{M2_SLEEP}",
+            "nearest": "via:29.0256,25.7959",
+            "nearest_net": "/M2_FAULT",
+            "distance_mm": 0.14207340177168562
+          },
+          {
+            "land": "via:32.4408,20.7013",
+            "net": "/~{M2_SLEEP}",
+            "nearest": "via:32.922,21.2005",
+            "nearest_net": "/M1_PWM",
+            "distance_mm": 0.19350164458874072
+          },
+          {
+            "land": "via:29.4126,35.0234",
+            "net": "Net-(D3-K)",
+            "nearest": "track:(28.9466, 40.8821)",
+            "nearest_net": "/Right Driver/HALL_W",
+            "distance_mm": 0.13600000000000279
+          },
+          {
+            "land": "via:30.5223,22.074",
+            "net": "Net-(D7-K)",
+            "nearest": "track:(29.4108, 23.8473)",
+            "nearest_net": "/~{M2_SLEEP}",
+            "distance_mm": 0.13796326778925574
+          },
+          {
+            "land": "via:30.528,11.304",
+            "net": "Net-(D7-K)",
+            "nearest": "track:(30.7275, 10.8402)",
+            "nearest_net": "/M1_DIR",
+            "distance_mm": 0.1338000000000008
+          },
+          {
+            "land": "via:25.2343,12.6528",
+            "net": "Net-(Q2-G)",
+            "nearest": "track:(27.7593, 10.8402)",
+            "nearest_net": "/M1_DIR",
+            "distance_mm": 0.17374287091729573
+          }
+        ]
+      }
+    }
+  }
+}
