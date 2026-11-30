@@ -57,7 +57,7 @@ python -m scripts.optimize_pcb run \
 
 在综合验证分支的真实 Case 1 检查点上演练了复制和复验。39 个文件通过哈希检查，副本的 PCB 字节一致，离线 Chromium 重新生成图像和报告，重新测量的指标与原记录一致。原检查点未改变，旧版不匹配的清单被拒绝。演练不改变正在运行的轮次及活动基线。[实板检查点演练](../artifacts/optimization/diagnostics/20261129-resume-case1/checkpoint-replay.json)
 
-执行环境重启后，综合验证分支使用原轮次清单恢复。新轮次完整重跑 pytest，383 项通过，耗时 116.74 秒。Case 1、2、3 分别复用 39、39、63 项哈希匹配的产物，浏览器复验后的产物哈希与原记录一致。KiCad 9.0.2 也读取了清单中的三份确切 PCB，并分别导出四个铜层。此快照记录的是续跑过程，另外四块板仍需求解，七板比较和基线判断等待最终清单。[环境重启续跑证据](../artifacts/optimization/diagnostics/20261130-resume-after-restart/receipt.json)
+执行环境重启后，综合验证分支使用原轮次清单恢复。新轮次完整重跑 pytest，383 项通过，耗时 116.74 秒。Case 1、2、3 分别复用 39、39、63 项哈希匹配的产物，浏览器复验后的产物哈希与原记录一致。KiCad 9.0.2 也读取了清单中的三份确切 PCB，并分别导出四个铜层。之后 Case 4 和 Case 5 从头完成，环境在 Case 10 求解期间中断。最新归档包含五个完整检查点和 Case 10 的未验收文件，Case 11 尚未开始。活动基线仍为原轮次。[环境重启续跑证据](../artifacts/optimization/diagnostics/20261130-resume-after-restart/receipt.json) · [最新回归与接续命令](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-verification-integrity/docs/research-status.zh-CN.md)
 
 第二个实验变体进一步区分局部供电域和板级分发骨干：
 
