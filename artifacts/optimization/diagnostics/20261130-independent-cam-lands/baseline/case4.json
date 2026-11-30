@@ -1,0 +1,6901 @@
+{
+  "status": "FAIL",
+  "passed": false,
+  "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/routed.kicad_pcb",
+  "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers",
+  "y_flip_mm": 90.62,
+  "sha256": {
+    "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/routed.kicad_pcb": "44b5ecd296be056606c4ba7fefe4be4dffa2e84cae3bde4f9d928af2ccc301e8",
+    "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers/F_Cu.gbr": "60a427eab94ea10c190aee6a41b6aeb6eec11ce890e0c26d5e38ec5a013306ad",
+    "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers/In1_Cu.gbr": "067babac40072d38c82bde9def6dd43f6dd5ff1129d2ef74dec7a0d0d59337a6",
+    "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers/In2_Cu.gbr": "0f85a70dacf5dbd03a69c71e075f734574a0caf10537f9a41b9c3012353061fa",
+    "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4/gerbers/B_Cu.gbr": "ee79355bd25835be443b6c5d89ec6319432d725656602609d6a3c5e3fc698e58"
+  },
+  "layers": {
+    "F.Cu": {
+      "expected_count": 424,
+      "matched_count": 424,
+      "findings": []
+    },
+    "In1.Cu": {
+      "expected_count": 424,
+      "matched_count": 211,
+      "findings": [
+        {
+          "source": {
+            "refdes": "J10",
+            "pad": "1",
+            "footprint_index": 36,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            79.0,
+            85.42
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J10",
+            "pad": "3",
+            "footprint_index": 36,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            83.99999999999999,
+            85.41999999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J10",
+            "pad": "4",
+            "footprint_index": 36,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            86.50000000000001,
+            85.41999999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J11",
+            "pad": "2",
+            "footprint_index": 37,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            30.540000000000006,
+            83.82000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J11",
+            "pad": "4",
+            "footprint_index": 37,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            30.54,
+            81.28000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J12",
+            "pad": "2",
+            "footprint_index": 38,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            38.03999999999999,
+            83.82
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J12",
+            "pad": "3",
+            "footprint_index": 38,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            40.58000000000001,
+            83.82000000000004
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J12",
+            "pad": "4",
+            "footprint_index": 38,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            43.11999999999997,
+            83.82
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J13",
+            "pad": "3",
+            "footprint_index": 39,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            70.46,
+            83.82000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J13",
+            "pad": "4",
+            "footprint_index": 39,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            70.45999999999998,
+            81.27999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J13",
+            "pad": "5",
+            "footprint_index": 39,
+            "pad_index": 4
+          },
+          "land_xy_mm": [
+            67.92,
+            83.82000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J13",
+            "pad": "6",
+            "footprint_index": 39,
+            "pad_index": 5
+          },
+          "land_xy_mm": [
+            67.91999999999999,
+            81.27999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J15",
+            "pad": "1",
+            "footprint_index": 40,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            17.499999999999996,
+            3.600000000000009
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J15",
+            "pad": "2",
+            "footprint_index": 40,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            14.96,
+            3.600000000000011
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J15",
+            "pad": "4",
+            "footprint_index": 40,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            14.96,
+            6.140000000000017
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J2",
+            "pad": "",
+            "footprint_index": 41,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            34.0,
+            3.650000000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J2",
+            "pad": "",
+            "footprint_index": 41,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            34.0,
+            17.150000000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J2",
+            "pad": "2",
+            "footprint_index": 41,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            39.999999999999986,
+            14.00000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J3",
+            "pad": "1",
+            "footprint_index": 42,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            4.120000000000004,
+            47.680000000000014
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J3",
+            "pad": "2",
+            "footprint_index": 42,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            4.120000000000004,
+            52.760000000000026
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J4",
+            "pad": "1",
+            "footprint_index": 43,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            106.43000000000002,
+            52.77000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J4",
+            "pad": "2",
+            "footprint_index": 43,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            106.43000000000004,
+            47.690000000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J5",
+            "pad": "1",
+            "footprint_index": 44,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            106.43,
+            21.41000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J5",
+            "pad": "2",
+            "footprint_index": 44,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            106.43000000000005,
+            16.33000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J6",
+            "pad": "1",
+            "footprint_index": 45,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            4.120000000000002,
+            16.319999999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J6",
+            "pad": "2",
+            "footprint_index": 45,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            4.120000000000005,
+            21.40000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J7",
+            "pad": "1",
+            "footprint_index": 46,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            103.35000000000002,
+            80.62
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J7",
+            "pad": "3",
+            "footprint_index": 46,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            103.34999999999998,
+            75.62000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J7",
+            "pad": "4",
+            "footprint_index": 46,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            103.34999999999998,
+            73.12000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J8",
+            "pad": "1",
+            "footprint_index": 47,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            5.500000000000002,
+            80.62000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J8",
+            "pad": "3",
+            "footprint_index": 47,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            5.5,
+            75.62000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J8",
+            "pad": "4",
+            "footprint_index": 47,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            5.5,
+            73.12
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J9",
+            "pad": "1",
+            "footprint_index": 48,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            103.35000000000002,
+            40.12000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J9",
+            "pad": "3",
+            "footprint_index": 48,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            103.34999999999998,
+            35.11999999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J9",
+            "pad": "4",
+            "footprint_index": 48,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            103.34999999999998,
+            32.62000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 36
+          },
+          "land_xy_mm": [
+            29.21199999999999,
+            38.979000000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 37
+          },
+          "land_xy_mm": [
+            30.011999999999993,
+            39.07899999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 38
+          },
+          "land_xy_mm": [
+            30.71199999999999,
+            39.07899999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 39
+          },
+          "land_xy_mm": [
+            29.211999999999993,
+            39.878999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 40
+          },
+          "land_xy_mm": [
+            30.011999999999993,
+            39.979
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 41
+          },
+          "land_xy_mm": [
+            30.71199999999999,
+            39.979
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 42
+          },
+          "land_xy_mm": [
+            29.211999999999993,
+            40.678999999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 44
+          },
+          "land_xy_mm": [
+            30.011999999999993,
+            40.778999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 45
+          },
+          "land_xy_mm": [
+            30.71199999999999,
+            40.778999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 46
+          },
+          "land_xy_mm": [
+            29.21199999999999,
+            41.57899999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 47
+          },
+          "land_xy_mm": [
+            30.012,
+            41.67900000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 48
+          },
+          "land_xy_mm": [
+            30.711999999999996,
+            41.67900000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 49
+          },
+          "land_xy_mm": [
+            29.21199999999999,
+            42.479000000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 50
+          },
+          "land_xy_mm": [
+            30.011999999999993,
+            42.57899999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 51
+          },
+          "land_xy_mm": [
+            30.71199999999999,
+            42.57899999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 36
+          },
+          "land_xy_mm": [
+            56.21999999999997,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 37
+          },
+          "land_xy_mm": [
+            56.11999999999997,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 38
+          },
+          "land_xy_mm": [
+            56.11999999999997,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 39
+          },
+          "land_xy_mm": [
+            55.319999999999965,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 40
+          },
+          "land_xy_mm": [
+            55.21999999999996,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 41
+          },
+          "land_xy_mm": [
+            55.21999999999996,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 42
+          },
+          "land_xy_mm": [
+            54.51999999999996,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 44
+          },
+          "land_xy_mm": [
+            54.41999999999998,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 45
+          },
+          "land_xy_mm": [
+            54.41999999999998,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 46
+          },
+          "land_xy_mm": [
+            53.61999999999995,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 47
+          },
+          "land_xy_mm": [
+            53.519999999999996,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 48
+          },
+          "land_xy_mm": [
+            53.519999999999996,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 49
+          },
+          "land_xy_mm": [
+            52.71999999999997,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 50
+          },
+          "land_xy_mm": [
+            52.61999999999997,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 51
+          },
+          "land_xy_mm": [
+            52.61999999999997,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 36
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            42.57900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 37
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            42.47900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 38
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            42.47900000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 39
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            41.67900000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 40
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            41.579000000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 41
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            41.579000000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 42
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            40.87900000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 44
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            40.77900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 45
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            40.779000000000025
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 46
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            39.979000000000035
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 47
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            39.87900000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 48
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            39.87900000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 49
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            39.079000000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 50
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            38.97900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 51
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            38.97900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 36
+          },
+          "land_xy_mm": [
+            43.21599999999997,
+            38.238
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 37
+          },
+          "land_xy_mm": [
+            44.01599999999998,
+            38.33799999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 38
+          },
+          "land_xy_mm": [
+            44.71599999999998,
+            38.33799999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 39
+          },
+          "land_xy_mm": [
+            43.21599999999998,
+            39.138000000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 40
+          },
+          "land_xy_mm": [
+            44.01599999999998,
+            39.23799999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 41
+          },
+          "land_xy_mm": [
+            44.71599999999998,
+            39.23799999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 42
+          },
+          "land_xy_mm": [
+            43.21599999999998,
+            39.937999999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 44
+          },
+          "land_xy_mm": [
+            44.01599999999998,
+            40.037999999999975
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 45
+          },
+          "land_xy_mm": [
+            44.71599999999998,
+            40.037999999999975
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 46
+          },
+          "land_xy_mm": [
+            43.21599999999997,
+            40.83799999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 47
+          },
+          "land_xy_mm": [
+            44.015999999999984,
+            40.93799999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 48
+          },
+          "land_xy_mm": [
+            44.71599999999999,
+            40.93799999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 49
+          },
+          "land_xy_mm": [
+            43.21599999999997,
+            41.738
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 50
+          },
+          "land_xy_mm": [
+            44.01599999999998,
+            41.837999999999994
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 51
+          },
+          "land_xy_mm": [
+            44.71599999999998,
+            41.837999999999994
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1478,
+            "board_xy_mm": [
+              48.232,
+              20.6947
+            ],
+            "net_number": 2
+          },
+          "land_xy_mm": [
+            48.23199999999998,
+            69.9253
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1479,
+            "board_xy_mm": [
+              50.1576,
+              20.7693
+            ],
+            "net_number": 3
+          },
+          "land_xy_mm": [
+            50.15759999999999,
+            69.85069999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1480,
+            "board_xy_mm": [
+              36.0088,
+              46.1737
+            ],
+            "net_number": 3
+          },
+          "land_xy_mm": [
+            36.008799999999994,
+            44.446300000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1481,
+            "board_xy_mm": [
+              58.2932,
+              30.2914
+            ],
+            "net_number": 4
+          },
+          "land_xy_mm": [
+            58.29320000000003,
+            60.3286
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1482,
+            "board_xy_mm": [
+              80.54,
+              23.2434
+            ],
+            "net_number": 4
+          },
+          "land_xy_mm": [
+            80.54000000000003,
+            67.37660000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1483,
+            "board_xy_mm": [
+              48.3827,
+              49.1224
+            ],
+            "net_number": 4
+          },
+          "land_xy_mm": [
+            48.38270000000001,
+            41.497600000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1484,
+            "board_xy_mm": [
+              59.2259,
+              23.586
+            ],
+            "net_number": 5
+          },
+          "land_xy_mm": [
+            59.225899999999996,
+            67.03400000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1485,
+            "board_xy_mm": [
+              76.0666,
+              53.7078
+            ],
+            "net_number": 5
+          },
+          "land_xy_mm": [
+            76.0666,
+            36.91220000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1486,
+            "board_xy_mm": [
+              55.2767,
+              27.2528
+            ],
+            "net_number": 6
+          },
+          "land_xy_mm": [
+            55.276699999999984,
+            63.3672
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1487,
+            "board_xy_mm": [
+              51.2247,
+              47.0253
+            ],
+            "net_number": 6
+          },
+          "land_xy_mm": [
+            51.224700000000006,
+            43.5947
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1488,
+            "board_xy_mm": [
+              44.8181,
+              20.6659
+            ],
+            "net_number": 7
+          },
+          "land_xy_mm": [
+            44.818099999999994,
+            69.95409999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1489,
+            "board_xy_mm": [
+              75.412,
+              17.2595
+            ],
+            "net_number": 8
+          },
+          "land_xy_mm": [
+            75.41200000000002,
+            73.36050000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1490,
+            "board_xy_mm": [
+              51.6031,
+              14.827
+            ],
+            "net_number": 8
+          },
+          "land_xy_mm": [
+            51.60309999999996,
+            75.79299999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1491,
+            "board_xy_mm": [
+              33.083,
+              14.5573
+            ],
+            "net_number": 9
+          },
+          "land_xy_mm": [
+            33.083000000000006,
+            76.0627
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1492,
+            "board_xy_mm": [
+              55.2274,
+              13.1877
+            ],
+            "net_number": 9
+          },
+          "land_xy_mm": [
+            55.2274,
+            77.43229999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1493,
+            "board_xy_mm": [
+              78.0829,
+              36.4106
+            ],
+            "net_number": 10
+          },
+          "land_xy_mm": [
+            78.08289999999998,
+            54.209399999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1494,
+            "board_xy_mm": [
+              59.5365,
+              17.5238
+            ],
+            "net_number": 10
+          },
+          "land_xy_mm": [
+            59.536500000000004,
+            73.09620000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1495,
+            "board_xy_mm": [
+              69.3679,
+              4.6668
+            ],
+            "net_number": 11
+          },
+          "land_xy_mm": [
+            69.3679,
+            85.95320000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1496,
+            "board_xy_mm": [
+              54.79,
+              17.5211
+            ],
+            "net_number": 11
+          },
+          "land_xy_mm": [
+            54.78999999999996,
+            73.0989
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1497,
+            "board_xy_mm": [
+              75.6813,
+              11.6546
+            ],
+            "net_number": 12
+          },
+          "land_xy_mm": [
+            75.6813,
+            78.96540000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1498,
+            "board_xy_mm": [
+              55.2201,
+              11.3072
+            ],
+            "net_number": 12
+          },
+          "land_xy_mm": [
+            55.220099999999995,
+            79.31279999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1499,
+            "board_xy_mm": [
+              43.2383,
+              14.5649
+            ],
+            "net_number": 13
+          },
+          "land_xy_mm": [
+            43.238299999999995,
+            76.05509999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1500,
+            "board_xy_mm": [
+              58.222,
+              11.0452
+            ],
+            "net_number": 13
+          },
+          "land_xy_mm": [
+            58.222,
+            79.57480000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1501,
+            "board_xy_mm": [
+              81.61,
+              36.4872
+            ],
+            "net_number": 14
+          },
+          "land_xy_mm": [
+            81.61000000000001,
+            54.132799999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1502,
+            "board_xy_mm": [
+              60.9105,
+              17.3995
+            ],
+            "net_number": 14
+          },
+          "land_xy_mm": [
+            60.91049999999999,
+            73.22049999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1503,
+            "board_xy_mm": [
+              73.1678,
+              14.484
+            ],
+            "net_number": 15
+          },
+          "land_xy_mm": [
+            73.1678,
+            76.13600000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1504,
+            "board_xy_mm": [
+              62.7753,
+              16.4037
+            ],
+            "net_number": 15
+          },
+          "land_xy_mm": [
+            62.775299999999994,
+            74.21630000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1505,
+            "board_xy_mm": [
+              45.4899,
+              3.3356
+            ],
+            "net_number": 16
+          },
+          "land_xy_mm": [
+            45.48989999999999,
+            87.28439999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1506,
+            "board_xy_mm": [
+              56.4953,
+              23.5519
+            ],
+            "net_number": 16
+          },
+          "land_xy_mm": [
+            56.495299999999986,
+            67.0681
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1507,
+            "board_xy_mm": [
+              57.7242,
+              42.2371
+            ],
+            "net_number": 19
+          },
+          "land_xy_mm": [
+            57.7242,
+            48.38290000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1508,
+            "board_xy_mm": [
+              72.6455,
+              35.5191
+            ],
+            "net_number": 19
+          },
+          "land_xy_mm": [
+            72.6455,
+            55.1009
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1509,
+            "board_xy_mm": [
+              62.1042,
+              36.7311
+            ],
+            "net_number": 20
+          },
+          "land_xy_mm": [
+            62.1042,
+            53.8889
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1510,
+            "board_xy_mm": [
+              66.3261,
+              26.8073
+            ],
+            "net_number": 20
+          },
+          "land_xy_mm": [
+            66.32610000000001,
+            63.812700000000014
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1511,
+            "board_xy_mm": [
+              58.8892,
+              28.0191
+            ],
+            "net_number": 21
+          },
+          "land_xy_mm": [
+            58.889199999999974,
+            62.6009
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1512,
+            "board_xy_mm": [
+              36.4323,
+              17.1165
+            ],
+            "net_number": 22
+          },
+          "land_xy_mm": [
+            36.43229999999999,
+            73.50349999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1513,
+            "board_xy_mm": [
+              48.4169,
+              17.5049
+            ],
+            "net_number": 22
+          },
+          "land_xy_mm": [
+            48.416899999999984,
+            73.11510000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1514,
+            "board_xy_mm": [
+              34.9391,
+              41.177
+            ],
+            "net_number": 25
+          },
+          "land_xy_mm": [
+            34.93910000000002,
+            49.44300000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1515,
+            "board_xy_mm": [
+              30.962,
+              55.8915
+            ],
+            "net_number": 25
+          },
+          "land_xy_mm": [
+            30.961999999999996,
+            34.728500000000004
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1516,
+            "board_xy_mm": [
+              38.391,
+              43.7979
+            ],
+            "net_number": 26
+          },
+          "land_xy_mm": [
+            38.391000000000005,
+            46.822100000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1517,
+            "board_xy_mm": [
+              55.79,
+              45.8413
+            ],
+            "net_number": 26
+          },
+          "land_xy_mm": [
+            55.79000000000001,
+            44.7787
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1518,
+            "board_xy_mm": [
+              43.739,
+              41.9061
+            ],
+            "net_number": 28
+          },
+          "land_xy_mm": [
+            43.739000000000004,
+            48.71390000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1519,
+            "board_xy_mm": [
+              49.7627,
+              42.7364
+            ],
+            "net_number": 28
+          },
+          "land_xy_mm": [
+            49.762700000000024,
+            47.88360000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1520,
+            "board_xy_mm": [
+              37.2176,
+              34.76
+            ],
+            "net_number": 31
+          },
+          "land_xy_mm": [
+            37.2176,
+            55.86000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1521,
+            "board_xy_mm": [
+              32.5507,
+              53.5098
+            ],
+            "net_number": 31
+          },
+          "land_xy_mm": [
+            32.55070000000001,
+            37.110200000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1522,
+            "board_xy_mm": [
+              40.8132,
+              33.7571
+            ],
+            "net_number": 32
+          },
+          "land_xy_mm": [
+            40.813200000000016,
+            56.8629
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1523,
+            "board_xy_mm": [
+              45.4964,
+              14.93
+            ],
+            "net_number": 32
+          },
+          "land_xy_mm": [
+            45.49639999999999,
+            75.68999999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1524,
+            "board_xy_mm": [
+              47.8077,
+              32.1308
+            ],
+            "net_number": 33
+          },
+          "land_xy_mm": [
+            47.80769999999999,
+            58.4892
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1525,
+            "board_xy_mm": [
+              48.3834,
+              48.418
+            ],
+            "net_number": 33
+          },
+          "land_xy_mm": [
+            48.3834,
+            42.20200000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1526,
+            "board_xy_mm": [
+              57.3647,
+              34.9471
+            ],
+            "net_number": 35
+          },
+          "land_xy_mm": [
+            57.364699999999985,
+            55.67290000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1527,
+            "board_xy_mm": [
+              60.9274,
+              49.418
+            ],
+            "net_number": 35
+          },
+          "land_xy_mm": [
+            60.927400000000006,
+            41.202000000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1528,
+            "board_xy_mm": [
+              50.0466,
+              35.0589
+            ],
+            "net_number": 37
+          },
+          "land_xy_mm": [
+            50.046600000000005,
+            55.56110000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1529,
+            "board_xy_mm": [
+              50.9479,
+              49.418
+            ],
+            "net_number": 37
+          },
+          "land_xy_mm": [
+            50.94790000000002,
+            41.202000000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1530,
+            "board_xy_mm": [
+              53.457,
+              34.1419
+            ],
+            "net_number": 38
+          },
+          "land_xy_mm": [
+            53.45700000000001,
+            56.47810000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1531,
+            "board_xy_mm": [
+              57.6072,
+              35.7635
+            ],
+            "net_number": 38
+          },
+          "land_xy_mm": [
+            57.60720000000003,
+            54.856500000000025
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1532,
+            "board_xy_mm": [
+              61.1435,
+              51.5394
+            ],
+            "net_number": 39
+          },
+          "land_xy_mm": [
+            61.143499999999975,
+            39.080600000000004
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1533,
+            "board_xy_mm": [
+              57.5115,
+              52.6748
+            ],
+            "net_number": 40
+          },
+          "land_xy_mm": [
+            57.5115,
+            37.94520000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1534,
+            "board_xy_mm": [
+              58.3429,
+              34.7373
+            ],
+            "net_number": 41
+          },
+          "land_xy_mm": [
+            58.342900000000014,
+            55.8827
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1535,
+            "board_xy_mm": [
+              60.4543,
+              48.918
+            ],
+            "net_number": 41
+          },
+          "land_xy_mm": [
+            60.45430000000001,
+            41.70199999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1536,
+            "board_xy_mm": [
+              61.5895,
+              31.3491
+            ],
+            "net_number": 42
+          },
+          "land_xy_mm": [
+            61.58949999999998,
+            59.27090000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1537,
+            "board_xy_mm": [
+              61.6083,
+              19.9249
+            ],
+            "net_number": 42
+          },
+          "land_xy_mm": [
+            61.608299999999986,
+            70.69509999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1538,
+            "board_xy_mm": [
+              77.5219,
+              41.1276
+            ],
+            "net_number": 43
+          },
+          "land_xy_mm": [
+            77.52190000000002,
+            49.49240000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1539,
+            "board_xy_mm": [
+              78.3019,
+              54.591
+            ],
+            "net_number": 43
+          },
+          "land_xy_mm": [
+            78.30190000000002,
+            36.02900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1540,
+            "board_xy_mm": [
+              68.6898,
+              36.1712
+            ],
+            "net_number": 46
+          },
+          "land_xy_mm": [
+            68.68979999999999,
+            54.4488
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1541,
+            "board_xy_mm": [
+              60.6738,
+              37.2177
+            ],
+            "net_number": 46
+          },
+          "land_xy_mm": [
+            60.67380000000003,
+            53.40230000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1542,
+            "board_xy_mm": [
+              72.648,
+              51.5057
+            ],
+            "net_number": 48
+          },
+          "land_xy_mm": [
+            72.64800000000001,
+            39.11430000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1543,
+            "board_xy_mm": [
+              60.2531,
+              36.0973
+            ],
+            "net_number": 48
+          },
+          "land_xy_mm": [
+            60.25310000000002,
+            54.52270000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1544,
+            "board_xy_mm": [
+              68.2031,
+              35.5203
+            ],
+            "net_number": 51
+          },
+          "land_xy_mm": [
+            68.2031,
+            55.099700000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1545,
+            "board_xy_mm": [
+              75.5766,
+              46.1737
+            ],
+            "net_number": 51
+          },
+          "land_xy_mm": [
+            75.57660000000001,
+            44.44630000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1546,
+            "board_xy_mm": [
+              67.323,
+              31.7994
+            ],
+            "net_number": 52
+          },
+          "land_xy_mm": [
+            67.32300000000001,
+            58.82060000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1547,
+            "board_xy_mm": [
+              60.6999,
+              19.9044
+            ],
+            "net_number": 52
+          },
+          "land_xy_mm": [
+            60.699899999999985,
+            70.71560000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1548,
+            "board_xy_mm": [
+              46.1792,
+              28.465
+            ],
+            "net_number": 53
+          },
+          "land_xy_mm": [
+            46.1792,
+            62.15500000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1549,
+            "board_xy_mm": [
+              44.388,
+              35.8437
+            ],
+            "net_number": 53
+          },
+          "land_xy_mm": [
+            44.38800000000001,
+            54.77629999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1550,
+            "board_xy_mm": [
+              46.1013,
+              44.5285
+            ],
+            "net_number": 53
+          },
+          "land_xy_mm": [
+            46.10129999999999,
+            46.0915
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1551,
+            "board_xy_mm": [
+              42.3051,
+              19.9091
+            ],
+            "net_number": 54
+          },
+          "land_xy_mm": [
+            42.30509999999999,
+            70.71089999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1552,
+            "board_xy_mm": [
+              39.687,
+              9.3257
+            ],
+            "net_number": 54
+          },
+          "land_xy_mm": [
+            39.687000000000005,
+            81.29430000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1553,
+            "board_xy_mm": [
+              45.3288,
+              37.5945
+            ],
+            "net_number": 55
+          },
+          "land_xy_mm": [
+            45.32880000000001,
+            53.0255
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1554,
+            "board_xy_mm": [
+              45.8675,
+              54.0382
+            ],
+            "net_number": 55
+          },
+          "land_xy_mm": [
+            45.86750000000001,
+            36.58180000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1555,
+            "board_xy_mm": [
+              43.4313,
+              38.7947
+            ],
+            "net_number": 56
+          },
+          "land_xy_mm": [
+            43.4313,
+            51.82530000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1556,
+            "board_xy_mm": [
+              49.723,
+              40.5333
+            ],
+            "net_number": 56
+          },
+          "land_xy_mm": [
+            49.723,
+            50.08670000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1557,
+            "board_xy_mm": [
+              42.1457,
+              40.96
+            ],
+            "net_number": 57
+          },
+          "land_xy_mm": [
+            42.1457,
+            49.66
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1558,
+            "board_xy_mm": [
+              44.7973,
+              44.5292
+            ],
+            "net_number": 57
+          },
+          "land_xy_mm": [
+            44.79730000000001,
+            46.09080000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1559,
+            "board_xy_mm": [
+              57.7212,
+              45.806
+            ],
+            "net_number": 58
+          },
+          "land_xy_mm": [
+            57.721199999999975,
+            44.81400000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1560,
+            "board_xy_mm": [
+              41.9236,
+              44.0761
+            ],
+            "net_number": 58
+          },
+          "land_xy_mm": [
+            41.92360000000001,
+            46.54390000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1561,
+            "board_xy_mm": [
+              37.3733,
+              49.934
+            ],
+            "net_number": 60
+          },
+          "land_xy_mm": [
+            37.373299999999986,
+            40.686
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1562,
+            "board_xy_mm": [
+              45.562,
+              33.4452
+            ],
+            "net_number": 61
+          },
+          "land_xy_mm": [
+            45.56200000000002,
+            57.17480000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1563,
+            "board_xy_mm": [
+              45.9733,
+              56.6193
+            ],
+            "net_number": 61
+          },
+          "land_xy_mm": [
+            45.973299999999995,
+            34.00070000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1564,
+            "board_xy_mm": [
+              47.405,
+              33.1437
+            ],
+            "net_number": 62
+          },
+          "land_xy_mm": [
+            47.405,
+            57.476299999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1565,
+            "board_xy_mm": [
+              51.181,
+              19.9027
+            ],
+            "net_number": 62
+          },
+          "land_xy_mm": [
+            51.181,
+            70.71729999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1566,
+            "board_xy_mm": [
+              37.3886,
+              38.645
+            ],
+            "net_number": 63
+          },
+          "land_xy_mm": [
+            37.3886,
+            51.97499999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1567,
+            "board_xy_mm": [
+              55.75,
+              42.6257
+            ],
+            "net_number": 63
+          },
+          "land_xy_mm": [
+            55.74999999999999,
+            47.99429999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1568,
+            "board_xy_mm": [
+              48.3788,
+              49.8387
+            ],
+            "net_number": 66
+          },
+          "land_xy_mm": [
+            48.37880000000001,
+            40.7813
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1569,
+            "board_xy_mm": [
+              62.8202,
+              53.1672
+            ],
+            "net_number": 66
+          },
+          "land_xy_mm": [
+            62.82019999999999,
+            37.452799999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1570,
+            "board_xy_mm": [
+              39.7465,
+              57.8921
+            ],
+            "net_number": 70
+          },
+          "land_xy_mm": [
+            39.74649999999999,
+            32.7279
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1571,
+            "board_xy_mm": [
+              44.4651,
+              41.3687
+            ],
+            "net_number": 70
+          },
+          "land_xy_mm": [
+            44.4651,
+            49.25130000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1574,
+            "board_xy_mm": [
+              64.633,
+              30.41
+            ],
+            "net_number": 76
+          },
+          "land_xy_mm": [
+            64.63299999999998,
+            60.21
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1575,
+            "board_xy_mm": [
+              54.4933,
+              30.8302
+            ],
+            "net_number": 76
+          },
+          "land_xy_mm": [
+            54.493300000000005,
+            59.78979999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1576,
+            "board_xy_mm": [
+              79.0567,
+              15.4568
+            ],
+            "net_number": 83
+          },
+          "land_xy_mm": [
+            79.05670000000002,
+            75.16320000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1577,
+            "board_xy_mm": [
+              84.8623,
+              39.5123
+            ],
+            "net_number": 88
+          },
+          "land_xy_mm": [
+            84.86230000000002,
+            51.107700000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1578,
+            "board_xy_mm": [
+              18.5056,
+              70.2909
+            ],
+            "net_number": 89
+          },
+          "land_xy_mm": [
+            18.5056,
+            20.32910000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1579,
+            "board_xy_mm": [
+              25.0193,
+              57.45
+            ],
+            "net_number": 89
+          },
+          "land_xy_mm": [
+            25.019300000000015,
+            33.169999999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1580,
+            "board_xy_mm": [
+              38.8464,
+              15.878
+            ],
+            "net_number": 90
+          },
+          "land_xy_mm": [
+            38.84640000000001,
+            74.74199999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1581,
+            "board_xy_mm": [
+              34.2238,
+              9.6828
+            ],
+            "net_number": 90
+          },
+          "land_xy_mm": [
+            34.22379999999999,
+            80.93719999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1582,
+            "board_xy_mm": [
+              28.3314,
+              56.3219
+            ],
+            "net_number": 93
+          },
+          "land_xy_mm": [
+            28.33140000000001,
+            34.29810000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1583,
+            "board_xy_mm": [
+              62.9877,
+              7.31
+            ],
+            "net_number": 93
+          },
+          "land_xy_mm": [
+            62.98769999999998,
+            83.30999999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1584,
+            "board_xy_mm": [
+              62.0866,
+              35.9913
+            ],
+            "net_number": 94
+          },
+          "land_xy_mm": [
+            62.08660000000001,
+            54.628699999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1585,
+            "board_xy_mm": [
+              53.1362,
+              24.4092
+            ],
+            "net_number": 94
+          },
+          "land_xy_mm": [
+            53.13619999999998,
+            66.21080000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1586,
+            "board_xy_mm": [
+              49.8862,
+              24.4092
+            ],
+            "net_number": 94
+          },
+          "land_xy_mm": [
+            49.88620000000001,
+            66.21080000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1587,
+            "board_xy_mm": [
+              62.587,
+              33.4152
+            ],
+            "net_number": 95
+          },
+          "land_xy_mm": [
+            62.586999999999996,
+            57.204799999999985
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1588,
+            "board_xy_mm": [
+              54.9183,
+              25.4758
+            ],
+            "net_number": 95
+          },
+          "land_xy_mm": [
+            54.9183,
+            65.1442
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1589,
+            "board_xy_mm": [
+              48.707,
+              25.4758
+            ],
+            "net_number": 95
+          },
+          "land_xy_mm": [
+            48.70699999999998,
+            65.1442
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1590,
+            "board_xy_mm": [
+              48.8846,
+              35.0128
+            ],
+            "net_number": 96
+          },
+          "land_xy_mm": [
+            48.88460000000001,
+            55.6072
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1591,
+            "board_xy_mm": [
+              41.3793,
+              30.7352
+            ],
+            "net_number": 96
+          },
+          "land_xy_mm": [
+            41.3793,
+            59.8848
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1592,
+            "board_xy_mm": [
+              50.4436,
+              44.279
+            ],
+            "net_number": 96
+          },
+          "land_xy_mm": [
+            50.4436,
+            46.341
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1593,
+            "board_xy_mm": [
+              48.8889,
+              37.1954
+            ],
+            "net_number": 97
+          },
+          "land_xy_mm": [
+            48.88890000000002,
+            53.424600000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1594,
+            "board_xy_mm": [
+              41.6152,
+              33.4586
+            ],
+            "net_number": 97
+          },
+          "land_xy_mm": [
+            41.61520000000001,
+            57.1614
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1595,
+            "board_xy_mm": [
+              49.7376,
+              45.3331
+            ],
+            "net_number": 97
+          },
+          "land_xy_mm": [
+            49.73760000000001,
+            45.28690000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1596,
+            "board_xy_mm": [
+              46.3368,
+              30.905
+            ],
+            "net_number": 98
+          },
+          "land_xy_mm": [
+            46.3368,
+            59.71500000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1597,
+            "board_xy_mm": [
+              47.8508,
+              43.7437
+            ],
+            "net_number": 98
+          },
+          "land_xy_mm": [
+            47.85080000000001,
+            46.876300000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        }
+      ]
+    },
+    "In2.Cu": {
+      "expected_count": 424,
+      "matched_count": 211,
+      "findings": [
+        {
+          "source": {
+            "refdes": "J10",
+            "pad": "1",
+            "footprint_index": 36,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            79.0,
+            85.42
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J10",
+            "pad": "3",
+            "footprint_index": 36,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            83.99999999999999,
+            85.41999999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J10",
+            "pad": "4",
+            "footprint_index": 36,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            86.50000000000001,
+            85.41999999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J11",
+            "pad": "2",
+            "footprint_index": 37,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            30.540000000000006,
+            83.82000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J11",
+            "pad": "4",
+            "footprint_index": 37,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            30.54,
+            81.28000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J12",
+            "pad": "2",
+            "footprint_index": 38,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            38.03999999999999,
+            83.82
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J12",
+            "pad": "3",
+            "footprint_index": 38,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            40.58000000000001,
+            83.82000000000004
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J12",
+            "pad": "4",
+            "footprint_index": 38,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            43.11999999999997,
+            83.82
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J13",
+            "pad": "3",
+            "footprint_index": 39,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            70.46,
+            83.82000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J13",
+            "pad": "4",
+            "footprint_index": 39,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            70.45999999999998,
+            81.27999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J13",
+            "pad": "5",
+            "footprint_index": 39,
+            "pad_index": 4
+          },
+          "land_xy_mm": [
+            67.92,
+            83.82000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J13",
+            "pad": "6",
+            "footprint_index": 39,
+            "pad_index": 5
+          },
+          "land_xy_mm": [
+            67.91999999999999,
+            81.27999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J15",
+            "pad": "1",
+            "footprint_index": 40,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            17.499999999999996,
+            3.600000000000009
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J15",
+            "pad": "2",
+            "footprint_index": 40,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            14.96,
+            3.600000000000011
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J15",
+            "pad": "4",
+            "footprint_index": 40,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            14.96,
+            6.140000000000017
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J2",
+            "pad": "",
+            "footprint_index": 41,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            34.0,
+            3.650000000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J2",
+            "pad": "",
+            "footprint_index": 41,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            34.0,
+            17.150000000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J2",
+            "pad": "2",
+            "footprint_index": 41,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            39.999999999999986,
+            14.00000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J3",
+            "pad": "1",
+            "footprint_index": 42,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            4.120000000000004,
+            47.680000000000014
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J3",
+            "pad": "2",
+            "footprint_index": 42,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            4.120000000000004,
+            52.760000000000026
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J4",
+            "pad": "1",
+            "footprint_index": 43,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            106.43000000000002,
+            52.77000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J4",
+            "pad": "2",
+            "footprint_index": 43,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            106.43000000000004,
+            47.690000000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J5",
+            "pad": "1",
+            "footprint_index": 44,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            106.43,
+            21.41000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J5",
+            "pad": "2",
+            "footprint_index": 44,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            106.43000000000005,
+            16.33000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J6",
+            "pad": "1",
+            "footprint_index": 45,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            4.120000000000002,
+            16.319999999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J6",
+            "pad": "2",
+            "footprint_index": 45,
+            "pad_index": 1
+          },
+          "land_xy_mm": [
+            4.120000000000005,
+            21.40000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J7",
+            "pad": "1",
+            "footprint_index": 46,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            103.35000000000002,
+            80.62
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J7",
+            "pad": "3",
+            "footprint_index": 46,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            103.34999999999998,
+            75.62000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J7",
+            "pad": "4",
+            "footprint_index": 46,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            103.34999999999998,
+            73.12000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J8",
+            "pad": "1",
+            "footprint_index": 47,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            5.500000000000002,
+            80.62000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J8",
+            "pad": "3",
+            "footprint_index": 47,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            5.5,
+            75.62000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J8",
+            "pad": "4",
+            "footprint_index": 47,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            5.5,
+            73.12
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J9",
+            "pad": "1",
+            "footprint_index": 48,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            103.35000000000002,
+            40.12000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J9",
+            "pad": "3",
+            "footprint_index": 48,
+            "pad_index": 2
+          },
+          "land_xy_mm": [
+            103.34999999999998,
+            35.11999999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J9",
+            "pad": "4",
+            "footprint_index": 48,
+            "pad_index": 3
+          },
+          "land_xy_mm": [
+            103.34999999999998,
+            32.62000000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 36
+          },
+          "land_xy_mm": [
+            29.21199999999999,
+            38.979000000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 37
+          },
+          "land_xy_mm": [
+            30.011999999999993,
+            39.07899999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 38
+          },
+          "land_xy_mm": [
+            30.71199999999999,
+            39.07899999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 39
+          },
+          "land_xy_mm": [
+            29.211999999999993,
+            39.878999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 40
+          },
+          "land_xy_mm": [
+            30.011999999999993,
+            39.979
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 41
+          },
+          "land_xy_mm": [
+            30.71199999999999,
+            39.979
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 42
+          },
+          "land_xy_mm": [
+            29.211999999999993,
+            40.678999999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 44
+          },
+          "land_xy_mm": [
+            30.011999999999993,
+            40.778999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 45
+          },
+          "land_xy_mm": [
+            30.71199999999999,
+            40.778999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 46
+          },
+          "land_xy_mm": [
+            29.21199999999999,
+            41.57899999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 47
+          },
+          "land_xy_mm": [
+            30.012,
+            41.67900000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 48
+          },
+          "land_xy_mm": [
+            30.711999999999996,
+            41.67900000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 49
+          },
+          "land_xy_mm": [
+            29.21199999999999,
+            42.479000000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 50
+          },
+          "land_xy_mm": [
+            30.011999999999993,
+            42.57899999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U5",
+            "pad": "37",
+            "footprint_index": 109,
+            "pad_index": 51
+          },
+          "land_xy_mm": [
+            30.71199999999999,
+            42.57899999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 36
+          },
+          "land_xy_mm": [
+            56.21999999999997,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 37
+          },
+          "land_xy_mm": [
+            56.11999999999997,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 38
+          },
+          "land_xy_mm": [
+            56.11999999999997,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 39
+          },
+          "land_xy_mm": [
+            55.319999999999965,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 40
+          },
+          "land_xy_mm": [
+            55.21999999999996,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 41
+          },
+          "land_xy_mm": [
+            55.21999999999996,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 42
+          },
+          "land_xy_mm": [
+            54.51999999999996,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 44
+          },
+          "land_xy_mm": [
+            54.41999999999998,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 45
+          },
+          "land_xy_mm": [
+            54.41999999999998,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 46
+          },
+          "land_xy_mm": [
+            53.61999999999995,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 47
+          },
+          "land_xy_mm": [
+            53.519999999999996,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 48
+          },
+          "land_xy_mm": [
+            53.519999999999996,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 49
+          },
+          "land_xy_mm": [
+            52.71999999999997,
+            39.451999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 50
+          },
+          "land_xy_mm": [
+            52.61999999999997,
+            40.25199999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U6",
+            "pad": "37",
+            "footprint_index": 110,
+            "pad_index": 51
+          },
+          "land_xy_mm": [
+            52.61999999999997,
+            40.951999999999984
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 36
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            42.57900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 37
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            42.47900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 38
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            42.47900000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 39
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            41.67900000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 40
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            41.579000000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 41
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            41.579000000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 42
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            40.87900000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 44
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            40.77900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 45
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            40.779000000000025
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 46
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            39.979000000000035
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 47
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            39.87900000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 48
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            39.87900000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 49
+          },
+          "land_xy_mm": [
+            81.63700000000004,
+            39.079000000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 50
+          },
+          "land_xy_mm": [
+            80.83700000000003,
+            38.97900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U7",
+            "pad": "37",
+            "footprint_index": 111,
+            "pad_index": 51
+          },
+          "land_xy_mm": [
+            80.13700000000004,
+            38.97900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 36
+          },
+          "land_xy_mm": [
+            43.21599999999997,
+            38.238
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 37
+          },
+          "land_xy_mm": [
+            44.01599999999998,
+            38.33799999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 38
+          },
+          "land_xy_mm": [
+            44.71599999999998,
+            38.33799999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 39
+          },
+          "land_xy_mm": [
+            43.21599999999998,
+            39.138000000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 40
+          },
+          "land_xy_mm": [
+            44.01599999999998,
+            39.23799999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 41
+          },
+          "land_xy_mm": [
+            44.71599999999998,
+            39.23799999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 42
+          },
+          "land_xy_mm": [
+            43.21599999999998,
+            39.937999999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 44
+          },
+          "land_xy_mm": [
+            44.01599999999998,
+            40.037999999999975
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 45
+          },
+          "land_xy_mm": [
+            44.71599999999998,
+            40.037999999999975
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 46
+          },
+          "land_xy_mm": [
+            43.21599999999997,
+            40.83799999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 47
+          },
+          "land_xy_mm": [
+            44.015999999999984,
+            40.93799999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 48
+          },
+          "land_xy_mm": [
+            44.71599999999999,
+            40.93799999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 49
+          },
+          "land_xy_mm": [
+            43.21599999999997,
+            41.738
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 50
+          },
+          "land_xy_mm": [
+            44.01599999999998,
+            41.837999999999994
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "U8",
+            "pad": "37",
+            "footprint_index": 112,
+            "pad_index": 51
+          },
+          "land_xy_mm": [
+            44.71599999999998,
+            41.837999999999994
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1478,
+            "board_xy_mm": [
+              48.232,
+              20.6947
+            ],
+            "net_number": 2
+          },
+          "land_xy_mm": [
+            48.23199999999998,
+            69.9253
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1479,
+            "board_xy_mm": [
+              50.1576,
+              20.7693
+            ],
+            "net_number": 3
+          },
+          "land_xy_mm": [
+            50.15759999999999,
+            69.85069999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1480,
+            "board_xy_mm": [
+              36.0088,
+              46.1737
+            ],
+            "net_number": 3
+          },
+          "land_xy_mm": [
+            36.008799999999994,
+            44.446300000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1481,
+            "board_xy_mm": [
+              58.2932,
+              30.2914
+            ],
+            "net_number": 4
+          },
+          "land_xy_mm": [
+            58.29320000000003,
+            60.3286
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1482,
+            "board_xy_mm": [
+              80.54,
+              23.2434
+            ],
+            "net_number": 4
+          },
+          "land_xy_mm": [
+            80.54000000000003,
+            67.37660000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1483,
+            "board_xy_mm": [
+              48.3827,
+              49.1224
+            ],
+            "net_number": 4
+          },
+          "land_xy_mm": [
+            48.38270000000001,
+            41.497600000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1484,
+            "board_xy_mm": [
+              59.2259,
+              23.586
+            ],
+            "net_number": 5
+          },
+          "land_xy_mm": [
+            59.225899999999996,
+            67.03400000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1485,
+            "board_xy_mm": [
+              76.0666,
+              53.7078
+            ],
+            "net_number": 5
+          },
+          "land_xy_mm": [
+            76.0666,
+            36.91220000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1486,
+            "board_xy_mm": [
+              55.2767,
+              27.2528
+            ],
+            "net_number": 6
+          },
+          "land_xy_mm": [
+            55.276699999999984,
+            63.3672
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1487,
+            "board_xy_mm": [
+              51.2247,
+              47.0253
+            ],
+            "net_number": 6
+          },
+          "land_xy_mm": [
+            51.224700000000006,
+            43.5947
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1488,
+            "board_xy_mm": [
+              44.8181,
+              20.6659
+            ],
+            "net_number": 7
+          },
+          "land_xy_mm": [
+            44.818099999999994,
+            69.95409999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1489,
+            "board_xy_mm": [
+              75.412,
+              17.2595
+            ],
+            "net_number": 8
+          },
+          "land_xy_mm": [
+            75.41200000000002,
+            73.36050000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1490,
+            "board_xy_mm": [
+              51.6031,
+              14.827
+            ],
+            "net_number": 8
+          },
+          "land_xy_mm": [
+            51.60309999999996,
+            75.79299999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1491,
+            "board_xy_mm": [
+              33.083,
+              14.5573
+            ],
+            "net_number": 9
+          },
+          "land_xy_mm": [
+            33.083000000000006,
+            76.0627
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1492,
+            "board_xy_mm": [
+              55.2274,
+              13.1877
+            ],
+            "net_number": 9
+          },
+          "land_xy_mm": [
+            55.2274,
+            77.43229999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1493,
+            "board_xy_mm": [
+              78.0829,
+              36.4106
+            ],
+            "net_number": 10
+          },
+          "land_xy_mm": [
+            78.08289999999998,
+            54.209399999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1494,
+            "board_xy_mm": [
+              59.5365,
+              17.5238
+            ],
+            "net_number": 10
+          },
+          "land_xy_mm": [
+            59.536500000000004,
+            73.09620000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1495,
+            "board_xy_mm": [
+              69.3679,
+              4.6668
+            ],
+            "net_number": 11
+          },
+          "land_xy_mm": [
+            69.3679,
+            85.95320000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1496,
+            "board_xy_mm": [
+              54.79,
+              17.5211
+            ],
+            "net_number": 11
+          },
+          "land_xy_mm": [
+            54.78999999999996,
+            73.0989
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1497,
+            "board_xy_mm": [
+              75.6813,
+              11.6546
+            ],
+            "net_number": 12
+          },
+          "land_xy_mm": [
+            75.6813,
+            78.96540000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1498,
+            "board_xy_mm": [
+              55.2201,
+              11.3072
+            ],
+            "net_number": 12
+          },
+          "land_xy_mm": [
+            55.220099999999995,
+            79.31279999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1499,
+            "board_xy_mm": [
+              43.2383,
+              14.5649
+            ],
+            "net_number": 13
+          },
+          "land_xy_mm": [
+            43.238299999999995,
+            76.05509999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1500,
+            "board_xy_mm": [
+              58.222,
+              11.0452
+            ],
+            "net_number": 13
+          },
+          "land_xy_mm": [
+            58.222,
+            79.57480000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1501,
+            "board_xy_mm": [
+              81.61,
+              36.4872
+            ],
+            "net_number": 14
+          },
+          "land_xy_mm": [
+            81.61000000000001,
+            54.132799999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1502,
+            "board_xy_mm": [
+              60.9105,
+              17.3995
+            ],
+            "net_number": 14
+          },
+          "land_xy_mm": [
+            60.91049999999999,
+            73.22049999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1503,
+            "board_xy_mm": [
+              73.1678,
+              14.484
+            ],
+            "net_number": 15
+          },
+          "land_xy_mm": [
+            73.1678,
+            76.13600000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1504,
+            "board_xy_mm": [
+              62.7753,
+              16.4037
+            ],
+            "net_number": 15
+          },
+          "land_xy_mm": [
+            62.775299999999994,
+            74.21630000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1505,
+            "board_xy_mm": [
+              45.4899,
+              3.3356
+            ],
+            "net_number": 16
+          },
+          "land_xy_mm": [
+            45.48989999999999,
+            87.28439999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1506,
+            "board_xy_mm": [
+              56.4953,
+              23.5519
+            ],
+            "net_number": 16
+          },
+          "land_xy_mm": [
+            56.495299999999986,
+            67.0681
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1507,
+            "board_xy_mm": [
+              57.7242,
+              42.2371
+            ],
+            "net_number": 19
+          },
+          "land_xy_mm": [
+            57.7242,
+            48.38290000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1508,
+            "board_xy_mm": [
+              72.6455,
+              35.5191
+            ],
+            "net_number": 19
+          },
+          "land_xy_mm": [
+            72.6455,
+            55.1009
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1509,
+            "board_xy_mm": [
+              62.1042,
+              36.7311
+            ],
+            "net_number": 20
+          },
+          "land_xy_mm": [
+            62.1042,
+            53.8889
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1510,
+            "board_xy_mm": [
+              66.3261,
+              26.8073
+            ],
+            "net_number": 20
+          },
+          "land_xy_mm": [
+            66.32610000000001,
+            63.812700000000014
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1511,
+            "board_xy_mm": [
+              58.8892,
+              28.0191
+            ],
+            "net_number": 21
+          },
+          "land_xy_mm": [
+            58.889199999999974,
+            62.6009
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1512,
+            "board_xy_mm": [
+              36.4323,
+              17.1165
+            ],
+            "net_number": 22
+          },
+          "land_xy_mm": [
+            36.43229999999999,
+            73.50349999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1513,
+            "board_xy_mm": [
+              48.4169,
+              17.5049
+            ],
+            "net_number": 22
+          },
+          "land_xy_mm": [
+            48.416899999999984,
+            73.11510000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1514,
+            "board_xy_mm": [
+              34.9391,
+              41.177
+            ],
+            "net_number": 25
+          },
+          "land_xy_mm": [
+            34.93910000000002,
+            49.44300000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1515,
+            "board_xy_mm": [
+              30.962,
+              55.8915
+            ],
+            "net_number": 25
+          },
+          "land_xy_mm": [
+            30.961999999999996,
+            34.728500000000004
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1516,
+            "board_xy_mm": [
+              38.391,
+              43.7979
+            ],
+            "net_number": 26
+          },
+          "land_xy_mm": [
+            38.391000000000005,
+            46.822100000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1517,
+            "board_xy_mm": [
+              55.79,
+              45.8413
+            ],
+            "net_number": 26
+          },
+          "land_xy_mm": [
+            55.79000000000001,
+            44.7787
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1518,
+            "board_xy_mm": [
+              43.739,
+              41.9061
+            ],
+            "net_number": 28
+          },
+          "land_xy_mm": [
+            43.739000000000004,
+            48.71390000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1519,
+            "board_xy_mm": [
+              49.7627,
+              42.7364
+            ],
+            "net_number": 28
+          },
+          "land_xy_mm": [
+            49.762700000000024,
+            47.88360000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1520,
+            "board_xy_mm": [
+              37.2176,
+              34.76
+            ],
+            "net_number": 31
+          },
+          "land_xy_mm": [
+            37.2176,
+            55.86000000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1521,
+            "board_xy_mm": [
+              32.5507,
+              53.5098
+            ],
+            "net_number": 31
+          },
+          "land_xy_mm": [
+            32.55070000000001,
+            37.110200000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1522,
+            "board_xy_mm": [
+              40.8132,
+              33.7571
+            ],
+            "net_number": 32
+          },
+          "land_xy_mm": [
+            40.813200000000016,
+            56.8629
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1523,
+            "board_xy_mm": [
+              45.4964,
+              14.93
+            ],
+            "net_number": 32
+          },
+          "land_xy_mm": [
+            45.49639999999999,
+            75.68999999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1524,
+            "board_xy_mm": [
+              47.8077,
+              32.1308
+            ],
+            "net_number": 33
+          },
+          "land_xy_mm": [
+            47.80769999999999,
+            58.4892
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1525,
+            "board_xy_mm": [
+              48.3834,
+              48.418
+            ],
+            "net_number": 33
+          },
+          "land_xy_mm": [
+            48.3834,
+            42.20200000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1526,
+            "board_xy_mm": [
+              57.3647,
+              34.9471
+            ],
+            "net_number": 35
+          },
+          "land_xy_mm": [
+            57.364699999999985,
+            55.67290000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1527,
+            "board_xy_mm": [
+              60.9274,
+              49.418
+            ],
+            "net_number": 35
+          },
+          "land_xy_mm": [
+            60.927400000000006,
+            41.202000000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1528,
+            "board_xy_mm": [
+              50.0466,
+              35.0589
+            ],
+            "net_number": 37
+          },
+          "land_xy_mm": [
+            50.046600000000005,
+            55.56110000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1529,
+            "board_xy_mm": [
+              50.9479,
+              49.418
+            ],
+            "net_number": 37
+          },
+          "land_xy_mm": [
+            50.94790000000002,
+            41.202000000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1530,
+            "board_xy_mm": [
+              53.457,
+              34.1419
+            ],
+            "net_number": 38
+          },
+          "land_xy_mm": [
+            53.45700000000001,
+            56.47810000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1531,
+            "board_xy_mm": [
+              57.6072,
+              35.7635
+            ],
+            "net_number": 38
+          },
+          "land_xy_mm": [
+            57.60720000000003,
+            54.856500000000025
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1532,
+            "board_xy_mm": [
+              61.1435,
+              51.5394
+            ],
+            "net_number": 39
+          },
+          "land_xy_mm": [
+            61.143499999999975,
+            39.080600000000004
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1533,
+            "board_xy_mm": [
+              57.5115,
+              52.6748
+            ],
+            "net_number": 40
+          },
+          "land_xy_mm": [
+            57.5115,
+            37.94520000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1534,
+            "board_xy_mm": [
+              58.3429,
+              34.7373
+            ],
+            "net_number": 41
+          },
+          "land_xy_mm": [
+            58.342900000000014,
+            55.8827
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1535,
+            "board_xy_mm": [
+              60.4543,
+              48.918
+            ],
+            "net_number": 41
+          },
+          "land_xy_mm": [
+            60.45430000000001,
+            41.70199999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1536,
+            "board_xy_mm": [
+              61.5895,
+              31.3491
+            ],
+            "net_number": 42
+          },
+          "land_xy_mm": [
+            61.58949999999998,
+            59.27090000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1537,
+            "board_xy_mm": [
+              61.6083,
+              19.9249
+            ],
+            "net_number": 42
+          },
+          "land_xy_mm": [
+            61.608299999999986,
+            70.69509999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1538,
+            "board_xy_mm": [
+              77.5219,
+              41.1276
+            ],
+            "net_number": 43
+          },
+          "land_xy_mm": [
+            77.52190000000002,
+            49.49240000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1539,
+            "board_xy_mm": [
+              78.3019,
+              54.591
+            ],
+            "net_number": 43
+          },
+          "land_xy_mm": [
+            78.30190000000002,
+            36.02900000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1540,
+            "board_xy_mm": [
+              68.6898,
+              36.1712
+            ],
+            "net_number": 46
+          },
+          "land_xy_mm": [
+            68.68979999999999,
+            54.4488
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1541,
+            "board_xy_mm": [
+              60.6738,
+              37.2177
+            ],
+            "net_number": 46
+          },
+          "land_xy_mm": [
+            60.67380000000003,
+            53.40230000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1542,
+            "board_xy_mm": [
+              72.648,
+              51.5057
+            ],
+            "net_number": 48
+          },
+          "land_xy_mm": [
+            72.64800000000001,
+            39.11430000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1543,
+            "board_xy_mm": [
+              60.2531,
+              36.0973
+            ],
+            "net_number": 48
+          },
+          "land_xy_mm": [
+            60.25310000000002,
+            54.52270000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1544,
+            "board_xy_mm": [
+              68.2031,
+              35.5203
+            ],
+            "net_number": 51
+          },
+          "land_xy_mm": [
+            68.2031,
+            55.099700000000006
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1545,
+            "board_xy_mm": [
+              75.5766,
+              46.1737
+            ],
+            "net_number": 51
+          },
+          "land_xy_mm": [
+            75.57660000000001,
+            44.44630000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1546,
+            "board_xy_mm": [
+              67.323,
+              31.7994
+            ],
+            "net_number": 52
+          },
+          "land_xy_mm": [
+            67.32300000000001,
+            58.82060000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1547,
+            "board_xy_mm": [
+              60.6999,
+              19.9044
+            ],
+            "net_number": 52
+          },
+          "land_xy_mm": [
+            60.699899999999985,
+            70.71560000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1548,
+            "board_xy_mm": [
+              46.1792,
+              28.465
+            ],
+            "net_number": 53
+          },
+          "land_xy_mm": [
+            46.1792,
+            62.15500000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1549,
+            "board_xy_mm": [
+              44.388,
+              35.8437
+            ],
+            "net_number": 53
+          },
+          "land_xy_mm": [
+            44.38800000000001,
+            54.77629999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1550,
+            "board_xy_mm": [
+              46.1013,
+              44.5285
+            ],
+            "net_number": 53
+          },
+          "land_xy_mm": [
+            46.10129999999999,
+            46.0915
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1551,
+            "board_xy_mm": [
+              42.3051,
+              19.9091
+            ],
+            "net_number": 54
+          },
+          "land_xy_mm": [
+            42.30509999999999,
+            70.71089999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1552,
+            "board_xy_mm": [
+              39.687,
+              9.3257
+            ],
+            "net_number": 54
+          },
+          "land_xy_mm": [
+            39.687000000000005,
+            81.29430000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1553,
+            "board_xy_mm": [
+              45.3288,
+              37.5945
+            ],
+            "net_number": 55
+          },
+          "land_xy_mm": [
+            45.32880000000001,
+            53.0255
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1554,
+            "board_xy_mm": [
+              45.8675,
+              54.0382
+            ],
+            "net_number": 55
+          },
+          "land_xy_mm": [
+            45.86750000000001,
+            36.58180000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1555,
+            "board_xy_mm": [
+              43.4313,
+              38.7947
+            ],
+            "net_number": 56
+          },
+          "land_xy_mm": [
+            43.4313,
+            51.82530000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1556,
+            "board_xy_mm": [
+              49.723,
+              40.5333
+            ],
+            "net_number": 56
+          },
+          "land_xy_mm": [
+            49.723,
+            50.08670000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1557,
+            "board_xy_mm": [
+              42.1457,
+              40.96
+            ],
+            "net_number": 57
+          },
+          "land_xy_mm": [
+            42.1457,
+            49.66
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1558,
+            "board_xy_mm": [
+              44.7973,
+              44.5292
+            ],
+            "net_number": 57
+          },
+          "land_xy_mm": [
+            44.79730000000001,
+            46.09080000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1559,
+            "board_xy_mm": [
+              57.7212,
+              45.806
+            ],
+            "net_number": 58
+          },
+          "land_xy_mm": [
+            57.721199999999975,
+            44.81400000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1560,
+            "board_xy_mm": [
+              41.9236,
+              44.0761
+            ],
+            "net_number": 58
+          },
+          "land_xy_mm": [
+            41.92360000000001,
+            46.54390000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1561,
+            "board_xy_mm": [
+              37.3733,
+              49.934
+            ],
+            "net_number": 60
+          },
+          "land_xy_mm": [
+            37.373299999999986,
+            40.686
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1562,
+            "board_xy_mm": [
+              45.562,
+              33.4452
+            ],
+            "net_number": 61
+          },
+          "land_xy_mm": [
+            45.56200000000002,
+            57.17480000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1563,
+            "board_xy_mm": [
+              45.9733,
+              56.6193
+            ],
+            "net_number": 61
+          },
+          "land_xy_mm": [
+            45.973299999999995,
+            34.00070000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1564,
+            "board_xy_mm": [
+              47.405,
+              33.1437
+            ],
+            "net_number": 62
+          },
+          "land_xy_mm": [
+            47.405,
+            57.476299999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1565,
+            "board_xy_mm": [
+              51.181,
+              19.9027
+            ],
+            "net_number": 62
+          },
+          "land_xy_mm": [
+            51.181,
+            70.71729999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1566,
+            "board_xy_mm": [
+              37.3886,
+              38.645
+            ],
+            "net_number": 63
+          },
+          "land_xy_mm": [
+            37.3886,
+            51.97499999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1567,
+            "board_xy_mm": [
+              55.75,
+              42.6257
+            ],
+            "net_number": 63
+          },
+          "land_xy_mm": [
+            55.74999999999999,
+            47.99429999999999
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1568,
+            "board_xy_mm": [
+              48.3788,
+              49.8387
+            ],
+            "net_number": 66
+          },
+          "land_xy_mm": [
+            48.37880000000001,
+            40.7813
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1569,
+            "board_xy_mm": [
+              62.8202,
+              53.1672
+            ],
+            "net_number": 66
+          },
+          "land_xy_mm": [
+            62.82019999999999,
+            37.452799999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1570,
+            "board_xy_mm": [
+              39.7465,
+              57.8921
+            ],
+            "net_number": 70
+          },
+          "land_xy_mm": [
+            39.74649999999999,
+            32.7279
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1571,
+            "board_xy_mm": [
+              44.4651,
+              41.3687
+            ],
+            "net_number": 70
+          },
+          "land_xy_mm": [
+            44.4651,
+            49.25130000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1574,
+            "board_xy_mm": [
+              64.633,
+              30.41
+            ],
+            "net_number": 76
+          },
+          "land_xy_mm": [
+            64.63299999999998,
+            60.21
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1575,
+            "board_xy_mm": [
+              54.4933,
+              30.8302
+            ],
+            "net_number": 76
+          },
+          "land_xy_mm": [
+            54.493300000000005,
+            59.78979999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1576,
+            "board_xy_mm": [
+              79.0567,
+              15.4568
+            ],
+            "net_number": 83
+          },
+          "land_xy_mm": [
+            79.05670000000002,
+            75.16320000000003
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1577,
+            "board_xy_mm": [
+              84.8623,
+              39.5123
+            ],
+            "net_number": 88
+          },
+          "land_xy_mm": [
+            84.86230000000002,
+            51.107700000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1578,
+            "board_xy_mm": [
+              18.5056,
+              70.2909
+            ],
+            "net_number": 89
+          },
+          "land_xy_mm": [
+            18.5056,
+            20.32910000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1579,
+            "board_xy_mm": [
+              25.0193,
+              57.45
+            ],
+            "net_number": 89
+          },
+          "land_xy_mm": [
+            25.019300000000015,
+            33.169999999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1580,
+            "board_xy_mm": [
+              38.8464,
+              15.878
+            ],
+            "net_number": 90
+          },
+          "land_xy_mm": [
+            38.84640000000001,
+            74.74199999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1581,
+            "board_xy_mm": [
+              34.2238,
+              9.6828
+            ],
+            "net_number": 90
+          },
+          "land_xy_mm": [
+            34.22379999999999,
+            80.93719999999998
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1582,
+            "board_xy_mm": [
+              28.3314,
+              56.3219
+            ],
+            "net_number": 93
+          },
+          "land_xy_mm": [
+            28.33140000000001,
+            34.29810000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1583,
+            "board_xy_mm": [
+              62.9877,
+              7.31
+            ],
+            "net_number": 93
+          },
+          "land_xy_mm": [
+            62.98769999999998,
+            83.30999999999997
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1584,
+            "board_xy_mm": [
+              62.0866,
+              35.9913
+            ],
+            "net_number": 94
+          },
+          "land_xy_mm": [
+            62.08660000000001,
+            54.628699999999995
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1585,
+            "board_xy_mm": [
+              53.1362,
+              24.4092
+            ],
+            "net_number": 94
+          },
+          "land_xy_mm": [
+            53.13619999999998,
+            66.21080000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1586,
+            "board_xy_mm": [
+              49.8862,
+              24.4092
+            ],
+            "net_number": 94
+          },
+          "land_xy_mm": [
+            49.88620000000001,
+            66.21080000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1587,
+            "board_xy_mm": [
+              62.587,
+              33.4152
+            ],
+            "net_number": 95
+          },
+          "land_xy_mm": [
+            62.586999999999996,
+            57.204799999999985
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1588,
+            "board_xy_mm": [
+              54.9183,
+              25.4758
+            ],
+            "net_number": 95
+          },
+          "land_xy_mm": [
+            54.9183,
+            65.1442
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1589,
+            "board_xy_mm": [
+              48.707,
+              25.4758
+            ],
+            "net_number": 95
+          },
+          "land_xy_mm": [
+            48.70699999999998,
+            65.1442
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1590,
+            "board_xy_mm": [
+              48.8846,
+              35.0128
+            ],
+            "net_number": 96
+          },
+          "land_xy_mm": [
+            48.88460000000001,
+            55.6072
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1591,
+            "board_xy_mm": [
+              41.3793,
+              30.7352
+            ],
+            "net_number": 96
+          },
+          "land_xy_mm": [
+            41.3793,
+            59.8848
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1592,
+            "board_xy_mm": [
+              50.4436,
+              44.279
+            ],
+            "net_number": 96
+          },
+          "land_xy_mm": [
+            50.4436,
+            46.341
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1593,
+            "board_xy_mm": [
+              48.8889,
+              37.1954
+            ],
+            "net_number": 97
+          },
+          "land_xy_mm": [
+            48.88890000000002,
+            53.424600000000005
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1594,
+            "board_xy_mm": [
+              41.6152,
+              33.4586
+            ],
+            "net_number": 97
+          },
+          "land_xy_mm": [
+            41.61520000000001,
+            57.1614
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1595,
+            "board_xy_mm": [
+              49.7376,
+              45.3331
+            ],
+            "net_number": 97
+          },
+          "land_xy_mm": [
+            49.73760000000001,
+            45.28690000000001
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1596,
+            "board_xy_mm": [
+              46.3368,
+              30.905
+            ],
+            "net_number": 98
+          },
+          "land_xy_mm": [
+            46.3368,
+            59.71500000000002
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "via_index": 1597,
+            "board_xy_mm": [
+              47.8508,
+              43.7437
+            ],
+            "net_number": 98
+          },
+          "land_xy_mm": [
+            47.85080000000001,
+            46.876300000000015
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        }
+      ]
+    },
+    "B.Cu": {
+      "expected_count": 424,
+      "matched_count": 424,
+      "findings": []
+    }
+  },
+  "issues": []
+}

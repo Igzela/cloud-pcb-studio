@@ -151,6 +151,19 @@ Case 1 和完成覆铜精度修复的 Case 11 都通过了 KiCad 9.0.2 原生加
 
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。
 
+## 镀通铜盘与 Gerber 独立核对
+
+```bash
+source scripts/env.sh
+python -m scripts.verify_fabrication_lands routed.kicad_pcb gerbers/ --y-flip-mm 45 > lands.json
+```
+
+使用该次求解的 `effective_spec.json` 中 `board_outline_mm.height` 作为 `--y-flip-mm`。命令读取保存的 KiCad 板和求解器生成的各铜层 Gerber，按板文件声明解析 `*.Cu`、`F&B.Cu` 和明确铜层。完整贯通的过孔使用本板铜层集合。检测逐层正极性焊盘图元、位置、外形以及后续清除操作。每项异常带焊盘或过孔标识、Gerber 坐标和对象序号，同一证据文件附输入 SHA-256。相接的宽走线和大块覆铜不会替代镀通铜盘。
+
+输出状态及退出码为 `PASS` 0、`FAIL` 1、`UNKNOWN` 2。可核实异常与无法读取的证据同时出现时保留两类记录。支持当前求解器的正像、绝对坐标毫米制 4:5 Gerber、标准圆形、矩形和长圆闪光，以及以直线轮廓保存的旋转或圆角焊盘。图元边界误差上限 0.00001 mm，覆盖 Gerber 舍入至 10 nm 网格时的坐标对角偏差。动态或条件层焊盘、盲埋过孔、Gerber 宏和坐标变换记录为 `UNKNOWN`。本入口测量 PCB 与 Gerber 的铜盘一致性。钻孔、孔环、铜间距和完整制造验收继续使用对应审计。
+
+七块活动基线板的原始 Gerber 实测共有 1,532 处内层缺盘，外层无缺盘。在同一份 Case 3 保存板上，旧包的两个内层各缺 108 个铜盘，修复包四层各匹配 184 个。只删除修复包中一个实际铜盘，检查器只报告对应层的单项缺失。22 项针对性测试通过。独立命令已可使用，自动七板晋升暂未接入这项门禁。[原始七板诊断](../artifacts/optimization/diagnostics/20261130-independent-cam-lands/cli-baseline-summary.json) · [Case 3 修复包报告](../artifacts/optimization/diagnostics/20261130-independent-cam-lands/corrected-case3.json) · [单个铜盘删除对照](../artifacts/optimization/diagnostics/20261130-independent-cam-lands/case3-negative-report.json)
+
 ## 过孔保护几何实验与路由器日志
 
 `octagonal-fanout` 变体把预布 GND 过孔的方形 DSN 保护区替换为保守外切八边形。它保留原保护圆、原层覆盖和全部实际铜几何，仅释放方形四角；不是缩减制造间距。实现、连续几何验证及实测结果见 [实验记录](optimization-octagonal-fanout.zh-CN.md)。本变体尚未获晋升资格，默认稳定行为仍使用旧方案。

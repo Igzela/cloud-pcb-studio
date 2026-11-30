@@ -1,0 +1,53 @@
+{
+  "status": "FAIL",
+  "passed": false,
+  "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case3/routed.kicad_pcb",
+  "gerbers": ".run/cam-replay/case3-negative",
+  "y_flip_mm": 50.0,
+  "sha256": {
+    "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case3/routed.kicad_pcb": "e534daa97945c2f098b1b57b5bb62f5e1abde940ce8c94ed344321646e3c9897",
+    ".run/cam-replay/case3-negative/F_Cu.gbr": "7886e8a22e9ec982721481e87fc60425836f4623e666a07b9911c433e3814934",
+    ".run/cam-replay/case3-negative/In1_Cu.gbr": "30d028d72e56e6908f6225e3cbc60f4de8e29082e9d6ec1893a2e81376c4eff6",
+    ".run/cam-replay/case3-negative/In2_Cu.gbr": "7eda537649f9ae7b81b77a644153da157542a8970702170c3108cf98fe6572f4",
+    ".run/cam-replay/case3-negative/B_Cu.gbr": "52df6f55014882264a9945b813f398a33d771e66dc62a66fd84cf7b32286e4d8"
+  },
+  "layers": {
+    "F.Cu": {
+      "expected_count": 184,
+      "matched_count": 184,
+      "findings": []
+    },
+    "In1.Cu": {
+      "expected_count": 184,
+      "matched_count": 183,
+      "findings": [
+        {
+          "source": {
+            "refdes": "J202",
+            "pad": "1",
+            "footprint_index": 26,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            46.200000000000024,
+            23.499999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        }
+      ]
+    },
+    "In2.Cu": {
+      "expected_count": 184,
+      "matched_count": 184,
+      "findings": []
+    },
+    "B.Cu": {
+      "expected_count": 184,
+      "matched_count": 184,
+      "findings": []
+    }
+  },
+  "issues": []
+}
