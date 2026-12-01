@@ -131,7 +131,57 @@
     "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
     "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
   },
-  "cases": [],
+  "cases": [
+    {
+      "id": "case1",
+      "outdir": "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1",
+      "spec_sha256": "e88bf39640276f4e78bec2519af73ed4f3ea5368afd581b467e6b7a20cfe8e67",
+      "status": "complete",
+      "browser_passed": true,
+      "runtime_s": 113.924,
+      "artifacts": {
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/assembly.html": "b46c1405ad11472273133608008775c712f91b653e1206a497b6e4fc0dd7c93a",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/assembly_black.png": "7e4632f0cb8bb8987207fedc1f60ef1c6c5de5462ac17c7702cea5dcf2a8dbac",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/assembly_browser_report.json": "c0d7cefe5b68a2cf9b7b05905abe6ad66eb22024a0c46bb65a009196ef496494",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/assembly_oblique.png": "28b92b9096bedd30bbd2220bc8325547d03649eb1cb9a495edba262865641a09",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/assembly_scene.json": "ca6b1d57a97490a5772dba6052bb0d1415a31f9fa71da5dbd3e8984351ff0bdf",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/assembly_side.png": "b47fb5e7deb62ed1ea661c838b6a90cde5646525580d22f7dc3a129d58b65780",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/assembly_top.png": "22b3888014dc8af734888abdb84645fac2a6df4977791897d4b76c08d48af47d",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/blind_run_report.json": "fc6416a990bfab7e068498b66f01c5d2f7dc98e479fe3e4a2e02cb972f151e02",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/board.dsn": "7ede60ca7f9518cfff9133d93bd4448160fd19d987008214a490c0c75dd5bcff",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/board_fastroute.ses": "415b06351462df220ced86bdf1bb7362ca7536a19ae88428f7c13bff75de93da",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/board_freerouting.dsn": "fee3d4df0b00875efaa1443a0f7593f903e53782b1774d166ca75420e47284cd",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/board_freerouting.ses": "a7deeac42890b887761ed57bd7081049e836a470a3608f9c0b73341faeef3160",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/board_unrouted.kicad_pcb": "3b9d35c1dc05f6689a1e47acdc5763869f395a904e6367333d3375232d82d861",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/browser.log": "f1dcf400a024528512b1e9a6e1bd4c7797bb5afda910ac8186728cbd25510abc",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/diff_pairs.txt": "7cd84f4f69f3475bc7d1975283b79d8d773c29df25e737a2320c9951f9a2d352",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/direct_repair.json": "2b7b398af96524594152145b76ef3b48a56faf0dd32a36726760a89beb745390",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/effective_spec.json": "88ccaebe71ef73b1556e3d05e6b417dc4c765106a4a0253fb1b4918509ddf455",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/fastroute_primary.log": "efcc486759f85a4c68b67c84944d46ea518d9f88ec85e94c89f47ea2a83e00d1",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/fastroute_report.json": "be8acae66a812c2b85dd43088df3643d7b303664fa2b165016d914d2b58819e1",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/freerouting.log": "2dd8647e7d089bc29ea21b8ff35173b95e095a8a0728ddba8506a90153f0b242",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/freerouting_comparison.json": "680a67ac78a62427688f362844e181bd80de55e763eaae9032c2c8b0777cf88a",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/B_Cu.gbr": "d753d0e6b326049ecee426384d85f128e2ffd9a24c77ead3bb37e67bca50ab5e",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/B_Mask.gbr": "64920941d97539f9b81ac1625b6fd936e8ed1d76b0db33b48b701ca3b63ee8f9",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/Edge_Cuts.gbr": "458da1e30eafbf57c8ae85839d42067ff06800578268176c11efecf313d97738",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/F_Cu.gbr": "9eeb8511607504bdfc4cc7dbe93978da369f80b3e37a4e015a945074eed82074",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/F_Mask.gbr": "56fc11a8566d5c1f324e230663f9e765cfdf8ba46f077dc994e726aea12e24b7",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/F_Paste.gbr": "0f52597e882043e619fbea8c5fc94184c1d314e5833a30fa3a7345672695c3ea",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/F_SilkS.gbr": "82f1105e1394e9ba2b56c2eddd7c5167abd65250b275e3ad22101f5e031e00fc",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/In1_Cu.gbr": "2df2cb2581771c8e47f6b7a1ef2e002a5ed76d8492f1dee6ee19c2d741d2c4c7",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/In2_Cu.gbr": "3ed27adc767ae56ce807ab10d88221ab790ab67332b73d24a21a0e0bdc47e1d0",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/NPTH.drl": "67a1ba4840e0307378c5ccbd029cd1e06964caa00796df0608275f6cc1f3c967",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/gerbers/PTH.drl": "611f858aad8513d9f9c971aedcd0effd7ade0dcc6fa8e6e991919c24857d5cb4",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/metrics.json": "ad4bca41dd076e18f1d7be59b773000b14ab16f6b83af89c2d885409a10c8def",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/reference_pour_comparison.json": "02b06b1c06597c96aa747c0a283b9ea35f60b3198cf4c68c68e83776c15d7b7a",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/routed.kicad_pcb": "0f138fcd1a58f5e1ec74012b61f41bd7a4b6cb4ff5927b8de3e1f65dd3be91a1",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/router_processes.json": "f89b19cea713366a47930b3bbb1bf0edc1f3476b0dd30b989c79eb632d22a715",
+        "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case1/solver.log": "4eeabc0862ad89912938108bd2328cb95985711c55f610eb14e8f56790659330"
+      }
+    }
+  ],
   "case_timeout_s": 900,
   "selected_inputs": {
     "case1": "e88bf39640276f4e78bec2519af73ed4f3ea5368afd581b467e6b7a20cfe8e67",
@@ -171,5 +221,14 @@
       "lib/libjli.so": "cb175105fb31ca6f9a5e5f338ca297d36b63fd2982e504d67596f0156d877dca",
       "conf/security/java.security": "d8583f3389218221f85f4ef2fd440ccb17aa44f0b3f189d08bbba8bf31983cfd"
     }
+  },
+  "tests": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "================ 420 passed, 5165 warnings in 108.71s (0:01:48) ================",
+    "sha256": "258a12befbab065ce9169f2bc4d8a3e62fcf429897be42ed9d2d0a56d9660b75"
+  },
+  "inputs": {
+    "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/inputs/case1.json": "e88bf39640276f4e78bec2519af73ed4f3ea5368afd581b467e6b7a20cfe8e67"
   }
 }
