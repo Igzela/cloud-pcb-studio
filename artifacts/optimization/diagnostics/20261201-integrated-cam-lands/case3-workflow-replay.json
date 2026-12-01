@@ -1,0 +1,121 @@
+{
+  "archived": {
+    "status": "FAIL",
+    "sha256": {
+      "routed.kicad_pcb": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+      "F_Cu.gbr": "2d7daa9b68bee9161e1c7aaa5a8a609c3ea17e97bd38169b01504862b282d5dd",
+      "In1_Cu.gbr": "e0a4445f1e76a29cb77ba8f7a78b00ec5b614ac4de95c34104f4bb0925ef5446",
+      "In2_Cu.gbr": "1fac57b8e88b509d058fdab93dfc3084cbf929ce9d01820b2ad1faa04061d849",
+      "B_Cu.gbr": "fa7f596fb474ebcbfec945f6ff675fe07650d25198accc9618ae256c020d1ebe"
+    },
+    "matches": {
+      "F.Cu": [
+        183,
+        183
+      ],
+      "In1.Cu": [
+        76,
+        183
+      ],
+      "In2.Cu": [
+        76,
+        183
+      ],
+      "B.Cu": [
+        183,
+        183
+      ]
+    },
+    "evidence_errors": []
+  },
+  "corrected": {
+    "status": "PASS",
+    "sha256": {
+      "routed.kicad_pcb": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+      "F_Cu.gbr": "0d115536663dd0fa325e55f954edfeae839a04d5611370da9ee6ba62f5c48c8b",
+      "In1_Cu.gbr": "d714c0c928b8eab7be87efd21746d724a87f7bd7645451d4aed880b3027d4e23",
+      "In2_Cu.gbr": "d86c0251427cd667597059a016cd016f75470125d11e5469158c08f5610c65ee",
+      "B_Cu.gbr": "c90462d5ef7dd096e4bdf1980be3e6ed9e36999c6857f76381194a9d6fceaffc"
+    },
+    "matches": {
+      "F.Cu": [
+        183,
+        183
+      ],
+      "In1.Cu": [
+        183,
+        183
+      ],
+      "In2.Cu": [
+        183,
+        183
+      ],
+      "B.Cu": [
+        183,
+        183
+      ]
+    },
+    "evidence_errors": []
+  },
+  "old_artwork_with_stale_passing_report": {
+    "status": "FAIL",
+    "sha256": {
+      "routed.kicad_pcb": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+      "F_Cu.gbr": "2d7daa9b68bee9161e1c7aaa5a8a609c3ea17e97bd38169b01504862b282d5dd",
+      "In1_Cu.gbr": "e0a4445f1e76a29cb77ba8f7a78b00ec5b614ac4de95c34104f4bb0925ef5446",
+      "In2_Cu.gbr": "1fac57b8e88b509d058fdab93dfc3084cbf929ce9d01820b2ad1faa04061d849",
+      "B_Cu.gbr": "fa7f596fb474ebcbfec945f6ff675fe07650d25198accc9618ae256c020d1ebe"
+    },
+    "matches": {
+      "F.Cu": [
+        183,
+        183
+      ],
+      "In1.Cu": [
+        76,
+        183
+      ],
+      "In2.Cu": [
+        76,
+        183
+      ],
+      "B.Cu": [
+        183,
+        183
+      ]
+    },
+    "evidence_errors": [
+      "reported fabrication land gate or audit missing or inconsistent with the saved PCB and Gerbers"
+    ]
+  },
+  "missing_packet": {
+    "status": "UNKNOWN",
+    "sha256": {
+      "routed.kicad_pcb": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382"
+    },
+    "matches": {},
+    "evidence_errors": [
+      "fabrication land evidence incomplete in the saved PCB and Gerbers",
+      "reported fabrication land gate or audit missing or inconsistent with the saved PCB and Gerbers"
+    ]
+  },
+  "diagnostic_comparison": {
+    "eligible_for_baseline": false,
+    "hard_gates_passed": false,
+    "engineering_pass": null,
+    "engineering_acceptance": "not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence",
+    "regressions": [],
+    "improvements": [
+      {
+        "case": "case3",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      }
+    ],
+    "invalid": [],
+    "full_suite": false,
+    "tests_passed": true,
+    "policy": "per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length never rewarded; improvement is not engineering acceptance"
+  }
+}

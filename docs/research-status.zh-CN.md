@@ -6,6 +6,8 @@
 
 `9875bf2` 将独立铜盘检查接入求解和优化。候选报告必须与重新读取的 KiCad 板和铜图一致，且每块候选板实际通过铜盘检查。历史制造包按原始文件重测。90 项聚焦测试通过，覆盖报告与实物不符、缺失证据、产物迁移及同轮布线改善也无法抵消缺盘的情况。[综合草稿 PR #23](https://github.com/Igzela/cloud-pcb-studio/pull/23)
 
+冻结基线的 Case 3 在两张内层铜图各只匹配 76/183 个铜盘。使用同一块板重新导出后，四层均匹配 183/183 个。把修正版通过报告与旧铜图配对时，晋升复查判定失败。移走铜图后返回 `UNKNOWN`。[真实文件对照与 SHA-256](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/case3-workflow-replay.json)
+
 全量回归目录为 `artifacts/optimization/runs/20261201T141730431413Z-integrated-cam-lands`。按既有基线变体启动，单板上限 900 秒。中断后可在同一源码和工具链上为下列命令加 `--resume-from` 和该目录，核验后复用清单已完成的板。
 
 ```bash
