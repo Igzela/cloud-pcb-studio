@@ -8,6 +8,8 @@
 
 四块已完成板都通过铜盘检查。Case 3 各铜层匹配 184 个，线长从 1123.486 降至 1115.612 mm。Case 4 各铜层匹配 435 个，线长从 3226.585 增至 3234.817 mm，触发逐板退步条件。全量比较仍在运行。
 
+候选检查点现在可将独立审计读到的板和四张铜图绑定到归档清单。80 项聚焦测试通过。真实 Case 1 制造包原样通过，审计后替换或移除内层铜图均被拒绝。改动在单独草稿提交，当前七板续跑继续使用原冻结源码。[清单哈希绑定 PR #24](https://github.com/Igzela/cloud-pcb-studio/pull/24)
+
 `9875bf2` 将独立铜盘检查接入求解和优化。候选报告必须与重新读取的 KiCad 板和铜图一致，且每块候选板实际通过铜盘检查。历史制造包按原始文件重测。`6f55b48` 校正旧测试按地网名筛选铜盘的预期，继续验证地平面隔离，并检查两个回流域的镀通铜盘都出现在声明的内层。修正后 96 项聚焦测试通过。[综合草稿 PR #23](https://github.com/Igzela/cloud-pcb-studio/pull/23) · [首次全量测试中止记录](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/initial-round.json)
 
 冻结基线的 Case 3 在两张内层铜图各只匹配 76/183 个铜盘。使用同一块板重新导出后，四层均匹配 183/183 个。把修正版通过报告与旧铜图配对时，晋升复查判定失败。移走铜图后返回 `UNKNOWN`。[真实文件对照与 SHA-256](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/case3-workflow-replay.json)
