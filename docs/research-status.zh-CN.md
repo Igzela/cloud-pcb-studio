@@ -14,6 +14,8 @@ Case 1 直接运行求解器后写出的四个铜层各匹配 122/122 个铜盘�
 
 修正后全量回归的 420 项 pytest 全部通过，用时 108.71 秒。轮次开始重新求解七块板，目录为 `artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression`。沿用既有变体，单板上限 900 秒。中断后可在同一源码和工具链上为下列命令加 `--resume-from` 和该目录，核验后复用清单已完成的板。[全量测试日志](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/pytest.log)
 
+全量轮次中，Case 1 和 2 都通过铜盘门禁，四层分别各匹配 122 和 170 个。两板的已比较数值指标与活动基线一致。Case 1 仍缺机械包络证据，Case 2 仍有机械包络及 RF 门禁失败。续跑入口已验证两板共 78 个文件。[当前检查点](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/manifest.json)
+
 ```bash
 source scripts/env.sh
 python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
