@@ -25,6 +25,7 @@ from importlib.metadata import distributions
 from pathlib import Path
 
 from cloud_pcb.general_solver.optimization import atomic_json,compare_candidate,digest,input_conflicts,report_metrics,triage,write_review
+from cloud_pcb.verify_gate.gerber_drc import COPPER_LAYERS
 from scripts.run_blind_v3 import code_fingerprint
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -78,6 +79,23 @@ def verify_manifest(pointer, *, require_complete=True):
         for name,sha in manifest.get(group,{}).items():
             if digest(local_path(name))!=sha:raise ValueError('baseline evidence changed: '+name)
     return manifest
+
+
+def case_artifacts(directory):
+    return {str(path.relative_to(ROOT)): digest(path)
+            for path in sorted(directory.rglob('*')) if path.is_file()}
+
+
+def verify_checkpoint_copper(directory, audit, artifacts):
+    copper = [directory / 'gerbers' / (layer.replace('.', '_') + '.gbr') for layer in COPPER_LAYERS]
+    paths = [directory / 'routed.kicad_pcb', *copper]
+    measured = audit['sha256']
+    if set(measured) != {str(path) for path in paths}:
+        raise ValueError('fabrication land audit must cover the candidate board and all four copper Gerbers')
+    for path in paths:
+        key = str(path.relative_to(ROOT))
+        if key not in artifacts or artifacts[key] != measured[str(path)]:
+            raise ValueError('candidate copper changed after the fabrication land audit: ' + key)
 
 
 def active_pointer(suite):
@@ -444,7 +462,7 @@ def run_round(args):
                         metrics['evidence_errors'].append('Freerouting JVM runtime differs from the frozen provenance')
                     if comparison.get('status') != 'completed':
                         metrics['evidence_errors'].append('Freerouting comparison did not complete: '+comparison.get('error','missing comparison'))
-                conflicts=input_conflicts(spec);result['measurements'][case_id]=metrics
+                conflicts=input_conflicts(spec)
                 result['case_details'][case_id]=dict(ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],artifact_directory=str(out.relative_to(ROOT)),electrical_derivations=report.get('electrical_derivations',[]),input_conflicts=conflicts)
                 if 'reused_from' in entry:
                     result['case_details'][case_id]['reused_from'] = entry['reused_from']
@@ -454,12 +472,17 @@ def run_round(args):
                 atomic_json(comparison_file, pour_comparison)
                 result['case_details'][case_id]['reference_pour_comparison'] = dict(
                     status=pour_comparison['status'], file=str(comparison_file.relative_to(ROOT)))
-                result['tasks'].extend(triage(case_id,report,metrics,conflicts));atomic_json(out/'metrics.json',metrics)
+                atomic_json(out/'metrics.json',metrics)
+                entry['artifacts'] = case_artifacts(out)
+                verify_checkpoint_copper(out, metrics['fabrication_lands'], entry['artifacts'])
+                result['measurements'][case_id] = metrics
+                result['tasks'].extend(triage(case_id,report,metrics,conflicts))
                 entry.update(status='complete',browser_passed=browser['passed'])
             except Exception as exc:
                 entry.update(status='failed',error=str(exc));failure=dict(case=case_id,error=str(exc),traceback=traceback.format_exc());result['failures'].append(failure);atomic_json(out/'execution_failure.json',failure)
+                entry['artifacts'] = case_artifacts(out)
             assert_unchanged(snapshot,args.suite)
-            entry['runtime_s']=round(time.monotonic()-t0,3);entry['artifacts']={str(p.relative_to(ROOT)):digest(p) for p in sorted(out.rglob('*')) if p.is_file()};manifest['cases'].append(entry);atomic_json(directory/'manifest.json',manifest)
+            entry['runtime_s']=round(time.monotonic()-t0,3);manifest['cases'].append(entry);atomic_json(directory/'manifest.json',manifest)
             print(json.dumps(dict(event='case_finish',case=case_id,status=entry['status'],runtime_s=entry['runtime_s'])),flush=True)
         result['decision']=compare_candidate(baseline,result['measurements'],full_suite=selected==all_ids and not result['failures'],tests_passed=tests_rc==0)
         manifest['status']='complete' if not result['failures'] else 'incomplete'
