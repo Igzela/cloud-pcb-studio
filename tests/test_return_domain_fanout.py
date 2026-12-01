@@ -2,7 +2,7 @@
 
 from kiutils.board import Board
 from kiutils.footprint import DrillDefinition, Footprint, Pad
-from kiutils.items.brditems import Segment, Via
+from kiutils.items.brditems import LayerToken, Segment, Via
 from kiutils.items.common import Net, Position
 from shapely.geometry import LineString, Point, box
 
@@ -135,11 +135,13 @@ def test_unused_ground_label_cannot_steal_fanout_or_copper_pours():
     assert {item.net for item in board.traceItems} == {20}
 
 
-def test_gerber_export_only_flashes_selected_ground_domain_on_inner_planes(tmp_path):
+def test_gerber_export_preserves_both_return_domains_plated_lands(tmp_path):
     from cloud_pcb.general_solver.run_blind import _export_blind_gerbers
     from cloud_pcb.verify_gate.gerber_drc import _gerber_layer_union
 
     board = _board("PGND")
+    board.layers[1:1] = [LayerToken(ordinal=1, name="In1.Cu", type="power"),
+                         LayerToken(ordinal=2, name="In2.Cu", type="power")]
     _footprint(board, "gnd_th", (5, 5), [(1, 0, 0, .8, True)])
     _footprint(board, "pgnd_th", (15, 5), [(2, 0, 0, .8, True)])
     board_poly = box(0, 0, 20, 10)
@@ -147,11 +149,10 @@ def test_gerber_export_only_flashes_selected_ground_domain_on_inner_planes(tmp_p
 
     in1_union, _, _ = _gerber_layer_union(tmp_path / "In1_Cu.gbr")
     in2_union, _, _ = _gerber_layer_union(tmp_path / "In2_Cu.gbr")
-    # Selected plane ground net (GND at x=5, y_gerber=5) is flashed; secondary PGND at x=15 must NOT be flashed.
-    assert in1_union.intersects(Point(5, 5).buffer(0.1))
-    assert in2_union.intersects(Point(5, 5).buffer(0.1))
-    assert not in1_union.intersects(Point(15, 5).buffer(0.1))
-    assert not in2_union.intersects(Point(15, 5).buffer(0.1))
+    for inner in (in1_union, in2_union):
+        assert inner.covers(Point(5, 5).buffer(0.1))
+        assert inner.covers(Point(15, 5).buffer(0.1))
+        assert not inner.intersects(Point(10, 5).buffer(0.1))
 
 
 def test_bottom_footprint_silkscreen_exports_to_bottom_layer_only(tmp_path):
