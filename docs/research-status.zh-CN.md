@@ -8,6 +8,8 @@
 
 冻结基线的 Case 3 在两张内层铜图各只匹配 76/183 个铜盘。使用同一块板重新导出后，四层均匹配 183/183 个。把修正版通过报告与旧铜图配对时，晋升复查判定失败。移走铜图后返回 `UNKNOWN`。[真实文件对照与 SHA-256](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/case3-workflow-replay.json)
 
+优化入口完成七块活动基线板的制造包对照。原始包全部因缺盘失败，共缺 1,532 个，全部位于内层。修复版通过全部 5,584 项逐层匹配，逐板匹配结果和板文件、四张铜图的哈希已保存。这轮使用冻结板重新导出的铜图，完整求解回归单独进行。[七板复测记录](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/seven-board-workflow-replay.json)
+
 Case 1 直接运行求解器后写出的四个铜层各匹配 122/122 个铜盘。优化入口重新读取这些文件后得到同样结果，审计证据一致。该次运行仍有一项机械包络门禁失败。[原始板、铜图和报告](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/direct-case1-cam.tar.gz) · [独立复查](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/direct-case1-recheck.json)
 
 修正后已重新启动全量回归，目录为 `artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression`。按既有基线变体启动，单板上限 900 秒。中断后可在同一源码和工具链上为下列命令加 `--resume-from` 和该目录，核验后复用清单已完成的板。
