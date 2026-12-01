@@ -436,7 +436,7 @@ def run_round(args):
                 spec_bytes = read_copied_input(copied, expected_sha)
                 if rc!=0:raise RuntimeError('solver process exit '+str(rc))
                 report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(spec_bytes);browser=inspect_browser(out)
-                metrics=report_metrics(report,out/'routed.kicad_pcb',spec)
+                metrics=report_metrics(report,out/'routed.kicad_pcb',spec,require_land_report=True)
                 if not browser['passed']:metrics['evidence_errors'].append('browser assembly verification failed')
                 if jvm_runtime is not None:
                     comparison = report.get('freerouting_comparison') or {}

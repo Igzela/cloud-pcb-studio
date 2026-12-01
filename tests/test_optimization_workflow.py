@@ -244,6 +244,63 @@ def test_serialized_trace_width_blocks_false_promotion(tmp_path):
     assert any('track width evidence missing' in item['reason'] for item in omitted['invalid'])
 
 
+def test_fabrication_land_evidence_controls_promotion(tmp_path, monkeypatch):
+    from cloud_pcb.general_solver import optimization
+    from cloud_pcb.verify_gate.fabrication_lands import PLATED_LANDS_GATE
+    from kiutils.board import Board
+    from kiutils.items.brditems import Segment
+    from kiutils.items.common import Position
+
+    pcb = tmp_path / 'routed.kicad_pcb'
+    board = Board.create_new()
+    board.traceItems.append(Segment(start=Position(X=2, Y=2), end=Position(X=3, Y=2),
+                                    width=.2, layer='F.Cu', net=0,
+                                    tstamp='12345678-1234-4321-1234-123456789abc'))
+    board.to_file(str(pcb))
+    spec = {'board_outline_mm': {'height': 20}, 'components': []}
+    copper = str(tmp_path / 'gerbers' / 'In1_Cu.gbr')
+    current = dict(status='FAIL', passed=False, y_flip_mm=20, sha256={str(pcb): 'board', copper: 'old'},
+                   layers={'In1.Cu': {'expected_count': 1, 'matched_count': 0}}, issues=[])
+
+    def audit_saved_artifacts(board, gerbers, *, y_flip_mm):
+        assert board == pcb and gerbers == tmp_path / 'gerbers' and y_flip_mm == 20
+        return copy.deepcopy(current)
+
+    monkeypatch.setattr(optimization, 'audit_fabrication_lands', audit_saved_artifacts)
+    before = report_metrics(report(opens=1, unrouted=1), pcb, spec)
+    assert PLATED_LANDS_GATE in before['failed_gates'] and not before['evidence_errors']
+
+    published = report()
+    published['hard_gates'][PLATED_LANDS_GATE] = False
+    published['hard_gates_passed'] = False
+    published['audit']['fabrication_lands'] = copy.deepcopy(current)
+    after = report_metrics(published, pcb, spec, require_land_report=True)
+    assert not after['evidence_errors']
+    blocked = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert blocked['improvements'] and not blocked['eligible_for_baseline']
+
+    current.update(status='PASS', passed=True, layers={'In1.Cu': {'expected_count': 1, 'matched_count': 1}})
+    current['sha256'][copper] = 'corrected'
+    published['audit']['fabrication_lands'] = copy.deepcopy(current)
+    published['audit']['fabrication_lands']['sha256'] = {
+        '/original/' + Path(path).name: value for path, value in current['sha256'].items()
+    }
+    published['hard_gates'][PLATED_LANDS_GATE] = published['hard_gates_passed'] = True
+    after = report_metrics(published, pcb, spec, require_land_report=True)
+    assert after['hard_pass']
+    corrected = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert corrected['eligible_for_baseline']
+    assert PLATED_LANDS_GATE in {item['metric'] for item in corrected['improvements']}
+    assert report_metrics(report(), pcb, spec, require_land_report=True)['evidence_errors']
+
+    current['sha256'][copper] = 'different-bytes'
+    assert report_metrics(published, pcb, spec, require_land_report=True)['evidence_errors']
+    current.update(status='UNKNOWN', passed=False, issues=[{'reason': 'missing file'}])
+    unavailable = report_metrics(published, pcb, spec, require_land_report=True)
+    assert PLATED_LANDS_GATE in unavailable['failed_gates'] and not unavailable['hard_pass']
+    assert any('incomplete' in error for error in unavailable['evidence_errors'])
+
+
 def differential_measurement(status, interval=None, **kwargs):
     result = measurement(**kwargs)
     pair = dict(pos_net='test+', neg_net='test-', max_skew_mm=.2, status=status)
@@ -385,7 +442,7 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
     monkeypatch.setattr(workflow, 'source_snapshot', lambda _: {source.name: digest(source)})
     monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
         {'board': measurement(opens=1, unrouted=1)}, {}, {'board': {'artifact_directory': 'frozen'}}))
-    monkeypatch.setattr(workflow, 'report_metrics', lambda *_: measurement())
+    monkeypatch.setattr(workflow, 'report_metrics', lambda *_, require_land_report: measurement())
     audited = []
 
     def inspect_browser(directory):
@@ -481,7 +538,7 @@ def resume_round(tmp_path, monkeypatch):
     monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
         {case: measurement(opens=1, unrouted=1) for case in selected}, {}, details,
     ))
-    monkeypatch.setattr(workflow, 'report_metrics', lambda *_: measurement())
+    monkeypatch.setattr(workflow, 'report_metrics', lambda *_, require_land_report: measurement())
     audits = []
 
     def inspect(out):

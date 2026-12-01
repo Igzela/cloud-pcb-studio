@@ -28,6 +28,8 @@ from shapely.geometry import Point, Polygon
 from cloud_pcb.general_solver.semantics import local_pad_polygon
 from cloud_pcb.verify_gate.gerber_drc import COPPER_LAYERS, _gerbonara_obj_to_shapely
 
+PLATED_LANDS_GATE = "plated_lands_match_gerbers"
+
 _OUTER = frozenset(("F.Cu", "B.Cu"))
 _PLATED_SHAPES = frozenset(("circle", "oval", "rect", "roundrect"))
 # Solver RS-274X 4:5 metric coordinates round on a 10 nm grid.

@@ -66,6 +66,7 @@ from cloud_pcb.verify_gate.gerber_drc import (
     _compute_min_annular_ring,
     _gerber_layer_union,
 )
+from cloud_pcb.verify_gate.fabrication_lands import PLATED_LANDS_GATE, audit_fabrication_lands
 from cloud_pcb.verify_gate.trace_widths import MINIMUM_TRACK_WIDTH_MM, TRACK_WIDTH_GATE, audit_trace_width_file
 from contracts.schemas import NetClassRule, RoutingBenchmark, save_json
 from cloud_pcb.general_solver.topology import analyze_topology, macro_targets
@@ -3458,6 +3459,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     routed_pcb = outdir / "routed.kicad_pcb"
     routed_board.to_file(str(routed_pcb))
     audit['track_widths'] = audit_trace_width_file(routed_pcb, MINIMUM_TRACK_WIDTH_MM)
+    audit['fabrication_lands'] = audit_fabrication_lands(routed_pcb, gerber_dir, y_flip_mm=H)
 
     from cloud_pcb.general_solver.assembly import export_assembly
     audit['legacy_projected_lvs_opens']=audit['lvs_opens']
@@ -3474,6 +3476,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         TRACK_WIDTH_GATE:audit['track_widths']['passed'],
         'gerber_all_parsed':audit['pygerber_all_ok'],
         'fabrication_drills_match':audit['fabrication_drills']['passed'],
+        PLATED_LANDS_GATE:audit['fabrication_lands']['passed'],
         'annular_ring_ge_010':audit['min_annular_ring_mm'] is not None and audit['min_annular_ring_mm']>=.10 and audit['annular_ring_violations']==0,
         'silk_overlap_zero':audit['silk_to_mask_overlap_mm2']==0,
         'copper_edge_ge_050':all(d>=.50-1e-4 for d in audit['copper_edge_margins_mm'].values()) and len(audit['copper_edge_margins_mm'])==4,
