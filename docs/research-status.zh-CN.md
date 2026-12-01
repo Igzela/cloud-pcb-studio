@@ -4,6 +4,10 @@
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
 
+12 月 2 日凌晨的续跑核对发现，原轮次在 Case 5 中断，清单已完成 Case 1–4。续跑入口验证了四块板的 192 个文件、源码快照、测试日志、输入和工具链，并启动[新轮次](../artifacts/optimization/runs/20261201T192153742310Z-integrated-cam-lands-resumed/manifest.json)。从源清单复用前四板的产物并重新审查，Case 5、10、11 重新求解。[原检查点清单](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/manifest.json)
+
+四块已完成板都通过铜盘检查。Case 3 各铜层匹配 184 个，线长从 1123.486 降至 1115.612 mm。Case 4 各铜层匹配 435 个，线长从 3226.585 增至 3234.817 mm，触发逐板退步条件。全量比较仍在运行。
+
 `9875bf2` 将独立铜盘检查接入求解和优化。候选报告必须与重新读取的 KiCad 板和铜图一致，且每块候选板实际通过铜盘检查。历史制造包按原始文件重测。`6f55b48` 校正旧测试按地网名筛选铜盘的预期，继续验证地平面隔离，并检查两个回流域的镀通铜盘都出现在声明的内层。修正后 96 项聚焦测试通过。[综合草稿 PR #23](https://github.com/Igzela/cloud-pcb-studio/pull/23) · [首次全量测试中止记录](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/initial-round.json)
 
 冻结基线的 Case 3 在两张内层铜图各只匹配 76/183 个铜盘。使用同一块板重新导出后，四层均匹配 183/183 个。把修正版通过报告与旧铜图配对时，晋升复查判定失败。移走铜图后返回 `UNKNOWN`。[真实文件对照与 SHA-256](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/case3-workflow-replay.json)
@@ -14,7 +18,7 @@ Case 1 直接运行求解器后写出的四个铜层各匹配 122/122 个铜盘�
 
 修正后全量回归的 420 项 pytest 全部通过，用时 108.71 秒。轮次开始重新求解七块板，目录为 `artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression`。沿用既有变体，单板上限 900 秒。中断后可在同一源码和工具链上为下列命令加 `--resume-from` 和该目录，核验后复用清单已完成的板。[全量测试日志](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/pytest.log)
 
-全量轮次中，Case 1 和 2 都通过铜盘门禁，四层分别各匹配 122 和 170 个。两板的已比较数值指标与活动基线一致。Case 1 仍缺机械包络证据，Case 2 仍有机械包络及 RF 门禁失败。续跑入口已验证两板共 78 个文件。[当前检查点](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/manifest.json)
+全量轮次中，Case 1 和 2 都通过铜盘门禁，四层分别各匹配 122 和 170 个。两板的已比较数值指标与活动基线一致。Case 1 仍缺机械包络证据，Case 2 仍有机械包络及 RF 门禁失败。
 
 ```bash
 source scripts/env.sh
