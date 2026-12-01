@@ -1,0 +1,4712 @@
+{
+  "experiment": "Saved KiCad source versus positive Gerber land objects",
+  "diagnostic_only": true,
+  "exact_scope": "Native solver 4:5 artwork and KiCad 4:6 last dark epoch; shape-only parsed D03 or polygon region, no routing intent",
+  "area_tolerance_boundary_band_mm": 2.5e-05,
+  "cases": {
+    "case1": {
+      "board": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case1/routed.kicad_pcb",
+      "board_sha256": "fd352f8f1b5d24e8da92ac454040a99f274ff1c0be49be2c8a8edc289f0c68d5",
+      "internal": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case1/gerbers/F_Cu.gbr",
+          "sha256": "9eeb8511607504bdfc4cc7dbe93978da369f80b3e37a4e015a945074eed82074",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case1/gerbers/In1_Cu.gbr",
+          "sha256": "857e60bc65e0b1fcabfdfbb708a152db4b173546101fb07d950a22cffbf27a07",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing_or_ambiguous": {
+            "pth": 29,
+            "via": 35
+          },
+          "unexpected": 0,
+          "failures": [
+            {
+              "kind": "pth",
+              "key": [
+                "J10",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J10",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J10",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J10",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J11",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J11",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J12",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J12",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J12",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J13",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J13",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J13",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "5"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J15",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J15",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J15",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J16",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J16",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J16",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J16",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "5"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.1409,
+                19.85
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.856,
+                17.2507
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.8645,
+                18.0422
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                28.498,
+                31.586
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.907,
+                19.85
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.6161,
+                19.1654
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.5508,
+                27.608
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.8621,
+                19.1094
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.218,
+                8.1443
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.2345,
+                14.5816
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                21.5711,
+                22.5981
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.2489,
+                9.7101
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.8684,
+                21.4961
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.9375,
+                23.159
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.1616,
+                11.152
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.9,
+                23.2616
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.5857,
+                16.639
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.3211,
+                8.895
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.826,
+                36.5421
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                15.1075,
+                9.2232
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                17.5415,
+                14.2542
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.4677,
+                22.3815
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.1063,
+                21.7698
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.8591,
+                20.65
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.9414,
+                15.0933
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.841,
+                13.3076
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.5547,
+                17.2696
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                28.3342,
+                13.5715
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.4506,
+                12.0582
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.6395,
+                14.2166
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.7248,
+                17.7105
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.3118,
+                26.5303
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.5019,
+                22.25
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.0444,
+                25.4067
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.1352,
+                23.05
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            }
+          ]
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case1/gerbers/In2_Cu.gbr",
+          "sha256": "7016cda6387abc18b479634974cb0fe2ed120eda4b6ccf850cf66f92ca5aa06d",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing_or_ambiguous": {
+            "pth": 29,
+            "via": 35
+          },
+          "unexpected": 0,
+          "failures": [
+            {
+              "kind": "pth",
+              "key": [
+                "J10",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J10",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J10",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J10",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J11",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J11",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J12",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J12",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J12",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J13",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J13",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J13",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J14",
+                "5"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J15",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J15",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J15",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J16",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J16",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J16",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J16",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J17",
+                "5"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.1409,
+                19.85
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.856,
+                17.2507
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.8645,
+                18.0422
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                28.498,
+                31.586
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.907,
+                19.85
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.6161,
+                19.1654
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.5508,
+                27.608
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.8621,
+                19.1094
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.218,
+                8.1443
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.2345,
+                14.5816
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                21.5711,
+                22.5981
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.2489,
+                9.7101
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.8684,
+                21.4961
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.9375,
+                23.159
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.1616,
+                11.152
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.9,
+                23.2616
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.5857,
+                16.639
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.3211,
+                8.895
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.826,
+                36.5421
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                15.1075,
+                9.2232
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                17.5415,
+                14.2542
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.4677,
+                22.3815
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.1063,
+                21.7698
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.8591,
+                20.65
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.9414,
+                15.0933
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.841,
+                13.3076
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.5547,
+                17.2696
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                28.3342,
+                13.5715
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.4506,
+                12.0582
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.6395,
+                14.2166
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.7248,
+                17.7105
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.3118,
+                26.5303
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.5019,
+                22.25
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.0444,
+                25.4067
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.1352,
+                23.05
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            }
+          ]
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case1/gerbers/B_Cu.gbr",
+          "sha256": "d753d0e6b326049ecee426384d85f128e2ffd9a24c77ead3bb37e67bca50ab5e",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        }
+      },
+      "native": {
+        "F.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case1/gerbers/routed-F_Cu.gbr",
+          "sha256": "6cab800d668723f3d1b646b267bb48141512da8cb99c0d26b7e5eb497e565624",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In1.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case1/gerbers/routed-In1_Cu.gbr",
+          "sha256": "73bfd81b3b71cf15e8a4588405414e8cd47dca6959c1937be56175cfc1dec2de",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In2.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case1/gerbers/routed-In2_Cu.gbr",
+          "sha256": "bf5021d723c853f1e8771ae6cbfe02ef5fcdac17f9dccadb283d85d729284a33",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "B.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case1/gerbers/routed-B_Cu.gbr",
+          "sha256": "13602001229dd5f1ef40623e49955b3f4ab3b55cc35dc01db1ebbdf8ab979bb3",
+          "expected": {
+            "pth": 40,
+            "via": 82
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        }
+      }
+    },
+    "case2": {
+      "board": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case2/routed.kicad_pcb",
+      "board_sha256": "f242faa94061a25ef2352d19921ba155db1ce9e272c6329fb8229539b6dd2dd7",
+      "internal": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case2/gerbers/F_Cu.gbr",
+          "sha256": "2968dc973ade759c91e0dc1824e906c974b457c85b743e8483d9c819ed71e9f1",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case2/gerbers/In1_Cu.gbr",
+          "sha256": "474b342efcce88758a6b0bf3aaff4f2dac0828a6514a9407a909d7a42ad64e99",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing_or_ambiguous": {
+            "pth": 19,
+            "via": 53
+          },
+          "unexpected": 0,
+          "failures": [
+            {
+              "kind": "pth",
+              "key": [
+                "BZ1",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "BZ1",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J3",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J3",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "5"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "6"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "7"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J5",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J5",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J5",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J5",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J6",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J6",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J6",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                18.7652,
+                22.1578
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                12.6072,
+                26.4697
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                11.6145,
+                1.4852
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.3035,
+                10.9872
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                21.326,
+                19.2102
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.7234,
+                35.47
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                16.7734,
+                40.9638
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.1751,
+                35.2789
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                44.0574,
+                24.4941
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                44.7878,
+                25.1425
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.7625,
+                36.0232
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                42.345,
+                14.1291
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                37.7808,
+                22.7575
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.8276,
+                24.726
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.1931,
+                25.996
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.1984,
+                23.456
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.8638,
+                25.996
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.8798,
+                18.4069
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.8407,
+                16.995
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.1825,
+                27.4788
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.1745,
+                28.536
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.8568,
+                29.806
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.3572,
+                31.076
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.3399,
+                28.3196
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                43.6757,
+                27.4704
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                50.7626,
+                27.4477
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.3207,
+                31.076
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                59.4098,
+                18.1275
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                54.5784,
+                27.249
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                11.3477,
+                43.2433
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                11.4943,
+                39.6445
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                45.4151,
+                12.5459
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                52.0492,
+                7.719
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.4584,
+                36.3109
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                12.6851,
+                41.4532
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                34.8985,
+                5.7792
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.466,
+                12.2773
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.4474,
+                33.087
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                45.4831,
+                29.0535
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                39.6774,
+                11.6743
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.6242,
+                6.9468
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.7419,
+                10.9925
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.4455,
+                8.3099
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                20.2175,
+                1.5164
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                13.0038,
+                4.6578
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                20.9953,
+                6.071
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                38.6261,
+                7.6026
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                50.9577,
+                11.3199
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.3482,
+                18.4515
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                37.5331,
+                10.296
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                43.6752,
+                22.4891
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                43.6204,
+                9.9426
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.3276,
+                29.806
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            }
+          ]
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case2/gerbers/In2_Cu.gbr",
+          "sha256": "547ca7eb48bb80345be6c045bc5c35d8280020e82492af278a65e228f25a344d",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing_or_ambiguous": {
+            "pth": 19,
+            "via": 53
+          },
+          "unexpected": 0,
+          "failures": [
+            {
+              "kind": "pth",
+              "key": [
+                "BZ1",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "BZ1",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J3",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J3",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "5"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "6"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J4",
+                "7"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J5",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J5",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J5",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J5",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J6",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J6",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J6",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                18.7652,
+                22.1578
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                12.6072,
+                26.4697
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                11.6145,
+                1.4852
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.3035,
+                10.9872
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                21.326,
+                19.2102
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.7234,
+                35.47
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                16.7734,
+                40.9638
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.1751,
+                35.2789
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                44.0574,
+                24.4941
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                44.7878,
+                25.1425
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.7625,
+                36.0232
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                42.345,
+                14.1291
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                37.7808,
+                22.7575
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.8276,
+                24.726
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.1931,
+                25.996
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.1984,
+                23.456
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.8638,
+                25.996
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.8798,
+                18.4069
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.8407,
+                16.995
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.1825,
+                27.4788
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.1745,
+                28.536
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.8568,
+                29.806
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.3572,
+                31.076
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.3399,
+                28.3196
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                43.6757,
+                27.4704
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                50.7626,
+                27.4477
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.3207,
+                31.076
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                59.4098,
+                18.1275
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                54.5784,
+                27.249
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                11.3477,
+                43.2433
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                11.4943,
+                39.6445
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                45.4151,
+                12.5459
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                52.0492,
+                7.719
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.4584,
+                36.3109
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                12.6851,
+                41.4532
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                34.8985,
+                5.7792
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.466,
+                12.2773
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.4474,
+                33.087
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                45.4831,
+                29.0535
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                39.6774,
+                11.6743
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.6242,
+                6.9468
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.7419,
+                10.9925
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.4455,
+                8.3099
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                20.2175,
+                1.5164
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                13.0038,
+                4.6578
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                20.9953,
+                6.071
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                38.6261,
+                7.6026
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                50.9577,
+                11.3199
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.3482,
+                18.4515
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                37.5331,
+                10.296
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                43.6752,
+                22.4891
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                43.6204,
+                9.9426
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.3276,
+                29.806
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            }
+          ]
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case2/gerbers/B_Cu.gbr",
+          "sha256": "eb6946d2a11701696208c5036d11545bbd63e06258168f6bb2a01f86985e8ce9",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        }
+      },
+      "native": {
+        "F.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case2/gerbers/routed-F_Cu.gbr",
+          "sha256": "1ac873d12752b0ebb3eb1341790a1a90c39c93a01a035f9b47279d9f7663d866",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In1.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case2/gerbers/routed-In1_Cu.gbr",
+          "sha256": "6df4a4d75b1e63b58fe643bf3d1033018ab71bf5fa64a8f3e186f4dcab873699",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In2.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case2/gerbers/routed-In2_Cu.gbr",
+          "sha256": "22597088655c2e816c833a8dc9d8e6ea218043715c88e3f0dd4d39ee4e3f235b",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "B.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case2/gerbers/routed-B_Cu.gbr",
+          "sha256": "a5f3d675bfd51c2f17ad0d7bf579ce9e1115f847d740daa49d1230bb7ada8652",
+          "expected": {
+            "pth": 40,
+            "via": 130
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        }
+      }
+    },
+    "case3": {
+      "board": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case3/routed.kicad_pcb",
+      "board_sha256": "e534daa97945c2f098b1b57b5bb62f5e1abde940ce8c94ed344321646e3c9897",
+      "internal": {
+        "F.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case3/gerbers/F_Cu.gbr",
+          "sha256": "d9f4a723999578fc8ed1cb9203103e0410f2fa020a69f4dd8607f413dd7c56b2",
+          "expected": {
+            "pth": 28,
+            "via": 156
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In1.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case3/gerbers/In1_Cu.gbr",
+          "sha256": "513c1de2791d2df5af701bb13b0bb95358e0188c91124d23bca2b33d85852cc6",
+          "expected": {
+            "pth": 28,
+            "via": 156
+          },
+          "missing_or_ambiguous": {
+            "pth": 26,
+            "via": 82
+          },
+          "unexpected": 0,
+          "failures": [
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "5"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "6"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "7"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "8"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "9"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "10"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "11"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "12"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "13"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "14"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "15"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "16"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "17"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "18"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "19"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J102",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J202",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J202",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J202",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J302",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J302",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J302",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.7857,
+                18.4614
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.9503,
+                17.14
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.6883,
+                25.3451
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.9601,
+                23.9571
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.9107,
+                23.7201
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                19.3059,
+                24.4532
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.6115,
+                28.262
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.9146,
+                23.8019
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.0965,
+                19.5391
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.0827,
+                22.1686
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                15.5311,
+                25.1034
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                17.6292,
+                23.0053
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.8342,
+                20.1214
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                12.6932,
+                21.5044
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                9.1071,
+                19.4756
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                19.601,
+                19.6825
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.53,
+                20.4051
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.7506,
+                17.1478
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.0655,
+                15.9177
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                21.475,
+                22.1077
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.6231,
+                27.006
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.1406,
+                20.2267
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                15.3711,
+                20.9597
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                14.898,
+                24.6057
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.0853,
+                25.367
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.6991,
+                24.139
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.1145,
+                23.06
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.7451,
+                29.6647
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.1301,
+                21.6912
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                34.0801,
+                21.709
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.8725,
+                24.0385
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.5423,
+                20.673
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.7363,
+                22.7604
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.922,
+                21.2005
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.0682,
+                22.9159
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.9266,
+                20.207
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.6933,
+                28.7445
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                38.4079,
+                29.0497
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.388,
+                38.3826
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.5492,
+                28.7938
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.0256,
+                25.7959
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                37.979,
+                25.2851
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.9044,
+                25.3985
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.8454,
+                27.1
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.9773,
+                34.0243
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                34.1171,
+                30.3679
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.0791,
+                30.5066
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.9645,
+                16.9151
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.432,
+                26.3
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                34.2605,
+                31.0114
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.7753,
+                38.5608
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.0231,
+                27.5491
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.1867,
+                35.8945
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.868,
+                29.2041
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.6677,
+                32.1972
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.5,
+                39.996
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.3145,
+                41.25
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                28.9466,
+                32.3264
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.4725,
+                29.3567
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.7428,
+                36.547
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.0523,
+                34.9444
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.0833,
+                36.1592
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.515,
+                29.6004
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.8372,
+                25.2349
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.1762,
+                24.6135
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.9561,
+                25.5883
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.9104,
+                13.3797
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.3116,
+                23.2302
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.6649,
+                25.8551
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.4408,
+                20.7013
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                13.0743,
+                10.66
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                17.8281,
+                13.6638
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.4126,
+                35.0234
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.6243,
+                31.7217
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.1078,
+                20.6619
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.4254,
+                16.4176
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.5223,
+                22.074
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.528,
+                11.304
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                21.9027,
+                12.1586
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.9938,
+                13.5987
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                15.681,
+                12.4165
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.2343,
+                12.6528
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            }
+          ]
+        },
+        "In2.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case3/gerbers/In2_Cu.gbr",
+          "sha256": "be166da5ea789c711256a3c5d9b6808b97ee119e734f8f0ee501a591f607799e",
+          "expected": {
+            "pth": 28,
+            "via": 156
+          },
+          "missing_or_ambiguous": {
+            "pth": 26,
+            "via": 82
+          },
+          "unexpected": 0,
+          "failures": [
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "4"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "5"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "6"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "7"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "8"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "9"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "10"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "11"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "12"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "13"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "14"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "15"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "16"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "17"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "18"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J1",
+                "19"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J102",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J202",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J202",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J202",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J302",
+                "1"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J302",
+                "2"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "pth",
+              "key": [
+                "J302",
+                "3"
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.7857,
+                18.4614
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.9503,
+                17.14
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.6883,
+                25.3451
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.9601,
+                23.9571
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.9107,
+                23.7201
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                19.3059,
+                24.4532
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.6115,
+                28.262
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.9146,
+                23.8019
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.0965,
+                19.5391
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.0827,
+                22.1686
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                15.5311,
+                25.1034
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                17.6292,
+                23.0053
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.8342,
+                20.1214
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                12.6932,
+                21.5044
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                9.1071,
+                19.4756
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                19.601,
+                19.6825
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.53,
+                20.4051
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.7506,
+                17.1478
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                23.0655,
+                15.9177
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                21.475,
+                22.1077
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.6231,
+                27.006
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.1406,
+                20.2267
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                15.3711,
+                20.9597
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                14.898,
+                24.6057
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.0853,
+                25.367
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.6991,
+                24.139
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.1145,
+                23.06
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.7451,
+                29.6647
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.1301,
+                21.6912
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                34.0801,
+                21.709
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.8725,
+                24.0385
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.5423,
+                20.673
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.7363,
+                22.7604
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.922,
+                21.2005
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                22.0682,
+                22.9159
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.9266,
+                20.207
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.6933,
+                28.7445
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                38.4079,
+                29.0497
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                41.388,
+                38.3826
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.5492,
+                28.7938
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.0256,
+                25.7959
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                37.979,
+                25.2851
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.9044,
+                25.3985
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.8454,
+                27.1
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.9773,
+                34.0243
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                34.1171,
+                30.3679
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.0791,
+                30.5066
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.9645,
+                16.9151
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                35.432,
+                26.3
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                34.2605,
+                31.0114
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.7753,
+                38.5608
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.0231,
+                27.5491
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.1867,
+                35.8945
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.868,
+                29.2041
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.6677,
+                32.1972
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.5,
+                39.996
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.3145,
+                41.25
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                28.9466,
+                32.3264
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.4725,
+                29.3567
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.7428,
+                36.547
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.0523,
+                34.9444
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                24.0833,
+                36.1592
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.515,
+                29.6004
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.8372,
+                25.2349
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.1762,
+                24.6135
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                31.9561,
+                25.5883
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                33.9104,
+                13.3797
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                27.3116,
+                23.2302
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.6649,
+                25.8551
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                32.4408,
+                20.7013
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                13.0743,
+                10.66
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                17.8281,
+                13.6638
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.4126,
+                35.0234
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                29.6243,
+                31.7217
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.1078,
+                20.6619
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                36.4254,
+                16.4176
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.5223,
+                22.074
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                30.528,
+                11.304
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                21.9027,
+                12.1586
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                26.9938,
+                13.5987
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                15.681,
+                12.4165
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            },
+            {
+              "kind": "via",
+              "key": [
+                25.2343,
+                12.6528
+              ],
+              "wanted": true,
+              "matching_object_indices": []
+            }
+          ]
+        },
+        "B.Cu": {
+          "path": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed/case3/gerbers/B_Cu.gbr",
+          "sha256": "92728b6d03756738d50d9d40bb5fd859e7e18215ae14b0a1c1f950f714fdbad6",
+          "expected": {
+            "pth": 28,
+            "via": 156
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        }
+      },
+      "native": {
+        "F.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case3/gerbers/routed-F_Cu.gbr",
+          "sha256": "e275f6dae724656a73bc5405c769307cf02b55a3eb7aeca4ad320f4fc81361e8",
+          "expected": {
+            "pth": 28,
+            "via": 156
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In1.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case3/gerbers/routed-In1_Cu.gbr",
+          "sha256": "91bde410f2561452466508b72d06b7ff0fe3c21c91fa5b6b5d60dfef23ba416c",
+          "expected": {
+            "pth": 28,
+            "via": 156
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "In2.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case3/gerbers/routed-In2_Cu.gbr",
+          "sha256": "968e7aee52c0261ab3eccb8bcfc6532c32ae6536d4a610e843fe4e7474daf5f4",
+          "expected": {
+            "pth": 28,
+            "via": 156
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        },
+        "B.Cu": {
+          "path": ".run/verification-integrity/native-zones-resumed-kicad/case3/gerbers/routed-B_Cu.gbr",
+          "sha256": "f2d34215e274cb7484fe4c47243eef67245ef05a4974b4fda06bb5a166292786",
+          "expected": {
+            "pth": 28,
+            "via": 156
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0,
+          "failures": []
+        }
+      }
+    }
+  }
+}

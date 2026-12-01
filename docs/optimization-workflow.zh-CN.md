@@ -141,6 +141,16 @@ Case 1 和完成覆铜精度修复的 Case 11 都通过了 KiCad 9.0.2 原生加
 
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
+### 制造文件的镀通铜盘
+
+内部 Gerber 按 KiCad 板的铜层声明输出镀通焊盘。`*.Cu` 覆盖实际叠层，`F&B.Cu` 只覆盖外层，具体层名按声明输出。普通贯穿过孔在其贯穿的各铜层输出铜盘，包括非 GND 网络和无网过孔。当前 Excellon 包支持全深度镀通孔与非镀通孔。遇到盲孔、埋孔、依赖连接情况删除铜盘的配置或不支持的镀通焊盘形状时，导出报错并指明对象。
+
+原生 KiCad 9.0.2 对照在 Case 1、2、3 的旧 Gerber 中分别发现每个内层少 64、72、108 个铜盘。样例测试对照源板铜层、Gerber 图形及 Excellon 钻孔，并用真实 KiCad 绘图复核。Case 1、2 冻结板重导后，80 个镀通焊盘及 212 个贯穿过孔的铜盘位置、光圈形状与原生 Gerber 逐层匹配，两份钻孔文件在各板上均维持原 SHA256。完整七板回归及放行仍需单独验证。[旧版缺盘的独立测量](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/old-and-native-land-probe.json) · [重导对照](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/real-replay.json)
+
+用相同的保存板、板框和覆铜作三组旧版与修复版重导，每板仅两个内层 Gerber 改变，其余 11 个文件逐字节一致。按实际 Excellon 孔位和 Gerber 铜面在两个内层测量 0.100 mm 最小环宽，Case 1、2、3 的不足项分别从 128、143、210 降到 0。三板新增铜盘均无异网铜正面积重叠。独立四层 LVS 保持零开路及零短路。旧导出器附带的平面投影诊断把整个 In1 铜图归入地网，新增异网铜盘后会误报地网岛屿，正式轮次使用分层独立 LVS 结果。[同输入对照](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/paired-replay.json) · [内层环宽实测](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/inner-annular-replay.json) · [独立净空测量](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/audit-replay.json)
+
+活动基线七块冻结板共发现 1,532 处内层铜盘遗漏，包含 484 个分层镀通焊盘和 1,048 个分层过孔铜盘。对现有板重新导出后，修复版及 KiCad 9.0.2 各自通过 5,584 项逐层铜盘形状检查，缺失、多余和歧义匹配均为零。KiCad 使用仅修正覆铜格式字段的副本。每板对照均仅改变两个内层 Gerber，77 个其他文件逐字节一致。该实验复用既有走线，修复版完整求解、装配和七板比较仍待执行。[活动基线七板重导](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/active-baseline-replay.json) · [复跑材料](../artifacts/optimization/diagnostics/20261130-gerber-through-lands/seven-board-land-replay.tar.gz)
+
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。
 
 ## 过孔保护几何实验与路由器日志

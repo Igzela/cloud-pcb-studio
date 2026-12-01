@@ -1,0 +1,865 @@
+{
+  "baseline_manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+  "baseline_manifest_sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418",
+  "known_old_export_commit": "e81fe88",
+  "candidate_export_source_sha256": "c468ac3fd3d3f75149d6a73aab8ae4c917177389d0e14c5d4ac6da22ba4b91f3",
+  "independent_probe_sha256": "bf5eb20b4a60303df2e0a2632d579af5b6747b6032556888850952b9f07208bb",
+  "shape_boundary_band_mm": 2.5e-05,
+  "native_version": "9.0.2",
+  "cases": {
+    "case1": {
+      "board_sha256": "35b0a778be5799106f383b49df64685c3b7a4ad8e1584d565dd7b2cdcd74bbd2",
+      "compatible_copy_sha256": "e5d835eee227f41ebebfa971556ee3a56d84beb061bbeec4078e60863c2f0829",
+      "compatible_copy_zone_format_edits": 5,
+      "edited_packets_changed": [
+        "In1_Cu.gbr",
+        "In2_Cu.gbr"
+      ],
+      "unchanged_files": 11,
+      "layers": {
+        "custom": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case1/post/F_Cu.gbr",
+            "sha256": "09b5f36ff3ca50eda909401994590093f45be22a709a611c82ecfbb5bed45d54",
+            "expected": {
+              "pth": 40,
+              "via": 82
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case1/post/In1_Cu.gbr",
+            "sha256": "db2ca38f391bdc731f08096a6dc9cbe2fb298e17a496dbbd9a98203e64244b67",
+            "expected": {
+              "pth": 40,
+              "via": 82
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case1/post/In2_Cu.gbr",
+            "sha256": "ebbe8f883fa2ebc40280a65d53b3fb3389aba5588e25917a0e15e7e2cbb22298",
+            "expected": {
+              "pth": 40,
+              "via": 82
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case1/post/B_Cu.gbr",
+            "sha256": "11d35a275999bbcdbc7d69d94accf420ffedb094e121481c9067e4529b7a53b8",
+            "expected": {
+              "pth": 40,
+              "via": 82
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        },
+        "native": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case1/native/format-only-F_Cu.gbr",
+            "sha256": "dd225f97556c7e10fd699c2d858b053e1b573b401686aee10f3ad699ffb337c6",
+            "expected": {
+              "pth": 40,
+              "via": 82
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case1/native/format-only-In1_Cu.gbr",
+            "sha256": "2b6e84d8778d8903d37b54e437fea08ea498a04320ef08b0dd9b1239cd516225",
+            "expected": {
+              "pth": 40,
+              "via": 82
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case1/native/format-only-In2_Cu.gbr",
+            "sha256": "8bdd6beab780da9257aaeab5afc92f07a32c11a591d0e611673974f116f6381e",
+            "expected": {
+              "pth": 40,
+              "via": 82
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case1/native/format-only-B_Cu.gbr",
+            "sha256": "d17d202863e821b3738c8a81afa93d383fc8be5cf36c92602c95f11700d8b5f7",
+            "expected": {
+              "pth": 40,
+              "via": 82
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        }
+      },
+      "plot_counts": {
+        "custom": {
+          "expected": {
+            "pth": 160,
+            "via": 328
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        },
+        "native": {
+          "expected": {
+            "pth": 160,
+            "via": 328
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case2": {
+      "board_sha256": "212b07c54088375faa9927d3f6f4d284ee06f65021ac523fd8e77cff7f4d1ee6",
+      "compatible_copy_sha256": "5e57c602841713f352472557e1355c25908cc8d9da5616e4b948a210a05cac6f",
+      "compatible_copy_zone_format_edits": 6,
+      "edited_packets_changed": [
+        "In1_Cu.gbr",
+        "In2_Cu.gbr"
+      ],
+      "unchanged_files": 11,
+      "layers": {
+        "custom": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case2/post/F_Cu.gbr",
+            "sha256": "3c612307a9e7ecead4074fb95b1e6d7b968f23c2415d27790308058bfedd5a1b",
+            "expected": {
+              "pth": 40,
+              "via": 130
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case2/post/In1_Cu.gbr",
+            "sha256": "2edde29dddf9daf90833c5e15381301727b24417c48c621a5f3f0a418ed945bb",
+            "expected": {
+              "pth": 40,
+              "via": 130
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case2/post/In2_Cu.gbr",
+            "sha256": "46b48ef3fc50f21d6440feb3be958d1ceec56d755d61b925aa88ae4850f92b3f",
+            "expected": {
+              "pth": 40,
+              "via": 130
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case2/post/B_Cu.gbr",
+            "sha256": "149e9827043466541a7b7631a0c4526d417e750099605dbd59cb297c46b4e6d5",
+            "expected": {
+              "pth": 40,
+              "via": 130
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        },
+        "native": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case2/native/format-only-F_Cu.gbr",
+            "sha256": "4111d92a9a53b6f10806e1c8e7750b9eec52434cd0e61ba90d029f2ab47b6be0",
+            "expected": {
+              "pth": 40,
+              "via": 130
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case2/native/format-only-In1_Cu.gbr",
+            "sha256": "6d14cc8197f3445dd81d3afc26feb0463768150d685e222df6c5b00da81b9a73",
+            "expected": {
+              "pth": 40,
+              "via": 130
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case2/native/format-only-In2_Cu.gbr",
+            "sha256": "2ce17b18aa50a67802e6613d23a78d59a6d26d94497517809afc608d52f84943",
+            "expected": {
+              "pth": 40,
+              "via": 130
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case2/native/format-only-B_Cu.gbr",
+            "sha256": "93b3d67ecf07649bf60656a0a72280760a036697f159adfc21265fe174ac5f75",
+            "expected": {
+              "pth": 40,
+              "via": 130
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        }
+      },
+      "plot_counts": {
+        "custom": {
+          "expected": {
+            "pth": 160,
+            "via": 520
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        },
+        "native": {
+          "expected": {
+            "pth": 160,
+            "via": 520
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case3": {
+      "board_sha256": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+      "compatible_copy_sha256": "dd87eb0c2bd2e93279a9ead5df4246487fc77dab7843c189cbd80a4a849a923a",
+      "compatible_copy_zone_format_edits": 4,
+      "edited_packets_changed": [
+        "In1_Cu.gbr",
+        "In2_Cu.gbr"
+      ],
+      "unchanged_files": 11,
+      "layers": {
+        "custom": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case3/post/F_Cu.gbr",
+            "sha256": "0d115536663dd0fa325e55f954edfeae839a04d5611370da9ee6ba62f5c48c8b",
+            "expected": {
+              "pth": 28,
+              "via": 155
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case3/post/In1_Cu.gbr",
+            "sha256": "d714c0c928b8eab7be87efd21746d724a87f7bd7645451d4aed880b3027d4e23",
+            "expected": {
+              "pth": 28,
+              "via": 155
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case3/post/In2_Cu.gbr",
+            "sha256": "d86c0251427cd667597059a016cd016f75470125d11e5469158c08f5610c65ee",
+            "expected": {
+              "pth": 28,
+              "via": 155
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case3/post/B_Cu.gbr",
+            "sha256": "c90462d5ef7dd096e4bdf1980be3e6ed9e36999c6857f76381194a9d6fceaffc",
+            "expected": {
+              "pth": 28,
+              "via": 155
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        },
+        "native": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case3/native/format-only-F_Cu.gbr",
+            "sha256": "c529d3e11aa9f7c44a8625b30b4e7ad082aff7da3d3dcacfabbdbc2b06eb4e87",
+            "expected": {
+              "pth": 28,
+              "via": 155
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case3/native/format-only-In1_Cu.gbr",
+            "sha256": "8796d2baf52814a789ed9a0ee3bc1d97fcd41b54452644e352d92f05e0217915",
+            "expected": {
+              "pth": 28,
+              "via": 155
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case3/native/format-only-In2_Cu.gbr",
+            "sha256": "3af71fabf90114c13e081c398ab982bdb761f768184934c9349bcca3ae09ab95",
+            "expected": {
+              "pth": 28,
+              "via": 155
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case3/native/format-only-B_Cu.gbr",
+            "sha256": "f0edfdf4620cd064932fda99a6c49d5ba890eca98a5c5d833f789a88b04dad47",
+            "expected": {
+              "pth": 28,
+              "via": 155
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        }
+      },
+      "plot_counts": {
+        "custom": {
+          "expected": {
+            "pth": 112,
+            "via": 620
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        },
+        "native": {
+          "expected": {
+            "pth": 112,
+            "via": 620
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case4": {
+      "board_sha256": "44b5ecd296be056606c4ba7fefe4be4dffa2e84cae3bde4f9d928af2ccc301e8",
+      "compatible_copy_sha256": "03dce6cf572713495a8ff67704208d307c5064cead8427392f0c068b68817528",
+      "compatible_copy_zone_format_edits": 4,
+      "edited_packets_changed": [
+        "In1_Cu.gbr",
+        "In2_Cu.gbr"
+      ],
+      "unchanged_files": 11,
+      "layers": {
+        "custom": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case4/post/F_Cu.gbr",
+            "sha256": "73dae9d9ae517de11aa98ca8386357253c46ce9433df1c8839c2459b75833ea9",
+            "expected": {
+              "pth": 122,
+              "via": 302
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case4/post/In1_Cu.gbr",
+            "sha256": "4ee6920185a4b4e1584e2a38913f90038624ea1fa93c435fa8de80acf045c7e1",
+            "expected": {
+              "pth": 122,
+              "via": 302
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case4/post/In2_Cu.gbr",
+            "sha256": "a7a3ca3542c4fef4fe4f6d57ba3a80eccc51bda5ca9c570cd84787d2e50058f8",
+            "expected": {
+              "pth": 122,
+              "via": 302
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case4/post/B_Cu.gbr",
+            "sha256": "cb9a21ded2fe86ae275787b8380cf18f3eb6650995458d248b472c99e07d9e7f",
+            "expected": {
+              "pth": 122,
+              "via": 302
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        },
+        "native": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case4/native/format-only-F_Cu.gbr",
+            "sha256": "b52884fb56a2b1959f95b0e5c9eace609634a4ec5177125b10829e91cef1fd8d",
+            "expected": {
+              "pth": 122,
+              "via": 302
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case4/native/format-only-In1_Cu.gbr",
+            "sha256": "a8e75fd3626e9711a546f8c8f262b77bd24bd5f6acabdf920ebc106bebb2e07d",
+            "expected": {
+              "pth": 122,
+              "via": 302
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case4/native/format-only-In2_Cu.gbr",
+            "sha256": "354802148dbb61a68520d90dc818fba6d9506483cd2b69e03f36a0c1cf0f448a",
+            "expected": {
+              "pth": 122,
+              "via": 302
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case4/native/format-only-B_Cu.gbr",
+            "sha256": "3de2b5ca32069ea67400378780547cdbd0c7b4436fce83bc4f8e4ac956524fc7",
+            "expected": {
+              "pth": 122,
+              "via": 302
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        }
+      },
+      "plot_counts": {
+        "custom": {
+          "expected": {
+            "pth": 488,
+            "via": 1208
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        },
+        "native": {
+          "expected": {
+            "pth": 488,
+            "via": 1208
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case5": {
+      "board_sha256": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+      "compatible_copy_sha256": "706050fd7bad4b127e12c54ac4ba1c2c47f8d2ddd5974e359007a3b2f2a6fadc",
+      "compatible_copy_zone_format_edits": 4,
+      "edited_packets_changed": [
+        "In1_Cu.gbr",
+        "In2_Cu.gbr"
+      ],
+      "unchanged_files": 11,
+      "layers": {
+        "custom": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case5/post/F_Cu.gbr",
+            "sha256": "87d7fda79945d2660a0c83dd26ba683d2b0d6899851be2c856634d467be7973e",
+            "expected": {
+              "pth": 23,
+              "via": 114
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case5/post/In1_Cu.gbr",
+            "sha256": "8202cfe12754f4e3bf52332c3e5cf621d250239e476d444f60ad6116949ec039",
+            "expected": {
+              "pth": 23,
+              "via": 114
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case5/post/In2_Cu.gbr",
+            "sha256": "0a6afa9fa5e73ee54341787d16c6b2b9e00575d2fed91e57d52a13b51e81922a",
+            "expected": {
+              "pth": 23,
+              "via": 114
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case5/post/B_Cu.gbr",
+            "sha256": "b0adfd5b60fdd7c055bd7868be81b0a4aef88e7d59b7f97cdb28153f0c20449e",
+            "expected": {
+              "pth": 23,
+              "via": 114
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        },
+        "native": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case5/native/format-only-F_Cu.gbr",
+            "sha256": "c50306be36ca1daa22f8029fa1a8ca7ec6346ea494d316986eddad563b0d08a0",
+            "expected": {
+              "pth": 23,
+              "via": 114
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case5/native/format-only-In1_Cu.gbr",
+            "sha256": "33bc90ae413e27b7be22ba7e90ef7386c4529c6eb48184b7775395d12303b42d",
+            "expected": {
+              "pth": 23,
+              "via": 114
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case5/native/format-only-In2_Cu.gbr",
+            "sha256": "a8e417507107a64b79c44d97edd342648397e36eaff5569e109a2f62763ab14e",
+            "expected": {
+              "pth": 23,
+              "via": 114
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case5/native/format-only-B_Cu.gbr",
+            "sha256": "d1058a0a100b71d7e88307c72629a4fcd51141ef9f41812d15f8cab173c1d962",
+            "expected": {
+              "pth": 23,
+              "via": 114
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        }
+      },
+      "plot_counts": {
+        "custom": {
+          "expected": {
+            "pth": 92,
+            "via": 456
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        },
+        "native": {
+          "expected": {
+            "pth": 92,
+            "via": 456
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case10": {
+      "board_sha256": "687acf8fbb8d0dd313c1e500b675e00f7dbacfc6df0ffc50a563c1c53c2250c8",
+      "compatible_copy_sha256": "218916d7fcbdb2ccc03d943e90ad22f89d8f81a059ca1f8dd8b255a9f034a5f3",
+      "compatible_copy_zone_format_edits": 4,
+      "edited_packets_changed": [
+        "In1_Cu.gbr",
+        "In2_Cu.gbr"
+      ],
+      "unchanged_files": 11,
+      "layers": {
+        "custom": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case10/post/F_Cu.gbr",
+            "sha256": "9d4ee303a1f3b5d70de1a556dbb09d0e5d2cb3500948db82d06daea59fc59704",
+            "expected": {
+              "pth": 55,
+              "via": 120
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case10/post/In1_Cu.gbr",
+            "sha256": "b9fa1a9bb2d8a713de4eca0369ba1b7d14ff83f933f695322e32fbe5cd2ce43e",
+            "expected": {
+              "pth": 55,
+              "via": 120
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case10/post/In2_Cu.gbr",
+            "sha256": "53410c9ae7b8b8164007553a173a7f67c4e7b03cfe9f7edd055507ba4409a359",
+            "expected": {
+              "pth": 55,
+              "via": 120
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case10/post/B_Cu.gbr",
+            "sha256": "782862e2a23bd682a86eec59d5dc7af29615632bfe00b5eb6f3470cf4e975406",
+            "expected": {
+              "pth": 55,
+              "via": 120
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        },
+        "native": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case10/native/format-only-F_Cu.gbr",
+            "sha256": "c590239024a3cb6d75a7799b63f9057d2e5026107536ce9ae7b90f4dd7543fcb",
+            "expected": {
+              "pth": 55,
+              "via": 120
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case10/native/format-only-In1_Cu.gbr",
+            "sha256": "8cd38ce4298f4b2bf664ae20be23a09bc365940c3057454b9fe11035b88229c7",
+            "expected": {
+              "pth": 55,
+              "via": 120
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case10/native/format-only-In2_Cu.gbr",
+            "sha256": "a9ac4b7bb333beb956836808a6477ac3761591ebba7a13e2e9b3a20cc12496bc",
+            "expected": {
+              "pth": 55,
+              "via": 120
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case10/native/format-only-B_Cu.gbr",
+            "sha256": "8c250c99a197a9a5b1dde32e4ff42e3f0ca3f9e8f2ac6756df7dd276e59db7d0",
+            "expected": {
+              "pth": 55,
+              "via": 120
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        }
+      },
+      "plot_counts": {
+        "custom": {
+          "expected": {
+            "pth": 220,
+            "via": 480
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        },
+        "native": {
+          "expected": {
+            "pth": 220,
+            "via": 480
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        }
+      }
+    },
+    "case11": {
+      "board_sha256": "3060bcabf6bd3cc770f3611bec2ef7c973ab5b766fd7e812927ffe056ae47861",
+      "compatible_copy_sha256": "e62c6017a5fb1529367b476d717c028cded90d96f1133eed5f7e3034775c0f99",
+      "compatible_copy_zone_format_edits": 5,
+      "edited_packets_changed": [
+        "In1_Cu.gbr",
+        "In2_Cu.gbr"
+      ],
+      "unchanged_files": 11,
+      "layers": {
+        "custom": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case11/post/F_Cu.gbr",
+            "sha256": "88ba59e4d3a6bd9a6519f76f344b5284c7a0eb2b5b05895ad4371d0df1be0406",
+            "expected": {
+              "pth": 53,
+              "via": 132
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case11/post/In1_Cu.gbr",
+            "sha256": "5c9feffeefd2577c0d4dc570457f15ac9f8c8c918dc6870d1577e5ee20753265",
+            "expected": {
+              "pth": 53,
+              "via": 132
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case11/post/In2_Cu.gbr",
+            "sha256": "0fbc71af728ea91ee4c667bef129cf6e1f7f627c567851814c844369cbb421d7",
+            "expected": {
+              "pth": 53,
+              "via": 132
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case11/post/B_Cu.gbr",
+            "sha256": "e222bafe98dd77d3bf9a10aa6cc5bcbc3cfc7e88ac3da1535ca3ca6fba75cf07",
+            "expected": {
+              "pth": 53,
+              "via": 132
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        },
+        "native": {
+          "F.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case11/native/format-only-F_Cu.gbr",
+            "sha256": "ef814413c1395475b161b46e10f4248e0d87d94234e92ff5175b190cc87fdd70",
+            "expected": {
+              "pth": 53,
+              "via": 132
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In1.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case11/native/format-only-In1_Cu.gbr",
+            "sha256": "4b4304ef315c9b5ed1288e91681edbbe1890413ecc92a59cd6425662b767dcea",
+            "expected": {
+              "pth": 53,
+              "via": 132
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "In2.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case11/native/format-only-In2_Cu.gbr",
+            "sha256": "0e79d8c1572837b4ba9774607506ad2b7d7d167e38f883ef31324553c41a711d",
+            "expected": {
+              "pth": 53,
+              "via": 132
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          },
+          "B.Cu": {
+            "path": ".run/inner-land-control/active-baseline/case11/native/format-only-B_Cu.gbr",
+            "sha256": "05f3d65f1564d9bddec68d36638869ece43279257bdee631bb920244ae789699",
+            "expected": {
+              "pth": 53,
+              "via": 132
+            },
+            "missing_or_ambiguous": {},
+            "unexpected": 0,
+            "failures": []
+          }
+        }
+      },
+      "plot_counts": {
+        "custom": {
+          "expected": {
+            "pth": 212,
+            "via": 528
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        },
+        "native": {
+          "expected": {
+            "pth": 212,
+            "via": 528
+          },
+          "missing_or_ambiguous": {},
+          "unexpected": 0
+        }
+      }
+    }
+  }
+}
