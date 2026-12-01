@@ -12,7 +12,7 @@
 
 Case 1 直接运行求解器后写出的四个铜层各匹配 122/122 个铜盘。优化入口重新读取这些文件后得到同样结果，审计证据一致。该次运行仍有一项机械包络门禁失败。[原始板、铜图和报告](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/direct-case1-cam.tar.gz) · [独立复查](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/direct-case1-recheck.json)
 
-修正后已重新启动全量回归，目录为 `artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression`。按既有基线变体启动，单板上限 900 秒。中断后可在同一源码和工具链上为下列命令加 `--resume-from` 和该目录，核验后复用清单已完成的板。
+修正后全量回归的 420 项 pytest 全部通过，用时 108.71 秒。轮次开始重新求解七块板，目录为 `artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression`。沿用既有变体，单板上限 900 秒。中断后可在同一源码和工具链上为下列命令加 `--resume-from` 和该目录，核验后复用清单已完成的板。[全量测试日志](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/pytest.log)
 
 ```bash
 source scripts/env.sh
