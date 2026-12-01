@@ -2,12 +2,25 @@
 
 2026 年 11 月 30 日。活动基线继续使用 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。全部成果按主题保留在草稿 PR，综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 1 日 · 制板铜盘门禁
+
+`9875bf2` 将独立铜盘检查接入求解和优化。候选报告必须与重新读取的 KiCad 板和铜图一致，且每块候选板实际通过铜盘检查。历史制造包按原始文件重测。90 项聚焦测试通过，覆盖报告与实物不符、缺失证据、产物迁移及同轮布线改善也无法抵消缺盘的情况。[综合草稿 PR #23](https://github.com/Igzela/cloud-pcb-studio/pull/23)
+
+全量回归目录为 `artifacts/optimization/runs/20261201T141730431413Z-integrated-cam-lands`。按既有基线变体启动，单板上限 900 秒。中断后可在同一源码和工具链上为下列命令加 `--resume-from` 和该目录，核验后复用清单已完成的板。
+
+```bash
+source scripts/env.sh
+python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
+  --case-timeout 900 --label integrated-cam-lands \
+  --hypothesis 'Measure saved plated lands from independent solver and optimization re-reads. Recover missing inner-layer lands while preserving all routing metrics and existing hard gates.'
+```
+
 ## 完成并验证的工作
 
 | 工作 | 验证结果 | GitHub |
 | --- | --- | --- |
 | 镀通铜盘导出 | 七个冻结制造包共有 1,532 处内层铜盘遗漏。修复版与 KiCad 9.0.2 各通过 5,584 项逐层铜盘匹配。每板只改变两张内层 Gerber，其余 77 个文件逐字节一致。38 项聚焦测试通过。 | [导出修复 #21](https://github.com/Igzela/cloud-pcb-studio/pull/21) |
-| 独立 Gerber 验收 | 保存的 PCB 与实际铜图分别读取。Case 3 修复包四层各匹配 184 个铜盘，删除一个实际铜盘时精确报告一项失败。22 项测试通过。独立入口为 `python -m scripts.verify_fabrication_lands`，尚未接入自动晋升。 | [独立检查器 #22](https://github.com/Igzela/cloud-pcb-studio/pull/22) |
+| 独立 Gerber 验收 | 保存的 PCB 与实际铜图分别读取。Case 3 修复包四层各匹配 184 个铜盘，删除一个实际铜盘时精确报告一项失败。22 项测试通过。独立入口为 `python -m scripts.verify_fabrication_lands`。 | [独立检查器 #22](https://github.com/Igzela/cloud-pcb-studio/pull/22) |
 | KiCad 覆铜兼容 | 修正保存格式并保护舍入后的孔洞和连通性。七块旧版冻结板的格式对照中，32 个网与层组合在 1 nm 网格上等价。续跑后前五块板的 23 个网与层组合也与独立读取一致，各自成功导出四张原生铜图。 | [覆铜精度 #15](https://github.com/Igzela/cloud-pcb-studio/pull/15) · [原生格式 #17](https://github.com/Igzela/cloud-pcb-studio/pull/17) |
 | 运行恢复与证据 | 支持未完成状态显示及哈希验证后续跑。实际重启后复用 Case 1–3 共 141 个文件，重新跑完 383 项 pytest，另从头求解 Case 4 和 5。 | [中断状态 #16](https://github.com/Igzela/cloud-pcb-studio/pull/16) · [续跑 #19](https://github.com/Igzela/cloud-pcb-studio/pull/19) |
 | 旧版 Board 1 | 修复两个内层的反焊盘，按板的设计间距复查后铜间距违规及未连接均为 0。`J_RF` 和 `J_ACT` 的已保存庭院交叠 0.0726 mm²，实际装配间隙仍缺确切料号和图纸。22 条孤铜告警由共边分片触发，诊断副本用 KiCad 原生桥接轮廓保存后消除，真实间隙对照仍能触发告警。 | [实际内层覆铜 #18](https://github.com/Igzela/cloud-pcb-studio/pull/18) · [反焊盘与 DRC 证据 #20](https://github.com/Igzela/cloud-pcb-studio/pull/20) |
@@ -29,7 +42,7 @@
 ## 接续顺序
 
 1. 如需完成已经中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上启动下面的命令。最新检查点清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`。收尾时已用实际续跑入口校验，五个检查点的 280 个文件可复用。新轮次还会重新验证浏览器和板级指标，并保留已知退步。
-2. 制造输出的优先任务是将独立铜盘验收接入综合轮次，在固定源码和输入下用修复版重跑全七板。接入时保留历史报告，并对历史制造包据实复测，保留缺盘和未知状态。
+2. 核对制板铜盘门禁全量轮次的逐板证据、路由退步和基线判定。需要从中断续跑时使用本页最新轮次及对应的源码版本。
 3. 继续 Case 5 的独立开路和回流问题。Case 4 可用一次固定 DSN 的有界对照验证时间上限影响。候选配置只把 FastRoute 总预算调至 130 秒、优化阶段预算调至 85 秒，单次子进程仍受 150 秒外层上限，整板的 900 秒上限沿用。复核首轮优化得分是否一致，保留原始路由日志和板级门禁。此实验尚未执行。
 4. 复核旧版 Board 1 两个连接器的确切料号和装配包络。生产覆铜只在真实孤岛仍可检出、保存铜面和孔洞独立复查通过后再采用单轮廓编码。所有新泛化结论仍需单独的密封批次实验。
 
