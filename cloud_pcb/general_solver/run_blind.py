@@ -62,6 +62,7 @@ from cloud_pcb.layout_route.dsn_ses_bridge import (
     parse_ses,
 )
 from cloud_pcb.verify_gate.gerber_drc import (
+    COPPER_LAYERS,
     _compute_min_annular_ring,
     _gerber_layer_union,
 )
@@ -2010,7 +2011,11 @@ def _export_blind_gerbers(
     gerber_dir: Path,
 ) -> list[str]:
     """Export RS-274X Gerbers + PTH/NPTH Excellon drills with rotated oval/roundrect pads."""
-    gerber_dir.mkdir(parents=True, exist_ok=True)
+    outer_copper = {"F.Cu", "B.Cu"}
+    copper_stack = {layer.name for layer in board.layers if layer.name.endswith(".Cu")}
+    if copper_stack != outer_copper and copper_stack != set(COPPER_LAYERS):
+        raise ValueError(f"Unsupported Gerber copper stack: {sorted(copper_stack)}")
+    copper_layers = tuple(layer for layer in COPPER_LAYERS if layer in copper_stack)
 
     def _gy(yk: float) -> float:
         return H - yk
@@ -2041,14 +2046,11 @@ def _export_blind_gerbers(
             for ring in poly.interiors:
                 layer_objs[g_lyr].append(Region([(float(x), _gy(float(y))) for x, y in ring.coords], unit=MM, polarity_dark=False))
 
-    selected_ground = _plane_ground_net(board)
-    gnd_net = selected_ground.number if selected_ground else 1
-
     silk_ap = CircleAperture(0.15, unit=MM)
     mask_openings_by_side: dict[str, list[Any]] = {"F": [], "B": []}
     candidate_silk_by_side: dict[str, list[tuple[tuple[float, float], tuple[float, float]]]] = {"F": [], "B": []}
 
-    for fp in board.footprints:
+    for fp_idx, fp in enumerate(board.footprints):
         fx, fy = float(fp.position.X), float(fp.position.Y)
         fang = float(fp.position.angle or 0.0)
         for gi in fp.graphicItems:
@@ -2112,16 +2114,26 @@ def _export_blind_gerbers(
                 return Flash(px,py,ap_mask if mask else ap_cu,unit=MM)
 
             if pad.type == "thru_hole":
-                layer_objs["F_Cu"].append(_pad_artwork())
-                layer_objs["B_Cu"].append(_pad_artwork())
+                pad_label = f"{_footprint_ref(fp, fp_idx)} pad {pad.number}"
+                if pad.removeUnusedLayers:
+                    raise ValueError(f"Unsupported Gerber remove_unused_layers on {pad_label}")
+                if pad.shape not in {"circle", "oval", "rect", "roundrect"} or pad.chamfer:
+                    raise ValueError(f"Unsupported Gerber plated land shape on {pad_label}: {pad.shape}")
+                pad_copper = {layer for layer in pad.layers if layer.endswith(".Cu")}
+                unsupported = pad_copper - copper_stack - {"*.Cu", "F&B.Cu"}
+                if unsupported:
+                    raise ValueError(f"Unsupported Gerber copper layers on {pad_label}: {sorted(unsupported)}")
+                if "*.Cu" in pad_copper:
+                    pad_copper.update(copper_stack)
+                if "F&B.Cu" in pad_copper:
+                    pad_copper.update(outer_copper)
+                for layer in copper_layers:
+                    if layer in pad_copper:
+                        layer_objs[layer.replace(".", "_")].append(_pad_artwork())
                 layer_objs["F_Mask"].append(_pad_artwork(True))
                 layer_objs["B_Mask"].append(_pad_artwork(True))
                 mask_openings_by_side["F"].append(mask_guard_geom)
                 mask_openings_by_side["B"].append(mask_guard_geom)
-                if pad.net and pad.net.number == gnd_net:
-                    layer_objs["In1_Cu"].append(_pad_artwork())
-                    layer_objs["In2_Cu"].append(_pad_artwork())
-                drill_d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else 0.9
                 pth_objs.append(_drill_object(True))
             elif not _is_copper_pad(pad):
                 pad_lyrs = set(pad.layers or [])
@@ -2158,13 +2170,15 @@ def _export_blind_gerbers(
 
     for item in board.traceItems:
         if isinstance(item, Via):
+            if item.removeUnusedLayers:
+                raise ValueError(f"Unsupported Gerber remove_unused_layers on via at {item.position.X}, {item.position.Y}")
+            if item.type is not None or len(item.layers) != 2 or set(item.layers) != outer_copper:
+                # PTH.drl represents full-depth holes. Partial spans need separate drill files and audit coverage.
+                raise ValueError(f"Unsupported Gerber via span at {item.position.X}, {item.position.Y}: {item.layers}")
             vx, vy = float(item.position.X), _gy(float(item.position.Y))
             ap_via = CircleAperture(float(item.size), unit=MM)
-            layer_objs["F_Cu"].append(Flash(vx, vy, ap_via, unit=MM))
-            layer_objs["B_Cu"].append(Flash(vx, vy, ap_via, unit=MM))
-            if int(item.net) == gnd_net:
-                layer_objs["In1_Cu"].append(Flash(vx, vy, ap_via, unit=MM))
-                layer_objs["In2_Cu"].append(Flash(vx, vy, ap_via, unit=MM))
+            for layer in copper_layers:
+                layer_objs[layer.replace(".", "_")].append(Flash(vx, vy, ap_via, unit=MM))
             pth_objs.append(Flash(vx, vy, ExcellonTool(float(item.drill), plated=True, unit=MM), unit=MM))
         elif isinstance(item, Segment):
             lname = item.layer.replace(".", "_")
@@ -2173,6 +2187,7 @@ def _export_blind_gerbers(
                     Line(float(item.start.X), _gy(float(item.start.Y)), float(item.end.X), _gy(float(item.end.Y)), aperture=CircleAperture(float(item.width), unit=MM), unit=MM)
                 )
 
+    gerber_dir.mkdir(parents=True, exist_ok=True)
     written: list[str] = []
     for lname, objs in layer_objs.items():
         raw = GerberFile(objects=objs).write_to_bytes().decode("utf-8")
