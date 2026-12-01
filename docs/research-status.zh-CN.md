@@ -4,7 +4,7 @@
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
 
-12 月 2 日凌晨的续跑核对发现，原轮次在 Case 5 中断，清单已完成 Case 1–4。续跑入口验证了四块板的 192 个文件、源码快照、测试日志、输入和工具链，并启动[新轮次](../artifacts/optimization/runs/20261201T192153742310Z-integrated-cam-lands-resumed/manifest.json)。从源清单复用前四板的产物并重新审查，Case 5、10、11 重新求解。[原检查点清单](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/manifest.json)
+12 月 2 日凌晨的续跑核对发现，原轮次在 Case 5 中断，清单已完成 Case 1–4。续跑入口验证了四块板的 192 个文件、源码快照、测试日志、输入和工具链。[新轮次](../artifacts/optimization/runs/20261201T192153742310Z-integrated-cam-lands-resumed/manifest.json)重新通过 420 项测试，用时 109.04 秒，前四板均完成复审并再次写入检查点。Case 5 正在重新求解，之后为 Case 10 和 11。[原检查点清单](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/manifest.json)
 
 四块已完成板都通过铜盘检查。Case 3 各铜层匹配 184 个，线长从 1123.486 降至 1115.612 mm。Case 4 各铜层匹配 435 个，线长从 3226.585 增至 3234.817 mm，触发逐板退步条件。全量比较仍在运行。
 
