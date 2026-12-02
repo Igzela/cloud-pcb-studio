@@ -1,0 +1,217 @@
+{
+  "scope": "fixed-DSN raw route comparison at documented CPU affinities",
+  "case": "case5",
+  "source_case": "artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5/dense_escape_candidate/micro_escape",
+  "input_sha256": {
+    "board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+    "pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69"
+  },
+  "fastroute_sha256": "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+  "trials": {
+    "case5-micro120-control": {
+      "deadline_s": 120,
+      "subprocess_timeout_s": 160,
+      "budget_mode": "wall",
+      "cpu_affinity": "unrestricted",
+      "ses_sha256": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793",
+      "router_report_sha256": "c60c3d7f1470c079ba64f0ade19c580810d340b9559a815c0926dc2633b87bea",
+      "raw_unrouted": 1,
+      "raw_spacing": 0,
+      "route_s": 120.0587,
+      "open_nets": [
+        "Net-(U3-DVDD10_UPS)"
+      ],
+      "phases": [
+        {
+          "seconds": 65.1,
+          "score": 980.39,
+          "unrouted": 2,
+          "violations": 0
+        },
+        {
+          "seconds": 47.0,
+          "score": 990.2,
+          "unrouted": 1,
+          "violations": 0
+        },
+        {
+          "seconds": 50.83,
+          "score": 990.2,
+          "unrouted": 1,
+          "violations": 0
+        }
+      ]
+    },
+    "case5-micro145": {
+      "deadline_s": 145,
+      "subprocess_timeout_s": 160,
+      "budget_mode": "wall",
+      "cpu_affinity": "unrestricted",
+      "ses_sha256": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793",
+      "router_report_sha256": "a2c38c0a49062dd3e034e8219b2d37f9cef962e741f102d3b37cb4f979d152be",
+      "raw_unrouted": 1,
+      "raw_spacing": 0,
+      "route_s": 145.4296,
+      "open_nets": [
+        "Net-(U3-DVDD10_UPS)"
+      ],
+      "phases": [
+        {
+          "seconds": 62.86,
+          "score": 980.39,
+          "unrouted": 2,
+          "violations": 0
+        },
+        {
+          "seconds": 61.85,
+          "score": 990.2,
+          "unrouted": 1,
+          "violations": 0
+        },
+        {
+          "seconds": 70.42,
+          "score": 990.2,
+          "unrouted": 1,
+          "violations": 0
+        }
+      ]
+    },
+    "case5-micro-count": {
+      "deadline_s": 145,
+      "subprocess_timeout_s": 160,
+      "budget_mode": "count",
+      "cpu_affinity": "unrestricted",
+      "ses_sha256": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793",
+      "router_report_sha256": "fdd02752dab484b38f8cfe0cca7e42ce4448bfeb02a05055c792c9ca1a7bc812",
+      "raw_unrouted": 1,
+      "raw_spacing": 0,
+      "route_s": 145.4453,
+      "open_nets": [
+        "Net-(U3-DVDD10_UPS)"
+      ],
+      "phases": [
+        {
+          "seconds": 64.15,
+          "score": 980.39,
+          "unrouted": 2,
+          "violations": 0
+        },
+        {
+          "seconds": 48.96,
+          "score": 990.2,
+          "unrouted": 1,
+          "violations": 0
+        },
+        {
+          "seconds": 55.61,
+          "score": 990.2,
+          "unrouted": 1,
+          "violations": 0
+        }
+      ]
+    },
+    "case5-micro-count-one-cpu": {
+      "deadline_s": 145,
+      "subprocess_timeout_s": 160,
+      "budget_mode": "count",
+      "cpu_affinity": "cpu0",
+      "ses_sha256": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793",
+      "router_report_sha256": "6498041e2cc7f0e3b35fe7520af63cfe143663ceaca04e52b1cd91b28166cae9",
+      "raw_unrouted": 1,
+      "raw_spacing": 0,
+      "route_s": 145.6334,
+      "open_nets": [
+        "Net-(U3-DVDD10_UPS)"
+      ],
+      "phases": [
+        {
+          "seconds": 82.85,
+          "score": 980.39,
+          "unrouted": 2,
+          "violations": 0
+        },
+        {
+          "seconds": 49.07,
+          "score": 990.2,
+          "unrouted": 1,
+          "violations": 0
+        },
+        {
+          "seconds": 7.86,
+          "score": 823.53,
+          "unrouted": 18,
+          "violations": 0
+        }
+      ]
+    },
+    "case5-micro-wall-one-cpu": {
+      "deadline_s": 145,
+      "subprocess_timeout_s": 160,
+      "budget_mode": "wall",
+      "cpu_affinity": "cpu0",
+      "ses_sha256": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793",
+      "router_report_sha256": "79292b5a606035e1ceef71f2e785b8cfc1a12a3ef2991e66fc18f17272e1520f",
+      "raw_unrouted": 1,
+      "raw_spacing": 0,
+      "route_s": 145.6572,
+      "open_nets": [
+        "Net-(U3-DVDD10_UPS)"
+      ],
+      "phases": [
+        {
+          "seconds": 88.93,
+          "score": 980.39,
+          "unrouted": 2,
+          "violations": 0
+        },
+        {
+          "seconds": 49.01,
+          "score": 990.2,
+          "unrouted": 1,
+          "violations": 0
+        },
+        {
+          "seconds": 1.76,
+          "score": 568.63,
+          "unrouted": 44,
+          "violations": 0
+        }
+      ]
+    },
+    "case5-micro-wall120-one-cpu": {
+      "deadline_s": 120,
+      "subprocess_timeout_s": 160,
+      "budget_mode": "wall",
+      "cpu_affinity": "cpu0",
+      "ses_sha256": "d3f7ce2c991e59e5e9f2301b1a0d8d71c4d5a80c8cc612ab1742432136a3bba7",
+      "router_report_sha256": "1ea79c963ba85fa6c05cc41b868f391029549967272d7de0dc00257e2a7c7cae",
+      "raw_unrouted": 2,
+      "raw_spacing": 0,
+      "route_s": 120.8165,
+      "open_nets": [
+        "/LED0",
+        "/M3_N"
+      ],
+      "phases": [
+        {
+          "seconds": 85.76,
+          "score": 980.39,
+          "unrouted": 2,
+          "violations": 0
+        },
+        {
+          "seconds": 30.64,
+          "score": 970.59,
+          "unrouted": 3,
+          "violations": 0
+        },
+        {
+          "seconds": 0.0,
+          "score": 186.27,
+          "unrouted": 98,
+          "violations": 0
+        }
+      ]
+    }
+  }
+}
