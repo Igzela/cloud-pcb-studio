@@ -1,0 +1,30 @@
+2026-12-02 05:56:45.223 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-12-02 05:56:45.538 INFO   Hardware: 2 CPU cores, 356 CPU score, 2048 MB RAM
+2026-12-02 05:56:45.541 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-12-02 05:56:45.546 INFO   Configured network proxy: proxy:8080
+2026-12-02 05:56:46.960 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-02 05:56:47.431 INFO   [8FAF73\1B63F5] Loading board file 'board_freerouting.dsn'...
+2026-12-02 05:56:47.557 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-02 05:56:47.695 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-02 05:56:47.746 INFO   [8FAF73\1B63F5] Job '8FAF73\1B63F5' started at 2026-12-02T05:56:47.746004985Z.
+2026-12-02 05:56:47.979 WARN   Design Warning: Board has 2 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 2 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 2 pin-to-pin clearance violations:
+          - J1.B12 <-> J1.A1
+          - J1.B1 <-> J1.A12
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 2 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-12-02 05:56:48.041 INFO   [8FAF73\1B63F5] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-02 05:56:48.193 INFO   [8FAF73\1B63F5] Fanout stage started on board 'f4d1a0fb00f094686cc41511d7f2ec9c' with 310 of 440 SMD pins needing fanout (0 already connected, 130 netless).
+2026-12-02 05:56:53.406 INFO   [8FAF73\1B63F5] Fanout pass #1 on board '86c00f1f93dd8110f35de65b6c07c7ea' completed in 5.10 seconds with 143 SMD pins fanouted, 157 not routed, 0 insert errors, +11 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-02 05:56:55.189 INFO   [8FAF73\1B63F5] Fanout pass #2 on board '0c9ef0a85af7a1613abad451a26e52b3' completed in 1.71 seconds with 7 SMD pins fanouted, 111 not routed, 0 insert errors, +3 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-02 05:56:55.796 INFO   [8FAF73\1B63F5] Fanout pass #3 on board '0c9ef0a85af7a1613abad451a26e52b3' completed in 0.55 seconds with 0 SMD pins fanouted, 26 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-02 05:56:55.827 INFO   [8FAF73\1B63F5] Fanout stage completed: started with 310 total SMD pins, completed in 7.59 seconds, escaped pins: 166/310 (53.5%), using 6.89 total CPU seconds, 2.40 GB total allocated, and 148.0 MB peak heap usage.
+2026-12-02 05:56:56.151 INFO   [8FAF73\1B63F5] Auto-routing stage started on board '0c9ef0a85af7a1613abad451a26e52b3' with baseline score 280.44 for 179 unrouted items.
+2026-12-02 05:57:29.087 INFO   [8FAF73\1B63F5] Auto-routing pass #1 on board '0c9ef0a85af7a1613abad451a26e52b3' was completed in 32.74 seconds with score 909.35 (21 unrouted and 2 violations), using 38.88 CPU seconds and the job allocated 20.46 GB of memory so far.
+2026-12-02 05:57:29.573 INFO   [8FAF73\1B63F5] Auto-routing stage completed: started with 307 unrouted nets, completed in 41.39 seconds, final score: 909.35 (21 unrouted and 2 violations), using 38.88 total CPU seconds, 20.46 GB total allocated, and 315.9 MB peak heap usage.
+2026-12-02 05:57:29.640 INFO   [8FAF73\1B63F5] Job '8FAF73\1B63F5' finished with state: COMPLETED (elapsed: 41.89 seconds, finished at UTC: 2026-12-02T05:57:29.638550605Z).
+2026-12-02 05:57:29.679 INFO   Saving output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/board_freerouting.ses' (SES)...
+2026-12-02 05:57:29.683 INFO   Successfully saved output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/board_freerouting.ses' (125710 bytes).
+

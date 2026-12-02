@@ -1,5 +1,11 @@
 # Cloud PCB Studio 研发交接
 
+## 2026 年 12 月 2 日 · 首轮路由预算对照
+
+统一变体 `primary-route-budget` 的 Case 4 单板对照已完成。428 项测试通过，首次 FastRoute 约 88 秒生成与活动基线逐字节相同的 SES。板级线长实测为 3226.585 mm，复现活动基线，解决上轮增加的 8.232 mm。四层各匹配 424 个镀通铜盘，独立 LVS 零开路，原机械包络证据缺口仍在。全部 51 个逐板文件和轮次证据通过清单哈希核对。[单板报告](../artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/review.md)
+
+同一源码和变体已启动全量七板回归。候选的晋升资格以全量比较为准。[七板清单](../artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/manifest.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
+
 2026 年 11 月 30 日。活动基线继续使用 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。全部成果按主题保留在草稿 PR，综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
