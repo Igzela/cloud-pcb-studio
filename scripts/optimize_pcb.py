@@ -32,10 +32,11 @@ ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_SUITE=ROOT/'benchmark_case/optimization_suite.json'
 STATE=ROOT/'artifacts/optimization/state.json'
 PENDING_REVIEW = 'solver_complete_review_pending'
+FAILURE_REPORT = 'execution_failure.json'
 SOLVER_OUTPUTS = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html'} | {
     'gerbers/' + name for name in GERBER_LAYERS | {'PTH.drl', 'NPTH.drl'}}
 REVIEW_OUTPUTS = {'browser.log', 'assembly_oblique.png', 'assembly_top.png', 'assembly_side.png', 'assembly_black.png',
-                  'assembly_browser_report.json', 'metrics.json', 'reference_pour_comparison.json'}
+                  'assembly_browser_report.json', 'metrics.json', 'reference_pour_comparison.json', FAILURE_REPORT}
 REVIEW_OUTPUTS.update(name + '.tmp' for name in tuple(REVIEW_OUTPUTS) if name.endswith('.json'))
 
 
@@ -314,6 +315,9 @@ def donor_case_files(directory, entry):
         files = solver_artifacts(directory, files)
     if set(files) != set(entry['artifacts']):
         raise ValueError('resume donor case artifact file set changed: ' + entry['id'])
+    if (entry['status'] == 'failed'
+            and entry['solver_artifacts'] != solver_artifacts(directory, entry['artifacts'])):
+        raise ValueError('resume donor raw solver checkpoint differs from the failed case archive: ' + entry['id'])
     return files
 
 
@@ -351,9 +355,10 @@ def read_resume_donor(name, runs, experiment, pointer, runtime):
         if case_id not in experiment['inputs'] or case_id in seen:
             raise ValueError('resume donor has an unexpected or duplicate case: ' + case_id)
         seen.add(case_id)
-        if entry['status'] == 'failed':
+        status = entry['status']
+        if status == 'failed' and 'solver_artifacts' not in entry:
             continue
-        if entry['status'] not in ('complete', PENDING_REVIEW):
+        if status not in ('complete', PENDING_REVIEW, 'failed'):
             raise ValueError('resume donor has an invalid case checkpoint: ' + case_id)
         directory = donor / case_id
         expected_sha = experiment['inputs'][case_id]
@@ -363,10 +368,12 @@ def read_resume_donor(name, runs, experiment, pointer, runtime):
             raise ValueError('resume donor case input does not match the suite: ' + case_id)
         read_copied_input(copied, expected_sha)
         files = donor_case_files(directory, entry)
-        if entry['status'] == PENDING_REVIEW or 'solver_returncode' in entry:
+        if status != 'complete' or 'solver_returncode' in entry:
             if type(entry.get('solver_returncode')) is not int or entry['solver_returncode'] != 0:
                 raise ValueError('resume donor lacks successful solver exit: ' + case_id)
-        if entry['status'] == PENDING_REVIEW:
+        if status == 'failed':
+            expected_files = SOLVER_OUTPUTS | {FAILURE_REPORT}
+        elif status == PENDING_REVIEW:
             expected_files = SOLVER_OUTPUTS
         else:
             expected_files = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html',
@@ -462,6 +469,7 @@ def run_round(args):
             t0=time.monotonic();entry=dict(id=case_id,outdir=str(out.relative_to(ROOT)),spec_sha256=case['spec_sha256'],status='running')
             manifest['cases'].append(entry)
             print(json.dumps(dict(event='case_start',case=case_id)),flush=True)
+            solver_checkpoint = None
             try:
                 command=['python','-m','cloud_pcb.general_solver.run_blind','--spec',copied,'--outdir',out]
                 if args.variant in ('supply-semantics','scoped-supply'):command.append('--derive-power')
@@ -502,6 +510,7 @@ def run_round(args):
                     read_copied_input(copied, expected_sha)
                     entry.update(status=PENDING_REVIEW, solver_returncode=rc, artifacts=raw)
                     atomic_json(directory/'manifest.json', manifest)
+                    solver_checkpoint = raw
                 spec_bytes = read_copied_input(copied, expected_sha)
                 report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(spec_bytes);browser=inspect_browser(out)
                 metrics=report_metrics(report,out/'routed.kicad_pcb',spec,require_land_report=True)
@@ -531,7 +540,12 @@ def run_round(args):
                 result['tasks'].extend(triage(case_id,report,metrics,conflicts))
                 entry.update(status='complete',browser_passed=browser['passed'])
             except Exception as exc:
-                entry.update(status='failed',error=str(exc));failure=dict(case=case_id,error=str(exc),traceback=traceback.format_exc());result['failures'].append(failure);atomic_json(out/'execution_failure.json',failure)
+                entry.update(status='failed', error=str(exc))
+                failure = dict(case=case_id, error=str(exc), traceback=traceback.format_exc())
+                result['failures'].append(failure)
+                atomic_json(out / FAILURE_REPORT, failure)
+                if solver_checkpoint is not None:
+                    entry['solver_artifacts'] = solver_checkpoint
                 try:
                     entry['artifacts'] = case_artifacts(out)
                 except (OSError, ValueError) as inventory_error:
