@@ -4,7 +4,7 @@
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
 
-12 月 2 日凌晨的续跑核对发现，原轮次在 Case 5 中断，清单已完成 Case 1–4。续跑入口验证了四块板的 192 个文件、源码快照、测试日志、输入和工具链。[新轮次](../artifacts/optimization/runs/20261201T192153742310Z-integrated-cam-lands-resumed/manifest.json)重新通过 420 项测试，用时 109.04 秒，前四板均完成复审并再次写入检查点。Case 5 正在重新求解，之后为 Case 10 和 11。[原检查点清单](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/manifest.json)
+12 月 2 日两次恢复均从 Case 1–4 的检查点复用 192 个文件。第二次中断时 Case 5 已写入板和铜图，尚缺独立复查和清单记录。当前完成轮次保持原工具链、源码和输入，420 项测试通过，用时 105.58 秒，前四板均完成复审并再次写入检查点。Case 5 正在重新求解，之后为 Case 10 和 11。[当前清单](../artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/manifest.json) · [上次续跑清单](../artifacts/optimization/runs/20261201T192153742310Z-integrated-cam-lands-resumed/manifest.json)
 
 四块已完成板都通过铜盘检查。Case 3 各铜层匹配 184 个，线长从 1123.486 降至 1115.612 mm。Case 4 各铜层匹配 435 个，线长从 3226.585 增至 3234.817 mm，触发逐板退步条件。全量比较仍在运行。
 
@@ -57,9 +57,11 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 
 1. 如需完成已经中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上启动下面的命令。最新检查点清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`。收尾时已用实际续跑入口校验，五个检查点的 280 个文件可复用。新轮次还会重新验证浏览器和板级指标，并保留已知退步。
 2. 核对制板铜盘门禁全量轮次的逐板证据、路由退步和基线判定。需要从中断续跑时使用本页最新轮次及对应的源码版本。
-3. 继续 Case 5 的独立开路和回流问题。Case 4 已做固定 DSN 对照，FastRoute 总预算 130 秒、优化预算 85 秒、进程上限 150 秒。优化器同样从 710.56 起步，约 103 秒后达到 748.8138，原始 SES 与活动基线逐字节一致。该诊断只重跑主路由器。下一轮可将预算作为统一候选跑完整流程，复核板级指标及逐板退步。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json)
+3. 继续 Case 5 的独立开路和回流问题。Case 4 已做固定 DSN 对照，FastRoute 总预算 130 秒、优化预算 85 秒、进程上限 150 秒。优化器同样从 710.56 起步，约 103 秒后达到 748.8138，原始 SES 与活动基线逐字节一致。统一变体 `primary-route-budget` 已实现，91 项求解器和优化工作流测试通过。全量板级复核仍待单独运行。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
 4. 复核旧版 Board 1 两个连接器的确切料号和装配包络。生产覆铜只在真实孤岛仍可检出、保存铜面和孔洞独立复查通过后再采用单轮廓编码。所有新泛化结论仍需单独的密封批次实验。
 5. 评估铜图复查耗时。Case 1 的 `cProfile` 样本中，36.67 秒有 34.97 秒用在严格 PyGerber 解析，几何匹配累计只占 0.063 秒。独立进程开启 128 项解析缓存后，同一包的测量报告逐字段相等，单次耗时从 29.17 秒降到 20.34 秒。两次均在回归并行运行时测得，需用交替重复测量及缺盘、坏语法对照确认，当前选项仍是实验设置。
+
+Case 5 的后续修复可从已布通且保留差分几何的候选出发，保持网络换层关系，尝试小范围移动必要过孔并补接同层线段。用反焊盘并集面积筛选候选，再从保存板复测最小线宽、间距、连通、各层参考铜面积及连通性。已保存板的 In1 地铜仍差 1.067780 mm²。复用现有插件焊盘的实验在 In1 回收 0.429748 mm²，同时在底层损失 4.120945 mm²。逐层面积已能独立测量，参考铜连通性还需单独验收。[已布通候选对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/corrected-vs-active.json) · [插件焊盘换层对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/reference-pour-comparison.json)
 
 ```bash
 source scripts/env.sh
