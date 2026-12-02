@@ -4,7 +4,9 @@
 
 统一变体 `primary-route-budget` 的 Case 4 单板对照已完成。428 项测试通过，首次 FastRoute 约 88 秒生成与活动基线逐字节相同的 SES。板级线长实测为 3226.585 mm，复现活动基线，解决上轮增加的 8.232 mm。四层各匹配 424 个镀通铜盘，独立 LVS 零开路，原机械包络证据缺口仍在。全部 51 个逐板文件和轮次证据通过清单哈希核对。[单板报告](../artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/review.md)
 
-同一源码和变体的全量七板回归已通过 428 项测试，用时 101.46 秒。Case 1–4 已完成，铜盘通过，已比较数值与基线一致。Case 4 再次达到 3226.585 mm，四层参考铜面积与活动基线逐层一致。共核验并保存 192 个逐板文件，Case 5 正在求解。候选的晋升资格以全量比较为准。[七板清单](../artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/manifest.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
+同一源码和变体的全量七板回归已通过 428 项测试，用时 101.46 秒。Case 1–4 铜盘通过，已比较数值与基线一致。Case 4 再次达到 3226.585 mm，四层参考铜面积与活动基线逐层一致。Case 5 铜盘通过，独立 LVS 开路由 1 处增至 2 处，阻止晋升。五块板的 281 个文件已核验，Case 10 正在求解。[七板清单](../artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/manifest.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
+
+Case 5 的微逃逸输入和参数在三个归档中相同。首轮用时由集成轮次的 67.00 秒增至 77.73 秒，后续两次从约 48.4 秒降至约 38.5 秒，均受同一个 120 秒总时限截断。原开路闭合，新增 `/M3_N` 和 `/LED0` 两处开路，前者使一组已知差分路径变为 `UNKNOWN`。首轮预算变体对这段差异的因果作用仍待隔离验证。可用相同微逃逸输入测试 145 秒总预算，保留 160 秒子进程及 900 秒整板上限。[输入哈希、开路分组和分阶段计时](../artifacts/optimization/diagnostics/20261202-primary-route-budget/case5-wall-clock-comparison.json)
 
 2026 年 11 月 30 日。活动基线继续使用 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。全部成果按主题保留在草稿 PR，综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 

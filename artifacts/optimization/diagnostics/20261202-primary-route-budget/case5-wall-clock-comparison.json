@@ -1,0 +1,225 @@
+{
+  "comparison": {
+    "active": {
+      "directory": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5",
+      "route_mode": "micro_escape_individual",
+      "opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "C22-1"
+            ],
+            "0": [
+              "U3-27"
+            ]
+          }
+        }
+      ],
+      "ground_fill": 0.7886,
+      "sha256": {
+        "board_fastroute_coupled.ses": "b75c9af11a1b79c162791acf5eb2a12c87a81a76b142f91620161855fdc1cfc2",
+        "board_fastroute_individual.ses": "cda727cc3865656deba9e1735ca09e60d929b567a37779ac1d508a904ba49bbd",
+        "board_freerouting.ses": "437f5a053d9d669ecb849e27f7ffa0b4783cf82c721b188691ca9c2a5c841174",
+        "dense_escape_candidate/board.dsn": "c065fe8b91a75a94ee3c79c5fa46fb15cc764705d4196036fd7437890c9590a9",
+        "dense_escape_candidate/board_fastroute.ses": "bdd9d784676c85217e302d87e46a59487aeaa13063a7795f02bc1dd379f9c322",
+        "dense_escape_candidate/micro_escape/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "dense_escape_candidate/micro_escape/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "dense_escape_candidate/micro_escape/board_fastroute.ses": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793"
+      },
+      "micro_argv": [
+        "fastroute",
+        "-de",
+        "/home/antigravity/Igzela/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/dense_escape_candidate/micro_escape/board.dsn",
+        "-do",
+        "/home/antigravity/Igzela/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/dense_escape_candidate/micro_escape/board_fastroute.ses",
+        "--report=/home/antigravity/Igzela/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/dense_escape_candidate/micro_escape/fastroute_report.json",
+        "--max-time=120",
+        "--multi-start=3",
+        "--router.autorouter.max_threads=2",
+        "--router.neck_width_um=100",
+        "--router.min_trace_width_um=100",
+        "--layer-heights=0.035,0.245,1.328,1.591",
+        "--router.copper_to_edge_clearance_um=500",
+        "--no-neckdown-classes=DIFF_PAIR_004,DIFF_PAIR_007",
+        "--tune=/home/antigravity/Igzela/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/dense_escape_candidate/micro_escape/pair_tuning.txt"
+      ],
+      "measured_phases": [
+        {
+          "seconds": 60.96,
+          "score": 980.39,
+          "unrouted": 2,
+          "spacing": 0
+        },
+        {
+          "seconds": 48.13,
+          "score": 990.2,
+          "unrouted": 1,
+          "spacing": 0
+        },
+        {
+          "seconds": 54.92,
+          "score": 990.2,
+          "unrouted": 1,
+          "spacing": 0
+        }
+      ]
+    },
+    "integrated": {
+      "directory": "artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case5",
+      "route_mode": "micro_escape_individual",
+      "opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "C22-1"
+            ],
+            "0": [
+              "U3-27"
+            ]
+          }
+        }
+      ],
+      "ground_fill": 0.7886,
+      "sha256": {
+        "board_fastroute_coupled.ses": "b75c9af11a1b79c162791acf5eb2a12c87a81a76b142f91620161855fdc1cfc2",
+        "board_fastroute_individual.ses": "cda727cc3865656deba9e1735ca09e60d929b567a37779ac1d508a904ba49bbd",
+        "board_freerouting.ses": "437f5a053d9d669ecb849e27f7ffa0b4783cf82c721b188691ca9c2a5c841174",
+        "dense_escape_candidate/board.dsn": "c065fe8b91a75a94ee3c79c5fa46fb15cc764705d4196036fd7437890c9590a9",
+        "dense_escape_candidate/board_fastroute.ses": "bdd9d784676c85217e302d87e46a59487aeaa13063a7795f02bc1dd379f9c322",
+        "dense_escape_candidate/micro_escape/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "dense_escape_candidate/micro_escape/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "dense_escape_candidate/micro_escape/board_fastroute.ses": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793"
+      },
+      "micro_argv": [
+        "fastroute",
+        "-de",
+        "<case>/dense_escape_candidate/micro_escape/board.dsn",
+        "-do",
+        "<case>/dense_escape_candidate/micro_escape/board_fastroute.ses",
+        "--report=<case>/dense_escape_candidate/micro_escape/fastroute_report.json",
+        "--max-time=120",
+        "--multi-start=3",
+        "--router.autorouter.max_threads=2",
+        "--router.neck_width_um=100",
+        "--router.min_trace_width_um=100",
+        "--layer-heights=0.035,0.245,1.328,1.591",
+        "--router.copper_to_edge_clearance_um=500",
+        "--no-neckdown-classes=DIFF_PAIR_004,DIFF_PAIR_007",
+        "--tune=<case>/dense_escape_candidate/micro_escape/pair_tuning.txt"
+      ],
+      "measured_phases": [
+        {
+          "seconds": 67.0,
+          "score": 980.39,
+          "unrouted": 2,
+          "spacing": 0
+        },
+        {
+          "seconds": 48.36,
+          "score": 990.2,
+          "unrouted": 1,
+          "spacing": 0
+        },
+        {
+          "seconds": 48.37,
+          "score": 990.2,
+          "unrouted": 1,
+          "spacing": 0
+        }
+      ]
+    },
+    "budget": {
+      "directory": "artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5",
+      "route_mode": "micro_escape_individual",
+      "opens": [
+        {
+          "net": "/M3_N",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "LAN1-10",
+              "LAN1-10",
+              "LAN1-10",
+              "LAN1-10"
+            ],
+            "0": [
+              "U3-11"
+            ]
+          }
+        },
+        {
+          "net": "/LED0",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "0": [
+              "LAN1-11",
+              "LAN1-11",
+              "LAN1-11",
+              "LAN1-11"
+            ],
+            "1": [
+              "U3-30"
+            ]
+          }
+        }
+      ],
+      "ground_fill": 0.7878,
+      "sha256": {
+        "board_fastroute_coupled.ses": "b75c9af11a1b79c162791acf5eb2a12c87a81a76b142f91620161855fdc1cfc2",
+        "board_fastroute_individual.ses": "cda727cc3865656deba9e1735ca09e60d929b567a37779ac1d508a904ba49bbd",
+        "board_freerouting.ses": "437f5a053d9d669ecb849e27f7ffa0b4783cf82c721b188691ca9c2a5c841174",
+        "dense_escape_candidate/board.dsn": "c065fe8b91a75a94ee3c79c5fa46fb15cc764705d4196036fd7437890c9590a9",
+        "dense_escape_candidate/board_fastroute.ses": "bdd9d784676c85217e302d87e46a59487aeaa13063a7795f02bc1dd379f9c322",
+        "dense_escape_candidate/micro_escape/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "dense_escape_candidate/micro_escape/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "dense_escape_candidate/micro_escape/board_fastroute.ses": "d3f7ce2c991e59e5e9f2301b1a0d8d71c4d5a80c8cc612ab1742432136a3bba7"
+      },
+      "micro_argv": [
+        "fastroute",
+        "-de",
+        "<case>/dense_escape_candidate/micro_escape/board.dsn",
+        "-do",
+        "<case>/dense_escape_candidate/micro_escape/board_fastroute.ses",
+        "--report=<case>/dense_escape_candidate/micro_escape/fastroute_report.json",
+        "--max-time=120",
+        "--multi-start=3",
+        "--router.autorouter.max_threads=2",
+        "--router.neck_width_um=100",
+        "--router.min_trace_width_um=100",
+        "--layer-heights=0.035,0.245,1.328,1.591",
+        "--router.copper_to_edge_clearance_um=500",
+        "--no-neckdown-classes=DIFF_PAIR_004,DIFF_PAIR_007",
+        "--tune=<case>/dense_escape_candidate/micro_escape/pair_tuning.txt"
+      ],
+      "measured_phases": [
+        {
+          "seconds": 77.73,
+          "score": 980.39,
+          "unrouted": 2,
+          "spacing": 0
+        },
+        {
+          "seconds": 38.46,
+          "score": 970.59,
+          "unrouted": 3,
+          "spacing": 0
+        },
+        {
+          "seconds": 38.44,
+          "score": 970.59,
+          "unrouted": 3,
+          "spacing": 0
+        }
+      ]
+    }
+  },
+  "finding": "Identical micro-escape commands and inputs yielded different results at the shared 120 s deadline. The two shuffled starts had less time after the slower first start. This does not establish a causal effect of the separate primary budget."
+}
