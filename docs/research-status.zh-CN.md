@@ -63,6 +63,8 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 
 Case 5 的后续修复可从已布通且保留差分几何的候选出发，保持网络换层关系，尝试小范围移动必要过孔并补接同层线段。用反焊盘并集面积筛选候选，再从保存板复测最小线宽、间距、连通、各层参考铜面积及连通性。已保存板的 In1 地铜仍差 1.067780 mm²。复用现有插件焊盘的实验在 In1 回收 0.429748 mm²，同时在底层损失 4.120945 mm²。逐层面积已能独立测量，参考铜连通性还需单独验收。[已布通候选对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/corrected-vs-active.json) · [插件焊盘换层对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/reference-pour-comparison.json)
 
+局部移孔筛选保留了 39 个网络的既有铜。18 枚可编辑过孔中，只有一枚满足保守的双分支移动条件。对同一块源板做单网 LVS，确认移除该孔会断开连接。在 0.60 mm 范围内找到 173 个预计可增加 In1 地铜的点，全部与受保护铜发生净距冲突。下一项可检验的假设是允许重接同网多分支，同时保持受保护铜和电气连通关系。[移孔筛选与重放命令](../artifacts/optimization/diagnostics/20261202-case5-via-antipad/README.md)
+
 ```bash
 source scripts/env.sh
 python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
