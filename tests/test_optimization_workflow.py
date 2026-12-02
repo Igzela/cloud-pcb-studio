@@ -415,6 +415,62 @@ def test_failing_tests_prevent_solver_start_and_baseline_promotion(tmp_path,monk
     manifest=json.loads(manifests[0].read_text());assert manifest['status']=='invalidated' and not manifest['decision']['eligible_for_baseline']
 
 
+@pytest.mark.parametrize('variant', ['stable', 'dense-escape-repair', 'local-output-preroute', 'primary-route-budget'])
+def test_route_budget_variant_records_and_forwards_solver_flags(tmp_path, monkeypatch, variant):
+    from cloud_pcb.layout_route import freerouting_runtime
+
+    monkeypatch.setattr(workflow, 'ROOT', tmp_path)
+    monkeypatch.setattr(workflow, 'STATE', tmp_path / 'state.json')
+    monkeypatch.setenv('PCB_STUDIO_ROOT', str(tmp_path))
+    spec = tmp_path / 'input.json'
+    spec.write_text('{}')
+    baseline_manifest = tmp_path / 'base.json'
+    baseline_manifest.write_text(json.dumps({'status': 'frozen', 'cases': []}))
+    pointer = {'manifest': baseline_manifest.name, 'sha256': digest(baseline_manifest)}
+    suite = tmp_path / 'suite.json'
+    suite.write_text(json.dumps({'schema_version': 1, 'baseline': pointer, 'cases': [
+        {'id': 'board', 'split': 'regression', 'spec': spec.name, 'spec_sha256': digest(spec)},
+    ]}))
+    code = {spec.name: digest(spec)}
+    provenance = {'version': 'test JVM'}
+    monkeypatch.setattr(workflow, 'source_snapshot', lambda _: code)
+    monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: ({'board': measurement()}, {}, {}))
+    monkeypatch.setattr(freerouting_runtime, 'resolve_freerouting_jvm', lambda _: SimpleNamespace(provenance=provenance))
+    monkeypatch.setattr(workflow.sys, 'argv', [
+        'optimize_pcb', '--suite', str(suite), 'run', '--label', 'verify-budget', '--variant', variant,
+        '--hypothesis', 'root optimizer timeout',
+    ])
+
+    commands = []
+
+    def run_child(command, log, timeout):
+        commands.append((command, timeout))
+        log.write_text('1 passed in 0.01s' if command[2] == 'pytest' else 'test stops before routing')
+        return 0 if command[2] == 'pytest' else 1
+
+    monkeypatch.setattr(workflow, 'sourced_process', run_child)
+    assert workflow.main() == 1
+    assert len(commands) == 2
+    solver, case_timeout = commands[1]
+    assert solver[:3] == ['python', '-m', 'cloud_pcb.general_solver.run_blind']
+    dense = variant != 'stable'
+    for flag in ('--freerouting-jvm', '--direct-repair', '--placement-recovery', '--dense-escape-repair'):
+        assert (flag in solver) == dense
+    assert ('--extended-primary-optimizer-budget' in solver) == (variant == 'primary-route-budget')
+    assert ('--local-output-preroute' in solver) == (variant == 'local-output-preroute')
+    assert case_timeout == 900
+
+    round_root = tmp_path / 'artifacts/optimization/runs'
+    manifest_path, = round_root.glob('*/manifest.json')
+    manifest = json.loads(manifest_path.read_text())
+    experiment = dict(code=code, variant=variant, case_timeout_s=900, inputs={'board': digest(spec)})
+    if dense:
+        experiment['freerouting_runtime'] = provenance
+    assert manifest['variant'] == variant
+    assert manifest['experiment_key'] == workflow.digest_bytes(experiment)
+    assert manifest['status'] == 'incomplete'
+
+
 @pytest.mark.parametrize(('mutation', 'error'), [
     ('before_solver', 'copied blind input hash changed'),
     ('after_solver', 'copied blind input hash changed'),
