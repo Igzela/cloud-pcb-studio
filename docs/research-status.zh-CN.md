@@ -10,7 +10,7 @@ Case 5 的微逃逸输入和参数在三个归档中相同。首轮用时由集�
 
 固定微逃逸输入的六次试跑复现了这组差异。默认 CPU 亲和性下，两档时限得到相同的一处未布通 SES。固定在 CPU 0 后，120 秒墙钟模式复现两处未布通的 SES，145 秒墙钟和计数模式均复现一处未布通的 SES。阶段总时限在计数模式中仍开启。整板候选使用 145 秒微逃逸预算时继续保留 160 秒子进程和 900 秒整板上限，独立复查差分、覆铜和制造门禁。[六次原始路由对照](../artifacts/optimization/diagnostics/20261202-case5-micro-timing-matrix/README.md)
 
-统一候选变体 `primary-and-micro-route-budget` 已通过 16 项聚焦测试。它继承首次 FastRoute 预算，将实际微逃逸尝试延长至 145 秒。原试跑在正式登记前中断。只读复查确认保存板的一处开路、九组可测差分、四层参考铜与既有对照一致，铜盘通过。九组差分的长度差仍超限。原始文件及诊断保留，当前按相同实验键重新运行完整 Case 5 工作流。[中断实物对照](../artifacts/optimization/diagnostics/20261202-interrupted-micro-budget-audit/README.md) · [重跑清单](../artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/manifest.json)
+统一候选变体 `primary-and-micro-route-budget` 的正式 Case 5 整板试跑已完成，434 项测试通过。实际微逃逸命令使用 145 秒，全流程用时 743.131 秒。独立 LVS 保留活动基线的一处开路，铜盘通过并匹配 548 项，四层参考铜面积与基线一致。九组差分仍超限且都有可复核的端到端路径。板级比较没有退步或证据缺口，89 个逐板文件和轮次证据通过哈希核验。同一配置已启动七板回归。[中断实物对照](../artifacts/optimization/diagnostics/20261202-interrupted-micro-budget-audit/README.md) · [单板报告](../artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/review.md) · [七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
 
 求解退出后的原始产物也可单独登记检查点。恢复时从已核验的哈希清单复制原始产物，随后重新执行独立审计。75 项工作流测试覆盖审计中断、超时、文件变化及连续中断。此改动仍在独立草稿。[求解检查点 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
 

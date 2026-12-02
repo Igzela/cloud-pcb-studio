@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "running",
+  "status": "complete",
   "started_at": "2026-12-02T16:58:36.601407+00:00",
   "hypothesis": "Repeat the interrupted board-level screening under the same frozen source, test inputs, and routing configuration. Test whether the 145 second micro-escape deadline preserves LVS, differential paths, reference copper and CAM.",
   "variant": "primary-and-micro-route-budget",
@@ -131,7 +131,107 @@
     "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
     "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
   },
-  "cases": [],
+  "cases": [
+    {
+      "id": "case5",
+      "outdir": "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5",
+      "spec_sha256": "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41",
+      "status": "complete",
+      "browser_passed": true,
+      "runtime_s": 743.131,
+      "artifacts": {
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/assembly.html": "6484f0010815158e7675457eb66d275b23b61f6928d16c27167a8409595ea6b8",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/assembly_black.png": "45b592455bdf810823b9f6035ae9c2f95557fbfbe8f008b132e0806b0179d289",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/assembly_browser_report.json": "2f64d3b8c06b4bc75053520dba88fc58a2efba92100d6441a4342ba39d2cb36a",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/assembly_oblique.png": "eb14cb88ad2cff6dd3bb30fbdb9f207fbf4ed333188a917aa20d7760c672c4d3",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/assembly_scene.json": "d5ab2428a63fe5340ed55559296634ff3787a97ba4587cc50728c043ac185313",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/assembly_side.png": "cb511f32d74964a08fb6e44dbb0c41e393f51454157376301dca56d9e704d005",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/assembly_top.png": "7ef62206c3faea3cf40ec70644a886ae86b260adff9dad6d93a3455939f8b2df",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/blind_run_report.json": "f408fbaea0bb4e3d49576d137b5d92c14c53fa68f9f6b6772529f1643cbbfea8",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/board_fastroute.ses": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/board_fastroute_coupled.ses": "b75c9af11a1b79c162791acf5eb2a12c87a81a76b142f91620161855fdc1cfc2",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/board_fastroute_individual.ses": "cda727cc3865656deba9e1735ca09e60d929b567a37779ac1d508a904ba49bbd",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/board_freerouting.dsn": "f7e72a599badbceffbd04cff1d4b88e42915eb67405d26f87fb46353bd1f7a72",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/board_freerouting.ses": "437f5a053d9d669ecb849e27f7ffa0b4783cf82c721b188691ca9c2a5c841174",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/board_unrouted.kicad_pcb": "b46e7539a0fd382a8d598165af7e7738ffc7578fe8ad35d65738d11bfbecc812",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/browser.log": "de2bf3df10db3bda00e17fc0f7d6cc5ec762d0212b59026f6539c2a8475210ce",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape.json": "2fad4daf2227183014e308e74f59665f49f9feb5d0e7ca450fad4fd277412167",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/board.dsn": "c065fe8b91a75a94ee3c79c5fa46fb15cc764705d4196036fd7437890c9590a9",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/board_fastroute.ses": "bdd9d784676c85217e302d87e46a59487aeaa13063a7795f02bc1dd379f9c322",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/board_fastroute_coupled.ses": "aa06b6e63da3619e320cb8e2045615fe93648e1f65d9c1daca0341857031fc58",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/board_fastroute_individual.ses": "bdd9d784676c85217e302d87e46a59487aeaa13063a7795f02bc1dd379f9c322",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/board_unrouted.kicad_pcb": "61cd6a77be071ed562f382753b2c76c7cf96147a891140492f846f826716c0b3",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/fastroute_coupled_report.json": "c63807450175a66c3fec0a401ddcaf39b6703c98212ad75266f5efac97e4e898",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/fastroute_individual.log": "4c3c6d9a898a22ea5b34dfd36ff9236e6c1cdc68af3db8ac8eeacb4c0cbcc382",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/fastroute_individual_report.json": "eaf2d3d5d0e5cd9ec123f0ba916e55d50082b12bd34218c2d6e83de901cc1b1e",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/fastroute_primary.log": "83b337dae754afcd3cc89d5810fa6d28c90cc8d965468345025f8c6a099f4a01",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/fastroute_report.json": "eaf2d3d5d0e5cd9ec123f0ba916e55d50082b12bd34218c2d6e83de901cc1b1e",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/B_Cu.gbr": "2d863509f98ef6c4cd5de54cccf567dca8aca43ffd079114e17ab796e19dd825",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/B_Mask.gbr": "e5aebe6bbce35af18856713c24f63f678f10ef9487a83d437362664c94401d15",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/F_Cu.gbr": "475c158a594f74de85a1912da06f22764af29ccfe8446eefb2e1d098eee50f86",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/F_Mask.gbr": "ee24cda292d8f18f256b9b8479ab87e00f6d78b52db42c46cf0759b4784bf73a",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/In1_Cu.gbr": "ebf664be7f0e7852cbbf0b57a1fad77ca97e6b7861d4150301588c89e15c00a3",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/In2_Cu.gbr": "885cb0e49c924a678da52eff26dacaa427c8b6ea1982656b4a7db5982b065266",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/gerbers/PTH.drl": "46ee6ae3b3c3b2f921f054b3fadb104b6fa9ccbcb0488e92c1cb1361a556d18d",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/board_fastroute.ses": "e49830b1c1ec4b553726ef839008ee21756338ae1ad772b9b77fa1fe95e28793",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/board_unrouted.kicad_pcb": "b46e7539a0fd382a8d598165af7e7738ffc7578fe8ad35d65738d11bfbecc812",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/fastroute_primary.log": "b4312a2f74fa3323d27bc197c493d61b27767681caab7240cffeffe607c57e20",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/fastroute_report.json": "7dedffb5611289018dc8d5b876d86608b12b47e89c8e02425494a32cbc892944",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/B_Cu.gbr": "2d6f0c68171e2a605a0c925ab955587748ba0be7cee1630dfdeedeafe5d07930",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/B_Mask.gbr": "e5aebe6bbce35af18856713c24f63f678f10ef9487a83d437362664c94401d15",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/F_Cu.gbr": "eafbfaf209b7ac763d84002c63c305d8f320d6a10e489c96a52a5a5cb6bcce23",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/F_Mask.gbr": "ee24cda292d8f18f256b9b8479ab87e00f6d78b52db42c46cf0759b4784bf73a",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/In1_Cu.gbr": "048675d4b830f29725c41646d6f3b13c66f520c3e24a293efcc2a5cf6cac3221",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/In2_Cu.gbr": "ca8c69df62c0dfd37f2067d8b787d98221d7cd67665297320c2cfb9c3252b963",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/gerbers/PTH.drl": "27d89beeb2ab78b8e25aded55c56d8ac7cebb2af07bd2bccbb794e86a245edc8",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/micro_escape/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/dense_escape_candidate/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/diff_pairs.txt": "d682d966894f5d261cbba48a3a21051c3c2c48d3a57171e7556f05b1c5c6874b",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/direct_repair.json": "2b7b398af96524594152145b76ef3b48a56faf0dd32a36726760a89beb745390",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/effective_spec.json": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/fastroute_coupled_report.json": "a50ff4159448cb0838c26da83975ba52058ed0d96061b9e13cd8e0354a144455",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/fastroute_individual.log": "affe6713be8c80b3e4c8ccdec66685786b97cd0273e299b781a54dc866b038cc",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/fastroute_individual_report.json": "1a8d32e774dab010eaae00432f39b440c8e9617b02e65cb86701a094b3d6a48e",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/fastroute_primary.log": "fe28b591d70ef7f4c8d2d0519af209f565ea3ec48530e5512de3b9e178707e5f",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/fastroute_report.json": "7dedffb5611289018dc8d5b876d86608b12b47e89c8e02425494a32cbc892944",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/freerouting.log": "5a86cefc9879305cb110967a28a4fd2d4cb6faa614bebdc3e457d3b28cb0e322",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/freerouting_comparison.json": "a2f1b6e5fa4690e4a465a39ee9b0dd9d54a8f627953c325cfc86e27dc548e791",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/B_Cu.gbr": "2d6f0c68171e2a605a0c925ab955587748ba0be7cee1630dfdeedeafe5d07930",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/B_Mask.gbr": "e5aebe6bbce35af18856713c24f63f678f10ef9487a83d437362664c94401d15",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/F_Cu.gbr": "eafbfaf209b7ac763d84002c63c305d8f320d6a10e489c96a52a5a5cb6bcce23",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/F_Mask.gbr": "ee24cda292d8f18f256b9b8479ab87e00f6d78b52db42c46cf0759b4784bf73a",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/In1_Cu.gbr": "048675d4b830f29725c41646d6f3b13c66f520c3e24a293efcc2a5cf6cac3221",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/In2_Cu.gbr": "ca8c69df62c0dfd37f2067d8b787d98221d7cd67665297320c2cfb9c3252b963",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/gerbers/PTH.drl": "27d89beeb2ab78b8e25aded55c56d8ac7cebb2af07bd2bccbb794e86a245edc8",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/metrics.json": "308787c4e486aaf54ea0765ad684625f327b591cd6f302f1b318f2567a4bd7b6",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/reference_pour_comparison.json": "7ad698b9511781effc36032b7f7a4837acb17d95d0a721d252d15c0b2b274984",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/routed.kicad_pcb": "f39191ba675ef9e6f60b96037ed258d19d7b05949281e71d055d3bf98984e9de",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/router_processes.json": "1386afca0a069d75d593e125e9b1357b05487fea5b6a27440bbc26fc7ea6eb22",
+        "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/case5/solver.log": "3716c593f6aa49817a685f8dee4749b50d80ce498acd2917803c1e89f86ebf8b"
+      }
+    }
+  ],
   "case_timeout_s": 900,
   "selected_inputs": {
     "case5": "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41"
@@ -165,5 +265,70 @@
       "lib/libjli.so": "cb175105fb31ca6f9a5e5f338ca297d36b63fd2982e504d67596f0156d877dca",
       "conf/security/java.security": "d8583f3389218221f85f4ef2fd440ccb17aa44f0b3f189d08bbba8bf31983cfd"
     }
+  },
+  "tests": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "================ 434 passed, 5165 warnings in 91.30s (0:01:31) =================",
+    "sha256": "80d2c7812643452f46990f79650529ad121397123d1bbb0c56dfc1fa256c5a3e"
+  },
+  "inputs": {
+    "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/inputs/case5.json": "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41"
+  },
+  "finished_at": "2026-12-02T17:15:23.708311+00:00",
+  "runtime_s": 835.223,
+  "decision": {
+    "eligible_for_baseline": false,
+    "hard_gates_passed": false,
+    "engineering_pass": null,
+    "engineering_acceptance": "not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence",
+    "regressions": [],
+    "improvements": [
+      {
+        "case": "case5",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      }
+    ],
+    "invalid": [
+      {
+        "case": "case1",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case2",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case3",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case4",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case10",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case11",
+        "reason": "case not evaluated"
+      },
+      {
+        "reason": "dataset coverage mismatch"
+      }
+    ],
+    "full_suite": false,
+    "tests_passed": true,
+    "policy": "per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length never rewarded; improvement is not engineering acceptance"
+  },
+  "evidence": {
+    "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/result.json": "bf194cdd325d7a67301163be544cdab8bcbb38ff0bc0b05f99fd233d01489410",
+    "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/review.md": "ebdea93e2bad4a01f8c30e71368f4ab13f7bb9f9eef555108c6b451a61527465",
+    "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/review.html": "ebb315944d41590f78f717328848def68e95b8e3380360d82160fd9a40703892",
+    "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/pytest.log": "80d2c7812643452f46990f79650529ad121397123d1bbb0c56dfc1fa256c5a3e",
+    "artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/source.tar.gz": "1e4cec5e2e36c7fe409baa44b39ae18b587479ca44b3dfae0cfdef494ad2aa3f"
   }
 }
