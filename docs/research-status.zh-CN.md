@@ -4,11 +4,11 @@
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
 
-12 月 2 日两次恢复均从 Case 1–4 的检查点复用 192 个文件。第二次中断时 Case 5 已写入板和铜图，尚缺独立复查和清单记录。当前完成轮次保持原工具链、源码和输入，420 项测试通过，用时 105.58 秒，前四板均完成复审。Case 5 重新求解用时 722.095 秒，四层各匹配 137 个铜盘，活动基线已知的一处独立 LVS 开路仍可复现。Case 10 重新求解用时 710.386 秒，四层各匹配 175 个铜盘，独立 LVS 零开路。两板均无证据错误。六板共 376 个产物已登清单，Case 11 正在求解。[当前清单](../artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/manifest.json) · [上次续跑清单](../artifacts/optimization/runs/20261201T192153742310Z-integrated-cam-lands-resumed/manifest.json)
+12 月 2 日完成了 Case 1–5、10 和 11 的全量回归。两次中断后按原工具链、源码和输入复用前四板的 192 个文件并独立复审，重新求解后续三板。420 项测试全部通过，用时 105.58 秒。七板铜盘门禁全部通过，共匹配 5,632 项。归档中的 440 个逐板文件及完整轮次证据均核验哈希，另用 PR #24 的绑定逻辑核验了七组板文件与铜图哈希。[最终清单](../artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/manifest.json) · [哈希复核](../artifacts/optimization/diagnostics/20261202-completed-cam-round/integrity-receipt.json)
 
-四块已完成板都通过铜盘检查。Case 3 各铜层匹配 184 个，线长从 1123.486 降至 1115.612 mm。Case 4 各铜层匹配 435 个，线长从 3226.585 增至 3234.817 mm，触发逐板退步条件。全量比较仍在运行。
+正式比较发现八项改善，包括七板铜盘门禁和 Case 3 线长从 1123.486 降至 1115.612 mm。一项退步阻止晋升，Case 4 的线长从 3226.585 增至 3234.817 mm。六板独立 LVS 零开路，Case 5 保留已知的一处开路。整板硬门禁和工程验收状态详见轮次报告。[最终判定](../artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/review.md)
 
-候选检查点现在可将独立审计读到的板和四张铜图绑定到归档清单。80 项聚焦测试通过。真实 Case 1 制造包原样通过，审计后替换或移除内层铜图均被拒绝。改动在单独草稿提交，当前七板续跑继续使用原冻结源码。[清单哈希绑定 PR #24](https://github.com/Igzela/cloud-pcb-studio/pull/24)
+候选检查点现在可将独立审计读到的板和四张铜图绑定到归档清单。80 项聚焦测试通过。真实 Case 1 制造包原样通过，审计后替换或移除内层铜图均被拒绝。改动在单独草稿提交，已完成的七板轮次使用原冻结源码，绑定逻辑用于独立的事后复核。[清单哈希绑定 PR #24](https://github.com/Igzela/cloud-pcb-studio/pull/24)
 
 `9875bf2` 将独立铜盘检查接入求解和优化。候选报告必须与重新读取的 KiCad 板和铜图一致，且每块候选板实际通过铜盘检查。历史制造包按原始文件重测。`6f55b48` 校正旧测试按地网名筛选铜盘的预期，继续验证地平面隔离，并检查两个回流域的镀通铜盘都出现在声明的内层。修正后 96 项聚焦测试通过。[综合草稿 PR #23](https://github.com/Igzela/cloud-pcb-studio/pull/23) · [首次全量测试中止记录](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/initial-round.json)
 
@@ -56,7 +56,7 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 ## 接续顺序
 
 1. 如需完成已经中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上启动下面的命令。最新检查点清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`。收尾时已用实际续跑入口校验，五个检查点的 280 个文件可复用。新轮次还会重新验证浏览器和板级指标，并保留已知退步。
-2. 核对制板铜盘门禁全量轮次的逐板证据、路由退步和基线判定。需要从中断续跑时使用本页最新轮次及对应的源码版本。
+2. 制板铜盘门禁的七板全量轮次已结案，后续校验使用本页最终清单和复核记录。
 3. 继续 Case 5 的独立开路和回流问题。Case 4 已做固定 DSN 对照，FastRoute 总预算 130 秒、优化预算 85 秒、进程上限 150 秒。优化器同样从 710.56 起步，约 103 秒后达到 748.8138，原始 SES 与活动基线逐字节一致。统一变体 `primary-route-budget` 已实现，91 项求解器和优化工作流测试通过。全量板级复核仍待单独运行。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
 4. 复核旧版 Board 1 两个连接器的确切料号和装配包络。生产覆铜只在真实孤岛仍可检出、保存铜面和孔洞独立复查通过后再采用单轮廓编码。所有新泛化结论仍需单独的密封批次实验。
 5. 评估铜图复查耗时。Case 1 的 `cProfile` 样本中，36.67 秒有 34.97 秒用在严格 PyGerber 解析，几何匹配累计只占 0.063 秒。独立进程开启 128 项解析缓存后，同一包的测量报告逐字段相等，单次耗时从 29.17 秒降到 20.34 秒。两次均在回归并行运行时测得，需用交替重复测量及缺盘、坏语法对照确认，当前选项仍是实验设置。
