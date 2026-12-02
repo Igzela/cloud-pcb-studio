@@ -1,0 +1,61 @@
+{
+  "pinned_router": "19c3b75322da6a0dc2f87a616fc0afe34a98f07e",
+  "samples": [
+    {
+      "run": "20261122T134458373666Z-exact-geometry-and-micro-escape",
+      "router_log_sha256": "fae558a0e0eef9c02667ea1c8bd8f73983a641430ccc51aa474b26b449e24c0a",
+      "ses_sha256": "358ca14c88a859c86bf2ae9fdc67602401e3917868ce14bc9a6da47a93404e16",
+      "log": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case3/dense_escape_candidate/fastroute_individual.log",
+      "excerpts": [
+        "71:   54.835 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 431.88, incomplete connections: 0, clearance violations: 0.",
+        "73:   85.222 INFO  Optimizer pass #1: 92 of 217 candidates after 30 s (33 improving so far).",
+        "74:  110.567 WARN  --max-time (110 s) reached: finishing with the best result so far",
+        "75:  110.570 INFO  Optimizer pass #1: stopped early, applying the best candidate found so far.",
+        "78:  110.870 INFO  Optimizer pass #1: optimizer score 431.88 -> 433.33 (IMPROVED, 0.3356%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.",
+        "80:  110.870 INFO  Optimization stage interrupted: Baseline router score: 1000.00, baseline optimizer score: 431.88, final router score: 1000.00, final optimizer score: 433.33, completed in 56.04 seconds."
+      ]
+    },
+    {
+      "run": "20261202T015124954249Z-integrated-cam-lands-completion",
+      "router_log_sha256": "21647f2aa8f0e1ac36a4cf97b9092733b238f86f94b7e08c78f83df347439e66",
+      "ses_sha256": "5ed449ba2732b310308dabd01739e1227577063ae405237884cc943afbe927bd",
+      "log": "artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/dense_escape_candidate/fastroute_individual.log",
+      "excerpts": [
+        "71:   80.919 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 431.88, incomplete connections: 0, clearance violations: 0.",
+        "73:  111.594 WARN  --max-time (110 s) reached: finishing with the best result so far",
+        "74:  111.597 INFO  Optimizer pass #1: 74 of 217 candidates after 31 s (27 improving so far).",
+        "75:  111.598 INFO  Optimizer pass #1: stopped early, applying the best candidate found so far.",
+        "78:  111.898 INFO  Optimizer pass #1: optimizer score 431.88 -> 435.51 (IMPROVED, 0.8389%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.",
+        "80:  111.898 INFO  Optimization stage interrupted: Baseline router score: 1000.00, baseline optimizer score: 431.88, final router score: 1000.00, final optimizer score: 435.51, completed in 30.98 seconds."
+      ]
+    },
+    {
+      "run": "20261202T120947127072Z-primary-route-budget-resumed",
+      "router_log_sha256": "77146bea881b59d2334d10c59a9ad8fce52c10d2ffa760be6a8566dcbe8e4c57",
+      "ses_sha256": "358ca14c88a859c86bf2ae9fdc67602401e3917868ce14bc9a6da47a93404e16",
+      "log": "artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case3/dense_escape_candidate/fastroute_individual.log",
+      "excerpts": [
+        "71:   57.935 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 431.88, incomplete connections: 0, clearance violations: 0.",
+        "73:   88.161 INFO  Optimizer pass #1: 92 of 217 candidates after 30 s (33 improving so far).",
+        "74:  110.623 WARN  --max-time (110 s) reached: finishing with the best result so far",
+        "75:  110.648 INFO  Optimizer pass #1: stopped early, applying the best candidate found so far.",
+        "78:  110.948 INFO  Optimizer pass #1: optimizer score 431.88 -> 433.33 (IMPROVED, 0.3356%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.",
+        "80:  110.948 INFO  Optimization stage interrupted: Baseline router score: 1000.00, baseline optimizer score: 431.88, final router score: 1000.00, final optimizer score: 433.33, completed in 53.01 seconds."
+      ]
+    },
+    {
+      "run": "20261202T171538050000Z-primary-micro-budget-full",
+      "router_log_sha256": "04b974df1de4eb8d24af76f03bdcbf76e0193771e4f3cb78ec4780f6ba2f8176",
+      "ses_sha256": "9c5c1c6cf83e7184b372520c7acc8543cb1975247935cdfb630db89b6c31d08d",
+      "log": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/dense_escape_candidate/fastroute_individual.log",
+      "excerpts": [
+        "71:   52.515 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 431.88, incomplete connections: 0, clearance violations: 0.",
+        "73:   82.532 INFO  Optimizer pass #1: 101 of 217 candidates after 30 s (40 improving so far).",
+        "74:  110.539 WARN  --max-time (110 s) reached: finishing with the best result so far",
+        "75:  110.542 INFO  Optimizer pass #1: stopped early, applying the best candidate found so far.",
+        "78:  110.806 INFO  Optimizer pass #1: optimizer score 431.88 -> 437.68 (IMPROVED, 1.3423%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.",
+        "80:  110.807 INFO  Optimization stage interrupted: Baseline router score: 1000.00, baseline optimizer score: 431.88, final router score: 1000.00, final optimizer score: 437.68, completed in 58.29 seconds."
+      ]
+    }
+  ]
+}

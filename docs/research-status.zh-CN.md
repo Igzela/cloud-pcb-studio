@@ -12,9 +12,11 @@ Case 5 的微逃逸输入和参数在三个归档中相同。首轮用时由集�
 
 统一候选变体 `primary-and-micro-route-budget` 的正式 Case 5 整板试跑已完成，434 项测试通过。实际微逃逸命令使用 145 秒，全流程用时 743.131 秒。独立 LVS 保留活动基线的一处开路，铜盘通过并匹配 548 项，四层参考铜面积与基线一致。九组差分仍超限且都有可复核的端到端路径。板级比较没有退步或证据缺口，89 个逐板文件和轮次证据通过哈希核验。[中断实物对照](../artifacts/optimization/diagnostics/20261202-interrupted-micro-budget-audit/README.md) · [单板报告](../artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/review.md)
 
-同一配置的七板回归再次通过 434 项测试，用时 91.92 秒。Case 1 和 2 铜盘通过，已比较数值与活动基线一致。Case 3 铜盘匹配 728 项，独立 LVS 零开路，线长从 1123.486 增至 1131.289 mm。Case 4 铜盘匹配 1,696 项，独立 LVS 零开路，线长复现 3226.585 mm，四层参考铜面积与活动基线逐层一致。Case 5 用时 755.538 秒，复现单板试跑的微逃逸 SES、差分测量和全部已比较数值，保留活动基线的一处开路，四层参考铜面积一致，铜盘匹配 548 项。五板共 281 个文件已通过检查点哈希复核，Case 10 正在求解。[七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
+同一配置的七板回归再次通过 434 项测试，用时 91.92 秒。Case 1 和 2 铜盘通过，已比较数值与活动基线一致。Case 3 铜盘匹配 728 项，独立 LVS 零开路，线长从 1123.486 增至 1131.289 mm。Case 4 铜盘匹配 1,696 项，独立 LVS 零开路，线长复现 3226.585 mm，四层参考铜面积与活动基线逐层一致。Case 5 用时 755.538 秒，复现单板试跑的微逃逸 SES、差分测量和全部已比较数值，保留活动基线的一处开路，四层参考铜面积一致，铜盘匹配 548 项。Case 10 铜盘匹配 700 项，独立 LVS 零开路，线长从 1618.220 增至 1618.302 mm，In2 参考铜面积减少 1.459022 mm²。六板共 376 个文件已通过检查点哈希复核，最后一板 Case 11 正在求解。[七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
 
-Case 3 的四份归档使用同一输入、同一参数和 110 秒引擎时限的密集区独立候选，产生三个不同的 SES，原生路由器和保存板上的线长一致。四轮所选模式与优化起始分相同，均因总时限在第一遍优化时提前停止。当前微逃逸预算未用于该调用。FastRoute v0.1.14 的计数模式只改变板内布线计时，仍允许墙钟时限中断优化。固定候选数之后，补充的贪心优化也有墙钟预算。后续先用限时原始布线与跳过优化的对照定位变化，再验证固定候选数能否稳定输出。[四份固定输入对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json) · [FastRoute v0.1.14 固定源码](https://github.com/parisxmas/fastroute/blob/19c3b75322da6a0dc2f87a616fc0afe34a98f07e/crates/fr-engine/src/pipeline/optimizer.rs)
+Case 3 的四份归档使用同一输入、同一参数和 110 秒引擎时限的密集区独立候选，产生三个不同的 SES，原生路由器和保存板上的线长一致。四轮所选模式与优化起始分相同，均因总时限在第一遍优化时提前停止。当前微逃逸预算未用于该调用。FastRoute v0.1.14 的计数模式只改变板内布线计时，仍允许墙钟时限中断优化。固定候选数之后，补充的贪心优化也有墙钟预算。后续先用限时原始布线与跳过优化的对照定位变化，再验证固定候选数能否稳定输出。[四份固定输入对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json) · [优化阶段日志](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/optimizer-stage.json) · [FastRoute v0.1.14 固定源码](https://github.com/parisxmas/fastroute/blob/19c3b75322da6a0dc2f87a616fc0afe34a98f07e/crates/fr-engine/src/pipeline/optimizer.rs)
+
+Case 10 的四份归档使用相同的密集区 DSN、调长输入和求解参数。四轮第一遍优化结束时均为 622.87，均在第二遍触及优化阶段时限，当前轮次最终优化分为 626.52，前三轮为 622.87。当前原始 SES 已不同，保存板线长则略有增加。原生优化分仍需与保存板指标分别比较。[Case 10 固定输入与阶段日志](../artifacts/optimization/diagnostics/20261202-case10-dense-route-variance/comparison.json)
 
 并行修复了独立复查抛出异常后无法复用已核验求解产物的流程缺口。保留失败报告、完整归档和复查前的原始摘要，恢复前核验三者并重新审计。82 项工作流测试通过，另一次独立运行通过 11 项聚焦测试。Case 5 闭合样板的逐层铜图归因也已归档，In2 净损失 17.361658 mm²。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27) · [Case 5 铜图归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
 
@@ -78,7 +80,7 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 ## 接续顺序
 
 1. 完成 PR #28 七板回归，归档最终判定、逐板实测、浏览器及制板证据。若中断，按下文命令和原冻结工具链复用已经完成的检查点。[七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
-2. 用 Case 3 的冻结 DSN 比较不优化输出和固定候选数输出，分别记录默认 CPU 亲和性和单核约束下的原始哈希、时限是否生效及保存板线长。保留独立 LVS 和参考铜对照，确认明确收益后再设计统一候选变体。[密集区路由对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json)
+2. 用 Case 3 的冻结 DSN 比较不优化输出和固定候选数输出，分别记录默认 CPU 亲和性和单核约束下的原始哈希、时限是否生效及保存板线长。再用 Case 10 复核第二遍优化中断的边界，保留独立 LVS 和参考铜对照。确认收益后再设计统一候选变体。[密集区路由对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json)
 3. 从 Case 5 冻结的闭合样板出发，锁定闭合目标和受保护走线，优先比较相邻支路及过孔对 In2 与其他三层的净占用。复测独立 LVS、网类线宽、铜距、参考铜有效连通和铜图。[四层地铜归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
 4. 用真实 Case 1 执行求解结束后的中断演练。确认恢复过程复用已核验求解文件、重新执行浏览器与板级检查，并保留旧归档。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
 5. 继续评估独立铜图复查耗时和旧版 Board 1 的两处连接器包络。生产覆铜仍需分别验证铜面、孔洞及真实孤岛。新的泛化结论仍需单独的密封实验。[铜图解析复用 PR #26](https://github.com/Igzela/cloud-pcb-studio/pull/26)
