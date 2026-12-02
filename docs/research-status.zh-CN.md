@@ -55,15 +55,17 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 
 ## 接续顺序
 
-1. 使用 `primary-route-budget` 复核 Case 4 的板级线长和七板非退步条件。固定 DSN 对照中，FastRoute 总预算 130 秒、优化预算 85 秒、进程上限 150 秒。优化器从 710.56 起步，约 103 秒后达到 748.8138，原始 SES 与活动基线逐字节一致。统一变体已通过 91 项求解器和优化工作流测试。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
+1. `primary-route-budget` 已通过 Case 4 整板试跑，实测线长 3226.585 mm，消除上轮 8.232 mm 的增加。全量七板回归在运行。固定 DSN 对照的 130 秒总预算、85 秒优化预算仍受 150 秒进程上限约束。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体与板级结果 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
 2. 继续 Case 5 的独立开路和回流问题，使用下文的已布通候选和逐层覆铜对照。
 3. 如需完成中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上使用下方命令。源清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`，已有五个检查点的 280 个文件可复用，续跑会重新执行浏览器和板级检查。
 4. 复核旧版 Board 1 两个连接器的确切料号和装配包络。生产覆铜只在真实孤岛仍可检出、保存铜面和孔洞独立复查通过后再采用单轮廓编码。所有新泛化结论仍需单独的密封批次实验。
-5. 评估铜图复查耗时。Case 1 的 `cProfile` 样本中，36.67 秒有 34.97 秒用在严格 PyGerber 解析，几何匹配累计只占 0.063 秒。独立进程开启 128 项解析缓存后，同一包的测量报告逐字段相等，单次耗时从 29.17 秒降到 20.34 秒。两次均在回归并行运行时测得，需用交替重复测量及缺盘、坏语法对照确认，当前选项仍是实验设置。
+5. 核对铜图解析复用的全量收益。首个 `cProfile` 样本中，Case 1 的 36.67 秒有 34.97 秒用在严格 PyGerber 解析。新实现只在同次求解内复用内容完全相同且已严格校验的铜图，独立检查和优化轮次仍重新读取。39 项聚焦测试通过。真实 Case 1 制造包的第二次复查从 22.21 CPU 秒降到 1.10 秒，报告逐字段一致。该数据覆盖一个制造包。[严格解析复用 PR #26](https://github.com/Igzela/cloud-pcb-studio/pull/26)
 
 Case 5 的后续修复可从已布通且保留差分几何的候选出发，保持网络换层关系，尝试小范围移动必要过孔并补接同层线段。用反焊盘并集面积筛选候选，再从保存板复测最小线宽、间距、连通、各层参考铜面积及连通性。已保存板的 In1 地铜仍差 1.067780 mm²。复用现有插件焊盘的实验在 In1 回收 0.429748 mm²，同时在底层损失 4.120945 mm²。逐层面积已能独立测量，参考铜连通性还需单独验收。[已布通候选对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/corrected-vs-active.json) · [插件焊盘换层对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/reference-pour-comparison.json)
 
 局部移孔筛选保留了 39 个网络的既有铜。18 枚可编辑过孔中，只有一枚满足保守的双分支移动条件。对同一块源板做单网 LVS，确认移除该孔会断开连接。在 0.60 mm 范围内找到 173 个预计可增加 In1 地铜的点，全部与受保护铜发生净距冲突。下一项可检验的假设是允许重接同网多分支，同时保持受保护铜和电气连通关系。[移孔筛选与重放命令](../artifacts/optimization/diagnostics/20261202-case5-via-antipad/README.md)
+
+保留并重接同网多分支后，六枚过孔的最佳方案分别通过单网 LVS。五个相容移孔的组合板保存重读后，整板开短路均为零，39 个受保护网络与差分测量保留，最小线宽 0.100 mm，四层最小异网铜距 0.1266273 mm。实测 In1 回收 0.311646 mm²，距活动基线仍差 0.756134 mm²，顶层和 In2 地铜有所减少。下一项对照检验小组合能否在回收 In1 的同时保持其余层的地铜面积。[保存板、覆铜与独立审计](../artifacts/optimization/diagnostics/20261202-case5-multibranch-vias/README.md)
 
 ```bash
 source scripts/env.sh
