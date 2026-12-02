@@ -12,9 +12,11 @@ Case 5 的微逃逸输入和参数在三个归档中相同。首轮用时由集�
 
 统一候选变体 `primary-and-micro-route-budget` 的正式 Case 5 整板试跑已完成，434 项测试通过。实际微逃逸命令使用 145 秒，全流程用时 743.131 秒。独立 LVS 保留活动基线的一处开路，铜盘通过并匹配 548 项，四层参考铜面积与基线一致。九组差分仍超限且都有可复核的端到端路径。板级比较没有退步或证据缺口，89 个逐板文件和轮次证据通过哈希核验。[中断实物对照](../artifacts/optimization/diagnostics/20261202-interrupted-micro-budget-audit/README.md) · [单板报告](../artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/review.md)
 
-同一配置的七板回归再次通过 434 项测试，用时 91.92 秒。Case 1 和 2 铜盘通过，已比较数值与活动基线一致。Case 3 铜盘通过并匹配 728 项，独立 LVS 零开路，线长从 1123.486 增至 1131.289 mm。三板共 141 个文件已通过检查点哈希复核，Case 4 正在求解。[七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
+同一配置的七板回归再次通过 434 项测试，用时 91.92 秒。Case 1 和 2 铜盘通过，已比较数值与活动基线一致。Case 3 铜盘通过并匹配 728 项，独立 LVS 零开路，线长从 1123.486 增至 1131.289 mm。Case 4 铜盘匹配 1,696 项，独立 LVS 零开路，线长复现 3226.585 mm，四层参考铜面积与活动基线逐层一致。四板共 192 个文件已通过检查点哈希复核，Case 5 正在求解。[七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
 
-Case 3 的四份归档使用同一输入、同一参数和 110 秒整板时限的密集区独立候选，产生三个不同的 SES，原生路由器和保存板上的线长一致。四轮所选模式相同，当前微逃逸预算未用于该调用。下一轮先验证计数模式或显式优化预算能否在受控负载下稳定原始 SES，再进行新的板级试跑。[四份固定输入对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json)
+Case 3 的四份归档使用同一输入、同一参数和 110 秒引擎时限的密集区独立候选，产生三个不同的 SES，原生路由器和保存板上的线长一致。四轮所选模式与优化起始分相同，均因总时限在第一遍优化时提前停止。当前微逃逸预算未用于该调用。FastRoute v0.1.14 的计数模式只改变板内布线计时，仍允许墙钟时限中断优化。固定候选数之后，补充的贪心优化也有墙钟预算。后续先用限时原始布线与跳过优化的对照定位变化，再验证固定候选数能否稳定输出。[四份固定输入对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json) · [FastRoute v0.1.14 固定源码](https://github.com/parisxmas/fastroute/blob/19c3b75322da6a0dc2f87a616fc0afe34a98f07e/crates/fr-engine/src/pipeline/optimizer.rs)
+
+并行修复了独立复查抛出异常后无法复用已核验求解产物的流程缺口。保留失败报告、完整归档和复查前的原始摘要，恢复前核验三者并重新审计。82 项工作流测试通过，另一次独立运行通过 11 项聚焦测试。Case 5 闭合样板的逐层铜图归因也已归档，In2 净损失 17.361658 mm²。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27) · [Case 5 铜图归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
 
 求解退出后的原始产物也可单独登记检查点。恢复时从已核验的哈希清单复制原始产物，随后重新执行独立审计。75 项工作流测试覆盖审计中断、超时、文件变化及连续中断。此改动仍在独立草稿。[求解检查点 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
 
