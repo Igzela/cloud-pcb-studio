@@ -1,0 +1,1171 @@
+{
+  "source_board": {
+    "path": "/workspace/cloud-pcb-studio/artifacts/optimization/diagnostics/20261127-case5-track-width-and-fill/width-corrected/reconstructed-whole-case5.kicad_pcb",
+    "sha256": "af5ba6f5c6c5246667015c0650d6a981978805497155b7d2ecfd3f08ede29718"
+  },
+  "proposal_receipt": {
+    "path": "/workspace/pcb-cam-digest-binding/.run/case5-extra-contacts.nWxIXP/result.json",
+    "sha256": "6a74a7e05307807ed7a4cd9532b8b37d9454aa72950ede5131d3866234fc00c5"
+  },
+  "prior_exact_combination_dir": "/workspace/pcb-cam-digest-binding/.run/case5-combined-via.77c8wF",
+  "prior_hashes_verified": {
+    "replay.py": "0c0c19d4b30c60da38d38582c6ace66567bad23b6b9cedd62429e6441a93f06b",
+    "run.sh": "be20e8758bdd7f1dfba6e8a09e539349c84ea9a32549a4209f25be84f9b24802",
+    "selection.json": "a9986263fee784cc068b892972dee27c60bad16a821c5efe2e0c940eca9aa22e",
+    "combined-case5.kicad_pcb": "27b3fb0f444326c041024c6f5d5243b28c360148e17811caaf497730b9b3e2fc",
+    "independent-audit.json": "d7e3d4c23e4da03096f935355fc1f47959afda703546e76590ae5a04e6b9f7e5",
+    "repoured-source-control.kicad_pcb": "0f86f8ef159081074126886e594faa772656ead80c3feae89d56081b290bd62a",
+    "repour-control.json": "1149491ddeb2b4093d62cf83a48f6863f8d7b77fa081b29f2315cbed69537cdd",
+    "repour-to-repour-comparison.json": "544a54e2c32f0bfdaa5c8a916050337423f049ce267ef41ecede8fd370b825f3",
+    "saved-pour-comparison.json": "544a54e2c32f0bfdaa5c8a916050337423f049ce267ef41ecede8fd370b825f3",
+    "time.txt": "ed72b52605eae6fdc7c9fc5b1546396f758e301f030007829167f4e7b60be55a"
+  },
+  "area_numeric_epsilon_mm2": 1e-08,
+  "exact_no_op_control_matches_source": true,
+  "compatible_subset_count": 47,
+  "single_move_count": 6,
+  "measured_candidate_subset_count": 10,
+  "present_audit_combination_indices": [
+    [
+      4,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "area_passing_sets": [],
+  "followup_pair_selection": [
+    {
+      "index_set": [
+        0,
+        3
+      ],
+      "reason": "closest moved-via centers among compatible pairs"
+    },
+    {
+      "index_set": [
+        3,
+        5
+      ],
+      "reason": "closest moved-via centers among compatible pairs"
+    },
+    {
+      "index_set": [
+        4,
+        5
+      ],
+      "reason": "highest additive score among compatible untested pairs"
+    }
+  ],
+  "examined_sets": [
+    {
+      "index_set": [],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-source.kicad_pcb",
+      "sha256": "600571cc8df65cb72d03ef733a3b05e237c296454fa2c2d62d1903519885cd36",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.064186204999,
+        "In1.Cu": 770.5929884049984,
+        "In2.Cu": 580.6251673250006,
+        "B.Cu": 573.3552101000008
+      },
+      "delta_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.59,
+        "fill_ratio": 0.7875,
+        "f_cu_pour_mm2": 511.064,
+        "b_cu_pour_mm2": 573.356,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 0.934
+    },
+    {
+      "index_set": [
+        0
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-0.kicad_pcb",
+      "sha256": "75d2aa524dd360b7fee96d486e9b6d253094547d8650ce4ecc7472f2ab221f6f",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.063822094999,
+        "In1.Cu": 770.6719259449984,
+        "In2.Cu": 580.4703915500006,
+        "B.Cu": 573.6203434400009
+      },
+      "delta_mm2": {
+        "F.Cu": -0.00036410999996405735,
+        "In1.Cu": 0.07893753999996989,
+        "In2.Cu": -0.15477577499996187,
+        "B.Cu": 0.26513334000003397
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.669,
+        "fill_ratio": 0.7876,
+        "f_cu_pour_mm2": 511.063,
+        "b_cu_pour_mm2": 573.621,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 1.471
+    },
+    {
+      "index_set": [
+        1
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-1.kicad_pcb",
+      "sha256": "6f5038d52cc6836b633685346c0c034ba330a7ea7626440c30622b7ff0698efa",
+      "saved_ground_area_mm2": {
+        "F.Cu": 510.8636865349992,
+        "In1.Cu": 770.6696788799986,
+        "In2.Cu": 580.4202776749997,
+        "B.Cu": 573.5689663850011
+      },
+      "delta_mm2": {
+        "F.Cu": -0.20049966999977187,
+        "In1.Cu": 0.07669047500019133,
+        "In2.Cu": -0.2048896500008368,
+        "B.Cu": 0.21375628500027233
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.667,
+        "fill_ratio": 0.7876,
+        "f_cu_pour_mm2": 510.863,
+        "b_cu_pour_mm2": 573.569,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 1.482
+    },
+    {
+      "index_set": [
+        2
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-2.kicad_pcb",
+      "sha256": "201e62efb24f074f18d35a3b7b343c443411c78bfde82f2401fd67898b343639",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.05802423999904,
+        "In1.Cu": 770.6583933349984,
+        "In2.Cu": 580.4645968250006,
+        "B.Cu": 573.5690458250008
+      },
+      "delta_mm2": {
+        "F.Cu": -0.006161964999932934,
+        "In1.Cu": 0.0654049299999997,
+        "In2.Cu": -0.16057049999994888,
+        "B.Cu": 0.21383572499996717
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.655,
+        "fill_ratio": 0.7876,
+        "f_cu_pour_mm2": 511.058,
+        "b_cu_pour_mm2": 573.569,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 1.443
+    },
+    {
+      "index_set": [
+        3
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-3.kicad_pcb",
+      "sha256": "6f1f30c7ccd55da8e253a071eab68ee11fcbde11c52aef2ded425cba3460f6ec",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.020622114999,
+        "In1.Cu": 770.6441139799983,
+        "In2.Cu": 580.6506245050006,
+        "B.Cu": 573.2968877150008
+      },
+      "delta_mm2": {
+        "F.Cu": -0.0435640899999612,
+        "In1.Cu": 0.05112557499990089,
+        "In2.Cu": 0.02545717999998942,
+        "B.Cu": -0.05832238499999676
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.641,
+        "fill_ratio": 0.7876,
+        "f_cu_pour_mm2": 511.02,
+        "b_cu_pour_mm2": 573.297,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 1.407
+    },
+    {
+      "index_set": [
+        4
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-4.kicad_pcb",
+      "sha256": "80dea190395c732dea9077c6364da1d5bca58c4c80558fd0ff7c46bc97226997",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.02475086999897,
+        "In1.Cu": 770.6324762999984,
+        "In2.Cu": 580.7337920650007,
+        "B.Cu": 573.4386701000008
+      },
+      "delta_mm2": {
+        "F.Cu": -0.0394353350000074,
+        "In1.Cu": 0.03948789499997929,
+        "In2.Cu": 0.1086247400000957,
+        "B.Cu": 0.08345999999994547
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.629,
+        "fill_ratio": 0.7876,
+        "f_cu_pour_mm2": 511.024,
+        "b_cu_pour_mm2": 573.439,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 1.068
+    },
+    {
+      "index_set": [
+        5
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-5.kicad_pcb",
+      "sha256": "11487ee7f5870bb27d757b23fe53937a0a55cc8d5fadbe5f1d51b892b0b5d6a4",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.064186664999,
+        "In1.Cu": 770.6234984949984,
+        "In2.Cu": 580.5162884250005,
+        "B.Cu": 573.4993888850008
+      },
+      "delta_mm2": {
+        "F.Cu": 4.6000002384971594e-07,
+        "In1.Cu": 0.03051009000000704,
+        "In2.Cu": -0.10887890000003608,
+        "B.Cu": 0.14417878500000825
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.62,
+        "fill_ratio": 0.7876,
+        "f_cu_pour_mm2": 511.064,
+        "b_cu_pour_mm2": 573.5,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 1.465
+    },
+    {
+      "index_set": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-combined-via.77c8wF/combined-case5.kicad_pcb",
+      "sha256": "27b3fb0f444326c041024c6f5d5243b28c360148e17811caaf497730b9b3e2fc",
+      "saved_ground_area_mm2": {
+        "F.Cu": 510.77415879999927,
+        "In1.Cu": 770.9046348199985,
+        "In2.Cu": 580.2390122600002,
+        "B.Cu": 574.073073685001
+      },
+      "delta_mm2": {
+        "F.Cu": -0.29002740499970514,
+        "In1.Cu": 0.3116464150000411,
+        "In2.Cu": -0.38615506500036645,
+        "B.Cu": 0.7178635850001456
+      },
+      "passes_all_layer_area_screen": false,
+      "reused_previous_exact_serialized_candidate": true
+    },
+    {
+      "index_set": [
+        4,
+        5
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-4-5.kicad_pcb",
+      "sha256": "df0e9d926d5a001a24f7b3440a990e91da66f2dcdc3decf39bbe5a6eae05eaac",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.024750634999,
+        "In1.Cu": 770.6629863899985,
+        "In2.Cu": 580.6249131650006,
+        "B.Cu": 573.5828488850008
+      },
+      "delta_mm2": {
+        "F.Cu": -0.03943556999996645,
+        "In1.Cu": 0.06999798500010002,
+        "In2.Cu": -0.0002541599999403843,
+        "B.Cu": 0.2276387849999537
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.66,
+        "fill_ratio": 0.7876,
+        "f_cu_pour_mm2": 511.024,
+        "b_cu_pour_mm2": 573.583,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 0.888
+    },
+    {
+      "index_set": [
+        3,
+        5
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-3-5.kicad_pcb",
+      "sha256": "18927c4ba4d00e32dbb1fde7ce5c05906001c91571a48cc6133efc24af2599a3",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.020622049999,
+        "In1.Cu": 770.6746240699983,
+        "In2.Cu": 580.5417456050005,
+        "B.Cu": 573.4410671200009
+      },
+      "delta_mm2": {
+        "F.Cu": -0.04356415499995592,
+        "In1.Cu": 0.08163566499990793,
+        "In2.Cu": -0.08342172000004666,
+        "B.Cu": 0.08585702000004858
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.672,
+        "fill_ratio": 0.7876,
+        "f_cu_pour_mm2": 511.02,
+        "b_cu_pour_mm2": 573.441,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 0.859
+    },
+    {
+      "index_set": [
+        0,
+        3
+      ],
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-pour-subsets.sGmZYs/zones-0-3.kicad_pcb",
+      "sha256": "8646d07d4f7874faab0f9ef561982f8a6d3bfa54669a12bb548c48d934af2437",
+      "saved_ground_area_mm2": {
+        "F.Cu": 511.02025747999903,
+        "In1.Cu": 770.7230515199983,
+        "In2.Cu": 580.4958487300006,
+        "B.Cu": 573.5620216750009
+      },
+      "delta_mm2": {
+        "F.Cu": -0.043928724999943825,
+        "In1.Cu": 0.13006311499987078,
+        "In2.Cu": -0.12931859499997245,
+        "B.Cu": 0.2068115750000743
+      },
+      "raw_generator_stats": {
+        "board_area_mm2": 978.5,
+        "pour_area_mm2": 770.72,
+        "fill_ratio": 0.7877,
+        "f_cu_pour_mm2": 511.02,
+        "b_cu_pour_mm2": 573.562,
+        "stitching_vias_added": 0,
+        "antipad_cutouts": 104,
+        "is_empty": false,
+        "power_islands": []
+      },
+      "protected_ground_via_changes": 0,
+      "passes_all_layer_area_screen": false,
+      "cpu_seconds": 0.903
+    }
+  ],
+  "untested_compatible_subsets": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      1,
+      2,
+      4
+    ],
+    [
+      0,
+      1,
+      3
+    ],
+    [
+      0,
+      1,
+      3,
+      4
+    ],
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      2,
+      3,
+      4
+    ],
+    [
+      0,
+      2,
+      4
+    ],
+    [
+      0,
+      3,
+      4
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      1,
+      2,
+      3,
+      5
+    ],
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      1,
+      2,
+      4,
+      5
+    ],
+    [
+      1,
+      2,
+      5
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      3,
+      4
+    ],
+    [
+      1,
+      3,
+      4,
+      5
+    ],
+    [
+      1,
+      3,
+      5
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      4,
+      5
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      3,
+      4
+    ],
+    [
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      2,
+      3,
+      5
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      4,
+      5
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      4,
+      5
+    ]
+  ],
+  "ranked_additive_estimates_before_subset_measurement": [
+    {
+      "index_set": [
+        4,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.03943487499998355,
+        "In1.Cu": 0.06999798499998633,
+        "In2.Cu": -0.0002541599999403843,
+        "B.Cu": 0.2276387849999537
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.039799444999971456,
+        "In1.Cu": 0.11842543499994918,
+        "In2.Cu": -0.04615103499986617,
+        "B.Cu": 0.34859333999997943
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        2,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.04559729999994033,
+        "In1.Cu": 0.10489282499997898,
+        "In2.Cu": -0.05194575999985318,
+        "B.Cu": 0.29729572499991264
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        3,
+        4,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.08299896499994475,
+        "In1.Cu": 0.12112355999988722,
+        "In2.Cu": 0.025203020000049037,
+        "B.Cu": 0.16931639999995696
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        3,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.0829994249999686,
+        "In1.Cu": 0.09061346999988018,
+        "In2.Cu": 0.13408192000008512,
+        "B.Cu": 0.02513761499994871
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        3,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.08336353499993265,
+        "In1.Cu": 0.16955100999985007,
+        "In2.Cu": -0.02069385499987675,
+        "B.Cu": 0.2902709549999827
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        3,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.04356362999993735,
+        "In1.Cu": 0.08163566499990793,
+        "In2.Cu": -0.08342172000004666,
+        "B.Cu": 0.08585640000001149
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        2,
+        3,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.08916138999990153,
+        "In1.Cu": 0.15601839999987988,
+        "In2.Cu": -0.02648857999986376,
+        "B.Cu": 0.23897333999991588
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        3
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.043928199999925255,
+        "In1.Cu": 0.13006311499987078,
+        "In2.Cu": -0.12931859499997245,
+        "B.Cu": 0.2068109550000372
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        2,
+        3
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.04972605499989413,
+        "In1.Cu": 0.11653050499990059,
+        "In2.Cu": -0.13511331999995946,
+        "B.Cu": 0.1555133399999704
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.08916092999987768,
+        "In1.Cu": 0.18652848999988692,
+        "In2.Cu": -0.13536747999989984,
+        "B.Cu": 0.3831521249999241
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        2,
+        4,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.04559683999991648,
+        "In1.Cu": 0.13540291499998602,
+        "In2.Cu": -0.16082465999988926,
+        "B.Cu": 0.4414745099999209
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.08952549999986559,
+        "In1.Cu": 0.23495593999984976,
+        "In2.Cu": -0.18126435499982563,
+        "B.Cu": 0.5041066799999498
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        2,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.04596140999990439,
+        "In1.Cu": 0.18383036499994887,
+        "In2.Cu": -0.20672153499981505,
+        "B.Cu": 0.5624290649999466
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        4,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.23993454499975542,
+        "In1.Cu": 0.14668846000017766,
+        "In2.Cu": -0.2051438100007772,
+        "B.Cu": 0.44139507000022604
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.23993500499977927,
+        "In1.Cu": 0.11617837000017062,
+        "In2.Cu": -0.09626491000074111,
+        "B.Cu": 0.2972162850002178
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        2,
+        3,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.04972559499987028,
+        "In1.Cu": 0.14704059499990763,
+        "In2.Cu": -0.24399221999999554,
+        "B.Cu": 0.29969212499997866
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        3
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.24406375999973307,
+        "In1.Cu": 0.12781605000009222,
+        "In2.Cu": -0.1794324700008474,
+        "B.Cu": 0.15543390000027557
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        1,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.24029911499974332,
+        "In1.Cu": 0.1951159100001405,
+        "In2.Cu": -0.251040685000703,
+        "B.Cu": 0.5623496250002518
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        2,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.2460969699997122,
+        "In1.Cu": 0.1815833000001703,
+        "In2.Cu": -0.25683541000069,
+        "B.Cu": 0.511052010000185
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        2,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.006161504999909084,
+        "In1.Cu": 0.09591502000000673,
+        "In2.Cu": -0.26944939999998496,
+        "B.Cu": 0.3580145099999754
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.2834986349997166,
+        "In1.Cu": 0.19781403500007855,
+        "In2.Cu": -0.17968663000078777,
+        "B.Cu": 0.3830726850002293
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        3,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.28349909499974046,
+        "In1.Cu": 0.1673039450000715,
+        "In2.Cu": -0.07080773000075169,
+        "B.Cu": 0.23889390000022104
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.2838632049997045,
+        "In1.Cu": 0.2462414850000414,
+        "In2.Cu": -0.22558350500071356,
+        "B.Cu": 0.504027240000255
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        3,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.24406329999970922,
+        "In1.Cu": 0.15832614000009926,
+        "In2.Cu": -0.28831137000088347,
+        "B.Cu": 0.2996126850002838
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.2896610599996734,
+        "In1.Cu": 0.2327088750000712,
+        "In2.Cu": -0.23137823000070057,
+        "B.Cu": 0.4527296250001882
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        2,
+        3
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.05009016499985819,
+        "In1.Cu": 0.19546804499987047,
+        "In2.Cu": -0.2898890949999213,
+        "B.Cu": 0.4206466800000044
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.20049920999974802,
+        "In1.Cu": 0.10720056500019837,
+        "In2.Cu": -0.3137685500008729,
+        "B.Cu": 0.3579350700002806
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        2
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.006526074999896991,
+        "In1.Cu": 0.14434246999996958,
+        "In2.Cu": -0.31534627499991075,
+        "B.Cu": 0.47896906500000114
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        1,
+        3
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.24442786999969712,
+        "In1.Cu": 0.2067535900000621,
+        "In2.Cu": -0.33420824500080926,
+        "B.Cu": 0.42056724000030954
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        2,
+        3
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.250225724999666,
+        "In1.Cu": 0.1932209800000919,
+        "In2.Cu": -0.34000297000079627,
+        "B.Cu": 0.36926962500024274
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.28966059999964955,
+        "In1.Cu": 0.26321896500007824,
+        "In2.Cu": -0.34025713000073665,
+        "B.Cu": 0.5969084100001965
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        1
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.20086377999973593,
+        "In1.Cu": 0.1556280150001612,
+        "In2.Cu": -0.3596654250007987,
+        "B.Cu": 0.4788896250003063
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        2
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.2066616349997048,
+        "In1.Cu": 0.14209540500019102,
+        "In2.Cu": -0.3654601500007857,
+        "B.Cu": 0.4275920100002395
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.24609650999968835,
+        "In1.Cu": 0.21209339000017735,
+        "In2.Cu": -0.3657143100007261,
+        "B.Cu": 0.6552307950001932
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.24646107999967626,
+        "In1.Cu": 0.2605208400001402,
+        "In2.Cu": -0.41161118500065186,
+        "B.Cu": 0.7761853500002189
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.25022526499964215,
+        "In1.Cu": 0.22373107000009895,
+        "In2.Cu": -0.44888187000083235,
+        "B.Cu": 0.513448410000251
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        1,
+        2,
+        5
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.20666117499968095,
+        "In1.Cu": 0.17260549500019806,
+        "In2.Cu": -0.47433905000082177,
+        "B.Cu": 0.5717707950002477
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.25058983499963006,
+        "In1.Cu": 0.2721585200000618,
+        "In2.Cu": -0.49477874500075814,
+        "B.Cu": 0.6344029650002767
+      },
+      "predicted_pass": false
+    },
+    {
+      "index_set": [
+        0,
+        1,
+        2
+      ],
+      "additive_delta_mm2": {
+        "F.Cu": -0.20702574499966886,
+        "In1.Cu": 0.2210329450001609,
+        "In2.Cu": -0.5202359250007476,
+        "B.Cu": 0.6927253500002735
+      },
+      "predicted_pass": false
+    }
+  ],
+  "cpu_seconds_preverification": 4.78
+}
