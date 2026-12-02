@@ -70,6 +70,8 @@ Case 5 的后续修复可从已布通且保留差分几何的候选出发，保�
 
 使用逐层精确复现源板的匹配重覆铜流程，实测六个单移孔、三个双移孔和一个五移孔组合。10 个实测子集均未达到 In1 增益且其余三层面积不退步的条件，37 个兼容子集尚未实测。[样本、源板对照和重放包](../artifacts/optimization/diagnostics/20261202-case5-pour-subsets/README.md)
 
+四层地铜几何对照将 Case 5 的主要损失定位在 In2。闭合样板的 In2 地铜净少 17.361658 mm²，实际移除的 31.301797 mm² 中，31.301365 mm² 与新增走线或过孔的退让区重合，其中 18.750466 mm² 仅与 `+3V3` 走线的退让区重合。两次从冻结归档执行得到相同的几何测量，错误输入哈希被拒绝。下一轮保留闭合目标和受保护走线，优先比较相邻分支和过孔对四层参考铜的净占用。[测量、对照和重放脚本](../artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
+
 ```bash
 source scripts/env.sh
 python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
