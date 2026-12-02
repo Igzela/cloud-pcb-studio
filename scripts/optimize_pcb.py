@@ -363,7 +363,8 @@ def run_round(args):
     snapshot=source_snapshot(args.suite)
     experiment = dict(code=snapshot, variant=args.variant, inputs={c['id']:c['spec_sha256'] for c in suite['cases'] if c['id'] in selected}, case_timeout_s=args.case_timeout)
     jvm_runtime = None
-    dense_escape = args.variant in ('dense-escape-repair', 'local-output-preroute')
+    extended_primary_optimizer_budget = args.variant == 'primary-route-budget'
+    dense_escape = extended_primary_optimizer_budget or args.variant in ('dense-escape-repair', 'local-output-preroute')
     if dense_escape or args.variant in ('freerouting-jvm', 'direct-repair', 'placement-recovery', 'two-sided-recovery'):
         from cloud_pcb.layout_route.freerouting_runtime import resolve_freerouting_jvm
         jvm_runtime = resolve_freerouting_jvm(ROOT).provenance
@@ -424,6 +425,8 @@ def run_round(args):
                     command.append('--two-sided-recovery')
                 if dense_escape:
                     command.append('--dense-escape-repair')
+                if extended_primary_optimizer_budget:
+                    command.append('--extended-primary-optimizer-budget')
                 if args.variant == 'local-output-preroute':
                     command.append('--local-output-preroute')
                 read_copied_input(copied, expected_sha)
@@ -503,7 +506,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--suite',type=Path,default=DEFAULT_SUITE)
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('status');sub.add_parser('history')
-    run=sub.add_parser('run');run.add_argument('--label',required=True);run.add_argument('--hypothesis',required=True);run.add_argument('--cases',default='all');run.add_argument('--case-timeout',type=int,default=900);run.add_argument('--variant',choices=('stable','supply-semantics','scoped-supply','octagonal-fanout','value-normalize','freerouting-jvm','direct-repair','placement-recovery','two-sided-recovery','dense-escape-repair','local-output-preroute'),default='stable')
+    run=sub.add_parser('run');run.add_argument('--label',required=True);run.add_argument('--hypothesis',required=True);run.add_argument('--cases',default='all');run.add_argument('--case-timeout',type=int,default=900)
+    run.add_argument('--variant', choices=(
+        'stable', 'supply-semantics', 'scoped-supply', 'octagonal-fanout', 'value-normalize',
+        'freerouting-jvm', 'direct-repair', 'placement-recovery', 'two-sided-recovery',
+        'dense-escape-repair', 'local-output-preroute', 'primary-route-budget',
+    ), default='stable')
     run.add_argument('--resume-from', type=Path, help='reuse verified case checkpoints from an unfinalized run directory')
     args=parser.parse_args()
     if os.environ.get('PCB_STUDIO_ROOT')!=str(ROOT):parser.error('run source scripts/env.sh before invoking Python')

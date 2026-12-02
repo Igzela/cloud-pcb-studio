@@ -2909,7 +2909,23 @@ def _run_dense_escape_candidate(
     return pass1
 
 
-def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAULT_OUTDIR, *, derive_power: bool = False, scoped_power: bool = False, external_placement: dict[str, Any] | None = None, octagonal_fanout: bool = False, value_normalize: bool = False, freerouting_jvm: bool = False, direct_repair: bool = False, placement_recovery: bool = False, two_sided_recovery: bool = False, dense_escape_repair: bool = False, local_output_preroute: bool = False) -> dict[str, Any]:
+def run_blind_solver(
+    spec_path: Path = DEFAULT_BLIND_SPEC,
+    outdir: Path = DEFAULT_OUTDIR,
+    *,
+    derive_power: bool = False,
+    scoped_power: bool = False,
+    external_placement: dict[str, Any] | None = None,
+    octagonal_fanout: bool = False,
+    value_normalize: bool = False,
+    freerouting_jvm: bool = False,
+    direct_repair: bool = False,
+    placement_recovery: bool = False,
+    two_sided_recovery: bool = False,
+    dense_escape_repair: bool = False,
+    local_output_preroute: bool = False,
+    extended_primary_optimizer_budget: bool = False,
+) -> dict[str, Any]:
     """Execute end-to-end blind PCB build on any blind_spec.json."""
     from cloud_pcb.general_solver.electrical import derive_electrical_requirements
     dense_escape_repair = dense_escape_repair or local_output_preroute
@@ -3095,6 +3111,11 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     if no_neckdown: fr_cmd.append('--no-neckdown-classes='+','.join(no_neckdown))
     if pairs_lines:
         fr_cmd.append(f"--pairs={pairs_path}")
+    primary_cmd = fr_cmd
+    if extended_primary_optimizer_budget:
+        # Keep the stock command for the independently tuned fallback and check-only replays.
+        primary_cmd = [arg for arg in fr_cmd if not arg.startswith("--max-time=")]
+        primary_cmd.extend(["--max-time=130", "--router.optimizer.timeout=00:01:25"])
     t0 = time.perf_counter()
     fr_rc = -1
     from cloud_pcb.general_solver.router_logs import save_router_log
@@ -3102,7 +3123,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     fr_stdout=fr_stderr=None
     fr_timed_out=False
     try:
-        fr_proc = subprocess.run(fr_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=150, check=False)
+        fr_proc = subprocess.run(primary_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=150, check=False)
         fr_rc = fr_proc.returncode
         fr_stdout,fr_stderr=fr_proc.stdout,fr_proc.stderr
     except subprocess.TimeoutExpired as exc:
@@ -3110,7 +3131,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         fr_timed_out=True
         fr_stdout,fr_stderr=exc.stdout,exc.stderr
     fr_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-    router_processes.append(save_router_log(outdir/'fastroute_primary.log',fr_cmd,fr_rc,fr_stdout,fr_stderr,timed_out=fr_timed_out))
+    router_processes.append(save_router_log(outdir/'fastroute_primary.log',primary_cmd,fr_rc,fr_stdout,fr_stderr,timed_out=fr_timed_out))
     fr_ok = fr_rc == 0 and fr_ses.exists()
     fr_report=json.loads(fr_rep_path.read_text(encoding='utf-8')) if fr_rep_path.exists() else {}
     fr_stats = fr_report.get('stats',{})
@@ -3523,7 +3544,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     return summary
 
 
-if __name__ == "__main__":
+def main() -> None:
     parser = argparse.ArgumentParser(description="Run board-agnostic blind PCB solver")
     parser.add_argument("--spec", type=Path, default=DEFAULT_BLIND_SPEC)
     parser.add_argument("--outdir", type=Path, default=DEFAULT_OUTDIR)
@@ -3537,6 +3558,7 @@ if __name__ == "__main__":
     parser.add_argument("--two-sided-recovery", action="store_true", help="After ordinary placement fails, attempt typed two-sided occupancy recovery")
     parser.add_argument("--dense-escape-repair", action="store_true", help="Enable safe primary DSN pin quoting, touching-pad/EPAD ground propagation, generalized direct repair, and unrouted-incumbent dense-escape candidate")
     parser.add_argument("--local-output-preroute", action="store_true", help="In micro-escape, pre-route geometric links for proven local output decouplers")
+    parser.add_argument("--extended-primary-optimizer-budget", action="store_true", help="Allow 130 seconds total and 85 seconds per optimizer stage on the first FastRoute attempt")
     args = parser.parse_args()
     res = run_blind_solver(
         args.spec, args.outdir, derive_power=args.derive_power, scoped_power=args.scoped_power,
@@ -3544,6 +3566,7 @@ if __name__ == "__main__":
         freerouting_jvm=args.freerouting_jvm, direct_repair=args.direct_repair,
         placement_recovery=args.placement_recovery, two_sided_recovery=args.two_sided_recovery,
         dense_escape_repair=args.dense_escape_repair, local_output_preroute=args.local_output_preroute,
+        extended_primary_optimizer_budget=args.extended_primary_optimizer_budget,
     )
     print(json.dumps({
         "project": res["project_name"],
@@ -3556,3 +3579,7 @@ if __name__ == "__main__":
         "gnd_pour_stats": res["gnd_pour_stats"],
         "audit": res["audit"],
     }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
