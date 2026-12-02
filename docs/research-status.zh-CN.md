@@ -20,6 +20,8 @@ Case 3 的四份归档使用同一输入、同一参数和 110 秒引擎时限�
 
 Case 10 的四份归档使用相同的密集区 DSN、调长输入和求解参数。四轮第一遍优化结束时均为 622.87，均在第二遍触及优化阶段时限，当前轮次最终优化分为 626.52，前三轮为 622.87。当前原始 SES 已不同，保存板线长则略有增加。原生优化分仍需与保存板指标分别比较。[Case 10 固定输入与阶段日志](../artifacts/optimization/diagnostics/20261202-case10-dense-route-variance/comparison.json)
 
+Case 3 固定输入的四次新对照均完成。关闭优化时，默认和单核约束下的 SES 相同，原始线长 1122.4520 mm。单遍、96 个候选时，两种 CPU 亲和性也生成同一 SES，原始线长 1111.1508 mm，未布通和原生间距违规均为零。三组整板正向复查及断路负向对照另行归档。[固定候选数对照](../artifacts/optimization/diagnostics/20261202-case3-count-budget/README.md)
+
 并行修复了独立复查抛出异常后无法复用已核验求解产物的流程缺口。保留失败报告、完整归档和复查前的原始摘要，恢复前核验三者并重新审计。82 项工作流测试通过，另一次独立运行通过 11 项聚焦测试。Case 5 闭合样板的逐层铜图归因也已归档，In2 净损失 17.361658 mm²。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27) · [Case 5 铜图归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
 
 当前 Case 3 保存板的顶层参考地铜净少 14.346093 mm²，In1 地填充不足量与基线相同。独立报告改动将各铜层的新增、移除、净变化及 `UNKNOWN` 直接带入轮次 JSON、Markdown 和 HTML。65 项测试通过，另核对了三个历史整板归档的九份输入，覆盖净变化为零、跨层不一致和旧版 Case 11 顶层自交。[报告草稿 PR #29](https://github.com/Igzela/cloud-pcb-studio/pull/29) · [当前 Case 3 保存板覆铜](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/reference_pour_comparison.json)
@@ -81,7 +83,7 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 
 ## 接续顺序
 
-1. Case 3 冻结 DSN 的下一组对照已启动。比较关闭优化和固定候选数，在默认 CPU 亲和性与单核约束下记录原始哈希、是否触发时限及路由器测量。再用 Case 10 复核第二遍优化中断的边界，保留保存板线长、独立 LVS 和参考铜对照。确认收益后再设计统一候选变体。[密集区路由对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json)
+1. Case 3 已完成默认和单核约束下的四次固定输入对照，保存板复查正在运行。再用 Case 10 复核第二遍优化中断的边界，比较保存板线长、独立 LVS 和参考铜。确认板级收益后再设计统一候选变体。[密集区路由对照](../artifacts/optimization/diagnostics/20261202-case3-count-budget/README.md)
 2. 从 Case 5 冻结的闭合样板出发，锁定闭合目标和受保护走线，优先比较相邻支路及过孔对 In2 与其他三层的净占用。复测独立 LVS、网类线宽、铜距、参考铜有效连通和铜图。[四层地铜归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
 3. 用真实 Case 1 执行求解结束后的中断演练。确认恢复过程复用已核验求解文件、重新执行浏览器与板级检查，并保留旧归档。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
 4. 继续评估独立铜图复查耗时和旧版 Board 1 的两处连接器包络。生产覆铜仍需分别验证铜面、孔洞及真实孤岛。新的泛化结论仍需单独的密封实验。[铜图解析复用 PR #26](https://github.com/Igzela/cloud-pcb-studio/pull/26)
