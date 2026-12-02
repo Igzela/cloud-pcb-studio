@@ -1,0 +1,132 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 108,
+    "cap_distance_mm": 13.875,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 3226.585
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 1419,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case4/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case4/gerbers",
+    "y_flip_mm": 90.62,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case4/routed.kicad_pcb": "a9a06ee593b4fad3e8cfe4b906ecb9fb6d082c699171ebffddee83e4913a3335",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case4/gerbers/F_Cu.gbr": "60a427eab94ea10c190aee6a41b6aeb6eec11ce890e0c26d5e38ec5a013306ad",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case4/gerbers/In1_Cu.gbr": "84b653da6888d965277847bcf4cfc0459d32612d10fe719e560e244cf5afd59a",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case4/gerbers/In2_Cu.gbr": "20407abc7073d649f708b46e60c398df3b873a3fdebf533f353abcc677080721",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case4/gerbers/B_Cu.gbr": "ee79355bd25835be443b6c5d89ec6319432d725656602609d6a3c5e3fc698e58"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 424,
+        "matched_count": 424,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 424,
+        "matched_count": 424,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 424,
+        "matched_count": 424,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 424,
+        "matched_count": 424,
+        "findings": []
+      }
+    },
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": true,
+    "pairs": [
+      {
+        "pos_net": "/USB_D+",
+        "neg_net": "/USB_D-",
+        "paths": {
+          "/USB_D+": {
+            "length_mm": 5.709427991297964,
+            "pad_alignment_bound_mm": 0.0005000000000023874,
+            "terminals": [
+              {
+                "pad": "U1-14",
+                "route_vertex": [
+                  "F.Cu",
+                  46.675,
+                  17.47
+                ]
+              },
+              {
+                "pad": "R3-2",
+                "route_vertex": [
+                  "F.Cu",
+                  41.625,
+                  15.878
+                ]
+              }
+            ]
+          },
+          "/USB_D-": {
+            "length_mm": 5.692532722495603,
+            "pad_alignment_bound_mm": 0.0005000000000023874,
+            "terminals": [
+              {
+                "pad": "R4-2",
+                "route_vertex": [
+                  "F.Cu",
+                  42.174,
+                  13.488
+                ]
+              },
+              {
+                "pad": "U1-13",
+                "route_vertex": [
+                  "F.Cu",
+                  46.675,
+                  16.2
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 0.016895268802361585,
+        "skew_interval_mm": [
+          0.01589526880235681,
+          0.01789526880236636
+        ]
+      }
+    ]
+  }
+}
