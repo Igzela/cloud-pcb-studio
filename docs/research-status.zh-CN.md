@@ -22,6 +22,8 @@ Case 10 的四份归档使用相同的密集区 DSN、调长输入和求解参�
 
 Case 3 固定输入的四次新对照均完成。关闭优化时，默认和单核约束下的 SES 相同，原始线长 1122.4520 mm。单遍、96 个候选时，两种 CPU 亲和性也生成同一 SES，原始线长 1111.1508 mm。回写板实测 1111.152 mm，比活动基线短 12.334 mm，独立 LVS 零开短路，线宽、铜盘和钻孔检查通过。In1 地铜净少 0.683815 mm²，仍保留为实验样板。存档 SES 对照复现当前保存板，删线对照检出预期的开路。[固定候选数与保存板复查](../artifacts/optimization/diagnostics/20261202-case3-count-budget/README.md)
 
+Case 10 在默认和单核约束下也生成同一份 96 候选 SES。相较 110 秒对照，原始线长由 1610.2607 降至 1588.6675 mm，过孔由 115 增至 121。两个原始候选均还有三处未布通，Case 10 的整板直接修补和精确焊盘回放仍待执行。[Case 10 固定候选数对照](../artifacts/optimization/diagnostics/20261202-case10-count-budget/README.md)
+
 并行修复了独立复查抛出异常后无法复用已核验求解产物的流程缺口。保留失败报告、完整归档和复查前的原始摘要，恢复前核验三者并重新审计。82 项工作流测试通过，另一次独立运行通过 11 项聚焦测试。Case 5 闭合样板的逐层铜图归因也已归档，In2 净损失 17.361658 mm²。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27) · [Case 5 铜图归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
 
 当前 Case 3 保存板的顶层参考地铜净少 14.346093 mm²，In1 地填充不足量与基线相同。独立报告改动将各铜层的新增、移除、净变化及 `UNKNOWN` 直接带入轮次 JSON、Markdown 和 HTML。65 项测试通过，另核对了三个历史整板归档的九份输入，覆盖净变化为零、跨层不一致和旧版 Case 11 顶层自交。[报告草稿 PR #29](https://github.com/Igzela/cloud-pcb-studio/pull/29) · [当前 Case 3 保存板覆铜](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/reference_pour_comparison.json)
@@ -83,7 +85,7 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 
 ## 接续顺序
 
-1. Case 3 的固定候选数已实测到保存板线长改善，In1 仍需调整。Case 10 正在执行同一配置的两次 CPU 亲和性对照。复核原始 SES 后，继续找能保住连通性、逐层参考铜及差分证据的通用候选方式。[密集区路由对照](../artifacts/optimization/diagnostics/20261202-case3-count-budget/README.md)
+1. Case 3 的固定候选数已实测保存板线长改善，In1 仍需调整。Case 10 在两种 CPU 亲和性下也复现同一原始 SES，但仍需直接修补和精确焊盘回放。优先验证保留连通性、逐层参考铜及差分证据的通用候选选择。[Case 3 对照](../artifacts/optimization/diagnostics/20261202-case3-count-budget/README.md) · [Case 10 对照](../artifacts/optimization/diagnostics/20261202-case10-count-budget/README.md)
 2. 从 Case 5 冻结的闭合样板出发，锁定闭合目标和受保护走线，优先比较相邻支路及过孔对 In2 与其他三层的净占用。复测独立 LVS、网类线宽、铜距、参考铜有效连通和铜图。[四层地铜归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
 3. 用真实 Case 1 执行求解结束后的中断演练。确认恢复过程复用已核验求解文件、重新执行浏览器与板级检查，并保留旧归档。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
 4. 继续评估独立铜图复查耗时和旧版 Board 1 的两处连接器包络。生产覆铜仍需分别验证铜面、孔洞及真实孤岛。新的泛化结论仍需单独的密封实验。[铜图解析复用 PR #26](https://github.com/Igzela/cloud-pcb-studio/pull/26)
