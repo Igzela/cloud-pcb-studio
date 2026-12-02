@@ -12,11 +12,13 @@ Case 5 的微逃逸输入和参数在三个归档中相同。首轮用时由集�
 
 统一候选变体 `primary-and-micro-route-budget` 的正式 Case 5 整板试跑已完成，434 项测试通过。实际微逃逸命令使用 145 秒，全流程用时 743.131 秒。独立 LVS 保留活动基线的一处开路，铜盘通过并匹配 548 项，四层参考铜面积与基线一致。九组差分仍超限且都有可复核的端到端路径。板级比较没有退步或证据缺口，89 个逐板文件和轮次证据通过哈希核验。[中断实物对照](../artifacts/optimization/diagnostics/20261202-interrupted-micro-budget-audit/README.md) · [单板报告](../artifacts/optimization/runs/20261202T165827398455Z-primary-micro-budget-case5-restart/review.md)
 
-同一配置的七板回归再次通过 434 项测试，用时 91.92 秒。Case 1 和 2 铜盘通过，已比较数值与活动基线一致。Case 3 铜盘通过并匹配 728 项，独立 LVS 零开路，线长从 1123.486 增至 1131.289 mm。Case 4 铜盘匹配 1,696 项，独立 LVS 零开路，线长复现 3226.585 mm，四层参考铜面积与活动基线逐层一致。四板共 192 个文件已通过检查点哈希复核，Case 5 正在求解。[七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
+同一配置的七板回归再次通过 434 项测试，用时 91.92 秒。Case 1 和 2 铜盘通过，已比较数值与活动基线一致。Case 3 铜盘匹配 728 项，独立 LVS 零开路，线长从 1123.486 增至 1131.289 mm。Case 4 铜盘匹配 1,696 项，独立 LVS 零开路，线长复现 3226.585 mm，四层参考铜面积与活动基线逐层一致。Case 5 用时 755.538 秒，复现单板试跑的微逃逸 SES、差分测量和全部已比较数值，保留活动基线的一处开路，四层参考铜面积一致，铜盘匹配 548 项。五板共 281 个文件已通过检查点哈希复核，Case 10 正在求解。[七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
 
 Case 3 的四份归档使用同一输入、同一参数和 110 秒引擎时限的密集区独立候选，产生三个不同的 SES，原生路由器和保存板上的线长一致。四轮所选模式与优化起始分相同，均因总时限在第一遍优化时提前停止。当前微逃逸预算未用于该调用。FastRoute v0.1.14 的计数模式只改变板内布线计时，仍允许墙钟时限中断优化。固定候选数之后，补充的贪心优化也有墙钟预算。后续先用限时原始布线与跳过优化的对照定位变化，再验证固定候选数能否稳定输出。[四份固定输入对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json) · [FastRoute v0.1.14 固定源码](https://github.com/parisxmas/fastroute/blob/19c3b75322da6a0dc2f87a616fc0afe34a98f07e/crates/fr-engine/src/pipeline/optimizer.rs)
 
 并行修复了独立复查抛出异常后无法复用已核验求解产物的流程缺口。保留失败报告、完整归档和复查前的原始摘要，恢复前核验三者并重新审计。82 项工作流测试通过，另一次独立运行通过 11 项聚焦测试。Case 5 闭合样板的逐层铜图归因也已归档，In2 净损失 17.361658 mm²。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27) · [Case 5 铜图归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
+
+当前 Case 3 保存板的顶层参考地铜净少 14.346093 mm²，In1 地填充不足量与基线相同。独立报告改动将各铜层的新增、移除、净变化及 `UNKNOWN` 直接带入轮次 JSON、Markdown 和 HTML。65 项测试通过，另核对了三个历史整板归档的九份输入，覆盖净变化为零、跨层不一致和旧版 Case 11 顶层自交。[报告草稿 PR #29](https://github.com/Igzela/cloud-pcb-studio/pull/29) · [当前 Case 3 保存板覆铜](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/reference_pour_comparison.json)
 
 求解退出后的原始产物也可单独登记检查点。恢复时从已核验的哈希清单复制原始产物，随后重新执行独立审计。75 项工作流测试覆盖审计中断、超时、文件变化及连续中断。此改动仍在独立草稿。[求解检查点 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
 
@@ -75,13 +77,25 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 
 ## 接续顺序
 
-1. 使用 `primary-route-budget` 复核 Case 4 的板级线长和七板非退步条件。固定 DSN 对照中，FastRoute 总预算 130 秒、优化预算 85 秒、进程上限 150 秒。优化器从 710.56 起步，约 103 秒后达到 748.8138，原始 SES 与活动基线逐字节一致。统一变体已通过 91 项求解器和优化工作流测试。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
-2. 继续 Case 5 的独立开路和回流问题，使用下文的已布通候选和逐层覆铜对照。
-3. 如需完成中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上使用下方命令。源清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`，已有五个检查点的 280 个文件可复用，续跑会重新执行浏览器和板级检查。
-4. 复核旧版 Board 1 两个连接器的确切料号和装配包络。生产覆铜只在真实孤岛仍可检出、保存铜面和孔洞独立复查通过后再采用单轮廓编码。所有新泛化结论仍需单独的密封批次实验。
-5. 评估铜图复查耗时。Case 1 的 `cProfile` 样本中，36.67 秒有 34.97 秒用在严格 PyGerber 解析，几何匹配累计只占 0.063 秒。独立进程开启 128 项解析缓存后，同一包的测量报告逐字段相等，单次耗时从 29.17 秒降到 20.34 秒。两次均在回归并行运行时测得，需用交替重复测量及缺盘、坏语法对照确认，当前选项仍是实验设置。
+1. 完成 PR #28 七板回归，归档最终判定、逐板实测、浏览器及制板证据。若中断，按下文命令和原冻结工具链复用已经完成的检查点。[七板清单](../artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json)
+2. 用 Case 3 的冻结 DSN 比较不优化输出和固定候选数输出，分别记录默认 CPU 亲和性和单核约束下的原始哈希、时限是否生效及保存板线长。保留独立 LVS 和参考铜对照，确认明确收益后再设计统一候选变体。[密集区路由对照](../artifacts/optimization/diagnostics/20261202-case3-dense-route-variance/comparison.json)
+3. 从 Case 5 冻结的闭合样板出发，锁定闭合目标和受保护走线，优先比较相邻支路及过孔对 In2 与其他三层的净占用。复测独立 LVS、网类线宽、铜距、参考铜有效连通和铜图。[四层地铜归因](https://github.com/Igzela/cloud-pcb-studio/blob/e6ff956/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
+4. 用真实 Case 1 执行求解结束后的中断演练。确认恢复过程复用已核验求解文件、重新执行浏览器与板级检查，并保留旧归档。[恢复草稿 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
+5. 继续评估独立铜图复查耗时和旧版 Board 1 的两处连接器包络。生产覆铜仍需分别验证铜面、孔洞及真实孤岛。新的泛化结论仍需单独的密封实验。[铜图解析复用 PR #26](https://github.com/Igzela/cloud-pcb-studio/pull/26)
+
+仅在 PR #28 当前七板执行已中断时，使用原源码、选板、变体、超时、工具链和基线恢复：
+
+```bash
+source scripts/env.sh
+python -m scripts.optimize_pcb run --cases all --variant primary-and-micro-route-budget \
+  --case-timeout 900 --label primary-micro-budget-full-resumed \
+  --resume-from artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full \
+  --hypothesis 'Complete the same frozen seven-board comparison after interruption.'
+```
 
 Case 5 的后续修复可从已布通且保留差分几何的候选出发，保持网络换层关系，尝试小范围移动必要过孔并补接同层线段。用反焊盘并集面积筛选候选，再从保存板复测最小线宽、间距、连通、各层参考铜面积及连通性。已保存板的 In1 地铜仍差 1.067780 mm²。复用现有插件焊盘的实验在 In1 回收 0.429748 mm²，同时在底层损失 4.120945 mm²。逐层面积已能独立测量，参考铜连通性还需单独验收。[已布通候选对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/corrected-vs-active.json) · [插件焊盘换层对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/reference-pour-comparison.json)
+
+更早的覆铜对照可在 `work/pcb-verification-integrity` 和原工具链上复用五板的 280 个已核验文件。原清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`。
 
 ```bash
 source scripts/env.sh

@@ -1,0 +1,36 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.002 INFO  parsed 'board.dsn' in 1.5 ms: 4 layers, 52 components, 43 nets, 34 wires
+    0.363 INFO  net class 'DIFF_PAIR_004': no neck-down
+    0.363 INFO  net class 'DIFF_PAIR_007': no neck-down
+    0.506 INFO  1 trace ends inside a pad but off its center joined to the center
+    0.506 INFO  built board in 503.7 ms: 256 items (186 pins, 33 vias, 35 traces)
+    0.506 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.506 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+  101.774 INFO  diff pair /M0_P//M0_N (pre-routed): coupled 0.38 -> 0.37 mm of 11.40 mm, skew -1.99 mm (no improvement)
+  101.774 INFO  diff pair /M1_P//M1_N (pre-routed): coupled 0.00 -> 0.29 mm of 12.63 mm, skew -3.72 mm
+  101.774 INFO  diff pair /M2_P//M2_N (pre-routed): coupled 0.47 -> 7.42 mm of 12.74 mm, skew -2.19 mm
+  101.774 INFO  diff pair /M3_P//M3_N (pre-routed): coupled 0.37 -> 4.83 mm of 15.82 mm, skew -2.87 mm
+  101.774 INFO  diff pair /U2D_P//U2D_N (pre-routed): coupled 0.00 -> 0.00 mm of 7.99 mm, skew -0.14 mm (no improvement)
+  101.774 INFO  diff pair /U2_P//U2_N (pre-routed): coupled 0.27 -> 7.81 mm of 16.74 mm, skew +1.48 mm
+  101.774 INFO  diff pair /U3SRX_P//U3SRX_N (pre-routed): coupled 0.69 -> 7.72 mm of 29.41 mm, skew -0.08 mm
+  101.774 INFO  diff pair /U3STX_P//U3STX_N (pre-routed): coupled 0.00 -> 0.00 mm of 13.62 mm, skew -1.68 mm
+  101.774 INFO  diff pair /U3TX_P//U3TX_N (pre-routed): coupled 0.00 -> 2.96 mm of 27.75 mm, skew -1.47 mm
+  101.774 INFO  diff pairs pre-routed in 101.27 s (94 items fixed during routing)
+  101.775 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+  102.458 INFO  Fanout pass #1 completed in 0.66 seconds with 31 SMD pins fanouted, 62 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+  102.957 INFO  Fanout pass #2 completed in 0.50 seconds with 10 SMD pins fanouted, 70 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+  103.383 INFO  Fanout pass #3 completed in 0.43 seconds with 3 SMD pins fanouted, 74 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+  103.790 INFO  Fanout pass #4 completed in 0.41 seconds with 1 SMD pin fanouted, 76 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+  103.790 INFO  Fanout stopped after 4 passes: the last pass only re-fanned 1 pin of the previous pass.
+  103.791 INFO  Fanout stage completed: 4 passes, completed in 2.00 seconds.
+  103.986 INFO  checkpoint: best board so far (46 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/dense_escape_candidate/board_fastroute.ses'
+  103.987 INFO  Auto-routing stage started with baseline score 549.02 for 46 unrouted items.
+  110.506 WARN  --max-time (110 s) reached: finishing with the best result so far
+  110.679 INFO  Auto-routing pass #1 was completed in 6.69 seconds with score 715.69 (29 unrouted and 0 violations) (routed 42, failed 12, ripped 23).
+  110.680 INFO  checkpoint: best board so far (29 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/dense_escape_candidate/board_fastroute.ses'
+  110.851 INFO  Auto-routing stage completed: started with 80 unrouted nets, completed in 6.87 seconds, final score: 715.69 (29 unrouted and 0 violations).
+  111.010 INFO  routing finished in 9.24 s
+  111.010 INFO  note: a board time limit fired (WallClock)
+  111.153 INFO  saved '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/dense_escape_candidate/board_fastroute.ses' (46047 bytes)
+  111.522 INFO  report written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/dense_escape_candidate/fastroute_report.json'
