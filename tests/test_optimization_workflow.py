@@ -415,7 +415,9 @@ def test_failing_tests_prevent_solver_start_and_baseline_promotion(tmp_path,monk
     manifest=json.loads(manifests[0].read_text());assert manifest['status']=='invalidated' and not manifest['decision']['eligible_for_baseline']
 
 
-@pytest.mark.parametrize('variant', ['stable', 'dense-escape-repair', 'local-output-preroute', 'primary-route-budget'])
+@pytest.mark.parametrize('variant', [
+    'stable', 'dense-escape-repair', 'local-output-preroute', 'primary-route-budget', 'primary-and-micro-route-budget',
+])
 def test_route_budget_variant_records_and_forwards_solver_flags(tmp_path, monkeypatch, variant):
     from cloud_pcb.layout_route import freerouting_runtime
 
@@ -456,7 +458,8 @@ def test_route_budget_variant_records_and_forwards_solver_flags(tmp_path, monkey
     dense = variant != 'stable'
     for flag in ('--freerouting-jvm', '--direct-repair', '--placement-recovery', '--dense-escape-repair'):
         assert (flag in solver) == dense
-    assert ('--extended-primary-optimizer-budget' in solver) == (variant == 'primary-route-budget')
+    assert ('--extended-primary-optimizer-budget' in solver) == (variant in ('primary-route-budget', 'primary-and-micro-route-budget'))
+    assert ('--extended-micro-escape-budget' in solver) == (variant == 'primary-and-micro-route-budget')
     assert ('--local-output-preroute' in solver) == (variant == 'local-output-preroute')
     assert case_timeout == 900
 
