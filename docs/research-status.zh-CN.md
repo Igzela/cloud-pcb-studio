@@ -55,9 +55,9 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 
 ## 接续顺序
 
-1. 如需完成已经中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上启动下面的命令。最新检查点清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`。收尾时已用实际续跑入口校验，五个检查点的 280 个文件可复用。新轮次还会重新验证浏览器和板级指标，并保留已知退步。
-2. 制板铜盘门禁的七板全量轮次已结案，后续校验使用本页最终清单和复核记录。
-3. 继续 Case 5 的独立开路和回流问题。Case 4 已做固定 DSN 对照，FastRoute 总预算 130 秒、优化预算 85 秒、进程上限 150 秒。优化器同样从 710.56 起步，约 103 秒后达到 748.8138，原始 SES 与活动基线逐字节一致。统一变体 `primary-route-budget` 已实现，91 项求解器和优化工作流测试通过。全量板级复核仍待单独运行。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
+1. 使用 `primary-route-budget` 复核 Case 4 的板级线长和七板非退步条件。固定 DSN 对照中，FastRoute 总预算 130 秒、优化预算 85 秒、进程上限 150 秒。优化器从 710.56 起步，约 103 秒后达到 748.8138，原始 SES 与活动基线逐字节一致。统一变体已通过 91 项求解器和优化工作流测试。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
+2. 继续 Case 5 的独立开路和回流问题，使用下文的已布通候选和逐层覆铜对照。
+3. 如需完成中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上使用下方命令。源清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`，已有五个检查点的 280 个文件可复用，续跑会重新执行浏览器和板级检查。
 4. 复核旧版 Board 1 两个连接器的确切料号和装配包络。生产覆铜只在真实孤岛仍可检出、保存铜面和孔洞独立复查通过后再采用单轮廓编码。所有新泛化结论仍需单独的密封批次实验。
 5. 评估铜图复查耗时。Case 1 的 `cProfile` 样本中，36.67 秒有 34.97 秒用在严格 PyGerber 解析，几何匹配累计只占 0.063 秒。独立进程开启 128 项解析缓存后，同一包的测量报告逐字段相等，单次耗时从 29.17 秒降到 20.34 秒。两次均在回归并行运行时测得，需用交替重复测量及缺盘、坏语法对照确认，当前选项仍是实验设置。
 

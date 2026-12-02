@@ -4,9 +4,10 @@ from pathlib import Path
 
 from scripts import optimize_pcb as workflow
 
-workflow.ROOT = Path(sys.argv[1]).resolve()
-round_dir = workflow.ROOT / sys.argv[2]
-pointer = json.loads((workflow.ROOT / 'artifacts/optimization/last_run.json').read_text())
+checkout, directory, pointer_path, binding_commit = sys.argv[1:]
+workflow.ROOT = Path(checkout).resolve()
+round_dir = workflow.ROOT / directory
+pointer = json.loads(Path(pointer_path).read_text())
 assert workflow.ROOT / pointer['directory'] == round_dir
 manifest_file = round_dir / 'manifest.json'
 manifest = json.loads(manifest_file.read_text())
@@ -21,7 +22,7 @@ assert len(verified['cases']) == len(expected)
 result = json.loads((round_dir / 'result.json').read_text())
 assert result['status'] == verified['status'] and result['decision'] == verified['decision']
 summary = dict(status=verified['status'], approved_baseline=pointer['promoted'], manifest_sha256=pointer['manifest_sha256'],
-               tested=verified['tests'], checkpoint_binding_commit=sys.argv[3], cases={}, decision=result['decision'])
+               tested=verified['tests'], checkpoint_binding_commit=binding_commit, cases={}, decision=result['decision'])
 for entry in verified['cases']:
     case = entry['id']
     row = summary['cases'][case] = dict(status=entry['status'], files=len(entry['artifacts']),
