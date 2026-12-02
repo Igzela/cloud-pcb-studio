@@ -571,7 +571,12 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         assert state['history'][0]['previous'] == old_pointer
         assert workflow.verify_manifest(state['active_baseline']) == manifest
         comparison = directory / 'board/reference_pour_comparison.json'
-        assert json.loads(comparison.read_text())['status'] == 'UNKNOWN'
+        measured = json.loads(comparison.read_text())
+        details = json.loads((directory / 'result.json').read_text())['case_details']['board']
+        summary = details['reference_pour_comparison']
+        assert summary['status'] == measured['status'] == 'UNKNOWN'
+        assert summary['issues'] == measured['issues']
+        assert summary['file'] == str(comparison.relative_to(tmp_path))
         assert manifest['cases'][0]['artifacts'][str(comparison.relative_to(tmp_path))] == digest(comparison)
 
 
