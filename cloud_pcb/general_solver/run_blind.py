@@ -2451,6 +2451,7 @@ def _run_dense_escape_pass(
     micro_escape: bool = False,
     skip_coupled_pairs: bool = False,
     local_output_preroute: bool = False,
+    extended_micro_escape_budget: bool = False,
 ) -> dict[str, Any]:
     """Execute one dense-escape routing pass (standard or fine-pitch micro-escape)."""
     from copy import deepcopy
@@ -2610,18 +2611,25 @@ def _run_dense_escape_pass(
         tune.write_text("\n".join(lines) + "\n", encoding="utf-8")
         cmd.append(f"--tune={tune}")
 
+    def routing_command(command: list[str]) -> list[str]:
+        if micro_escape and extended_micro_escape_budget:
+            # Check-only replays still derive their arguments from the stock command.
+            return ["--max-time=145" if arg == "--max-time=120" else arg for arg in command]
+        return command
+
+    primary_command = routing_command(cmd)
     t0 = time.perf_counter()
     rc = -1
     stdout = stderr = None
     timed_out = False
     try:
-        proc = subprocess.run(cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=160, check=False)
+        proc = subprocess.run(primary_command, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=160, check=False)
         rc, stdout, stderr = proc.returncode, proc.stdout, proc.stderr
     except subprocess.TimeoutExpired as exc:
         timed_out = True
         stdout, stderr = exc.stdout, exc.stderr
     runtime_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-    rec_primary = save_router_log(cand_dir / "fastroute_primary.log", cmd, rc, stdout, stderr, timed_out=timed_out)
+    rec_primary = save_router_log(cand_dir / "fastroute_primary.log", primary_command, rc, stdout, stderr, timed_out=timed_out)
     rec_primary["log"] = str((cand_dir / "fastroute_primary.log").relative_to(root_outdir))
     router_processes.append(rec_primary)
 
@@ -2652,18 +2660,19 @@ def _run_dense_escape_pass(
                 lines.extend([f"group pair_{i} tolerance={float(pair.get('max_skew_mm', .2))}", "  " + pair["pos_net"], "  " + pair["neg_net"]])
             tune.write_text("\n".join(lines) + "\n", encoding="utf-8")
             ind_cmd.append(f"--tune={tune}")
+        individual_command = routing_command(ind_cmd)
         ta = time.perf_counter()
         ind_rc = -1
         ind_stdout = ind_stderr = None
         ind_timed_out = False
         try:
-            ind_proc = subprocess.run(ind_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=160, check=False)
+            ind_proc = subprocess.run(individual_command, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=160, check=False)
             ind_rc, ind_stdout, ind_stderr = ind_proc.returncode, ind_proc.stdout, ind_proc.stderr
         except subprocess.TimeoutExpired as exc:
             ind_timed_out = True
             ind_stdout, ind_stderr = exc.stdout, exc.stderr
         runtime_ms += round((time.perf_counter() - ta) * 1000.0, 2)
-        rec_ind = save_router_log(cand_dir / "fastroute_individual.log", ind_cmd, ind_rc, ind_stdout, ind_stderr, timed_out=ind_timed_out)
+        rec_ind = save_router_log(cand_dir / "fastroute_individual.log", individual_command, ind_rc, ind_stdout, ind_stderr, timed_out=ind_timed_out)
         rec_ind["log"] = str((cand_dir / "fastroute_individual.log").relative_to(root_outdir))
         router_processes.append(rec_ind)
         if ind_rc == 0 and ind_ses.exists() and ind_rep.exists():
@@ -2842,6 +2851,7 @@ def _run_dense_escape_candidate(
     router_processes: list[dict[str, Any]],
     *,
     local_output_preroute: bool = False,
+    extended_micro_escape_budget: bool = False,
 ) -> dict[str, Any]:
     """Run a uniform dense-escape routing candidate using rule-sized vias, octagonal guards,
     aligned structure clearance, decoupled differential-pair foreign clearance, conservative
@@ -2864,6 +2874,7 @@ def _run_dense_escape_candidate(
             micro_escape=True,
             skip_coupled_pairs=(pass1["route_mode"] == "dense_escape_individual"),
             local_output_preroute=local_output_preroute,
+            extended_micro_escape_budget=extended_micro_escape_budget,
         )
         pass1["candidates_log"].extend(pass2.get("candidates_log", []))
         if pass2.get("ok"):
@@ -2925,6 +2936,7 @@ def run_blind_solver(
     dense_escape_repair: bool = False,
     local_output_preroute: bool = False,
     extended_primary_optimizer_budget: bool = False,
+    extended_micro_escape_budget: bool = False,
 ) -> dict[str, Any]:
     """Execute end-to-end blind PCB build on any blind_spec.json."""
     from cloud_pcb.general_solver.electrical import derive_electrical_requirements
@@ -3377,6 +3389,7 @@ def run_blind_solver(
         cand = _run_dense_escape_candidate(
             spec, placed, board_poly, corridors, pairs_lines, pairs_path, outdir, router_processes,
             local_output_preroute=local_output_preroute,
+            extended_micro_escape_budget=extended_micro_escape_budget,
         )
         route_candidates.extend(cand.get("candidates_log", []))
         save_json(outdir / "router_processes.json", router_processes)
@@ -3559,6 +3572,7 @@ def main() -> None:
     parser.add_argument("--dense-escape-repair", action="store_true", help="Enable safe primary DSN pin quoting, touching-pad/EPAD ground propagation, generalized direct repair, and unrouted-incumbent dense-escape candidate")
     parser.add_argument("--local-output-preroute", action="store_true", help="In micro-escape, pre-route geometric links for proven local output decouplers")
     parser.add_argument("--extended-primary-optimizer-budget", action="store_true", help="Allow 130 seconds total and 85 seconds per optimizer stage on the first FastRoute attempt")
+    parser.add_argument("--extended-micro-escape-budget", action="store_true", help="Allow 145 seconds total for each micro-escape FastRoute attempt")
     args = parser.parse_args()
     res = run_blind_solver(
         args.spec, args.outdir, derive_power=args.derive_power, scoped_power=args.scoped_power,
@@ -3567,6 +3581,7 @@ def main() -> None:
         placement_recovery=args.placement_recovery, two_sided_recovery=args.two_sided_recovery,
         dense_escape_repair=args.dense_escape_repair, local_output_preroute=args.local_output_preroute,
         extended_primary_optimizer_budget=args.extended_primary_optimizer_budget,
+        extended_micro_escape_budget=args.extended_micro_escape_budget,
     )
     print(json.dumps({
         "project": res["project_name"],

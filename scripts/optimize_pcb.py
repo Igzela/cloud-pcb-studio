@@ -363,7 +363,8 @@ def run_round(args):
     snapshot=source_snapshot(args.suite)
     experiment = dict(code=snapshot, variant=args.variant, inputs={c['id']:c['spec_sha256'] for c in suite['cases'] if c['id'] in selected}, case_timeout_s=args.case_timeout)
     jvm_runtime = None
-    extended_primary_optimizer_budget = args.variant == 'primary-route-budget'
+    extended_micro_escape_budget = args.variant == 'primary-and-micro-route-budget'
+    extended_primary_optimizer_budget = extended_micro_escape_budget or args.variant == 'primary-route-budget'
     dense_escape = extended_primary_optimizer_budget or args.variant in ('dense-escape-repair', 'local-output-preroute')
     if dense_escape or args.variant in ('freerouting-jvm', 'direct-repair', 'placement-recovery', 'two-sided-recovery'):
         from cloud_pcb.layout_route.freerouting_runtime import resolve_freerouting_jvm
@@ -427,6 +428,8 @@ def run_round(args):
                     command.append('--dense-escape-repair')
                 if extended_primary_optimizer_budget:
                     command.append('--extended-primary-optimizer-budget')
+                if extended_micro_escape_budget:
+                    command.append('--extended-micro-escape-budget')
                 if args.variant == 'local-output-preroute':
                     command.append('--local-output-preroute')
                 read_copied_input(copied, expected_sha)
@@ -510,7 +513,7 @@ def main():
     run.add_argument('--variant', choices=(
         'stable', 'supply-semantics', 'scoped-supply', 'octagonal-fanout', 'value-normalize',
         'freerouting-jvm', 'direct-repair', 'placement-recovery', 'two-sided-recovery',
-        'dense-escape-repair', 'local-output-preroute', 'primary-route-budget',
+        'dense-escape-repair', 'local-output-preroute', 'primary-route-budget', 'primary-and-micro-route-budget',
     ), default='stable')
     run.add_argument('--resume-from', type=Path, help='reuse verified case checkpoints from an unfinalized run directory')
     args=parser.parse_args()
