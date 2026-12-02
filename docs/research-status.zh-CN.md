@@ -4,7 +4,7 @@
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
 
-12 月 2 日两次恢复均从 Case 1–4 的检查点复用 192 个文件。第二次中断时 Case 5 已写入板和铜图，尚缺独立复查和清单记录。当前完成轮次保持原工具链、源码和输入，420 项测试通过，用时 105.58 秒，前四板均完成复审并再次写入检查点。Case 5 正在重新求解，之后为 Case 10 和 11。[当前清单](../artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/manifest.json) · [上次续跑清单](../artifacts/optimization/runs/20261201T192153742310Z-integrated-cam-lands-resumed/manifest.json)
+12 月 2 日两次恢复均从 Case 1–4 的检查点复用 192 个文件。第二次中断时 Case 5 已写入板和铜图，尚缺独立复查和清单记录。当前完成轮次保持原工具链、源码和输入，420 项测试通过，用时 105.58 秒，前四板均完成复审。Case 5 重新求解用时 722.095 秒，四层各匹配 137 个铜盘，无证据错误，活动基线已知的一处独立 LVS 开路仍可复现。五板共 281 个产物已登清单，Case 10 正在求解。[当前清单](../artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/manifest.json) · [上次续跑清单](../artifacts/optimization/runs/20261201T192153742310Z-integrated-cam-lands-resumed/manifest.json)
 
 四块已完成板都通过铜盘检查。Case 3 各铜层匹配 184 个，线长从 1123.486 降至 1115.612 mm。Case 4 各铜层匹配 435 个，线长从 3226.585 增至 3234.817 mm，触发逐板退步条件。全量比较仍在运行。
 
