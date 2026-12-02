@@ -1,0 +1,239 @@
+{
+  "project": "sima_bldc_motor_driver",
+  "total_placed": 74,
+  "gnd_fanout_stats": {
+    "fanout_vias_added": 42,
+    "gnd_smd_pads_total": 46,
+    "unvia_gnd_pins": [],
+    "selected_ground_net": "GND",
+    "via_guard_geometry": "circumscribed_octagon",
+    "via_guard_area_reclaimed_sum_mm2": 4.482324,
+    "via_guard_area_statistic": "sum over vias, not union area; original protection radii unchanged"
+  },
+  "bakeoff": [
+    {
+      "engine": "fastroute_v0.1.14",
+      "success": true,
+      "routed_nets": 57,
+      "total_nets": 57,
+      "unrouted_nets": 0,
+      "via_count": 120,
+      "total_wirelength_mm": 1131.2882,
+      "runtime_ms": 353295.31,
+      "notes": "rc=0, raw_violations=0, real_violations=0, layers=['B.Cu', 'F.Cu', 'In2.Cu']; dense_escape_repair candidate accepted"
+    },
+    {
+      "engine": "freerouting_jvm_v2.5.0",
+      "success": false,
+      "routed_nets": 54,
+      "total_nets": 56,
+      "unrouted_nets": 21,
+      "via_count": 68,
+      "total_wirelength_mm": 803.563,
+      "runtime_ms": 25659.71,
+      "notes": "LVS open-network count after pours; router counts and layer checks reported separately"
+    }
+  ],
+  "gnd_pour_stats": {
+    "board_area_mm2": 2500.0,
+    "pour_area_mm2": 2246.326,
+    "fill_ratio": 0.8985,
+    "f_cu_pour_mm2": 1772.716,
+    "b_cu_pour_mm2": 2118.736,
+    "stitching_vias_added": 32,
+    "antipad_cutouts": 106,
+    "is_empty": false,
+    "power_islands": []
+  },
+  "audit": {
+    "pygerber_all_ok": true,
+    "pygerber_by_layer": {
+      "F_Cu.gbr": true,
+      "In1_Cu.gbr": true,
+      "In2_Cu.gbr": true,
+      "B_Cu.gbr": true,
+      "F_Mask.gbr": true,
+      "B_Mask.gbr": true,
+      "F_Paste.gbr": true,
+      "B_Paste.gbr": true,
+      "F_SilkS.gbr": true,
+      "B_SilkS.gbr": true,
+      "Edge_Cuts.gbr": true
+    },
+    "pth_hole_count": 182,
+    "npth_hole_count": 0,
+    "fabrication_drills": {
+      "passed": true,
+      "groups": {
+        "PTH": {
+          "expected_count": 182,
+          "observed_count": 182,
+          "missing": [],
+          "unexpected": []
+        },
+        "NPTH": {
+          "expected_count": 0,
+          "observed_count": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "issues": []
+    },
+    "min_annular_ring_mm": 0.1247,
+    "annular_ring_violations": 0,
+    "annular_circle_witnesses": [],
+    "silk_to_mask_overlap_mm2": 0.0,
+    "silk_to_mask_overlap_by_side_mm2": {
+      "F": 0.0,
+      "B": 0.0
+    },
+    "copper_edge_margins_mm": {
+      "F_Cu.gbr": 0.5,
+      "In1_Cu.gbr": 0.5,
+      "In2_Cu.gbr": 0.5,
+      "B_Cu.gbr": 0.5
+    },
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "min_inter_net_clearance_mm": 0.1317,
+    "track_widths": {
+      "status": "PASS",
+      "passed": true,
+      "required_min_width_mm": 0.1,
+      "observed_min_width_mm": 0.125,
+      "measured_tracks": 944,
+      "violations": [],
+      "issues": []
+    },
+    "fabrication_lands": {
+      "status": "PASS",
+      "passed": true,
+      "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb",
+      "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers",
+      "y_flip_mm": 50.0,
+      "sha256": {
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb": "a4d04b564ab55f277b8236c713a21708adb4cf69b66e7650e5331e419a32f435",
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/F_Cu.gbr": "6f98ad76cb48071a8e690d61d294e3c0eda5420ec8dec8ff224f2a788e6b481d",
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/In1_Cu.gbr": "6e8bb90e346876eeedc9b8697b6673986e3ea1eb23fc163ce5ff3f1dd20e161f",
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/In2_Cu.gbr": "03ad4c4f05e43260bd7d2836edfc531eb8b2051032e62f2b32252133595ee4e2",
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/B_Cu.gbr": "c3d504ac8c81969085dd51b2cf3459faa584b0e21079643d23a73844618350c4"
+      },
+      "layers": {
+        "F.Cu": {
+          "expected_count": 182,
+          "matched_count": 182,
+          "findings": []
+        },
+        "In1.Cu": {
+          "expected_count": 182,
+          "matched_count": 182,
+          "findings": []
+        },
+        "In2.Cu": {
+          "expected_count": 182,
+          "matched_count": 182,
+          "findings": []
+        },
+        "B.Cu": {
+          "expected_count": 182,
+          "matched_count": 182,
+          "findings": []
+        }
+      },
+      "issues": []
+    },
+    "legacy_projected_lvs_opens": [
+      "GND (107 islands)"
+    ],
+    "independent_4layer": {
+      "lvs_opens": [],
+      "lvs_shorts": [],
+      "rf_keepout": [],
+      "via_in_pad_violations": [],
+      "mechanical": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "D1",
+          "D10",
+          "D11",
+          "D12",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "J1",
+          "J102",
+          "J2",
+          "J201",
+          "J202",
+          "J3",
+          "J301",
+          "J302",
+          "Q1",
+          "Q2",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R3",
+          "R33",
+          "R34",
+          "R35",
+          "R36",
+          "R37",
+          "R38",
+          "R39",
+          "R4",
+          "R40",
+          "R41",
+          "R42",
+          "R43",
+          "R44",
+          "R45",
+          "R46",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U201",
+          "U301"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      },
+      "passed": true
+    }
+  }
+}
