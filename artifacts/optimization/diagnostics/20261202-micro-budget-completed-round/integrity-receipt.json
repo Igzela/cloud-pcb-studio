@@ -1,0 +1,345 @@
+{
+  "status": "complete",
+  "approved_baseline": false,
+  "manifest_sha256": "c2affa4a4a7c5857a64d3e98941e1e8e219149e70cce180356ccc0400b91e43b",
+  "tested": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "================ 434 passed, 5165 warnings in 91.92s (0:01:31) =================",
+    "sha256": "a7c3bb5ab96cdf8b766c592c7380bd6e927a730273c9bc8de1a0ed79b81fcd6f"
+  },
+  "checkpoint_binding_commit": "da12311a51925a16844526cc36ee72197ce71b21",
+  "cases": {
+    "case1": {
+      "status": "complete",
+      "files": 39,
+      "runtime_s": 81.957,
+      "reused_from": null,
+      "copper": "PASS",
+      "independent_opens": 0,
+      "hard_gate_failures": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "evidence_errors": [],
+      "layers": {
+        "F.Cu": {
+          "expected": 122,
+          "matched": 122
+        },
+        "In1.Cu": {
+          "expected": 122,
+          "matched": 122
+        },
+        "In2.Cu": {
+          "expected": 122,
+          "matched": 122
+        },
+        "B.Cu": {
+          "expected": 122,
+          "matched": 122
+        }
+      },
+      "matched_inventory_hashes": {
+        "routed.kicad_pcb": "ef7a055bf353051d857106476c692711b8172f696393fed62f04ab06b461920a",
+        "gerbers/F_Cu.gbr": "9eeb8511607504bdfc4cc7dbe93978da369f80b3e37a4e015a945074eed82074",
+        "gerbers/In1_Cu.gbr": "2df2cb2581771c8e47f6b7a1ef2e002a5ed76d8492f1dee6ee19c2d741d2c4c7",
+        "gerbers/In2_Cu.gbr": "3ed27adc767ae56ce807ab10d88221ab790ab67332b73d24a21a0e0bdc47e1d0",
+        "gerbers/B_Cu.gbr": "d753d0e6b326049ecee426384d85f128e2ffd9a24c77ead3bb37e67bca50ab5e"
+      }
+    },
+    "case2": {
+      "status": "complete",
+      "files": 39,
+      "runtime_s": 134.518,
+      "reused_from": null,
+      "copper": "PASS",
+      "independent_opens": 0,
+      "hard_gate_failures": [
+        "mechanical_zero_with_verified_envelopes",
+        "rf_all_four_layers_clear"
+      ],
+      "evidence_errors": [],
+      "layers": {
+        "F.Cu": {
+          "expected": 170,
+          "matched": 170
+        },
+        "In1.Cu": {
+          "expected": 170,
+          "matched": 170
+        },
+        "In2.Cu": {
+          "expected": 170,
+          "matched": 170
+        },
+        "B.Cu": {
+          "expected": 170,
+          "matched": 170
+        }
+      },
+      "matched_inventory_hashes": {
+        "routed.kicad_pcb": "d901d4476989889434f76379ca6a203289943296aeb20f36caeee4415854b7aa",
+        "gerbers/F_Cu.gbr": "2968dc973ade759c91e0dc1824e906c974b457c85b743e8483d9c819ed71e9f1",
+        "gerbers/In1_Cu.gbr": "df8de740abb33da3923a6e7ffa0f853da0f5ac3bd761a9ffc35cfb8bc76837c9",
+        "gerbers/In2_Cu.gbr": "9bf69136ed3a1bd8d2d5789b581d65b52a66eb24c0f46372822c1dd451501fe2",
+        "gerbers/B_Cu.gbr": "eb6946d2a11701696208c5036d11545bbd63e06258168f6bb2a01f86985e8ce9"
+      }
+    },
+    "case3": {
+      "status": "complete",
+      "files": 63,
+      "runtime_s": 537.416,
+      "reused_from": null,
+      "copper": "PASS",
+      "independent_opens": 0,
+      "hard_gate_failures": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "evidence_errors": [],
+      "layers": {
+        "F.Cu": {
+          "expected": 182,
+          "matched": 182
+        },
+        "In1.Cu": {
+          "expected": 182,
+          "matched": 182
+        },
+        "In2.Cu": {
+          "expected": 182,
+          "matched": 182
+        },
+        "B.Cu": {
+          "expected": 182,
+          "matched": 182
+        }
+      },
+      "matched_inventory_hashes": {
+        "routed.kicad_pcb": "a4d04b564ab55f277b8236c713a21708adb4cf69b66e7650e5331e419a32f435",
+        "gerbers/F_Cu.gbr": "6f98ad76cb48071a8e690d61d294e3c0eda5420ec8dec8ff224f2a788e6b481d",
+        "gerbers/In1_Cu.gbr": "6e8bb90e346876eeedc9b8697b6673986e3ea1eb23fc163ce5ff3f1dd20e161f",
+        "gerbers/In2_Cu.gbr": "03ad4c4f05e43260bd7d2836edfc531eb8b2051032e62f2b32252133595ee4e2",
+        "gerbers/B_Cu.gbr": "c3d504ac8c81969085dd51b2cf3459faa584b0e21079643d23a73844618350c4"
+      }
+    },
+    "case4": {
+      "status": "complete",
+      "files": 51,
+      "runtime_s": 463.259,
+      "reused_from": null,
+      "copper": "PASS",
+      "independent_opens": 0,
+      "hard_gate_failures": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "evidence_errors": [],
+      "layers": {
+        "F.Cu": {
+          "expected": 424,
+          "matched": 424
+        },
+        "In1.Cu": {
+          "expected": 424,
+          "matched": 424
+        },
+        "In2.Cu": {
+          "expected": 424,
+          "matched": 424
+        },
+        "B.Cu": {
+          "expected": 424,
+          "matched": 424
+        }
+      },
+      "matched_inventory_hashes": {
+        "routed.kicad_pcb": "289666dd3b3a1af9caa897fc1ee8e234cf8d66e5964fdae3079eccab559635da",
+        "gerbers/F_Cu.gbr": "60a427eab94ea10c190aee6a41b6aeb6eec11ce890e0c26d5e38ec5a013306ad",
+        "gerbers/In1_Cu.gbr": "84b653da6888d965277847bcf4cfc0459d32612d10fe719e560e244cf5afd59a",
+        "gerbers/In2_Cu.gbr": "20407abc7073d649f708b46e60c398df3b873a3fdebf533f353abcc677080721",
+        "gerbers/B_Cu.gbr": "ee79355bd25835be443b6c5d89ec6319432d725656602609d6a3c5e3fc698e58"
+      }
+    },
+    "case5": {
+      "status": "complete",
+      "files": 89,
+      "runtime_s": 755.538,
+      "reused_from": null,
+      "copper": "PASS",
+      "independent_opens": 1,
+      "hard_gate_failures": [
+        "copper_edge_ge_050",
+        "independent_lvs_opens_zero",
+        "mechanical_zero_with_verified_envelopes",
+        "unrouted_zero"
+      ],
+      "evidence_errors": [],
+      "layers": {
+        "F.Cu": {
+          "expected": 137,
+          "matched": 137
+        },
+        "In1.Cu": {
+          "expected": 137,
+          "matched": 137
+        },
+        "In2.Cu": {
+          "expected": 137,
+          "matched": 137
+        },
+        "B.Cu": {
+          "expected": 137,
+          "matched": 137
+        }
+      },
+      "matched_inventory_hashes": {
+        "routed.kicad_pcb": "2d93ddac9e0dad1da52e914afba831d5efc0dff7be202d8d9a2da92e3f5dcbfe",
+        "gerbers/F_Cu.gbr": "eafbfaf209b7ac763d84002c63c305d8f320d6a10e489c96a52a5a5cb6bcce23",
+        "gerbers/In1_Cu.gbr": "048675d4b830f29725c41646d6f3b13c66f520c3e24a293efcc2a5cf6cac3221",
+        "gerbers/In2_Cu.gbr": "ca8c69df62c0dfd37f2067d8b787d98221d7cd67665297320c2cfb9c3252b963",
+        "gerbers/B_Cu.gbr": "2d6f0c68171e2a605a0c925ab955587748ba0be7cee1630dfdeedeafe5d07930"
+      }
+    },
+    "case10": {
+      "status": "complete",
+      "files": 95,
+      "runtime_s": 692.685,
+      "reused_from": null,
+      "copper": "PASS",
+      "independent_opens": 0,
+      "hard_gate_failures": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "evidence_errors": [],
+      "layers": {
+        "F.Cu": {
+          "expected": 175,
+          "matched": 175
+        },
+        "In1.Cu": {
+          "expected": 175,
+          "matched": 175
+        },
+        "In2.Cu": {
+          "expected": 175,
+          "matched": 175
+        },
+        "B.Cu": {
+          "expected": 175,
+          "matched": 175
+        }
+      },
+      "matched_inventory_hashes": {
+        "routed.kicad_pcb": "e00e89181e3b595440572592762fee998d9766ddc8c5ef871487a9ccf9470a82",
+        "gerbers/F_Cu.gbr": "5704164799b9e139cab33b317e2cc9b4994e84c360c2938a3f38e9da1bb1bf70",
+        "gerbers/In1_Cu.gbr": "f6ea90adf209842fa82445759d70cfa9f58124a3ff8614d11ce2bbace0980afe",
+        "gerbers/In2_Cu.gbr": "8d70e12906f7b2e08baff2da71728f33eda09316b44f61613d518a1d4cebc8e0",
+        "gerbers/B_Cu.gbr": "ed23eb3c54332a0391a6416fa933a922c3fd7705f90c38bb492a8c8f21bcd0fd"
+      }
+    },
+    "case11": {
+      "status": "complete",
+      "files": 64,
+      "runtime_s": 443.815,
+      "reused_from": null,
+      "copper": "PASS",
+      "independent_opens": 0,
+      "hard_gate_failures": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "evidence_errors": [],
+      "layers": {
+        "F.Cu": {
+          "expected": 185,
+          "matched": 185
+        },
+        "In1.Cu": {
+          "expected": 185,
+          "matched": 185
+        },
+        "In2.Cu": {
+          "expected": 185,
+          "matched": 185
+        },
+        "B.Cu": {
+          "expected": 185,
+          "matched": 185
+        }
+      },
+      "matched_inventory_hashes": {
+        "routed.kicad_pcb": "5bff368bb3ec3f596f53077d75ed9b585818fb52838fdf91ced698b62a45a907",
+        "gerbers/F_Cu.gbr": "5b01ee26b63af5ce8a76cea9ba2af6dc4bb0702bdaf2d2496a47c490a4efb3e9",
+        "gerbers/In1_Cu.gbr": "40f92c78b3d00f0be459e2f665804313feed3aa8a6043ef27bdbb90a6b2b3228",
+        "gerbers/In2_Cu.gbr": "39b48cc35b1affca8d74ba7ff6e62fb36246910fbcd6ac4f0586bb65f2b167af",
+        "gerbers/B_Cu.gbr": "7300b27dfde918ce65a74933bc814733872c7f81b5a33cfbc9b509e07fe8a11d"
+      }
+    }
+  },
+  "decision": {
+    "eligible_for_baseline": false,
+    "hard_gates_passed": false,
+    "engineering_pass": null,
+    "engineering_acceptance": "not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence",
+    "regressions": [
+      {
+        "case": "case3",
+        "metric": "wirelength_mm",
+        "before": 1123.486,
+        "after": 1131.289
+      },
+      {
+        "case": "case10",
+        "metric": "wirelength_mm",
+        "before": 1618.22,
+        "after": 1618.302
+      }
+    ],
+    "improvements": [
+      {
+        "case": "case1",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case2",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case3",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case4",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case5",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case10",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case11",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      }
+    ],
+    "invalid": [],
+    "full_suite": true,
+    "tests_passed": true,
+    "policy": "per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length never rewarded; improvement is not engineering acceptance"
+  }
+}
