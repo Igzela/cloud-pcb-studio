@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from cloud_pcb.general_solver.electrical import derive_electrical_requirements,voltage_label
-from cloud_pcb.general_solver.optimization import GERBER_LAYERS,REQUIRED_GATES,compare_candidate,input_conflicts,report_metrics,digest
+from cloud_pcb.general_solver.optimization import GERBER_LAYERS,REQUIRED_GATES,TRACK_WIDTH_GATE,compare_candidate,input_conflicts,report_metrics,digest
 from scripts import optimize_pcb as workflow
 
 
@@ -191,6 +191,94 @@ def test_regressing_qor_or_omitting_a_case_blocks_promotion():
     a=measurement();b=copy.deepcopy(a);b['values']['cap_distance_mm']=9.
     assert not compare_candidate({'x':a},{'x':b},full_suite=True,tests_passed=True)['eligible_for_baseline']
     assert compare_candidate({'x':a,'y':a},{'x':a},full_suite=False,tests_passed=True)['invalid']
+
+
+def differential_measurement(status, interval=None, **kwargs):
+    result = measurement(**kwargs)
+    pair = dict(pos_net='test+', neg_net='test-', max_skew_mm=.2, status=status)
+    if interval is not None:
+        pair['skew_interval_mm'] = interval
+    result['differential_paths'] = {'pairs': [pair]}
+    return result
+
+
+def test_measured_skew_regression_blocks_promotion_even_after_an_open_closes():
+    before = differential_measurement('FAIL', [1.01, 1.03], opens=1, unrouted=1)
+    after = differential_measurement('FAIL', [23.42, 23.44])
+    decision = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline'] and decision['improvements']
+    assert decision['regressions'][0]['metric'] == 'differential_skew_excess_mm'
+    assert decision['regressions'][0]['pair'] == ['test+', 'test-']
+
+
+def test_losing_previously_measured_path_evidence_invalidates_the_comparison():
+    before = differential_measurement('PASS', [.12, .13])
+    after = differential_measurement('UNKNOWN')
+    decision = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline'] and not decision['regressions']
+    assert decision['invalid'][0]['pair'] == ['test+', 'test-']
+
+
+def test_compare_skew_accounts_for_alignment_interval_and_respects_limit():
+    before = differential_measurement('FAIL', [.605, .607])
+    after = differential_measurement('FAIL', [.606, .608])
+    overlap = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert not overlap['regressions'] and not overlap['improvements']
+    passing = differential_measurement('PASS', [.1, .102])
+    improved = compare_candidate({'board': before}, {'board': passing}, full_suite=True, tests_passed=True)
+    assert improved['eligible_for_baseline']
+    assert improved['improvements'][0]['metric'] == 'differential_skew_excess_mm'
+
+
+def test_serialized_trace_width_blocks_false_promotion(tmp_path):
+    from kiutils.board import Board
+    from kiutils.items.brditems import Segment
+    from kiutils.items.common import Net, Position
+
+    pcb = tmp_path / 'measure.kicad_pcb'
+    board = Board(version='20240108', generator='pcbnew')
+    board.nets.append(Net(number=1, name='rail'))
+    track = Segment(start=Position(X=2, Y=2), end=Position(X=3, Y=2), width=.100, layer='F.Cu', net=1,
+                    tstamp='12345678-1234-4321-1234-123456789abc')
+    board.traceItems.append(track)
+    board.to_file(str(pcb))
+    before = report_metrics(report(unrouted=1, opens=1), pcb)
+    assert before['track_widths']['status'] == 'PASS'
+
+    track.width = .0136
+    board.to_file(str(pcb))
+    after = report_metrics(report(), pcb)
+    assert after['track_widths']['observed_min_width_mm'] == .0136
+    assert not after['hard_pass']
+    decision = compare_candidate({'x': before}, {'x': after}, full_suite=True, tests_passed=True)
+    assert decision['improvements'] and not decision['eligible_for_baseline']
+    assert TRACK_WIDTH_GATE in {item['metric'] for item in decision['regressions']}
+
+    published = report()
+    published['hard_gates'][TRACK_WIDTH_GATE] = False
+    published['hard_gates_passed'] = False
+    published['audit']['track_widths'] = json.loads(json.dumps(after['track_widths']))
+    assert not report_metrics(published, pcb)['evidence_errors']
+
+    fabricated = report()
+    fabricated['hard_gates'][TRACK_WIDTH_GATE] = True
+    fabricated['audit']['track_widths'] = dict(before['track_widths'], required_min_width_mm=.01)
+    checked = report_metrics(fabricated, pcb)
+    assert not checked['hard_pass'] and TRACK_WIDTH_GATE in checked['failed_gates']
+    assert checked['track_widths']['required_min_width_mm'] == .100
+    assert any('contradicts' in issue for issue in checked['evidence_errors'])
+
+    absent_board = report_metrics(fabricated)
+    assert not absent_board['hard_pass']
+    assert TRACK_WIDTH_GATE in absent_board['failed_gates']
+    assert any('serialized PCB required' in issue for issue in absent_board['evidence_errors'])
+
+    missing = report_metrics(report(), tmp_path / 'missing.kicad_pcb')
+    assert missing['track_widths']['status'] == 'UNKNOWN' and missing['evidence_errors']
+    unverified = report_metrics(fabricated, tmp_path / 'missing.kicad_pcb')
+    assert unverified['track_widths']['status'] == 'UNKNOWN' and not unverified['hard_pass']
+    omitted = compare_candidate({'x': before}, {'x': report_metrics(report())}, full_suite=True, tests_passed=True)
+    assert any('track width evidence missing' in item['reason'] for item in omitted['invalid'])
 
 
 def test_missing_evidence_and_fabricated_passes_fail_closed():

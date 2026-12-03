@@ -86,7 +86,7 @@ python -m scripts.optimize_pcb history
 
 1. 全部已注册回归案例覆盖；pytest 返回成功。
 2. 每板都有完整、相互一致的审计证据和通过的离线浏览器检查。
-3. 逐板未布通、独立开短路、真实间距、Via-in-Pad、全部 11 层 Gerber、孔环、双面丝印、板边铜距、RF 和机械证据均不退步。过去通过的门禁不得变失败。
+3. 逐板未布通、独立开短路、真实间距、Via-in-Pad、最小走线宽度、全部 11 层 Gerber、孔环、双面丝印、板边铜距、RF 和机械证据均不退步。过去通过的门禁不得变失败。
 4. 电容距离代理值、地填充不足量等已比较质量指标也不退步。线长仅在前后两板均完整布通且 LVS 无开短路时比较。
 5. 至少有一项实际改善。指标相同不能凭“又跑了一轮”晋升。
 
@@ -152,6 +152,30 @@ python -m scripts.compare_reference_pours baseline.kicad_pcb candidate.kicad_pcb
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
 状态 `complete` 和进程退出码 0 表示本轮完整执行，不表示候选达标或应晋升。自动化消费者必须读取 `decision.eligible_for_baseline`、`decision.regressions`、`decision.invalid` 和 `last_run.json` 的 `promoted`；不能仅凭退出码或绿色测试把 PCB 判为合格。
+
+## 差分端到端几何长度
+
+从 KiCad 板和盲规范独立复核已声明差分对。工具按网表定位端点，以各铜层的走线中心线和叠层中的过孔段建立几何路径。报告每路长度、端点对齐引入的误差上界，以及与 `max_skew_mm` 比较的范围。额外支线不计入端到端长度。
+
+```bash
+source scripts/env.sh
+python -m scripts.verify_differential_paths routed.kicad_pcb --spec blind_spec.json
+```
+
+退出码 `0` 表示所有已声明长度差条件通过，`1` 表示至少一个差分对超限，`2` 表示证据不足或无法读取。端点歧义、缺失叠层、多个中心线路径、覆铜承担的连接或未支持的走线类型均保留 `UNKNOWN`。结果覆盖几何长度。实际时延、阻抗和串扰另行验证。
+
+候选比较阶段从活动基线和候选的原始 KiCad 板重新测量。已测到的差分路径缺失会阻止晋升，超过长度差要求的部分若在测量误差范围以外明确增大，也计为退步。基线为 `UNKNOWN` 的差分对保留测量缺口，复查任务列出可定位的原始原因。
+
+## 最小走线宽度
+
+独立遍历 KiCad 板中的线段和圆弧，读取实际序列化宽度。单板检查可指定适用的门槛。
+
+```bash
+source scripts/env.sh
+python -m scripts.verify_trace_widths routed.kicad_pcb --min-width-mm 0.100
+```
+
+报告包含实测最小线宽和每处违规的网络、铜层、坐标与宽度。退出码 `0` 表示线宽通过，`1` 表示测得违规，`2` 表示证据不足或无法读取。直接求解将 0.100 mm 最低线宽门禁及实测证据写入 `blind_run_report.json`。七板比较从基线和候选的板文件重测该下限，并核对任何已声明的线宽门禁。更严格的网类要求及供电载流与温升需另行验证。
 
 ## 过孔保护几何实验与路由器日志
 
