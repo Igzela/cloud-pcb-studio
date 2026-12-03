@@ -1,0 +1,126 @@
+{
+  "case": "case10",
+  "stage": "dense_escape_individual",
+  "samples": [
+    {
+      "run": "20261122T134458373666Z-exact-geometry-and-micro-escape",
+      "dsn_sha256": "31623d631d4f95db05d94fc7e3543db3f11be876d05136ac6f6ad6867b0e1aa8",
+      "tuning_sha256": "76e57cc06efd15a3fc5bb8c4846b1e405aab6d73b82fb9e21d8e5023cdbf66ce",
+      "ses_sha256": "856e3bf8822b0b8836491b4fe395b28d7d3508f0c017ab389ddbe1654c789c86",
+      "log": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case10/dense_escape_candidate/fastroute_individual.log",
+      "log_sha256": "f5fa5dcbfc9b3495e421046220a26686164b3d73031de7c8df37a7bcb57c1753",
+      "excerpts": [
+        "75:   31.729 INFO  Optimization stage started. Baseline router score: 981.86, optimizer score: 599.15, incomplete connections: 3, clearance violations: 4.",
+        "76:   31.729 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).",
+        "80:   75.436 INFO  Optimizer pass #1 was completed in 43.71 seconds (236 of 236 candidates) with the score of 622.87 (3 unrouted and 4 violations, 4 of them pre-existing between fixed items).",
+        "83:   91.748 INFO  Optimizer stage timed out.",
+        "87:   96.720 INFO  Optimizer pass #2 was completed in 21.28 seconds (120 of 223 candidates) with the score of 622.87 (3 unrouted and 4 violations, 4 of them pre-existing between fixed items).",
+        "88:   96.722 INFO  Optimization stage completed with timeout: Baseline router score: 981.86, baseline optimizer score: 599.15, final router score: 981.86, final optimizer score: 622.87, completed in 64.99 seconds."
+      ],
+      "wirelength_mm": 1618.22,
+      "invocation": {
+        "args": [
+          "--max-time=110",
+          "--multi-start=2",
+          "--router.autorouter.max_threads=2",
+          "--router.neck_width_um=125",
+          "--router.min_trace_width_um=125",
+          "--layer-heights=0.035,0.245,1.328,1.591",
+          "--router.copper_to_edge_clearance_um=500"
+        ],
+        "returncode": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "run": "20261202T015124954249Z-integrated-cam-lands-completion",
+      "dsn_sha256": "31623d631d4f95db05d94fc7e3543db3f11be876d05136ac6f6ad6867b0e1aa8",
+      "tuning_sha256": "76e57cc06efd15a3fc5bb8c4846b1e405aab6d73b82fb9e21d8e5023cdbf66ce",
+      "ses_sha256": "856e3bf8822b0b8836491b4fe395b28d7d3508f0c017ab389ddbe1654c789c86",
+      "log": "artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case10/dense_escape_candidate/fastroute_individual.log",
+      "log_sha256": "b3722f316084fe06627c179d9c9de5a3aaeb23f1afcdc3d4e94af86fa733e622",
+      "excerpts": [
+        "75:   35.365 INFO  Optimization stage started. Baseline router score: 981.86, optimizer score: 599.15, incomplete connections: 3, clearance violations: 4.",
+        "76:   35.365 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).",
+        "80:   83.703 INFO  Optimizer pass #1 was completed in 48.34 seconds (236 of 236 candidates) with the score of 622.87 (3 unrouted and 4 violations, 4 of them pre-existing between fixed items).",
+        "83:   95.427 INFO  Optimizer stage timed out.",
+        "87:  101.085 INFO  Optimizer pass #2 was completed in 17.38 seconds (88 of 223 candidates) with the score of 622.87 (3 unrouted and 4 violations, 4 of them pre-existing between fixed items).",
+        "88:  101.087 INFO  Optimization stage completed with timeout: Baseline router score: 981.86, baseline optimizer score: 599.15, final router score: 981.86, final optimizer score: 622.87, completed in 65.72 seconds."
+      ],
+      "wirelength_mm": 1618.22,
+      "invocation": {
+        "args": [
+          "--max-time=110",
+          "--multi-start=2",
+          "--router.autorouter.max_threads=2",
+          "--router.neck_width_um=125",
+          "--router.min_trace_width_um=125",
+          "--layer-heights=0.035,0.245,1.328,1.591",
+          "--router.copper_to_edge_clearance_um=500"
+        ],
+        "returncode": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "run": "20261202T120947127072Z-primary-route-budget-resumed",
+      "dsn_sha256": "31623d631d4f95db05d94fc7e3543db3f11be876d05136ac6f6ad6867b0e1aa8",
+      "tuning_sha256": "76e57cc06efd15a3fc5bb8c4846b1e405aab6d73b82fb9e21d8e5023cdbf66ce",
+      "ses_sha256": "856e3bf8822b0b8836491b4fe395b28d7d3508f0c017ab389ddbe1654c789c86",
+      "log": "artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case10/dense_escape_candidate/fastroute_individual.log",
+      "log_sha256": "5d727aa0aa889d7bc168ccd15e9d0ada2dea7fcf398a46ed5b53e94b5a8d155a",
+      "excerpts": [
+        "75:   34.332 INFO  Optimization stage started. Baseline router score: 981.86, optimizer score: 599.15, incomplete connections: 3, clearance violations: 4.",
+        "76:   34.332 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).",
+        "80:   82.426 INFO  Optimizer pass #1 was completed in 48.09 seconds (236 of 236 candidates) with the score of 622.87 (3 unrouted and 4 violations, 4 of them pre-existing between fixed items).",
+        "83:   94.491 INFO  Optimizer stage timed out.",
+        "87:   99.952 INFO  Optimizer pass #2 was completed in 17.52 seconds (88 of 223 candidates) with the score of 622.87 (3 unrouted and 4 violations, 4 of them pre-existing between fixed items).",
+        "88:   99.954 INFO  Optimization stage completed with timeout: Baseline router score: 981.86, baseline optimizer score: 599.15, final router score: 981.86, final optimizer score: 622.87, completed in 65.63 seconds."
+      ],
+      "wirelength_mm": 1618.22,
+      "invocation": {
+        "args": [
+          "--max-time=110",
+          "--multi-start=2",
+          "--router.autorouter.max_threads=2",
+          "--router.neck_width_um=125",
+          "--router.min_trace_width_um=125",
+          "--layer-heights=0.035,0.245,1.328,1.591",
+          "--router.copper_to_edge_clearance_um=500"
+        ],
+        "returncode": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "run": "20261202T171538050000Z-primary-micro-budget-full",
+      "dsn_sha256": "31623d631d4f95db05d94fc7e3543db3f11be876d05136ac6f6ad6867b0e1aa8",
+      "tuning_sha256": "76e57cc06efd15a3fc5bb8c4846b1e405aab6d73b82fb9e21d8e5023cdbf66ce",
+      "ses_sha256": "6864fd767aaa2554e7da0812d72f2ef761377aa48bbd1207468ac10be00f65c6",
+      "log": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/dense_escape_candidate/fastroute_individual.log",
+      "log_sha256": "88544c43288f9054eac8b02bb241b86da6e878c956080aa0322e90b229bc7b35",
+      "excerpts": [
+        "75:   33.613 INFO  Optimization stage started. Baseline router score: 981.86, optimizer score: 599.15, incomplete connections: 3, clearance violations: 4.",
+        "76:   33.613 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).",
+        "80:   76.399 INFO  Optimizer pass #1 was completed in 42.79 seconds (236 of 236 candidates) with the score of 622.87 (3 unrouted and 4 violations, 4 of them pre-existing between fixed items).",
+        "83:   93.713 INFO  Optimizer stage timed out.",
+        "87:   98.858 INFO  Optimizer pass #2 was completed in 22.45 seconds (136 of 223 candidates) with the score of 626.52 (3 unrouted and 4 violations, 4 of them pre-existing between fixed items).",
+        "88:   98.866 INFO  Optimization stage completed with timeout: Baseline router score: 981.86, baseline optimizer score: 599.15, final router score: 981.86, final optimizer score: 626.52, completed in 65.26 seconds."
+      ],
+      "wirelength_mm": 1618.302,
+      "invocation": {
+        "args": [
+          "--max-time=110",
+          "--multi-start=2",
+          "--router.autorouter.max_threads=2",
+          "--router.neck_width_um=125",
+          "--router.min_trace_width_um=125",
+          "--layer-heights=0.035,0.245,1.328,1.591",
+          "--router.copper_to_edge_clearance_um=500"
+        ],
+        "returncode": 0,
+        "timed_out": false
+      }
+    }
+  ]
+}

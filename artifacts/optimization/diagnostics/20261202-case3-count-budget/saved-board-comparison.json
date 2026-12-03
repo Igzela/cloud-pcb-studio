@@ -1,0 +1,559 @@
+{
+  "status": "complete",
+  "source_sha256": {
+    "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/effective_spec.json": "4ea9f3bbc5b47363365784287d528c78c232fda8c78cdb71e3d7ff6b758a7281",
+    "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/blind_run_report.json": "6838670db5506ffd343eb925a81365e3cde533bfcbbfa0a3ffbe05d052b24887",
+    "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb": "a4d04b564ab55f277b8236c713a21708adb4cf69b66e7650e5331e419a32f435",
+    "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/metrics.json": "f0980276a584853a0441948dbef294c3270dc45284fcfb114507a759993e66c4",
+    "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/dense_escape_candidate/board_unrouted.kicad_pcb": "6e19383139bced09322400d641044da25736919a5cbc14bd56762c64e74186ea",
+    "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/dense_escape_candidate/board.dsn": "339b2a2105ecf0099ebae6ed3d150c9a5b809d74216c571ceb9379e83c2e18a3",
+    "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/dense_escape_candidate/board_fastroute_individual.ses": "9c5c1c6cf83e7184b372520c7acc8543cb1975247935cdfb630db89b6c31d08d",
+    "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/dense_escape_candidate/fastroute_individual_report.json": "b2f49b7ff158e685e368c41acf96a29074106f16c0ed912f0487e5b5d2df872a",
+    "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case3/routed.kicad_pcb": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382"
+  },
+  "candidates": {
+    "archived-control": {
+      "ses_sha256": "9c5c1c6cf83e7184b372520c7acc8543cb1975247935cdfb630db89b6c31d08d",
+      "router_report_sha256": "b2f49b7ff158e685e368c41acf96a29074106f16c0ed912f0487e5b5d2df872a",
+      "board_sha256": "ac38249c6f57707e561040abb483eb63377d4a50233f015decb844bbc071c193",
+      "wirelength_mm": 1131.289,
+      "ground_fill_ratio": 0.8985,
+      "independent_lvs_opens": [],
+      "independent_lvs_shorts": [],
+      "via_in_pad_violations": [],
+      "mechanical": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "D1",
+          "D10",
+          "D11",
+          "D12",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "J1",
+          "J102",
+          "J2",
+          "J201",
+          "J202",
+          "J3",
+          "J301",
+          "J302",
+          "Q1",
+          "Q2",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R3",
+          "R33",
+          "R34",
+          "R35",
+          "R36",
+          "R37",
+          "R38",
+          "R39",
+          "R4",
+          "R40",
+          "R41",
+          "R42",
+          "R43",
+          "R44",
+          "R45",
+          "R46",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U201",
+          "U301"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      },
+      "rf_keepout": [],
+      "width": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 944,
+        "violations": [],
+        "issues": []
+      },
+      "lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/archived-control/routed.kicad_pcb",
+        "gerbers": ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/archived-control/gerbers",
+        "y_flip_mm": 50.0,
+        "sha256": {
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/archived-control/routed.kicad_pcb": "ac38249c6f57707e561040abb483eb63377d4a50233f015decb844bbc071c193",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/archived-control/gerbers/F_Cu.gbr": "6f98ad76cb48071a8e690d61d294e3c0eda5420ec8dec8ff224f2a788e6b481d",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/archived-control/gerbers/In1_Cu.gbr": "6e8bb90e346876eeedc9b8697b6673986e3ea1eb23fc163ce5ff3f1dd20e161f",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/archived-control/gerbers/In2_Cu.gbr": "03ad4c4f05e43260bd7d2836edfc531eb8b2051032e62f2b32252133595ee4e2",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/archived-control/gerbers/B_Cu.gbr": "c3d504ac8c81969085dd51b2cf3459faa584b0e21079643d23a73844618350c4"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 182,
+            "matched_count": 182,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 182,
+            "matched_count": 182,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 182,
+            "matched_count": 182,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 182,
+            "matched_count": 182,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "fabrication": {
+        "pygerber_all_ok": true,
+        "fabrication_drills": {
+          "passed": true,
+          "groups": {
+            "PTH": {
+              "expected_count": 182,
+              "observed_count": 182,
+              "missing": [],
+              "unexpected": []
+            },
+            "NPTH": {
+              "expected_count": 0,
+              "observed_count": 0,
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "issues": []
+        },
+        "min_annular_ring_mm": 0.1247,
+        "annular_ring_violations": 0,
+        "silk_to_mask_overlap_mm2": 0.0,
+        "copper_edge_margins_mm": {
+          "F_Cu.gbr": 0.5,
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5,
+          "B_Cu.gbr": 0.5
+        }
+      },
+      "reference_area_change_mm2": {
+        "B.Cu": 0.784748,
+        "F.Cu": -14.346093,
+        "In1.Cu": 0.69642,
+        "In2.Cu": 8.004272
+      }
+    },
+    "pre-optimization": {
+      "ses_sha256": "c932bd29e7ce28ed32b80d86333d5d13f425f9d3228628798e1d5e06f5ab8ba4",
+      "router_report_sha256": "ccf127fccce90d1b73feb79ea737e028429175a7dc4d58ff6d1f236da4b99055",
+      "board_sha256": "27abcdc8131c7cd060317ef7aac2db2aff2e78459eedb094845988bcb75f1373",
+      "wirelength_mm": 1122.453,
+      "ground_fill_ratio": 0.898,
+      "independent_lvs_opens": [],
+      "independent_lvs_shorts": [],
+      "via_in_pad_violations": [],
+      "mechanical": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "D1",
+          "D10",
+          "D11",
+          "D12",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "J1",
+          "J102",
+          "J2",
+          "J201",
+          "J202",
+          "J3",
+          "J301",
+          "J302",
+          "Q1",
+          "Q2",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R3",
+          "R33",
+          "R34",
+          "R35",
+          "R36",
+          "R37",
+          "R38",
+          "R39",
+          "R4",
+          "R40",
+          "R41",
+          "R42",
+          "R43",
+          "R44",
+          "R45",
+          "R46",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U201",
+          "U301"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      },
+      "rf_keepout": [],
+      "width": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 945,
+        "violations": [],
+        "issues": []
+      },
+      "lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/pre-optimization/routed.kicad_pcb",
+        "gerbers": ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/pre-optimization/gerbers",
+        "y_flip_mm": 50.0,
+        "sha256": {
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/pre-optimization/routed.kicad_pcb": "27abcdc8131c7cd060317ef7aac2db2aff2e78459eedb094845988bcb75f1373",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/pre-optimization/gerbers/F_Cu.gbr": "9ca0da59a4edc03bf1e46b773d2d6fc6f937b12fcd19b30208727e7ce09688bc",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/pre-optimization/gerbers/In1_Cu.gbr": "69bfe2183c3128be92e1d73323f003b297fab3c397788ed6c0d2412f59d8c93b",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/pre-optimization/gerbers/In2_Cu.gbr": "a223b228951ded1f9104815d189fbc2d3667138a48153aac6a431d4fc7acd45f",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/pre-optimization/gerbers/B_Cu.gbr": "5e04a8409c8d8905a1583baf9bbaef9b7c88866fc7d1e75a2d58c182a035e899"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "fabrication": {
+        "pygerber_all_ok": true,
+        "fabrication_drills": {
+          "passed": true,
+          "groups": {
+            "PTH": {
+              "expected_count": 184,
+              "observed_count": 184,
+              "missing": [],
+              "unexpected": []
+            },
+            "NPTH": {
+              "expected_count": 0,
+              "observed_count": 0,
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "issues": []
+        },
+        "min_annular_ring_mm": 0.1247,
+        "annular_ring_violations": 0,
+        "silk_to_mask_overlap_mm2": 0.0,
+        "copper_edge_margins_mm": {
+          "F_Cu.gbr": 0.5,
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5,
+          "B_Cu.gbr": 0.5
+        }
+      },
+      "reference_area_change_mm2": {
+        "B.Cu": -0.381047,
+        "F.Cu": 3.255106,
+        "In1.Cu": -0.655072,
+        "In2.Cu": -1.787365
+      }
+    },
+    "bounded-96": {
+      "ses_sha256": "2fdddea5d4e201ccccb6e23abcc3fed02204b665aa51fa7ae9e30719e34f5bd2",
+      "router_report_sha256": "e36a6c6d782dcbee433fa8f1622ccb9b7e232a047edee84593a6868915283f5d",
+      "board_sha256": "ad872438cdbd87d4c483a0614c815b81abde1d5e5ed7910f7f42bac5e8f2fc68",
+      "wirelength_mm": 1111.152,
+      "ground_fill_ratio": 0.898,
+      "independent_lvs_opens": [],
+      "independent_lvs_shorts": [],
+      "via_in_pad_violations": [],
+      "mechanical": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "D1",
+          "D10",
+          "D11",
+          "D12",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "J1",
+          "J102",
+          "J2",
+          "J201",
+          "J202",
+          "J3",
+          "J301",
+          "J302",
+          "Q1",
+          "Q2",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R3",
+          "R33",
+          "R34",
+          "R35",
+          "R36",
+          "R37",
+          "R38",
+          "R39",
+          "R4",
+          "R40",
+          "R41",
+          "R42",
+          "R43",
+          "R44",
+          "R45",
+          "R46",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U201",
+          "U301"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      },
+      "rf_keepout": [],
+      "width": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 931,
+        "violations": [],
+        "issues": []
+      },
+      "lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/bounded-96/routed.kicad_pcb",
+        "gerbers": ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/bounded-96/gerbers",
+        "y_flip_mm": 50.0,
+        "sha256": {
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/bounded-96/routed.kicad_pcb": "ad872438cdbd87d4c483a0614c815b81abde1d5e5ed7910f7f42bac5e8f2fc68",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/bounded-96/gerbers/F_Cu.gbr": "56b27f529bfb9f9e8503792f919e37f561f41a6b6dbe47513a3069789d229e20",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/bounded-96/gerbers/In1_Cu.gbr": "f33c83cdda979fd1458b7adbf89b73279991d925de0628acad53deb34669fa80",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/bounded-96/gerbers/In2_Cu.gbr": "4f457cd3db2f2e357b8e9a011d550c6b75d6bc0245f3dbfcc6dd321b7a55b5e7",
+          ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/bounded-96/gerbers/B_Cu.gbr": "5f2ac909c6304545fed30f742e1d00c3450ce6df98552c0afe530224f0a812c9"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "fabrication": {
+        "pygerber_all_ok": true,
+        "fabrication_drills": {
+          "passed": true,
+          "groups": {
+            "PTH": {
+              "expected_count": 184,
+              "observed_count": 184,
+              "missing": [],
+              "unexpected": []
+            },
+            "NPTH": {
+              "expected_count": 0,
+              "observed_count": 0,
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "issues": []
+        },
+        "min_annular_ring_mm": 0.1247,
+        "annular_ring_violations": 0,
+        "silk_to_mask_overlap_mm2": 0.0,
+        "copper_edge_margins_mm": {
+          "F_Cu.gbr": 0.5,
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5,
+          "B_Cu.gbr": 0.5
+        }
+      },
+      "reference_area_change_mm2": {
+        "B.Cu": 0.520435,
+        "F.Cu": 5.803706,
+        "In1.Cu": -0.683815,
+        "In2.Cu": 0.045216
+      }
+    }
+  },
+  "negative_control": {
+    "removed_net": "/Left Driver/ILIM",
+    "independent_lvs_opens": [
+      {
+        "net": "/Left Driver/ILIM",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "1": [
+            "R1-1"
+          ],
+          "0": [
+            "U201-3"
+          ]
+        }
+      }
+    ]
+  }
+}

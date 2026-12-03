@@ -1,0 +1,22 @@
+2026-12-02 17:44:47.686 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-12-02 17:44:48.094 INFO   Hardware: 2 CPU cores, 363 CPU score, 2048 MB RAM
+2026-12-02 17:44:48.097 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-12-02 17:44:48.102 INFO   Configured network proxy: proxy:8080
+2026-12-02 17:44:49.649 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-02 17:44:50.031 INFO   [76601C\EF6A52] Loading board file 'board_freerouting.dsn'...
+2026-12-02 17:44:50.160 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-02 17:44:50.546 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-02 17:44:50.576 INFO   [76601C\EF6A52] Job '76601C\EF6A52' started at 2026-12-02T17:44:50.575941879Z.
+2026-12-02 17:44:50.749 INFO   [76601C\EF6A52] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-02 17:44:50.879 INFO   [76601C\EF6A52] Fanout stage started on board '883e9fbbd865cc8b7fd92ab860466a6c' with 120 of 163 SMD pins needing fanout (0 already connected, 43 netless).
+2026-12-02 17:44:55.889 INFO   [76601C\EF6A52] Fanout pass #1 on board '92913c3007f79fa4e3344fcb0a4b8172' completed in 4.96 seconds with 45 SMD pins fanouted, 72 not routed, 0 insert errors, +6 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-02 17:44:58.541 INFO   [76601C\EF6A52] Fanout pass #2 on board '080c0418acbd1fd98c37e2c15717d289' completed in 2.60 seconds with 3 SMD pins fanouted, 62 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-02 17:44:58.986 INFO   [76601C\EF6A52] Fanout pass #3 on board '080c0418acbd1fd98c37e2c15717d289' completed in 0.39 seconds with 0 SMD pins fanouted, 7 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-02 17:44:59.034 INFO   [76601C\EF6A52] Fanout stage completed: started with 120 total SMD pins, completed in 8.14 seconds, escaped pins: 56/120 (46.7%), using 5.16 total CPU seconds, 1.68 GB total allocated, and 179.5 MB peak heap usage.
+2026-12-02 17:44:59.228 INFO   [76601C\EF6A52] Auto-routing stage started on board '080c0418acbd1fd98c37e2c15717d289' with baseline score 266.67 for 60 unrouted items.
+2026-12-02 17:45:19.656 INFO   [76601C\EF6A52] Auto-routing pass #1 on board '080c0418acbd1fd98c37e2c15717d289' was completed in 20.38 seconds with score 613.33 (29 unrouted and 0 violations), using 24.70 CPU seconds and the job allocated 13.29 GB of memory so far.
+2026-12-02 17:45:19.851 INFO   [76601C\EF6A52] Auto-routing stage completed: started with 99 unrouted nets, completed in 29.03 seconds, final score: 613.33 (29 unrouted and 0 violations), using 24.70 total CPU seconds, 13.29 GB total allocated, and 269.1 MB peak heap usage.
+2026-12-02 17:45:19.876 INFO   [76601C\EF6A52] Job '76601C\EF6A52' finished with state: COMPLETED (elapsed: 29.30 seconds, finished at UTC: 2026-12-02T17:45:19.874397585Z).
+2026-12-02 17:45:19.895 INFO   Saving output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/board_freerouting.ses' (SES)...
+2026-12-02 17:45:19.897 INFO   Successfully saved output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/board_freerouting.ses' (45417 bytes).
+
