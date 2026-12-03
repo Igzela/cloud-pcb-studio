@@ -1,0 +1,397 @@
+{
+  "source_sha256": {
+    "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case3/routed.kicad_pcb": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+    ".run/primary-route-budget/case3-dense-variance-probe/saved-board-replay/bounded-96/routed.kicad_pcb": "ad872438cdbd87d4c483a0614c815b81abde1d5e5ed7910f7f42bac5e8f2fc68",
+    "/workspace/pcb-cam-research-handoff/artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/attribute.py": "7d52fd444539ae6015c329ee21d922f8d49f5c72ae565b710c79ad4bca184311"
+  },
+  "ground": "GND",
+  "assumed_antipad_clearance_mm": 0.221,
+  "In1": {
+    "before_mm2": 2245.63064963,
+    "after_mm2": 2244.94683428,
+    "net_change_mm2": -0.68381535,
+    "removed_mm2": 5.24980852,
+    "added_mm2": 4.56599317,
+    "largest_removed_regions": [
+      {
+        "area_mm2": 0.69642084,
+        "bounds_xyxy_mm": [
+          19.13,
+          19.2115,
+          20.072,
+          20.1535
+        ]
+      },
+      {
+        "area_mm2": 0.69642084,
+        "bounds_xyxy_mm": [
+          11.8368,
+          23.0201,
+          12.7788,
+          23.9621
+        ]
+      },
+      {
+        "area_mm2": 0.69642074,
+        "bounds_xyxy_mm": [
+          18.8623,
+          22.9367,
+          19.8043,
+          23.8787
+        ]
+      },
+      {
+        "area_mm2": 0.69642038,
+        "bounds_xyxy_mm": [
+          25.059,
+          19.9341,
+          26.001,
+          20.8761
+        ]
+      },
+      {
+        "area_mm2": 0.66865913,
+        "bounds_xyxy_mm": [
+          12.6626,
+          21.7526,
+          13.6046,
+          22.6946
+        ]
+      }
+    ],
+    "removed_vs_new_track_via_cutouts": {
+      "covered_mm2": 5.24959043,
+      "residual_mm2": 0.00021809,
+      "groups": [
+        {
+          "net": "/Left Driver/HALL_U",
+          "kind": "via",
+          "inclusive_intersection_mm2": 1.39280103,
+          "exclusive_intersection_mm2": 1.39280103,
+          "overlap_bounds_xyxy_mm": [
+            11.8368,
+            22.9367,
+            19.8043,
+            23.9621
+          ]
+        },
+        {
+          "net": "/Left Driver/HALL_V",
+          "kind": "via",
+          "inclusive_intersection_mm2": 1.18007,
+          "exclusive_intersection_mm2": 1.18007,
+          "overlap_bounds_xyxy_mm": [
+            12.6626,
+            20.34117459,
+            27.2001,
+            22.6946
+          ]
+        },
+        {
+          "net": "/Left Driver/HALL_W",
+          "kind": "via",
+          "inclusive_intersection_mm2": 1.39280104,
+          "exclusive_intersection_mm2": 1.39280104,
+          "overlap_bounds_xyxy_mm": [
+            19.13,
+            19.2115,
+            26.001,
+            20.8761
+          ]
+        },
+        {
+          "net": "/Left Driver/W",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.24854619,
+          "exclusive_intersection_mm2": 0.24854619,
+          "overlap_bounds_xyxy_mm": [
+            32.6435,
+            22.589,
+            33.24825544,
+            23.531
+          ]
+        },
+        {
+          "net": "/M1_BRAKE",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.00116869,
+          "exclusive_intersection_mm2": 0.00116869,
+          "overlap_bounds_xyxy_mm": [
+            29.2741,
+            29.1921,
+            30.00914662,
+            29.6638967
+          ]
+        },
+        {
+          "net": "/M1_FAULT",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.65566703,
+          "exclusive_intersection_mm2": 0.65566703,
+          "overlap_bounds_xyxy_mm": [
+            33.0713,
+            20.202,
+            34.0133,
+            21.144
+          ]
+        },
+        {
+          "net": "/Right Driver/ADVANCE",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.32716317,
+          "exclusive_intersection_mm2": 0.32686576,
+          "overlap_bounds_xyxy_mm": [
+            28.67174057,
+            29.8324,
+            34.7413,
+            30.66167055
+          ]
+        },
+        {
+          "net": "/Right Driver/FGSEL",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.02919444,
+          "exclusive_intersection_mm2": 0.02889703,
+          "overlap_bounds_xyxy_mm": [
+            33.7323,
+            30.60791188,
+            34.56351641,
+            31.31441641
+          ]
+        },
+        {
+          "net": "/~{M1_SLEEP}",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.00095687,
+          "exclusive_intersection_mm2": 0.00095687,
+          "overlap_bounds_xyxy_mm": [
+            26.8406,
+            23.2310033,
+            27.7826,
+            23.7028
+          ]
+        },
+        {
+          "net": "/~{M2_SLEEP}",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.02151938,
+          "exclusive_intersection_mm2": 0.02151938,
+          "overlap_bounds_xyxy_mm": [
+            31.9698,
+            20.35913241,
+            32.4536,
+            21.1723
+          ]
+        }
+      ],
+      "largest_residual_regions": [
+        {
+          "area_mm2": 1.88e-06,
+          "bounds_xyxy_mm": [
+            34.0042,
+            20.5811,
+            34.0133,
+            20.7649
+          ]
+        },
+        {
+          "area_mm2": 1.88e-06,
+          "bounds_xyxy_mm": [
+            34.73521251,
+            30.22945695,
+            34.7413,
+            30.37734305
+          ]
+        },
+        {
+          "area_mm2": 1.88e-06,
+          "bounds_xyxy_mm": [
+            31.9698,
+            20.62735695,
+            31.97588749,
+            20.77524305
+          ]
+        },
+        {
+          "area_mm2": 1.48e-06,
+          "bounds_xyxy_mm": [
+            39.9708,
+            21.9066,
+            40.0542,
+            21.9107
+          ]
+        },
+        {
+          "area_mm2": 1.48e-06,
+          "bounds_xyxy_mm": [
+            39.9708,
+            14.2866,
+            40.0542,
+            14.2907
+          ]
+        }
+      ]
+    },
+    "added_vs_old_track_via_cutouts": {
+      "covered_mm2": 4.56581172,
+      "residual_mm2": 0.00018145,
+      "groups": [
+        {
+          "net": "/Left Driver/HALL_U",
+          "kind": "via",
+          "inclusive_intersection_mm2": 1.34776286,
+          "exclusive_intersection_mm2": 1.34776286,
+          "overlap_bounds_xyxy_mm": [
+            15.0601,
+            22.5343,
+            18.1002,
+            25.5744
+          ]
+        },
+        {
+          "net": "/Left Driver/HALL_V",
+          "kind": "via",
+          "inclusive_intersection_mm2": 1.18007001,
+          "exclusive_intersection_mm2": 1.18007001,
+          "overlap_bounds_xyxy_mm": [
+            12.2222,
+            19.6504,
+            27.3052,
+            21.9754
+          ]
+        },
+        {
+          "net": "/Left Driver/HALL_W",
+          "kind": "via",
+          "inclusive_intersection_mm2": 1.39280093,
+          "exclusive_intersection_mm2": 1.39280093,
+          "overlap_bounds_xyxy_mm": [
+            17.7475,
+            18.7035,
+            25.7379,
+            19.9693
+          ]
+        },
+        {
+          "net": "/Left Driver/W",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.24854646,
+          "exclusive_intersection_mm2": 0.24854646,
+          "overlap_bounds_xyxy_mm": [
+            33.24834456,
+            22.589,
+            33.8531,
+            23.531
+          ]
+        },
+        {
+          "net": "/M1_BRAKE",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.00111101,
+          "exclusive_intersection_mm2": 0.00111101,
+          "overlap_bounds_xyxy_mm": [
+            29.2741,
+            29.6639033,
+            30.20866753,
+            30.1357
+          ]
+        },
+        {
+          "net": "/Right Driver/ADVANCE",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.29581981,
+          "exclusive_intersection_mm2": 0.29581981,
+          "overlap_bounds_xyxy_mm": [
+            28.6081,
+            29.9086555,
+            34.01365435,
+            30.9776
+          ]
+        },
+        {
+          "net": "/Right Driver/FGSEL",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.07604539,
+          "exclusive_intersection_mm2": 0.07604539,
+          "overlap_bounds_xyxy_mm": [
+            33.90026698,
+            30.66167224,
+            34.7315,
+            31.4824
+          ]
+        },
+        {
+          "net": "/~{M1_SLEEP}",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.00149703,
+          "exclusive_intersection_mm2": 0.00149703,
+          "overlap_bounds_xyxy_mm": [
+            26.8406,
+            22.7592,
+            27.7826,
+            23.2309967
+          ]
+        },
+        {
+          "net": "/~{M2_SLEEP}",
+          "kind": "via",
+          "inclusive_intersection_mm2": 0.02215822,
+          "exclusive_intersection_mm2": 0.02215822,
+          "overlap_bounds_xyxy_mm": [
+            32.11753241,
+            20.2114,
+            32.9307,
+            20.7299
+          ]
+        }
+      ],
+      "largest_residual_regions": [
+        {
+          "area_mm2": 1.64e-06,
+          "bounds_xyxy_mm": [
+            15.63782721,
+            24.64491026,
+            15.68238392,
+            24.65736131
+          ]
+        },
+        {
+          "area_mm2": 1.64e-06,
+          "bounds_xyxy_mm": [
+            15.63782721,
+            25.54943869,
+            15.68238392,
+            25.56188974
+          ]
+        },
+        {
+          "area_mm2": 1.02e-06,
+          "bounds_xyxy_mm": [
+            32.56642721,
+            20.22391026,
+            32.60909736,
+            20.23578903
+          ]
+        },
+        {
+          "area_mm2": 1.02e-06,
+          "bounds_xyxy_mm": [
+            34.11110264,
+            31.45801097,
+            34.15377279,
+            31.46988974
+          ]
+        },
+        {
+          "area_mm2": 1.02e-06,
+          "bounds_xyxy_mm": [
+            32.90631097,
+            20.53300264,
+            32.91818974,
+            20.57567279
+          ]
+        }
+      ]
+    }
+  }
+}
