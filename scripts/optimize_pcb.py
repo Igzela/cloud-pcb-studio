@@ -24,13 +24,20 @@ from datetime import datetime,timezone
 from importlib.metadata import distributions
 from pathlib import Path
 
-from cloud_pcb.general_solver.optimization import atomic_json,compare_candidate,digest,input_conflicts,report_metrics,triage,write_review
+from cloud_pcb.general_solver.optimization import GERBER_LAYERS,atomic_json,compare_candidate,digest,input_conflicts,report_metrics,triage,write_review
 from cloud_pcb.verify_gate.gerber_drc import COPPER_LAYERS
 from scripts.run_blind_v3 import code_fingerprint
 
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_SUITE=ROOT/'benchmark_case/optimization_suite.json'
 STATE=ROOT/'artifacts/optimization/state.json'
+PENDING_REVIEW = 'solver_complete_review_pending'
+FAILURE_REPORT = 'execution_failure.json'
+SOLVER_OUTPUTS = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html'} | {
+    'gerbers/' + name for name in GERBER_LAYERS | {'PTH.drl', 'NPTH.drl'}}
+REVIEW_OUTPUTS = {'browser.log', 'assembly_oblique.png', 'assembly_top.png', 'assembly_side.png', 'assembly_black.png',
+                  'assembly_browser_report.json', 'metrics.json', 'reference_pour_comparison.json', FAILURE_REPORT}
+REVIEW_OUTPUTS.update(name + '.tmp' for name in tuple(REVIEW_OUTPUTS) if name.endswith('.json'))
 
 
 def now():return datetime.now(timezone.utc).isoformat()
@@ -82,8 +89,12 @@ def verify_manifest(pointer, *, require_complete=True):
 
 
 def case_artifacts(directory):
-    return {str(path.relative_to(ROOT)): digest(path)
-            for path in sorted(directory.rglob('*')) if path.is_file()}
+    return {name: digest(path) for name, path in resume_inventory(directory).items()}
+
+
+def solver_artifacts(directory, files):
+    review = {str((directory / name).relative_to(ROOT)) for name in REVIEW_OUTPUTS}
+    return {name: value for name, value in files.items() if name not in review}
 
 
 def verify_checkpoint_copper(directory, audit, artifacts):
@@ -131,12 +142,16 @@ def _read_unfinalized_attempts(directory, activity):
             cases = manifest['cases']
             if not isinstance(cases, list):
                 raise ValueError('manifest cases must be a list')
-            attempts.append(dict(
+            attempt = dict(
                 directory=relative, recorded_status='running', activity=activity,
                 started_at=manifest.get('started_at'), variant=manifest.get('variant'),
                 complete_cases=[case['id'] for case in cases if case['status'] == 'complete'],
                 failed_cases=[case['id'] for case in cases if case['status'] == 'failed'],
-            ))
+            )
+            pending = [case['id'] for case in cases if case['status'] == PENDING_REVIEW]
+            if pending:
+                attempt['pending_review_cases'] = pending
+            attempts.append(attempt)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             attempts.append(dict(directory=relative, recorded_status=None, activity='unknown', error=str(exc)))
     return attempts
@@ -294,6 +309,18 @@ def resume_inventory(directory):
     return files
 
 
+def donor_case_files(directory, entry):
+    files = resume_inventory(directory)
+    if entry['status'] == PENDING_REVIEW:
+        files = solver_artifacts(directory, files)
+    if set(files) != set(entry['artifacts']):
+        raise ValueError('resume donor case artifact file set changed: ' + entry['id'])
+    if (entry['status'] == 'failed'
+            and entry['solver_artifacts'] != solver_artifacts(directory, entry['artifacts'])):
+        raise ValueError('resume donor raw solver checkpoint differs from the failed case archive: ' + entry['id'])
+    return files
+
+
 def read_resume_donor(name, runs, experiment, pointer, runtime):
     donor = ROOT / name
     if donor.parent != runs or donor.resolve() != donor:
@@ -315,7 +342,7 @@ def read_resume_donor(name, runs, experiment, pointer, runtime):
         raise ValueError('resume donor runtime does not match the current toolchain')
     if digest(resume_file(donor / 'source.tar.gz')) != manifest['source_archive_sha256']:
         raise ValueError('resume donor source archive hash changed')
-    tests = manifest['tests']
+    tests = manifest.get('tests', {})
     if tests.get('passed') is not True or tests.get('returncode') != 0:
         raise ValueError('resume donor lacks a successful pytest checkpoint')
     if digest(resume_file(donor / 'pytest.log')) != tests['sha256']:
@@ -328,9 +355,10 @@ def read_resume_donor(name, runs, experiment, pointer, runtime):
         if case_id not in experiment['inputs'] or case_id in seen:
             raise ValueError('resume donor has an unexpected or duplicate case: ' + case_id)
         seen.add(case_id)
-        if entry['status'] == 'failed':
+        status = entry['status']
+        if status == 'failed' and 'solver_artifacts' not in entry:
             continue
-        if entry['status'] != 'complete':
+        if status not in ('complete', PENDING_REVIEW, 'failed'):
             raise ValueError('resume donor has an invalid case checkpoint: ' + case_id)
         directory = donor / case_id
         expected_sha = experiment['inputs'][case_id]
@@ -339,37 +367,50 @@ def read_resume_donor(name, runs, experiment, pointer, runtime):
                 or manifest['inputs'].get(str(copied.relative_to(ROOT))) != expected_sha):
             raise ValueError('resume donor case input does not match the suite: ' + case_id)
         read_copied_input(copied, expected_sha)
-        files = resume_inventory(directory)
-        expected_files = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html',
-                          'assembly_browser_report.json', 'metrics.json', 'reference_pour_comparison.json'}
+        files = donor_case_files(directory, entry)
+        if status != 'complete' or 'solver_returncode' in entry:
+            if type(entry.get('solver_returncode')) is not int or entry['solver_returncode'] != 0:
+                raise ValueError('resume donor lacks successful solver exit: ' + case_id)
+        if status == 'failed':
+            expected_files = SOLVER_OUTPUTS | {FAILURE_REPORT}
+        elif status == PENDING_REVIEW:
+            expected_files = SOLVER_OUTPUTS
+        else:
+            expected_files = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html',
+                              'assembly_browser_report.json', 'metrics.json', 'reference_pour_comparison.json'}
         if (entry['outdir'] != str(directory.relative_to(ROOT))
-                or not expected_files.issubset(str(file.relative_to(directory)) for file in files.values())
-                or set(files) != set(entry['artifacts'])):
+                or not expected_files.issubset(str(file.relative_to(directory)) for file in files.values())):
             raise ValueError('resume donor case artifact file set changed: ' + case_id)
         for key, file in files.items():
             if digest(file) != entry['artifacts'][key]:
                 raise ValueError('resume donor case artifact hash changed: ' + key)
-        cases[case_id] = entry['artifacts']
-    if not cases:
-        raise ValueError('resume donor has no complete cases')
+        cases[case_id] = entry
+    if manifest['cases'] and not cases:
+        raise ValueError('resume donor has no reusable solver or complete case checkpoint')
     return dict(directory=str(donor.relative_to(ROOT)), manifest_sha256=hashlib.sha256(content).hexdigest()), cases
 
 
-def copy_resume_case(resumed_from, case_id, artifacts, out, expected_sha):
+def copy_resume_case(resumed_from, case_id, entry, out, expected_sha):
     donor = ROOT / resumed_from['directory']
     if digest(resume_file(donor / 'manifest.json')) != resumed_from['manifest_sha256']:
         raise ValueError('resume donor manifest changed during the round')
     read_copied_input(resume_file(donor / 'inputs' / (case_id + '.json')), expected_sha)
     directory = donor / case_id
-    files = resume_inventory(directory)
-    if set(files) != set(artifacts):
-        raise ValueError('resume donor case artifact file set changed: ' + case_id)
+    files = donor_case_files(directory, entry)
+    raw_files = solver_artifacts(directory, files)
+    copied = {}
     for key, source in files.items():
+        if key not in raw_files:
+            if digest(source) != entry['artifacts'][key]:
+                raise ValueError('resume donor case artifact hash changed: ' + key)
+            continue
         target = out / source.relative_to(directory)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(resume_file(source), target)
-        if digest(target) != artifacts[key]:
+        if digest(target) != entry['artifacts'][key]:
             raise ValueError('resume donor case artifact hash changed: ' + key)
+        copied[str(target.relative_to(ROOT))] = entry['artifacts'][key]
+    return copied
 
 
 def run_round(args):
@@ -417,6 +458,7 @@ def run_round(args):
     try:
         assert_unchanged(snapshot,args.suite)
         if tests_rc!=0:raise RuntimeError('pytest failed; no expensive board runs started')
+        atomic_json(directory/'manifest.json', manifest)
         for case in suite['cases']:
             if case['id'] not in selected:continue
             assert_unchanged(snapshot,args.suite);case_id=case['id'];out=directory/case_id;out.mkdir()
@@ -425,7 +467,9 @@ def run_round(args):
             manifest.setdefault('inputs', {})[str(copied.relative_to(ROOT))] = expected_sha
             copied.write_bytes(local_path(case['spec']).read_bytes())
             t0=time.monotonic();entry=dict(id=case_id,outdir=str(out.relative_to(ROOT)),spec_sha256=case['spec_sha256'],status='running')
+            manifest['cases'].append(entry)
             print(json.dumps(dict(event='case_start',case=case_id)),flush=True)
+            solver_checkpoint = None
             try:
                 command=['python','-m','cloud_pcb.general_solver.run_blind','--spec',copied,'--outdir',out]
                 if args.variant in ('supply-semantics','scoped-supply'):command.append('--derive-power')
@@ -446,13 +490,28 @@ def run_round(args):
                     command.append('--local-output-preroute')
                 read_copied_input(copied, expected_sha)
                 if case_id in reusable:
-                    copy_resume_case(resumed_from, case_id, reusable[case_id], out, expected_sha)
+                    raw = copy_resume_case(resumed_from, case_id, reusable[case_id], out, expected_sha)
                     entry['reused_from'] = str(Path(resumed_from['directory']) / case_id)
-                    rc = 0
+                    # Legacy complete cases have no recorded solver exit. Review them directly.
+                    rc = reusable[case_id].get('solver_returncode')
                 else:
                     rc=sourced_process(command,out/'solver.log',args.case_timeout)
+                    if type(rc) is not int or rc != 0:
+                        raise RuntimeError('solver process exit ' + str(rc))
+                    raw = case_artifacts(out)
+                if rc is not None:
+                    required = {str((out / name).relative_to(ROOT)) for name in SOLVER_OUTPUTS}
+                    if raw != solver_artifacts(out, raw) or not required.issubset(raw):
+                        raise ValueError('solver output set is incomplete or contains review files')
+                    assert_unchanged(snapshot, args.suite)
+                    if (round_runtime() != runtime or
+                            (jvm_runtime is not None and resolve_freerouting_jvm(ROOT).provenance != jvm_runtime)):
+                        raise ValueError('runtime changed during solver execution')
+                    read_copied_input(copied, expected_sha)
+                    entry.update(status=PENDING_REVIEW, solver_returncode=rc, artifacts=raw)
+                    atomic_json(directory/'manifest.json', manifest)
+                    solver_checkpoint = raw
                 spec_bytes = read_copied_input(copied, expected_sha)
-                if rc!=0:raise RuntimeError('solver process exit '+str(rc))
                 report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(spec_bytes);browser=inspect_browser(out)
                 metrics=report_metrics(report,out/'routed.kicad_pcb',spec,require_land_report=True)
                 if not browser['passed']:metrics['evidence_errors'].append('browser assembly verification failed')
@@ -475,14 +534,25 @@ def run_round(args):
                 atomic_json(out/'metrics.json',metrics)
                 entry['artifacts'] = case_artifacts(out)
                 verify_checkpoint_copper(out, metrics['fabrication_lands'], entry['artifacts'])
+                if solver_artifacts(out, entry['artifacts']) != raw:
+                    raise ValueError('solver output bytes or file set changed during review: ' + case_id)
                 result['measurements'][case_id] = metrics
                 result['tasks'].extend(triage(case_id,report,metrics,conflicts))
                 entry.update(status='complete',browser_passed=browser['passed'])
             except Exception as exc:
-                entry.update(status='failed',error=str(exc));failure=dict(case=case_id,error=str(exc),traceback=traceback.format_exc());result['failures'].append(failure);atomic_json(out/'execution_failure.json',failure)
-                entry['artifacts'] = case_artifacts(out)
+                entry.update(status='failed', error=str(exc))
+                failure = dict(case=case_id, error=str(exc), traceback=traceback.format_exc())
+                result['failures'].append(failure)
+                atomic_json(out / FAILURE_REPORT, failure)
+                if solver_checkpoint is not None:
+                    entry['solver_artifacts'] = solver_checkpoint
+                try:
+                    entry['artifacts'] = case_artifacts(out)
+                except (OSError, ValueError) as inventory_error:
+                    entry['artifacts'] = {}
+                    entry['artifact_error'] = str(inventory_error)
             assert_unchanged(snapshot,args.suite)
-            entry['runtime_s']=round(time.monotonic()-t0,3);manifest['cases'].append(entry);atomic_json(directory/'manifest.json',manifest)
+            entry['runtime_s']=round(time.monotonic()-t0,3);atomic_json(directory/'manifest.json',manifest)
             print(json.dumps(dict(event='case_finish',case=case_id,status=entry['status'],runtime_s=entry['runtime_s'])),flush=True)
         result['decision']=compare_candidate(baseline,result['measurements'],full_suite=selected==all_ids and not result['failures'],tests_passed=tests_rc==0)
         manifest['status']='complete' if not result['failures'] else 'incomplete'
