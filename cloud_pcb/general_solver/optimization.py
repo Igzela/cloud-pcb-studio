@@ -150,13 +150,27 @@ def report_metrics(report, pcb=None, spec=None, *, require_land_report=False):
         failed.add(PLATED_LANDS_GATE)
         errors.append('serialized PCB, Gerbers and specification required for fabrication land verification')
     if pcb is not None and spec is not None:
-        from kiutils.board import Board
         from cloud_pcb.general_solver.compare_reference import _extract_metrics
         from cloud_pcb.verify_gate.differential_paths import measure_differential_paths
-        measured=_extract_metrics(Path(pcb),'optimization candidate',spec=spec,independent_audit=False)
-        values['cap_distance_mm']=measured['avg_decoupling_dist_mm']; values['wirelength_mm']=measured['total_wirelength_mm']
-        if spec.get('design_requirements', {}).get('differential_pairs'):
-            derived['differential_paths'] = measure_differential_paths(Board.from_file(str(pcb)), spec)
+        from cloud_pcb.verify_gate.terminal_nets import audit_terminal_nets, read_terminal_board
+        try:
+            board = read_terminal_board(Path(pcb))
+        except Exception as exc:  # KiUtils raises bare Exception for malformed input.
+            terminals = dict(status='UNKNOWN', issues=[str(exc) or 'serialized PCB could not be read'])
+        else:
+            terminals = audit_terminal_nets(board, spec)
+            if terminals['status'] != 'UNKNOWN':
+                measured = _extract_metrics(Path(pcb), 'optimization candidate', spec=spec,
+                                            independent_audit=False, board=board)
+                values['cap_distance_mm'] = measured['avg_decoupling_dist_mm']
+                values['wirelength_mm'] = measured['total_wirelength_mm']
+                if spec.get('design_requirements', {}).get('differential_pairs'):
+                    derived['differential_paths'] = measure_differential_paths(board, spec)
+        derived['terminal_nets'] = terminals
+        if terminals['status'] == 'FAIL':
+            errors.append('serialized PCB terminal nets differ from the blind spec')
+        elif terminals['status'] == 'UNKNOWN':
+            errors.append('serialized PCB terminal nets could not be verified')
     return dict(values=values, failed_gates=sorted(failed), hard_pass=not errors and bool(gates) and not failed,
                 evidence_errors=errors, **derived)
 
