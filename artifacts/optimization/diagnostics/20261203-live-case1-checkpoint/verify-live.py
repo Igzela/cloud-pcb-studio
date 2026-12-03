@@ -19,6 +19,7 @@ def read(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('proof', type=Path)
+    parser.add_argument('--pointer', type=Path)
     args = parser.parse_args()
     root = workflow.ROOT
     donor_dir = root / (args.proof / 'donor-directory.txt').read_text().strip()
@@ -41,7 +42,7 @@ def main():
     check(workflow.SOLVER_OUTPUTS <= set(raw_source), 'incomplete donor raw inventory')
     check(not (workflow.REVIEW_OUTPUTS & set(raw_source)), 'donor included review artifacts')
 
-    pointer = read(root / 'artifacts/optimization/last_run.json')
+    pointer = read(args.pointer or root / 'artifacts/optimization/last_run.json')
     resumed_dir = root / pointer['directory']
     resumed_file = resumed_dir / 'manifest.json'
     resumed = workflow.verify_manifest({
