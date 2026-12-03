@@ -1,0 +1,92 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 46,
+    "cap_distance_mm": 3.345,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 953.306
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 515,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261203T011243424706Z-live-checkpoint-case1-resume/case1/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261203T011243424706Z-live-checkpoint-case1-resume/case1/gerbers",
+    "y_flip_mm": 45.0,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261203T011243424706Z-live-checkpoint-case1-resume/case1/routed.kicad_pcb": "16f79d7ea9c316155b2b0289dec5e959088b45054db95c910503060382fe8c69",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261203T011243424706Z-live-checkpoint-case1-resume/case1/gerbers/F_Cu.gbr": "9eeb8511607504bdfc4cc7dbe93978da369f80b3e37a4e015a945074eed82074",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261203T011243424706Z-live-checkpoint-case1-resume/case1/gerbers/In1_Cu.gbr": "2df2cb2581771c8e47f6b7a1ef2e002a5ed76d8492f1dee6ee19c2d741d2c4c7",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261203T011243424706Z-live-checkpoint-case1-resume/case1/gerbers/In2_Cu.gbr": "3ed27adc767ae56ce807ab10d88221ab790ab67332b73d24a21a0e0bdc47e1d0",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261203T011243424706Z-live-checkpoint-case1-resume/case1/gerbers/B_Cu.gbr": "d753d0e6b326049ecee426384d85f128e2ffd9a24c77ead3bb37e67bca50ab5e"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 122,
+        "matched_count": 122,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 122,
+        "matched_count": 122,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 122,
+        "matched_count": 122,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 122,
+        "matched_count": 122,
+        "findings": []
+      }
+    },
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": false,
+    "pairs": [
+      {
+        "pos_net": "CAN_H",
+        "neg_net": "CAN_L",
+        "paths": {
+          "CAN_H": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          },
+          "CAN_L": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          }
+        },
+        "max_skew_mm": null,
+        "status": "UNKNOWN",
+        "reason": "distinct pair nets and a finite non-negative skew limit are required"
+      }
+    ]
+  }
+}

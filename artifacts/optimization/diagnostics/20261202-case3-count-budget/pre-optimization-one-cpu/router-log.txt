@@ -1,0 +1,72 @@
+    0.000 INFO  fastroute 0.1.14
+    0.001 INFO  parsed 'board.dsn' in 1.2 ms: 4 layers, 74 components, 57 nets, 44 wires
+    0.549 INFO  built board in 547.4 ms: 316 items (230 pins, 40 vias, 44 traces)
+    0.550 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.550 INFO  optimizer mode: JavaCompat, board time limits: Count { factor: 10 }, stage wall clock limits: disabled
+    0.550 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+    1.382 INFO  Fanout pass #1 completed in 0.81 seconds with 74 SMD pins fanouted, 79 not routed, 0 insert errors, +4 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+    1.827 INFO  Fanout pass #2 completed in 0.44 seconds with 3 SMD pins fanouted, 116 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+    2.331 INFO  Fanout pass #3 completed in 0.50 seconds with 6 SMD pins fanouted, 114 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+    2.811 INFO  Fanout pass #4 completed in 0.48 seconds with 4 SMD pins fanouted, 114 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+    3.258 INFO  Fanout pass #5 completed in 0.45 seconds with 1 SMD pin fanouted, 117 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+    3.707 INFO  Fanout pass #6 completed in 0.45 seconds with 0 SMD pins fanouted, 118 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+    3.707 INFO  Fanout stage completed: 6 passes, completed in 3.14 seconds.
+    3.976 INFO  checkpoint: best board so far (63 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+    3.976 INFO  Auto-routing stage started with baseline score 508.77 for 63 unrouted items.
+   10.761 INFO  Auto-routing pass #1 was completed in 6.79 seconds with score 867.45 (17 unrouted and 0 violations) (routed 78, failed 5, ripped 35).
+   10.763 INFO  checkpoint: best board so far (17 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+   13.304 INFO  Auto-routing pass #2 was completed in 2.54 seconds with score 929.82 (9 unrouted and 0 violations) (routed 17, failed 1, ripped 11).
+   13.306 INFO  checkpoint: best board so far (9 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+   14.480 INFO  Auto-routing pass #3 was completed in 1.17 seconds with score 914.23 (11 unrouted and 0 violations) (routed 11, failed 0, ripped 14).
+   15.522 INFO  Auto-routing pass #4 was completed in 1.04 seconds with score 937.62 (8 unrouted and 0 violations) (routed 13, failed 0, ripped 11).
+   15.523 INFO  checkpoint: best board so far (8 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+   18.143 INFO  Auto-routing pass #5 was completed in 2.62 seconds with score 968.81 (4 unrouted and 0 violations) (routed 7, failed 2, ripped 6).
+   18.144 INFO  checkpoint: best board so far (4 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+   19.181 INFO  Auto-routing pass #6 was completed in 1.04 seconds with score 976.61 (3 unrouted and 0 violations) (routed 4, failed 0, ripped 4).
+   19.182 INFO  checkpoint: best board so far (3 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+   19.641 INFO  Auto-routing pass #7 was completed in 0.46 seconds with score 976.61 (3 unrouted and 0 violations) (routed 3, failed 0, ripped 4).
+   20.064 INFO  Auto-routing pass #8 was completed in 0.42 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 0, ripped 2).
+   20.065 INFO  checkpoint: best board so far (2 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+   20.454 INFO  Auto-routing pass #9 was completed in 0.39 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 0, ripped 6).
+   21.898 INFO  Auto-routing pass #10 was completed in 1.44 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 1, ripped 2).
+   22.493 INFO  Auto-routing pass #11 was completed in 0.60 seconds with score 984.41 (2 unrouted and 0 violations) (routed 2, failed 0, ripped 2).
+   23.309 INFO  Auto-routing pass #12 was completed in 0.57 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 0, ripped 3).
+   25.488 INFO  Auto-routing pass #13 was completed in 2.18 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 0, ripped 3).
+   26.127 INFO  Auto-routing pass #14 was completed in 0.64 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 0, ripped 5).
+   26.863 INFO  Auto-routing pass #15 was completed in 0.74 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 0, ripped 2).
+   27.425 INFO  Auto-routing pass #16 was completed in 0.56 seconds with score 984.41 (2 unrouted and 0 violations) (routed 2, failed 0, ripped 2).
+   27.917 INFO  Auto-routing pass #17 was completed in 0.49 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 0, ripped 4).
+   30.310 INFO  Auto-routing pass #18 was completed in 2.39 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 1, ripped 1).
+   30.310 INFO  The router's best score (984.41) has not improved by more than 0.5 points since pass #8. Stopping the auto-router after 18 passes (2 items still unconnected).
+   30.560 INFO  Auto-routing stage completed: started with 127 unrouted nets, completed in 26.58 seconds, final score: 984.41 (2 unrouted and 0 violations).
+   30.798 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+   31.606 INFO  Fanout pass #1 completed in 0.79 seconds with 74 SMD pins fanouted, 79 not routed, 0 insert errors, +4 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+   32.132 INFO  Fanout pass #2 completed in 0.53 seconds with 3 SMD pins fanouted, 116 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+   32.740 INFO  Fanout pass #3 completed in 0.61 seconds with 6 SMD pins fanouted, 114 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+   33.210 INFO  Fanout pass #4 completed in 0.47 seconds with 4 SMD pins fanouted, 114 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+   33.892 INFO  Fanout pass #5 completed in 0.68 seconds with 1 SMD pin fanouted, 117 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+   34.338 INFO  Fanout pass #6 completed in 0.45 seconds with 0 SMD pins fanouted, 118 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+   34.338 INFO  Fanout stage completed: 6 passes, completed in 3.52 seconds.
+   34.588 INFO  Auto-routing stage started with baseline score 508.77 for 63 unrouted items.
+   41.233 INFO  Auto-routing pass #1 was completed in 6.64 seconds with score 851.85 (19 unrouted and 0 violations) (routed 80, failed 3, ripped 41).
+   43.611 INFO  Auto-routing pass #2 was completed in 2.38 seconds with score 937.62 (8 unrouted and 0 violations) (routed 18, failed 2, ripped 11).
+   45.647 INFO  Auto-routing pass #3 was completed in 2.04 seconds with score 953.22 (6 unrouted and 0 violations) (routed 7, failed 2, ripped 6).
+   47.574 INFO  Auto-routing pass #4 was completed in 1.93 seconds with score 968.81 (4 unrouted and 0 violations) (routed 5, failed 2, ripped 4).
+   49.461 INFO  Auto-routing pass #5 was completed in 1.89 seconds with score 976.61 (3 unrouted and 0 violations) (routed 3, failed 2, ripped 2).
+   51.235 INFO  Auto-routing pass #6 was completed in 1.77 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 2, ripped 4).
+   51.927 INFO  Auto-routing pass #7 was completed in 0.69 seconds with score 976.61 (3 unrouted and 0 violations) (routed 3, failed 1, ripped 3).
+   52.252 INFO  Auto-routing pass #8 was completed in 0.33 seconds with score 976.61 (3 unrouted and 0 violations) (routed 3, failed 0, ripped 5).
+   53.283 INFO  Auto-routing pass #9 was completed in 1.03 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 0, ripped 3).
+   53.591 INFO  Auto-routing pass #10 was completed in 0.31 seconds with score 984.41 (2 unrouted and 0 violations) (routed 2, failed 0, ripped 3).
+   53.962 INFO  Auto-routing pass #11 was completed in 0.37 seconds with score 992.20 (1 unrouted and 0 violations) (routed 2, failed 0, ripped 1).
+   53.963 INFO  checkpoint: best board so far (1 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+   54.255 INFO  Auto-routing pass #12 was completed in 0.29 seconds with score 992.20 (1 unrouted and 0 violations) (routed 1, failed 0, ripped 2).
+   54.541 INFO  Auto-routing pass #13 was completed in 0.29 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 1, failed 0, ripped 0).
+   54.542 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses'
+   54.543 INFO  Auto-routing pass #14 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+   54.544 INFO  Auto-routing stage completed: started with 127 unrouted nets, completed in 19.96 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+   54.787 INFO  Multi-start variant 1: 0 unrouted, 0 violations, router score 1000.00.
+   54.787 INFO  Multi-start: variant 1 is better (0 unrouted, 0 violations; first run 2 unrouted, 0 violations).
+   54.791 INFO  routing finished in 54.24 s
+   55.022 INFO  saved '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/board_fastroute.ses' (76737 bytes)
+   55.496 INFO  report written to '.run/primary-route-budget/case3-dense-variance-probe/pre-optimization-one-cpu/fastroute_report.json'

@@ -1,0 +1,38 @@
+{
+  "status": "verified",
+  "donor_process_exit": 143,
+  "donor_manifest": "artifacts/optimization/runs/20261203T010613765799Z-live-checkpoint-case1-donor/manifest.json",
+  "donor_manifest_sha256": "00a6fac3cb8cb71d7a42a87fbb0e2edc83d6ede71afb891e6b23b6a9fff379f8",
+  "resume_manifest": "artifacts/optimization/runs/20261203T011243424706Z-live-checkpoint-case1-resume/manifest.json",
+  "resume_manifest_sha256": "494f4fde7ad8f7a496f3223d623da80ab4715ada1cebbf51b4e23bb5792f736a",
+  "experiment_key": "f8ce6ee40ffdc8b0555bffb09ad206c7e23f6b18d520a650b61a72d78cf52209",
+  "donor_tests": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "================ 462 passed, 5165 warnings in 118.02s (0:01:58) ================",
+    "sha256": "2f7bf923eb427f77b644a64120596954c33dd999e025c565fd4cb6e911e45086"
+  },
+  "fresh_resume_tests": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "================ 462 passed, 5165 warnings in 134.54s (0:02:14) ================",
+    "sha256": "6f785a9aa37f5579a9e162f7940546e96843b3ec6cd835ebed5b7314fb125a0e"
+  },
+  "reused_raw_files": 31,
+  "fresh_review_artifacts": [
+    "assembly_black.png",
+    "assembly_browser_report.json",
+    "assembly_oblique.png",
+    "assembly_side.png",
+    "assembly_top.png",
+    "browser.log",
+    "metrics.json",
+    "reference_pour_comparison.json"
+  ],
+  "board_and_four_copper_bound": true,
+  "passed_copper_lands": 488,
+  "independent_opens": 0,
+  "independent_shorts": 0,
+  "resume_case_runtime_s": 34.003,
+  "promoted": false
+}

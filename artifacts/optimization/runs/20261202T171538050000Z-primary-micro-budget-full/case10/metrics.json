@@ -1,0 +1,91 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 84,
+    "cap_distance_mm": 12.392,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 1618.302
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 899,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers",
+    "y_flip_mm": 25.39999999999999,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/routed.kicad_pcb": "e00e89181e3b595440572592762fee998d9766ddc8c5ef871487a9ccf9470a82",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers/F_Cu.gbr": "5704164799b9e139cab33b317e2cc9b4994e84c360c2938a3f38e9da1bb1bf70",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers/In1_Cu.gbr": "f6ea90adf209842fa82445759d70cfa9f58124a3ff8614d11ce2bbace0980afe",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers/In2_Cu.gbr": "8d70e12906f7b2e08baff2da71728f33eda09316b44f61613d518a1d4cebc8e0",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers/B_Cu.gbr": "ed23eb3c54332a0391a6416fa933a922c3fd7705f90c38bb492a8c8f21bcd0fd"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 175,
+        "matched_count": 175,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 175,
+        "matched_count": 175,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 175,
+        "matched_count": 175,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 175,
+        "matched_count": 175,
+        "findings": []
+      }
+    },
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": false,
+    "pairs": [
+      {
+        "pos_net": "/D+",
+        "neg_net": "/D-",
+        "paths": {
+          "/D+": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          },
+          "/D-": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      }
+    ]
+  }
+}
