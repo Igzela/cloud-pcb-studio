@@ -1,0 +1,10 @@
+........................................................................ [ 79%]
+...................                                                      [100%]
+=============================== warnings summary ===============================
+tests/test_general_v3.py::test_inner_signal_is_cut_out_of_inner_ground_fill[In1.Cu]
+tests/test_general_v3.py::test_inner_signal_is_cut_out_of_inner_ground_fill[In2.Cu]
+  /workspace/pcb-primary-route-budget/.venv/lib/python3.12/site-packages/shapely/decorators.py:184: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+    result = func(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+91 passed, 2 warnings in 7.53s

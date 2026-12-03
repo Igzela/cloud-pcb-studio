@@ -1,0 +1,13 @@
+{
+  "fastroute": "0.1.14",
+  "input": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/board.dsn",
+  "time_s": {"load": 5.9267, "route": 118.0069, "total": 128.0649, "diagnose": null},
+  "stats": {"layers": 4, "components": 71, "nets": 48, "pins": 270, "connections": 121, "unrouted": 2, "unrouted_ignored_classes": 0, "violations": 0, "violations_unfixable": 0, "vias": 71, "vias_blind": 0, "vias_buried": 0, "traces": 386, "trace_length_mm": 1567.4479, "bends_90": 13, "bends_45": 338, "bends_other": 0, "router_score": 977.9614, "optimizer_score": 676.5185},
+  "unrouted": [
+    {"net": "/Ethernet/PHY_TD-", "length_mm": 9.9086, "from": {"kind": "pin", "component": "U2", "pin": "20", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [19.112, 31.65], "to": {"kind": "via", "layers": ["F.Cu", "B.Cu"]}, "to_xy": [17.3722, 41.4047]},
+    {"net": "Net-(U2-RXER{slash}PHYAD0)", "length_mm": 22.5624, "from": {"kind": "pin", "component": "U2", "pin": "10", "layers": ["F.Cu", "F.Cu"]}, "from_xy": [22.988, 32.15], "to": {"kind": "pin", "component": "R15", "pin": "2", "layers": ["F.Cu", "F.Cu"]}, "to_xy": [13.411, 52.579]}
+  ],
+  "clearance_violations": [
+
+  ]
+}

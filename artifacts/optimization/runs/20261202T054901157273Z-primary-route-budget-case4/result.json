@@ -1,0 +1,354 @@
+{
+  "status": "complete",
+  "hypothesis": "Give the first FastRoute attempt a uniform 130 second total and 85 second optimizer budget, preserving tuning, repair, and every independent gate. Measure whether the archived Case 4 wirelength regression disappears at the complete PCB output.",
+  "baseline": {
+    "format": "optimization_round",
+    "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+    "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
+  },
+  "measurements": {
+    "case4": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 108,
+        "cap_distance_mm": 13.875,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 3226.585
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 1419,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/gerbers",
+        "y_flip_mm": 90.62,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/routed.kicad_pcb": "8bbefd5bc502ca79d8ac211935691a8a003fedc7ed975c482efdc41d97f41e67",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/gerbers/F_Cu.gbr": "60a427eab94ea10c190aee6a41b6aeb6eec11ce890e0c26d5e38ec5a013306ad",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/gerbers/In1_Cu.gbr": "84b653da6888d965277847bcf4cfc0459d32612d10fe719e560e244cf5afd59a",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/gerbers/In2_Cu.gbr": "20407abc7073d649f708b46e60c398df3b873a3fdebf533f353abcc677080721",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/gerbers/B_Cu.gbr": "ee79355bd25835be443b6c5d89ec6319432d725656602609d6a3c5e3fc698e58"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": true,
+        "pairs": [
+          {
+            "pos_net": "/USB_D+",
+            "neg_net": "/USB_D-",
+            "paths": {
+              "/USB_D+": {
+                "length_mm": 5.709427991297964,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "U1-14",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      17.47
+                    ]
+                  },
+                  {
+                    "pad": "R3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.625,
+                      15.878
+                    ]
+                  }
+                ]
+              },
+              "/USB_D-": {
+                "length_mm": 5.692532722495603,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "R4-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      42.174,
+                      13.488
+                    ]
+                  },
+                  {
+                    "pad": "U1-13",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      16.2
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "PASS",
+            "skew_mm": 0.016895268802361585,
+            "skew_interval_mm": [
+              0.01589526880235681,
+              0.01789526880236636
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "case_details": {
+    "case4": {
+      "ground_fill_ratio": 0.9404,
+      "artifact_directory": "artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4",
+      "electrical_derivations": [],
+      "input_conflicts": [],
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "file": "artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/case4/reference_pour_comparison.json"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "9a2d50027ff1",
+      "case": "case4",
+      "category": "mechanical",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "处理装配碰撞并补齐有依据的外壳尺寸",
+      "evidence": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C11",
+          "C12",
+          "C14",
+          "C15",
+          "C17",
+          "C19",
+          "C2",
+          "C20",
+          "C21",
+          "C22",
+          "C23",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C9",
+          "C_CS1",
+          "C_CS2",
+          "C_CS3",
+          "C_CS4",
+          "C_CS5",
+          "C_CS6",
+          "C_CS7",
+          "C_CS8",
+          "D1",
+          "D2",
+          "D3",
+          "D5",
+          "D6",
+          "J1",
+          "J10",
+          "J11",
+          "J12",
+          "J13",
+          "J15",
+          "J2",
+          "J3",
+          "J4",
+          "J5",
+          "J6",
+          "J7",
+          "J8",
+          "J9",
+          "L1",
+          "Q1",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R3",
+          "R38",
+          "R4",
+          "R42",
+          "R44",
+          "R45",
+          "R46",
+          "R47",
+          "R48",
+          "R49",
+          "R5",
+          "R50",
+          "R51",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "R_CS1",
+          "R_CS2",
+          "R_CS3",
+          "R_CS4",
+          "R_CS5",
+          "R_CS6",
+          "R_CS7",
+          "R_INA1",
+          "R_INA2",
+          "R_INA3",
+          "R_INA4",
+          "R_INB1",
+          "R_INB2",
+          "R_INB3",
+          "R_INB4",
+          "R_LED1",
+          "R_LED2",
+          "R_LED3",
+          "R_LED4",
+          "R_PWM1",
+          "R_PWM2",
+          "R_PWM3",
+          "R_PWM4",
+          "SW1",
+          "SW2",
+          "U1",
+          "U2",
+          "U3",
+          "U4",
+          "U5",
+          "U6",
+          "U7",
+          "U8"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "7adc194e43f7",
+      "case": "case4",
+      "category": "decoupling",
+      "priority": 2,
+      "kind": "solver",
+      "title": "改进去耦优先级与供电脚局部摆位",
+      "evidence": {
+        "proxy_average_mm": 13.875,
+        "target_mm": 4.5,
+        "limitation": "bulk caps may be included"
+      }
+    },
+    {
+      "id": "94c403e28d30",
+      "case": "case4",
+      "category": "supply_evidence",
+      "priority": 2,
+      "kind": "input_and_solver",
+      "title": "检查是否缺少非地供电语义或电气需求",
+      "evidence": {
+        "non_ground_width_samples": 0
+      }
+    }
+  ],
+  "failures": [],
+  "decision": {
+    "eligible_for_baseline": false,
+    "hard_gates_passed": false,
+    "engineering_pass": null,
+    "engineering_acceptance": "not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence",
+    "regressions": [],
+    "improvements": [
+      {
+        "case": "case4",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      }
+    ],
+    "invalid": [
+      {
+        "case": "case1",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case2",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case3",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case5",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case10",
+        "reason": "case not evaluated"
+      },
+      {
+        "case": "case11",
+        "reason": "case not evaluated"
+      },
+      {
+        "reason": "dataset coverage mismatch"
+      }
+    ],
+    "full_suite": false,
+    "tests_passed": true,
+    "policy": "per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length never rewarded; improvement is not engineering acceptance"
+  },
+  "runtime_s": 625.008
+}

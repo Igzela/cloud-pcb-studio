@@ -1,0 +1,289 @@
+{
+  "project": "holdout_case5",
+  "total_placed": 52,
+  "gnd_fanout_stats": {
+    "fanout_vias_added": 31,
+    "gnd_smd_pads_total": 40,
+    "unvia_gnd_pins": [
+      "R4-2",
+      "C17-2",
+      "C15-1"
+    ],
+    "selected_ground_net": "GND",
+    "via_guard_geometry": "circumscribed_octagon",
+    "via_guard_area_reclaimed_sum_mm2": 2.656638,
+    "via_guard_area_statistic": "sum over vias, not union area; original protection radii unchanged"
+  },
+  "bakeoff": [
+    {
+      "engine": "fastroute_v0.1.14",
+      "success": false,
+      "routed_nets": 41,
+      "total_nets": 43,
+      "unrouted_nets": 2,
+      "via_count": 114,
+      "total_wirelength_mm": 924.1645,
+      "runtime_ms": 586131.75,
+      "notes": "rc=0, raw_violations=0, real_violations=0, layers=['B.Cu', 'F.Cu', 'In2.Cu']; dense_escape_repair candidate accepted"
+    },
+    {
+      "engine": "freerouting_jvm_v2.5.0",
+      "success": false,
+      "routed_nets": 31,
+      "total_nets": 43,
+      "unrouted_nets": 24,
+      "via_count": 53,
+      "total_wirelength_mm": 588.02,
+      "runtime_ms": 37951.46,
+      "notes": "LVS open-network count after pours; router counts and layer checks reported separately"
+    }
+  ],
+  "gnd_pour_stats": {
+    "board_area_mm2": 978.5,
+    "pour_area_mm2": 770.827,
+    "fill_ratio": 0.7878,
+    "f_cu_pour_mm2": 511.508,
+    "b_cu_pour_mm2": 605.396,
+    "stitching_vias_added": 3,
+    "antipad_cutouts": 104,
+    "is_empty": false,
+    "power_islands": []
+  },
+  "audit": {
+    "pygerber_all_ok": true,
+    "pygerber_by_layer": {
+      "F_Cu.gbr": true,
+      "In1_Cu.gbr": true,
+      "In2_Cu.gbr": true,
+      "B_Cu.gbr": true,
+      "F_Mask.gbr": true,
+      "B_Mask.gbr": true,
+      "F_Paste.gbr": true,
+      "B_Paste.gbr": true,
+      "F_SilkS.gbr": true,
+      "B_SilkS.gbr": true,
+      "Edge_Cuts.gbr": true
+    },
+    "pth_hole_count": 140,
+    "npth_hole_count": 4,
+    "fabrication_drills": {
+      "passed": true,
+      "groups": {
+        "PTH": {
+          "expected_count": 140,
+          "observed_count": 140,
+          "missing": [],
+          "unexpected": []
+        },
+        "NPTH": {
+          "expected_count": 4,
+          "observed_count": 4,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "issues": []
+    },
+    "min_annular_ring_mm": 0.1097,
+    "annular_ring_violations": 0,
+    "annular_circle_witnesses": [],
+    "silk_to_mask_overlap_mm2": 0.0,
+    "silk_to_mask_overlap_by_side_mm2": {
+      "F": 0.0,
+      "B": 0.0
+    },
+    "copper_edge_margins_mm": {
+      "F_Cu.gbr": 0.3,
+      "In1_Cu.gbr": 0.3,
+      "In2_Cu.gbr": 0.3,
+      "B_Cu.gbr": 0.3
+    },
+    "lvs_opens": [
+      {
+        "net": "/M3_N",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "1": [
+            "LAN1-10",
+            "LAN1-10",
+            "LAN1-10",
+            "LAN1-10"
+          ],
+          "0": [
+            "U3-11"
+          ]
+        }
+      },
+      {
+        "net": "/LED0",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "0": [
+            "LAN1-11",
+            "LAN1-11",
+            "LAN1-11",
+            "LAN1-11"
+          ],
+          "1": [
+            "U3-30"
+          ]
+        }
+      }
+    ],
+    "lvs_shorts": [],
+    "min_inter_net_clearance_mm": 0.1257,
+    "track_widths": {
+      "status": "PASS",
+      "passed": true,
+      "required_min_width_mm": 0.1,
+      "observed_min_width_mm": 0.1,
+      "measured_tracks": 740,
+      "violations": [],
+      "issues": []
+    },
+    "fabrication_lands": {
+      "status": "PASS",
+      "passed": true,
+      "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5/routed.kicad_pcb",
+      "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5/gerbers",
+      "y_flip_mm": 19.0,
+      "sha256": {
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5/routed.kicad_pcb": "3ded2cffe5f51b1ee040a4bd2da3963b495a3b3434d7edebdb33a5505044d483",
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5/gerbers/F_Cu.gbr": "3708cb2a8a676423b56ee85a6bcb6d6b6c434d2276c16c11225284060441b940",
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5/gerbers/In1_Cu.gbr": "ad3d180d32694f6fa4de2d2ec9d60947973a252d0e3bc16f4f5c49ceca15a5fa",
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5/gerbers/In2_Cu.gbr": "b53ae9b66819a2649f380f0f9ad7ea2bc1df1dadfb6ffab09b0a977e4a63b6b0",
+        "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T060303549673Z-primary-route-budget-full/case5/gerbers/B_Cu.gbr": "bcc7ae86b59bc6484cc4d968a8b7e0ceab79fab5a9adb509fd3561d0d183ef6b"
+      },
+      "layers": {
+        "F.Cu": {
+          "expected_count": 140,
+          "matched_count": 140,
+          "findings": []
+        },
+        "In1.Cu": {
+          "expected_count": 140,
+          "matched_count": 140,
+          "findings": []
+        },
+        "In2.Cu": {
+          "expected_count": 140,
+          "matched_count": 140,
+          "findings": []
+        },
+        "B.Cu": {
+          "expected_count": 140,
+          "matched_count": 140,
+          "findings": []
+        }
+      },
+      "issues": []
+    },
+    "legacy_projected_lvs_opens": [
+      "GND (101 islands)",
+      "/M3_N (2 islands)",
+      "/LED0 (2 islands)"
+    ],
+    "independent_4layer": {
+      "lvs_opens": [
+        {
+          "net": "/M3_N",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "LAN1-10",
+              "LAN1-10",
+              "LAN1-10",
+              "LAN1-10"
+            ],
+            "0": [
+              "U3-11"
+            ]
+          }
+        },
+        {
+          "net": "/LED0",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "0": [
+              "LAN1-11",
+              "LAN1-11",
+              "LAN1-11",
+              "LAN1-11"
+            ],
+            "1": [
+              "U3-30"
+            ]
+          }
+        }
+      ],
+      "lvs_shorts": [],
+      "rf_keepout": [],
+      "via_in_pad_violations": [],
+      "mechanical": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C14",
+          "C15",
+          "C16",
+          "C17",
+          "C18",
+          "C19",
+          "C2",
+          "C20",
+          "C21",
+          "C22",
+          "C24",
+          "C25",
+          "C26",
+          "C27",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "FB1",
+          "FID1",
+          "FID2",
+          "FID3",
+          "FID4",
+          "L1",
+          "LAN1",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U2",
+          "U3",
+          "U4",
+          "USB1",
+          "X1"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      },
+      "passed": false
+    }
+  }
+}

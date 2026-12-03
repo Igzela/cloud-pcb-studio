@@ -1,6 +1,10 @@
 """Independent negative controls for blind topology, electrical intent and assembly."""
 from copy import deepcopy
 from dataclasses import replace
+import json
+from pathlib import Path
+import subprocess
+import sys
 
 from kiutils.board import Board
 from kiutils.footprint import Footprint,Pad
@@ -25,6 +29,64 @@ def component(ref,fp='Package_QFN:QFN-8_3x3mm',pads=8):
 
 def spec(comps,nets=None):
     return dict(project_name='synthetic',repo_url='',commit_sha='',board_outline_mm=dict(width=40,height=30),components=comps,nets=nets or {},design_requirements=dict(power_rails=[dict(net='rail',current_a=1.0)],differential_pairs=[]),mounting_holes=[],edge_connectors=[])
+
+
+@pytest.mark.parametrize('extended_budget', [False, True])
+@pytest.mark.parametrize('coupled', [False, True])
+def test_solver_cli_applies_extended_budget_only_to_first_fastroute(tmp_path, monkeypatch, extended_budget, coupled):
+    from cloud_pcb.general_solver import run_blind
+
+    parts = [component(ref, 'Resistor', 2) for ref in ('R1', 'R2')]
+    nets = {}
+    for pin, net in enumerate(('signal_p', 'signal_n')):
+        nets[net] = [[part['refdes'], str(pin)] for part in parts]
+        for part in parts:
+            part['pads'][pin]['net'] = net
+    design = spec(parts, nets)
+    if coupled:
+        design['design_requirements']['differential_pairs'] = [{'pos_net': 'signal_p', 'neg_net': 'signal_n'}]
+    input_path = tmp_path / 'input.json'
+    input_path.write_text(json.dumps(design))
+    outdir = tmp_path / 'out'
+    args = ['run_blind', '--spec', str(input_path), '--outdir', str(outdir)]
+    if extended_budget:
+        args.append('--extended-primary-optimizer-budget')
+    monkeypatch.setattr(sys, 'argv', args)
+
+    class ReachedFreerouting(Exception):
+        pass
+
+    attempts = []
+
+    def capture(command, *, timeout, **_):
+        attempts.append((list(command), timeout))
+        if command[0] == 'freerouting-cli':
+            raise ReachedFreerouting
+        assert command[0] == 'fastroute'
+        report = next(arg.removeprefix('--report=') for arg in command if arg.startswith('--report='))
+        Path(report).write_text(json.dumps({'stats': {'unrouted': 1, 'violations': 0}}))
+        Path(command[command.index('-do') + 1]).write_text('(session "test" (routes (network_out)))')
+        return subprocess.CompletedProcess(command, 0, '', '')
+
+    monkeypatch.setattr(run_blind.subprocess, 'run', capture)
+    with pytest.raises(ReachedFreerouting):
+        run_blind.main()
+
+    primary, child_timeout = attempts[0]
+    expected_budget = ['--max-time=130', '--router.optimizer.timeout=00:01:25'] if extended_budget else ['--max-time=110']
+    assert [arg for arg in primary if arg.startswith(('--max-time=', '--router.optimizer.timeout='))] == expected_budget
+    assert any(arg.startswith('--pairs=') for arg in primary) == coupled
+    assert child_timeout == 150
+    assert len(attempts) == (3 if coupled else 2)
+    if coupled:
+        fallback, child_timeout = attempts[1]
+        assert [arg for arg in fallback if arg.startswith(('--max-time=', '--router.optimizer.timeout='))] == ['--max-time=110']
+        assert any(arg.startswith('--tune=') for arg in fallback)
+        assert not any(arg.startswith('--pairs=') for arg in fallback)
+        assert child_timeout == 150
+    secondary, secondary_timeout = attempts[-1]
+    assert secondary[0] == 'freerouting-cli' and secondary_timeout == 60
+    assert '--router.optimizer.enabled=false' in secondary
 
 
 def test_topology_detects_exact_repeated_channels_without_ground_merge():

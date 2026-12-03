@@ -1,5 +1,17 @@
 # Cloud PCB Studio 研发交接
 
+## 2026 年 12 月 2 日 · 首轮路由预算对照
+
+统一变体 `primary-route-budget` 的 Case 4 单板对照已完成。428 项测试通过，首次 FastRoute 约 88 秒生成与活动基线逐字节相同的 SES。板级线长实测为 3226.585 mm，复现活动基线，解决上轮增加的 8.232 mm。四层各匹配 424 个镀通铜盘，独立 LVS 零开路，原机械包络证据缺口仍在。全部 51 个逐板文件和轮次证据通过清单哈希核对。[单板报告](../artifacts/optimization/runs/20261202T054901157273Z-primary-route-budget-case4/review.md)
+
+全量七板回归已结案。续跑复用前六板的 376 个文件并逐板复审，重新求解 Case 11，428 项测试用时 94.75 秒。七板铜盘均通过，共匹配 5,596 项，440 个逐板文件及轮次证据通过哈希复核。Case 4 的线长再次为 3226.585 mm，四层参考铜面积逐层一致。全部五项退步均出现在 Case 5，包括未布通和独立 LVS 开路各从 1 增至 2、两组差分长度差增大、地铜填充不足量增加。另有一组原可测差分路径变为 `UNKNOWN`。候选未晋升。[最终报告](../artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/review.md) · [预算变体 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
+
+Case 5 的微逃逸输入和参数在三个归档中相同。首轮用时由集成轮次的 67.00 秒增至 77.73 秒，后续两次从约 48.4 秒降至约 38.5 秒，均受同一个 120 秒总时限截断。原开路闭合，新增 `/M3_N` 和 `/LED0` 两处开路，前者使一组已知差分路径变为 `UNKNOWN`。[输入哈希、开路分组和分阶段计时](../artifacts/optimization/diagnostics/20261202-primary-route-budget/case5-wall-clock-comparison.json)
+
+固定微逃逸输入的六次试跑复现了这组差异。默认 CPU 亲和性下，两档时限得到相同的一处未布通 SES。固定在 CPU 0 后，120 秒墙钟模式复现两处未布通的 SES，145 秒墙钟和计数模式均复现一处未布通的 SES。阶段总时限在计数模式中仍开启。整板候选使用 145 秒微逃逸预算时继续保留 160 秒子进程和 900 秒整板上限，独立复查差分、覆铜和制造门禁。[六次原始路由对照](../artifacts/optimization/diagnostics/20261202-case5-micro-timing-matrix/README.md)
+
+求解退出后的原始产物也可单独登记检查点。恢复时从已核验的哈希清单复制原始产物，随后重新执行独立审计。75 项工作流测试覆盖审计中断、超时、文件变化及连续中断。此改动仍在独立草稿。[求解检查点 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
+
 2026 年 11 月 30 日。活动基线继续使用 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。全部成果按主题保留在草稿 PR，综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁

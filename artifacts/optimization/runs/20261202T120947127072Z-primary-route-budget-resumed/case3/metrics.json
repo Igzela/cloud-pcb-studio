@@ -1,0 +1,70 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 74,
+    "cap_distance_mm": 3.949,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 1123.486
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 945,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case3/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case3/gerbers",
+    "y_flip_mm": 50.0,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case3/routed.kicad_pcb": "276f86988ca9a3f0e0a5fd02f00967944c0972fe3709e1f89e0c5fec13657bb6",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case3/gerbers/F_Cu.gbr": "2d7daa9b68bee9161e1c7aaa5a8a609c3ea17e97bd38169b01504862b282d5dd",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case3/gerbers/In1_Cu.gbr": "ab6247a7e1fb88de8821087f3391f57b9daad3c011ca8e75e244ba088ef12086",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case3/gerbers/In2_Cu.gbr": "4f6c646381893b9c377a637022b99e6285fcf12c9533f351c38defc64db42a74",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case3/gerbers/B_Cu.gbr": "fa7f596fb474ebcbfec945f6ff675fe07650d25198accc9618ae256c020d1ebe"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 183,
+        "matched_count": 183,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 183,
+        "matched_count": 183,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 183,
+        "matched_count": 183,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 183,
+        "matched_count": 183,
+        "findings": []
+      }
+    },
+    "issues": []
+  }
+}
