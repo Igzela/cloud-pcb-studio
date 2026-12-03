@@ -12,6 +12,7 @@ from pathlib import Path
 
 from cloud_pcb.verify_gate.fabrication_lands import PLATED_LANDS_GATE, audit_fabrication_lands
 from cloud_pcb.verify_gate.gerber_drc import COPPER_LAYERS
+from cloud_pcb.verify_gate.reference_pours import AREA_PRECISION
 from cloud_pcb.verify_gate.trace_widths import MINIMUM_TRACK_WIDTH_MM, TRACK_WIDTH_GATE, audit_trace_width_file
 
 GERBER_LAYERS = frozenset(f'{side}_{kind}.gbr' for side in ('F','B') for kind in ('Cu','Mask','Paste','SilkS')) | {'In1_Cu.gbr','In2_Cu.gbr','Edge_Cuts.gbr'}
@@ -183,9 +184,43 @@ def _compare_differential_paths(case, before, after, regressions, improvements, 
             improvements.append(change)
 
 
-def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
+def _compare_reference_pours(case, comparison, regressions, invalid, unknown):
+    if comparison is None:
+        invalid.append(dict(case=case, reason='saved reference copper comparison missing'))
+        return
+    candidate_issues = comparison.get('candidate_issues', [])
+    if candidate_issues:
+        invalid.append(dict(case=case, reason='candidate saved reference copper unavailable', details=candidate_issues))
+    if comparison.get('issues'):
+        unknown.append(dict(case=case, issues=comparison['issues']))
+    for layer, row in comparison['layers'].items():
+        measured = row.get('status') == 'MEASURED'
+        previous = row.get('baseline_status', 'MEASURED' if measured else None)
+        current = row.get('candidate_status', 'MEASURED' if measured else None)
+        if not measured:
+            unknown.append(dict(case=case, layer=layer, baseline_status=previous, candidate_status=current,
+                                issues=row.get('issues', [])))
+            historical_gap = (previous in ('UNKNOWN', 'MISSING') and current == 'MEASURED') or (
+                previous == current == 'MISSING')
+            if not historical_gap and not candidate_issues:
+                invalid.append(dict(case=case, layer=layer, reason='saved reference copper comparison unavailable'))
+            continue
+        old, new, delta = (row.get(name) for name in ('baseline_area_mm2', 'candidate_area_mm2', 'change_mm2'))
+        if (previous != 'MEASURED' or current != 'MEASURED'
+                or not all(type(value) in (int, float) and -math.inf < value < math.inf for value in (old, new, delta))
+                or min(old, new) < 0
+                or abs(round(new - old - delta, AREA_PRECISION)) > 10 ** -AREA_PRECISION):
+            invalid.append(dict(case=case, layer=layer, reason='invalid saved reference copper area measurement'))
+            continue
+        if round(delta, AREA_PRECISION) < 0:
+            regressions.append(dict(case=case, layer=layer, metric='reference_copper_area_mm2', before=old, after=new,
+                                    change_mm2=delta))
+
+
+def compare_candidate(baseline, candidate, *, full_suite, tests_passed, reference_pours=None):
     """Per-case Pareto guard; aggregate gains cannot hide a board regression."""
     regressions=[]; improvements=[]; invalid=[]
+    reference_unknown = []
     for case, before in baseline.items():
         if case not in candidate:invalid.append(dict(case=case,reason='case not evaluated'));continue
         after=candidate[case]
@@ -196,6 +231,8 @@ def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
         if 'fabrication_lands' in before or 'fabrication_lands' in after:
             if after.get('fabrication_lands', {}).get('status') != 'PASS':
                 invalid.append(dict(case=case, reason='candidate fabrication lands did not pass'))
+        if reference_pours is not None:
+            _compare_reference_pours(case, reference_pours.get(case), regressions, invalid, reference_unknown)
         for gate in set(before['failed_gates']) ^ set(after['failed_gates']):
             change=dict(case=case,metric=gate,before=gate not in before['failed_gates'],after=gate not in after['failed_gates'])
             (regressions if gate in after['failed_gates'] else improvements).append(change)
@@ -214,7 +251,11 @@ def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
             (regressions if new>old else improvements).append(change)
     if set(candidate)!=set(baseline):invalid.append(dict(reason='dataset coverage mismatch'))
     eligible=full_suite and tests_passed and not invalid and not regressions and bool(improvements)
-    return dict(eligible_for_baseline=eligible,hard_gates_passed=full_suite and tests_passed and bool(candidate) and all(c['hard_pass'] for c in candidate.values()),engineering_pass=None,engineering_acceptance='not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence',regressions=regressions,improvements=improvements,invalid=invalid,full_suite=full_suite,tests_passed=tests_passed,policy='per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length never rewarded; improvement is not engineering acceptance')
+    result = dict(eligible_for_baseline=eligible,hard_gates_passed=full_suite and tests_passed and bool(candidate) and all(c['hard_pass'] for c in candidate.values()),engineering_pass=None,engineering_acceptance='not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence',regressions=regressions,improvements=improvements,invalid=invalid,full_suite=full_suite,tests_passed=tests_passed,policy='per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length never rewarded; improvement is not engineering acceptance')
+    if reference_pours is not None:
+        result['reference_copper_unknown'] = reference_unknown
+        result['policy'] += '; measured reference copper area must be retained independently on each layer'
+    return result
 
 
 def triage(case, report, metrics, conflicts):
