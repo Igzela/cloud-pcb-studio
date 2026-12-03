@@ -2,6 +2,7 @@ from kiutils.board import Board
 from kiutils.items.common import Net, Position
 from kiutils.items.zones import FilledPolygon, Zone
 
+from cloud_pcb.general_solver.optimization import write_review
 from cloud_pcb.verify_gate.reference_pours import compare_reference_pours
 from scripts.optimize_pcb import round_reference_pours
 
@@ -76,3 +77,24 @@ def test_round_compares_the_baselines_saved_ground_domain(tmp_path):
     assert report['status'] == 'MEASURED' and report['net'] == 'PGND'
     assert report['layers']['F.Cu']['added_area_mm2'] == 2
     assert round_reference_pours(paths[0], tmp_path / 'missing.kicad_pcb')['status'] == 'UNKNOWN'
+
+
+def test_round_report_shows_compensated_loss_and_unknown_layers(tmp_path):
+    original = rectangle(0, 0, 4, 4)
+    invalid = [(0, 0), (4, 4), (0, 4), (4, 0)]
+    before = board(zone('F.Cu', original), zone('In1.Cu', original), zone('B.Cu', original))
+    after = board(zone('F.Cu', rectangle(1, 0, 5, 4)), zone('In1.Cu', original), zone('B.Cu', invalid))
+    comparison = compare_reference_pours(before, after, 'GND')
+    comparison['file'] = 'artifacts/optimization/runs/sample/case1/reference_pour_comparison.json'
+    result = dict(status='complete', tasks=[], measurements={}, case_details={
+        'case1': {'reference_pour_comparison': comparison},
+        'legacy': {'reference_pour_comparison': {'status': 'MEASURED', 'file': 'old.json'}},
+    })
+    write_review(tmp_path, result)
+    for path in (tmp_path / 'review.md', tmp_path / 'review.html'):
+        contents = path.read_text()
+        assert '+0.000000（新增 4.000000，移除 4.000000）' in contents
+        assert '+0.000000（新增 0.000000，移除 0.000000）' in contents
+        assert contents.count('UNKNOWN') == 3  # Comparison status, absent In2, invalid B.Cu.
+        assert 'case1/reference_pour_comparison.json' in contents
+        assert 'old.json' not in contents

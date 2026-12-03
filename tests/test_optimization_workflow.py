@@ -628,7 +628,12 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         for name, sha in evidence['sha256'].items():
             assert inventory[str(Path(name).relative_to(tmp_path))] == sha
         comparison = directory / 'board/reference_pour_comparison.json'
-        assert json.loads(comparison.read_text())['status'] == 'UNKNOWN'
+        measured = json.loads(comparison.read_text())
+        details = json.loads((directory / 'result.json').read_text())['case_details']['board']
+        summary = details['reference_pour_comparison']
+        assert summary['status'] == measured['status'] == 'UNKNOWN'
+        assert summary['issues'] == measured['issues']
+        assert summary['file'] == str(comparison.relative_to(tmp_path))
         assert manifest['cases'][0]['artifacts'][str(comparison.relative_to(tmp_path))] == digest(comparison)
 
 

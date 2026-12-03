@@ -536,7 +536,10 @@ def run_round(args):
                 comparison_file = out/'reference_pour_comparison.json'
                 atomic_json(comparison_file, pour_comparison)
                 result['case_details'][case_id]['reference_pour_comparison'] = dict(
-                    status=pour_comparison['status'], file=str(comparison_file.relative_to(ROOT)))
+                    status=pour_comparison['status'], net=pour_comparison['net'], issues=pour_comparison['issues'],
+                    file=str(comparison_file.relative_to(ROOT)),
+                    layers={layer: {name: value for name, value in row.items() if not name.startswith('largest_')}
+                            for layer, row in pour_comparison['layers'].items()})
                 atomic_json(out/'metrics.json',metrics)
                 entry['artifacts'] = case_artifacts(out)
                 verify_checkpoint_copper(out, metrics['fabrication_lands'], entry['artifacts'])
