@@ -8,6 +8,8 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from shapely.validation import explain_validity
 
+AREA_PRECISION = 6
+
 
 def _collect_fills(board, net_name):
     matching = [net for net in board.nets if net.name == net_name]
@@ -54,15 +56,29 @@ def _regions(geometry):
     pieces = [geometry] if geometry.geom_type == 'Polygon' else list(geometry.geoms)
     sorted_pieces = sorted(pieces, key=lambda shape: (-shape.area, shape.bounds))
     return [
-        {'area_mm2': round(shape.area, 6), 'bounds_xyxy_mm': list(shape.bounds)}
+        {'area_mm2': round(shape.area, AREA_PRECISION), 'bounds_xyxy_mm': list(shape.bounds)}
         for shape in sorted_pieces[:3]
     ]
 
 
-def compare_reference_pours(baseline, candidate, net_name, layers=()):
+def _layer_union(pieces, issues):
+    if issues:
+        return 'UNKNOWN', None, issues
+    if not pieces:
+        return 'MISSING', None, []
+    try:
+        shape = unary_union(pieces)
+        if shape.is_valid and math.isfinite(shape.area) and shape.area > 0:
+            return 'MEASURED', shape, []
+    except GEOSException as exc:
+        return 'UNKNOWN', None, [str(exc)]
+    return 'UNKNOWN', None, ['Saved fill union is invalid or has no finite positive area']
+
+
+def compare_reference_pours(baseline, candidate, net_name, layers=(), *, baseline_issues=(), candidate_issues=()):
     """Measure union area and local area changes without certifying return paths."""
-    old, old_issues, invalid_old = _collect_fills(baseline, net_name)
-    new, new_issues, invalid_new = _collect_fills(candidate, net_name)
+    old, old_issues, invalid_old = ({}, {}, list(baseline_issues)) if baseline_issues else _collect_fills(baseline, net_name)
+    new, new_issues, invalid_new = ({}, {}, list(candidate_issues)) if candidate_issues else _collect_fills(candidate, net_name)
     reported = {}
     general_issues = [f'Baseline: {issue}' for issue in invalid_old]
     general_issues += [f'Candidate: {issue}' for issue in invalid_new]
@@ -70,24 +86,26 @@ def compare_reference_pours(baseline, candidate, net_name, layers=()):
     if not selected and not general_issues:
         general_issues.append('No saved copper fills for the requested net')
     for layer in selected:
-        issues = [f'Baseline: {issue}' for issue in old_issues.get(layer, [])]
-        issues += [f'Candidate: {issue}' for issue in new_issues.get(layer, [])]
-        if layer not in old or layer not in new:
-            issues.append('Saved fills are required on both boards')
-        if issues:
-            reported[layer] = {'status': 'UNKNOWN', 'issues': issues}
+        old_status, before, old_messages = _layer_union(old.get(layer), invalid_old or old_issues.get(layer, []))
+        new_status, after, new_messages = _layer_union(new.get(layer), invalid_new or new_issues.get(layer, []))
+        provenance = dict(baseline_status=old_status, candidate_status=new_status)
+        if before is None or after is None:
+            issues = [f'Baseline: {issue}' for issue in old_messages] + [f'Candidate: {issue}' for issue in new_messages]
+            if old_status == 'MISSING' or new_status == 'MISSING':
+                issues.append('Saved fills are required on both boards')
+            reported[layer] = dict(status='UNKNOWN', issues=issues, **provenance)
             continue
         try:
-            before, after = unary_union(old[layer]), unary_union(new[layer])
             added, removed = after.difference(before), before.difference(after)
             reported[layer] = dict(
-                status='MEASURED', baseline_area_mm2=round(before.area, 6), candidate_area_mm2=round(after.area, 6),
-                change_mm2=round(after.area - before.area, 6),
-                added_area_mm2=round(added.area, 6), removed_area_mm2=round(removed.area, 6),
+                status='MEASURED', **provenance,
+                baseline_area_mm2=round(before.area, AREA_PRECISION), candidate_area_mm2=round(after.area, AREA_PRECISION),
+                change_mm2=round(after.area - before.area, AREA_PRECISION),
+                added_area_mm2=round(added.area, AREA_PRECISION), removed_area_mm2=round(removed.area, AREA_PRECISION),
                 largest_added_regions=_regions(added), largest_removed_regions=_regions(removed),
             )
         except GEOSException as exc:
-            reported[layer] = {'status': 'UNKNOWN', 'issues': [str(exc)]}
+            reported[layer] = dict(status='UNKNOWN', issues=[str(exc)], **provenance)
     measured = not general_issues and all(item['status'] == 'MEASURED' for item in reported.values())
     return {'status': 'MEASURED' if measured else 'UNKNOWN', 'net': net_name,
-            'layers': reported, 'issues': general_issues}
+            'layers': reported, 'issues': general_issues, 'baseline_issues': invalid_old, 'candidate_issues': invalid_new}

@@ -54,15 +54,29 @@ def test_unfilled_or_invalid_geometry_is_unknown():
     report = compare_reference_pours(before, after, 'GND')
     assert report['status'] == 'UNKNOWN'
     assert all(content['status'] == 'UNKNOWN' for content in report['layers'].values())
+    assert all(content['baseline_status'] == 'MEASURED' and content['candidate_status'] == 'UNKNOWN'
+               for content in report['layers'].values())
     assert 'Invalid filled polygon 0' in report['layers']['F.Cu']['issues'][0]
     assert 'Self-intersection[2 2]' in report['layers']['F.Cu']['issues'][0]
+
+
+def test_candidate_geometry_is_classified_even_when_the_baseline_is_invalid():
+    invalid = [(0, 0), (4, 4), (0, 4), (4, 0)]
+    before = board(zone('F.Cu', invalid))
+    after = board(zone('F.Cu', invalid))
+    layer = compare_reference_pours(before, after, 'GND')['layers']['F.Cu']
+    assert layer['status'] == layer['baseline_status'] == layer['candidate_status'] == 'UNKNOWN'
+    assert [issue.split(':')[0] for issue in layer['issues']] == ['Baseline', 'Candidate']
 
 
 def test_selecting_a_layer_preserves_measurements_of_otherwise_partial_boards():
     piece = rectangle(0, 0, 4, 4)
     before = board(zone('F.Cu', piece), zone('In1.Cu', piece))
     after = board(zone('F.Cu', piece))
-    assert compare_reference_pours(before, after, 'GND')['status'] == 'UNKNOWN'
+    report = compare_reference_pours(before, after, 'GND')
+    assert report['status'] == 'UNKNOWN'
+    assert report['layers']['In1.Cu']['baseline_status'] == 'MEASURED'
+    assert report['layers']['In1.Cu']['candidate_status'] == 'MISSING'
     selected = compare_reference_pours(before, after, 'GND', layers=['F.Cu'])
     assert selected['status'] == 'MEASURED' and list(selected['layers']) == ['F.Cu']
 
@@ -76,7 +90,11 @@ def test_round_compares_the_baselines_saved_ground_domain(tmp_path):
     report = round_reference_pours(*paths)
     assert report['status'] == 'MEASURED' and report['net'] == 'PGND'
     assert report['layers']['F.Cu']['added_area_mm2'] == 2
-    assert round_reference_pours(paths[0], tmp_path / 'missing.kicad_pcb')['status'] == 'UNKNOWN'
+    missing = tmp_path / 'missing.kicad_pcb'
+    report = round_reference_pours(paths[0], missing)
+    assert report['status'] == 'UNKNOWN' and report['candidate_issues'] and not report['baseline_issues']
+    report = round_reference_pours(missing, missing)
+    assert report['status'] == 'UNKNOWN' and report['candidate_issues'] and report['baseline_issues']
 
 
 def test_round_report_shows_compensated_loss_and_unknown_layers(tmp_path):

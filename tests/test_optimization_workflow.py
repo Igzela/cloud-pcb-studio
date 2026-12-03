@@ -164,6 +164,65 @@ def measurement(**kwargs):
     return metrics
 
 
+def reference_board(width=2, generator='pcbnew'):
+    return (
+        f'(kicad_pcb (version 20240108) (generator {generator}) (net 1 "GND") '
+        '(zone (net 1) (net_name "GND") (layer "F.Cu") '
+        f'(filled_polygon (layer "F.Cu") (pts (xy 0 0) (xy {width} 0) (xy {width} 1) (xy 0 1)))))'
+    )
+
+
+def reference_layer(before, after, change):
+    return dict(status='MEASURED', baseline_area_mm2=before, candidate_area_mm2=after, change_mm2=change)
+
+
+def test_reference_copper_loss_cannot_be_compensated_by_other_layers_or_shorter_routing():
+    before, after = measurement(), measurement()
+    after['values']['wirelength_mm'] = 98
+    comparison = {'layers': {'F.Cu': reference_layer(18, 17.5, -.5), 'In1.Cu': reference_layer(8, 10, 2)}}
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': comparison})
+    assert not decision['eligible_for_baseline']
+    assert decision['regressions'] == [dict(case='case', layer='F.Cu', metric='reference_copper_area_mm2',
+                                            before=18, after=17.5, change_mm2=-.5)]
+    assert [row['metric'] for row in decision['improvements']] == ['wirelength_mm']
+
+
+@pytest.mark.parametrize(('candidate_status', 'baseline_status', 'blocked'), [
+    ('UNKNOWN', 'MEASURED', True), ('MISSING', 'MEASURED', True),
+    ('UNKNOWN', 'UNKNOWN', True), ('MISSING', 'UNKNOWN', True),
+    ('MEASURED', 'UNKNOWN', False), ('MEASURED', 'MEASURED', True),
+    ('MEASURED', 'MISSING', False), ('MISSING', 'MISSING', False),
+    ('MEASURED', None, True), ('MEASURED', 'CORRUPT', True),
+])
+def test_reference_copper_unknown_retains_source_provenance(candidate_status, baseline_status, blocked):
+    before, after = measurement(), measurement()
+    after['values']['wirelength_mm'] = 98
+    layer = dict(status='UNKNOWN', baseline_status=baseline_status, candidate_status=candidate_status,
+                 issues=['Example evidence unavailable'])
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': {'layers': {'In2.Cu': layer}}})
+    assert decision['eligible_for_baseline'] is not blocked
+    assert bool(decision['invalid']) is blocked
+    assert decision['reference_copper_unknown'] == [
+        dict(case='case', layer='In2.Cu', baseline_status=baseline_status, candidate_status=candidate_status,
+             issues=['Example evidence unavailable'])
+    ]
+    assert not decision['regressions']
+
+
+@pytest.mark.parametrize(('delta', 'invalid'), [(float('nan'), True), (float('inf'), True),
+                                                (True, True), (1, True), (-.0000004, False), (-.000001, False)])
+def test_reference_copper_uses_finite_area_and_published_precision(delta, invalid):
+    observed = measurement()
+    comparison = {'layers': {'F.Cu': reference_layer(18, 18, delta), 'In1.Cu': reference_layer(8, 10, 2)}}
+    decision = compare_candidate({'case': observed}, {'case': observed}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': comparison})
+    assert bool(decision['invalid']) is invalid
+    assert bool(decision['regressions']) is (delta == -.000001)
+    assert not decision['improvements'] and not decision['eligible_for_baseline']
+
+
 def test_an_aggregate_gain_cannot_hide_a_new_open_on_another_board():
     before={'a':measurement(opens=5,unrouted=5),'b':measurement()}
     after={'a':measurement(),'b':measurement(opens=1,unrouted=1)}
@@ -521,7 +580,7 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
             if mutation == 'after_solver':
                 copied.write_text('{}')
             (log.parent / 'blind_run_report.json').write_text(json.dumps(report()))
-            (log.parent / 'routed.kicad_pcb').write_text('candidate copper')
+            (log.parent / 'routed.kicad_pcb').write_text(reference_board())
         return 0
 
     monkeypatch.setattr(workflow, 'sourced_process', run_child)
@@ -576,6 +635,8 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         summary = details['reference_pour_comparison']
         assert summary['status'] == measured['status'] == 'UNKNOWN'
         assert summary['issues'] == measured['issues']
+        assert summary['layers']['F.Cu']['candidate_status'] == 'MEASURED'
+        assert summary['layers']['F.Cu']['baseline_status'] == 'UNKNOWN'
         assert summary['file'] == str(comparison.relative_to(tmp_path))
         assert manifest['cases'][0]['artifacts'][str(comparison.relative_to(tmp_path))] == digest(comparison)
 
@@ -618,7 +679,7 @@ def resume_round(tmp_path, monkeypatch):
         log.write_text('1 passed in 0.01s')
         if argv[2] != 'pytest':
             (log.parent / 'blind_run_report.json').write_text(json.dumps(report()))
-            (log.parent / 'routed.kicad_pcb').write_text('fresh board')
+            (log.parent / 'routed.kicad_pcb').write_text(reference_board(generator='fresh'))
         return 0
 
     monkeypatch.setattr(workflow, 'sourced_process', run_child)
@@ -630,7 +691,7 @@ def resume_round(tmp_path, monkeypatch):
     complete = donor / 'case1'
     complete.mkdir()
     files = {
-        'blind_run_report.json': json.dumps(report()), 'routed.kicad_pcb': 'checked donor board',
+        'blind_run_report.json': json.dumps(report()), 'routed.kicad_pcb': reference_board(generator='donor'),
         'solver.log': 'donor solver log', 'assembly.html': '<html></html>',
         'assembly_browser_report.json': '{"passed": true}', 'metrics.json': '{}',
         'reference_pour_comparison.json': '{}', 'nested/router.log': 'nested provenance',
@@ -667,6 +728,18 @@ def resume_round(tmp_path, monkeypatch):
                            source=source, args=args, commands=commands, audits=audits)
 
 
+def test_round_blocks_loss_of_saved_copper_on_a_reused_board(tmp_path, resume_round):
+    baseline = tmp_path / 'baseline'
+    baseline.mkdir()
+    (baseline / 'routed.kicad_pcb').write_text(reference_board(width=3))
+    assert workflow.run_round(resume_round.args) == 0
+    pointer = json.loads((resume_round.donor.parent.parent / 'last_run.json').read_text())
+    manifest = json.loads((tmp_path / pointer['directory'] / 'manifest.json').read_text())
+    losses = [row for row in manifest['decision']['regressions'] if row['metric'] == 'reference_copper_area_mm2']
+    assert [(row['case'], row['layer'], row['change_mm2']) for row in losses] == [('case1', 'F.Cu', -1.), ('case3', 'F.Cu', -1.)]
+    assert not pointer['promoted']
+
+
 @pytest.mark.parametrize('status', ['running', 'incomplete'])
 def test_resume_copies_complete_cases_and_reaudits_all(tmp_path, resume_round, status):
     attempt = resume_round
@@ -682,8 +755,8 @@ def test_resume_copies_complete_cases_and_reaudits_all(tmp_path, resume_round, s
     assert attempt.audits == ['case1', 'case3']
     assert (new / 'case1/solver.log').read_text() == 'donor solver log'
     assert (new / 'case1/nested/router.log').read_text() == 'nested provenance'
-    assert (new / 'case1/routed.kicad_pcb').read_text() == 'checked donor board'
-    assert (new / 'case3/routed.kicad_pcb').read_text() == 'fresh board'
+    assert (new / 'case1/routed.kicad_pcb').read_text() == reference_board(generator='donor')
+    assert (new / 'case3/routed.kicad_pcb').read_text() == reference_board(generator='fresh')
     assert (new / 'case1/routed.kicad_pcb').stat().st_ino != (attempt.complete / 'routed.kicad_pcb').stat().st_ino
     result = json.loads((new / 'result.json').read_text())
     manifest = workflow.verify_manifest(json.loads(workflow.STATE.read_text())['active_baseline'])
