@@ -192,18 +192,23 @@ def round_reference_pours(baseline_board, candidate_board):
     from cloud_pcb.general_solver.run_blind import _plane_ground_net
     from cloud_pcb.verify_gate.reference_pours import compare_reference_pours
 
-    try:
-        before = Board.from_file(str(baseline_board))
-        after = Board.from_file(str(candidate_board))
-    except Exception as exc:
-        # KiUtils raises bare Exception for some malformed saved boards.
-        return {'status': 'UNKNOWN', 'net': None, 'layers': {},
-                'issues': [str(exc) or 'Could not read the board']}
-    net = _plane_ground_net(before)
+    def read_board(path):
+        try:
+            return Board.from_file(str(path)), []
+        except Exception as exc:
+            # KiUtils raises bare Exception for some malformed saved boards.
+            return None, [str(exc) or 'Could not read the board']
+
+    before, baseline_issues = read_board(baseline_board)
+    after, candidate_issues = read_board(candidate_board)
+    net = _plane_ground_net(before) if before is not None else None
     if net is None:
-        return {'status': 'UNKNOWN', 'net': None, 'layers': {},
-                'issues': ['No reference ground net in the baseline board']}
-    return compare_reference_pours(before, after, net.name)
+        if not baseline_issues:
+            baseline_issues = ['No saved reference ground net']
+        # Check the candidate's own geometry even if the historical board is unreadable.
+        net = _plane_ground_net(after) if after is not None else None
+    return compare_reference_pours(before, after, net.name if net else None,
+                                   baseline_issues=baseline_issues, candidate_issues=candidate_issues)
 
 
 def source_snapshot(suite_path):
@@ -536,7 +541,11 @@ def run_round(args):
                 comparison_file = out/'reference_pour_comparison.json'
                 atomic_json(comparison_file, pour_comparison)
                 result['case_details'][case_id]['reference_pour_comparison'] = dict(
-                    status=pour_comparison['status'], file=str(comparison_file.relative_to(ROOT)))
+                    status=pour_comparison['status'], net=pour_comparison['net'], issues=pour_comparison['issues'],
+                    baseline_issues=pour_comparison['baseline_issues'], candidate_issues=pour_comparison['candidate_issues'],
+                    file=str(comparison_file.relative_to(ROOT)),
+                    layers={layer: {name: value for name, value in row.items() if not name.startswith('largest_')}
+                            for layer, row in pour_comparison['layers'].items()})
                 atomic_json(out/'metrics.json',metrics)
                 entry['artifacts'] = case_artifacts(out)
                 verify_checkpoint_copper(out, metrics['fabrication_lands'], entry['artifacts'])
@@ -560,7 +569,12 @@ def run_round(args):
             assert_unchanged(snapshot,args.suite)
             entry['runtime_s']=round(time.monotonic()-t0,3);atomic_json(directory/'manifest.json',manifest)
             print(json.dumps(dict(event='case_finish',case=case_id,status=entry['status'],runtime_s=entry['runtime_s'])),flush=True)
-        result['decision']=compare_candidate(baseline,result['measurements'],full_suite=selected==all_ids and not result['failures'],tests_passed=tests_rc==0)
+        reference_pours = {case: details['reference_pour_comparison'] for case, details in result['case_details'].items()
+                           if 'reference_pour_comparison' in details}
+        result['decision'] = compare_candidate(
+            baseline, result['measurements'], full_suite=selected == all_ids and not result['failures'],
+            tests_passed=tests_rc == 0, reference_pours=reference_pours,
+        )
         manifest['status']='complete' if not result['failures'] else 'incomplete'
     except Exception as exc:
         manifest['status']='invalidated';result['failures'].append(dict(error=str(exc),traceback=traceback.format_exc()));result['decision']=dict(eligible_for_baseline=False,engineering_pass=None,reason=str(exc))

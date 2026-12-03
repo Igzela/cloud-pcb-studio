@@ -164,11 +164,73 @@ def measurement(**kwargs):
     return metrics
 
 
+def reference_zone(width):
+    return (
+        '(net 1 "GND") (zone (net 1) (net_name "GND") (layer "F.Cu") '
+        f'(filled_polygon (layer "F.Cu") (pts (xy 0 0) (xy {width} 0) (xy {width} 1) (xy 0 1))))'
+    )
+
+
+def reference_board(width=2):
+    return f'(kicad_pcb (version 20240108) (generator pcbnew) {reference_zone(width)})'
+
+
+def reference_layer(before, after, change):
+    return dict(status='MEASURED', baseline_area_mm2=before, candidate_area_mm2=after, change_mm2=change)
+
+
+def test_reference_copper_loss_cannot_be_compensated_by_other_layers_or_shorter_routing():
+    before, after = measurement(), measurement()
+    after['values']['wirelength_mm'] = 98
+    comparison = {'layers': {'F.Cu': reference_layer(18, 17.5, -.5), 'In1.Cu': reference_layer(8, 10, 2)}}
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': comparison})
+    assert not decision['eligible_for_baseline']
+    assert decision['regressions'] == [dict(case='case', layer='F.Cu', metric='reference_copper_area_mm2',
+                                            before=18, after=17.5, change_mm2=-.5)]
+    assert [row['metric'] for row in decision['improvements']] == ['wirelength_mm']
+
+
+@pytest.mark.parametrize(('candidate_status', 'baseline_status', 'blocked'), [
+    ('UNKNOWN', 'MEASURED', True), ('MISSING', 'MEASURED', True),
+    ('UNKNOWN', 'UNKNOWN', True), ('MISSING', 'UNKNOWN', True),
+    ('MEASURED', 'UNKNOWN', False), ('MEASURED', 'MEASURED', True),
+    ('MEASURED', 'MISSING', False), ('MISSING', 'MISSING', False),
+    ('MEASURED', None, True), ('MEASURED', 'CORRUPT', True),
+])
+def test_reference_copper_unknown_retains_source_provenance(candidate_status, baseline_status, blocked):
+    before, after = measurement(), measurement()
+    after['values']['wirelength_mm'] = 98
+    layer = dict(status='UNKNOWN', baseline_status=baseline_status, candidate_status=candidate_status,
+                 issues=['Example evidence unavailable'])
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': {'layers': {'In2.Cu': layer}}})
+    assert decision['eligible_for_baseline'] is not blocked
+    assert bool(decision['invalid']) is blocked
+    assert decision['reference_copper_unknown'] == [
+        dict(case='case', layer='In2.Cu', baseline_status=baseline_status, candidate_status=candidate_status,
+             issues=['Example evidence unavailable'])
+    ]
+    assert not decision['regressions']
+
+
+@pytest.mark.parametrize(('delta', 'invalid'), [(float('nan'), True), (float('inf'), True),
+                                                (True, True), (1, True), (-.0000004, False), (-.000001, False)])
+def test_reference_copper_uses_finite_area_and_published_precision(delta, invalid):
+    observed = measurement()
+    comparison = {'layers': {'F.Cu': reference_layer(18, 18, delta), 'In1.Cu': reference_layer(8, 10, 2)}}
+    decision = compare_candidate({'case': observed}, {'case': observed}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': comparison})
+    assert bool(decision['invalid']) is invalid
+    assert bool(decision['regressions']) is (delta == -.000001)
+    assert not decision['improvements'] and not decision['eligible_for_baseline']
+
+
 def write_candidate_cam(directory, generator, *, two_layers=False):
     inner = '' if two_layers else '(1 "In1.Cu" signal) (2 "In2.Cu" signal)'
     (directory / 'routed.kicad_pcb').write_text(
         f'(kicad_pcb (version 20211014) (generator "{generator}") '
-        f'(layers (0 "F.Cu" signal) {inner} (31 "B.Cu" signal)) '
+        f'(layers (0 "F.Cu" signal) {inner} (31 "B.Cu" signal)) {reference_zone(2)} '
         '(via (at 2 3) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 0)))')
     gerbers = directory / 'gerbers'
     gerbers.mkdir()
@@ -659,7 +721,14 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         for name, sha in evidence['sha256'].items():
             assert inventory[str(Path(name).relative_to(tmp_path))] == sha
         comparison = directory / 'board/reference_pour_comparison.json'
-        assert json.loads(comparison.read_text())['status'] == 'UNKNOWN'
+        measured = json.loads(comparison.read_text())
+        details = json.loads((directory / 'result.json').read_text())['case_details']['board']
+        summary = details['reference_pour_comparison']
+        assert summary['status'] == measured['status'] == 'UNKNOWN'
+        assert summary['issues'] == measured['issues']
+        assert summary['layers']['F.Cu']['candidate_status'] == 'MEASURED'
+        assert summary['layers']['F.Cu']['baseline_status'] == 'UNKNOWN'
+        assert summary['file'] == str(comparison.relative_to(tmp_path))
         assert manifest['cases'][0]['artifacts'][str(comparison.relative_to(tmp_path))] == digest(comparison)
 
 
@@ -749,6 +818,18 @@ def resume_round(tmp_path, monkeypatch):
                            case_timeout=1, variant='stable', resume_from=donor)
     return SimpleNamespace(donor=donor, manifest=manifest, complete=complete, saved_input=saved_input,
                            source=source, args=args, commands=commands, audits=audits)
+
+
+def test_round_blocks_loss_of_saved_copper_on_a_reused_board(tmp_path, resume_round):
+    baseline = tmp_path / 'baseline'
+    baseline.mkdir()
+    (baseline / 'routed.kicad_pcb').write_text(reference_board(width=3))
+    assert workflow.run_round(resume_round.args) == 0
+    pointer = json.loads((resume_round.donor.parent.parent / 'last_run.json').read_text())
+    manifest = json.loads((tmp_path / pointer['directory'] / 'manifest.json').read_text())
+    losses = [row for row in manifest['decision']['regressions'] if row['metric'] == 'reference_copper_area_mm2']
+    assert [(row['case'], row['layer'], row['change_mm2']) for row in losses] == [('case1', 'F.Cu', -1.), ('case3', 'F.Cu', -1.)]
+    assert not pointer['promoted']
 
 
 @pytest.mark.parametrize('status', ['running', 'incomplete'])

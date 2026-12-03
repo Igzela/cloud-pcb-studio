@@ -1,0 +1,717 @@
+{
+  "status": "archived_report_replay",
+  "hypothesis": "在归档的逐层实测中验证报告展示。",
+  "tasks": [],
+  "measurements": {
+    "case3": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 74,
+        "cap_distance_mm": 3.949,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1115.612
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 937,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/gerbers",
+        "y_flip_mm": 50.0,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/routed.kicad_pcb": "2efa468f7f5b6e2d3844ba2b405607f0f223171d05d5b93f818f2caed5749c89",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/gerbers/F_Cu.gbr": "d9f4a723999578fc8ed1cb9203103e0410f2fa020a69f4dd8607f413dd7c56b2",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/gerbers/In1_Cu.gbr": "e60b48643e479e1167b7fc9c6d4800bbeb496c02fc2009f77f10f175548ab8af",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/gerbers/In2_Cu.gbr": "1f500ff7d72c8eb6a63dc5364d21a0d55421b7f7fe6e283716d6cd87a3b82abd",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/gerbers/B_Cu.gbr": "92728b6d03756738d50d9d40bb5fd859e7e18215ae14b0a1c1f950f714fdbad6"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 184,
+            "matched_count": 184,
+            "findings": []
+          }
+        },
+        "issues": []
+      }
+    },
+    "case4": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 108,
+        "cap_distance_mm": 13.875,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 3226.585
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 1419,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers",
+        "y_flip_mm": 90.62,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/routed.kicad_pcb": "289666dd3b3a1af9caa897fc1ee8e234cf8d66e5964fdae3079eccab559635da",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers/F_Cu.gbr": "60a427eab94ea10c190aee6a41b6aeb6eec11ce890e0c26d5e38ec5a013306ad",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers/In1_Cu.gbr": "84b653da6888d965277847bcf4cfc0459d32612d10fe719e560e244cf5afd59a",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers/In2_Cu.gbr": "20407abc7073d649f708b46e60c398df3b873a3fdebf533f353abcc677080721",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers/B_Cu.gbr": "ee79355bd25835be443b6c5d89ec6319432d725656602609d6a3c5e3fc698e58"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": true,
+        "pairs": [
+          {
+            "pos_net": "/USB_D+",
+            "neg_net": "/USB_D-",
+            "paths": {
+              "/USB_D+": {
+                "length_mm": 5.709427991297964,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "U1-14",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      17.47
+                    ]
+                  },
+                  {
+                    "pad": "R3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.625,
+                      15.878
+                    ]
+                  }
+                ]
+              },
+              "/USB_D-": {
+                "length_mm": 5.692532722495603,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "R4-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      42.174,
+                      13.488
+                    ]
+                  },
+                  {
+                    "pad": "U1-13",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      16.2
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "PASS",
+            "skew_mm": 0.016895268802361585,
+            "skew_interval_mm": [
+              0.01589526880235681,
+              0.01789526880236636
+            ]
+          }
+        ]
+      }
+    },
+    "case11": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 69,
+        "cap_distance_mm": 14.28,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1651.384
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 827,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/gerbers",
+        "y_flip_mm": 72.0,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/routed.kicad_pcb": "88b1607880f21f876fb9ef2858417f5c91104f65367460ff78e4df3d0ad18421",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/gerbers/F_Cu.gbr": "5b01ee26b63af5ce8a76cea9ba2af6dc4bb0702bdaf2d2496a47c490a4efb3e9",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/gerbers/In1_Cu.gbr": "40f92c78b3d00f0be459e2f665804313feed3aa8a6043ef27bdbb90a6b2b3228",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/gerbers/In2_Cu.gbr": "39b48cc35b1affca8d74ba7ff6e62fb36246910fbcd6ac4f0586bb65f2b167af",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/gerbers/B_Cu.gbr": "7300b27dfde918ce65a74933bc814733872c7f81b5a33cfbc9b509e07fe8a11d"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 185,
+            "matched_count": 185,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 185,
+            "matched_count": 185,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 185,
+            "matched_count": 185,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 185,
+            "matched_count": 185,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/Ethernet/PHY_RD+",
+            "neg_net": "/Ethernet/PHY_RD-",
+            "paths": {
+              "/Ethernet/PHY_RD+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/Ethernet/PHY_RD-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          },
+          {
+            "pos_net": "/Ethernet/PHY_TD+",
+            "neg_net": "/Ethernet/PHY_TD-",
+            "paths": {
+              "/Ethernet/PHY_TD+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/Ethernet/PHY_TD-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      }
+    }
+  },
+  "case_details": {
+    "case3": {
+      "ground_fill_ratio": 0.898,
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "net": "GND",
+        "layers": {
+          "B.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 2117.951959,
+            "candidate_area_mm2": 2120.396096,
+            "change_mm2": 2.444138,
+            "added_area_mm2": 9.23374,
+            "removed_area_mm2": 6.789602,
+            "largest_added_regions": [
+              {
+                "area_mm2": 5.695499,
+                "bounds_xyxy_mm": [
+                  9.177723733333332,
+                  15.6899,
+                  19.37126753246753,
+                  19.3825
+                ]
+              },
+              {
+                "area_mm2": 2.064752,
+                "bounds_xyxy_mm": [
+                  13.0743,
+                  20.1614,
+                  21.7744,
+                  20.699
+                ]
+              },
+              {
+                "area_mm2": 1.047864,
+                "bounds_xyxy_mm": [
+                  23.580741925319046,
+                  18.9983,
+                  25.7669,
+                  20.1051
+                ]
+              }
+            ],
+            "largest_removed_regions": [
+              {
+                "area_mm2": 3.035757,
+                "bounds_xyxy_mm": [
+                  9.2046,
+                  19.3825,
+                  21.8256,
+                  20.1825
+                ]
+              },
+              {
+                "area_mm2": 2.460413,
+                "bounds_xyxy_mm": [
+                  15.8399,
+                  20.7866,
+                  23.4277,
+                  21.1668
+                ]
+              },
+              {
+                "area_mm2": 0.518104,
+                "bounds_xyxy_mm": [
+                  22.6133,
+                  19.90597254672897,
+                  26.0294752293578,
+                  20.3895
+                ]
+              }
+            ]
+          },
+          "F.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 1787.063908,
+            "candidate_area_mm2": 1789.748662,
+            "change_mm2": 2.684755,
+            "added_area_mm2": 4.099313,
+            "removed_area_mm2": 1.414558,
+            "largest_added_regions": [
+              {
+                "area_mm2": 3.43196,
+                "bounds_xyxy_mm": [
+                  29.943123728410697,
+                  19.8233,
+                  33.4371,
+                  24.4483
+                ]
+              },
+              {
+                "area_mm2": 0.66735,
+                "bounds_xyxy_mm": [
+                  17.3996,
+                  18.6745,
+                  18.7185,
+                  19.5582
+                ]
+              },
+              {
+                "area_mm2": 2e-06,
+                "bounds_xyxy_mm": [
+                  22.7523,
+                  13.896,
+                  22.7833,
+                  13.9301
+                ]
+              }
+            ],
+            "largest_removed_regions": [
+              {
+                "area_mm2": 1.237704,
+                "bounds_xyxy_mm": [
+                  18.4034,
+                  19.1825,
+                  20.101,
+                  20.260198914963414
+                ]
+              },
+              {
+                "area_mm2": 0.176854,
+                "bounds_xyxy_mm": [
+                  34.1924,
+                  19.0667,
+                  34.8132,
+                  20.1582
+                ]
+              },
+              {
+                "area_mm2": 0.0,
+                "bounds_xyxy_mm": [
+                  31.6871,
+                  21.3756,
+                  31.7001,
+                  21.3796
+                ]
+              }
+            ]
+          },
+          "In1.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 2245.63065,
+            "candidate_area_mm2": 2244.975578,
+            "change_mm2": -0.655071,
+            "added_area_mm2": 1.663568,
+            "removed_area_mm2": 2.31864,
+            "largest_added_regions": [
+              {
+                "area_mm2": 0.696421,
+                "bounds_xyxy_mm": [
+                  17.7475,
+                  18.7035,
+                  18.6895,
+                  19.6455
+                ]
+              },
+              {
+                "area_mm2": 0.69642,
+                "bounds_xyxy_mm": [
+                  24.7959,
+                  19.0273,
+                  25.7379,
+                  19.9693
+                ]
+              },
+              {
+                "area_mm2": 0.24856,
+                "bounds_xyxy_mm": [
+                  33.2483,
+                  22.589,
+                  33.8531,
+                  23.531
+                ]
+              }
+            ],
+            "largest_removed_regions": [
+              {
+                "area_mm2": 0.696421,
+                "bounds_xyxy_mm": [
+                  19.13,
+                  19.2115,
+                  20.072,
+                  20.1535
+                ]
+              },
+              {
+                "area_mm2": 0.69642,
+                "bounds_xyxy_mm": [
+                  25.059,
+                  19.9341,
+                  26.001,
+                  20.8761
+                ]
+              },
+              {
+                "area_mm2": 0.655685,
+                "bounds_xyxy_mm": [
+                  33.0713,
+                  20.202,
+                  34.0133,
+                  21.144
+                ]
+              }
+            ]
+          },
+          "In2.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 2084.694351,
+            "candidate_area_mm2": 2083.121062,
+            "change_mm2": -1.573289,
+            "added_area_mm2": 2.029675,
+            "removed_area_mm2": 3.602965,
+            "largest_added_regions": [
+              {
+                "area_mm2": 0.696421,
+                "bounds_xyxy_mm": [
+                  17.7475,
+                  18.7035,
+                  18.6895,
+                  19.6455
+                ]
+              },
+              {
+                "area_mm2": 0.696421,
+                "bounds_xyxy_mm": [
+                  24.7959,
+                  19.0273,
+                  25.7379,
+                  19.9693
+                ]
+              },
+              {
+                "area_mm2": 0.560473,
+                "bounds_xyxy_mm": [
+                  32.9549,
+                  24.0435,
+                  34.5779,
+                  25.6665
+                ]
+              }
+            ],
+            "largest_removed_regions": [
+              {
+                "area_mm2": 2.137695,
+                "bounds_xyxy_mm": [
+                  33.0713,
+                  20.202,
+                  35.131,
+                  25.3775
+                ]
+              },
+              {
+                "area_mm2": 0.696421,
+                "bounds_xyxy_mm": [
+                  19.13,
+                  19.2115,
+                  20.072,
+                  20.1535
+                ]
+              },
+              {
+                "area_mm2": 0.442187,
+                "bounds_xyxy_mm": [
+                  25.133836,
+                  19.9341,
+                  26.001,
+                  20.806463856058105
+                ]
+              }
+            ]
+          }
+        },
+        "issues": [],
+        "file": "case3/reference_pour_comparison.json"
+      }
+    },
+    "case4": {
+      "ground_fill_ratio": 0.9404,
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "net": "GND",
+        "layers": {
+          "B.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 9175.328643,
+            "candidate_area_mm2": 9175.328643,
+            "change_mm2": 0.0,
+            "added_area_mm2": 0.0,
+            "removed_area_mm2": 0.0,
+            "largest_added_regions": [],
+            "largest_removed_regions": []
+          },
+          "F.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 7717.926932,
+            "candidate_area_mm2": 7717.926932,
+            "change_mm2": 0.0,
+            "added_area_mm2": 0.0,
+            "removed_area_mm2": 0.0,
+            "largest_added_regions": [],
+            "largest_removed_regions": []
+          },
+          "In1.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 9446.369609,
+            "candidate_area_mm2": 9446.369609,
+            "change_mm2": 0.0,
+            "added_area_mm2": 0.0,
+            "removed_area_mm2": 0.0,
+            "largest_added_regions": [],
+            "largest_removed_regions": []
+          },
+          "In2.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 8919.367349,
+            "candidate_area_mm2": 8919.367349,
+            "change_mm2": 0.0,
+            "added_area_mm2": 0.0,
+            "removed_area_mm2": 0.0,
+            "largest_added_regions": [],
+            "largest_removed_regions": []
+          }
+        },
+        "issues": [],
+        "file": "case4/reference_pour_comparison.json"
+      }
+    },
+    "case11": {
+      "ground_fill_ratio": 0.904,
+      "reference_pour_comparison": {
+        "status": "UNKNOWN",
+        "net": "GND",
+        "layers": {
+          "B.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 2551.10717,
+            "candidate_area_mm2": 2551.10717,
+            "change_mm2": 0.0,
+            "added_area_mm2": 0.0,
+            "removed_area_mm2": 0.0,
+            "largest_added_regions": [],
+            "largest_removed_regions": []
+          },
+          "F.Cu": {
+            "status": "UNKNOWN",
+            "issues": [
+              "Baseline: Invalid filled polygon 20 for zone 'GND_F_Cu': Self-intersection[7.38370000000001 54.4087]"
+            ]
+          },
+          "In1.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 2740.333459,
+            "candidate_area_mm2": 2740.333459,
+            "change_mm2": 0.0,
+            "added_area_mm2": 0.0,
+            "removed_area_mm2": 0.0,
+            "largest_added_regions": [],
+            "largest_removed_regions": []
+          },
+          "In2.Cu": {
+            "status": "MEASURED",
+            "baseline_area_mm2": 2175.318194,
+            "candidate_area_mm2": 2175.318194,
+            "change_mm2": 0.0,
+            "added_area_mm2": 0.0,
+            "removed_area_mm2": 0.0,
+            "largest_added_regions": [],
+            "largest_removed_regions": []
+          }
+        },
+        "issues": [],
+        "file": "case11/reference_pour_comparison.json"
+      }
+    }
+  },
+  "provenance": {
+    "case3": {
+      "manifest": "artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/manifest.json",
+      "source_sha256": {
+        "artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/reference_pour_comparison.json": "d5f054e27d205160fd3dc05f0a724a739c4a087823d390e7411e61cc9577444e",
+        "artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/metrics.json": "60e71158c3d73dcc8bc027e7343d2170de111341671c784f8624e602800b8812",
+        "artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case3/blind_run_report.json": "77639a9e0ec31ec5af48a14b7a9acee26d96c2e1dbcdaa7aef5169bc820e4e06"
+      }
+    },
+    "case4": {
+      "manifest": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/manifest.json",
+      "source_sha256": {
+        "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/reference_pour_comparison.json": "9fb8040f9e2b822b9bdcfdb21564e6264a0c20c9b81a028762ef0ff77be80acf",
+        "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/metrics.json": "467cc811cc14823cc3a9c3eaf58f2bba54def806e6b591e921918e311c785ba0",
+        "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/blind_run_report.json": "b8914aa457cc3094ef11adef142a1b9e1de12ae743cab4bbbef311044faa6907"
+      }
+    },
+    "case11": {
+      "manifest": "artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/manifest.json",
+      "source_sha256": {
+        "artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/reference_pour_comparison.json": "4fe1b2153775885e3ff9c3b5be186902f27fcb6f7be5e62ac10080788da92bfd",
+        "artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/metrics.json": "0f059275682af8259800b55130e3ba84877171658840dbd3cbdb9aac89c6b7ab",
+        "artifacts/optimization/runs/20261202T120947127072Z-primary-route-budget-resumed/case11/blind_run_report.json": "04190470f8c1a6b209a97de11f9a34015894f66d6384911f1d82a0ac7abc36ee"
+      }
+    }
+  }
+}
