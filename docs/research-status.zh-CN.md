@@ -72,6 +72,14 @@ Case 5 的后续修复可从已布通且保留差分几何的候选出发，保�
 
 四层地铜几何对照将 Case 5 的主要损失定位在 In2。闭合样板的 In2 地铜净少 17.361658 mm²，实际移除的 31.301797 mm² 中，31.301365 mm² 与新增走线或过孔的退让区重合，其中 18.750466 mm² 仅与 `+3V3` 走线的退让区重合。两次从冻结归档执行得到相同的几何测量，错误输入哈希被拒绝。下一轮保留闭合目标和受保护走线，优先比较相邻分支和过孔对四层参考铜的净占用。[测量、对照和重放脚本](../artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
 
+### 12 月 3 日并行对照
+
+| 改动 | 已验证结果 | 剩余工作 |
+| --- | --- | --- |
+| 预布线调整电容姿态 | 保留现有受保护走线和地铜时，788 个同面姿态均未找到可用走廊。开放未分配的信号铜后，原姿态复现旧预布线走廊。仅旋转可将供电链路从 4.149 降至 3.851 mm、地支路从 0.850 降至 0.650 mm。旋转加 0.25 mm 位移可将供电链路降至 3.642 mm。 | 用相同冻结输入对照三种姿态的整板保存结果。优先检查独立 LVS、差分、逐层参考铜和制造文件。[摆位重放](../artifacts/optimization/diagnostics/20261203-case5-placement-screen/README.md) |
+| 保留原器件和换层点，改 In2 供电分支 | 保存板的 In2 地铜较闭合样板增 0.993715 mm²，其他三层面积一致。独立 LVS 零开短路，受保护铜和九组差分测量一致，铜盘匹配 556 项，钻孔通过。 | 相较活动基线仍少 16.367943 mm² In2 地铜，另外三层也有原闭合样板的缺口。继续比较更低占用的布线走廊。[保存板与逐层实测](../artifacts/optimization/diagnostics/20261203-case5-plane-options/README.md) |
+| 保持现有异网铜，仅重新接地铜岛 | F.Cu 理论面积上界已低于活动基线。B.Cu 最大浮岛可覆盖面积缺口，但现有过孔间距和铜距下找不到可用的新增缝合孔。 | 另行验证有真实连接且符合铜距的同层地桥。该路线无法独立修复 F.Cu。[铜岛上界与约束](../artifacts/optimization/diagnostics/20261203-case5-plane-options/README.md) |
+
 ```bash
 source scripts/env.sh
 python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
