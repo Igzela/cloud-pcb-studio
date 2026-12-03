@@ -387,6 +387,37 @@ def test_fabrication_land_evidence_controls_promotion(tmp_path, monkeypatch):
     assert any('incomplete' in error for error in unavailable['evidence_errors'])
 
 
+def test_saved_terminal_mismatch_blocks_promotion_even_when_lvs_claims_zero_opens(tmp_path, monkeypatch):
+    from cloud_pcb.general_solver import optimization
+
+    path = tmp_path / 'routed.kicad_pcb'
+    path.write_text('''(kicad_pcb (version 20211014) (generator pcbnew)
+      (layers (0 "F.Cu" signal) (31 "B.Cu" signal)) (net 1 "SIG") (net 2 "ALT")
+      (footprint "Terminal" (layer "F.Cu") (at 2 2) (property "Reference" "U1")
+        (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net 2 "ALT")))
+      (segment (start 2 2) (end 3 2) (width 0.2) (layer "F.Cu") (net 2)))''')
+    spec = {'board_outline_mm': {'height': 20},
+            'components': [{'refdes': 'U1', 'pads': [dict(num='1', net='SIG',
+                                                         x_rel_mm=0, y_rel_mm=0, w_mm=1, h_mm=1)]}],
+            'nets': {'SIG': [['U1', '1']]}}
+    monkeypatch.setattr(optimization, 'audit_fabrication_lands', lambda *a, **k: {'status': 'PASS', 'passed': True, 'issues': []})
+    mismatched = report_metrics(report(), path, spec)
+    assert mismatched['values']['opens'] == 0
+    assert mismatched['terminal_nets']['status'] == 'FAIL'
+    assert not mismatched['hard_pass']
+
+    spec['components'][0]['pads'][0]['net'] = 'ALT'
+    spec['nets'] = {'ALT': [['U1', '1']]}
+    before = report_metrics(report(opens=1), path, spec)
+    after = report_metrics(report(), path, spec)
+    assert after['terminal_nets']['status'] == 'PASS' and after['hard_pass']
+    control = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert control['eligible_for_baseline']
+    decision = compare_candidate({'board': before}, {'board': mismatched}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline']
+    assert decision['invalid'][0]['reason'] == 'candidate evidence errors'
+
+
 def differential_measurement(status, interval=None, **kwargs):
     result = measurement(**kwargs)
     pair = dict(pos_net='test+', neg_net='test-', max_skew_mm=.2, status=status)
