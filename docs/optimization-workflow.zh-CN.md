@@ -238,3 +238,14 @@ python -m scripts.verify_fabrication_drills routed.kicad_pcb PTH.drl NPTH.drl --
 退出码 `0` 表示钻孔匹配，`1` 表示发现差异，`2` 表示无法完成读取或测量。零孔层仍需完整的 XNC 头、单位和程序结束标记。活动基线和局部输出预布线候选的 14 组冻结板文件均匹配。从活动基线的 Case 5 的 NPTH 副本删除一个孔后，工具定位到缺失的 3.30 mm 安装孔，坐标为 `(6.34150, 15.21500)` mm，并返回 `1`。
 
 优化器从实际归档板、两份原生钻孔文件和本轮输入的板高计算 `fabrication_drills`。候选需要独立核对结果为 `PASS` 才有资格晋升。此核对发生在路由结束后。证据记录纳入测量的原始文件哈希，优化器据此与最终清单逐项比对，并在晋升前复核归档完整性。
+
+## 独立核对镀通铜盘
+
+```bash
+source scripts/env.sh
+python -m scripts.verify_fabrication_lands routed.kicad_pcb gerbers/ --y-flip-mm 45 > lands.json
+```
+
+`--y-flip-mm` 取本轮 `effective_spec.json` 中的 `board_outline_mm.height`。命令从保存的 KiCad 板读取镀通焊盘和贯通过孔，检查原生求解器 Gerber 的铜层、图元形状、坐标及正负极性，并记录输入文件的 SHA-256。相接走线或大块覆铜无法替代预期的铜盘图元。退出码 `0`、`1`、`2` 分别对应 `PASS`、`FAIL`、`UNKNOWN`。条件铜层、非贯通孔和无法解析的图元会产生可定位的证据问题。
+
+独立核对可诊断已封存的旧制造包。其结果供 CAM 检查使用，后续生产导出或晋升门禁的调整需另外验收。
