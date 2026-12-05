@@ -1,0 +1,42 @@
+{
+  "status": "incomplete",
+  "experiment_key": "7024821164614a6b5a1c57aea207ae50bd1e1fb219db565839d9b4ddaf53ac42",
+  "tests": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "================ 363 passed, 5165 warnings in 81.24s (0:01:21) =================",
+    "sha256": "1ce972cb97934b0ed4bc4e9f177d623dc74dabef8a670cc2bac880fc0bcbc936"
+  },
+  "source_archive_sha256": "726e572723eb68f6accf34aad064dc3b9a394878a41601dc3ecd69e859e20f4e",
+  "interrupted_observed_at": "2026-11-28T23:58:26.182667+00:00",
+  "cases": [
+    {
+      "id": "case1",
+      "status": "complete",
+      "error": null,
+      "spec_sha256": "e88bf39640276f4e78bec2519af73ed4f3ea5368afd581b467e6b7a20cfe8e67",
+      "artifact_count": 39
+    },
+    {
+      "id": "case2",
+      "status": "complete",
+      "error": null,
+      "spec_sha256": "9789bbf385bed355f8f362b074ea566b9265d4ea93f28afa0e04d85e281ce3e9",
+      "artifact_count": 39
+    },
+    {
+      "id": "case3",
+      "status": "complete",
+      "error": null,
+      "spec_sha256": "91047a8de2b1dbe8da879d1c75142d3cf729a0e581273b8d0305826ce5d30a04",
+      "artifact_count": 63
+    },
+    {
+      "id": "case4",
+      "status": "failed",
+      "error": "Original process was absent after workspace restart. Case 4 produced a PCB before its case completion and browser evidence were finalized.",
+      "spec_sha256": "48f5c2332f5985b816cf70ca8dabcdfac9d805d08fef916c668dc4e541363604",
+      "artifact_count": 43
+    }
+  ]
+}
