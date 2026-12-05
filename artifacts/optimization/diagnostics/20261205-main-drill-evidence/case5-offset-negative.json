@@ -1,0 +1,120 @@
+{
+  "correct_drill": {
+    "status": "PASS",
+    "input_sha256": {
+      "board": "850edd80fa9a606f1e1dceb4f6e66394b1bb2fadae5ec7495d7484675142e839",
+      "PTH": "e47ca23cadb8fd7a5e4d665ea1374c2aa05ba09cf07b796b0121843de4922229",
+      "NPTH": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d"
+    },
+    "passed": true,
+    "groups": {
+      "PTH": {
+        "expected_count": 135,
+        "observed_count": 135,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 4,
+        "observed_count": 4,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "issues": []
+  },
+  "displaced_drill": {
+    "status": "FAIL",
+    "input_sha256": {
+      "board": "850edd80fa9a606f1e1dceb4f6e66394b1bb2fadae5ec7495d7484675142e839",
+      "PTH": "873a9a3fd50106bd0f838019b34c8bfb150d805bbb789ca831da04f202ad075a",
+      "NPTH": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d"
+    },
+    "passed": false,
+    "groups": {
+      "PTH": {
+        "expected_count": 135,
+        "observed_count": 135,
+        "missing": [
+          {
+            "drill": {
+              "diameter_mm": 1.0,
+              "start_mm": [
+                48.45,
+                3.65
+              ],
+              "end_mm": [
+                49.95,
+                3.65
+              ]
+            },
+            "count": 1,
+            "sources": [
+              {
+                "refdes": "USB1",
+                "pad": "0"
+              }
+            ]
+          },
+          {
+            "drill": {
+              "diameter_mm": 1.0,
+              "start_mm": [
+                48.45,
+                15.35
+              ],
+              "end_mm": [
+                49.95,
+                15.35
+              ]
+            },
+            "count": 1,
+            "sources": [
+              {
+                "refdes": "USB1",
+                "pad": "0"
+              }
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "drill": {
+              "diameter_mm": 1.0,
+              "start_mm": [
+                48.35,
+                3.65
+              ],
+              "end_mm": [
+                49.85,
+                3.65
+              ]
+            },
+            "count": 1
+          },
+          {
+            "drill": {
+              "diameter_mm": 1.0,
+              "start_mm": [
+                48.35,
+                15.35
+              ],
+              "end_mm": [
+                49.85,
+                15.35
+              ]
+            },
+            "count": 1
+          }
+        ]
+      },
+      "NPTH": {
+        "expected_count": 4,
+        "observed_count": 4,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "issues": []
+  }
+}

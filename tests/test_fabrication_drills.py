@@ -24,15 +24,16 @@ def exported_drills(tmp_path):
     board.footprints.append(footprint)
     board.traceItems.append(Via(position=Position(X=3, Y=4), drill=.3, layers=['F.Cu', 'B.Cu']))
 
-    # The slot's board center is (11.1, 3.8). Reverse its Excellon path
+    # The slot remains centered at the saved anchor (11, 4). Reverse its Excellon path
     # to demonstrate that drill direction is immaterial.
     pth_path = tmp_path / 'PTH.drl'
     npth_path = tmp_path / 'NPTH.drl'
     ExcellonFile(objects=[Flash(3, 16, ExcellonTool(.3, plated=True, unit=MM), unit=MM)]).save(pth_path)
-    ExcellonFile(objects=[Line(11.6, 16.2, 10.6, 16.2, ExcellonTool(.4, plated=False, unit=MM), unit=MM)]).save(npth_path)
+    ExcellonFile(objects=[Line(11.5, 16, 10.5, 16, ExcellonTool(.4, plated=False, unit=MM), unit=MM)]).save(npth_path)
     return board, read_fabrication_drill_file(pth_path), read_fabrication_drill_file(npth_path)
 
 
+# KiCad keeps the drilled slot at its pad anchor when the copper land is offset.
 def test_round_via_and_rotated_offset_slot_match_physical_exports(exported_drills):
     report = audit_fabrication_drills(*exported_drills, y_flip_mm=20)
     assert report['passed'] and not report['issues']
@@ -49,7 +50,7 @@ def test_empty_or_incomplete_file_does_not_substitute_for_valid_zero_hole_export
         read_fabrication_drill_file(path)
 
 
-@pytest.mark.parametrize('change', ['omitted', 'diameter', 'position', 'wrong-group', 'duplicate'])
+@pytest.mark.parametrize('change', ['omitted', 'diameter', 'position', 'wrong-group', 'duplicate', 'land-offset'])
 def test_drill_reconciliation_rejects_fabrication_errors(exported_drills, change):
     board, pth, npth = exported_drills
     if change == 'omitted':
@@ -60,6 +61,11 @@ def test_drill_reconciliation_rejects_fabrication_errors(exported_drills, change
         pth.objects[0].x += .05
     elif change == 'wrong-group':
         pth.objects, npth.objects = npth.objects, pth.objects
+    elif change == 'land-offset':
+        npth.objects[0].x1 += .1
+        npth.objects[0].x2 += .1
+        npth.objects[0].y1 += .2
+        npth.objects[0].y2 += .2
     elif change == 'duplicate':
         pth.objects.append(pth.objects[0])
 
