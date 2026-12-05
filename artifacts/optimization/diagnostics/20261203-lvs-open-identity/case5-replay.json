@@ -1,0 +1,24 @@
+{
+  "baseline_manifest_sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418",
+  "rotation_receipt_sha256": "21cce21d512ff3e15c164bf1e9e67f8a4056dcdce2dff3e5ad386d8847ec1fe8",
+  "serialized_rotation_sha256": "ba4f6a692f647ccf54f829de53b09d626d874562e80d8f6c1384586b7f7db508",
+  "rotation_archive_sha256": "c0c2da5e22840c778b934dfd775c4d0415c338cbd9cabb97a5daf6e3af131cad",
+  "baseline_open_nets": [
+    "Net-(U3-DVDD10_UPS)"
+  ],
+  "rotation_open_nets": [
+    "/M2_P"
+  ],
+  "baseline_open_count": 1,
+  "rotation_open_count": 1,
+  "net_regressions": [
+    {
+      "case": "case5",
+      "metric": "lvs_open_net",
+      "net": "/M2_P",
+      "before": false,
+      "after": true
+    }
+  ],
+  "count_regressions": []
+}

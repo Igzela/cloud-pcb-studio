@@ -258,6 +258,69 @@ def test_an_aggregate_gain_cannot_hide_a_new_open_on_another_board():
     assert any(r['case']=='b' and r['metric']=='opens' for r in decision['regressions'])
 
 
+def measurement_with_open_nets(*nets):
+    published = report(opens=len(nets), unrouted=len(nets))
+    published['audit']['independent_4layer']['lvs_opens'] = [dict(net=net, components=2) for net in nets]
+    metrics = report_metrics(published)
+    assert not metrics['evidence_errors']
+    metrics['values'].update(cap_distance_mm=3., wirelength_mm=100.)
+    return metrics
+
+
+@pytest.mark.parametrize('baseline_nets', [('rail',), ('rail', 'clock')])
+def test_new_lvs_open_net_blocks_equal_or_lower_open_count(baseline_nets):
+    before = measurement_with_open_nets(*baseline_nets)
+    after = measurement_with_open_nets('data')
+    after['values']['cap_distance_mm'] = 2.
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline'] and not decision['invalid']
+    assert decision['regressions'] == [dict(case='case', metric='lvs_open_net', net='data', before=False, after=True)]
+
+
+def test_closing_an_open_lvs_net_keeps_the_existing_count_improvement():
+    before = measurement_with_open_nets('rail', 'data')
+    after = measurement_with_open_nets('rail')
+    assert before['lvs_open_nets'] == ['data', 'rail']
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True)
+    assert decision['eligible_for_baseline'] and not decision['regressions']
+    assert dict(case='case', metric='opens', before=2, after=1) in decision['improvements']
+
+
+@pytest.mark.parametrize('rows', [None, 'data', ['data'], [{}], [{'net': True}], [{'net': ' '}],
+                                  [{'net': 'a'}, {'net': 'a'}]])
+def test_report_only_rejects_invalid_independent_lvs_open_identities(rows):
+    published = report(opens=1)
+    published['audit']['independent_4layer']['lvs_opens'] = rows
+    metrics = report_metrics(published)
+    assert 'lvs_open_nets' not in metrics
+    assert metrics['evidence_errors'] and not metrics['hard_pass']
+
+
+def test_lvs_open_identity_missing_or_inconsistent_evidence_blocks_promotion():
+    before, after = measurement_with_open_nets('rail'), measurement()
+    assert after.pop('lvs_open_nets') == []
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline']
+    assert decision['invalid'][0]['reason'].startswith('candidate LVS open net evidence')
+
+    after['lvs_open_nets'] = ['data']
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline']
+    assert 'match the audited open count' in decision['invalid'][0]['details']
+
+
+def test_legacy_lvs_summaries_can_be_compared_but_cannot_supply_strict_round_evidence():
+    before, after = measurement_with_open_nets('rail'), measurement()
+    for metrics in (before, after):
+        metrics.pop('lvs_open_nets')
+    candidates = {'case': before}, {'case': after}
+    decision = compare_candidate(*candidates, full_suite=True, tests_passed=True)
+    assert decision['eligible_for_baseline']
+    strict = compare_candidate(*candidates, full_suite=True, tests_passed=True, require_lvs_open_nets=True)
+    assert not strict['eligible_for_baseline']
+    assert len(strict['invalid']) == 2
+
+
 def test_shortening_an_incomplete_board_never_earns_promotion():
     a=measurement(opens=1,unrouted=1);b=copy.deepcopy(a);b['values']['wirelength_mm']=1.
     d=compare_candidate({'x':a},{'x':b},full_suite=True,tests_passed=True)

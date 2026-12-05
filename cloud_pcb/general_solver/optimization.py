@@ -64,6 +64,15 @@ def _fabrication_land_evidence(audit):
     return audit['status'], audit['passed'], audit['y_flip_mm'], digests, audit['layers']
 
 
+def _validated_lvs_open_nets(names, count):
+    if not isinstance(names, list) or any(not isinstance(name, str) or not name.strip() for name in names):
+        raise ValueError('LVS open net identities must be a list of nonblank net names')
+    nets = set(names)
+    if type(count) is not int or len(names) != count or len(nets) != count:
+        raise ValueError('LVS open net identities must be unique and match the audited open count')
+    return nets
+
+
 def report_metrics(report, pcb=None, spec=None, *, require_land_report=False):
     """Recompute safety facts from raw audit fields; missing evidence is an error."""
     errors=[]; values={k:None for k in HARD_METRICS + QUALITY_METRICS + ('wirelength_mm',)}
@@ -73,15 +82,21 @@ def report_metrics(report, pcb=None, spec=None, *, require_land_report=False):
     gates = report.get('hard_gates', {})
     if not isinstance(gates, dict):
         gates = {}
+    derived = {}
     try:
         audit=report['audit']; independent=audit['independent_4layer']; mech=independent['mechanical']
+        open_rows = independent['lvs_opens']
+        if not isinstance(open_rows, list) or any(not isinstance(row, dict) for row in open_rows):
+            raise ValueError('independent LVS open findings must be a list of records')
+        open_nets = _validated_lvs_open_nets([row.get('net') for row in open_rows], len(open_rows))
+        derived['lvs_open_nets'] = sorted(open_nets)
         if not REQUIRED_GATES.issubset(gates) or any(type(v) is not bool for v in gates.values()): errors.append('missing or non-boolean hard gates')
         flags=audit['pygerber_by_layer']
         if any(type(v) is not bool for v in flags.values()): errors.append('non-boolean Gerber parse result')
         margins=audit['copper_edge_margins_mm']
         if set(margins) != {'F_Cu.gbr','In1_Cu.gbr','In2_Cu.gbr','B_Cu.gbr'}:errors.append('four copper edge measurements required')
         ring=audit['min_annular_ring_mm']
-        values.update(unrouted=report['bakeoff'][0]['unrouted_nets'],opens=len(independent['lvs_opens']),shorts=len(independent['lvs_shorts']),spacing=report['router_spacing']['real_count'],via_in_pad=len(independent['via_in_pad_violations']),gerber_failures=sum(flags.get(k) is not True for k in GERBER_LAYERS | set(flags)),annular_failures=audit['annular_ring_violations']+int(ring is None or ring<.1),silk_overlap_mm2=sum(audit['silk_to_mask_overlap_by_side_mm2'].values()) if 'silk_to_mask_overlap_by_side_mm2' in audit else audit['silk_to_mask_overlap_mm2'],edge_deficit_mm=max(0.,.5-min(margins.values())),rf_failures=len(report['rf_unresolved'])+sum(not r['passed'] for r in independent['rf_keepout']),mechanical_collisions=mech['collision_count'],unverified_envelopes=len(mech['unverified_envelopes']),ground_fill_deficit=max(0.,.85-float(report['gnd_pour_stats']['fill_ratio'])))
+        values.update(unrouted=report['bakeoff'][0]['unrouted_nets'],opens=len(open_nets),shorts=len(independent['lvs_shorts']),spacing=report['router_spacing']['real_count'],via_in_pad=len(independent['via_in_pad_violations']),gerber_failures=sum(flags.get(k) is not True for k in GERBER_LAYERS | set(flags)),annular_failures=audit['annular_ring_violations']+int(ring is None or ring<.1),silk_overlap_mm2=sum(audit['silk_to_mask_overlap_by_side_mm2'].values()) if 'silk_to_mask_overlap_by_side_mm2' in audit else audit['silk_to_mask_overlap_mm2'],edge_deficit_mm=max(0.,.5-min(margins.values())),rf_failures=len(report['rf_unresolved'])+sum(not r['passed'] for r in independent['rf_keepout']),mechanical_collisions=mech['collision_count'],unverified_envelopes=len(mech['unverified_envelopes']),ground_fill_deficit=max(0.,.85-float(report['gnd_pour_stats']['fill_ratio'])))
         if mech['collision_count'] != len(mech['collisions']):errors.append('mechanical collision count inconsistent')
         if mech['all_envelopes_verified'] != (not mech['unverified_envelopes']):errors.append('mechanical verification state inconsistent')
         expected_rf={k['refdes'] for k in report.get('keepouts',[]) if k.get('kind')=='rf'}
@@ -108,7 +123,6 @@ def report_metrics(report, pcb=None, spec=None, *, require_land_report=False):
         for key,value in values.items():
             if value is not None and (not isinstance(value,(float,int)) or isinstance(value,bool) or not math.isfinite(value) or value<0):errors.append('invalid metric: '+key)
     except (KeyError,TypeError,ValueError,IndexError) as exc:errors.append('incomplete audit: '+str(exc))
-    derived = {}
     failed = {key for key, passed in gates.items() if passed is not True}
     width_claimed = TRACK_WIDTH_GATE in gates or 'track_widths' in published_audit
     if pcb is not None:
@@ -231,7 +245,22 @@ def _compare_reference_pours(case, comparison, regressions, invalid, unknown):
                                     change_mm2=delta))
 
 
-def compare_candidate(baseline, candidate, *, full_suite, tests_passed, reference_pours=None):
+def _compare_lvs_open_nets(case, before, after, regressions, invalid, *, required):
+    field = 'lvs_open_nets'
+    if not required and field not in before and field not in after:
+        return
+    open_by_stage = {}
+    for stage, measurement in (('baseline', before), ('candidate', after)):
+        try:
+            open_by_stage[stage] = _validated_lvs_open_nets(measurement.get(field), measurement['values']['opens'])
+        except ValueError as exc:
+            invalid.append(dict(case=case, reason=f'{stage} LVS open net evidence unavailable or invalid', details=str(exc)))
+    if len(open_by_stage) == 2:
+        for net in sorted(open_by_stage['candidate'] - open_by_stage['baseline']):
+            regressions.append(dict(case=case, metric='lvs_open_net', net=net, before=False, after=True))
+
+
+def compare_candidate(baseline, candidate, *, full_suite, tests_passed, reference_pours=None, require_lvs_open_nets=False):
     """Per-case Pareto guard; aggregate gains cannot hide a board regression."""
     regressions=[]; improvements=[]; invalid=[]
     reference_unknown = []
@@ -240,6 +269,7 @@ def compare_candidate(baseline, candidate, *, full_suite, tests_passed, referenc
         after=candidate[case]
         for stage,measurement in (('baseline',before),('candidate',after)):
             if measurement['evidence_errors']:invalid.append(dict(case=case,reason=stage+' evidence errors',details=measurement['evidence_errors']))
+        _compare_lvs_open_nets(case, before, after, regressions, invalid, required=require_lvs_open_nets)
         if 'track_widths' in before and 'track_widths' not in after:
             invalid.append(dict(case=case, reason='minimum routed track width evidence missing from candidate'))
         if 'fabrication_lands' in before or 'fabrication_lands' in after:

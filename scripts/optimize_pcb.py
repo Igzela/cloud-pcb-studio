@@ -573,7 +573,7 @@ def run_round(args):
                            if 'reference_pour_comparison' in details}
         result['decision'] = compare_candidate(
             baseline, result['measurements'], full_suite=selected == all_ids and not result['failures'],
-            tests_passed=tests_rc == 0, reference_pours=reference_pours,
+            tests_passed=tests_rc == 0, reference_pours=reference_pours, require_lvs_open_nets=True,
         )
         manifest['status']='complete' if not result['failures'] else 'incomplete'
     except Exception as exc:
