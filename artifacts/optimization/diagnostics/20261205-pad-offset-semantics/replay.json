@@ -1,0 +1,492 @@
+{
+  "sha": "010d50e11a441445d4c2b04b450ef52fff4096e0",
+  "land_gate_development_head": "aa9da6e5321f5ebfc888cd2570c642e363e2e821",
+  "native_version": "9.0.2",
+  "case5": {
+    "original": {
+      "pcb_sha256": "a4b3f7a85df0e3ea6cdc178ef48c0c53f4e1d5f29e71721f5bbe20a3b32a8909",
+      "native": [
+        {
+          "anchor": [
+            49.2,
+            3.65
+          ],
+          "copper": [
+            49.2,
+            3.65
+          ],
+          "raw_offset_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "anchor": [
+            49.2,
+            15.35
+          ],
+          "copper": [
+            49.2,
+            15.35
+          ],
+          "raw_offset_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "project": [
+        {
+          "pr36_hole": [
+            49.2,
+            3.65
+          ],
+          "solver_hole": [
+            49.2,
+            3.65
+          ],
+          "solver_copper": [
+            49.2,
+            3.65
+          ]
+        },
+        {
+          "pr36_hole": [
+            49.2,
+            15.35
+          ],
+          "solver_hole": [
+            49.2,
+            15.35
+          ],
+          "solver_copper": [
+            49.2,
+            15.35
+          ]
+        }
+      ]
+    },
+    "native-offset": {
+      "pcb_sha256": "850edd80fa9a606f1e1dceb4f6e66394b1bb2fadae5ec7495d7484675142e839",
+      "native": [
+        {
+          "anchor": [
+            49.2,
+            3.65
+          ],
+          "copper": [
+            49.1,
+            3.65
+          ],
+          "raw_offset_mm": [
+            0.0,
+            0.1
+          ]
+        },
+        {
+          "anchor": [
+            49.2,
+            15.35
+          ],
+          "copper": [
+            49.1,
+            15.35
+          ],
+          "raw_offset_mm": [
+            0.0,
+            0.1
+          ]
+        }
+      ],
+      "project": [
+        {
+          "pr36_hole": [
+            49.2,
+            3.65
+          ],
+          "solver_hole": [
+            49.1,
+            3.65
+          ],
+          "solver_copper": [
+            49.2,
+            3.65
+          ]
+        },
+        {
+          "pr36_hole": [
+            49.2,
+            15.35
+          ],
+          "solver_hole": [
+            49.1,
+            15.35
+          ],
+          "solver_copper": [
+            49.2,
+            15.35
+          ]
+        }
+      ]
+    },
+    "asymmetric": {
+      "pcb_sha256": "442ca2839ffc70e1b2561c87c1009aef66a4ea844b52b5fa37b97beebf308fc9",
+      "native": [
+        {
+          "anchor": [
+            49.1,
+            3.65
+          ],
+          "copper": [
+            49.2,
+            3.65
+          ],
+          "raw_offset_mm": [
+            0.0,
+            -0.1
+          ]
+        },
+        {
+          "anchor": [
+            49.1,
+            15.35
+          ],
+          "copper": [
+            49.2,
+            15.35
+          ],
+          "raw_offset_mm": [
+            0.0,
+            -0.1
+          ]
+        }
+      ],
+      "project": [
+        {
+          "pr36_hole": [
+            49.1,
+            3.65
+          ],
+          "solver_hole": [
+            49.2,
+            3.65
+          ],
+          "solver_copper": [
+            49.1,
+            3.65
+          ]
+        },
+        {
+          "pr36_hole": [
+            49.1,
+            15.35
+          ],
+          "solver_hole": [
+            49.2,
+            15.35
+          ],
+          "solver_copper": [
+            49.1,
+            15.35
+          ]
+        }
+      ]
+    }
+  },
+  "synth_rotated": {
+    "rotated_land_gate_incorrect_CAM": "FAIL",
+    "rotated_land_gate_findings": {
+      "F.Cu": [],
+      "In1.Cu": [
+        {
+          "source": {
+            "refdes": "J1",
+            "pad": "1",
+            "footprint_index": 0,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            4.71559012589932,
+            8.56078362563079
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J2",
+            "pad": "1",
+            "footprint_index": 1,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            11.5213273885593,
+            5.044919416046239
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        }
+      ],
+      "In2.Cu": [
+        {
+          "source": {
+            "refdes": "J1",
+            "pad": "1",
+            "footprint_index": 0,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            4.71559012589932,
+            8.56078362563079
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        },
+        {
+          "source": {
+            "refdes": "J2",
+            "pad": "1",
+            "footprint_index": 1,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            11.5213273885593,
+            5.044919416046239
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        }
+      ],
+      "B.Cu": []
+    },
+    "pr36_drill_gate_incorrect_CAM": {
+      "passed": false,
+      "groups": {
+        "PTH": {
+          "expected_count": 2,
+          "observed_count": 2,
+          "missing": [
+            {
+              "drill": {
+                "diameter_mm": 0.3,
+                "start_mm": [
+                  4.50956,
+                  8.05083
+                ],
+                "end_mm": [
+                  4.92162,
+                  9.07073
+                ]
+              },
+              "count": 1,
+              "sources": [
+                {
+                  "refdes": "J1",
+                  "pad": "1"
+                }
+              ]
+            },
+            {
+              "drill": {
+                "diameter_mm": 0.3,
+                "start_mm": [
+                  10.97434,
+                  5.10241
+                ],
+                "end_mm": [
+                  12.06831,
+                  4.98743
+                ]
+              },
+              "count": 1,
+              "sources": [
+                {
+                  "refdes": "J2",
+                  "pad": "1"
+                }
+              ]
+            }
+          ],
+          "unexpected": [
+            {
+              "drill": {
+                "diameter_mm": 0.3,
+                "start_mm": [
+                  4.50871,
+                  8.34238
+                ],
+                "end_mm": [
+                  4.92078,
+                  9.36228
+                ]
+              },
+              "count": 1
+            },
+            {
+              "drill": {
+                "diameter_mm": 0.3,
+                "start_mm": [
+                  10.71732,
+                  5.24003
+                ],
+                "end_mm": [
+                  11.81129,
+                  5.12505
+                ]
+              },
+              "count": 1
+            }
+          ]
+        },
+        "NPTH": {
+          "expected_count": 0,
+          "observed_count": 0,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "issues": []
+    },
+    "rows": {
+      "J1": {
+        "native": {
+          "anchor": [
+            4.71559,
+            5.439216
+          ],
+          "copper": [
+            4.714744,
+            5.14767
+          ],
+          "raw_offset_mm": [
+            0.27,
+            -0.11
+          ]
+        },
+        "pr36_hole": [
+          4.71559,
+          5.439216
+        ],
+        "solver_hole": [
+          4.714744,
+          5.14767
+        ],
+        "solver_copper": [
+          4.71559,
+          5.439216
+        ],
+        "solver_cam_copper": [
+          4.71559,
+          5.439217
+        ],
+        "browser_hole": [
+          4.714744,
+          5.14767
+        ],
+        "browser_copper": [
+          4.71559,
+          5.439216
+        ],
+        "dsn_pin_and_land_center": [
+          4.716,
+          5.439
+        ],
+        "occupancy_copper": [
+          4.71559,
+          5.439216
+        ],
+        "occupancy_hole": [
+          4.714744,
+          5.14767
+        ]
+      },
+      "J2": {
+        "native": {
+          "anchor": [
+            11.521327,
+            8.955081
+          ],
+          "copper": [
+            11.264304,
+            8.817461
+          ],
+          "raw_offset_mm": [
+            -0.27,
+            -0.11
+          ]
+        },
+        "pr36_hole": [
+          11.521327,
+          8.955081
+        ],
+        "solver_hole": [
+          11.264305,
+          8.81746
+        ],
+        "solver_copper": [
+          11.521327,
+          8.955081
+        ],
+        "solver_cam_copper": [
+          11.521328,
+          8.955081
+        ],
+        "browser_hole": [
+          11.264305,
+          8.81746
+        ],
+        "browser_copper": [
+          11.521327,
+          8.955081
+        ],
+        "dsn_pin_and_land_center": [
+          11.521,
+          8.955
+        ],
+        "occupancy_copper": [
+          11.521327,
+          8.955081
+        ],
+        "occupancy_hole": [
+          11.264305,
+          8.81746
+        ]
+      }
+    }
+  },
+  "synth_short": {
+    "native_shorts": [
+      {
+        "description": "Items shorting two nets (nets GND and OTHER)",
+        "items": [
+          {
+            "description": "PTH pad 1 [GND] of P1",
+            "pos": {
+              "x": 5.0,
+              "y": 5.0
+            },
+            "uuid": "60997484-8312-42d4-8c3c-4dee76196e39"
+          },
+          {
+            "description": "Pad 1 [OTHER] of S1 on F.Cu",
+            "pos": {
+              "x": 5.69,
+              "y": 5.0
+            },
+            "uuid": "1580e620-232a-40ed-9c32-c49c6273e392"
+          }
+        ],
+        "severity": "error",
+        "type": "shorting_items"
+      }
+    ],
+    "native_gerber_fcu_area_mm2": 0.7928869629701729,
+    "incorrect_solver_cam_land_gate": "PASS",
+    "raw_lvs_shorts": [],
+    "general_lvs_shorts": []
+  }
+}

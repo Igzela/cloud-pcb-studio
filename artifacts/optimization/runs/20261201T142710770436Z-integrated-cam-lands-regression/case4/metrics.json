@@ -1,0 +1,132 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 108,
+    "cap_distance_mm": 13.875,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 3234.817
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 1439,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/gerbers",
+    "y_flip_mm": 90.62,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/routed.kicad_pcb": "2af834549cab0adc47e46555324f6dc14eb2173bbcbdc4f5d571e02a28efd9e5",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/gerbers/F_Cu.gbr": "0e0cf3fc22e3f77e9cf3bcc74466a79259257aeb626b1418a9b844511d025c03",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/gerbers/In1_Cu.gbr": "36fc53390e4064b3882568a3c81e0e5b39ad5a5d14a1292c05932ef55fba6187",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/gerbers/In2_Cu.gbr": "2c8b832f669a1583ad42f4f8ff2676a10f9331051afed7f69051c94da37e4d23",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/gerbers/B_Cu.gbr": "44a8194ab08c75c6bfcc3dce9ed6bdab4cf921ff16d7b84c354c43082dca86de"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 435,
+        "matched_count": 435,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 435,
+        "matched_count": 435,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 435,
+        "matched_count": 435,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 435,
+        "matched_count": 435,
+        "findings": []
+      }
+    },
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": true,
+    "pairs": [
+      {
+        "pos_net": "/USB_D+",
+        "neg_net": "/USB_D-",
+        "paths": {
+          "/USB_D+": {
+            "length_mm": 5.821488936815994,
+            "pad_alignment_bound_mm": 0.0005000000000023874,
+            "terminals": [
+              {
+                "pad": "U1-14",
+                "route_vertex": [
+                  "F.Cu",
+                  46.675,
+                  17.47
+                ]
+              },
+              {
+                "pad": "R3-2",
+                "route_vertex": [
+                  "F.Cu",
+                  41.625,
+                  15.878
+                ]
+              }
+            ]
+          },
+          "/USB_D-": {
+            "length_mm": 5.692532722495603,
+            "pad_alignment_bound_mm": 0.0005000000000023874,
+            "terminals": [
+              {
+                "pad": "R4-2",
+                "route_vertex": [
+                  "F.Cu",
+                  42.174,
+                  13.488
+                ]
+              },
+              {
+                "pad": "U1-13",
+                "route_vertex": [
+                  "F.Cu",
+                  46.675,
+                  16.2
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 0.12895621432039128,
+        "skew_interval_mm": [
+          0.1279562143203865,
+          0.12995621432039606
+        ]
+      }
+    ]
+  }
+}

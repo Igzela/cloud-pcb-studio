@@ -1,0 +1,107 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 69,
+    "cap_distance_mm": 14.28,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 1651.384
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 827,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/gerbers",
+    "y_flip_mm": 72.0,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/routed.kicad_pcb": "896eb6c612bc3ccd0eed69810a5bdac3adbf77169bad87c1dfea97a2df17a709",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/gerbers/F_Cu.gbr": "5b01ee26b63af5ce8a76cea9ba2af6dc4bb0702bdaf2d2496a47c490a4efb3e9",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/gerbers/In1_Cu.gbr": "40f92c78b3d00f0be459e2f665804313feed3aa8a6043ef27bdbb90a6b2b3228",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/gerbers/In2_Cu.gbr": "39b48cc35b1affca8d74ba7ff6e62fb36246910fbcd6ac4f0586bb65f2b167af",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/gerbers/B_Cu.gbr": "7300b27dfde918ce65a74933bc814733872c7f81b5a33cfbc9b509e07fe8a11d"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 185,
+        "matched_count": 185,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 185,
+        "matched_count": 185,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 185,
+        "matched_count": 185,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 185,
+        "matched_count": 185,
+        "findings": []
+      }
+    },
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": false,
+    "pairs": [
+      {
+        "pos_net": "/Ethernet/PHY_RD+",
+        "neg_net": "/Ethernet/PHY_RD-",
+        "paths": {
+          "/Ethernet/PHY_RD+": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          },
+          "/Ethernet/PHY_RD-": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      },
+      {
+        "pos_net": "/Ethernet/PHY_TD+",
+        "neg_net": "/Ethernet/PHY_TD-",
+        "paths": {
+          "/Ethernet/PHY_TD+": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          },
+          "/Ethernet/PHY_TD-": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+2026-12-01 14:41:08.458 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-12-01 14:41:08.787 INFO   Hardware: 2 CPU cores, 342 CPU score, 2048 MB RAM
+2026-12-01 14:41:08.790 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-12-01 14:41:08.795 INFO   Configured network proxy: proxy:8080
+2026-12-01 14:41:10.168 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-01 14:41:10.435 INFO   [D6B8A1\AAB318] Loading board file 'board_freerouting.dsn'...
+2026-12-01 14:41:10.549 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-01 14:41:10.873 WARN   Layer 'In1.Cu' is declared as a power layer but no plane is defined for it. It will be treated as a signal layer.
+2026-12-01 14:41:10.946 INFO   [D6B8A1\AAB318] Job 'D6B8A1\AAB318' started at 2026-12-01T14:41:10.946671493Z.
+2026-12-01 14:41:11.077 INFO   [D6B8A1\AAB318] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2026-12-01 14:41:11.283 INFO   [D6B8A1\AAB318] Fanout stage started on board '78f06d3aef0275173b43ba95ce26e3be' with 156 of 202 SMD pins needing fanout (0 already connected, 46 netless).
+2026-12-01 14:41:15.257 INFO   [D6B8A1\AAB318] Fanout pass #1 on board '80e4cce7258b952f91e721fe792a2b05' completed in 3.91 seconds with 83 SMD pins fanouted, 66 not routed, 0 insert errors, +12 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-01 14:41:17.289 INFO   [D6B8A1\AAB318] Fanout pass #2 on board '2fedcb1f4cbebf68fe8aade75972c328' completed in 1.96 seconds with 11 SMD pins fanouted, 75 not routed, 0 insert errors, +6 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-01 14:41:18.284 INFO   [D6B8A1\AAB318] Fanout pass #3 on board '78dd844864138b2a4a5f8a1ffe52f747' completed in 0.97 seconds with 5 SMD pins fanouted, 26 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-01 14:41:18.749 INFO   [D6B8A1\AAB318] Fanout pass #4 on board 'a22d1ddbcf96b6c3d3770cfaab70dc81' completed in 0.42 seconds with 5 SMD pins fanouted, 13 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-12-01 14:41:19.104 INFO   [D6B8A1\AAB318] Fanout pass #5 on board 'c263605cbf5390318640dc999d376920' completed in 0.34 seconds with 3 SMD pins fanouted, 13 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=500).
+2026-12-01 14:41:19.275 INFO   [D6B8A1\AAB318] Fanout pass #6 on board 'c263605cbf5390318640dc999d376920' completed in 0.15 seconds with 0 SMD pins fanouted, 5 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-12-01 14:41:19.282 INFO   [D6B8A1\AAB318] Fanout stage completed: started with 156 total SMD pins, completed in 7.96 seconds, escaped pins: 109/156 (69.9%), using 6.99 total CPU seconds, 3.24 GB total allocated, and 224.8 MB peak heap usage.
+2026-12-01 14:41:19.496 INFO   [D6B8A1\AAB318] Auto-routing stage started on board 'c263605cbf5390318640dc999d376920' with baseline score 325.20 for 63 unrouted items.
+2026-12-01 14:41:42.196 INFO   [D6B8A1\AAB318] Auto-routing pass #1 on board 'c263605cbf5390318640dc999d376920' was completed in 22.63 seconds with score 739.84 (24 unrouted and 0 violations), using 28.96 CPU seconds and the job allocated 16.25 GB of memory so far.
+2026-12-01 14:41:42.626 INFO   [D6B8A1\AAB318] Auto-routing stage completed: started with 123 unrouted nets, completed in 31.41 seconds, final score: 739.84 (24 unrouted and 0 violations), using 28.96 total CPU seconds, 16.25 GB total allocated, and 377.2 MB peak heap usage.
+2026-12-01 14:41:42.723 INFO   [D6B8A1\AAB318] Job 'D6B8A1\AAB318' finished with state: COMPLETED (elapsed: 31.77 seconds, finished at UTC: 2026-12-01T14:41:42.713404187Z).
+2026-12-01 14:41:42.740 INFO   Saving output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/board_freerouting.ses' (SES)...
+2026-12-01 14:41:42.747 INFO   Successfully saved output file '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/board_freerouting.ses' (60692 bytes).
+

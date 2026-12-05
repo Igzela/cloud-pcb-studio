@@ -1,0 +1,54 @@
+36.67 s with profiling
+         66104363 function calls (60065017 primitive calls) in 36.653 seconds
+
+   Ordered by: cumulative time
+   List reduced from 947 to 22 due to restriction <22>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.005    0.005   36.672   36.672 fabrication_lands.py:210(audit_fabrication_lands)
+        4    0.117    0.029   35.924    8.981 fabrication_lands.py:130(_read_artwork)
+        4    0.000    0.000   34.974    8.744 _v2.py:191(parse)
+        4    0.000    0.000   28.004    7.001 tokenizer.py:44(tokenize)
+        4    0.000    0.000   28.004    7.001 tokenizer.py:77(_tokenize_grammar)
+        4    0.000    0.000   28.004    7.001 core.py:1274(parse_string)
+3761698/4    7.624    0.000   27.919    6.980 core.py:916(_parseNoCache)
+1141322/4    1.577    0.000   27.874    6.969 core.py:4609(parseImpl)
+        4    0.000    0.000   27.874    6.968 core.py:5802(parseImpl)
+        4    0.053    0.013   27.874    6.968 core.py:5671(parseImpl)
+321528/45419    1.146    0.000   27.634    0.001 core.py:4868(parseImpl)
+627445/183305    0.532    0.000   20.463    0.000 core.py:5950(parseImpl)
+   308054    0.236    0.000    6.482    0.000 core.py:5150(parseImpl)
+        4    0.017    0.004    3.834    0.958 parser2.py:51(parse)
+    90633    0.073    0.000    3.816    0.000 parser2.py:58(parse_iter)
+  3053418    2.782    0.000    3.760    0.000 results.py:182(__new__)
+    90633    0.124    0.000    3.655    0.000 parser2.py:78(_token_try_visit_except)
+   262877    0.885    0.000    3.419    0.000 core.py:6505(postParse)
+    43239    0.068    0.000    3.342    0.000 d01_draw.py:274(parser2_visit_token)
+    43239    0.081    0.000    3.251    0.000 parser2hooks.py:1124(on_parser_visit_token)
+  1100245    1.724    0.000    3.132    0.000 results.py:533(__iadd__)
+    43239    0.273    0.000    3.068    0.000 parser2hooks.py:1144(on_parser_visit_token_line)
+
+
+         66104363 function calls (60065017 primitive calls) in 36.653 seconds
+
+   Ordered by: cumulative time
+   List reduced from 947 to 15 due to restriction <'fabrication_lands'>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.005    0.005   36.672   36.672 fabrication_lands.py:210(audit_fabrication_lands)
+        4    0.117    0.029   35.924    8.981 fabrication_lands.py:130(_read_artwork)
+        1    0.002    0.002    0.657    0.657 fabrication_lands.py:53(_read_plated_lands)
+        4    0.005    0.001    0.063    0.016 fabrication_lands.py:174(_layer_evidence)
+        5    0.000    0.000    0.023    0.005 fabrication_lands.py:219(read)
+       16    0.000    0.000    0.001    0.000 fabrication_lands.py:132(<genexpr>)
+      904    0.001    0.000    0.001    0.000 fabrication_lands.py:189(<genexpr>)
+      296    0.000    0.000    0.001    0.000 fabrication_lands.py:49(_children)
+      366    0.000    0.000    0.000    0.000 fabrication_lands.py:66(<genexpr>)
+      410    0.000    0.000    0.000    0.000 fabrication_lands.py:123(<genexpr>)
+      492    0.000    0.000    0.000    0.000 fabrication_lands.py:206(<genexpr>)
+      160    0.000    0.000    0.000    0.000 fabrication_lands.py:89(<genexpr>)
+       90    0.000    0.000    0.000    0.000 fabrication_lands.py:64(<genexpr>)
+        5    0.000    0.000    0.000    0.000 fabrication_lands.py:240(<genexpr>)
+        5    0.000    0.000    0.000    0.000 fabrication_lands.py:127(<genexpr>)
+
+

@@ -1,0 +1,43 @@
+{
+  "scope": "public Case 4 fixed DSN, raw primary autorouter session",
+  "active_baseline": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case4",
+  "previous_case": "artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4",
+  "fastroute_sha256": "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+  "experiment": {
+    "total_budget_s": 130,
+    "optimizer_budget_s": 85,
+    "process_timeout_s": 150,
+    "baseline_session_identical": true,
+    "session_sha256": "083dcae3253a9f5653fef8a9761176c8fa2a47e26682db93c710dd2213644d21",
+    "previous_session_sha256": "0f11bcd336adfd0b51cba330d354de5dcbe2f9356e07c6e0c4d37321b5209fff"
+  },
+  "optimizer_start_score": 710.56,
+  "optimizer_first_stage_end_score": 745.85,
+  "scores": {
+    "active": 748.8138,
+    "previous": 731.6133,
+    "probe": 748.8138
+  },
+  "probe_raw_stats": {
+    "layers": 4,
+    "components": 113,
+    "nets": 98,
+    "pins": 562,
+    "connections": 309,
+    "unrouted": 1,
+    "unrouted_ignored_classes": 0,
+    "violations": 2,
+    "violations_unfixable": 2,
+    "vias": 120,
+    "vias_blind": 0,
+    "vias_buried": 0,
+    "traces": 763,
+    "trace_length_mm": 3116.0337,
+    "bends_90": 2,
+    "bends_45": 559,
+    "bends_other": 0,
+    "router_score": 995.6376,
+    "optimizer_score": 748.8138
+  },
+  "probe_runtime_s": 103.5933
+}

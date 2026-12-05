@@ -1,0 +1,597 @@
+[
+  {
+    "directory": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5",
+    "inputs": {
+      "routed.kicad_pcb": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+      "effective_spec.json": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+      "blind_run_report.json": "33b8ae86f45fd695928db844c03ef7c1fc13a499d515d94cdae444a2488638a0",
+      "F_Cu.gbr": "eafbfaf209b7ac763d84002c63c305d8f320d6a10e489c96a52a5a5cb6bcce23",
+      "In1_Cu.gbr": "3038aa5e8d30b01a362d66634e2e3dfa5b73a40bc75587374d8d2281a2a71c50",
+      "In2_Cu.gbr": "ecb648d6ae2632766e7b2ea96b92bc74822b7f79bcd8305a90e2a91f2d8caeb1",
+      "B_Cu.gbr": "2d6f0c68171e2a605a0c925ab955587748ba0be7cee1630dfdeedeafe5d07930"
+    },
+    "edge_limit_mm": 0.5,
+    "layers": {
+      "F.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      },
+      "In1.Cu": {
+        "minimum_edge_mm": 0.5,
+        "minimum_edge_xy": [
+          51.0,
+          19.0
+        ],
+        "minimum_copper_xy": [
+          51.0,
+          18.5
+        ],
+        "below_limit_copper_mm2": 0.0,
+        "overlap_with_saved_pads_mm2": 0.0,
+        "residual_mm2": 0.0,
+        "pad_witnesses": []
+      },
+      "In2.Cu": {
+        "minimum_edge_mm": 0.5,
+        "minimum_edge_xy": [
+          8.77611,
+          19.0
+        ],
+        "minimum_copper_xy": [
+          8.77611,
+          18.5
+        ],
+        "below_limit_copper_mm2": 0.0,
+        "overlap_with_saved_pads_mm2": 0.0,
+        "residual_mm2": 0.0,
+        "pad_witnesses": []
+      },
+      "B.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      }
+    }
+  },
+  {
+    "directory": "/dev/shm/pcb-case5-pose-verified.VX6BFN/replay/original",
+    "inputs": {
+      "routed.kicad_pcb": "a4b3f7a85df0e3ea6cdc178ef48c0c53f4e1d5f29e71721f5bbe20a3b32a8909",
+      "effective_spec.json": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+      "blind_run_report.json": "da5c2ccfcd187f20b17b5f553b3732b7d555b5decb7446ed0992b9aa24c4dc32",
+      "F_Cu.gbr": "5cd325b6b2240ca6594a7ce8c7a9f67eee74d9c1a81daab48d3a98f2e2aac616",
+      "In1_Cu.gbr": "98ec106eef301bbd8a699ebb7d808c00f9220f1efd73aa3547d1cea310d57e2c",
+      "In2_Cu.gbr": "ffdd2e32eef19800b5c4f7009c69115fb84799570a32386c7f4faec94e774d5a",
+      "B_Cu.gbr": "a6666026459f3d016bd55ba32232ef6d0e087a4fb361f19848e7d59cf59c9d01"
+    },
+    "edge_limit_mm": 0.5,
+    "layers": {
+      "F.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      },
+      "In1.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      },
+      "In2.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      },
+      "B.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      }
+    }
+  },
+  {
+    "directory": "/dev/shm/pcb-case5-pose-verified.VX6BFN/replay/rotation",
+    "inputs": {
+      "routed.kicad_pcb": "eb09cf0d88816ce0b4239ce4d7e97967ccc771a63b5952328b499acdfabfcd31",
+      "effective_spec.json": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+      "blind_run_report.json": "629021e58fe4cbef8098717cb5f855a53e6d42d7701dbb8b0a77b6a2914a83c6",
+      "F_Cu.gbr": "85874135687966317a1a5cdafc73e41abb6a32829c6c2e5742feeba83ce644a6",
+      "In1_Cu.gbr": "d7f60d08440a51e200a97950d3fab2d0ce36e3ab4b1d694c5117edb36484cf49",
+      "In2_Cu.gbr": "2cd8fe7c9a4d933ff814c313c96da479951b4dbc9af57868251ff30eb14f7e6d",
+      "B_Cu.gbr": "77f0c96a1842b3c3bed797fbfd3891d0c446395bbe9870d211cd793fd193c131"
+    },
+    "edge_limit_mm": 0.5,
+    "layers": {
+      "F.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      },
+      "In1.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      },
+      "In2.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      },
+      "B.Cu": {
+        "minimum_edge_mm": 0.3,
+        "minimum_edge_xy": [
+          51.5,
+          15.35
+        ],
+        "minimum_copper_xy": [
+          51.2,
+          15.35
+        ],
+        "below_limit_copper_mm2": 0.28864882,
+        "overlap_with_saved_pads_mm2": 0.28864882,
+        "residual_mm2": 0.0,
+        "pad_witnesses": [
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                3.65
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          },
+          {
+            "ref": "USB1",
+            "pin": "0",
+            "net": "Net-(C5-Pad1)",
+            "type": "thru_hole",
+            "from_fixed_interface": true,
+            "minimum_annular_envelope": {
+              "center_xy": [
+                49.2,
+                15.35
+              ],
+              "hole_edge_clearance_mm": 1.05,
+              "ring_possible_after_050_edge_clearance_mm": 0.55,
+              "envelope_fits": true,
+              "existing_land_covers_envelope": true
+            },
+            "overlap_mm2": 0.14432441
+          }
+        ]
+      }
+    }
+  }
+]
