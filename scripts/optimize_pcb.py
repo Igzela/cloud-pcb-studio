@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 import platform
@@ -22,6 +23,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 
 from cloud_pcb.general_solver.optimization import atomic_json,compare_candidate,digest,input_conflicts,report_metrics,triage,write_review
+from cloud_pcb.verify_gate.fabrication_drills import FABRICATION_DRILL_ARTIFACTS
 from scripts.run_blind_v3 import code_fingerprint
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -135,6 +137,17 @@ def unfinalized_attempts():
         return _read_unfinalized_attempts(directory, 'unknown')
 
 
+def verify_measured_drill_artifacts(entry, metrics):
+    """Ensure the archived digests describe the exact bytes used for measurement."""
+    measured = metrics.get('fabrication_drills', {}).get('input_sha256')
+    if measured is None:
+        return
+    for name, filename in FABRICATION_DRILL_ARTIFACTS.items():
+        relative = str(Path(entry['outdir']) / filename)
+        if entry['artifacts'].get(relative) != measured[name]:
+            raise ValueError('measured fabrication artifact differs from archive: ' + relative)
+
+
 def baseline_measurements(suite,pointer):
     manifest=verify_manifest(pointer)
     entries={str(c.get('id',c.get('case'))):c for c in manifest['cases']};result={};reports={};details={}
@@ -145,7 +158,8 @@ def baseline_measurements(suite,pointer):
         entry=entries[key]
         if entry['spec_sha256']!=case['spec_sha256']:raise ValueError('baseline input differs from suite: '+case['id'])
         directory=local_path(entry['outdir']);report=json.loads((directory/'blind_run_report.json').read_text());spec=json.loads(local_path(case['spec']).read_text())
-        result[case['id']]=report_metrics(report,directory/'routed.kicad_pcb',spec)
+        result[case['id']]=report_metrics(report,directory/'routed.kicad_pcb',spec,verify_drills=True)
+        verify_measured_drill_artifacts(entry,result[case['id']])
         reports[case['id']]=report
         details[case['id']]=dict(ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],artifact_directory=str(directory.relative_to(ROOT)))
     return result,reports,details
@@ -178,6 +192,14 @@ def source_snapshot(suite_path):
 def assert_unchanged(snapshot,suite):
     if source_snapshot(suite)!=snapshot:raise RuntimeError('source or suite changed during round; outputs cannot be promoted')
     read_suite(suite)
+
+
+def read_copied_input(name, expected_sha):
+    path = local_path(name)
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != expected_sha:
+        raise ValueError('copied blind input hash changed: ' + str(path.relative_to(ROOT)))
+    return content
 
 
 def sourced_process(argv,log,timeout):
@@ -216,6 +238,20 @@ def diagnose(suite,pointer):
         conflicts=input_conflicts(json.loads(local_path(case['spec']).read_text()))
         tasks.extend(triage(case['id'],reports[case['id']],measurements[case['id']],conflicts))
     return dict(status='baseline_diagnosed',created_at=now(),baseline=pointer,measurements=measurements,case_details=details,tasks=tasks,decision=dict(eligible_for_baseline=False,engineering_pass=None,reason='diagnosis only'))
+
+
+def write_round_record(directory, manifest, result, source_archive):
+    atomic_json(directory / 'result.json', result)
+    write_review(directory, result)
+    manifest['evidence'] = {
+        str(path.relative_to(ROOT)): digest(path)
+        for path in (directory / 'result.json', directory / 'review.md', directory / 'review.html')
+    }
+    manifest['evidence'][str((directory / 'pytest.log').relative_to(ROOT))] = manifest['tests']['sha256']
+    manifest['evidence'][str(source_archive.relative_to(ROOT))] = manifest['source_archive_sha256']
+    path = directory / 'manifest.json'
+    atomic_json(path, manifest)
+    return dict(format='optimization_round', manifest=str(path.relative_to(ROOT)), sha256=digest(path))
 
 
 def run_round(args):
@@ -257,7 +293,11 @@ def run_round(args):
         if tests_rc!=0:raise RuntimeError('pytest failed; no expensive board runs started')
         for case in suite['cases']:
             if case['id'] not in selected:continue
-            assert_unchanged(snapshot,args.suite);case_id=case['id'];out=directory/case_id;out.mkdir();copied=directory/'inputs'/(case_id+'.json');copied.write_bytes(local_path(case['spec']).read_bytes())
+            assert_unchanged(snapshot,args.suite);case_id=case['id'];out=directory/case_id;out.mkdir()
+            copied = directory / 'inputs' / (case_id + '.json')
+            expected_sha = case['spec_sha256']
+            manifest.setdefault('inputs', {})[str(copied.relative_to(ROOT))] = expected_sha
+            copied.write_bytes(local_path(case['spec']).read_bytes())
             t0=time.monotonic();entry=dict(id=case_id,outdir=str(out.relative_to(ROOT)),spec_sha256=case['spec_sha256'],status='running')
             print(json.dumps(dict(event='case_start',case=case_id)),flush=True)
             try:
@@ -276,10 +316,12 @@ def run_round(args):
                     command.append('--two-sided-recovery')
                 if args.variant == 'dense-escape-repair':
                     command.append('--dense-escape-repair')
+                read_copied_input(copied, expected_sha)
                 rc=sourced_process(command,out/'solver.log',args.case_timeout)
+                spec_bytes = read_copied_input(copied, expected_sha)
                 if rc!=0:raise RuntimeError('solver process exit '+str(rc))
-                report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(copied.read_text());browser=inspect_browser(out)
-                metrics=report_metrics(report,out/'routed.kicad_pcb',spec)
+                report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(spec_bytes);browser=inspect_browser(out)
+                metrics=report_metrics(report,out/'routed.kicad_pcb',spec,verify_drills=True)
                 if not browser['passed']:metrics['evidence_errors'].append('browser assembly verification failed')
                 if jvm_runtime is not None:
                     comparison = report.get('freerouting_comparison') or {}
@@ -307,32 +349,39 @@ def run_round(args):
     except Exception as exc:
         manifest['status']='invalidated';result['failures'].append(dict(error=str(exc),traceback=traceback.format_exc()));result['decision']=dict(eligible_for_baseline=False,engineering_pass=None,reason=str(exc))
     result['status']=manifest['status'];result['runtime_s']=round(time.monotonic()-start,3);manifest['finished_at']=now();manifest['runtime_s']=result['runtime_s'];manifest['decision']=result['decision']
-    for case in suite['cases']:
-        copied=directory/'inputs'/(case['id']+'.json')
-        if copied.exists():manifest.setdefault('inputs',{})[str(copied.relative_to(ROOT))]=case['spec_sha256']
     try:
         verify_manifest(pointer)
         assert_unchanged(snapshot,args.suite)
+        for name, expected_sha in manifest.get('inputs', {}).items():
+            read_copied_input(name, expected_sha)
+        for entry in manifest['cases']:
+            if entry['status'] == 'complete':
+                verify_measured_drill_artifacts(entry, result['measurements'][entry['id']])
     except Exception as exc:
         manifest['status']=result['status']='invalidated'
         result['decision']=manifest['decision']=dict(eligible_for_baseline=False,engineering_pass=None,reason=str(exc))
         result['failures'].append(dict(error=str(exc)))
-    atomic_json(directory/'result.json',result);write_review(directory,result)
-    manifest['evidence']={str(p.relative_to(ROOT)):digest(p) for p in (directory/'result.json',directory/'review.md',directory/'review.html',directory/'pytest.log',source_archive)}
-    atomic_json(directory/'manifest.json',manifest)
+    new_pointer = write_round_record(directory, manifest, result, source_archive)
     promoted=False
     if result['decision'].get('eligible_for_baseline'):
-        state=json.loads(STATE.read_text()) if STATE.exists() else dict(history=[],active_baseline=pointer)
-        if state['active_baseline']!=pointer:raise RuntimeError('baseline changed concurrently')
-        new_pointer=dict(format='optimization_round',manifest=str((directory/'manifest.json').relative_to(ROOT)),sha256=digest(directory/'manifest.json'))
-        state['history'].append(dict(at=now(),previous=pointer,new=new_pointer));state['active_baseline']=new_pointer;atomic_json(STATE,state);promoted=True
-    atomic_json(ROOT/'artifacts/optimization/last_run.json',dict(directory=str(directory.relative_to(ROOT)),manifest_sha256=digest(directory/'manifest.json'),promoted=promoted))
+        try:
+            verify_manifest(new_pointer)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            reason = 'candidate integrity check failed: ' + str(exc)
+            manifest['status'] = result['status'] = 'invalidated'
+            result['decision'] = manifest['decision'] = dict(eligible_for_baseline=False, engineering_pass=None, reason=reason)
+            result['failures'].append(dict(error=reason))
+            new_pointer = write_round_record(directory, manifest, result, source_archive)
+        else:
+            state=json.loads(STATE.read_text()) if STATE.exists() else dict(history=[],active_baseline=pointer)
+            if state['active_baseline']!=pointer:raise RuntimeError('baseline changed concurrently')
+            state['history'].append(dict(at=now(),previous=pointer,new=new_pointer));state['active_baseline']=new_pointer;atomic_json(STATE,state);promoted=True
+    atomic_json(ROOT/'artifacts/optimization/last_run.json',dict(directory=str(directory.relative_to(ROOT)),manifest_sha256=new_pointer['sha256'],promoted=promoted))
     print(json.dumps(dict(event='round_finish',status=manifest['status'],promoted=promoted,regressions=len(result['decision'].get('regressions',[])),improvements=len(result['decision'].get('improvements',[])),directory=str(directory.relative_to(ROOT)))),flush=True)
     return 0 if manifest['status']=='complete' else 1
 
 
 def digest_bytes(value):
-    import hashlib
     return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
 
 

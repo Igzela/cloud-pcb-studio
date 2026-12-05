@@ -45,16 +45,29 @@ def via_barrel_length_mm(board,via):
     return abs(centers.get(via.layers[-1],float(board.general.thickness))-centers.get(via.layers[0],0))
 
 
-def drill_geometry(fp,pad):
-    from shapely.geometry import Point,LineString
+def _drill_centerline(fp, pad, offset):
     def rot(x,y,angle):
         t=math.radians(angle);return x*math.cos(t)+y*math.sin(t),-x*math.sin(t)+y*math.cos(t)
     dx,dy=rot(float(pad.position.X),float(pad.position.Y),float(fp.position.angle or 0))
     x,y=float(fp.position.X)+dx,float(fp.position.Y)+dy
     d=pad.drill;angle=float(pad.position.angle or 0)
-    if d.offset:
-        dx,dy=rot(float(d.offset.X),float(d.offset.Y),angle);x+=dx;y+=dy
+    if offset:
+        dx,dy=rot(float(offset.X),float(offset.Y),angle);x+=dx;y+=dy
     w=float(d.diameter);h=float(d.width or w) if d.oval else w
-    if abs(w-h)<1e-10: return Point(x,y).buffer(w/2,quad_segs=32)
+    if abs(w-h)<1e-10: return w, (x, y), None
     dx,dy=rot((w-h)/2 if w>h else 0,(h-w)/2 if h>w else 0,angle)
-    return LineString([(x-dx,y-dy),(x+dx,y+dy)]).buffer(min(w,h)/2,quad_segs=32)
+    return min(w, h), (x-dx, y-dy), (x+dx, y+dy)
+
+
+def drill_centerline(fp, pad):
+    """Return the hole anchored at the saved pad position. KiCad offsets the land."""
+    return _drill_centerline(fp, pad, None)
+
+
+def drill_geometry(fp, pad):
+    from shapely.geometry import Point, LineString
+
+    # Preserve the existing solver clearance projection for legacy inputs.
+    diameter, start, end = _drill_centerline(fp, pad, pad.drill.offset)
+    centerline = Point(start) if end is None else LineString([start, end])
+    return centerline.buffer(diameter / 2, quad_segs=32)

@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 
+from cloud_pcb.verify_gate.fabrication_drills import FABRICATION_DRILL_ARTIFACTS, FABRICATION_DRILL_GATE, audit_fabrication_drill_files
 from cloud_pcb.verify_gate.trace_widths import MINIMUM_TRACK_WIDTH_MM, TRACK_WIDTH_GATE, audit_trace_width_file
 
 GERBER_LAYERS = frozenset(f'{side}_{kind}.gbr' for side in ('F','B') for kind in ('Cu','Mask','Paste','SilkS')) | {'In1_Cu.gbr','In2_Cu.gbr','Edge_Cuts.gbr'}
@@ -52,7 +53,7 @@ def input_conflicts(spec, clearance_mm=.5):
     return result
 
 
-def report_metrics(report, pcb=None, spec=None):
+def report_metrics(report, pcb=None, spec=None, *, verify_drills=False):
     """Recompute safety facts from raw audit fields; missing evidence is an error."""
     errors=[]; values={k:None for k in HARD_METRICS + QUALITY_METRICS + ('wirelength_mm',)}
     published_audit = report.get('audit', {})
@@ -103,6 +104,26 @@ def report_metrics(report, pcb=None, spec=None):
     elif width_claimed:
         failed.add(TRACK_WIDTH_GATE)
         errors.append('serialized PCB required to verify reported track width evidence')
+    drills_claimed = FABRICATION_DRILL_GATE in gates or 'fabrication_drills' in published_audit
+    if verify_drills or drills_claimed:
+        if pcb is None or spec is None:
+            drills = dict(status='UNKNOWN', passed=False, error='serialized PCB and input spec required')
+        else:
+            board_path = Path(pcb)
+            drills = audit_fabrication_drill_files(
+                board_path, board_path.parent / FABRICATION_DRILL_ARTIFACTS['PTH'],
+                board_path.parent / FABRICATION_DRILL_ARTIFACTS['NPTH'],
+                y_flip_mm=spec.get('board_outline_mm', {}).get('height'),
+            )
+        derived['fabrication_drills'] = drills
+        if drills['status'] != 'PASS':
+            failed.add(FABRICATION_DRILL_GATE)
+        if drills['status'] == 'UNKNOWN':
+            errors.append('fabrication drill evidence could not be verified: ' + drills['error'])
+        elif drills_claimed:
+            measured_audit = {key: drills[key] for key in ('passed', 'groups', 'issues')}
+            if gates.get(FABRICATION_DRILL_GATE) is not drills['passed'] or published_audit.get('fabrication_drills') != measured_audit:
+                errors.append('reported fabrication drill evidence contradicts the serialized PCB or drill files')
     if pcb is not None and spec is not None:
         from kiutils.board import Board
         from cloud_pcb.general_solver.compare_reference import _extract_metrics
@@ -146,6 +167,8 @@ def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
             if measurement['evidence_errors']:invalid.append(dict(case=case,reason=stage+' evidence errors',details=measurement['evidence_errors']))
         if 'track_widths' in before and 'track_widths' not in after:
             invalid.append(dict(case=case, reason='minimum routed track width evidence missing from candidate'))
+        if ('fabrication_drills' in before or 'fabrication_drills' in after) and after.get('fabrication_drills', {}).get('status') != 'PASS':
+            invalid.append(dict(case=case, reason='independent fabrication drill evidence must pass for candidate'))
         for gate in set(before['failed_gates']) ^ set(after['failed_gates']):
             change=dict(case=case,metric=gate,before=gate not in before['failed_gates'],after=gate not in after['failed_gates'])
             (regressions if gate in after['failed_gates'] else improvements).append(change)
@@ -179,6 +202,9 @@ def triage(case, report, metrics, conflicts):
     track_widths = metrics.get('track_widths', {})
     if track_widths.get('status') == 'FAIL':
         add('track_width', 0, 'solver', '修复导出铜层中低于下限的走线', track_widths)
+    drills = metrics.get('fabrication_drills', {})
+    if drills.get('status') == 'FAIL':
+        add('fabrication_drills', 0, 'verification', '核对制板钻孔与实际板文件', drills)
     if values['opens'] or values['unrouted']:add('connectivity',1,'solver','按独立 LVS 断开组诊断布线拥塞',dict(unrouted=values['unrouted'],opens=independent.get('lvs_opens',[]),routing_candidates=report.get('routing_candidates',[])))
     differential_pairs = metrics.get('differential_paths', {}).get('pairs', [])
     skew_failures = [pair for pair in differential_pairs if pair['status'] == 'FAIL']

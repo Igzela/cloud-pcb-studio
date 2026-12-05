@@ -1,0 +1,45 @@
+{
+  "status": "FAIL",
+  "input_sha256": {
+    "board": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+    "PTH": "27d89beeb2ab78b8e25aded55c56d8ac7cebb2af07bd2bccbb794e86a245edc8",
+    "NPTH": "3c4c48fac3d1d8f2ea4417f097553a7a4847a6e26f8c6c98141dccde68d067b9"
+  },
+  "passed": false,
+  "groups": {
+    "PTH": {
+      "expected_count": 137,
+      "observed_count": 137,
+      "missing": [],
+      "unexpected": []
+    },
+    "NPTH": {
+      "expected_count": 4,
+      "observed_count": 3,
+      "missing": [
+        {
+          "drill": {
+            "diameter_mm": 3.3,
+            "start_mm": [
+              6.3415,
+              15.215
+            ],
+            "end_mm": [
+              6.3415,
+              15.215
+            ]
+          },
+          "count": 1,
+          "sources": [
+            {
+              "refdes": "LAN1",
+              "pad": ""
+            }
+          ]
+        }
+      ],
+      "unexpected": []
+    }
+  },
+  "issues": []
+}

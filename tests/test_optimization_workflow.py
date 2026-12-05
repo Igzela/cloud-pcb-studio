@@ -10,6 +10,7 @@ import pytest
 
 from cloud_pcb.general_solver.electrical import derive_electrical_requirements,voltage_label
 from cloud_pcb.general_solver.optimization import GERBER_LAYERS,REQUIRED_GATES,TRACK_WIDTH_GATE,compare_candidate,input_conflicts,report_metrics,digest
+from cloud_pcb.verify_gate.fabrication_drills import FABRICATION_DRILL_ARTIFACTS, FABRICATION_DRILL_GATE
 from scripts import optimize_pcb as workflow
 
 
@@ -281,6 +282,63 @@ def test_serialized_trace_width_blocks_false_promotion(tmp_path):
     assert any('track width evidence missing' in item['reason'] for item in omitted['invalid'])
 
 
+def test_optimization_remeasures_and_binds_native_drill_files(tmp_path):
+    from gerbonara.apertures import ExcellonTool
+    from gerbonara.excellon import ExcellonFile
+    from gerbonara.graphic_objects import Flash
+    from gerbonara.utils import MM
+    from kiutils.board import Board
+    from kiutils.items.brditems import Segment, Via
+    from kiutils.items.common import Net, Position
+
+    out = tmp_path / 'board'
+    files = {name: out / path for name, path in FABRICATION_DRILL_ARTIFACTS.items()}
+    files['PTH'].parent.mkdir(parents=True)
+    board = Board.create_new()
+    board.nets.append(Net(number=1, name='rail'))
+    board.traceItems.append(Segment(start=Position(X=2, Y=2), end=Position(X=3, Y=2), width=.10, layer='F.Cu', net=1,
+                                    tstamp='12345678-1234-4321-1234-123456789abc'))
+    board.traceItems.append(Via(position=Position(X=3, Y=2), size=.6, drill=.3, layers=['F.Cu', 'B.Cu'], net=1,
+                                tstamp='12345678-1234-4321-1234-123456789abd'))
+    board.to_file(str(files['board']))
+    ExcellonFile(objects=[Flash(3, 18, ExcellonTool(.3, plated=True, unit=MM), unit=MM)]).save(files['PTH'])
+    ExcellonFile(objects=[]).save(files['NPTH'])
+
+    spec = {'board_outline_mm': {'height': 20}, 'components': []}
+    before = report_metrics(report(opens=1, unrouted=1), files['board'], spec, verify_drills=True)
+    evidence = before['fabrication_drills']
+    assert evidence['status'] == 'PASS' and not before['evidence_errors']
+    entry = dict(outdir='board', artifacts={str(path.relative_to(tmp_path)): digest(path) for path in files.values()})
+    workflow.verify_measured_drill_artifacts(entry, before)
+
+    published = report()
+    published['hard_gates'][FABRICATION_DRILL_GATE] = True
+    published['audit']['fabrication_drills'] = {key: evidence[key] for key in ('passed', 'groups', 'issues')}
+    assert report_metrics(published, files['board'], spec, verify_drills=True)['hard_pass']
+
+    ExcellonFile(objects=[]).save(files['PTH'])
+    entry['artifacts']['board/gerbers/PTH.drl'] = digest(files['PTH'])
+    with pytest.raises(ValueError, match='measured fabrication artifact differs from archive'):
+        workflow.verify_measured_drill_artifacts(entry, before)
+    candidate = report_metrics(published, files['board'], spec, verify_drills=True)
+    assert candidate['fabrication_drills']['status'] == 'FAIL'
+    assert FABRICATION_DRILL_GATE in candidate['failed_gates']
+    assert any('contradicts' in item for item in candidate['evidence_errors'])
+    rejected = compare_candidate({'board': before}, {'board': candidate}, full_suite=True, tests_passed=True)
+    assert rejected['improvements'] and not rejected['eligible_for_baseline']
+
+    failing_baseline = report_metrics(report(opens=1, unrouted=1), files['board'], spec, verify_drills=True)
+    failing_candidate = report_metrics(report(), files['board'], spec, verify_drills=True)
+    decision = compare_candidate({'board': failing_baseline}, {'board': failing_candidate}, full_suite=True, tests_passed=True)
+    assert decision['improvements'] and not decision['regressions'] and not decision['eligible_for_baseline']
+    assert any('fabrication drill evidence must pass' in item['reason'] for item in decision['invalid'])
+
+    files['PTH'].unlink()
+    unreadable = report_metrics(report(), files['board'], spec, verify_drills=True)
+    assert unreadable['fabrication_drills']['status'] == 'UNKNOWN'
+    assert unreadable['evidence_errors'] and not unreadable['hard_pass']
+
+
 def test_missing_evidence_and_fabricated_passes_fail_closed():
     missing=report_metrics({'hard_gates':{},'hard_gates_passed':True})
     assert missing['evidence_errors'] and not missing['hard_pass']
@@ -356,3 +414,102 @@ def test_failing_tests_prevent_solver_start_and_baseline_promotion(tmp_path,monk
     assert not workflow.STATE.exists()
     manifests=list((tmp_path/'artifacts/optimization/runs').glob('*/manifest.json'));assert len(manifests)==1
     manifest=json.loads(manifests[0].read_text());assert manifest['status']=='invalidated' and not manifest['decision']['eligible_for_baseline']
+
+
+@pytest.mark.parametrize(('mutation', 'error'), [
+    ('before_solver', 'copied blind input hash changed'),
+    ('after_solver', 'copied blind input hash changed'),
+    ('remove_input', 'candidate integrity check failed'),
+    ('change_board', 'candidate integrity check failed'),
+    ('change_archive', 'candidate integrity check failed'),
+    (None, None),
+])
+def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path, monkeypatch, mutation, error):
+    monkeypatch.setattr(workflow, 'ROOT', tmp_path)
+    monkeypatch.setattr(workflow, 'STATE', tmp_path / 'state.json')
+    source = tmp_path / 'source.py'
+    source.write_text('test fixture')
+    spec = tmp_path / 'spec.json'
+    spec.write_text(json.dumps(supply_spec()))
+    old_manifest = tmp_path / 'old_manifest.json'
+    old_manifest.write_text(json.dumps(dict(status='frozen', cases=[])))
+    old_pointer = dict(format='optimization_round', manifest=old_manifest.name, sha256=digest(old_manifest))
+    old_state = dict(active_baseline=old_pointer, history=[])
+    workflow.STATE.write_text(json.dumps(old_state))
+    suite = tmp_path / 'suite.json'
+    suite.write_text(json.dumps(dict(schema_version=1, baseline=old_pointer, cases=[
+        dict(id='board', split='regression', spec=spec.name, spec_sha256=digest(spec)),
+    ])))
+    monkeypatch.setattr(workflow, 'source_snapshot', lambda _: {source.name: digest(source)})
+    monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
+        {'board': measurement(opens=1, unrouted=1)}, {}, {'board': {'artifact_directory': 'historical'}},
+    ))
+    monkeypatch.setattr(workflow, 'report_metrics', lambda *_, **__: measurement())
+    audited = []
+
+    def inspect_browser(directory):
+        audited.append(directory.name)
+        return {'passed': True}
+
+    monkeypatch.setattr(workflow, 'inspect_browser', inspect_browser)
+
+    commands = []
+
+    def run_child(argv, log, _timeout):
+        commands.append(argv[2])
+        log.write_text('1 passed in 0.01s')
+        if argv[2] != 'pytest':
+            copied = Path(argv[argv.index('--spec') + 1])
+            assert copied.read_bytes() == spec.read_bytes()
+            if mutation == 'after_solver':
+                copied.write_text('{}')
+            (log.parent / 'blind_run_report.json').write_text(json.dumps(report()))
+            (log.parent / 'routed.kicad_pcb').write_text('candidate copper')
+        return 0
+
+    monkeypatch.setattr(workflow, 'sourced_process', run_child)
+    if mutation == 'before_solver':
+        write_bytes = Path.write_bytes
+
+        def corrupt_copy(path, content):
+            return write_bytes(path, b'{}' if path.parent.name == 'inputs' else content)
+
+        monkeypatch.setattr(Path, 'write_bytes', corrupt_copy)
+
+    write_review = workflow.write_review
+
+    def change_final_evidence(directory, result):
+        write_review(directory, result)
+        if result['status'] == 'complete':
+            if mutation == 'remove_input':
+                (directory / 'inputs/board.json').unlink()
+            elif mutation == 'change_board':
+                (directory / 'board/routed.kicad_pcb').write_text('changed after case hashing')
+            elif mutation == 'change_archive':
+                (directory / 'source.tar.gz').write_text('changed after source freeze')
+
+    monkeypatch.setattr(workflow, 'write_review', change_final_evidence)
+    args = SimpleNamespace(suite=suite, cases='all', label='integrity-test', hypothesis='check candidate evidence', case_timeout=1, variant='stable')
+    assert workflow.run_round(args) == int(error is not None)
+    expected_commands = ['pytest'] if mutation == 'before_solver' else ['pytest', 'cloud_pcb.general_solver.run_blind']
+    assert commands == expected_commands
+    assert audited == ([] if mutation in ('before_solver', 'after_solver') else ['board'])
+
+    last_run = json.loads((tmp_path / 'artifacts/optimization/last_run.json').read_text())
+    directory = tmp_path / last_run['directory']
+    path = directory / 'manifest.json'
+    manifest = json.loads(path.read_text())
+    state = json.loads(workflow.STATE.read_text())
+    assert last_run['manifest_sha256'] == digest(path)
+    assert manifest['inputs'][f"{last_run['directory']}/inputs/board.json"] == digest(spec)
+    assert last_run['promoted'] is (error is None)
+    if error:
+        assert state == old_state
+        assert manifest['status'] == 'invalidated'
+        assert not manifest['decision']['eligible_for_baseline']
+        assert error in manifest['decision']['reason']
+        assert workflow.latest_round_status()['integrity'] == 'unverified'
+    else:
+        assert state['active_baseline']['sha256'] == digest(path)
+        assert state['history'][0]['previous'] == old_pointer
+        assert workflow.verify_manifest(state['active_baseline']) == manifest
