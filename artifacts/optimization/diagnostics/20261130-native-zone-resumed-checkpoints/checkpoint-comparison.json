@@ -1,0 +1,171 @@
+{
+  "round": "artifacts/optimization/runs/20261130T012722811412Z-native-zones-resumed",
+  "checkpoint_manifest_sha256": "8f906045f144257a82d96886945f14d726b5aa186b22ba42b2d0ba2014319cdd",
+  "status_at_capture": "running",
+  "source_commit": "e81fe88f629945fe35a1743920b6948c8ccd4b3b",
+  "baseline": {
+    "format": "optimization_round",
+    "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+    "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
+  },
+  "tests": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "================ 383 passed, 5165 warnings in 116.74s (0:01:56) ================",
+    "sha256": "89d98e902aea392ffc3eda198037128572e6558cea2d15587cc69b38362342c1"
+  },
+  "completed": {
+    "case1": {
+      "status": "complete",
+      "runtime_s": 16.919,
+      "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case1",
+      "pcb_sha256": "fd352f8f1b5d24e8da92ac454040a99f274ff1c0be49be2c8a8edc289f0c68d5",
+      "browser_passed": true,
+      "native_copper_net_layer_count": 5,
+      "native_copper_geometry_passed": true,
+      "native_plot_passed": true,
+      "evidence_errors": [],
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 46,
+        "cap_distance_mm": 3.345,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 953.306
+      }
+    },
+    "case2": {
+      "status": "complete",
+      "runtime_s": 19.441,
+      "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case2",
+      "pcb_sha256": "f242faa94061a25ef2352d19921ba155db1ce9e272c6329fb8229539b6dd2dd7",
+      "browser_passed": true,
+      "native_copper_net_layer_count": 6,
+      "native_copper_geometry_passed": true,
+      "native_plot_passed": true,
+      "evidence_errors": [],
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes",
+        "rf_all_four_layers_clear"
+      ],
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 1,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 59,
+        "cap_distance_mm": 7.706,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1248.608
+      }
+    },
+    "case3": {
+      "status": "complete",
+      "runtime_s": 20.318,
+      "reused_from": "artifacts/optimization/runs/20261129T022547620582Z-native-serialized-zones/case3",
+      "pcb_sha256": "e534daa97945c2f098b1b57b5bb62f5e1abde940ce8c94ed344321646e3c9897",
+      "browser_passed": true,
+      "native_copper_net_layer_count": 4,
+      "native_copper_geometry_passed": true,
+      "native_plot_passed": true,
+      "evidence_errors": [],
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 74,
+        "cap_distance_mm": 3.949,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1115.612
+      }
+    },
+    "case4": {
+      "status": "complete",
+      "runtime_s": 541.197,
+      "reused_from": null,
+      "pcb_sha256": "5062cce8c0e673ee6a80720f77e4231011b04ea09ba86dfa1f9e2f2a827c0405",
+      "browser_passed": true,
+      "native_copper_net_layer_count": 4,
+      "native_copper_geometry_passed": true,
+      "native_plot_passed": true,
+      "evidence_errors": [],
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 108,
+        "cap_distance_mm": 13.875,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 3237.298
+      }
+    }
+  },
+  "scope": "Four specified checkpoints; another round is needed to qualify the newer plated-land exporter.",
+  "checkpoint_comparison": {
+    "eligible_for_baseline": false,
+    "hard_gates_passed": false,
+    "engineering_pass": null,
+    "engineering_acceptance": "not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence",
+    "regressions": [
+      {
+        "case": "case4",
+        "metric": "wirelength_mm",
+        "before": 3226.585,
+        "after": 3237.298
+      }
+    ],
+    "improvements": [
+      {
+        "case": "case3",
+        "metric": "wirelength_mm",
+        "before": 1123.486,
+        "after": 1115.612
+      }
+    ],
+    "invalid": [],
+    "full_suite": false,
+    "tests_passed": true,
+    "policy": "per-case Pareto: every safety/QoR metric non-worse; incomplete wire length never rewarded; improvement is not engineering acceptance"
+  }
+}
