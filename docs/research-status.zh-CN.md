@@ -4,7 +4,7 @@
 
 ## 2026 年 12 月 5 日 · 主线验证与 Case 5
 
-GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状态已进入 `main`。差分端到端路径与最小线宽通过 PR #33 联合整合，合并提交 `c98f408` 的 GitHub 回归成功。[主线回归记录](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47050654560) · [线宽与差分整合](https://github.com/Igzela/cloud-pcb-studio/pull/33) KiCad 原生覆铜序列化已通过七板、32 个网层组合的几何对照并合入主线，提交为 `0a05ff9`。[覆铜格式整合 #35](https://github.com/Igzela/cloud-pcb-studio/pull/35) [合并后主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47470445497)
+GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状态已进入 `main`。差分端到端路径与最小线宽通过 PR #33 联合整合，合并提交 `c98f408` 的 GitHub 回归成功。[主线回归记录](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47050654560) · [线宽与差分整合](https://github.com/Igzela/cloud-pcb-studio/pull/33) KiCad 原生覆铜序列化已通过七板、32 个网层组合的几何对照并合入主线，提交为 `0a05ff9`。[覆铜格式整合 #35](https://github.com/Igzela/cloud-pcb-studio/pull/35) [合并后主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47470445497) 钻孔独立验收和归档哈希绑定也已合入主线，提交为 `9630019`，覆盖 14 块归档板和误移槽孔的负向试验。[钻孔验收 #36](https://github.com/Igzela/cloud-pcb-studio/pull/36)
 
 研发分支已整合逐层参考铜晋升守门、保存板端子身份核对和新增 LVS 开路网络检测。Case 5 的纯旋转样板与活动基线同为一处开路，但原供电开路已闭合，新增开路在 `/M2_P`。新规则用这份实板证据检出退步。现有预算候选的全量退步和活动基线保持原始记录。[参考铜 #31](https://github.com/Igzela/cloud-pcb-studio/pull/31) · [端子身份 #32](https://github.com/Igzela/cloud-pcb-studio/pull/32) · [开路网络 #34](https://github.com/Igzela/cloud-pcb-studio/pull/34)
 
@@ -12,7 +12,7 @@ GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状�
 
 USB 原厂图显示槽到板边的名义距离为 2.65 mm，当前板为 2.30 mm。保留原铜盘并延长右板边 0.35 mm 后，四层 Gerber 最小间距为 0.500 mm，目标铜距为 0.650 mm，钻孔程序和全部铜几何一致。另一方案只缩短偏心铜盘，铜边距达到 0.500 mm，保留原槽。标准件 USB1065-30-A 已停产，实际订货料号和装配仍待核验。[供应商证据](../artifacts/optimization/diagnostics/20261205-case5-usb-mechanical/README.md) · [两个原生导出样板](../artifacts/optimization/diagnostics/20261205-case5-usb-alternatives/README.md)
 
-差分两组实测偏斜为 2.941910 和 3.469499 mm，上限均为 0.20 mm。三块保存板中，小绕线保持开短路和参考铜指标但仍超限。另两块达到长度门槛，分别与 /V12 和 GND 相交，已拒绝。继续在保留连续参考面的条件下联合布置差分对和局部障碍。[差分路径、坐标和三块诊断板](../artifacts/optimization/diagnostics/20261205-case5-usb-differential/README.md)
+差分两组实测偏斜为 2.941910 和 3.469499 mm，上限均为 0.20 mm。三块保存板中，小绕线保持开短路和参考铜指标但仍超限。另两块达到长度门槛，分别与 /V12 和 GND 相交，已拒绝。继续在保留连续参考面的条件下联合布置差分对和局部障碍。[差分路径、坐标和三块诊断板](../artifacts/optimization/diagnostics/20261205-case5-usb-differential/README.md) B.Cu 上 `/U2_P` 的大绕线还将相邻 In2 铜面未覆盖中心线从 3.939296 增至 5.143296 mm。小绕线保留该指标，可供后续同口径比较。[路径投影与缺口坐标](../artifacts/optimization/diagnostics/20261205-case5-reference-projection/README.md)
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
 
