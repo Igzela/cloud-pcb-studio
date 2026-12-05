@@ -1,0 +1,57 @@
+{
+  "status": "complete",
+  "tests": [
+    {
+      "name": "pre-optimization-default",
+      "ses_sha256": "c932bd29e7ce28ed32b80d86333d5d13f425f9d3228628798e1d5e06f5ab8ba4",
+      "elapsed_route_seconds": 51.8548,
+      "route_data": {
+        "trace_length_mm": 1122.452,
+        "optimizer_score": 431.8841,
+        "unrouted": 0,
+        "violations": 0,
+        "vias": 122
+      },
+      "total_cap_hit": false
+    },
+    {
+      "name": "pre-optimization-one-cpu",
+      "ses_sha256": "c932bd29e7ce28ed32b80d86333d5d13f425f9d3228628798e1d5e06f5ab8ba4",
+      "elapsed_route_seconds": 54.2411,
+      "route_data": {
+        "trace_length_mm": 1122.452,
+        "optimizer_score": 431.8841,
+        "unrouted": 0,
+        "violations": 0,
+        "vias": 122
+      },
+      "total_cap_hit": false
+    },
+    {
+      "name": "bounded-items-default",
+      "ses_sha256": "2fdddea5d4e201ccccb6e23abcc3fed02204b665aa51fa7ae9e30719e34f5bd2",
+      "elapsed_route_seconds": 91.4855,
+      "route_data": {
+        "trace_length_mm": 1111.1508,
+        "optimizer_score": 440.5797,
+        "unrouted": 0,
+        "violations": 0,
+        "vias": 122
+      },
+      "total_cap_hit": false
+    },
+    {
+      "name": "bounded-items-one-cpu",
+      "ses_sha256": "2fdddea5d4e201ccccb6e23abcc3fed02204b665aa51fa7ae9e30719e34f5bd2",
+      "elapsed_route_seconds": 90.267,
+      "route_data": {
+        "trace_length_mm": 1111.1508,
+        "optimizer_score": 440.5797,
+        "unrouted": 0,
+        "violations": 0,
+        "vias": 122
+      },
+      "total_cap_hit": false
+    }
+  ]
+}

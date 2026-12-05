@@ -164,12 +164,161 @@ def measurement(**kwargs):
     return metrics
 
 
+def reference_zone(width):
+    return (
+        '(net 1 "GND") (zone (net 1) (net_name "GND") (layer "F.Cu") '
+        f'(filled_polygon (layer "F.Cu") (pts (xy 0 0) (xy {width} 0) (xy {width} 1) (xy 0 1))))'
+    )
+
+
+def reference_board(width=2):
+    return f'(kicad_pcb (version 20240108) (generator pcbnew) {reference_zone(width)})'
+
+
+def reference_layer(before, after, change):
+    return dict(status='MEASURED', baseline_area_mm2=before, candidate_area_mm2=after, change_mm2=change)
+
+
+def test_reference_copper_loss_cannot_be_compensated_by_other_layers_or_shorter_routing():
+    before, after = measurement(), measurement()
+    after['values']['wirelength_mm'] = 98
+    comparison = {'layers': {'F.Cu': reference_layer(18, 17.5, -.5), 'In1.Cu': reference_layer(8, 10, 2)}}
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': comparison})
+    assert not decision['eligible_for_baseline']
+    assert decision['regressions'] == [dict(case='case', layer='F.Cu', metric='reference_copper_area_mm2',
+                                            before=18, after=17.5, change_mm2=-.5)]
+    assert [row['metric'] for row in decision['improvements']] == ['wirelength_mm']
+
+
+@pytest.mark.parametrize(('candidate_status', 'baseline_status', 'blocked'), [
+    ('UNKNOWN', 'MEASURED', True), ('MISSING', 'MEASURED', True),
+    ('UNKNOWN', 'UNKNOWN', True), ('MISSING', 'UNKNOWN', True),
+    ('MEASURED', 'UNKNOWN', False), ('MEASURED', 'MEASURED', True),
+    ('MEASURED', 'MISSING', False), ('MISSING', 'MISSING', False),
+    ('MEASURED', None, True), ('MEASURED', 'CORRUPT', True),
+])
+def test_reference_copper_unknown_retains_source_provenance(candidate_status, baseline_status, blocked):
+    before, after = measurement(), measurement()
+    after['values']['wirelength_mm'] = 98
+    layer = dict(status='UNKNOWN', baseline_status=baseline_status, candidate_status=candidate_status,
+                 issues=['Example evidence unavailable'])
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': {'layers': {'In2.Cu': layer}}})
+    assert decision['eligible_for_baseline'] is not blocked
+    assert bool(decision['invalid']) is blocked
+    assert decision['reference_copper_unknown'] == [
+        dict(case='case', layer='In2.Cu', baseline_status=baseline_status, candidate_status=candidate_status,
+             issues=['Example evidence unavailable'])
+    ]
+    assert not decision['regressions']
+
+
+@pytest.mark.parametrize(('delta', 'invalid'), [(float('nan'), True), (float('inf'), True),
+                                                (True, True), (1, True), (-.0000004, False), (-.000001, False)])
+def test_reference_copper_uses_finite_area_and_published_precision(delta, invalid):
+    observed = measurement()
+    comparison = {'layers': {'F.Cu': reference_layer(18, 18, delta), 'In1.Cu': reference_layer(8, 10, 2)}}
+    decision = compare_candidate({'case': observed}, {'case': observed}, full_suite=True, tests_passed=True,
+                                 reference_pours={'case': comparison})
+    assert bool(decision['invalid']) is invalid
+    assert bool(decision['regressions']) is (delta == -.000001)
+    assert not decision['improvements'] and not decision['eligible_for_baseline']
+
+
+def write_candidate_cam(directory, generator, *, two_layers=False):
+    inner = '' if two_layers else '(1 "In1.Cu" signal) (2 "In2.Cu" signal)'
+    (directory / 'routed.kicad_pcb').write_text(
+        f'(kicad_pcb (version 20211014) (generator "{generator}") '
+        f'(layers (0 "F.Cu" signal) {inner} (31 "B.Cu" signal)) {reference_zone(2)} '
+        '(via (at 2 3) (size 0.6) (drill 0.3) (layers "F.Cu" "B.Cu") (net 0)))')
+    gerbers = directory / 'gerbers'
+    gerbers.mkdir()
+    (directory / 'assembly.html').write_text('<html></html>')
+    for name in GERBER_LAYERS | {'PTH.drl', 'NPTH.drl'}:
+        (gerbers / name).write_text('fixture fabrication output')
+    for name in ('F_Cu', 'In1_Cu', 'In2_Cu', 'B_Cu'):
+        (gerbers / (name + '.gbr')).write_text(
+            '%FSLAX45Y45*%\n%MOMM*%\n%ADD10C,0.6*%\nD10*\nX200000Y1700000D03*\nM02*\n')
+
+
+def measure_candidate_cam(_report, pcb, spec, *, require_land_report):
+    from cloud_pcb.verify_gate.fabrication_lands import audit_fabrication_lands
+    assert require_land_report
+    audit = audit_fabrication_lands(pcb, pcb.parent / 'gerbers', y_flip_mm=spec['board_outline_mm']['height'])
+    assert audit['passed'], audit
+    return dict(measurement(), fabrication_lands=audit)
+
+
 def test_an_aggregate_gain_cannot_hide_a_new_open_on_another_board():
     before={'a':measurement(opens=5,unrouted=5),'b':measurement()}
     after={'a':measurement(),'b':measurement(opens=1,unrouted=1)}
     decision=compare_candidate(before,after,full_suite=True,tests_passed=True)
     assert decision['improvements'] and decision['regressions'] and not decision['eligible_for_baseline']
     assert any(r['case']=='b' and r['metric']=='opens' for r in decision['regressions'])
+
+
+def measurement_with_open_nets(*nets):
+    published = report(opens=len(nets), unrouted=len(nets))
+    published['audit']['independent_4layer']['lvs_opens'] = [dict(net=net, components=2) for net in nets]
+    metrics = report_metrics(published)
+    assert not metrics['evidence_errors']
+    metrics['values'].update(cap_distance_mm=3., wirelength_mm=100.)
+    return metrics
+
+
+@pytest.mark.parametrize('baseline_nets', [('rail',), ('rail', 'clock')])
+def test_new_lvs_open_net_blocks_equal_or_lower_open_count(baseline_nets):
+    before = measurement_with_open_nets(*baseline_nets)
+    after = measurement_with_open_nets('data')
+    after['values']['cap_distance_mm'] = 2.
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline'] and not decision['invalid']
+    assert decision['regressions'] == [dict(case='case', metric='lvs_open_net', net='data', before=False, after=True)]
+
+
+def test_closing_an_open_lvs_net_keeps_the_existing_count_improvement():
+    before = measurement_with_open_nets('rail', 'data')
+    after = measurement_with_open_nets('rail')
+    assert before['lvs_open_nets'] == ['data', 'rail']
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True)
+    assert decision['eligible_for_baseline'] and not decision['regressions']
+    assert dict(case='case', metric='opens', before=2, after=1) in decision['improvements']
+
+
+@pytest.mark.parametrize('rows', [None, 'data', ['data'], [{}], [{'net': True}], [{'net': ' '}],
+                                  [{'net': 'a'}, {'net': 'a'}]])
+def test_report_only_rejects_invalid_independent_lvs_open_identities(rows):
+    published = report(opens=1)
+    published['audit']['independent_4layer']['lvs_opens'] = rows
+    metrics = report_metrics(published)
+    assert 'lvs_open_nets' not in metrics
+    assert metrics['evidence_errors'] and not metrics['hard_pass']
+
+
+def test_lvs_open_identity_missing_or_inconsistent_evidence_blocks_promotion():
+    before, after = measurement_with_open_nets('rail'), measurement()
+    assert after.pop('lvs_open_nets') == []
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline']
+    assert decision['invalid'][0]['reason'].startswith('candidate LVS open net evidence')
+
+    after['lvs_open_nets'] = ['data']
+    decision = compare_candidate({'case': before}, {'case': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline']
+    assert 'match the audited open count' in decision['invalid'][0]['details']
+
+
+def test_legacy_lvs_summaries_can_be_compared_but_cannot_supply_strict_round_evidence():
+    before, after = measurement_with_open_nets('rail'), measurement()
+    for metrics in (before, after):
+        metrics.pop('lvs_open_nets')
+    candidates = {'case': before}, {'case': after}
+    decision = compare_candidate(*candidates, full_suite=True, tests_passed=True)
+    assert decision['eligible_for_baseline']
+    strict = compare_candidate(*candidates, full_suite=True, tests_passed=True, require_lvs_open_nets=True)
+    assert not strict['eligible_for_baseline']
+    assert len(strict['invalid']) == 2
 
 
 def test_shortening_an_incomplete_board_never_earns_promotion():
@@ -301,6 +450,37 @@ def test_fabrication_land_evidence_controls_promotion(tmp_path, monkeypatch):
     assert any('incomplete' in error for error in unavailable['evidence_errors'])
 
 
+def test_saved_terminal_mismatch_blocks_promotion_even_when_lvs_claims_zero_opens(tmp_path, monkeypatch):
+    from cloud_pcb.general_solver import optimization
+
+    path = tmp_path / 'routed.kicad_pcb'
+    path.write_text('''(kicad_pcb (version 20211014) (generator pcbnew)
+      (layers (0 "F.Cu" signal) (31 "B.Cu" signal)) (net 1 "SIG") (net 2 "ALT")
+      (footprint "Terminal" (layer "F.Cu") (at 2 2) (property "Reference" "U1")
+        (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net 2 "ALT")))
+      (segment (start 2 2) (end 3 2) (width 0.2) (layer "F.Cu") (net 2)))''')
+    spec = {'board_outline_mm': {'height': 20},
+            'components': [{'refdes': 'U1', 'pads': [dict(num='1', net='SIG',
+                                                         x_rel_mm=0, y_rel_mm=0, w_mm=1, h_mm=1)]}],
+            'nets': {'SIG': [['U1', '1']]}}
+    monkeypatch.setattr(optimization, 'audit_fabrication_lands', lambda *a, **k: {'status': 'PASS', 'passed': True, 'issues': []})
+    mismatched = report_metrics(report(), path, spec)
+    assert mismatched['values']['opens'] == 0
+    assert mismatched['terminal_nets']['status'] == 'FAIL'
+    assert not mismatched['hard_pass']
+
+    spec['components'][0]['pads'][0]['net'] = 'ALT'
+    spec['nets'] = {'ALT': [['U1', '1']]}
+    before = report_metrics(report(opens=1), path, spec)
+    after = report_metrics(report(), path, spec)
+    assert after['terminal_nets']['status'] == 'PASS' and after['hard_pass']
+    control = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert control['eligible_for_baseline']
+    decision = compare_candidate({'board': before}, {'board': mismatched}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline']
+    assert decision['invalid'][0]['reason'] == 'candidate evidence errors'
+
+
 def differential_measurement(status, interval=None, **kwargs):
     result = measurement(**kwargs)
     pair = dict(pos_net='test+', neg_net='test-', max_skew_mm=.2, status=status)
@@ -415,7 +595,9 @@ def test_failing_tests_prevent_solver_start_and_baseline_promotion(tmp_path,monk
     manifest=json.loads(manifests[0].read_text());assert manifest['status']=='invalidated' and not manifest['decision']['eligible_for_baseline']
 
 
-@pytest.mark.parametrize('variant', ['stable', 'dense-escape-repair', 'local-output-preroute', 'primary-route-budget'])
+@pytest.mark.parametrize('variant', [
+    'stable', 'dense-escape-repair', 'local-output-preroute', 'primary-route-budget', 'primary-and-micro-route-budget',
+])
 def test_route_budget_variant_records_and_forwards_solver_flags(tmp_path, monkeypatch, variant):
     from cloud_pcb.layout_route import freerouting_runtime
 
@@ -456,7 +638,8 @@ def test_route_budget_variant_records_and_forwards_solver_flags(tmp_path, monkey
     dense = variant != 'stable'
     for flag in ('--freerouting-jvm', '--direct-repair', '--placement-recovery', '--dense-escape-repair'):
         assert (flag in solver) == dense
-    assert ('--extended-primary-optimizer-budget' in solver) == (variant == 'primary-route-budget')
+    assert ('--extended-primary-optimizer-budget' in solver) == (variant in ('primary-route-budget', 'primary-and-micro-route-budget'))
+    assert ('--extended-micro-escape-budget' in solver) == (variant == 'primary-and-micro-route-budget')
     assert ('--local-output-preroute' in solver) == (variant == 'local-output-preroute')
     assert case_timeout == 900
 
@@ -477,6 +660,11 @@ def test_route_budget_variant_records_and_forwards_solver_flags(tmp_path, monkey
     ('remove_input', 'candidate integrity check failed'),
     ('change_board', 'candidate integrity check failed'),
     ('change_archive', 'candidate integrity check failed'),
+    ('board_before_checkpoint', 'candidate copper changed'),
+    ('gerber_before_checkpoint', 'candidate copper changed'),
+    ('two_layer_board', 'all four copper Gerbers'),
+    ('audit_other_directory', 'all four copper Gerbers'),
+    ('drill_before_checkpoint', 'solver output bytes or file set changed'),
     (None, None),
 ])
 def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path, monkeypatch, mutation, error):
@@ -498,7 +686,23 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
     monkeypatch.setattr(workflow, 'source_snapshot', lambda _: {source.name: digest(source)})
     monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
         {'board': measurement(opens=1, unrouted=1)}, {}, {'board': {'artifact_directory': 'frozen'}}))
-    monkeypatch.setattr(workflow, 'report_metrics', lambda *_, require_land_report: measurement())
+    def measure_then_mutate(report, pcb, spec, *, require_land_report):
+        if mutation == 'audit_other_directory':
+            other = tmp_path / 'other'
+            other.mkdir()
+            write_candidate_cam(other, 'candidate')
+            pcb = other / pcb.name
+        metrics = measure_candidate_cam(report, pcb, spec, require_land_report=require_land_report)
+        if mutation == 'board_before_checkpoint':
+            pcb.write_bytes(pcb.read_bytes() + b'\n')
+        if mutation == 'gerber_before_checkpoint':
+            inner = pcb.parent / 'gerbers/In1_Cu.gbr'
+            inner.write_text(inner.read_text().replace('D03*', 'D02*'))
+        if mutation == 'drill_before_checkpoint':
+            (pcb.parent / 'gerbers/PTH.drl').write_text('changed drill output')
+        return metrics
+
+    monkeypatch.setattr(workflow, 'report_metrics', measure_then_mutate)
     audited = []
 
     def inspect_browser(directory):
@@ -518,7 +722,7 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
             if mutation == 'after_solver':
                 copied.write_text('{}')
             (log.parent / 'blind_run_report.json').write_text(json.dumps(report()))
-            (log.parent / 'routed.kicad_pcb').write_text('candidate copper')
+            write_candidate_cam(log.parent, 'candidate', two_layers=mutation == 'two_layer_board')
         return 0
 
     monkeypatch.setattr(workflow, 'sourced_process', run_child)
@@ -557,7 +761,14 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
     assert last_run['manifest_sha256'] == digest(path)
     assert manifest['inputs'][f"{last_run['directory']}/inputs/board.json"] == digest(spec)
     assert last_run['promoted'] is (error is None)
-    if error:
+    if mutation in ('board_before_checkpoint', 'gerber_before_checkpoint', 'two_layer_board',
+                    'audit_other_directory', 'drill_before_checkpoint'):
+        assert state == old_state
+        assert manifest['status'] == 'incomplete' and not manifest['decision']['eligible_for_baseline']
+        entry, = manifest['cases']
+        assert entry['status'] == 'failed' and error in entry['error']
+        assert not json.loads((directory / 'result.json').read_text())['measurements']
+    elif error:
         assert state == old_state
         assert manifest['status'] == 'invalidated'
         assert not manifest['decision']['eligible_for_baseline']
@@ -567,8 +778,20 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         assert state['active_baseline']['sha256'] == digest(path)
         assert state['history'][0]['previous'] == old_pointer
         assert workflow.verify_manifest(state['active_baseline']) == manifest
+        evidence = json.loads((directory / 'board/metrics.json').read_text())['fabrication_lands']
+        inventory = manifest['cases'][0]['artifacts']
+        assert evidence['status'] == 'PASS' and len(evidence['sha256']) == 5
+        for name, sha in evidence['sha256'].items():
+            assert inventory[str(Path(name).relative_to(tmp_path))] == sha
         comparison = directory / 'board/reference_pour_comparison.json'
-        assert json.loads(comparison.read_text())['status'] == 'UNKNOWN'
+        measured = json.loads(comparison.read_text())
+        details = json.loads((directory / 'result.json').read_text())['case_details']['board']
+        summary = details['reference_pour_comparison']
+        assert summary['status'] == measured['status'] == 'UNKNOWN'
+        assert summary['issues'] == measured['issues']
+        assert summary['layers']['F.Cu']['candidate_status'] == 'MEASURED'
+        assert summary['layers']['F.Cu']['baseline_status'] == 'UNKNOWN'
+        assert summary['file'] == str(comparison.relative_to(tmp_path))
         assert manifest['cases'][0]['artifacts'][str(comparison.relative_to(tmp_path))] == digest(comparison)
 
 
@@ -594,7 +817,7 @@ def resume_round(tmp_path, monkeypatch):
     monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
         {case: measurement(opens=1, unrouted=1) for case in selected}, {}, details,
     ))
-    monkeypatch.setattr(workflow, 'report_metrics', lambda *_, require_land_report: measurement())
+    monkeypatch.setattr(workflow, 'report_metrics', measure_candidate_cam)
     audits = []
 
     def inspect(out):
@@ -610,7 +833,7 @@ def resume_round(tmp_path, monkeypatch):
         log.write_text('1 passed in 0.01s')
         if argv[2] != 'pytest':
             (log.parent / 'blind_run_report.json').write_text(json.dumps(report()))
-            (log.parent / 'routed.kicad_pcb').write_text('fresh board')
+            write_candidate_cam(log.parent, 'fresh board')
         return 0
 
     monkeypatch.setattr(workflow, 'sourced_process', run_child)
@@ -621,8 +844,9 @@ def resume_round(tmp_path, monkeypatch):
     saved_input.write_bytes(spec.read_bytes())
     complete = donor / 'case1'
     complete.mkdir()
+    write_candidate_cam(complete, 'checked donor board')
     files = {
-        'blind_run_report.json': json.dumps(report()), 'routed.kicad_pcb': 'checked donor board',
+        'blind_run_report.json': json.dumps(report()),
         'solver.log': 'donor solver log', 'assembly.html': '<html></html>',
         'assembly_browser_report.json': '{"passed": true}', 'metrics.json': '{}',
         'reference_pour_comparison.json': '{}', 'nested/router.log': 'nested provenance',
@@ -659,6 +883,18 @@ def resume_round(tmp_path, monkeypatch):
                            source=source, args=args, commands=commands, audits=audits)
 
 
+def test_round_blocks_loss_of_saved_copper_on_a_reused_board(tmp_path, resume_round):
+    baseline = tmp_path / 'baseline'
+    baseline.mkdir()
+    (baseline / 'routed.kicad_pcb').write_text(reference_board(width=3))
+    assert workflow.run_round(resume_round.args) == 0
+    pointer = json.loads((resume_round.donor.parent.parent / 'last_run.json').read_text())
+    manifest = json.loads((tmp_path / pointer['directory'] / 'manifest.json').read_text())
+    losses = [row for row in manifest['decision']['regressions'] if row['metric'] == 'reference_copper_area_mm2']
+    assert [(row['case'], row['layer'], row['change_mm2']) for row in losses] == [('case1', 'F.Cu', -1.), ('case3', 'F.Cu', -1.)]
+    assert not pointer['promoted']
+
+
 @pytest.mark.parametrize('status', ['running', 'incomplete'])
 def test_resume_copies_complete_cases_and_reaudits_all(tmp_path, resume_round, status):
     attempt = resume_round
@@ -674,8 +910,8 @@ def test_resume_copies_complete_cases_and_reaudits_all(tmp_path, resume_round, s
     assert attempt.audits == ['case1', 'case3']
     assert (new / 'case1/solver.log').read_text() == 'donor solver log'
     assert (new / 'case1/nested/router.log').read_text() == 'nested provenance'
-    assert (new / 'case1/routed.kicad_pcb').read_text() == 'checked donor board'
-    assert (new / 'case3/routed.kicad_pcb').read_text() == 'fresh board'
+    assert (new / 'case1/routed.kicad_pcb').read_bytes() == (attempt.complete / 'routed.kicad_pcb').read_bytes()
+    assert '(generator "fresh board")' in (new / 'case3/routed.kicad_pcb').read_text()
     assert (new / 'case1/routed.kicad_pcb').stat().st_ino != (attempt.complete / 'routed.kicad_pcb').stat().st_ino
     result = json.loads((new / 'result.json').read_text())
     manifest = workflow.verify_manifest(json.loads(workflow.STATE.read_text())['active_baseline'])
@@ -705,6 +941,253 @@ def test_resume_rechecks_artifact_bytes_after_pytest(tmp_path, monkeypatch, resu
     assert not pointer['promoted'] and result['status'] == 'incomplete'
     assert 'resume donor case artifact hash changed' in result['failures'][0]['error']
     assert attempt.audits == ['case3']
+
+
+def interrupt_before_review(attempt, monkeypatch, phase):
+    write_json = workflow.atomic_json
+    inspect = workflow.inspect_browser
+    previous_runs = set(attempt.donor.parent.iterdir())
+
+    def interrupt(path, record):
+        if (path.name == 'manifest.json' and record.get('cases')
+                and record['cases'][-1]['status'] == workflow.PENDING_REVIEW):
+            if phase == 'torn':
+                path.with_suffix('.json.tmp').write_text('{"cases": [')
+            elif phase != 'unwritten':
+                write_json(path, record)
+                if phase == 'mid_review':
+                    return
+            raise KeyboardInterrupt
+        write_json(path, record)
+
+    def inspect_and_interrupt(case):
+        if phase == 'mid_review' and case.name == 'case3':
+            (case / 'assembly_top.png').write_bytes(b'partial')
+            (case / 'metrics.json.tmp').write_bytes(b'partial')
+            raise KeyboardInterrupt
+        return inspect(case)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(workflow, 'atomic_json', interrupt)
+        patch.setattr(workflow, 'inspect_browser', inspect_and_interrupt)
+        with pytest.raises(KeyboardInterrupt):
+            workflow.run_round(attempt.args)
+    donor, = set(attempt.donor.parent.iterdir()) - previous_runs
+    attempt.args.resume_from = donor
+    attempt.commands.clear()
+    attempt.audits.clear()
+    return donor
+
+
+@pytest.mark.parametrize('phase', ['before_review', 'mid_review', 'unwritten', 'torn'])
+def test_resume_recovers_only_atomically_checkpointed_solver_output(resume_round, monkeypatch, phase):
+    attempt = resume_round
+    donor = interrupt_before_review(attempt, monkeypatch, phase)
+    manifest = json.loads((donor / 'manifest.json').read_text())
+    certified = phase in ('before_review', 'mid_review')
+    assert [row['id'] for row in manifest['cases']] == (['case1', 'case3'] if certified else ['case1'])
+    if certified:
+        row = manifest['cases'][-1]
+        assert row['status'] == workflow.PENDING_REVIEW and row['solver_returncode'] == 0
+        assert not any(Path(name).name == 'metrics.json' for name in row['artifacts'])
+    old_contents = {path: digest(path) for path in donor.rglob('*') if path.is_file()}
+    assert workflow.run_round(attempt.args) == 0
+    assert [cmd for cmd, _ in attempt.commands] == (['pytest'] if certified else ['pytest', 'cloud_pcb.general_solver.run_blind'])
+    assert attempt.audits == ['case1', 'case3']
+    final = workflow.verify_manifest(json.loads(workflow.STATE.read_text())['active_baseline'])
+    case = final['cases'][-1]
+    assert case['status'] == 'complete' and ('reused_from' in case) is certified
+    assert {path: digest(path) for path in donor.rglob('*') if path.is_file()} == old_contents
+    new = workflow.ROOT / case['outdir']
+    assert json.loads((new / 'metrics.json').read_text())['fabrication_lands']['passed']
+    assert not (new / 'assembly_top.png').exists() and not (new / 'metrics.json.tmp').exists()
+
+
+def test_torn_first_case_checkpoint_reruns_all_workers(resume_round, monkeypatch):
+    attempt = resume_round
+    attempt.args.resume_from = None
+    donor = interrupt_before_review(attempt, monkeypatch, 'torn')
+    data = json.loads((donor / 'manifest.json').read_text())
+    assert data['tests']['passed'] and not data['cases']
+    assert (donor / 'case1/blind_run_report.json').is_file()
+    assert workflow.run_round(attempt.args) == 0
+    assert [case for cmd, case in attempt.commands if cmd != 'pytest'] == ['case1', 'case3']
+
+
+def test_second_interruption_retains_original_solver_exit_provenance(resume_round, monkeypatch):
+    attempt = resume_round
+    first = interrupt_before_review(attempt, monkeypatch, 'before_review')
+    second = interrupt_before_review(attempt, monkeypatch, 'mid_review')
+    data = json.loads((second / 'manifest.json').read_text())
+    assert data['resumed_from']['manifest_sha256'] == digest(first / 'manifest.json')
+    row = data['cases'][-1]
+    assert row['reused_from'] == str((first / 'case3').relative_to(workflow.ROOT))
+    assert row['solver_returncode'] == 0 and row['status'] == workflow.PENDING_REVIEW
+    assert workflow.run_round(attempt.args) == 0
+    assert [cmd for cmd, _ in attempt.commands] == ['pytest']
+    assert attempt.audits == ['case1', 'case3']
+
+
+@pytest.mark.parametrize(('change', 'reason'), [
+    ('mutate', 'artifact hash changed'), ('remove', 'artifact file set changed'),
+    ('extra_nested', 'artifact file set changed'), ('link', 'linked artifact'),
+    ('returncode', 'successful solver exit'),
+])
+def test_pending_receipt_rejects_unverified_output(resume_round, monkeypatch, change, reason):
+    attempt = resume_round
+    donor = interrupt_before_review(attempt, monkeypatch, 'before_review')
+    drills = donor / 'case3/gerbers/PTH.drl'
+    if change == 'mutate':
+        drills.write_text('changed')
+    elif change == 'remove':
+        drills.unlink()
+    elif change == 'extra_nested':
+        (drills.parent / 'metrics.json').write_text('unexpected raw file')
+    elif change == 'link':
+        drills.with_name('extra-link').symlink_to(drills)
+    else:
+        path = donor / 'manifest.json'
+        data = json.loads(path.read_text())
+        data['cases'][-1]['solver_returncode'] = False
+        path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match=reason):
+        workflow.run_round(attempt.args)
+    assert not attempt.commands and not attempt.audits
+
+
+def test_pending_raw_change_between_preflight_and_copy_blocks_resume(resume_round, monkeypatch):
+    attempt = resume_round
+    donor = interrupt_before_review(attempt, monkeypatch, 'before_review')
+    run_child = workflow.sourced_process
+
+    def change_after_preflight(argv, log, timeout):
+        rc = run_child(argv, log, timeout)
+        if argv[2] == 'pytest':
+            (donor / 'case3/assembly.html').write_text('changed after validation')
+        return rc
+
+    monkeypatch.setattr(workflow, 'sourced_process', change_after_preflight)
+    assert workflow.run_round(attempt.args) == 1
+    assert attempt.audits == ['case1']
+    pointer = json.loads((donor.parent.parent / 'last_run.json').read_text())
+    assert not pointer['promoted']
+    failed = json.loads((workflow.ROOT / pointer['directory'] / 'manifest.json').read_text())['cases'][-1]
+    assert failed['status'] == 'failed' and 'artifact hash changed' in failed['error']
+
+
+@pytest.mark.parametrize(('drift', 'error'), [
+    (None, None),
+    ('during_review', 'raw solver checkpoint differs'),
+    ('after_review', 'artifact hash changed'),
+    ('missing_report', 'artifact file set changed'),
+    ('receipt', 'raw solver checkpoint differs'),
+    ('returncode', 'successful solver exit'),
+])
+def test_resume_recovers_verified_solver_after_review_exception(resume_round, monkeypatch, drift, error):
+    attempt = resume_round
+    inspect = workflow.inspect_browser
+    original = {}
+
+    def fail_review(out):
+        if out.name != 'case3':
+            return inspect(out)
+        drill = out / 'gerbers/PTH.drl'
+        original['drill'] = digest(drill)
+        if drift == 'during_review':
+            drill.write_text('changed during review')
+        (out / 'assembly_top.png').write_bytes(b'partial review image')
+        raise OSError('browser review was interrupted')
+
+    with monkeypatch.context() as patch:
+        patch.setattr(workflow, 'inspect_browser', fail_review)
+        assert workflow.run_round(attempt.args) == 1
+    pointer = json.loads((attempt.donor.parent.parent / 'last_run.json').read_text())
+    donor = workflow.ROOT / pointer['directory']
+    data = json.loads((donor / 'manifest.json').read_text())
+    failed = data['cases'][-1]
+    assert data['status'] == 'incomplete' and not pointer['promoted']
+    assert failed['status'] == 'failed' and failed['solver_returncode'] == 0
+    drill = donor / 'case3/gerbers/PTH.drl'
+    drill_key = str(drill.relative_to(workflow.ROOT))
+    failure_report = donor / 'case3/execution_failure.json'
+    assert json.loads(failure_report.read_text())['error'] == 'browser review was interrupted'
+    assert failed['artifacts'][str(failure_report.relative_to(workflow.ROOT))] == digest(failure_report)
+    assert failed['solver_artifacts'][drill_key] == original['drill']
+    assert failed['artifacts'][drill_key] == digest(drill)
+    assert not any(Path(name).name in ('execution_failure.json', 'assembly_top.png')
+                   for name in failed['solver_artifacts'])
+
+    if drift == 'after_review':
+        drill.write_text('changed after review')
+    elif drift == 'missing_report':
+        failure_report.unlink()
+    elif drift in ('receipt', 'returncode'):
+        if drift == 'receipt':
+            failed['solver_artifacts'].pop(drill_key)
+        else:
+            failed['solver_returncode'] = 1
+        (donor / 'manifest.json').write_text(json.dumps(data))
+
+    attempt.args.resume_from = donor
+    attempt.commands.clear()
+    attempt.audits.clear()
+    if error:
+        with pytest.raises(ValueError, match=error):
+            workflow.run_round(attempt.args)
+        assert not attempt.commands and not attempt.audits
+        return
+
+    original_files = {path: digest(path) for path in donor.rglob('*') if path.is_file()}
+    assert workflow.run_round(attempt.args) == 0
+    assert [cmd for cmd, _ in attempt.commands] == ['pytest']
+    assert attempt.audits == ['case1', 'case3']
+    final = workflow.verify_manifest(json.loads(workflow.STATE.read_text())['active_baseline'])
+    entry = final['cases'][-1]
+    assert entry['status'] == 'complete' and entry['solver_returncode'] == 0
+    assert entry['reused_from'] == failed['outdir']
+    completed = workflow.ROOT / entry['outdir']
+    assert digest(completed / 'gerbers/PTH.drl') == original['drill']
+    assert json.loads((completed / 'metrics.json').read_text())['fabrication_lands']['passed']
+    assert json.loads((completed / 'assembly_browser_report.json').read_text())['new']
+    assert not (completed / 'execution_failure.json').exists()
+    assert not (completed / 'assembly_top.png').exists()
+    assert {path: digest(path) for path in original_files} == original_files
+
+
+@pytest.mark.parametrize('failure', ['exit', 'timeout', 'missing_output', 'runtime', 'checkpoint_write'])
+def test_fresh_solver_failure_never_creates_pending_receipt(resume_round, monkeypatch, failure):
+    attempt = resume_round
+    run_child = workflow.sourced_process
+    write_json = workflow.atomic_json
+    checkpoints = []
+
+    def fail_solver(argv, log, timeout):
+        rc = run_child(argv, log, timeout)
+        if argv[2] != 'pytest':
+            if failure == 'missing_output':
+                (log.parent / 'gerbers/NPTH.drl').unlink()
+            elif failure == 'runtime':
+                monkeypatch.setattr(workflow, 'round_runtime', lambda: {'python': 'changed after launch'})
+            else:
+                return 124 if failure == 'timeout' else 1
+        return rc
+
+    def record(path, value):
+        if path.name == 'manifest.json':
+            statuses = [row['status'] for row in value['cases'] if row['id'] == 'case3']
+            if failure == 'checkpoint_write' and workflow.PENDING_REVIEW in statuses:
+                raise OSError('cannot save solver checkpoint')
+            checkpoints.extend(statuses)
+        write_json(path, value)
+
+    monkeypatch.setattr(workflow, 'sourced_process', fail_solver)
+    monkeypatch.setattr(workflow, 'atomic_json', record)
+    assert workflow.run_round(attempt.args) == 1
+    assert 'failed' in checkpoints and workflow.PENDING_REVIEW not in checkpoints
+    assert attempt.audits == ['case1']
+    pointer = json.loads((attempt.donor.parent.parent / 'last_run.json').read_text())
+    manifest = json.loads((workflow.ROOT / pointer['directory'] / 'manifest.json').read_text())
+    assert 'solver_artifacts' not in manifest['cases'][-1]
 
 
 def test_browser_recheck_requires_fresh_evidence(tmp_path, monkeypatch):

@@ -141,9 +141,10 @@ def _extract_metrics(
     pcb_path: Path,
     name: str,
     spec: dict[str, Any] | None = None,
-    *, independent_audit: bool = True,
+    *, independent_audit: bool = True, board: Board | None = None,
 ) -> dict[str, Any]:
-    board = Board.from_file(str(pcb_path))
+    if board is None:
+        board = Board.from_file(str(pcb_path))
     ox, oy, bw, bh = _board_bounds(board)
     net_names = {int(n.number): str(n.name) for n in board.nets}
 

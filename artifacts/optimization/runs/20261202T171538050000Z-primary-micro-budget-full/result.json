@@ -1,0 +1,2892 @@
+{
+  "status": "complete",
+  "hypothesis": "Verify the 145 second micro-escape deadline and prior primary budget across all seven exposed boards. The completed Case 5 screen restored the baseline quantified outputs, and the matrix identified sensitivity to restricted CPU availability. Retain all independent gates and promotion rules.",
+  "baseline": {
+    "format": "optimization_round",
+    "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+    "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
+  },
+  "measurements": {
+    "case1": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 46,
+        "cap_distance_mm": 3.345,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 953.306
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 515,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1/gerbers",
+        "y_flip_mm": 45.0,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1/routed.kicad_pcb": "ef7a055bf353051d857106476c692711b8172f696393fed62f04ab06b461920a",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1/gerbers/F_Cu.gbr": "9eeb8511607504bdfc4cc7dbe93978da369f80b3e37a4e015a945074eed82074",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1/gerbers/In1_Cu.gbr": "2df2cb2581771c8e47f6b7a1ef2e002a5ed76d8492f1dee6ee19c2d741d2c4c7",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1/gerbers/In2_Cu.gbr": "3ed27adc767ae56ce807ab10d88221ab790ab67332b73d24a21a0e0bdc47e1d0",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1/gerbers/B_Cu.gbr": "d753d0e6b326049ecee426384d85f128e2ffd9a24c77ead3bb37e67bca50ab5e"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 122,
+            "matched_count": 122,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 122,
+            "matched_count": 122,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 122,
+            "matched_count": 122,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 122,
+            "matched_count": 122,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "CAN_H",
+            "neg_net": "CAN_L",
+            "paths": {
+              "CAN_H": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "CAN_L": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          }
+        ]
+      }
+    },
+    "case2": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 1,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 59,
+        "cap_distance_mm": 7.706,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1248.608
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes",
+        "rf_all_four_layers_clear"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 628,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2/gerbers",
+        "y_flip_mm": 53.525,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2/routed.kicad_pcb": "d901d4476989889434f76379ca6a203289943296aeb20f36caeee4415854b7aa",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2/gerbers/F_Cu.gbr": "2968dc973ade759c91e0dc1824e906c974b457c85b743e8483d9c819ed71e9f1",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2/gerbers/In1_Cu.gbr": "df8de740abb33da3923a6e7ffa0f853da0f5ac3bd761a9ffc35cfb8bc76837c9",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2/gerbers/In2_Cu.gbr": "9bf69136ed3a1bd8d2d5789b581d65b52a66eb24c0f46372822c1dd451501fe2",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2/gerbers/B_Cu.gbr": "eb6946d2a11701696208c5036d11545bbd63e06258168f6bb2a01f86985e8ce9"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 170,
+            "matched_count": 170,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 170,
+            "matched_count": 170,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 170,
+            "matched_count": 170,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 170,
+            "matched_count": 170,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/usb+",
+            "neg_net": "/usb-",
+            "paths": {
+              "/usb+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/usb-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          },
+          {
+            "pos_net": "/usb_mcu+",
+            "neg_net": "/usb_mcu-",
+            "paths": {
+              "/usb_mcu+": {
+                "length_mm": 31.014213368655618,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R12-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      28.124,
+                      36.869
+                    ]
+                  },
+                  {
+                    "pad": "U3-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.31,
+                      21.135
+                    ]
+                  }
+                ]
+              },
+              "/usb_mcu-": {
+                "length_mm": 25.05273595293309,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R13-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      31.866,
+                      36.597
+                    ]
+                  },
+                  {
+                    "pad": "U3-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.31,
+                      22.405
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          }
+        ]
+      }
+    },
+    "case3": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 74,
+        "cap_distance_mm": 3.949,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1131.289
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 944,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers",
+        "y_flip_mm": 50.0,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb": "a4d04b564ab55f277b8236c713a21708adb4cf69b66e7650e5331e419a32f435",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/F_Cu.gbr": "6f98ad76cb48071a8e690d61d294e3c0eda5420ec8dec8ff224f2a788e6b481d",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/In1_Cu.gbr": "6e8bb90e346876eeedc9b8697b6673986e3ea1eb23fc163ce5ff3f1dd20e161f",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/In2_Cu.gbr": "03ad4c4f05e43260bd7d2836edfc531eb8b2051032e62f2b32252133595ee4e2",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/B_Cu.gbr": "c3d504ac8c81969085dd51b2cf3459faa584b0e21079643d23a73844618350c4"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 182,
+            "matched_count": 182,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 182,
+            "matched_count": 182,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 182,
+            "matched_count": 182,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 182,
+            "matched_count": 182,
+            "findings": []
+          }
+        },
+        "issues": []
+      }
+    },
+    "case4": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 108,
+        "cap_distance_mm": 13.875,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 3226.585
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 1419,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers",
+        "y_flip_mm": 90.62,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/routed.kicad_pcb": "289666dd3b3a1af9caa897fc1ee8e234cf8d66e5964fdae3079eccab559635da",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers/F_Cu.gbr": "60a427eab94ea10c190aee6a41b6aeb6eec11ce890e0c26d5e38ec5a013306ad",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers/In1_Cu.gbr": "84b653da6888d965277847bcf4cfc0459d32612d10fe719e560e244cf5afd59a",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers/In2_Cu.gbr": "20407abc7073d649f708b46e60c398df3b873a3fdebf533f353abcc677080721",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/gerbers/B_Cu.gbr": "ee79355bd25835be443b6c5d89ec6319432d725656602609d6a3c5e3fc698e58"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 424,
+            "matched_count": 424,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": true,
+        "pairs": [
+          {
+            "pos_net": "/USB_D+",
+            "neg_net": "/USB_D-",
+            "paths": {
+              "/USB_D+": {
+                "length_mm": 5.709427991297964,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "U1-14",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      17.47
+                    ]
+                  },
+                  {
+                    "pad": "R3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.625,
+                      15.878
+                    ]
+                  }
+                ]
+              },
+              "/USB_D-": {
+                "length_mm": 5.692532722495603,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "R4-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      42.174,
+                      13.488
+                    ]
+                  },
+                  {
+                    "pad": "U1-13",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      16.2
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "PASS",
+            "skew_mm": 0.016895268802361585,
+            "skew_interval_mm": [
+              0.01589526880235681,
+              0.01789526880236636
+            ]
+          }
+        ]
+      }
+    },
+    "case5": {
+      "values": {
+        "unrouted": 1,
+        "opens": 1,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.2,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 52,
+        "cap_distance_mm": 6.884,
+        "ground_fill_deficit": 0.06140000000000001,
+        "wirelength_mm": 986.125
+      },
+      "failed_gates": [
+        "copper_edge_ge_050",
+        "independent_lvs_opens_zero",
+        "mechanical_zero_with_verified_envelopes",
+        "unrouted_zero"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.1,
+        "measured_tracks": 783,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/gerbers",
+        "y_flip_mm": 19.0,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/routed.kicad_pcb": "2d93ddac9e0dad1da52e914afba831d5efc0dff7be202d8d9a2da92e3f5dcbfe",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/gerbers/F_Cu.gbr": "eafbfaf209b7ac763d84002c63c305d8f320d6a10e489c96a52a5a5cb6bcce23",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/gerbers/In1_Cu.gbr": "048675d4b830f29725c41646d6f3b13c66f520c3e24a293efcc2a5cf6cac3221",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/gerbers/In2_Cu.gbr": "ca8c69df62c0dfd37f2067d8b787d98221d7cd67665297320c2cfb9c3252b963",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/gerbers/B_Cu.gbr": "2d6f0c68171e2a605a0c925ab955587748ba0be7cee1630dfdeedeafe5d07930"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 137,
+            "matched_count": 137,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 137,
+            "matched_count": 137,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 137,
+            "matched_count": 137,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 137,
+            "matched_count": 137,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/M0_P",
+            "neg_net": "/M0_N",
+            "paths": {
+              "/M0_P": {
+                "length_mm": 13.090856063092717,
+                "pad_alignment_bound_mm": 0.000999999999995893,
+                "terminals": [
+                  {
+                    "pad": "U3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.767,
+                      6.75
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-1",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      3.785
+                    ]
+                  }
+                ]
+              },
+              "/M0_N": {
+                "length_mm": 9.958577413171634,
+                "pad_alignment_bound_mm": 0.0009999999999941167,
+                "terminals": [
+                  {
+                    "pad": "U3-3",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.767,
+                      7.15
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-2",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      5.055
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 3.1322786499210835,
+            "skew_interval_mm": [
+              3.1302786499210935,
+              3.1342786499210735
+            ]
+          },
+          {
+            "pos_net": "/M1_P",
+            "neg_net": "/M1_N",
+            "paths": {
+              "/M1_P": {
+                "length_mm": 12.309275927716824,
+                "pad_alignment_bound_mm": 0.0009999999999994458,
+                "terminals": [
+                  {
+                    "pad": "U3-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      7.95
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-3",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      6.325
+                    ]
+                  }
+                ]
+              },
+              "/M1_N": {
+                "length_mm": 8.181332955276671,
+                "pad_alignment_bound_mm": 0.0009999999999976694,
+                "terminals": [
+                  {
+                    "pad": "U3-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      8.35
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-4",
+                    "route_vertex": [
+                      "F.Cu",
+                      15.232,
+                      7.595
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 4.127942972440152,
+            "skew_interval_mm": [
+              4.125942972440155,
+              4.1299429724401495
+            ]
+          },
+          {
+            "pos_net": "/M2_P",
+            "neg_net": "/M2_N",
+            "paths": {
+              "/M2_P": {
+                "length_mm": 12.781562231534625,
+                "pad_alignment_bound_mm": 0.0009999999999994458,
+                "terminals": [
+                  {
+                    "pad": "U3-7",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      8.75
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-7",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      11.405
+                    ]
+                  }
+                ]
+              },
+              "/M2_N": {
+                "length_mm": 10.549902807365159,
+                "pad_alignment_bound_mm": 0.0009999999999976694,
+                "terminals": [
+                  {
+                    "pad": "U3-8",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      9.15
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-8",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      12.675
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.2316594241694663,
+            "skew_interval_mm": [
+              2.229659424169469,
+              2.2336594241694634
+            ]
+          },
+          {
+            "pos_net": "/M3_P",
+            "neg_net": "/M3_N",
+            "paths": {
+              "/M3_P": {
+                "length_mm": 13.284583181680514,
+                "pad_alignment_bound_mm": 0.0009999999999994458,
+                "terminals": [
+                  {
+                    "pad": "U3-10",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      9.95
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-9",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      13.945
+                    ]
+                  }
+                ]
+              },
+              "/M3_N": {
+                "length_mm": 11.529644148224612,
+                "pad_alignment_bound_mm": 0.0009999999999976694,
+                "terminals": [
+                  {
+                    "pad": "U3-11",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      10.35
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-10",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      15.215
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.7549390334559014,
+            "skew_interval_mm": [
+              1.7529390334559043,
+              1.7569390334558985
+            ]
+          },
+          {
+            "pos_net": "/U2D_P",
+            "neg_net": "/U2D_N",
+            "paths": {
+              "/U2D_P": {
+                "length_mm": 11.770606593008516,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R2-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      38.755,
+                      8.609
+                    ]
+                  },
+                  {
+                    "pad": "USB1-3",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      8.5
+                    ]
+                  }
+                ]
+              },
+              "/U2D_N": {
+                "length_mm": 10.63530266889194,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      39.325,
+                      10.509
+                    ]
+                  },
+                  {
+                    "pad": "USB1-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      10.5
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.1353039241165757,
+            "skew_interval_mm": [
+              1.1353039241165614,
+              1.1353039241165899
+            ]
+          },
+          {
+            "pos_net": "/U2_P",
+            "neg_net": "/U2_N",
+            "paths": {
+              "/U2_P": {
+                "length_mm": 15.835962019779629,
+                "pad_alignment_bound_mm": 0.0005000000000006111,
+                "terminals": [
+                  {
+                    "pad": "R2-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      37.739,
+                      8.609
+                    ]
+                  },
+                  {
+                    "pad": "U3-23",
+                    "route_vertex": [
+                      "F.Cu",
+                      27.55,
+                      11.534
+                    ]
+                  }
+                ]
+              },
+              "/U2_N": {
+                "length_mm": 16.85573711833271,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "R3-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      39.325,
+                      11.525
+                    ]
+                  },
+                  {
+                    "pad": "U3-22",
+                    "route_vertex": [
+                      "F.Cu",
+                      27.15,
+                      11.534
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.0197750985530796,
+            "skew_interval_mm": [
+              1.0187750985530766,
+              1.0207750985530826
+            ]
+          },
+          {
+            "pos_net": "/U3SRX_P",
+            "neg_net": "/U3SRX_N",
+            "paths": {
+              "/U3SRX_P": {
+                "length_mm": 31.70212000054644,
+                "pad_alignment_bound_mm": 0.0005000000000077165,
+                "terminals": [
+                  {
+                    "pad": "U3-14",
+                    "route_vertex": [
+                      "F.Cu",
+                      23.95,
+                      11.533
+                    ]
+                  },
+                  {
+                    "pad": "USB1-9",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      13.5
+                    ]
+                  }
+                ]
+              },
+              "/U3SRX_N": {
+                "length_mm": 34.31945223284634,
+                "pad_alignment_bound_mm": 0.0005000000000077165,
+                "terminals": [
+                  {
+                    "pad": "U3-15",
+                    "route_vertex": [
+                      "F.Cu",
+                      24.35,
+                      11.533
+                    ]
+                  },
+                  {
+                    "pad": "USB1-8",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      11.5
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.6173322322998978,
+            "skew_interval_mm": [
+              2.6163322322998823,
+              2.618332232299913
+            ]
+          },
+          {
+            "pos_net": "/U3STX_P",
+            "neg_net": "/U3STX_N",
+            "paths": {
+              "/U3STX_P": {
+                "length_mm": 10.509066113599063,
+                "pad_alignment_bound_mm": 1.4210854715202004e-14,
+                "terminals": [
+                  {
+                    "pad": "C1-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      42.157,
+                      11.859
+                    ]
+                  },
+                  {
+                    "pad": "USB1-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      7.5
+                    ]
+                  }
+                ]
+              },
+              "/U3STX_N": {
+                "length_mm": 6.367075631857546,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "C2-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.564,
+                      7.706
+                    ]
+                  },
+                  {
+                    "pad": "USB1-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      5.5
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 4.141990481741518,
+            "skew_interval_mm": [
+              4.141990481741496,
+              4.141990481741539
+            ]
+          },
+          {
+            "pos_net": "/U3TX_P",
+            "neg_net": "/U3TX_N",
+            "paths": {
+              "/U3TX_P": {
+                "length_mm": 22.703988755852965,
+                "pad_alignment_bound_mm": 0.0005000000000006111,
+                "terminals": [
+                  {
+                    "pad": "U3-18",
+                    "route_vertex": [
+                      "F.Cu",
+                      25.55,
+                      11.534
+                    ]
+                  },
+                  {
+                    "pad": "C1-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.141,
+                      11.859
+                    ]
+                  }
+                ]
+              },
+              "/U3TX_N": {
+                "length_mm": 25.689927561629585,
+                "pad_alignment_bound_mm": 0.0005000000000077165,
+                "terminals": [
+                  {
+                    "pad": "C2-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      40.548,
+                      7.706
+                    ]
+                  },
+                  {
+                    "pad": "U3-19",
+                    "route_vertex": [
+                      "F.Cu",
+                      25.95,
+                      11.534
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.9859388057766196,
+            "skew_interval_mm": [
+              2.9849388057766113,
+              2.986938805776628
+            ]
+          }
+        ]
+      }
+    },
+    "case10": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 84,
+        "cap_distance_mm": 12.392,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1618.302
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 899,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers",
+        "y_flip_mm": 25.39999999999999,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/routed.kicad_pcb": "e00e89181e3b595440572592762fee998d9766ddc8c5ef871487a9ccf9470a82",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers/F_Cu.gbr": "5704164799b9e139cab33b317e2cc9b4994e84c360c2938a3f38e9da1bb1bf70",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers/In1_Cu.gbr": "f6ea90adf209842fa82445759d70cfa9f58124a3ff8614d11ce2bbace0980afe",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers/In2_Cu.gbr": "8d70e12906f7b2e08baff2da71728f33eda09316b44f61613d518a1d4cebc8e0",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/gerbers/B_Cu.gbr": "ed23eb3c54332a0391a6416fa933a922c3fd7705f90c38bb492a8c8f21bcd0fd"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 175,
+            "matched_count": 175,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 175,
+            "matched_count": 175,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 175,
+            "matched_count": 175,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 175,
+            "matched_count": 175,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/D+",
+            "neg_net": "/D-",
+            "paths": {
+              "/D+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/D-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      }
+    },
+    "case11": {
+      "values": {
+        "unrouted": 0,
+        "opens": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "via_in_pad": 0,
+        "gerber_failures": 0,
+        "annular_failures": 0,
+        "silk_overlap_mm2": 0.0,
+        "edge_deficit_mm": 0.0,
+        "rf_failures": 0,
+        "mechanical_collisions": 0,
+        "unverified_envelopes": 69,
+        "cap_distance_mm": 14.28,
+        "ground_fill_deficit": 0.0,
+        "wirelength_mm": 1651.384
+      },
+      "failed_gates": [
+        "mechanical_zero_with_verified_envelopes"
+      ],
+      "hard_pass": false,
+      "evidence_errors": [],
+      "track_widths": {
+        "status": "PASS",
+        "passed": true,
+        "required_min_width_mm": 0.1,
+        "observed_min_width_mm": 0.125,
+        "measured_tracks": 827,
+        "violations": [],
+        "issues": []
+      },
+      "fabrication_lands": {
+        "status": "PASS",
+        "passed": true,
+        "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11/routed.kicad_pcb",
+        "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11/gerbers",
+        "y_flip_mm": 72.0,
+        "sha256": {
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11/routed.kicad_pcb": "5bff368bb3ec3f596f53077d75ed9b585818fb52838fdf91ced698b62a45a907",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11/gerbers/F_Cu.gbr": "5b01ee26b63af5ce8a76cea9ba2af6dc4bb0702bdaf2d2496a47c490a4efb3e9",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11/gerbers/In1_Cu.gbr": "40f92c78b3d00f0be459e2f665804313feed3aa8a6043ef27bdbb90a6b2b3228",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11/gerbers/In2_Cu.gbr": "39b48cc35b1affca8d74ba7ff6e62fb36246910fbcd6ac4f0586bb65f2b167af",
+          "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11/gerbers/B_Cu.gbr": "7300b27dfde918ce65a74933bc814733872c7f81b5a33cfbc9b509e07fe8a11d"
+        },
+        "layers": {
+          "F.Cu": {
+            "expected_count": 185,
+            "matched_count": 185,
+            "findings": []
+          },
+          "In1.Cu": {
+            "expected_count": 185,
+            "matched_count": 185,
+            "findings": []
+          },
+          "In2.Cu": {
+            "expected_count": 185,
+            "matched_count": 185,
+            "findings": []
+          },
+          "B.Cu": {
+            "expected_count": 185,
+            "matched_count": 185,
+            "findings": []
+          }
+        },
+        "issues": []
+      },
+      "differential_paths": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/Ethernet/PHY_RD+",
+            "neg_net": "/Ethernet/PHY_RD-",
+            "paths": {
+              "/Ethernet/PHY_RD+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/Ethernet/PHY_RD-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          },
+          {
+            "pos_net": "/Ethernet/PHY_TD+",
+            "neg_net": "/Ethernet/PHY_TD-",
+            "paths": {
+              "/Ethernet/PHY_TD+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/Ethernet/PHY_TD-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      }
+    }
+  },
+  "case_details": {
+    "case1": {
+      "ground_fill_ratio": 0.8649,
+      "artifact_directory": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1",
+      "electrical_derivations": [],
+      "input_conflicts": [],
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "file": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case1/reference_pour_comparison.json"
+      }
+    },
+    "case2": {
+      "ground_fill_ratio": 0.9154,
+      "artifact_directory": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2",
+      "electrical_derivations": [],
+      "input_conflicts": [],
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "file": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case2/reference_pour_comparison.json"
+      }
+    },
+    "case3": {
+      "ground_fill_ratio": 0.8985,
+      "artifact_directory": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3",
+      "electrical_derivations": [],
+      "input_conflicts": [],
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "file": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/reference_pour_comparison.json"
+      }
+    },
+    "case4": {
+      "ground_fill_ratio": 0.9404,
+      "artifact_directory": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4",
+      "electrical_derivations": [],
+      "input_conflicts": [],
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "file": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case4/reference_pour_comparison.json"
+      }
+    },
+    "case5": {
+      "ground_fill_ratio": 0.7886,
+      "artifact_directory": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5",
+      "electrical_derivations": [],
+      "input_conflicts": [
+        {
+          "kind": "fixed_interface_edge",
+          "refdes": "USB1",
+          "pin": "0",
+          "actual_mm": 0.3,
+          "required_mm": 0.5,
+          "outside_board": false,
+          "action": "revise mechanical input through explicit engineering review; never silently move interface or waive gate"
+        },
+        {
+          "kind": "fixed_interface_edge",
+          "refdes": "USB1",
+          "pin": "0",
+          "actual_mm": 0.3,
+          "required_mm": 0.5,
+          "outside_board": false,
+          "action": "revise mechanical input through explicit engineering review; never silently move interface or waive gate"
+        }
+      ],
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "file": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case5/reference_pour_comparison.json"
+      }
+    },
+    "case10": {
+      "ground_fill_ratio": 0.8762,
+      "artifact_directory": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10",
+      "electrical_derivations": [],
+      "input_conflicts": [],
+      "reference_pour_comparison": {
+        "status": "MEASURED",
+        "file": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case10/reference_pour_comparison.json"
+      }
+    },
+    "case11": {
+      "ground_fill_ratio": 0.904,
+      "artifact_directory": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11",
+      "electrical_derivations": [],
+      "input_conflicts": [],
+      "reference_pour_comparison": {
+        "status": "UNKNOWN",
+        "file": "artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case11/reference_pour_comparison.json"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "51fc25cb1487",
+      "case": "case1",
+      "category": "differential_evidence",
+      "priority": 2,
+      "kind": "verification",
+      "title": "定位差分端点及路径证据缺口",
+      "evidence": [
+        {
+          "pos_net": "CAN_H",
+          "neg_net": "CAN_L",
+          "paths": {
+            "CAN_H": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            },
+            "CAN_L": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            }
+          },
+          "max_skew_mm": null,
+          "status": "UNKNOWN",
+          "reason": "distinct pair nets and a finite non-negative skew limit are required"
+        }
+      ]
+    },
+    {
+      "id": "7447e78cdbab",
+      "case": "case1",
+      "category": "mechanical",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "处理装配碰撞并补齐有依据的外壳尺寸",
+      "evidence": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C9",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "J1",
+          "J10",
+          "J11",
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J16",
+          "J17",
+          "J2",
+          "J3",
+          "J4",
+          "J5",
+          "J6",
+          "J7",
+          "J8",
+          "J9",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U1",
+          "U2",
+          "U3",
+          "U4",
+          "Y1"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "e920cb98faf7",
+      "case": "case2",
+      "category": "differential_evidence",
+      "priority": 2,
+      "kind": "verification",
+      "title": "定位差分端点及路径证据缺口",
+      "evidence": [
+        {
+          "pos_net": "/usb+",
+          "neg_net": "/usb-",
+          "paths": {
+            "/usb+": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            },
+            "/usb-": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            }
+          },
+          "max_skew_mm": null,
+          "status": "UNKNOWN",
+          "reason": "distinct pair nets and a finite non-negative skew limit are required"
+        },
+        {
+          "pos_net": "/usb_mcu+",
+          "neg_net": "/usb_mcu-",
+          "paths": {
+            "/usb_mcu+": {
+              "length_mm": 31.014213368655618,
+              "pad_alignment_bound_mm": 7.105427357601002e-15,
+              "terminals": [
+                {
+                  "pad": "R12-1",
+                  "route_vertex": [
+                    "F.Cu",
+                    28.124,
+                    36.869
+                  ]
+                },
+                {
+                  "pad": "U3-5",
+                  "route_vertex": [
+                    "F.Cu",
+                    46.31,
+                    21.135
+                  ]
+                }
+              ]
+            },
+            "/usb_mcu-": {
+              "length_mm": 25.05273595293309,
+              "pad_alignment_bound_mm": 7.105427357601002e-15,
+              "terminals": [
+                {
+                  "pad": "R13-1",
+                  "route_vertex": [
+                    "F.Cu",
+                    31.866,
+                    36.597
+                  ]
+                },
+                {
+                  "pad": "U3-6",
+                  "route_vertex": [
+                    "F.Cu",
+                    46.31,
+                    22.405
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": null,
+          "status": "UNKNOWN",
+          "reason": "distinct pair nets and a finite non-negative skew limit are required"
+        }
+      ]
+    },
+    {
+      "id": "5ca6aa3f5fb2",
+      "case": "case2",
+      "category": "rf",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "补齐天线几何证据并保证四层净空",
+      "evidence": {
+        "unresolved": [
+          {
+            "refdes": "U1",
+            "confidence": "unknown",
+            "reason": "antenna candidate lacks body geometry or explicit keepout"
+          }
+        ],
+        "layers": []
+      }
+    },
+    {
+      "id": "87888d43221c",
+      "case": "case2",
+      "category": "mechanical",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "处理装配碰撞并补齐有依据的外壳尺寸",
+      "evidence": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "BZ1",
+          "C10",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C15",
+          "C16",
+          "C17",
+          "C18",
+          "C19",
+          "C2",
+          "C20",
+          "C21",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "F1",
+          "J1",
+          "J3",
+          "J4",
+          "J5",
+          "J6",
+          "J9",
+          "L1",
+          "Q1",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "SW1",
+          "SW2",
+          "U1",
+          "U2",
+          "U3",
+          "U4",
+          "U5",
+          "U6"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "9095e413af45",
+      "case": "case2",
+      "category": "decoupling",
+      "priority": 2,
+      "kind": "solver",
+      "title": "改进去耦优先级与供电脚局部摆位",
+      "evidence": {
+        "proxy_average_mm": 7.706,
+        "target_mm": 4.5,
+        "limitation": "bulk caps may be included"
+      }
+    },
+    {
+      "id": "dba9bda77b30",
+      "case": "case3",
+      "category": "mechanical",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "处理装配碰撞并补齐有依据的外壳尺寸",
+      "evidence": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C11",
+          "C12",
+          "C13",
+          "C14",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "D1",
+          "D10",
+          "D11",
+          "D12",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "J1",
+          "J102",
+          "J2",
+          "J201",
+          "J202",
+          "J3",
+          "J301",
+          "J302",
+          "Q1",
+          "Q2",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R3",
+          "R33",
+          "R34",
+          "R35",
+          "R36",
+          "R37",
+          "R38",
+          "R39",
+          "R4",
+          "R40",
+          "R41",
+          "R42",
+          "R43",
+          "R44",
+          "R45",
+          "R46",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U201",
+          "U301"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "9a2d50027ff1",
+      "case": "case4",
+      "category": "mechanical",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "处理装配碰撞并补齐有依据的外壳尺寸",
+      "evidence": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C11",
+          "C12",
+          "C14",
+          "C15",
+          "C17",
+          "C19",
+          "C2",
+          "C20",
+          "C21",
+          "C22",
+          "C23",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C9",
+          "C_CS1",
+          "C_CS2",
+          "C_CS3",
+          "C_CS4",
+          "C_CS5",
+          "C_CS6",
+          "C_CS7",
+          "C_CS8",
+          "D1",
+          "D2",
+          "D3",
+          "D5",
+          "D6",
+          "J1",
+          "J10",
+          "J11",
+          "J12",
+          "J13",
+          "J15",
+          "J2",
+          "J3",
+          "J4",
+          "J5",
+          "J6",
+          "J7",
+          "J8",
+          "J9",
+          "L1",
+          "Q1",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R3",
+          "R38",
+          "R4",
+          "R42",
+          "R44",
+          "R45",
+          "R46",
+          "R47",
+          "R48",
+          "R49",
+          "R5",
+          "R50",
+          "R51",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "R_CS1",
+          "R_CS2",
+          "R_CS3",
+          "R_CS4",
+          "R_CS5",
+          "R_CS6",
+          "R_CS7",
+          "R_INA1",
+          "R_INA2",
+          "R_INA3",
+          "R_INA4",
+          "R_INB1",
+          "R_INB2",
+          "R_INB3",
+          "R_INB4",
+          "R_LED1",
+          "R_LED2",
+          "R_LED3",
+          "R_LED4",
+          "R_PWM1",
+          "R_PWM2",
+          "R_PWM3",
+          "R_PWM4",
+          "SW1",
+          "SW2",
+          "U1",
+          "U2",
+          "U3",
+          "U4",
+          "U5",
+          "U6",
+          "U7",
+          "U8"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "7adc194e43f7",
+      "case": "case4",
+      "category": "decoupling",
+      "priority": 2,
+      "kind": "solver",
+      "title": "改进去耦优先级与供电脚局部摆位",
+      "evidence": {
+        "proxy_average_mm": 13.875,
+        "target_mm": 4.5,
+        "limitation": "bulk caps may be included"
+      }
+    },
+    {
+      "id": "94c403e28d30",
+      "case": "case4",
+      "category": "supply_evidence",
+      "priority": 2,
+      "kind": "input_and_solver",
+      "title": "检查是否缺少非地供电语义或电气需求",
+      "evidence": {
+        "non_ground_width_samples": 0
+      }
+    },
+    {
+      "id": "d1dfd4f44472",
+      "case": "case5",
+      "category": "input_constraints",
+      "priority": 0,
+      "kind": "input_blocker",
+      "title": "固定机械接口与制造规则冲突",
+      "evidence": [
+        {
+          "kind": "fixed_interface_edge",
+          "refdes": "USB1",
+          "pin": "0",
+          "actual_mm": 0.3,
+          "required_mm": 0.5,
+          "outside_board": false,
+          "action": "revise mechanical input through explicit engineering review; never silently move interface or waive gate"
+        },
+        {
+          "kind": "fixed_interface_edge",
+          "refdes": "USB1",
+          "pin": "0",
+          "actual_mm": 0.3,
+          "required_mm": 0.5,
+          "outside_board": false,
+          "action": "revise mechanical input through explicit engineering review; never silently move interface or waive gate"
+        }
+      ]
+    },
+    {
+      "id": "c2e203b23f1d",
+      "case": "case5",
+      "category": "connectivity",
+      "priority": 1,
+      "kind": "solver",
+      "title": "按独立 LVS 断开组诊断布线拥塞",
+      "evidence": {
+        "unrouted": 1,
+        "opens": [
+          {
+            "net": "Net-(U3-DVDD10_UPS)",
+            "components": 2,
+            "pad_count": 2,
+            "pad_groups": {
+              "1": [
+                "C22-1"
+              ],
+              "0": [
+                "U3-27"
+              ]
+            }
+          }
+        ],
+        "routing_candidates": [
+          {
+            "mode": "coupled_pairs",
+            "unrouted": 12,
+            "real_violations": 1
+          },
+          {
+            "mode": "individual_with_length_tuning",
+            "unrouted": 9,
+            "real_violations": 0
+          },
+          {
+            "mode": "dense_escape_coupled_pairs",
+            "unrouted": 29,
+            "real_violations": 0
+          },
+          {
+            "mode": "dense_escape_individual",
+            "unrouted": 5,
+            "real_violations": 0
+          },
+          {
+            "mode": "micro_escape_individual",
+            "unrouted": 1,
+            "real_violations": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "daf1580def09",
+      "case": "case5",
+      "category": "differential_skew",
+      "priority": 1,
+      "kind": "solver",
+      "title": "修复可测量的差分端到端几何长度差",
+      "evidence": [
+        {
+          "pos_net": "/M0_P",
+          "neg_net": "/M0_N",
+          "paths": {
+            "/M0_P": {
+              "length_mm": 13.090856063092717,
+              "pad_alignment_bound_mm": 0.000999999999995893,
+              "terminals": [
+                {
+                  "pad": "U3-2",
+                  "route_vertex": [
+                    "F.Cu",
+                    22.767,
+                    6.75
+                  ]
+                },
+                {
+                  "pad": "LAN1-1",
+                  "route_vertex": [
+                    "B.Cu",
+                    12.692,
+                    3.785
+                  ]
+                }
+              ]
+            },
+            "/M0_N": {
+              "length_mm": 9.958577413171634,
+              "pad_alignment_bound_mm": 0.0009999999999941167,
+              "terminals": [
+                {
+                  "pad": "U3-3",
+                  "route_vertex": [
+                    "F.Cu",
+                    22.767,
+                    7.15
+                  ]
+                },
+                {
+                  "pad": "LAN1-2",
+                  "route_vertex": [
+                    "B.Cu",
+                    15.232,
+                    5.055
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 3.1322786499210835,
+          "skew_interval_mm": [
+            3.1302786499210935,
+            3.1342786499210735
+          ]
+        },
+        {
+          "pos_net": "/M1_P",
+          "neg_net": "/M1_N",
+          "paths": {
+            "/M1_P": {
+              "length_mm": 12.309275927716824,
+              "pad_alignment_bound_mm": 0.0009999999999994458,
+              "terminals": [
+                {
+                  "pad": "U3-5",
+                  "route_vertex": [
+                    "F.Cu",
+                    22.766,
+                    7.95
+                  ]
+                },
+                {
+                  "pad": "LAN1-3",
+                  "route_vertex": [
+                    "B.Cu",
+                    12.692,
+                    6.325
+                  ]
+                }
+              ]
+            },
+            "/M1_N": {
+              "length_mm": 8.181332955276671,
+              "pad_alignment_bound_mm": 0.0009999999999976694,
+              "terminals": [
+                {
+                  "pad": "U3-6",
+                  "route_vertex": [
+                    "F.Cu",
+                    22.766,
+                    8.35
+                  ]
+                },
+                {
+                  "pad": "LAN1-4",
+                  "route_vertex": [
+                    "F.Cu",
+                    15.232,
+                    7.595
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 4.127942972440152,
+          "skew_interval_mm": [
+            4.125942972440155,
+            4.1299429724401495
+          ]
+        },
+        {
+          "pos_net": "/M2_P",
+          "neg_net": "/M2_N",
+          "paths": {
+            "/M2_P": {
+              "length_mm": 12.781562231534625,
+              "pad_alignment_bound_mm": 0.0009999999999994458,
+              "terminals": [
+                {
+                  "pad": "U3-7",
+                  "route_vertex": [
+                    "F.Cu",
+                    22.766,
+                    8.75
+                  ]
+                },
+                {
+                  "pad": "LAN1-7",
+                  "route_vertex": [
+                    "B.Cu",
+                    12.692,
+                    11.405
+                  ]
+                }
+              ]
+            },
+            "/M2_N": {
+              "length_mm": 10.549902807365159,
+              "pad_alignment_bound_mm": 0.0009999999999976694,
+              "terminals": [
+                {
+                  "pad": "U3-8",
+                  "route_vertex": [
+                    "F.Cu",
+                    22.766,
+                    9.15
+                  ]
+                },
+                {
+                  "pad": "LAN1-8",
+                  "route_vertex": [
+                    "B.Cu",
+                    15.232,
+                    12.675
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.2316594241694663,
+          "skew_interval_mm": [
+            2.229659424169469,
+            2.2336594241694634
+          ]
+        },
+        {
+          "pos_net": "/M3_P",
+          "neg_net": "/M3_N",
+          "paths": {
+            "/M3_P": {
+              "length_mm": 13.284583181680514,
+              "pad_alignment_bound_mm": 0.0009999999999994458,
+              "terminals": [
+                {
+                  "pad": "U3-10",
+                  "route_vertex": [
+                    "F.Cu",
+                    22.766,
+                    9.95
+                  ]
+                },
+                {
+                  "pad": "LAN1-9",
+                  "route_vertex": [
+                    "B.Cu",
+                    12.692,
+                    13.945
+                  ]
+                }
+              ]
+            },
+            "/M3_N": {
+              "length_mm": 11.529644148224612,
+              "pad_alignment_bound_mm": 0.0009999999999976694,
+              "terminals": [
+                {
+                  "pad": "U3-11",
+                  "route_vertex": [
+                    "F.Cu",
+                    22.766,
+                    10.35
+                  ]
+                },
+                {
+                  "pad": "LAN1-10",
+                  "route_vertex": [
+                    "B.Cu",
+                    15.232,
+                    15.215
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.7549390334559014,
+          "skew_interval_mm": [
+            1.7529390334559043,
+            1.7569390334558985
+          ]
+        },
+        {
+          "pos_net": "/U2D_P",
+          "neg_net": "/U2D_N",
+          "paths": {
+            "/U2D_P": {
+              "length_mm": 11.770606593008516,
+              "pad_alignment_bound_mm": 7.105427357601002e-15,
+              "terminals": [
+                {
+                  "pad": "R2-2",
+                  "route_vertex": [
+                    "F.Cu",
+                    38.755,
+                    8.609
+                  ]
+                },
+                {
+                  "pad": "USB1-3",
+                  "route_vertex": [
+                    "F.Cu",
+                    46.7,
+                    8.5
+                  ]
+                }
+              ]
+            },
+            "/U2D_N": {
+              "length_mm": 10.63530266889194,
+              "pad_alignment_bound_mm": 7.105427357601002e-15,
+              "terminals": [
+                {
+                  "pad": "R3-2",
+                  "route_vertex": [
+                    "F.Cu",
+                    39.325,
+                    10.509
+                  ]
+                },
+                {
+                  "pad": "USB1-2",
+                  "route_vertex": [
+                    "F.Cu",
+                    46.7,
+                    10.5
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.1353039241165757,
+          "skew_interval_mm": [
+            1.1353039241165614,
+            1.1353039241165899
+          ]
+        },
+        {
+          "pos_net": "/U2_P",
+          "neg_net": "/U2_N",
+          "paths": {
+            "/U2_P": {
+              "length_mm": 15.835962019779629,
+              "pad_alignment_bound_mm": 0.0005000000000006111,
+              "terminals": [
+                {
+                  "pad": "R2-1",
+                  "route_vertex": [
+                    "F.Cu",
+                    37.739,
+                    8.609
+                  ]
+                },
+                {
+                  "pad": "U3-23",
+                  "route_vertex": [
+                    "F.Cu",
+                    27.55,
+                    11.534
+                  ]
+                }
+              ]
+            },
+            "/U2_N": {
+              "length_mm": 16.85573711833271,
+              "pad_alignment_bound_mm": 0.0005000000000023874,
+              "terminals": [
+                {
+                  "pad": "R3-1",
+                  "route_vertex": [
+                    "F.Cu",
+                    39.325,
+                    11.525
+                  ]
+                },
+                {
+                  "pad": "U3-22",
+                  "route_vertex": [
+                    "F.Cu",
+                    27.15,
+                    11.534
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.0197750985530796,
+          "skew_interval_mm": [
+            1.0187750985530766,
+            1.0207750985530826
+          ]
+        },
+        {
+          "pos_net": "/U3SRX_P",
+          "neg_net": "/U3SRX_N",
+          "paths": {
+            "/U3SRX_P": {
+              "length_mm": 31.70212000054644,
+              "pad_alignment_bound_mm": 0.0005000000000077165,
+              "terminals": [
+                {
+                  "pad": "U3-14",
+                  "route_vertex": [
+                    "F.Cu",
+                    23.95,
+                    11.533
+                  ]
+                },
+                {
+                  "pad": "USB1-9",
+                  "route_vertex": [
+                    "F.Cu",
+                    46.7,
+                    13.5
+                  ]
+                }
+              ]
+            },
+            "/U3SRX_N": {
+              "length_mm": 34.31945223284634,
+              "pad_alignment_bound_mm": 0.0005000000000077165,
+              "terminals": [
+                {
+                  "pad": "U3-15",
+                  "route_vertex": [
+                    "F.Cu",
+                    24.35,
+                    11.533
+                  ]
+                },
+                {
+                  "pad": "USB1-8",
+                  "route_vertex": [
+                    "F.Cu",
+                    46.7,
+                    11.5
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.6173322322998978,
+          "skew_interval_mm": [
+            2.6163322322998823,
+            2.618332232299913
+          ]
+        },
+        {
+          "pos_net": "/U3STX_P",
+          "neg_net": "/U3STX_N",
+          "paths": {
+            "/U3STX_P": {
+              "length_mm": 10.509066113599063,
+              "pad_alignment_bound_mm": 1.4210854715202004e-14,
+              "terminals": [
+                {
+                  "pad": "C1-2",
+                  "route_vertex": [
+                    "F.Cu",
+                    42.157,
+                    11.859
+                  ]
+                },
+                {
+                  "pad": "USB1-6",
+                  "route_vertex": [
+                    "F.Cu",
+                    46.7,
+                    7.5
+                  ]
+                }
+              ]
+            },
+            "/U3STX_N": {
+              "length_mm": 6.367075631857546,
+              "pad_alignment_bound_mm": 7.105427357601002e-15,
+              "terminals": [
+                {
+                  "pad": "C2-2",
+                  "route_vertex": [
+                    "F.Cu",
+                    41.564,
+                    7.706
+                  ]
+                },
+                {
+                  "pad": "USB1-5",
+                  "route_vertex": [
+                    "F.Cu",
+                    46.7,
+                    5.5
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 4.141990481741518,
+          "skew_interval_mm": [
+            4.141990481741496,
+            4.141990481741539
+          ]
+        },
+        {
+          "pos_net": "/U3TX_P",
+          "neg_net": "/U3TX_N",
+          "paths": {
+            "/U3TX_P": {
+              "length_mm": 22.703988755852965,
+              "pad_alignment_bound_mm": 0.0005000000000006111,
+              "terminals": [
+                {
+                  "pad": "U3-18",
+                  "route_vertex": [
+                    "F.Cu",
+                    25.55,
+                    11.534
+                  ]
+                },
+                {
+                  "pad": "C1-1",
+                  "route_vertex": [
+                    "F.Cu",
+                    41.141,
+                    11.859
+                  ]
+                }
+              ]
+            },
+            "/U3TX_N": {
+              "length_mm": 25.689927561629585,
+              "pad_alignment_bound_mm": 0.0005000000000077165,
+              "terminals": [
+                {
+                  "pad": "C2-1",
+                  "route_vertex": [
+                    "F.Cu",
+                    40.548,
+                    7.706
+                  ]
+                },
+                {
+                  "pad": "U3-19",
+                  "route_vertex": [
+                    "F.Cu",
+                    25.95,
+                    11.534
+                  ]
+                }
+              ]
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.9859388057766196,
+          "skew_interval_mm": [
+            2.9849388057766113,
+            2.986938805776628
+          ]
+        }
+      ]
+    },
+    {
+      "id": "383c46192fe7",
+      "case": "case5",
+      "category": "mechanical",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "处理装配碰撞并补齐有依据的外壳尺寸",
+      "evidence": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C14",
+          "C15",
+          "C16",
+          "C17",
+          "C18",
+          "C19",
+          "C2",
+          "C20",
+          "C21",
+          "C22",
+          "C24",
+          "C25",
+          "C26",
+          "C27",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "FB1",
+          "FID1",
+          "FID2",
+          "FID3",
+          "FID4",
+          "L1",
+          "LAN1",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "U2",
+          "U3",
+          "U4",
+          "USB1",
+          "X1"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "6002e3407c36",
+      "case": "case5",
+      "category": "decoupling",
+      "priority": 2,
+      "kind": "solver",
+      "title": "改进去耦优先级与供电脚局部摆位",
+      "evidence": {
+        "proxy_average_mm": 6.884,
+        "target_mm": 4.5,
+        "limitation": "bulk caps may be included"
+      }
+    },
+    {
+      "id": "0ee0f830844c",
+      "case": "case5",
+      "category": "ground_reference",
+      "priority": 2,
+      "kind": "solver",
+      "title": "改善地参考完整性",
+      "evidence": {
+        "deficit": 0.06140000000000001,
+        "target": 0.85
+      }
+    },
+    {
+      "id": "c54381450e18",
+      "case": "case10",
+      "category": "differential_evidence",
+      "priority": 2,
+      "kind": "verification",
+      "title": "定位差分端点及路径证据缺口",
+      "evidence": [
+        {
+          "pos_net": "/D+",
+          "neg_net": "/D-",
+          "paths": {
+            "/D+": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            },
+            "/D-": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "35cd5fb0478b",
+      "case": "case10",
+      "category": "mechanical",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "处理装配碰撞并补齐有依据的外壳尺寸",
+      "evidence": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "BATT1",
+          "C1",
+          "C12",
+          "C14",
+          "C24",
+          "C25",
+          "C3",
+          "C5",
+          "C7",
+          "C9",
+          "CBAT1",
+          "CBTST1",
+          "CBUS1",
+          "CBUS2",
+          "CBUS3",
+          "CBUS3a1",
+          "CBUS3a2",
+          "CBUS4",
+          "CBUS5",
+          "CBUS7",
+          "CBUS8",
+          "CPMID1",
+          "CPMID1a1",
+          "CPSU2",
+          "CREGN1",
+          "CSYS1",
+          "CSYS3",
+          "D1",
+          "D2",
+          "D4",
+          "D7",
+          "H3",
+          "H4",
+          "IC1",
+          "J1",
+          "J2",
+          "J3",
+          "J4",
+          "J7",
+          "J8",
+          "J9",
+          "L1",
+          "L2",
+          "L4",
+          "Q1",
+          "Q2",
+          "Q3",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R25",
+          "R27",
+          "R28",
+          "R3",
+          "R38",
+          "R39",
+          "R4",
+          "R40",
+          "R41",
+          "R42",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "RBTST1",
+          "RF1",
+          "RF2",
+          "THERM1",
+          "THERMISTOR(103-AT)1",
+          "U1",
+          "U3",
+          "U4"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "cbd4d72e8d19",
+      "case": "case10",
+      "category": "decoupling",
+      "priority": 2,
+      "kind": "solver",
+      "title": "改进去耦优先级与供电脚局部摆位",
+      "evidence": {
+        "proxy_average_mm": 12.392,
+        "target_mm": 4.5,
+        "limitation": "bulk caps may be included"
+      }
+    },
+    {
+      "id": "7f53993056c7",
+      "case": "case11",
+      "category": "differential_evidence",
+      "priority": 2,
+      "kind": "verification",
+      "title": "定位差分端点及路径证据缺口",
+      "evidence": [
+        {
+          "pos_net": "/Ethernet/PHY_RD+",
+          "neg_net": "/Ethernet/PHY_RD-",
+          "paths": {
+            "/Ethernet/PHY_RD+": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            },
+            "/Ethernet/PHY_RD-": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "UNKNOWN"
+        },
+        {
+          "pos_net": "/Ethernet/PHY_TD+",
+          "neg_net": "/Ethernet/PHY_TD-",
+          "paths": {
+            "/Ethernet/PHY_TD+": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            },
+            "/Ethernet/PHY_TD-": {
+              "length_mm": null,
+              "reason": "exactly two distinct declared terminals are required"
+            }
+          },
+          "max_skew_mm": 0.2,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "b822019a7d5b",
+      "case": "case11",
+      "category": "mechanical",
+      "priority": 1,
+      "kind": "input_and_solver",
+      "title": "处理装配碰撞并补齐有依据的外壳尺寸",
+      "evidence": {
+        "collision_count": 0,
+        "collisions": [],
+        "unverified_envelopes": [
+          "C1",
+          "C10",
+          "C11",
+          "C12",
+          "C15",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "D1",
+          "D10",
+          "D11",
+          "D12",
+          "D13",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          "D8",
+          "D9",
+          "J1",
+          "J3",
+          "J4",
+          "J5",
+          "L1",
+          "L2",
+          "R1",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R2",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R27",
+          "R28",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "SW1",
+          "SW2",
+          "SW3",
+          "SW4",
+          "U1",
+          "U2",
+          "U4",
+          "U5",
+          "Y1"
+        ],
+        "all_envelopes_verified": false,
+        "passed": false
+      }
+    },
+    {
+      "id": "047f4558be6c",
+      "case": "case11",
+      "category": "decoupling",
+      "priority": 2,
+      "kind": "solver",
+      "title": "改进去耦优先级与供电脚局部摆位",
+      "evidence": {
+        "proxy_average_mm": 14.28,
+        "target_mm": 4.5,
+        "limitation": "bulk caps may be included"
+      }
+    }
+  ],
+  "failures": [],
+  "decision": {
+    "eligible_for_baseline": false,
+    "hard_gates_passed": false,
+    "engineering_pass": null,
+    "engineering_acceptance": "not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence",
+    "regressions": [
+      {
+        "case": "case3",
+        "metric": "wirelength_mm",
+        "before": 1123.486,
+        "after": 1131.289
+      },
+      {
+        "case": "case10",
+        "metric": "wirelength_mm",
+        "before": 1618.22,
+        "after": 1618.302
+      }
+    ],
+    "improvements": [
+      {
+        "case": "case1",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case2",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case3",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case4",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case5",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case10",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case11",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      }
+    ],
+    "invalid": [],
+    "full_suite": true,
+    "tests_passed": true,
+    "policy": "per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length never rewarded; improvement is not engineering acceptance"
+  },
+  "runtime_s": 3202.653
+}

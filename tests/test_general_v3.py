@@ -89,6 +89,70 @@ def test_solver_cli_applies_extended_budget_only_to_first_fastroute(tmp_path, mo
     assert '--router.optimizer.enabled=false' in secondary
 
 
+def test_solver_cli_forwards_micro_escape_budget(monkeypatch):
+    from cloud_pcb.general_solver import run_blind
+
+    class ReachedSolver(Exception):
+        pass
+
+    def capture(_spec, _outdir, **options):
+        assert options['extended_micro_escape_budget'] is True
+        assert options['extended_primary_optimizer_budget'] is False
+        raise ReachedSolver
+
+    monkeypatch.setattr(sys, 'argv', ['run_blind', '--extended-micro-escape-budget'])
+    monkeypatch.setattr(run_blind, 'run_blind_solver', capture)
+    with pytest.raises(ReachedSolver):
+        run_blind.main()
+
+
+@pytest.mark.parametrize(('micro_escape', 'skip_coupled', 'extended_budget', 'expected_seconds'), [
+    (False, False, True, 110),
+    (True, False, False, 120),
+    (True, False, True, 145),
+    (True, True, True, 145),
+])
+def test_dense_escape_route_deadline_scoped_to_micro_attempts(
+    tmp_path, monkeypatch, micro_escape, skip_coupled, extended_budget, expected_seconds,
+):
+    from cloud_pcb.general_solver import run_blind
+
+    design = spec([component('R1', 'Resistor', 2), component('R2', 'Resistor', 2)])
+    design['design_requirements']['differential_pairs'] = [{'pos_net': 'signal_p', 'neg_net': 'signal_n'}]
+    for part in design['components']:
+        for pad, net in zip(part['pads'], ('signal_p', 'signal_n')):
+            pad['net'] = net
+            design['nets'].setdefault(net, []).append([part['refdes'], pad['num']])
+    pairs = tmp_path / 'diff_pairs.txt'
+    pairs.write_text('pair signal_p signal_n gap=0.15 skew=0.2\n')
+    attempts = []
+    logs = []
+
+    def capture(command, *, timeout, **_):
+        attempts.append((list(command), timeout))
+        return subprocess.CompletedProcess(command, 1, '', 'test stops before copper audit')
+
+    monkeypatch.setattr(run_blind.subprocess, 'run', capture)
+    result = run_blind._run_dense_escape_pass(
+        design, {'R1': (10, 10, 0), 'R2': (20, 10, 0)}, box(0, 0, 40, 30), None,
+        pairs.read_text().splitlines(), pairs, tmp_path / 'candidate', tmp_path, logs,
+        micro_escape=micro_escape, skip_coupled_pairs=skip_coupled,
+        extended_micro_escape_budget=extended_budget,
+    )
+
+    assert result['ok'] is False
+    assert len(attempts) == (1 if skip_coupled else 2)
+    assert [record['command'] for record in logs] == [command for command, _ in attempts]
+    for command, timeout in attempts:
+        assert [arg for arg in command if arg.startswith('--max-time=')] == [f'--max-time={expected_seconds}']
+        assert not any(arg.startswith('--router.optimizer.timeout=') for arg in command)
+        assert timeout == 160
+    option = '--tune=' if skip_coupled else '--pairs='
+    assert any(arg.startswith(option) for arg in attempts[0][0])
+    if not skip_coupled:
+        assert any(arg.startswith('--tune=') for arg in attempts[1][0])
+
+
 def test_topology_detects_exact_repeated_channels_without_ground_merge():
     comps=[component('a'),component('b'),component('x','Resistor',2),component('y','Resistor',2)]
     s=spec(comps,{'one':[['a','1'],['x','1']],'two':[['b','1'],['y','1']],'rail':[[r,'2'] for r in ('a','b','x','y')]})

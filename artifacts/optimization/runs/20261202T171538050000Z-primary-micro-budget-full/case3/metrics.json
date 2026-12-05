@@ -1,0 +1,70 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 74,
+    "cap_distance_mm": 3.949,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 1131.289
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 944,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers",
+    "y_flip_mm": 50.0,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb": "a4d04b564ab55f277b8236c713a21708adb4cf69b66e7650e5331e419a32f435",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/F_Cu.gbr": "6f98ad76cb48071a8e690d61d294e3c0eda5420ec8dec8ff224f2a788e6b481d",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/In1_Cu.gbr": "6e8bb90e346876eeedc9b8697b6673986e3ea1eb23fc163ce5ff3f1dd20e161f",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/In2_Cu.gbr": "03ad4c4f05e43260bd7d2836edfc531eb8b2051032e62f2b32252133595ee4e2",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/gerbers/B_Cu.gbr": "c3d504ac8c81969085dd51b2cf3459faa584b0e21079643d23a73844618350c4"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 182,
+        "matched_count": 182,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 182,
+        "matched_count": 182,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 182,
+        "matched_count": 182,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 182,
+        "matched_count": 182,
+        "findings": []
+      }
+    },
+    "issues": []
+  }
+}

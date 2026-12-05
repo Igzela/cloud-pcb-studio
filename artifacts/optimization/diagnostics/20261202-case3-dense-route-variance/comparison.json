@@ -1,0 +1,170 @@
+{
+  "case": "case3",
+  "stage": "dense_escape_individual",
+  "comparisons": [
+    {
+      "run": "20261122T134458373666Z-exact-geometry-and-micro-escape",
+      "dsn_sha256": "339b2a2105ecf0099ebae6ed3d150c9a5b809d74216c571ceb9379e83c2e18a3",
+      "ses_sha256": "358ca14c88a859c86bf2ae9fdc67602401e3917868ce14bc9a6da47a93404e16",
+      "freerouting_ses_sha256": "18ed80eadadc497c4bf852f24df869263e8ecccedd3bc1d02e5aa203fa8512df",
+      "router_log_sha256": "fae558a0e0eef9c02667ea1c8bd8f73983a641430ccc51aa474b26b449e24c0a",
+      "selected_mode": "dense_escape_individual",
+      "board_metrics": {
+        "wirelength_mm": 1123.486,
+        "independent_opens": 0
+      },
+      "router": {
+        "fastroute": "0.1.14",
+        "time_s": {
+          "load": 0.5666,
+          "route": 110.3038,
+          "total": 111.1303,
+          "diagnose": null
+        },
+        "stats": {
+          "unrouted": 0,
+          "violations": 0,
+          "trace_length_mm": 1123.4854,
+          "optimizer_score": 433.3333,
+          "vias": 121
+        }
+      },
+      "invocation": {
+        "args": [
+          "--max-time=110",
+          "--multi-start=2",
+          "--router.autorouter.max_threads=2",
+          "--router.neck_width_um=125",
+          "--router.min_trace_width_um=125",
+          "--layer-heights=0.035,0.245,1.328,1.591",
+          "--router.copper_to_edge_clearance_um=500"
+        ],
+        "returncode": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "run": "20261202T015124954249Z-integrated-cam-lands-completion",
+      "dsn_sha256": "339b2a2105ecf0099ebae6ed3d150c9a5b809d74216c571ceb9379e83c2e18a3",
+      "ses_sha256": "5ed449ba2732b310308dabd01739e1227577063ae405237884cc943afbe927bd",
+      "freerouting_ses_sha256": "18ed80eadadc497c4bf852f24df869263e8ecccedd3bc1d02e5aa203fa8512df",
+      "router_log_sha256": "21647f2aa8f0e1ac36a4cf97b9092733b238f86f94b7e08c78f83df347439e66",
+      "selected_mode": "dense_escape_individual",
+      "board_metrics": {
+        "wirelength_mm": 1115.612,
+        "independent_opens": 0
+      },
+      "router": {
+        "fastroute": "0.1.14",
+        "time_s": {
+          "load": 1.5919,
+          "route": 110.3091,
+          "total": 112.1675,
+          "diagnose": null
+        },
+        "stats": {
+          "unrouted": 0,
+          "violations": 0,
+          "trace_length_mm": 1115.6113,
+          "optimizer_score": 435.5072,
+          "vias": 122
+        }
+      },
+      "invocation": {
+        "args": [
+          "--max-time=110",
+          "--multi-start=2",
+          "--router.autorouter.max_threads=2",
+          "--router.neck_width_um=125",
+          "--router.min_trace_width_um=125",
+          "--layer-heights=0.035,0.245,1.328,1.591",
+          "--router.copper_to_edge_clearance_um=500"
+        ],
+        "returncode": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "run": "20261202T120947127072Z-primary-route-budget-resumed",
+      "dsn_sha256": "339b2a2105ecf0099ebae6ed3d150c9a5b809d74216c571ceb9379e83c2e18a3",
+      "ses_sha256": "358ca14c88a859c86bf2ae9fdc67602401e3917868ce14bc9a6da47a93404e16",
+      "freerouting_ses_sha256": "18ed80eadadc497c4bf852f24df869263e8ecccedd3bc1d02e5aa203fa8512df",
+      "router_log_sha256": "77146bea881b59d2334d10c59a9ad8fce52c10d2ffa760be6a8566dcbe8e4c57",
+      "selected_mode": "dense_escape_individual",
+      "board_metrics": {
+        "wirelength_mm": 1123.486,
+        "independent_opens": 0
+      },
+      "router": {
+        "fastroute": "0.1.14",
+        "time_s": {
+          "load": 0.623,
+          "route": 110.3259,
+          "total": 111.2213,
+          "diagnose": null
+        },
+        "stats": {
+          "unrouted": 0,
+          "violations": 0,
+          "trace_length_mm": 1123.4854,
+          "optimizer_score": 433.3333,
+          "vias": 121
+        }
+      },
+      "invocation": {
+        "args": [
+          "--max-time=110",
+          "--multi-start=2",
+          "--router.autorouter.max_threads=2",
+          "--router.neck_width_um=125",
+          "--router.min_trace_width_um=125",
+          "--layer-heights=0.035,0.245,1.328,1.591",
+          "--router.copper_to_edge_clearance_um=500"
+        ],
+        "returncode": 0,
+        "timed_out": false
+      }
+    },
+    {
+      "run": "20261202T171538050000Z-primary-micro-budget-full",
+      "dsn_sha256": "339b2a2105ecf0099ebae6ed3d150c9a5b809d74216c571ceb9379e83c2e18a3",
+      "ses_sha256": "9c5c1c6cf83e7184b372520c7acc8543cb1975247935cdfb630db89b6c31d08d",
+      "freerouting_ses_sha256": "18ed80eadadc497c4bf852f24df869263e8ecccedd3bc1d02e5aa203fa8512df",
+      "router_log_sha256": "04b974df1de4eb8d24af76f03bdcbf76e0193771e4f3cb78ec4780f6ba2f8176",
+      "selected_mode": "dense_escape_individual",
+      "board_metrics": {
+        "wirelength_mm": 1131.289,
+        "independent_opens": 0
+      },
+      "router": {
+        "fastroute": "0.1.14",
+        "time_s": {
+          "load": 0.5381,
+          "route": 110.2708,
+          "total": 111.0492,
+          "diagnose": null
+        },
+        "stats": {
+          "unrouted": 0,
+          "violations": 0,
+          "trace_length_mm": 1131.2882,
+          "optimizer_score": 437.6812,
+          "vias": 120
+        }
+      },
+      "invocation": {
+        "args": [
+          "--max-time=110",
+          "--multi-start=2",
+          "--router.autorouter.max_threads=2",
+          "--router.neck_width_um=125",
+          "--router.min_trace_width_um=125",
+          "--layer-heights=0.035,0.245,1.328,1.591",
+          "--router.copper_to_edge_clearance_um=500"
+        ],
+        "returncode": 0,
+        "timed_out": false
+      }
+    }
+  ]
+}
