@@ -12,6 +12,8 @@ GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状�
 
 独立铜盘验收已提交 PR #37。七板旧制造包缺 1,532 处内层铜盘。试验导出和原生 KiCad 的逐层计数一致。旧排序会读取制板审计，因此单独进行主线和试验导出的 Case 5 同输入求解。另一项实板试验证实旧投影 LVS 会把补齐的信号铜盘误报为 GND 孤岛，实验分支已按独立保存板几何核正。[独立验收 #37](https://github.com/Igzela/cloud-pcb-studio/pull/37) · [求解对照状态与复跑方式](../artifacts/optimization/diagnostics/20261205-main-land-route-comparison/README.md)
 
+偏心焊盘的合成异网对照中，KiCad 原生 DRC 检出短路，旧项目 LVS 未检出。七板冻结输入没有非零偏移。已确认保存板的孔锚点和铜盘偏移应分开，工作流正在加入明确拒绝和迁移说明。[坐标审查、原生重放及七板字段统计](../artifacts/optimization/diagnostics/20261205-pad-offset-semantics/README.md)
+
 USB 原厂图显示槽到板边的名义距离为 2.65 mm，当前板为 2.30 mm。保留原铜盘并延长右板边 0.35 mm 后，四层 Gerber 最小间距为 0.500 mm，目标铜距为 0.650 mm，钻孔程序和全部铜几何一致。另一方案只缩短偏心铜盘，铜边距达到 0.500 mm，保留原槽。标准件 USB1065-30-A 已停产，实际订货料号和装配仍待核验。[供应商证据](../artifacts/optimization/diagnostics/20261205-case5-usb-mechanical/README.md) · [两个原生导出样板](../artifacts/optimization/diagnostics/20261205-case5-usb-alternatives/README.md)
 
 差分两组实测偏斜为 2.941910 和 3.469499 mm，上限均为 0.20 mm。三块保存板中，小绕线保持开短路和参考铜指标但仍超限。另两块达到长度门槛，分别与 /V12 和 GND 相交，已拒绝。继续在保留连续参考面的条件下联合布置差分对和局部障碍。[差分路径、坐标和三块诊断板](../artifacts/optimization/diagnostics/20261205-case5-usb-differential/README.md) B.Cu 上 `/U2_P` 的大绕线还将相邻 In2 铜面未覆盖中心线从 3.939296 增至 5.143296 mm。小绕线保留该指标，可供后续同口径比较。[路径投影与缺口坐标](../artifacts/optimization/diagnostics/20261205-case5-reference-projection/README.md)
