@@ -1,0 +1,53 @@
+{
+  "status": "FAIL",
+  "passed": false,
+  "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb",
+  "gerbers": "/dev/shm/pcb-main-land-replay-third/omitted-land",
+  "y_flip_mm": 50.0,
+  "sha256": {
+    "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T171538050000Z-primary-micro-budget-full/case3/routed.kicad_pcb": "a4d04b564ab55f277b8236c713a21708adb4cf69b66e7650e5331e419a32f435",
+    "/dev/shm/pcb-main-land-replay-third/omitted-land/F_Cu.gbr": "846ad172c5b382bb451ac256e7ef0da528e34b68f6d8939e606bc7934dac9597",
+    "/dev/shm/pcb-main-land-replay-third/omitted-land/In1_Cu.gbr": "c6a56c41844d1bc38355b445aaffde5b2ed31b10d2670fcced974353dc327e3e",
+    "/dev/shm/pcb-main-land-replay-third/omitted-land/In2_Cu.gbr": "97b60d6e7c604bd78310d5185025017087730b808fd3d75d5cdeb595ed710236",
+    "/dev/shm/pcb-main-land-replay-third/omitted-land/B_Cu.gbr": "190c6429e8987aba0640c1b39d10d83434b1037bdf341c6481bd745d8e64e9c0"
+  },
+  "layers": {
+    "F.Cu": {
+      "expected_count": 182,
+      "matched_count": 182,
+      "findings": []
+    },
+    "In1.Cu": {
+      "expected_count": 182,
+      "matched_count": 181,
+      "findings": [
+        {
+          "source": {
+            "refdes": "J1",
+            "pad": "1",
+            "footprint_index": 22,
+            "pad_index": 0
+          },
+          "land_xy_mm": [
+            42.5,
+            18.999999999999996
+          ],
+          "art_object_indices": [],
+          "overwritten_object_indices": [],
+          "reason": "missing_land"
+        }
+      ]
+    },
+    "In2.Cu": {
+      "expected_count": 182,
+      "matched_count": 182,
+      "findings": []
+    },
+    "B.Cu": {
+      "expected_count": 182,
+      "matched_count": 182,
+      "findings": []
+    }
+  },
+  "issues": []
+}
