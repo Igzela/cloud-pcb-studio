@@ -11,13 +11,32 @@ from kiutils.board import Board
 from kiutils.footprint import DrillDefinition, Footprint, Pad
 from kiutils.items.brditems import LayerToken, Via
 from kiutils.items.common import Net, Position
+from kiutils.items.zones import FilledPolygon, Zone
 from shapely.geometry import box
 
-from cloud_pcb.general_solver.run_blind import _export_blind_gerbers
+from cloud_pcb.general_solver.run_blind import _export_blind_gerbers, _legacy_projected_lvs_opens
 
 
 HEIGHT = 12.0
 COPPER_NAMES = ("F_Cu", "In1_Cu", "In2_Cu", "B_Cu")
+
+
+def test_projected_lvs_uses_only_the_ground_nets_own_saved_copper():
+    board = Board.create_new()
+    board.nets = [Net(1, "GND"), Net(2, "signal"), Net(3, "AGND")]
+    for net, y in ((1, 2), (2, 6), (3, 10)):
+        for x in (2, 5):
+            board.traceItems.append(Via(position=Position(X=x, Y=y), layers=["F.Cu", "B.Cu"],
+                                        size=.6, drill=.3, net=net))
+
+    def fill(net, name, left, lower, right, upper):
+        vertices = [Position(X=x, Y=y) for x, y in box(left, lower, right, upper).exterior.coords]
+        return Zone(net=net, netName=name, layers=["In1.Cu"],
+                    filledPolygons=[FilledPolygon(layer="In1.Cu", coordinates=vertices)])
+
+    board.zones = [fill(1, "GND", 1.5, 1.5, 5.5, 2.5), fill(2, "signal", 8, 7, 9, 8),
+                   fill(3, "AGND", 1.5, 9.5, 2.5, 10.5)]
+    assert _legacy_projected_lvs_opens(board, HEIGHT) == ["signal (2 islands)", "AGND (2 islands)"]
 
 
 @pytest.fixture
