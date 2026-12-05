@@ -9,6 +9,9 @@ GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状�
 研发分支已整合逐层参考铜晋升守门、保存板端子身份核对和新增 LVS 开路网络检测。Case 5 的纯旋转样板与活动基线同为一处开路，但原供电开路已闭合，新增开路在 `/M2_P`。新规则用这份实板证据检出退步。现有预算候选的全量退步和活动基线保持原始记录。[参考铜 #31](https://github.com/Igzela/cloud-pcb-studio/pull/31) · [端子身份 #32](https://github.com/Igzela/cloud-pcb-studio/pull/32) · [开路网络 #34](https://github.com/Igzela/cloud-pcb-studio/pull/34)
 
 三姿态对照均已完成独立保存板核验。原姿态零开短路且顶层地铜仍少 33.859396 mm²。纯旋转留有一个新增开路和两层内铜退步。第三组按冻结源码、摆位和工具链从持久目录重跑，新增开路在 `/M2_N`，顶层与 In1 地铜分别少 36.674307 和 0.720243 mm²。独立 Gerber 复核把共通的 0.300 mm 边距定位到固定 USB 接口的两枚镀通焊盘。保留原槽孔的缩短铜盘样板已经复核。项目导出和 KiCad 9.0.2 原生导出均确认四层边距从 0.300 mm 提至 0.500 mm，两个目标孔环各层为 0.300 mm，整板独立 LVS 零开短路。原差分和参考铜结果未变。52 个装配包络和供应商铜盘规格仍待核验。后续以零开路原姿态为起点，对照差分与顶层参考铜，并复核固定接口料号。[整板对照与板边定位](../artifacts/optimization/diagnostics/20261203-case5-placement-routing/README.md) · [固定 USB 焊盘双导出对照](../artifacts/optimization/diagnostics/20261205-case5-usb-land/README.md)
+nUSB 原厂图显示槽到板边的名义距离为 2.65 mm，当前板为 2.30 mm。保留原铜盘并延长右板边 0.35 mm 后，四层 Gerber 最小间距为 0.500 mm，目标铜距为 0.650 mm，钻孔程序和全部铜几何一致。另一方案只缩短偏心铜盘，铜边距达到 0.500 mm，保留原槽。标准件 USB1065-30-A 已停产，实际订货料号和装配仍待核验。[供应商证据](../artifacts/optimization/diagnostics/20261205-case5-usb-mechanical/README.md) · [两个原生导出样板](../artifacts/optimization/diagnostics/20261205-case5-usb-alternatives/README.md)
+
+差分两组实测偏斜为 2.941910 和 3.469499 mm，上限均为 0.20 mm。三块保存板中，小绕线保持开短路和参考铜指标但仍超限。另两块达到长度门槛，分别与 /V12 和 GND 相交，已拒绝。继续在保留连续参考面的条件下联合布置差分对和局部障碍。[差分路径、坐标和三块诊断板](../artifacts/optimization/diagnostics/20261205-case5-usb-differential/README.md)
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
 
