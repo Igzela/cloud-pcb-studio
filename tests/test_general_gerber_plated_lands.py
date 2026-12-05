@@ -11,9 +11,12 @@ from kiutils.board import Board
 from kiutils.footprint import DrillDefinition, Footprint, Pad
 from kiutils.items.brditems import LayerToken, Via
 from kiutils.items.common import Net, Position
+from pygerber.gerberx3.api.v2 import GerberFile as PyGerberFile
+from pygerber.gerberx3.api.v2 import OnParserErrorEnum
 from shapely.geometry import box
 
-from cloud_pcb.general_solver.run_blind import _export_blind_gerbers
+from cloud_pcb.general_solver.run_blind import _audit_blind_output, _export_blind_gerbers
+from cloud_pcb.verify_gate.fabrication_lands import StrictCopperParser, audit_fabrication_lands
 
 
 HEIGHT = 12.0
@@ -60,6 +63,72 @@ def _flash_signatures(path, y_origin):
          getattr(flash.aperture, "w", None), getattr(flash.aperture, "h", None))
         for flash in GerberFile.open(path).objects if isinstance(flash, Flash)
     }
+
+
+@pytest.fixture
+def strict_inputs(monkeypatch):
+    inputs = []
+    original = PyGerberFile.parse
+
+    def counted(file, **options):
+        if options.get("on_parser_error") == OnParserErrorEnum.Raise:
+            inputs.append(file.source_code)
+        return original(file, **options)
+
+    monkeypatch.setattr(PyGerberFile, "parse", counted)
+    return inputs
+
+
+def test_solver_reuses_only_identical_copper_in_saved_land_audit(controlled_board, tmp_path, strict_inputs):
+    pcb = tmp_path / "routed.kicad_pcb"
+    controlled_board.to_file(str(pcb))
+    outline = box(0, 0, 10, HEIGHT)
+    _export_blind_gerbers(controlled_board, outline, {}, HEIGHT, tmp_path)
+    parser = StrictCopperParser(reuse=True)
+    solver = _audit_blind_output(controlled_board, outline, {}, tmp_path, HEIGHT, copper_parser=parser)
+    assert solver["pygerber_all_ok"] and len(solver["pygerber_by_layer"]) == 11
+    copper = [(tmp_path / f"{layer}.gbr").read_bytes().decode() for layer in COPPER_NAMES]
+    assert strict_inputs == list(dict.fromkeys(copper))
+    count = len(strict_inputs)
+
+    first = audit_fabrication_lands(pcb, tmp_path, y_flip_mm=HEIGHT, copper_parser=parser)
+    assert first["status"] == "PASS" and len(strict_inputs) == count
+    assert audit_fabrication_lands(pcb, tmp_path, y_flip_mm=HEIGHT) == first
+    assert strict_inputs[count:] == copper  # Independent verification starts fresh.
+
+    inner = tmp_path / "In1_Cu.gbr"
+    artwork = inner.read_bytes()
+    inner.write_bytes(artwork.replace(b"\n", b"\r\n"))
+    previous = len(strict_inputs)
+    changed = audit_fabrication_lands(pcb, tmp_path, y_flip_mm=HEIGHT, copper_parser=parser)
+    assert changed["status"] == "PASS" and changed["sha256"][str(inner)] != first["sha256"][str(inner)]
+    assert strict_inputs[previous:] == [inner.read_bytes().decode()]
+
+    inner.write_bytes(b"\n".join(line for line in artwork.split(b"\n") if not line.endswith(b"D03*")))
+    parser.parse(inner.read_bytes().decode())
+    missing = audit_fabrication_lands(pcb, tmp_path, y_flip_mm=HEIGHT, copper_parser=parser)
+    assert missing["status"] == "FAIL" and not missing["issues"]
+    assert {entry["reason"] for entry in missing["layers"]["In1.Cu"]["findings"]} == {"missing_land"}
+
+
+def test_failed_strict_copper_parse_is_retried(controlled_board, tmp_path, strict_inputs):
+    pcb = tmp_path / "routed.kicad_pcb"
+    controlled_board.to_file(str(pcb))
+    _export_blind_gerbers(controlled_board, box(0, 0, 10, HEIGHT), {}, HEIGHT, tmp_path)
+    inner = tmp_path / "In1_Cu.gbr"
+    original = inner.read_bytes()
+    bad = original.replace(b"D10*\n", b"D99*\n", 1)
+    assert bad != original
+    parser = StrictCopperParser(reuse=True)
+    parser.parse(original.decode())
+    inner.write_bytes(bad)
+    for attempt in (1, 2):
+        report = audit_fabrication_lands(pcb, tmp_path, y_flip_mm=HEIGHT, copper_parser=parser)
+        assert report["status"] == "UNKNOWN" and not report["passed"]
+        assert [issue["path"] for issue in report["issues"]] == [str(inner)]
+        assert strict_inputs.count(bad.decode()) == attempt
+    inner.write_bytes(original)
+    assert audit_fabrication_lands(pcb, tmp_path, y_flip_mm=HEIGHT, copper_parser=parser)["passed"]
 
 
 def test_plated_copper_uses_pad_masks_and_via_span(controlled_board, tmp_path):
