@@ -10,7 +10,7 @@ GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状�
 
 三姿态对照均已完成独立保存板核验。原姿态零开短路且顶层地铜仍少 33.859396 mm²。纯旋转留有一个新增开路和两层内铜退步。第三组按冻结源码、摆位和工具链从持久目录重跑，新增开路在 `/M2_N`，顶层与 In1 地铜分别少 36.674307 和 0.720243 mm²。独立 Gerber 复核把共通的 0.300 mm 边距定位到固定 USB 接口的两枚镀通焊盘。保留原槽孔的缩短铜盘样板已经复核。项目导出和 KiCad 9.0.2 原生导出均确认四层边距从 0.300 mm 提至 0.500 mm，两个目标孔环各层为 0.300 mm，整板独立 LVS 零开短路。原差分和参考铜结果未变。52 个装配包络和供应商铜盘规格仍待核验。后续以零开路原姿态为起点，对照差分与顶层参考铜，并复核固定接口料号。[整板对照与板边定位](../artifacts/optimization/diagnostics/20261203-case5-placement-routing/README.md) · [固定 USB 焊盘双导出对照](../artifacts/optimization/diagnostics/20261205-case5-usb-land/README.md)
 
-独立铜盘验收已提交 PR #37。七板旧制造包缺 1,532 处内层铜盘。试验导出和原生 KiCad 的逐层计数一致。旧排序会读取制板审计，因此单独进行主线和试验导出的 Case 5 同输入求解。另一项实板试验证实旧投影 LVS 会把补齐的信号铜盘误报为 GND 孤岛，实验分支已按独立保存板几何核正。[独立验收 #37](https://github.com/Igzela/cloud-pcb-studio/pull/37) · [求解对照状态与复跑方式](../artifacts/optimization/diagnostics/20261205-main-land-route-comparison/README.md)
+独立铜盘验收已通过 GitHub CI 并经 PR #37 合入主线，合并提交为 `15eb147`。七板旧制造包缺 1,532 处内层铜盘。试验导出和原生 KiCad 的逐层计数一致。旧排序会读取制板审计，因此单独进行主线和试验导出的 Case 5 同输入求解。另一项实板试验证实旧投影 LVS 会把补齐的信号铜盘误报为 GND 孤岛，实验分支已按独立保存板几何核正。[独立验收 #37](https://github.com/Igzela/cloud-pcb-studio/pull/37) · [求解对照状态与复跑方式](../artifacts/optimization/diagnostics/20261205-main-land-route-comparison/README.md)
 
 偏心焊盘的合成异网对照中，KiCad 原生 DRC 检出短路，旧项目 LVS 未检出。七板冻结输入没有非零偏移。已确认保存板的孔锚点和铜盘偏移应分开，工作流正在加入明确拒绝和迁移说明。[坐标审查、原生重放及七板字段统计](../artifacts/optimization/diagnostics/20261205-pad-offset-semantics/README.md)
 
