@@ -4,11 +4,11 @@
 
 ## 2026 年 12 月 5 日 · 主线验证与 Case 5
 
-GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状态已进入 `main`。差分端到端路径与最小线宽通过 PR #33 联合整合，合并提交 `c98f408` 的 GitHub 回归成功。[主线回归记录](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47050654560) · [线宽与差分整合](https://github.com/Igzela/cloud-pcb-studio/pull/33)
+GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状态已进入 `main`。差分端到端路径与最小线宽通过 PR #33 联合整合，合并提交 `c98f408` 的 GitHub 回归成功。[主线回归记录](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47050654560) · [线宽与差分整合](https://github.com/Igzela/cloud-pcb-studio/pull/33) KiCad 原生覆铜序列化已通过七板、32 个网层组合的几何对照并合入主线，提交为 `0a05ff9`。[覆铜格式整合 #35](https://github.com/Igzela/cloud-pcb-studio/pull/35)
 
 研发分支已整合逐层参考铜晋升守门、保存板端子身份核对和新增 LVS 开路网络检测。Case 5 的纯旋转样板与活动基线同为一处开路，但原供电开路已闭合，新增开路在 `/M2_P`。新规则用这份实板证据检出退步。现有预算候选的全量退步和活动基线保持原始记录。[参考铜 #31](https://github.com/Igzela/cloud-pcb-studio/pull/31) · [端子身份 #32](https://github.com/Igzela/cloud-pcb-studio/pull/32) · [开路网络 #34](https://github.com/Igzela/cloud-pcb-studio/pull/34)
 
-三姿态对照的原姿态和纯旋转均已通过独立保存板核验。原姿态零开短路且顶层地铜仍少 33.859396 mm²。纯旋转留有一个新增开路和两层内铜退步。第三组旋转加位移的临时输出随环境重启遗失，按冻结源码、摆位和工具链从持久目录续做。独立 Gerber 复核把共通的 0.300 mm 边距定位到固定 USB 接口的两枚镀通焊盘。下一步复查保留原孔的缩短铜盘样板和第三组保存板。[整板对照与板边定位](../artifacts/optimization/diagnostics/20261203-case5-placement-routing/README.md)
+三姿态对照的原姿态和纯旋转均已通过独立保存板核验。原姿态零开短路且顶层地铜仍少 33.859396 mm²。纯旋转留有一个新增开路和两层内铜退步。第三组旋转加位移的临时输出随环境重启遗失，按冻结源码、摆位和工具链从持久目录续做。独立 Gerber 复核把共通的 0.300 mm 边距定位到固定 USB 接口的两枚镀通焊盘。保留原槽孔的缩短铜盘样板已经复核。项目导出和 KiCad 9.0.2 原生导出均确认四层边距从 0.300 mm 提至 0.500 mm，两个目标孔环各层为 0.300 mm，整板独立 LVS 零开短路。原差分和参考铜结果未变。52 个装配包络和供应商铜盘规格仍待核验。第三组完成后另行复核。[整板对照与板边定位](../artifacts/optimization/diagnostics/20261203-case5-placement-routing/README.md) · [固定 USB 焊盘双导出对照](../artifacts/optimization/diagnostics/20261205-case5-usb-land/README.md)
 
 ## 2026 年 12 月 1 日 · 制板铜盘门禁
 
