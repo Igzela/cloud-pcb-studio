@@ -176,3 +176,26 @@ def test_default_roundrect_uses_local_dark_region(board_and_artwork):
     for layer, objects in geometry.items():
         _write_layer(gerbers / (layer + ".gbr"), [*objects, region])
     assert audit_fabrication_lands(pcb, gerbers, y_flip_mm=20)["passed"]
+
+
+def test_rotated_offset_land_must_follow_copper_center(board_and_artwork):
+    pcb, gerbers, geometry = board_and_artwork
+    board = Board.from_file(str(pcb))
+    pad = board.footprints[0].pads[1]
+    pad.drill.offset = Position(X=0.15, Y=0.25)
+    board.to_file(str(pcb))
+
+    stale = audit_fabrication_lands(pcb, gerbers, y_flip_mm=20)
+    assert stale["status"] == "FAIL"
+    for layer in ("F.Cu", "B.Cu"):
+        finding, = stale["layers"][layer]["findings"]
+        assert finding["source"]["pad"] == "2"
+        assert finding["reason"] == "missing_land"
+
+    # Saved angle 90° offsets the copper by (+0.25, -0.15) on the board.
+    # Gerber uses an inverted Y axis, so both output coordinates increase.
+    for layer in ("F_Cu", "B_Cu"):
+        objects = list(geometry[layer])
+        objects[1] = Flash(5.25, 17.15, ObroundAperture(1.0, 1.6, unit=MM), unit=MM)
+        _write_layer(gerbers / (layer + ".gbr"), objects)
+    assert audit_fabrication_lands(pcb, gerbers, y_flip_mm=20)["passed"]

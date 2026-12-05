@@ -26,6 +26,7 @@ from shapely.errors import GEOSException
 from shapely.geometry import Point, Polygon
 
 from cloud_pcb.general_solver.semantics import local_pad_polygon
+from cloud_pcb.layout_route.dsn_ses_bridge import _rotate_kicad
 from cloud_pcb.verify_gate.gerber_drc import COPPER_LAYERS, _gerbonara_obj_to_shapely
 
 _OUTER = frozenset(("F.Cu", "B.Cu"))
@@ -97,6 +98,12 @@ def _read_plated_lands(text: str, y_flip_mm: float) -> tuple[tuple[str, ...], li
             center = Point(float(pad.position.X), float(pad.position.Y))
             center = rotate(center, -float(footprint.position.angle or 0), origin=(0, 0))
             center = translate(center, xoff=float(footprint.position.X), yoff=float(footprint.position.Y))
+            if pad.drill.offset is not None:
+                offset = pad.drill.offset
+                if not all(math.isfinite(value) for value in (offset.X, offset.Y)):
+                    raise ValueError(f"{label}: non-finite copper land offset")
+                dx, dy = _rotate_kicad(offset.X, offset.Y, angle)
+                center = translate(center, xoff=dx, yoff=dy)
             outline = local_pad_polygon(dict(shape=pad.shape, w_mm=width, h_mm=height,
                                              x_rel_mm=0, y_rel_mm=0, roundrect_ratio=ratio,
                                              angle_rel_deg=0 if pad.shape == "circle" else angle))
