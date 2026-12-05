@@ -1,0 +1,59 @@
+{
+  "case": "case2",
+  "board_sha256": "f242faa94061a25ef2352d19921ba155db1ce9e272c6329fb8229539b6dd2dd7",
+  "native_version": "9.0.2",
+  "grid_mm": 1e-06,
+  "native_stderr": "",
+  "copper": [
+    {
+      "net": "+3.3V",
+      "layer": "In2.Cu",
+      "independent_area_mm2": 36.65541590136101,
+      "native_area_mm2": 36.65541590136101,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    },
+    {
+      "net": "+5V",
+      "layer": "In2.Cu",
+      "independent_area_mm2": 164.85296406496155,
+      "native_area_mm2": 164.85296406496155,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "independent_area_mm2": 3237.929004079998,
+      "native_area_mm2": 3237.929004079998,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "independent_area_mm2": 2606.062490714994,
+      "native_area_mm2": 2606.062490714994,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    },
+    {
+      "net": "GND",
+      "layer": "In1.Cu",
+      "independent_area_mm2": 3308.4119335599994,
+      "native_area_mm2": 3308.4119335599994,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    },
+    {
+      "net": "GND",
+      "layer": "In2.Cu",
+      "independent_area_mm2": 2859.215990629999,
+      "native_area_mm2": 2859.215990629999,
+      "symmetric_difference_mm2": 0.0,
+      "equal": true
+    }
+  ],
+  "passed": true,
+  "scope": "Saved zone fills only. Native KiCad API versus independent KiUtils/Shapely; no refill, DRC, or fabrication signoff."
+}

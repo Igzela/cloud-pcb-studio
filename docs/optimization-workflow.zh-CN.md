@@ -151,7 +151,15 @@ python -m scripts.compare_reference_pours baseline.kicad_pcb candidate.kicad_pcb
 
 保存地铜时，每层的共享切线使用相同精度。四位小数能保持有效铜环、孔洞及独立铜岛时沿用四位，否则重试 KiCad 支持的六位小数。两种精度都无法保持拓扑时，轮次记录求解失败。该步骤处理 KiCad 文件中的覆铜坐标，保留原始铜模型、布线和制造规则。[KiCad 坐标规范](https://dev-docs.kicad.org/en/file-formats/sexpr-intro/index.html#_board_coordinates)
 
-七板冻结走线重建后，独立解析均获得四层地铜证据，Case 11 顶层与未舍入铜的异或面积约 0.000136 mm²。KiCad 9.0.2 的原生导出试验无法加载重建板及两个旧板对照，原生兼容性仍需独立检查。[七板重建](../artifacts/optimization/diagnostics/20261128-case11-zone-serialization/seven-board-topology-serialization-replay.json) · [原生导出对照](../artifacts/optimization/diagnostics/20261128-case11-zone-serialization/native-gerber-export.txt)
+七板冻结走线重建后，独立解析均获得四层地铜证据，Case 11 顶层与未舍入铜的异或面积约 0.000136 mm²。初次原生导出记录了旧填充格式的加载失败。随后对照验证了下述格式修复。[七板重建](../artifacts/optimization/diagnostics/20261128-case11-zone-serialization/seven-board-topology-serialization-replay.json) · [初次原生导出对照](../artifacts/optimization/diagnostics/20261128-case11-zone-serialization/native-gerber-export.txt)
+
+通用求解器保存地铜和电源岛时采用 KiCad 默认的多边形填充模式，并显式标记保存的多边形已是铜面。KiCad 9 会拒绝旧文件中的 `(mode solid)`。只删除该字段会触发旧格式的转换，把轮廓向外扩大半个最小铜宽。本修复同时保留保存铜面的实际边界。[KiCad 9.0.2 解析器](https://github.com/KiCad/kicad-source-mirror/blob/9.0.2/pcbnew/pcb_io/kicad_sexpr/pcb_io_kicad_sexpr_parser.cpp#L7240-L7266)
+
+七板冻结文件的副本仅更改这两个格式字段后，KiCad 9.0.2 均可加载。按 KiCad 的 1 nm 坐标单位复核，32 个网与铜层组合的铜面差异面积为零。独立覆铜拓扑复核仍单独记录。历史 Board 1 文件还有内层覆铜记录与反焊盘问题，需另行验证。[原生解析对照](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/cli-status.json) · [七板铜面复核](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/seven-board-native-fill-audit.json)
+
+Case 1 和完成覆铜精度修复的 Case 11 都通过了 KiCad 9.0.2 原生加载、另存与重读。按 1 nm 精度对照，网络绑定、焊盘与钻孔、走线及各层保存铜面一致，独立 LVS 开短路和非热焊盘内过孔均保持为零。KiCad 清除了 Case 1 四个无网络安装孔的编号，并规范化了坐标文本。[1 nm 往返对照](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/roundtrip-precision.json) · [独立审计](../artifacts/optimization/diagnostics/20261128-native-kicad-zone-format/roundtrip-host.json)
+
+综合回归在环境重启后复用 Case 1–3，随后从头完成 Case 4 和 5。383 项 pytest 通过。五板的原生绘图各导出四个铜层，KiCad 与 KiUtils 独立读回的 23 个网与铜层组合在 1 nm 网格上完全一致。逐板比较发现 Case 3 线长从 1123.486 降至 1115.612 mm，Case 4 从 3226.585 增至 3237.298 mm，Case 5 独立开路从 1 增至 2。轮次中断于 Case 10，Case 11 尚未开始，活动基线继续使用原轮次。综合回归使用铜盘修复之前的内部 Gerber 导出器。[前四个检查点的比较](../artifacts/optimization/diagnostics/20261130-native-zone-resumed-checkpoints/checkpoint-comparison.json) · [Case 5 原生铜面数据](../artifacts/optimization/diagnostics/20261130-native-zone-resumed-checkpoints/geometry/case5.json) · [综合回归归档](https://github.com/Igzela/cloud-pcb-studio/tree/work/pcb-verification-integrity)
 
 每轮任务来自真实报告；按任务类别选通用改动，补独立测试，完整运行上述流程，再依据证据决定是否保留。这就是持续优化的工作单元。
 
