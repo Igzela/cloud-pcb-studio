@@ -23,6 +23,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 
 from cloud_pcb.general_solver.optimization import atomic_json,compare_candidate,digest,input_conflicts,report_metrics,triage,write_review
+from cloud_pcb.verify_gate.fabrication_drills import FABRICATION_DRILL_ARTIFACTS
 from scripts.run_blind_v3 import code_fingerprint
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -136,6 +137,17 @@ def unfinalized_attempts():
         return _read_unfinalized_attempts(directory, 'unknown')
 
 
+def verify_measured_drill_artifacts(entry, metrics):
+    """Ensure the archived digests describe the exact bytes used for measurement."""
+    measured = metrics.get('fabrication_drills', {}).get('input_sha256')
+    if measured is None:
+        return
+    for name, filename in FABRICATION_DRILL_ARTIFACTS.items():
+        relative = str(Path(entry['outdir']) / filename)
+        if entry['artifacts'].get(relative) != measured[name]:
+            raise ValueError('measured fabrication artifact differs from archive: ' + relative)
+
+
 def baseline_measurements(suite,pointer):
     manifest=verify_manifest(pointer)
     entries={str(c.get('id',c.get('case'))):c for c in manifest['cases']};result={};reports={};details={}
@@ -146,7 +158,8 @@ def baseline_measurements(suite,pointer):
         entry=entries[key]
         if entry['spec_sha256']!=case['spec_sha256']:raise ValueError('baseline input differs from suite: '+case['id'])
         directory=local_path(entry['outdir']);report=json.loads((directory/'blind_run_report.json').read_text());spec=json.loads(local_path(case['spec']).read_text())
-        result[case['id']]=report_metrics(report,directory/'routed.kicad_pcb',spec)
+        result[case['id']]=report_metrics(report,directory/'routed.kicad_pcb',spec,verify_drills=True)
+        verify_measured_drill_artifacts(entry,result[case['id']])
         reports[case['id']]=report
         details[case['id']]=dict(ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],artifact_directory=str(directory.relative_to(ROOT)))
     return result,reports,details
@@ -308,7 +321,7 @@ def run_round(args):
                 spec_bytes = read_copied_input(copied, expected_sha)
                 if rc!=0:raise RuntimeError('solver process exit '+str(rc))
                 report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(spec_bytes);browser=inspect_browser(out)
-                metrics=report_metrics(report,out/'routed.kicad_pcb',spec)
+                metrics=report_metrics(report,out/'routed.kicad_pcb',spec,verify_drills=True)
                 if not browser['passed']:metrics['evidence_errors'].append('browser assembly verification failed')
                 if jvm_runtime is not None:
                     comparison = report.get('freerouting_comparison') or {}
@@ -341,6 +354,9 @@ def run_round(args):
         assert_unchanged(snapshot,args.suite)
         for name, expected_sha in manifest.get('inputs', {}).items():
             read_copied_input(name, expected_sha)
+        for entry in manifest['cases']:
+            if entry['status'] == 'complete':
+                verify_measured_drill_artifacts(entry, result['measurements'][entry['id']])
     except Exception as exc:
         manifest['status']=result['status']='invalidated'
         result['decision']=manifest['decision']=dict(eligible_for_baseline=False,engineering_pass=None,reason=str(exc))
