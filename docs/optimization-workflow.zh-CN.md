@@ -225,3 +225,14 @@ python -m scripts.optimize_pcb run \
 机械审计及 WebGL 共用实际板厚、架高和器件高度的 Z 区间。人工对照从 KiCad 实际板面与姿态恢复包络，求解器底面包络按局部 X 镜像。旧版盲输入若无法确定外部底面不对称包络的镜像方向，仍记为未核实。失败轮次可独立校验日志和产物哈希，基线资格仍要求完整轮次。
 
 兼容轮按用户指示停止。已记录完整的 pytest 日志，247 项通过，耗时 81.65 秒。Case 1–5 的板级证据和 Chromium 结果已完成，其中 Case 5 回到未完成连接 9、独立开路 9、间距 0，固定接口铜距仍为 0.30 mm。Case 10 的求解在路由阶段停止，Case 11 与两个密封批次均未启动。原清单保留停止时的状态。独立收据记录了停止时间、已完成的五块板和所有已产生文件的哈希。当前基线仍由先前完整的七板轮次提供。[停止收据](../artifacts/optimization/runs/20261120T093429914289Z-legacy-first-two-sided.stopped.json) · [完整 pytest 日志](../artifacts/optimization/runs/20261120T093429914289Z-legacy-first-two-sided/pytest.log)
+
+## 独立核对镀通铜盘
+
+```bash
+source scripts/env.sh
+python -m scripts.verify_fabrication_lands routed.kicad_pcb gerbers/ --y-flip-mm 45 > lands.json
+```
+
+`--y-flip-mm` 取本轮 `effective_spec.json` 中的 `board_outline_mm.height`。命令从保存的 KiCad 板读取镀通焊盘和贯通过孔，检查原生求解器 Gerber 的铜层、图元形状、坐标及正负极性，并记录输入文件的 SHA-256。相接走线或大块覆铜无法替代预期的铜盘图元。退出码 `0`、`1`、`2` 分别对应 `PASS`、`FAIL`、`UNKNOWN`。条件铜层、非贯通孔和无法解析的图元会产生可定位的证据问题。
+
+独立核对可诊断已封存的旧制造包。其结果供 CAM 检查使用，后续生产导出或晋升门禁的调整需另外验收。
