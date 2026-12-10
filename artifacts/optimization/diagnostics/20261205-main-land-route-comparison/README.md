@@ -19,3 +19,5 @@
 在各自保存板上重复旧、新导出，均确认修复后内层各匹配 140/140 个铜盘。旧图各只匹配 40/140。试验导出报告中的 `GND (101 islands)` 来自旧投影 LVS 把信号铜盘并入地网。用保存板实际地网填铜复算后，只移除了这条假报，两个真实开路都保留。活动基线资格继续按完整七板回归和独立审计判断。
 
 [两块保存板差异](final-comparison/pilot-comparison.json) · [试验板归档和复核](final-comparison/plated-lands-boards-and-audit.tar.gz) · [新旧投影 LVS 复算](final-comparison/fixed-legacy-lvs-recheck.json) · [所有新增文件的哈希](final-comparison/SHA256SUMS)
+
+逐 pass 日志复核确认初始两臂共有耦合 12 pass、独立 10 pass 的相同工作统计，试验臂在后续更好解出现前耗尽内部 110 秒上限。最终路径下的 `board.dsn` 已被获胜候选覆盖。首次 DSN 的缺口需要单独补证。[预算截断和首份输入证据](../20261210-pre-export-variance/README.md)
