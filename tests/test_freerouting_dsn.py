@@ -88,11 +88,11 @@ def test_npth_round_hole_and_rotated_offset_slot_have_conservative_four_layer_gu
     assert {guard[1] for guard in guards[:4]} == layers
     assert {guard[1] for guard in guards[4:]} == layers
 
-    # Compute actual drill centers in DSN's y-up frame. Include the noninteger
-    # footprint center, rotation, drill offset and both ends of the slot sweep.
+    # KiCad keeps the slot at the pad anchor even when its shape offset is set.
+    # Include the noninteger footprint center and rotation in DSN's y-up frame.
     theta = math.radians(30)
-    center_x = 13.1234 + 2 + .3 * math.cos(theta) - .1 * math.sin(theta)
-    center_y = -16.4567 + 1 + .3 * math.sin(theta) + .1 * math.cos(theta)
+    center_x = 13.1234 + 2
+    center_y = -16.4567 + 1
     ends = [
         (center_x + sign * .9 * math.cos(theta), center_y + sign * .9 * math.sin(theta))
         for sign in (-1, 1)

@@ -55,6 +55,7 @@ from shapely.geometry.polygon import orient as shp_orient
 from shapely.ops import split as shp_split
 from shapely.ops import unary_union
 
+from cloud_pcb.general_solver.geometry import UnsupportedPadOffset, require_centered_drill_pads
 from cloud_pcb.layout_route.dsn_ses_bridge import (
     _footprint_ref,
     _rotate_kicad,
@@ -2010,6 +2011,7 @@ def _export_blind_gerbers(
     gerber_dir: Path,
 ) -> list[str]:
     """Export RS-274X Gerbers + PTH/NPTH Excellon drills with rotated oval/roundrect pads."""
+    require_centered_drill_pads(board)
     gerber_dir.mkdir(parents=True, exist_ok=True)
 
     def _gy(yk: float) -> float:
@@ -2202,6 +2204,7 @@ def _audit_blind_output(
     H: float,
 ) -> dict[str, Any]:
     """Run strict independent PyGerber + Gerbonara + Shapely LVS/DRC + GND continuity audit."""
+    require_centered_drill_pads(board)
     pygerber_ok: dict[str, bool] = {}
     cu_unions: dict[str, Any] = {}
     flashes: dict[str, list[Any]] = {}
@@ -2869,11 +2872,21 @@ def _run_dense_escape_candidate(
 def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAULT_OUTDIR, *, derive_power: bool = False, scoped_power: bool = False, external_placement: dict[str, Any] | None = None, octagonal_fanout: bool = False, value_normalize: bool = False, freerouting_jvm: bool = False, direct_repair: bool = False, placement_recovery: bool = False, two_sided_recovery: bool = False, dense_escape_repair: bool = False) -> dict[str, Any]:
     """Execute end-to-end blind PCB build on any blind_spec.json."""
     from cloud_pcb.general_solver.electrical import derive_electrical_requirements
+
+    raw_spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    for component in raw_spec.get("components", []):
+        for pad in component.get("pads", []):
+            offset = pad.get("drill_offset_mm", [0, 0])
+            if (not isinstance(offset, list) or len(offset) != 2
+                    or any(type(value) not in (int, float) or value != 0 for value in offset)):
+                raise UnsupportedPadOffset(
+                    f"{component['refdes']} pad {pad.get('num')!r}: "
+                    f"unsupported drill_offset_mm {offset!r}"
+                )
     secondary_runtime = None
     if freerouting_jvm:
         from cloud_pcb.layout_route.freerouting_runtime import resolve_freerouting_jvm
         secondary_runtime = resolve_freerouting_jvm(PROJECT_ROOT)
-    raw_spec = json.loads(spec_path.read_text(encoding="utf-8"))
     spec, electrical_derivations = derive_electrical_requirements(raw_spec, scoped=scoped_power) if derive_power or scoped_power else (raw_spec, [])
     outdir.mkdir(parents=True, exist_ok=True)
     gerber_dir = outdir / "gerbers"

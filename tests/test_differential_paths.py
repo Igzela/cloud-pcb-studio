@@ -1,7 +1,7 @@
 """Independent endpoint length controls for a small, fully named pair."""
 
 from kiutils.board import Board
-from kiutils.footprint import Footprint, Pad
+from kiutils.footprint import DrillDefinition, Footprint, Pad
 from kiutils.items.brditems import Segment, Stackup, StackupLayer, Via
 from kiutils.items.common import Net, Position
 import pytest
@@ -83,3 +83,17 @@ def test_missing_pad_geometry_cannot_satisfy_skew_limit(pair_board):
     pair = measure_differential_paths(board, spec)['pairs'][0]
     assert pair['status'] == 'UNKNOWN'
     assert 'lacks a supported copper pad shape' in pair['paths']['signal+']['reason']
+
+
+def test_offset_terminal_does_not_measure_from_its_hole_anchor(pair_board):
+    board, spec = pair_board
+    pad = board.footprints[0].pads[0]
+    pad.type = 'thru_hole'
+    pad.drill = DrillDefinition(diameter=.2, offset=point((0, 0)))
+    assert measure_differential_paths(board, spec)['passed']
+
+    pad.drill.offset.X = .25
+    result = measure_differential_paths(board, spec)
+    assert not result['passed']
+    assert result['pairs'][0]['status'] == 'UNKNOWN'
+    assert 'ap-1 has an unsupported offset copper terminal' in result['pairs'][0]['paths']['signal+']['reason']
