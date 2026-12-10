@@ -239,6 +239,27 @@ def test_losing_previously_measured_path_evidence_invalidates_the_comparison():
     assert decision['invalid'][0]['pair'] == ['test+', 'test-']
 
 
+@pytest.mark.parametrize('status', ['UNKNOWN', 'FAIL'])
+def test_known_terminal_bypass_cannot_be_hidden_by_improved_connectivity(status):
+    before = differential_measurement('UNKNOWN', [.10, .10], opens=1, unrouted=1)
+    before['differential_paths']['pairs'][0]['reason_code'] = 'terminal_pad_bypass'
+    after = differential_measurement(status, [.5, .5])
+    if status == 'UNKNOWN':
+        after['differential_paths']['pairs'][0]['reason_code'] = 'terminal_pad_bypass'
+    decision = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline'] and decision['improvements']
+    assert len(decision['invalid']) == 1 and decision['invalid'][0]['pair'] == ['test+', 'test-']
+
+
+def test_terminal_bypass_invalidates_even_when_previous_pair_was_generically_unknown():
+    before = differential_measurement('UNKNOWN', opens=1, unrouted=1)
+    after = differential_measurement('UNKNOWN', [.1, .1])
+    after['differential_paths']['pairs'][0]['reason_code'] = 'terminal_pad_bypass'
+    decision = compare_candidate({'board': before}, {'board': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline']
+    assert decision['invalid'][0]['pair'] == ['test+', 'test-']
+
+
 def test_compare_skew_accounts_for_alignment_interval_and_respects_limit():
     before = differential_measurement('FAIL', [.605, .607])
     after = differential_measurement('FAIL', [.606, .608])

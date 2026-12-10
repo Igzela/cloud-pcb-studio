@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 
+from cloud_pcb.verify_gate.differential_paths import TERMINAL_PAD_BYPASS
 from cloud_pcb.verify_gate.fabrication_drills import FABRICATION_DRILL_ARTIFACTS, FABRICATION_DRILL_GATE, audit_fabrication_drill_files
 from cloud_pcb.verify_gate.trace_widths import MINIMUM_TRACK_WIDTH_MM, TRACK_WIDTH_GATE, audit_trace_width_file
 
@@ -139,11 +140,20 @@ def report_metrics(report, pcb=None, spec=None, *, verify_drills=False):
 def _compare_differential_paths(case, before, after, regressions, improvements, invalid):
     """Require retained evidence and compare excess skew only beyond measurement bounds."""
     candidates = {(pair['pos_net'], pair['neg_net']): pair for pair in after.get('differential_paths', {}).get('pairs', [])}
+    bypasses = {key for key, current in candidates.items() if current.get('reason_code') == TERMINAL_PAD_BYPASS}
+    for key in sorted(bypasses):
+        invalid.append(dict(case=case, pair=list(key), reason='terminal copper makes the nominal skew pass ambiguous'))
     for pair in before.get('differential_paths', {}).get('pairs', []):
+        key = pair['pos_net'], pair['neg_net']
+        if key in bypasses:
+            continue
+        current = candidates.get(key)
+        if pair.get('reason_code') == TERMINAL_PAD_BYPASS:
+            if current is None or current['status'] != 'PASS' or current['max_skew_mm'] != pair['max_skew_mm']:
+                invalid.append(dict(case=case, pair=list(key), reason='known terminal copper bypass remains unresolved'))
+            continue
         if pair['status'] == 'UNKNOWN':
             continue
-        key = pair['pos_net'], pair['neg_net']
-        current = candidates.get(key)
         if current is None or current['status'] == 'UNKNOWN' or current['max_skew_mm'] != pair['max_skew_mm']:
             invalid.append(dict(case=case, pair=list(key), reason='known differential path evidence unavailable or changed'))
             continue
