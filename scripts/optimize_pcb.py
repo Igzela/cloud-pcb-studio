@@ -31,6 +31,11 @@ from scripts.run_blind_v3 import code_fingerprint
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_SUITE=ROOT/'benchmark_case/optimization_suite.json'
 STATE=ROOT/'artifacts/optimization/state.json'
+REFRESHED_CASE_ARTIFACTS = frozenset((
+    'browser.log', 'assembly_browser_report.json', 'assembly_oblique.png',
+    'assembly_top.png', 'assembly_side.png', 'assembly_black.png',
+    'reference_pour_comparison.json', 'metrics.json',
+))
 
 
 def now():return datetime.now(timezone.utc).isoformat()
@@ -367,6 +372,22 @@ def copy_resume_case(resumed_from, case_id, artifacts, out, expected_sha):
             raise ValueError('resume donor case artifact hash changed: ' + key)
 
 
+def verify_reused_artifacts(entry, donor_artifacts):
+    """Bind reviewed solver output to the copied donor, excluding refreshed review files."""
+    def solver_artifacts(files, directory):
+        return {
+            str(Path(name).relative_to(directory)): sha
+            for name, sha in files.items()
+            if str(Path(name).relative_to(directory)) not in REFRESHED_CASE_ARTIFACTS
+        }
+
+    before = solver_artifacts(donor_artifacts, entry['reused_from'])
+    after = solver_artifacts(entry['artifacts'], entry['outdir'])
+    if before != after:
+        changed = sorted(name for name in before.keys() | after.keys() if before.get(name) != after.get(name))
+        raise ValueError('reused solver artifacts changed during review: ' + ', '.join(changed))
+
+
 def run_round(args):
     suite=read_suite(args.suite);pointer=active_pointer(suite)
     all_ids={c['id'] for c in suite['cases'] if c['split']=='regression'}
@@ -484,6 +505,8 @@ def run_round(args):
         for entry in manifest['cases']:
             if entry['status'] == 'complete':
                 verify_measured_drill_artifacts(entry, result['measurements'][entry['id']])
+                if 'reused_from' in entry:
+                    verify_reused_artifacts(entry, reusable[entry['id']])
     except Exception as exc:
         manifest['status']=result['status']='invalidated'
         result['decision']=manifest['decision']=dict(eligible_for_baseline=False,engineering_pass=None,reason=str(exc))

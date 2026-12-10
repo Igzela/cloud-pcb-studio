@@ -165,6 +165,25 @@ def measurement(**kwargs):
     return metrics
 
 
+def stub_measure_drills(_report, pcb, _spec, *, verify_drills):
+    assert verify_drills
+    metrics = measurement()
+    metrics['fabrication_drills'] = {
+        'status': 'PASS',
+        'input_sha256': {name: digest(pcb.parent / relative)
+                         for name, relative in FABRICATION_DRILL_ARTIFACTS.items()},
+    }
+    return metrics
+
+
+def write_stub_solver_outputs(directory, board):
+    (directory / 'blind_run_report.json').write_text(json.dumps(report()))
+    (directory / 'routed.kicad_pcb').write_text(board)
+    (directory / 'gerbers').mkdir()
+    (directory / 'gerbers/PTH.drl').write_text('plated holes')
+    (directory / 'gerbers/NPTH.drl').write_text('nonplated holes')
+
+
 def test_an_aggregate_gain_cannot_hide_a_new_open_on_another_board():
     before={'a':measurement(opens=5,unrouted=5),'b':measurement()}
     after={'a':measurement(),'b':measurement(opens=1,unrouted=1)}
@@ -422,6 +441,8 @@ def test_failing_tests_prevent_solver_start_and_baseline_promotion(tmp_path,monk
     ('remove_input', 'candidate integrity check failed'),
     ('change_board', 'candidate integrity check failed'),
     ('change_archive', 'candidate integrity check failed'),
+    ('drill_changed_in_review', 'measured fabrication artifact differs from archive'),
+    ('drill_changed_after_checkpoint', 'candidate integrity check failed'),
     (None, None),
 ])
 def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path, monkeypatch, mutation, error):
@@ -444,7 +465,13 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
     monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
         {'board': measurement(opens=1, unrouted=1)}, {}, {'board': {'artifact_directory': 'historical'}},
     ))
-    monkeypatch.setattr(workflow, 'report_metrics', lambda *_, **__: measurement())
+    def measure_then_mutate(report, pcb, spec, *, verify_drills):
+        metrics = stub_measure_drills(report, pcb, spec, verify_drills=verify_drills)
+        if mutation == 'drill_changed_in_review':
+            (pcb.parent / 'gerbers/PTH.drl').write_text('changed after independent measurement')
+        return metrics
+
+    monkeypatch.setattr(workflow, 'report_metrics', measure_then_mutate)
     audited = []
 
     def inspect_browser(directory):
@@ -463,8 +490,7 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
             assert copied.read_bytes() == spec.read_bytes()
             if mutation == 'after_solver':
                 copied.write_text('{}')
-            (log.parent / 'blind_run_report.json').write_text(json.dumps(report()))
-            (log.parent / 'routed.kicad_pcb').write_text('candidate copper')
+            write_stub_solver_outputs(log.parent, 'candidate copper')
         return 0
 
     monkeypatch.setattr(workflow, 'sourced_process', run_child)
@@ -487,6 +513,8 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
                 (directory / 'board/routed.kicad_pcb').write_text('changed after case hashing')
             elif mutation == 'change_archive':
                 (directory / 'source.tar.gz').write_text('changed after source freeze')
+            elif mutation == 'drill_changed_after_checkpoint':
+                (directory / 'board/gerbers/NPTH.drl').write_text('changed after case archive')
 
     monkeypatch.setattr(workflow, 'write_review', change_final_evidence)
     args = SimpleNamespace(suite=suite, cases='all', label='integrity-test', hypothesis='check candidate evidence', case_timeout=1, variant='stable')
@@ -508,7 +536,8 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
         assert manifest['status'] == 'invalidated'
         assert not manifest['decision']['eligible_for_baseline']
         assert error in manifest['decision']['reason']
-        assert workflow.latest_round_status()['integrity'] == 'unverified'
+        expected_integrity = 'verified' if mutation == 'drill_changed_in_review' else 'unverified'
+        assert workflow.latest_round_status()['integrity'] == expected_integrity
     else:
         assert state['active_baseline']['sha256'] == digest(path)
         assert state['history'][0]['previous'] == old_pointer
@@ -534,9 +563,10 @@ def resume_round(tmp_path, monkeypatch):
     ]}))
     monkeypatch.setattr(workflow, 'source_snapshot', lambda _: {source.name: digest(source), suite.name: digest(suite)})
     monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
-        {case: measurement(opens=1, unrouted=1) for case in selected}, {}, {},
+        {case: measurement(opens=1, unrouted=1) for case in selected}, {},
+        {case: {'artifact_directory': 'historical'} for case in selected},
     ))
-    monkeypatch.setattr(workflow, 'report_metrics', lambda *_: measurement())
+    monkeypatch.setattr(workflow, 'report_metrics', stub_measure_drills)
     audits = []
 
     def inspect(out):
@@ -551,8 +581,7 @@ def resume_round(tmp_path, monkeypatch):
         commands.append((argv[2], log.parent.name))
         log.write_text('1 passed in 0.01s')
         if argv[2] != 'pytest':
-            (log.parent / 'blind_run_report.json').write_text(json.dumps(report()))
-            (log.parent / 'routed.kicad_pcb').write_text('fresh board')
+            write_stub_solver_outputs(log.parent, 'fresh board')
         return 0
 
     monkeypatch.setattr(workflow, 'sourced_process', run_child)
@@ -563,8 +592,8 @@ def resume_round(tmp_path, monkeypatch):
     saved_input.write_bytes(spec.read_bytes())
     complete = donor / 'case1'
     complete.mkdir()
+    write_stub_solver_outputs(complete, 'checked donor board')
     files = {
-        'blind_run_report.json': json.dumps(report()), 'routed.kicad_pcb': 'checked donor board',
         'solver.log': 'donor solver log', 'assembly.html': '<html></html>',
         'assembly_browser_report.json': '{"passed": true}', 'metrics.json': '{}',
         'nested/router.log': 'nested provenance',
@@ -627,6 +656,23 @@ def test_resume_copies_complete_cases_and_reaudits_all(tmp_path, resume_round, s
     assert manifest['cases'][0]['reused_from'] == result['case_details']['case1']['reused_from']
     assert 'reused_from' not in manifest['cases'][1]
     assert {path: digest(path) for path in attempt.donor.rglob('*') if path.is_file()} == donor_files
+
+
+def test_resume_rejects_changed_drill_even_if_it_passes_review(tmp_path, monkeypatch, resume_round):
+    original_browser = workflow.inspect_browser
+
+    def inspect_after_replacing_drill(directory):
+        if directory.name == 'case1':
+            (directory / 'gerbers/PTH.drl').write_text('different plated holes')
+        return original_browser(directory)
+
+    monkeypatch.setattr(workflow, 'inspect_browser', inspect_after_replacing_drill)
+    assert workflow.run_round(resume_round.args) == 1
+    pointer = json.loads((resume_round.donor.parent.parent / 'last_run.json').read_text())
+    result = json.loads((tmp_path / pointer['directory'] / 'result.json').read_text())
+    assert not pointer['promoted'] and result['status'] == 'invalidated'
+    assert 'reused solver artifacts changed during review: gerbers/PTH.drl' in result['decision']['reason']
+    assert (resume_round.complete / 'gerbers/PTH.drl').read_text() == 'plated holes'
 
 
 def test_resume_rechecks_artifact_bytes_after_pytest(tmp_path, monkeypatch, resume_round):

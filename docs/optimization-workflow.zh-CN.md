@@ -55,6 +55,8 @@ python -m scripts.optimize_pcb run \
 
 中断后可在原 `run` 命令加 `--resume-from artifacts/optimization/runs/<轮次目录>`，并使用与原轮次一致的源码、套件、选板、变体、预算、工具链和基线。恢复新建轮次目录并重跑完整 pytest。只有清单标为 `complete` 且输入、文件集合和哈希均经复核的板可以复制。其余板在新目录重新求解。所有候选板重新进行浏览器检查、指标计算及与基线的比较，沿用全量晋升判定。新清单记录来源清单的哈希与逐板复用路径，原轮次证据保留。旧轮次的源码指纹或运行时记录无法匹配时，按正常命令启动新实验。
 
+复用板的求解产物在复审后必须仍与来源清单逐文件一致，浏览器报告、截图、比较结果与测量结果可重建。PTH 和 NPTH 同时核对本次测量所读文件的 SHA-256。若换入物理孔位相同但字节变化的钻孔文件，独立孔位验收可通过，整轮仍因来源证据变化失效。[Case 1 实板复验](../artifacts/optimization/diagnostics/20261210-resume-main/README.md)
+
 在综合验证分支的真实 Case 1 检查点上演练了复制和复验。39 个文件通过哈希检查，副本的 PCB 字节一致，离线 Chromium 重新生成图像和报告，重新测量的指标与原记录一致。原检查点未改变，旧版不匹配的清单被拒绝。演练不改变正在运行的轮次及活动基线。[实板检查点演练](../artifacts/optimization/diagnostics/20261129-resume-case1/checkpoint-replay.json)
 
 执行环境重启后，综合验证分支使用原轮次清单恢复。新轮次完整重跑 pytest，383 项通过，耗时 116.74 秒。Case 1、2、3 分别复用 39、39、63 项哈希匹配的产物，浏览器复验后的产物哈希与原记录一致。KiCad 9.0.2 也读取了清单中的三份确切 PCB，并分别导出四个铜层。之后 Case 4 和 Case 5 从头完成，环境在 Case 10 求解期间中断。最新归档包含五个完整检查点和 Case 10 的未验收文件，Case 11 尚未开始。活动基线仍为原轮次。[环境重启续跑证据](../artifacts/optimization/diagnostics/20261130-resume-after-restart/receipt.json) · [最新回归与接续命令](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-verification-integrity/docs/research-status.zh-CN.md)
