@@ -2197,6 +2197,47 @@ def _pad_world_polygon(fp: Footprint, pad: Pad, H: float) -> Any:
     return g_kicad
 
 
+def _legacy_projected_lvs_opens(board: Board, H: float) -> list[str]:
+    """Retain the projected diagnostic using the saved fill of each ground net."""
+    from cloud_pcb.verify_gate.reference_pours import _collect_fills
+
+    net_geoms: dict[str, list[Any]] = defaultdict(list)
+    net_by_num = {net.number: net.name for net in board.nets}
+    for fp in board.footprints:
+        for pad in fp.pads:
+            if not _is_copper_pad(pad) or not pad.net or not pad.net.name:
+                continue
+            geometry = _pad_world_polygon(fp, pad, H)
+            if geometry is not None:
+                net_geoms[pad.net.name].append(geometry)
+    for item in board.traceItems:
+        if isinstance(item, Segment):
+            name = net_by_num.get(int(item.net), "")
+            if name:
+                line = ShpLineString([(float(item.start.X), H - float(item.start.Y)),
+                                      (float(item.end.X), H - float(item.end.Y))])
+                net_geoms[name].append(line.buffer(max(float(item.width) / 2.0, 0.02)))
+        elif isinstance(item, Via):
+            name = net_by_num.get(int(item.net), "")
+            if name:
+                point = ShpPoint(float(item.position.X), H - float(item.position.Y))
+                net_geoms[name].append(point.buffer(float(item.size) / 2.0))
+
+    for name, geometry in net_geoms.items():
+        if _is_gnd_net(name):
+            fills, layer_issues, issues = _collect_fills(board, name)
+            if not issues and not layer_issues.get("In1.Cu"):
+                geometry.extend(shp_translate(shp_scale(polygon, xfact=1.0, yfact=-1.0, origin=(0, 0)), yoff=H)
+                                for polygon in fills.get("In1.Cu", ()))
+
+    opens = []
+    for name, pieces in net_geoms.items():
+        merged = unary_union(pieces)
+        if merged.geom_type == "MultiPolygon":
+            opens.append(f"{name} ({len(merged.geoms)} islands)")
+    return opens
+
+
 def _audit_blind_output(
     board: Board,
     board_poly: ShpPolygon,
@@ -2253,38 +2294,9 @@ def _audit_blind_output(
         if not u.is_empty:
             edge_margins[lname] = round(float(g_poly.exterior.distance(u)), 4)
 
-    # Full 3D LVS connectivity including GND plane continuity across In1_Cu / In2_Cu / PTH / Vias
-    net_geoms: dict[str, list[Any]] = defaultdict(list)
+    lvs_opens = _legacy_projected_lvs_opens(board, H)
     net_by_num = {n.number: n.name for n in board.nets}
     gnd_names = {n.name for n in board.nets if _is_gnd_net(n.name)} or {"GND"}
-    for fp in board.footprints:
-        for pad in fp.pads:
-            if not _is_copper_pad(pad) or not pad.net or not pad.net.name:
-                continue
-            pg = _pad_world_polygon(fp, pad, H)
-            if pg is not None:
-                net_geoms[pad.net.name].append(pg)
-    for item in board.traceItems:
-        if isinstance(item, Segment):
-            nname = net_by_num.get(int(item.net), "")
-            if nname:
-                ls = ShpLineString([(float(item.start.X), H - float(item.start.Y)), (float(item.end.X), H - float(item.end.Y))])
-                net_geoms[nname].append(ls.buffer(max(float(item.width) / 2.0, 0.02)))
-        elif isinstance(item, Via):
-            nname = net_by_num.get(int(item.net), "")
-            if nname:
-                net_geoms[nname].append(ShpPoint(float(item.position.X), H - float(item.position.Y)).buffer(float(item.size) / 2.0))
-
-    for gn in gnd_names:
-        if gn in net_geoms and not cu_unions["In1_Cu.gbr"].is_empty:
-            net_geoms[gn].append(cu_unions["In1_Cu.gbr"])
-
-    lvs_opens: list[str] = []
-    merged_nets = {k: unary_union(v) for k, v in net_geoms.items() if v}
-    for nname, g in merged_nets.items():
-        n_comp = len(list(g.geoms)) if g.geom_type == "MultiPolygon" else 1
-        if n_comp > 1:
-            lvs_opens.append(f"{nname} ({n_comp} islands)")
 
     layer_net_geoms: dict[str, dict[str, list[Any]]] = {"F.Cu": defaultdict(list), "B.Cu": defaultdict(list)}
     for fp in board.footprints:
