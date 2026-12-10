@@ -9,7 +9,7 @@ from shapely.errors import GEOSException
 from shapely.geometry import LineString, Point
 from shapely.ops import unary_union
 
-from cloud_pcb.general_solver.geometry import via_barrel_length_mm
+from cloud_pcb.general_solver.geometry import has_drill_offset, via_barrel_length_mm
 from cloud_pcb.layout_route.dsn_ses_bridge import _rotate_kicad
 
 # 1 µm per axis covers native µm serialization and still requires a unique
@@ -29,6 +29,8 @@ def _terminals(board, net, endpoints):
         fp, pad = matches[0]
         if pad.net is None or pad.net.name != net or pad.type not in ('smd', 'thru_hole'):
             raise ValueError(f'{ref}-{number} lacks a supported same-net terminal pad')
+        if has_drill_offset(pad):
+            raise ValueError(f'{ref}-{number} has an unsupported offset copper terminal')
         if (pad.shape not in ('circle', 'oval', 'rect', 'roundrect') or pad.customPadPrimitives
                 or not all(math.isfinite(value) and value > 0 for value in (pad.size.X, pad.size.Y))):
             raise ValueError(f'{ref}-{number} lacks a supported copper pad shape')

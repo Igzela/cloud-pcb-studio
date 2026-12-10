@@ -2,6 +2,33 @@
 from __future__ import annotations
 import math
 
+from kiutils.board import Board
+from kiutils.footprint import Pad
+
+
+class UnsupportedPadOffset(ValueError):
+    """The route and release geometry requires coincident drill and land centers."""
+
+
+def has_drill_offset(pad: Pad) -> bool:
+    offset = pad.drill.offset if pad.drill is not None else None
+    return offset is not None and (offset.X != 0 or offset.Y != 0)
+
+
+def require_centered_drill_pads(board: Board, *, include_npth: bool = True) -> None:
+    """Reject saved pads whose copper position the route and LVS paths cannot model."""
+    for index, footprint in enumerate(board.footprints):
+        for pad_index, pad in enumerate(footprint.pads):
+            if not include_npth and pad.type == "np_thru_hole":
+                continue
+            if has_drill_offset(pad):
+                offset = pad.drill.offset
+                reference = footprint.properties.get("Reference") or f"footprint[{index}]"
+                raise UnsupportedPadOffset(
+                    f"{reference} pad {pad.number!r} (index {pad_index}): "
+                    f"unsupported drill offset ({offset.X}, {offset.Y})"
+                )
+
 
 def arc_parameters(arc):
     a=(float(arc.start.X),float(arc.start.Y));m=(float(arc.mid.X),float(arc.mid.Y));b=(float(arc.end.X),float(arc.end.Y))

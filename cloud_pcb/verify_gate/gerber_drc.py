@@ -37,6 +37,7 @@ from shapely.affinity import rotate as shp_rotate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+from cloud_pcb.general_solver.geometry import require_centered_drill_pads
 from contracts.schemas import GateReport, VerifyTicket
 
 COPPER_LAYERS = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")
@@ -496,6 +497,7 @@ def _check_kicad_drc_and_lvs(
 ) -> dict[str, Any]:
     """Run independent Shapely topological LVS + via-in-pad + inter-net clearance on a KiCad PCB."""
     board = Board.from_file(str(pcb_path))
+    require_centered_drill_pads(board)
     net_names = {int(n.number): str(n.name) for n in board.nets}
     layer_net_geoms: dict[str, dict[int, list[Any]]] = {l: {} for l in COPPER_LAYERS}
     pad_nodes: dict[int, list[tuple[str, set[str], Any]]] = {}
@@ -791,6 +793,7 @@ def audit_general_board(board: Board, spec: dict[str, Any], placed: dict[str, An
     Keep each disconnected filled polygon separate; do not project all layers
     onto a single plane, or assume every same-net zone island is connected.
     """
+    require_centered_drill_pads(board)
     from collections import defaultdict
     from kiutils.items.brditems import Segment, Via, Arc
     from shapely.geometry import MultiPoint

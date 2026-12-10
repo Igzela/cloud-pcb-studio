@@ -19,6 +19,7 @@ from kiutils.board import Board
 from kiutils.items.brditems import Segment, Via
 from kiutils.items.common import Position
 
+from cloud_pcb.general_solver.geometry import drill_centerline, require_centered_drill_pads
 from contracts.schemas import NetClassRule
 
 DEFAULT_VIA_NAME = "Via[0-3]_550:300_um"
@@ -88,22 +89,16 @@ def _npth_keepout_lines(fp: Any, pad: Any) -> list[str]:
     if any(not math.isfinite(dimension) or dimension <= 0 for dimension in (width, height)):
         raise ValueError("NPTH drill dimensions must be finite and positive")
 
-    dx, dy = _rotate_kicad(pad.position.X, pad.position.Y, fp.position.angle or 0.0)
-    pad_angle = pad.position.angle or 0.0
-    offset = drill.offset or Position(X=0.0, Y=0.0)
-    ox, oy = _rotate_kicad(offset.X, offset.Y, pad_angle)
-    x, y = fp.position.X + dx + ox, fp.position.Y + dy + oy
-    sx, sy = _rotate_kicad(max(0.0, width - height) / 2,
-                           max(0.0, height - width) / 2, pad_angle)
+    diameter, start, end = drill_centerline(fp, pad)
 
     # The slot is swept by a circular drill between the two endpoints.
     # Circumscribe each end disk with a 16-gon, then form their convex hull.
     # The extra micron covers the <1 µm displacement of quantized vertices.
     sides = 16
-    radius = min(width, height) / 2 + NPTH_COPPER_CLEARANCE_MM
+    radius = diameter / 2 + NPTH_COPPER_CLEARANCE_MM
     vertex_radius = (radius + .001) / math.cos(math.pi / sides)
     vertices = []
-    for cx, cy in ((x - sx, y - sy), (x + sx, y + sy)):
+    for cx, cy in (start, start if end is None else end):
         for index in range(sides):
             angle = (index + .5) * math.tau / sides
             vx = cx + vertex_radius * math.cos(angle)
@@ -217,6 +212,7 @@ def board_to_dsn(
     and emitting strictly-circumscribed polygon padstacks for curved/rotated pads
     with an explicit Specctra snap_angle.
     """
+    require_centered_drill_pads(board, include_npth=False)
     x0, y0, x1, y1 = board_bounds_mm
     # fastroute assigns explicit classes after reading per-net rules. Compile
     # overrides into exclusive singleton classes to preserve rule precedence.
