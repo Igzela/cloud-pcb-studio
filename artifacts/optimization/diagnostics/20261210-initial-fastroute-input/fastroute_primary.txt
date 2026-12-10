@@ -1,0 +1,23 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.000 INFO  parsed 'board.dsn' in 0.1 ms: 4 layers, 2 components, 2 nets, 0 wires
+    0.002 INFO  net class 'DIFF_PAIR_000': no neck-down
+    0.002 INFO  built board in 1.3 ms: 5 items (4 pins, 0 vias, 0 traces)
+    0.004 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.004 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+    0.097 INFO  diff pair signal_P/signal_N (pre-routed): coupled 0.00 -> 0.00 mm of 12.00 mm, skew +0.00 mm (no improvement)
+    0.098 INFO  diff pairs pre-routed in 0.09 s (2 items fixed during routing)
+    0.098 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+    0.099 INFO  Fanout pass #1 completed in 0.00 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+    0.100 INFO  Fanout stage completed: 1 passes, completed in 0.00 seconds.
+    0.104 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to '/dev/shm/pcb-primary-dsn-native.eXPGY8/run/board_fastroute.ses'
+    0.104 INFO  Auto-routing stage started with baseline score 1000.00 for 0 unrouted items.
+    0.107 INFO  Auto-routing pass #1 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+    0.107 INFO  Auto-routing stage completed: started with 0 unrouted nets, completed in 0.00 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+    0.107 INFO  Skipping optimization stage: the board has no vias to eliminate and initial optimizer score (1000.00) is already >= 950.00.
+    0.108 INFO  routing finished in 0.01 s
+    0.137 INFO  diff pair signal_P/signal_N (after routing): coupled 0.00 -> 0.00 mm of 12.00 mm, skew +0.00 mm (no improvement)
+    0.138 INFO  diff pair signal_P / signal_N: length difference +0.000 -> +0.000 mm (tolerance 0.20)
+    0.138 INFO  diff pairs finished in 0.03 s
+    0.138 INFO  saved '/dev/shm/pcb-primary-dsn-native.eXPGY8/run/board_fastroute.ses' (985 bytes)
+    0.139 INFO  report written to '/dev/shm/pcb-primary-dsn-native.eXPGY8/run/fastroute_report.json'

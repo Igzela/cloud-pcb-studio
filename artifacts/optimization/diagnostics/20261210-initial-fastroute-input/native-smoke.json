@@ -1,0 +1,48 @@
+{
+  "fixture_sha256": "31597cd5967ff1b405ec6db946cf8bbdd0e2bb4921785da3b196f94bb4d90a30",
+  "initial_dsn": {
+    "path": "board_fastroute_initial.dsn",
+    "sha256": "a5ac26a1edfc6103a6c9932dbb8f4de389666f5dffc54f4beb8762146222d53a"
+  },
+  "selected_dsn_sha256": "a5ac26a1edfc6103a6c9932dbb8f4de389666f5dffc54f4beb8762146222d53a",
+  "router_records": [
+    {
+      "log": "fastroute_primary.log",
+      "returncode": 0,
+      "timed_out": false,
+      "input_dsn": {
+        "path": "board_fastroute_initial.dsn",
+        "sha256": "a5ac26a1edfc6103a6c9932dbb8f4de389666f5dffc54f4beb8762146222d53a"
+      }
+    },
+    {
+      "log": "freerouting.log",
+      "returncode": 0,
+      "timed_out": false,
+      "input_dsn": null
+    }
+  ],
+  "routing_mode": "coupled_pairs",
+  "native_router_log_sha256": "d711f157b2ff5c4c5cfc673eb20cf79f1d8467f307b7f876166f7b255ba48b39",
+  "saved_pcb_sha256": "a28652fa5d1d60bbba43ae8cf92af0723e406dac6118ce944e238e1c4443a015",
+  "gates": {
+    "unrouted_zero": true,
+    "router_spacing_zero": true,
+    "independent_lvs_opens_zero": true,
+    "independent_lvs_shorts_zero": true,
+    "nonthermal_via_in_pad_zero": true,
+    "minimum_track_width_ge_010": true,
+    "gerber_all_parsed": true,
+    "annular_ring_ge_010": true,
+    "silk_overlap_zero": true,
+    "copper_edge_ge_050": true,
+    "rf_all_four_layers_clear": true,
+    "mechanical_zero_with_verified_envelopes": true
+  },
+  "checkout_base_before_commit": "f96a2703ae732649735114267760a00bbb2bec98",
+  "tested_code_commit": "bdfc1e4ccdee5dbf95628f90f62ec6a5a24e6ec4",
+  "changed_source_sha256": {
+    "cloud_pcb/general_solver/run_blind.py": "03eca0aa508bb9621e6181bf612cffff7ad8ebe5cfbb549b1d8488588f2bd6a6",
+    "cloud_pcb/general_solver/router_logs.py": "9096d8531f053058a3dc563000cdd01bd2349b4c12a3a4f59163258352463194"
+  }
+}

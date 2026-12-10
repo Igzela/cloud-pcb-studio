@@ -1,0 +1,124 @@
+{
+  "project_name": "Initial DSN smoke fixture",
+  "repo_url": "",
+  "commit_sha": "",
+  "board_outline_mm": {
+    "width": 20,
+    "height": 18
+  },
+  "components": [
+    {
+      "refdes": "J1",
+      "value": "fixture",
+      "height_mm": 1.0,
+      "body_bbox_mm": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "pads": [
+        {
+          "num": "1",
+          "net": "signal_P",
+          "x_rel_mm": 0.0,
+          "y_rel_mm": -0.5,
+          "w_mm": 0.65,
+          "h_mm": 0.65,
+          "type": "smd",
+          "shape": "rect",
+          "layers": [
+            "F.Cu"
+          ]
+        },
+        {
+          "num": "2",
+          "net": "signal_N",
+          "x_rel_mm": 0.0,
+          "y_rel_mm": 0.5,
+          "w_mm": 0.65,
+          "h_mm": 0.65,
+          "type": "smd",
+          "shape": "rect",
+          "layers": [
+            "F.Cu"
+          ]
+        }
+      ]
+    },
+    {
+      "refdes": "J2",
+      "value": "fixture",
+      "height_mm": 1.0,
+      "body_bbox_mm": [
+        -1,
+        -1,
+        1,
+        1
+      ],
+      "pads": [
+        {
+          "num": "1",
+          "net": "signal_P",
+          "x_rel_mm": 0.0,
+          "y_rel_mm": -0.5,
+          "w_mm": 0.65,
+          "h_mm": 0.65,
+          "type": "smd",
+          "shape": "rect",
+          "layers": [
+            "F.Cu"
+          ]
+        },
+        {
+          "num": "2",
+          "net": "signal_N",
+          "x_rel_mm": 0.0,
+          "y_rel_mm": 0.5,
+          "w_mm": 0.65,
+          "h_mm": 0.65,
+          "type": "smd",
+          "shape": "rect",
+          "layers": [
+            "F.Cu"
+          ]
+        }
+      ]
+    }
+  ],
+  "nets": {
+    "signal_P": [
+      [
+        "J1",
+        "1"
+      ],
+      [
+        "J2",
+        "1"
+      ]
+    ],
+    "signal_N": [
+      [
+        "J1",
+        "2"
+      ],
+      [
+        "J2",
+        "2"
+      ]
+    ]
+  },
+  "edge_connectors": [],
+  "mounting_holes": [],
+  "design_requirements": {
+    "power_rails": [],
+    "differential_pairs": [
+      {
+        "pos_net": "signal_P",
+        "neg_net": "signal_N",
+        "target_diff_impedance_ohm": 100.0,
+        "max_skew_mm": 0.2
+      }
+    ]
+  }
+}

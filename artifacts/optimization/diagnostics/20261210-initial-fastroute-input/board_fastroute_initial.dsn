@@ -1,0 +1,81 @@
+(pcb board.dsn
+  (parser
+    (string_quote ")
+    (space_in_quoted_tokens on)
+    (host_cad "KiCad's Pcbnew")
+    (host_version "8.0.0")
+  )
+  (resolution um 10)
+  (unit um)
+  (structure
+    (layer F.Cu
+      (type signal)
+      (property (index 0))
+    )
+    (layer In1.Cu
+      (type power)
+      (property (index 1))
+    )
+    (layer In2.Cu
+      (type signal)
+      (property (index 2))
+    )
+    (layer B.Cu
+      (type signal)
+      (property (index 3))
+    )
+    (boundary
+      (path pcb 0 0 0 20000 0 20000 -18000 0 -18000 0 0)
+    )
+    (via Via[0-3]_550:300_um)
+    (rule
+      (width 200)
+      (clearance 150)
+      (clearance 150 (type default_smd))
+      (clearance 50 (type smd_smd))
+    )
+  )
+  (placement
+    (component IMG_J1
+      (place J1 4000 -9000 front 0)
+    )
+    (component IMG_J2
+      (place J2 16000 -9000 front 0)
+    )
+  )
+  (library
+    (image IMG_J1
+      (pin Rect_T_650x650_um 1 0 500)
+      (pin Rect_T_650x650_um 2 0 -500)
+    )
+    (image IMG_J2
+      (pin Rect_T_650x650_um 1 0 500)
+      (pin Rect_T_650x650_um 2 0 -500)
+    )
+    (padstack Via[0-3]_550:300_um
+      (shape (circle F.Cu 550))
+      (shape (circle In1.Cu 550))
+      (shape (circle In2.Cu 550))
+      (shape (circle B.Cu 550))
+      (attach off)
+    )
+    (padstack Rect_T_650x650_um
+      (shape (rect F.Cu -325 -325 325 325))
+      (attach off)
+    )
+  )
+  (network
+    (net signal_N
+      (pins J1-2 J2-2)
+    )
+    (net signal_P
+      (pins J1-1 J2-1)
+    )
+    (class DIFF_PAIR_000 signal_N signal_P
+      (circuit (use_via Via[0-3]_550:300_um) (use_layer F.Cu B.Cu))
+      (rule (width 290) (clearance 330))
+    )
+  )
+  (wiring
+  )
+)
