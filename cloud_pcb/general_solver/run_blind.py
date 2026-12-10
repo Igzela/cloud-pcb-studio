@@ -17,6 +17,7 @@ Design constraints (strict zero-overfitting):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -2892,6 +2893,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     gerber_dir = outdir / "gerbers"
     save_json(outdir / 'effective_spec.json', spec)
     for stale in ('board_fastroute.ses','fastroute_report.json','board_freerouting.ses','blind_run_report.json',
+                  'board_fastroute_initial.dsn', 'fastroute_initial_input.json',
                   'placement_side_decisions.json', 'placement_legacy_validation.json', 'dense_escape.json'):
         (outdir/stale).unlink(missing_ok=True)
 
@@ -3033,6 +3035,14 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         safe_pin_references=dense_escape_repair,
     )
 
+    # A winning dense candidate may replace board.dsn later. Record the bytes
+    # used by the initial coupled and individual attempts before either starts.
+    initial_dsn_bytes = dsn_path.read_bytes()
+    initial_dsn_path = outdir / "board_fastroute_initial.dsn"
+    initial_dsn_path.write_bytes(initial_dsn_bytes)
+    initial_dsn = dict(path=initial_dsn_path.name, sha256=hashlib.sha256(initial_dsn_bytes).hexdigest())
+    save_json(outdir / "fastroute_initial_input.json", initial_dsn)
+
     pairs_lines = []
     for dp in spec.get("design_requirements", {}).get("differential_pairs", []):
         rule=netclasses[net_to_class[dp['pos_net']]]
@@ -3079,7 +3089,10 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         fr_timed_out=True
         fr_stdout,fr_stderr=exc.stdout,exc.stderr
     fr_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-    router_processes.append(save_router_log(outdir/'fastroute_primary.log',fr_cmd,fr_rc,fr_stdout,fr_stderr,timed_out=fr_timed_out))
+    router_processes.append(save_router_log(
+        outdir / 'fastroute_primary.log', fr_cmd, fr_rc, fr_stdout, fr_stderr,
+        timed_out=fr_timed_out, input_dsn=initial_dsn,
+    ))
     fr_ok = fr_rc == 0 and fr_ses.exists()
     fr_report=json.loads(fr_rep_path.read_text(encoding='utf-8')) if fr_rep_path.exists() else {}
     fr_stats = fr_report.get('stats',{})
@@ -3112,7 +3125,10 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
             alt_rc=-1;alt_timed_out=True
             alt_stdout,alt_stderr=exc.stdout,exc.stderr
         fr_ms+=round((time.perf_counter()-ta)*1000,2)
-        router_processes.append(save_router_log(outdir/'fastroute_individual.log',alt_cmd,alt_rc,alt_stdout,alt_stderr,timed_out=alt_timed_out))
+        router_processes.append(save_router_log(
+            outdir / 'fastroute_individual.log', alt_cmd, alt_rc, alt_stdout, alt_stderr,
+            timed_out=alt_timed_out, input_dsn=initial_dsn,
+        ))
         if alt_rep.exists() and alt_ses.exists() and alt_rc==0:
             alt_report=json.loads(alt_rep.read_text());alt_spacing=classify_router_violations(alt_report,spec);alt_stats=alt_report.get('stats',{})
             route_candidates.append(dict(mode='individual_with_length_tuning',unrouted=alt_stats.get('unrouted'),real_violations=alt_spacing['real_count']))

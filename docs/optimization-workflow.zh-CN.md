@@ -122,6 +122,8 @@ artifacts/optimization/runs/<UTC时间>-<label>/
   case*/
     solver.log           实际求解进程输出
     effective_spec.json  派生后的消费规范（原文件不变）
+    board_fastroute_initial.dsn  首轮 FastRoute 的原始输入
+    fastroute_initial_input.json  首轮输入文件路径与 SHA-256
     routed.kicad_pcb
     gerbers/
     blind_run_report.json
@@ -137,6 +139,8 @@ artifacts/optimization/runs/<UTC时间>-<label>/
 ```
 
 只筛选某些回归板时可用 `--cases case3,case4`，但这种轮次不能晋升基线。`--case-timeout` 是每板求解进程的外层超时，默认 900 秒，不改变引擎内部的规则或逐案例路由预算。失败输入/失败板也必须保留，不通过换板绕过。
+
+初次 FastRoute 启动前保留 DSN 字节和 SHA-256。`router_processes.json` 的初次 FastRoute 记录及首个独立调长记录通过 `input_dsn` 引用这份证据。`board.dsn` 继续代表最终选中的路由输入，密集候选胜出时可与首次输入不同。求解中断时，可从运行目录单独核对已落盘的首次输入和摘要。
 
 ## 复核导出板的参考铜
 

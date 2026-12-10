@@ -1,7 +1,11 @@
 """Geometric clearance invariants, physical fanout parity and router evidence."""
 from copy import deepcopy
+import hashlib
+import json
 import math
+from pathlib import Path
 import re
+import subprocess
 
 import pytest
 from kiutils.board import Board
@@ -10,6 +14,7 @@ from kiutils.items.brditems import Segment, Via
 from kiutils.items.common import Net, Position
 from shapely.geometry import Point, Polygon, box
 
+from cloud_pcb.general_solver import router_logs, run_blind
 from cloud_pcb.general_solver.routing_guards import conservative_via_guard
 from cloud_pcb.general_solver.router_logs import save_router_log
 from cloud_pcb.general_solver.run_blind import _add_gnd_fanout_vias
@@ -138,3 +143,71 @@ def test_router_log_preserves_actual_failure_and_timeout_evidence(tmp_path):
     assert 'partial\ufffd' in path.read_text() and 'timeout stderr' in path.read_text()
     assert 'partial output preserved' in path.read_text()
     assert save_router_log(path, ['router'], 0)['returncode'] == 0
+
+
+def test_initial_fastroute_input_survives_winner_overwrite(tmp_path, monkeypatch):
+    nets = ('signal_P', 'signal_N')
+    input_spec = dict(
+        project_name='DSN snapshot control', board_outline_mm=dict(width=20, height=18),
+        components=[
+            dict(refdes=ref, value='fixture', height_mm=1., body_bbox_mm=[-1, -1, 1, 1],
+                 pads=[dict(num=str(index), net=net, x_rel_mm=0., y_rel_mm=y,
+                            w_mm=.6, h_mm=.6, type='smd', shape='rect', layers=['F.Cu'])
+                       for index, (net, y) in enumerate(zip(nets, (-1., 1.)), 1)])
+            for ref in ('J1', 'J2')
+        ],
+        nets={net: [['J1', str(index)], ['J2', str(index)]]
+              for index, net in enumerate(nets, 1)},
+        edge_connectors=[], mounting_holes=[],
+        design_requirements=dict(power_rails=[], differential_pairs=[
+            dict(pos_net=nets[0], neg_net=nets[1], target_diff_impedance_ohm=100., max_skew_mm=.2)
+        ]),
+    )
+    placements = dict(placements={
+        ref: dict(x_mm=x, y_mm=9., angle_deg=0., side='top')
+        for ref, x in (('J1', 4.), ('J2', 16.))
+    })
+    spec_path = tmp_path / 'input.json'
+    spec_path.write_text(json.dumps(input_spec))
+    outdir = tmp_path / 'case'
+    evidence = []
+    observed_inputs = []
+
+    class StopAfterInitialAttempts(Exception):
+        pass
+
+    def record(*args, **kwargs):
+        row = save_router_log(*args, **kwargs)
+        evidence.append(row)
+        return row
+
+    def route(command, **kwargs):
+        if command[0] == 'freerouting-cli':
+            raise StopAfterInitialAttempts()
+        assert command[0] == 'fastroute'
+        dsn = Path(command[command.index('-de') + 1])
+        assert dsn == outdir / 'board.dsn'
+        data = dsn.read_bytes()
+        snapshot = json.loads((outdir / 'fastroute_initial_input.json').read_text())
+        assert (outdir / snapshot['path']).read_bytes() == data
+        assert snapshot['sha256'] == hashlib.sha256(data).hexdigest()
+        observed_inputs.append(data)
+        if len(observed_inputs) == 1:
+            report_arg = next(arg for arg in command if arg.startswith('--report='))
+            Path(report_arg.split('=', 1)[1]).write_text('{"stats": {"unrouted": 1}}')
+            return subprocess.CompletedProcess(command, 0, '', '')
+        raise subprocess.TimeoutExpired(command, kwargs['timeout'], output='partial individual route')
+
+    monkeypatch.setattr(router_logs, 'save_router_log', record)
+    monkeypatch.setattr(run_blind.subprocess, 'run', route)
+    with pytest.raises(StopAfterInitialAttempts):
+        run_blind.run_blind_solver(spec_path, outdir, external_placement=placements)
+
+    assert [row['log'] for row in evidence] == ['fastroute_primary.log', 'fastroute_individual.log']
+    assert evidence[1]['timed_out'] and evidence[1]['returncode'] is None
+    assert observed_inputs[0] == observed_inputs[1]
+    (outdir / 'board.dsn').write_bytes(b'replacement candidate')
+    for row in evidence:
+        snapshot = row['input_dsn']
+        assert (outdir / snapshot['path']).read_bytes() == observed_inputs[0]
+        assert snapshot['sha256'] == hashlib.sha256(observed_inputs[0]).hexdigest()
