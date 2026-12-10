@@ -12,3 +12,5 @@ PYTHONPATH="$PWD" python artifacts/optimization/diagnostics/20261210-offset-guar
 ~~~
 
 `compare-legacy-boards.py` 从活动基线清单读取七块公开保存板及输入，核对哈希后复算两条独立 LVS 路径。在修复前和修复后的工作树分别运行并比较输出。
+
+七块活动基线保存板、有效规格和原始报告均与冻结清单一致。没有非零偏移，修复前后两条独立 LVS 的完整报告逐板哈希相同。Case 5 保留一处既有开路，其余六板零开短路。[七板复算](seven-exposed-lvs-replay.json)
