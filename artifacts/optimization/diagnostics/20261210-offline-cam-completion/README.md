@@ -12,3 +12,5 @@
 source scripts/env.sh
 PYTHONPATH="$PWD" python artifacts/optimization/diagnostics/20261210-offline-cam-completion/replay-frozen.py <活动基线轮次目录> <新的输出根目录>
 ```
+
+七个活动基线制造包均完成独立铜盘、钻孔对账，共补齐 1,532 个内层位置。每板只改变两张内层 Gerber，其余 11 份制板文件加保存板及有效规格逐字节不变。逐板保留内层边距、钻孔数量和新旧文件哈希。[七板实际结果](seven-exposed.json)
