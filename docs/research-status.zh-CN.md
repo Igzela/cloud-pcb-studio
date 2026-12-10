@@ -12,6 +12,8 @@ Case 5 正极双绕线把偏斜从 3.469499 降至 3.138095 mm，超过 0.20 mm 
 USB 原厂信号盘加宽实测保留四层板边距离和零开短路；USB1-8 到相邻顶层差分补偿线的净距从 0.160 降到 0.060 mm，样板因局部净距退步保留作负例。[原厂宽度实板与铜图](../artifacts/optimization/diagnostics/20261210-case5-usb-supplier-width/README.md)
 相同保存板的差分走线中心线还存在端子铜盘内的几何旁路。原先约 0.10 mm 的两组中心线偏斜，在已被原生 Gerber 验证的盘内直线口径下分别变为 2.526980 和 0.292732 mm。下一轮把补偿移出端子铜区，并同步验证相邻参考铜。[端子铜内几何旁路](../artifacts/optimization/diagnostics/20261210-terminal-pad-bypass/README.md)
 
+在原厂宽度对照板上移除被 USB1-2 铜盘旁路的补偿线后，USB1-8 局部净距回到 0.139818 mm，四层边距、参考铜、钻孔和零开短路结果一致。原名义偏斜增加 0.90 mm，盘内直线口径的偏斜不变，两种均超限。后续需要在端子铜区之外联合安排补偿和连续回流走廊。[局部净距改板](../artifacts/optimization/diagnostics/20261210-case5-usb-nominal-clearance/README.md)
+
 ## 2026 年 12 月 5 日 · 主线验证与 Case 5
 
 GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状态已进入 `main`。差分端到端路径与最小线宽通过 PR #33 联合整合，合并提交 `c98f408` 的 GitHub 回归成功。[主线回归记录](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47050654560) · [线宽与差分整合](https://github.com/Igzela/cloud-pcb-studio/pull/33) KiCad 原生覆铜序列化已通过七板、32 个网层组合的几何对照并合入主线，提交为 `0a05ff9`。[覆铜格式整合 #35](https://github.com/Igzela/cloud-pcb-studio/pull/35) [合并后主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47470445497) 钻孔独立验收和归档哈希绑定也已合入主线，提交为 `9630019`，覆盖 14 块归档板和误移槽孔的负向试验。[钻孔验收 #36](https://github.com/Igzela/cloud-pcb-studio/pull/36)
