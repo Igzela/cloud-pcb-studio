@@ -116,6 +116,22 @@ def _rewrite_inner(artwork, additions, path):
     path.write_text(text, encoding="utf-8")
 
 
+def _publish(staged, destination):
+    # Reserve the name before rename, which can replace an empty directory.
+    destination.mkdir()
+    reserved = destination.stat(follow_symlinks=False)
+    try:
+        staged.rename(destination)
+    except OSError:
+        try:
+            remaining = destination.stat(follow_symlinks=False)
+            if (remaining.st_dev, remaining.st_ino) == (reserved.st_dev, reserved.st_ino):
+                destination.rmdir()
+        except OSError:
+            pass
+        raise
+
+
 def complete_fabrication_lands(case_dir: Path, manifest: Path, destination: Path):
     """Publish an independent artifact copy. Existing packets are never written."""
     if destination.is_symlink() or destination.exists():
@@ -187,7 +203,5 @@ def complete_fabrication_lands(case_dir: Path, manifest: Path, destination: Path
             drill_evidence=drill_evidence, inner_edge_before=edge_before, inner_edge_after=edge_after,
         )
         (staged / "receipt.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-        if destination.exists() or destination.is_symlink():
-            raise FileExistsError(f"destination already exists: {destination}")
-        staged.rename(destination)
+        _publish(staged, destination)
     return report

@@ -4,7 +4,7 @@
 
 公开 Case 5 的同一保存板对比中，旧图的内层各匹配 40/140。离线补盘、试验导出与 KiCad 9.0.2 原生图各匹配 140/140。离线与试验导出的四层铜面几何对称差均为 0 mm²。两张内层图的实际铜边距从 0.500 mm 降到 0.300 mm，回执保留该缺口。独立钻孔为 PTH 140/140 和 NPTH 4/4。[三种导出的核验](case5-same-board.json) · [原保存板与三套 Gerber](https://github.com/Igzela/cloud-pcb-studio/tree/work/pcb-integrated-cam-gate/artifacts/optimization/diagnostics/20261205-main-land-route-comparison)
 
-用活动基线 Case 1 的实际保存板替换 Case 5，或将 Case 5 的 In2 文件冒充 In1，均退出 1 且没有输出包。合成对照覆盖外层身份、重复铜盘、被极性清除的铜盘、错列钻孔及目标目录重复使用。[错板](wrong-board.json) · [错层](wrong-layer.json) · [聚焦测试](pytest.txt)
+用活动基线 Case 1 的实际保存板替换 Case 5，或将 Case 5 的 In2 文件冒充 In1，均退出 1 且没有输出包。合成对照覆盖外层身份、重复铜盘、被极性清除的铜盘、错列钻孔及目标目录重复使用。并行发布检查保留已存在的空目标目录，并在目录重命名失败时清理本次空预留。[错板](wrong-board.json) · [错层](wrong-layer.json) · [聚焦测试](pytest.txt)
 
 下方命令复查活动基线七块已公开保存板的归档，同一清单哈希写在脚本内。报告的 PASS 仅表示已声明铜盘和钻孔与保存板一致，实际铜距、开短路和装配仍按各自工程规则验收。
 

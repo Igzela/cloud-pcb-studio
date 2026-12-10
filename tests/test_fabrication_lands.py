@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+from pathlib import Path
 
 import pytest
 from gerbonara.apertures import CircleAperture, ExcellonTool, ObroundAperture, RectangleAperture
@@ -18,7 +19,7 @@ from kiutils.items.gritems import GrLine
 from shapely.geometry import Point, box
 
 from cloud_pcb.general_solver.optimization import GERBER_LAYERS
-from cloud_pcb.verify_gate.complete_fabrication_lands import complete_fabrication_lands
+from cloud_pcb.verify_gate.complete_fabrication_lands import _publish, complete_fabrication_lands
 from cloud_pcb.verify_gate.fabrication_lands import audit_fabrication_lands
 from cloud_pcb.verify_gate.gerber_drc import _gerber_layer_union
 
@@ -297,3 +298,34 @@ def test_complete_rejects_uncertain_or_changed_packet(frozen_cam, tmp_path, faul
     with pytest.raises(ValueError, match=reason):
         complete_fabrication_lands(source, manifest, output)
     assert not output.exists()
+
+
+def test_publish_keeps_an_existing_empty_directory(tmp_path):
+    staged = tmp_path / "stage"
+    staged.mkdir()
+    (staged / "receipt.json").write_text("{}")
+    destination = tmp_path / "destination"
+    destination.mkdir()
+    original = destination.stat()
+
+    with pytest.raises(FileExistsError):
+        _publish(staged, destination)
+    assert destination.stat().st_ino == original.st_ino
+    assert not list(destination.iterdir())
+    assert (staged / "receipt.json").is_file()
+
+
+def test_publish_removes_its_empty_reservation_when_rename_fails(tmp_path, monkeypatch):
+    staged = tmp_path / "stage"
+    staged.mkdir()
+    destination = tmp_path / "destination"
+
+    def fail_rename(self, target):
+        assert target.is_dir()
+        raise PermissionError("cannot publish")
+
+    monkeypatch.setattr(Path, "rename", fail_rename)
+    with pytest.raises(PermissionError, match="cannot publish"):
+        _publish(staged, destination)
+    assert not destination.exists()
+    assert staged.is_dir()
