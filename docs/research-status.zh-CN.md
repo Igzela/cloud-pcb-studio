@@ -4,11 +4,11 @@
 
 ## 2026 年 12 月 10 日 · 检查点恢复与 Case 5
 
-偏心焊盘短路漏报已用 KiCad 原生 DRC 重现，修复将盲求解、CAM、DSN 和 LVS 未支持的偏心铜盘明确退回，偏心差分端子返回 UNKNOWN。另一处原生非镀通槽复测的四层 DSN 净空均为 0.500258 mm，140 项定向测试通过。检查点恢复的 90 项聚焦测试通过，实板还证明添加一行不改变钻孔的注释也会被来源哈希拒绝。[偏心焊盘 #39](https://github.com/Igzela/cloud-pcb-studio/pull/39) · [检查点恢复 #38](https://github.com/Igzela/cloud-pcb-studio/pull/38)
+偏心焊盘短路漏报已用 KiCad 原生 DRC 重现，修复将盲求解、CAM、DSN 和 LVS 未支持的偏心铜盘明确退回，偏心差分端子返回 UNKNOWN。另一处原生非镀通槽复测的四层 DSN 净空均为 0.500258 mm，140 项定向测试通过。检查点恢复已合入主线 `c8c798c`，90 项聚焦测试通过，实板还证明添加一行不改变钻孔的注释也会被来源哈希拒绝。[偏心焊盘 #39](https://github.com/Igzela/cloud-pcb-studio/pull/39) · [检查点恢复 #38](https://github.com/Igzela/cloud-pcb-studio/pull/38)
 
 主线导出对照已重新审查保存板和浏览器证据，确认两处开路、零短路。对同一保存板，两个内层的旧铜盘匹配各为 40/140，试验导出与 KiCad 原生导出均为 140/140。保留求解器实际结束输出，原父进程退出码未捕获。试验导出一侧已经按冻结参数启动。[对照及三组铜图](../artifacts/optimization/diagnostics/20261205-main-land-route-comparison/README.md)
 
-Case 5 正极双绕线把偏斜从 3.469499 降至 3.138095 mm，超过 0.20 mm 上限。保存板维持零开短路、四层 0.500 mm 边距和原钻孔，邻层参考铜投影指标不变。固定两过孔且最多采用三处已筛查绕线时，偏斜下界仍为 1.241041 mm。后续优先研究换层点或一对线共同调整的走廊。[双绕线与下界证据](../artifacts/optimization/diagnostics/20261210-case5-joint-differential/README.md)
+Case 5 正极双绕线把偏斜从 3.469499 降至 3.138095 mm，超过 0.20 mm 上限。保存板维持零开短路、四层 0.500 mm 边距和原钻孔，邻层参考铜投影指标不变。固定两过孔且最多采用三处已筛查绕线时，偏斜下界仍为 1.241041 mm。后续优先研究换层点或一对线共同调整的走廊。[双绕线与下界证据](../artifacts/optimization/diagnostics/20261210-case5-joint-differential/README.md) 对四个现有过孔各筛查半径 0.50 mm 的位置，保留原填铜时整个圆域的净距上界仅 0.173248 mm，低于 0.18 mm 门槛。即便四处同时达到理论最优且近端锚点固定，偏斜也至少为 0.560316 mm。[移孔完整筛查](../artifacts/optimization/diagnostics/20261210-case5-via-shift-screen/README.md)
 USB 原厂信号盘加宽实测保留四层板边距离和零开短路；USB1-8 到相邻顶层差分补偿线的净距从 0.160 降到 0.060 mm，样板因局部净距退步保留作负例。[原厂宽度实板与铜图](../artifacts/optimization/diagnostics/20261210-case5-usb-supplier-width/README.md)
 
 ## 2026 年 12 月 5 日 · 主线验证与 Case 5
