@@ -1,0 +1,38 @@
+{
+  "scope": "historical Case 1 copy and current re-audit; no routing or promotion",
+  "donor_manifest_sha256": "38cb6e035fa951d319828f68059df875c6ca72bb829e89d7a067f99dedda63aa",
+  "historical_checkpoints_verified": {
+    "case1": 39,
+    "case2": 39,
+    "case3": 63
+  },
+  "new_release_rejects_historical_resume": "resume donor experiment does not match source, selected inputs or settings",
+  "browser_passed": true,
+  "fabrication_drills": {
+    "status": "PASS",
+    "input_sha256": {
+      "board": "fd352f8f1b5d24e8da92ac454040a99f274ff1c0be49be2c8a8edc289f0c68d5",
+      "PTH": "611f858aad8513d9f9c971aedcd0effd7ade0dcc6fa8e6e991919c24857d5cb4",
+      "NPTH": "67a1ba4840e0307378c5ccbd029cd1e06964caa00796df0608275f6cc1f3c967"
+    },
+    "passed": true,
+    "groups": {
+      "PTH": {
+        "expected_count": 122,
+        "observed_count": 122,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 4,
+        "observed_count": 4,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "issues": []
+  },
+  "post_measurement_rejection": "measured fabrication artifact differs from archive: <replayed-case>/gerbers/PTH.drl",
+  "remeasured_replacement_status": "PASS",
+  "donor_hash_rejection": "reused solver artifacts changed during review: gerbers/PTH.drl"
+}
