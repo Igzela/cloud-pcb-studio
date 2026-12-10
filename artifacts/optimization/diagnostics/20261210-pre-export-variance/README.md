@@ -17,5 +17,5 @@
 
 ~~~bash
 source scripts/env.sh
-python .run/20261210-pre-export-variance/extract.py .run/main-land-route-comparison
+python artifacts/optimization/diagnostics/20261210-pre-export-variance/extract.py <两组产物展开根目录>
 ~~~

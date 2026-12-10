@@ -10,6 +10,7 @@
 
 Case 5 正极双绕线把偏斜从 3.469499 降至 3.138095 mm，超过 0.20 mm 上限。保存板维持零开短路、四层 0.500 mm 边距和原钻孔，邻层参考铜投影指标不变。固定两过孔且最多采用三处已筛查绕线时，偏斜下界仍为 1.241041 mm。后续优先研究换层点或一对线共同调整的走廊。[双绕线与下界证据](../artifacts/optimization/diagnostics/20261210-case5-joint-differential/README.md) 对四个现有过孔各筛查半径 0.50 mm 的位置，保留原填铜时整个圆域的净距上界仅 0.173248 mm，低于 0.18 mm 门槛。即便四处同时达到理论最优且近端锚点固定，偏斜也至少为 0.560316 mm。[移孔完整筛查](../artifacts/optimization/diagnostics/20261210-case5-via-shift-screen/README.md)
 USB 原厂信号盘加宽实测保留四层板边距离和零开短路；USB1-8 到相邻顶层差分补偿线的净距从 0.160 降到 0.060 mm，样板因局部净距退步保留作负例。[原厂宽度实板与铜图](../artifacts/optimization/diagnostics/20261210-case5-usb-supplier-width/README.md)
+相同保存板的差分走线中心线还存在端子铜盘内的几何旁路。原先约 0.10 mm 的两组中心线偏斜，在已被原生 Gerber 验证的盘内直线口径下分别变为 2.526980 和 0.292732 mm。下一轮把补偿移出端子铜区，并同步验证相邻参考铜。[端子铜内几何旁路](../artifacts/optimization/diagnostics/20261210-terminal-pad-bypass/README.md)
 
 ## 2026 年 12 月 5 日 · 主线验证与 Case 5
 
