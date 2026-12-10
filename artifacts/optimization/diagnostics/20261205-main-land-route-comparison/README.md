@@ -9,3 +9,5 @@
 另一份同板导出对照已经确认旧投影 LVS 把内层信号铜盘算作 GND，产生 99 个虚假孤岛。试验修正从保存板只读取属于 GND 的覆铜，保留实际供电网的开路报告。[诊断修正](https://github.com/Igzela/cloud-pcb-studio/tree/work/pcb-main-land-projected-lvs)
 
 [保存板及浏览器复核](control-recovered-review.json) · [控制板归档](control-recovered-boards-and-audit.tar.gz) · [逐文件哈希](control-recovered-artifacts.sha256)
+
+在同一块保存控制板上，旧项目导出两张内层铜图各匹配 40/140 个铜盘。试验导出和 KiCad 9.0.2 原生导出均为 140/140。两种项目输出只有内层铜图变化。真实内层铜边距由旧图的 0.500 mm 变为 0.300 mm，补齐了缺失的真实边界铜盘。[同板三次导出](same-board/control-cross-export.json) · [原生复核](same-board/control-native-land-review.json) · [实际铜图与逐项校验](same-board/control-export-cross-checks.tar.gz)

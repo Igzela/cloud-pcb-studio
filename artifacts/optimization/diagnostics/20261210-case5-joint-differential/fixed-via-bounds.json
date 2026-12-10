@@ -1,0 +1,34 @@
+{
+  "screen_sha256": "8e5b1e7b1d638c77c08a8969feaeb123df6363089ca7b355e88c44fd3c41e629",
+  "scope": "Fixed B.Cu negative-leg entrances; unchanged route lengths on other layers.",
+  "negative_endpoints_xy_mm": [
+    [
+      39.939,
+      11.3643
+    ],
+    [
+      27.15,
+      12.7876
+    ]
+  ],
+  "negative_original_span_mm": 14.598409104514394,
+  "arbitrary_direction": {
+    "minimum_possible_negative_span_mm": 12.867956476845889,
+    "maximum_negative_shortening_mm": 1.7304526276685053,
+    "necessary_positive_gain_mm": 1.5390467026670356
+  },
+  "exact_axis_or_diagonal_only": {
+    "minimum_possible_negative_span_mm": 13.378550163325627,
+    "maximum_negative_shortening_mm": 1.2198589411887664,
+    "necessary_positive_gain_mm": 2.0496403891467745
+  },
+  "screened_positive_lobes": {
+    "max_count": 3,
+    "max_screened_gain_per_lobe_mm": 0.16571898320465284,
+    "endpoint_rounding_slack_per_lobe_mm": 0.000282842712474619,
+    "positive_gain_upper_bound_mm": 0.4980054777513824,
+    "skew_lower_bound_with_arbitrary_negative_leg_mm": 1.2410412249156533,
+    "limit_mm": 0.2,
+    "excluded_under_bound": true
+  }
+}

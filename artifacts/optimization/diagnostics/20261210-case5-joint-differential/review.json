@@ -1,0 +1,591 @@
+{
+  "status": "DIAGNOSTIC_SKEW_IMPROVED_STILL_EXCEEDS_LIMIT",
+  "source_sha256": "7dbcccba116477cb304ee97510e61b5d9ac5dd0012fba64162f040a9c8f458ff",
+  "source_receipt_sha256": "eab29e816f4bf70c63cab9f4dbef2ec7b3cab6e9cb22c98f5c8186f8cec65a3a",
+  "screen_sha256": "8e5b1e7b1d638c77c08a8969feaeb123df6363089ca7b355e88c44fd3c41e629",
+  "saved_board_sha256": "9939d00a15d6acaa7275a5eb689a764081b5f4914054383d3ba88e19bd1079bd",
+  "changed_tracks": [
+    {
+      "original_uuid": "bd411a32-321f-409f-867e-c1d2fae63d84",
+      "candidate_uuids": [
+        "a0d62744-17a7-50fe-a4a3-2f09b5ff1c2f",
+        "06598f02-d6e7-5957-9411-4eb83b66320d",
+        "539f00cd-6651-5cb5-837a-56c8ec42319a",
+        "c03e1fc4-e32c-53ef-a3d8-618ccb86b5ad",
+        "232a7bf2-7e11-5505-8c7e-4943eaad0f71"
+      ],
+      "unchanged_route_endpoints": [
+        [
+          34.1915,
+          8.8026
+        ],
+        [
+          29.9472,
+          13.0469
+        ]
+      ],
+      "unchanged_width_mm": 0.28,
+      "lobe": {
+        "net": "/U2_P",
+        "layer": "B.Cu",
+        "width_mm": 0.28,
+        "old_segment": [
+          [
+            34.1915,
+            8.8026
+          ],
+          [
+            29.9472,
+            13.0469
+          ]
+        ],
+        "points": [
+          [
+            33.145,
+            9.8491
+          ],
+          [
+            32.8621,
+            9.8491
+          ],
+          [
+            32.4237,
+            10.2875
+          ],
+          [
+            32.4237,
+            10.5704
+          ]
+        ],
+        "type": "trapezoid",
+        "advance_mm": 1.02,
+        "height_mm": 0.2,
+        "gain_mm": 0.16571898320465284
+      }
+    },
+    {
+      "original_uuid": "2c2fb8a4-2a6c-42ff-be48-3e87316190ee",
+      "candidate_uuids": [
+        "ab6ff22a-6fdc-5e4a-b998-1ed80776eab1",
+        "07275572-8acd-552b-b0f0-758f5290e945",
+        "30ef43ba-cba7-5839-a144-6e9340e1c41b",
+        "148012f9-76dc-5136-b29a-9088839c1303",
+        "14c62071-2769-5bfa-95ae-ef9d94275fda"
+      ],
+      "unchanged_route_endpoints": [
+        [
+          37.0287,
+          8.8026
+        ],
+        [
+          34.1915,
+          8.8026
+        ]
+      ],
+      "unchanged_width_mm": 0.28,
+      "lobe": {
+        "net": "/U2_P",
+        "layer": "B.Cu",
+        "width_mm": 0.28,
+        "old_segment": [
+          [
+            37.0287,
+            8.8026
+          ],
+          [
+            34.1915,
+            8.8026
+          ]
+        ],
+        "points": [
+          [
+            36.5087,
+            8.8026
+          ],
+          [
+            36.3087,
+            8.6026
+          ],
+          [
+            35.6887,
+            8.6026
+          ],
+          [
+            35.4887,
+            8.8026
+          ]
+        ],
+        "type": "trapezoid",
+        "advance_mm": 1.02,
+        "height_mm": 0.2,
+        "gain_mm": 0.16568542494923966
+      }
+    }
+  ],
+  "differential": [
+    {
+      "pos_net": "/U2_P",
+      "neg_net": "/U2_N",
+      "paths": {
+        "/U2_P": {
+          "length_mm": 16.226457414738423,
+          "pad_alignment_bound_mm": 0.0005000000000006111,
+          "terminals": [
+            {
+              "pad": "R2-1",
+              "route_vertex": [
+                "F.Cu",
+                37.739,
+                8.609
+              ]
+            },
+            {
+              "pad": "U3-23",
+              "route_vertex": [
+                "F.Cu",
+                27.55,
+                11.534
+              ]
+            }
+          ]
+        },
+        "/U2_N": {
+          "length_mm": 19.695956745073964,
+          "pad_alignment_bound_mm": 0.0005000000000023874,
+          "terminals": [
+            {
+              "pad": "R3-1",
+              "route_vertex": [
+                "F.Cu",
+                39.325,
+                11.525
+              ]
+            },
+            {
+              "pad": "U3-22",
+              "route_vertex": [
+                "F.Cu",
+                27.15,
+                11.534
+              ]
+            }
+          ]
+        }
+      },
+      "max_skew_mm": 0.2,
+      "status": "FAIL",
+      "skew_mm": 3.469499330335541,
+      "skew_interval_mm": [
+        3.468499330335538,
+        3.470499330335544
+      ]
+    },
+    {
+      "pos_net": "/U2_P",
+      "neg_net": "/U2_N",
+      "paths": {
+        "/U2_P": {
+          "length_mm": 16.557861822892317,
+          "pad_alignment_bound_mm": 0.0005000000000006111,
+          "terminals": [
+            {
+              "pad": "R2-1",
+              "route_vertex": [
+                "F.Cu",
+                37.739,
+                8.609
+              ]
+            },
+            {
+              "pad": "U3-23",
+              "route_vertex": [
+                "F.Cu",
+                27.55,
+                11.534
+              ]
+            }
+          ]
+        },
+        "/U2_N": {
+          "length_mm": 19.695956745073964,
+          "pad_alignment_bound_mm": 0.0005000000000023874,
+          "terminals": [
+            {
+              "pad": "R3-1",
+              "route_vertex": [
+                "F.Cu",
+                39.325,
+                11.525
+              ]
+            },
+            {
+              "pad": "U3-22",
+              "route_vertex": [
+                "F.Cu",
+                27.15,
+                11.534
+              ]
+            }
+          ]
+        }
+      },
+      "max_skew_mm": 0.2,
+      "status": "FAIL",
+      "skew_mm": 3.138094922181647,
+      "skew_interval_mm": [
+        3.137094922181644,
+        3.13909492218165
+      ]
+    }
+  ],
+  "width": [
+    {
+      "status": "PASS",
+      "passed": true,
+      "required_min_width_mm": 0.1,
+      "observed_min_width_mm": 0.1,
+      "measured_tracks": 845,
+      "violations": [],
+      "issues": []
+    },
+    {
+      "status": "PASS",
+      "passed": true,
+      "required_min_width_mm": 0.1,
+      "observed_min_width_mm": 0.1,
+      "measured_tracks": 853,
+      "violations": [],
+      "issues": []
+    }
+  ],
+  "native_cam_edge_clearance_by_layer_mm": [
+    {
+      "F.Cu": 0.5,
+      "In1.Cu": 0.5,
+      "In2.Cu": 0.5,
+      "B.Cu": 0.5
+    },
+    {
+      "F.Cu": 0.5,
+      "In1.Cu": 0.5,
+      "In2.Cu": 0.5,
+      "B.Cu": 0.5
+    }
+  ],
+  "native_cam_file_sha256": {
+    "candidate-native/stdout.txt": "41bce6c924751226c78706e3bac9bd5460401585ff4058e880cb386dcc1f533a",
+    "candidate-native/two-lobe-control-B_Cu.gbl": "0348d42c83d926e363d20c49cd0698444c5236098ab1627f56aa04e7184915a2",
+    "candidate-native/two-lobe-control-Edge_Cuts.gm1": "b0f3bf9b771c04a6f539f74885983975bcb97567d0d8f715d5f9304d6a1aa5ee",
+    "candidate-native/two-lobe-control-F_Cu.gtl": "91e657c2310aab73522ac52874ada6409d2955343c19bb277915faf33eab1cad",
+    "candidate-native/two-lobe-control-In1_Cu.g1": "2ff71f7ab305c4bfd95337f7052b826ec5bf2e198601640c7d9b873878ed7be0",
+    "candidate-native/two-lobe-control-In2_Cu.g2": "10346ecf7c01b5a6654210aa731f7369f3fe251e4c0aade06d002a75b6ee8b9a",
+    "candidate-native/two-lobe-control-job.gbrjob": "6fbbccb8652011f250541a43e8bd28afe92aa3db4eedc82990043826ba87bda4",
+    "source-native/routed-B_Cu.gbl": "d21f268a2d39ba4f6da0726e03ed2c38c8fac10bf0409a79fe7f7c882c25ef5a",
+    "source-native/routed-Edge_Cuts.gm1": "b17452876e6f46bed2f30a13ef82fb59a6434e249a0b14546f5cd7236a77775b",
+    "source-native/routed-F_Cu.gtl": "2381ccc33aa8408e40692ee69521a48a428561514d459e87fc20e5fdf8006457",
+    "source-native/routed-In1_Cu.g1": "faa448e596afbf9d0d98a3209110942866bba74ac734aab2d5072318caec4a0f",
+    "source-native/routed-In2_Cu.g2": "9a338f889e949aefcff143cc9f69e56e01b4b2ae5bafeaae26f9a34c5377b41e",
+    "source-native/routed-job.gbrjob": "2f5740968f1f8077c3008ec30e04185896f5a8bb81e3e2556d7bb825ec8671a0",
+    "source-native/stdout.txt": "aabe6c55fc94f45518d7e27d6eb8fce2bdf1648ed8438fe68b12dc40e3601dd0"
+  },
+  "lvs": {
+    "lvs_opens": 0,
+    "lvs_shorts": 0,
+    "via_in_pad_violations": 0
+  },
+  "unchanged_mechanical_envelope_unknowns": 52,
+  "freshly_checked_original_drill_sha256": {
+    "gerbers/PTH.drl": "e47ca23cadb8fd7a5e4d665ea1374c2aa05ba09cf07b796b0121843de4922229",
+    "gerbers/NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d"
+  },
+  "drill_matches": {
+    "passed": true,
+    "groups": {
+      "PTH": {
+        "expected_count": 135,
+        "observed_count": 135,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 4,
+        "observed_count": 4,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "issues": []
+  },
+  "reference_pours": {
+    "status": "MEASURED",
+    "net": "GND",
+    "layers": {
+      "B.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 598.817985,
+        "candidate_area_mm2": 598.817985,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "F.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 478.460769,
+        "candidate_area_mm2": 478.460769,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "In1.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 772.775474,
+        "candidate_area_mm2": 772.775474,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "In2.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 620.843403,
+        "candidate_area_mm2": 620.843403,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      }
+    },
+    "issues": []
+  },
+  "measured_adjacent_reference": [
+    {
+      "signal_layer": "B.Cu",
+      "reference_layer": "In2.Cu",
+      "length_mm": 10.410346622780128,
+      "covered_mm": 5.8549399565016955,
+      "uncovered_runs_xy_mm": [
+        [
+          [
+            37.0287,
+            8.8026
+          ],
+          [
+            36.55875459633247,
+            8.8026
+          ]
+        ],
+        [
+          [
+            34.07516067811568,
+            8.918939321884322
+          ],
+          [
+            33.50807467174633,
+            9.486025328253668
+          ]
+        ],
+        [
+          [
+            31.158248024809946,
+            11.835851975190053
+          ],
+          [
+            29.9472,
+            13.0469
+          ]
+        ],
+        [
+          [
+            29.9472,
+            13.0469
+          ],
+          [
+            28.3764,
+            13.0469
+          ]
+        ]
+      ],
+      "status": "MEASURED",
+      "uncovered_mm": 4.555406666278433
+    },
+    {
+      "signal_layer": "B.Cu",
+      "reference_layer": "In2.Cu",
+      "length_mm": 10.74175103093402,
+      "covered_mm": 6.186344364655592,
+      "uncovered_runs_xy_mm": [
+        [
+          [
+            37.0287,
+            8.8026
+          ],
+          [
+            36.55875459633247,
+            8.8026
+          ]
+        ],
+        [
+          [
+            34.07516067811568,
+            8.918939321884322
+          ],
+          [
+            33.508074671746336,
+            9.48602532825367
+          ]
+        ],
+        [
+          [
+            31.158248024809946,
+            11.835851975190053
+          ],
+          [
+            29.9472,
+            13.0469
+          ]
+        ],
+        [
+          [
+            29.9472,
+            13.0469
+          ],
+          [
+            28.3764,
+            13.0469
+          ]
+        ]
+      ],
+      "status": "MEASURED",
+      "uncovered_mm": 4.5554066662784285
+    }
+  ],
+  "local_moves": [
+    {
+      "geometry": {
+        "net": "/U2_P",
+        "layer": "B.Cu",
+        "width_mm": 0.28,
+        "old_segment": [
+          [
+            34.1915,
+            8.8026
+          ],
+          [
+            29.9472,
+            13.0469
+          ]
+        ],
+        "points": [
+          [
+            33.145,
+            9.8491
+          ],
+          [
+            32.8621,
+            9.8491
+          ],
+          [
+            32.4237,
+            10.2875
+          ],
+          [
+            32.4237,
+            10.5704
+          ]
+        ],
+        "type": "trapezoid",
+        "advance_mm": 1.02,
+        "height_mm": 0.2,
+        "gain_mm": 0.16571898320465284
+      },
+      "gap_mm": 0.184068,
+      "nearest": {
+        "net": "/U3TX_N",
+        "kind": "trace_or_via",
+        "gap_mm": 0.184068,
+        "obstacle_bounds": [
+          32.3026,
+          9.1345,
+          32.6208,
+          9.4527
+        ]
+      },
+      "projection": {
+        "total_mm": 1.1857912257443703,
+        "uncovered_mm": 0.0,
+        "covered_mm": 1.1857912257443703,
+        "uncovered_segments_xy_mm": []
+      },
+      "new_uncovered_length_mm": 0.0
+    },
+    {
+      "geometry": {
+        "net": "/U2_P",
+        "layer": "B.Cu",
+        "width_mm": 0.28,
+        "old_segment": [
+          [
+            37.0287,
+            8.8026
+          ],
+          [
+            34.1915,
+            8.8026
+          ]
+        ],
+        "points": [
+          [
+            36.5087,
+            8.8026
+          ],
+          [
+            36.3087,
+            8.6026
+          ],
+          [
+            35.6887,
+            8.6026
+          ],
+          [
+            35.4887,
+            8.8026
+          ]
+        ],
+        "type": "trapezoid",
+        "advance_mm": 1.02,
+        "height_mm": 0.2,
+        "gain_mm": 0.16568542494923966
+      },
+      "gap_mm": 0.2062,
+      "nearest": {
+        "net": "/U3TX_N",
+        "kind": "trace_or_via",
+        "gap_mm": 0.2062,
+        "obstacle_bounds": [
+          36.1097,
+          8.1164,
+          36.9497,
+          8.1164
+        ]
+      },
+      "projection": {
+        "total_mm": 1.1856854249492357,
+        "uncovered_mm": 0.0,
+        "covered_mm": 1.1856854249492357,
+        "uncovered_segments_xy_mm": []
+      },
+      "new_uncovered_length_mm": 0.0
+    }
+  ],
+  "protected_route_coverage_unchanged": 17,
+  "not_assessed": [
+    "measured return current or differential impedance",
+    "certified manufacturing/assembly"
+  ]
+}
