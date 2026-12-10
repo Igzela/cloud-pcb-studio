@@ -1,9 +1,12 @@
 """Exercise plated-land verification from separately authored PCB and CAM files."""
 
+import hashlib
+import json
 import math
 
 import pytest
-from gerbonara.apertures import CircleAperture, ObroundAperture, RectangleAperture
+from gerbonara.apertures import CircleAperture, ExcellonTool, ObroundAperture, RectangleAperture
+from gerbonara.excellon import ExcellonFile
 from gerbonara.graphic_objects import Flash, Line, Region
 from gerbonara.rs274x import GerberFile
 from gerbonara.utils import MM
@@ -11,8 +14,11 @@ from kiutils.board import Board
 from kiutils.footprint import DrillDefinition, Footprint, Pad
 from kiutils.items.brditems import LayerToken, Via
 from kiutils.items.common import Position
+from kiutils.items.gritems import GrLine
 from shapely.geometry import Point, box
 
+from cloud_pcb.general_solver.optimization import GERBER_LAYERS
+from cloud_pcb.verify_gate.complete_fabrication_lands import complete_fabrication_lands
 from cloud_pcb.verify_gate.fabrication_lands import audit_fabrication_lands
 from cloud_pcb.verify_gate.gerber_drc import _gerber_layer_union
 
@@ -199,3 +205,95 @@ def test_rotated_offset_land_must_follow_copper_center(board_and_artwork):
         objects[1] = Flash(5.25, 17.15, ObroundAperture(1.0, 1.6, unit=MM), unit=MM)
         _write_layer(gerbers / (layer + ".gbr"), objects)
     assert audit_fabrication_lands(pcb, gerbers, y_flip_mm=20)["passed"]
+
+
+@pytest.fixture
+def frozen_cam(board_and_artwork, tmp_path):
+    pcb, gerbers, geometry = board_and_artwork
+    board = Board.from_file(str(pcb))
+    corners = [(0, -3), (12, -3), (12, 20), (0, 20)]
+    edges = list(zip(corners, corners[1:] + corners[:1]))
+    board.graphicItems.extend(
+        GrLine(start=Position(X=x, Y=y), end=Position(X=a, Y=b), layer="Edge.Cuts", width=.1)
+        for (x, y), (a, b) in edges
+    )
+    board.to_file(str(pcb))
+    archived = tmp_path / "case1"
+    archived.mkdir()
+    pcb.rename(archived / "routed.kicad_pcb")
+    gerbers.rename(archived / "gerbers")
+    gerbers = archived / "gerbers"
+    _write_layer(gerbers / "Edge_Cuts.gbr", [
+        Line(x, 20-y, a, 20-b, CircleAperture(.1, unit=MM), unit=MM) for (x, y), (a, b) in edges
+    ])
+    for name in GERBER_LAYERS:
+        if not (gerbers / name).exists():
+            _write_layer(gerbers / name, [])
+    _write_layer(gerbers / "In1_Cu.gbr", geometry["In1_Cu"][:-1])
+    _write_layer(gerbers / "In2_Cu.gbr", geometry["In2_Cu"][:-1])
+    pth = [Flash(5, y, ExcellonTool(.4, plated=True, unit=MM), unit=MM) for y in (15, 17, 19, 21)]
+    pth.append(Flash(10, 12, ExcellonTool(.3, plated=True, unit=MM), unit=MM))
+    ExcellonFile(objects=pth).save(gerbers / "PTH.drl")
+    ExcellonFile(objects=[Flash(7, 16, ExcellonTool(2., plated=False, unit=MM), unit=MM)]).save(gerbers / "NPTH.drl")
+    (archived / "effective_spec.json").write_text('{"board_outline_mm":{"height":20}}')
+    manifest = tmp_path / "manifest.json"
+
+    def freeze():
+        record = dict(id="case1", outdir="original/case1", status="complete", artifacts={
+            "original/case1/" + item.relative_to(archived).as_posix(): hashlib.sha256(item.read_bytes()).hexdigest()
+            for item in archived.rglob("*") if item.is_file()
+        })
+        manifest.write_text(json.dumps({"cases": [record]}))
+
+    freeze()
+    return archived, manifest, geometry, freeze
+
+
+def test_complete_missing_inner_lands_keeps_other_artifacts(frozen_cam, tmp_path):
+    source, manifest, _, _ = frozen_cam
+    output = tmp_path / "completed"
+    result = complete_fabrication_lands(source, manifest, output)
+    assert result["status"] == "PASS" and result["drill_evidence"]["status"] == "PASS"
+    assert result["added_plated_lands"] == {"In1.Cu": 1, "In2.Cu": 1}
+    assert {name for name, before in result["source_sha256"].items()
+            if result["output_sha256"][name] != before} == {"gerbers/In1_Cu.gbr", "gerbers/In2_Cu.gbr"}
+    assert (output / "receipt.json").is_file()
+    assert audit_fabrication_lands(source / "routed.kicad_pcb", source / "gerbers", y_flip_mm=20)["status"] == "FAIL"
+    assert audit_fabrication_lands(output / "routed.kicad_pcb", output / "gerbers", y_flip_mm=20)["passed"]
+
+    with pytest.raises(FileExistsError, match="destination already exists"):
+        complete_fabrication_lands(source, manifest, output)
+
+
+@pytest.mark.parametrize("fault, reason", [
+    ("layer_swap", "source artifact hash mismatch"),
+    ("wrong_board", "source artifact hash mismatch"),
+    ("cleared", "cleared_land"),
+    ("duplicate", "ambiguous_land"),
+    ("drill_mismatch", "archived drill files do not match"),
+])
+def test_complete_rejects_uncertain_or_changed_packet(frozen_cam, tmp_path, fault, reason):
+    source, manifest, geometry, freeze = frozen_cam
+    gerbers = source / "gerbers"
+    if fault == "layer_swap":
+        path = gerbers / "In1_Cu.gbr"
+        path.write_bytes((gerbers / "In2_Cu.gbr").read_bytes())
+    elif fault == "wrong_board":
+        path = source / "routed.kicad_pcb"
+        path.write_bytes(path.read_bytes() + b"\n")
+    elif fault == "cleared":
+        clear = Region.from_rectangle(9.9, 11.5, .2, 1, unit=MM)
+        clear.polarity_dark = False
+        _write_layer(gerbers / "In1_Cu.gbr", [*geometry["In1_Cu"], clear])
+        freeze()
+    elif fault == "duplicate":
+        _write_layer(gerbers / "In1_Cu.gbr", [*geometry["In1_Cu"], geometry["In1_Cu"][-1]])
+        freeze()
+    else:
+        shared = gerbers / "PTH.drl"
+        shared.write_bytes((gerbers / "NPTH.drl").read_bytes())
+        freeze()
+    output = tmp_path / "completed"
+    with pytest.raises(ValueError, match=reason):
+        complete_fabrication_lands(source, manifest, output)
+    assert not output.exists()
