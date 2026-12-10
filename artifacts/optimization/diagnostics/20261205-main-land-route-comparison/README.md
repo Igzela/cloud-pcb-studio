@@ -4,6 +4,8 @@
 
 按 `input-digests.txt` 核对两个 worktree 的路由器及 `benchmark_case/blind_spec_case5.json`。把 Case 5 复制为输出根目录的 `case5.json`。每份 worktree 先准备项目的依赖和 `bin` 工具，运行 `bash run-leg.sh <worktree> <control 或 plated-lands> <精确提交> <绝对输出根目录>`。脚本复查源码、工具链及输入前后哈希，保存独立审计和实际浏览器检查。工作树与工具链须能运行项目既有入口。
 
-主线对照已进入密集候选路由。后台父进程退出后，原求解子进程仍在持久目录运行，由另一会话等待保存板和最终标准输出，随后重新审核。原父进程退出码不可回收。恢复输出若完整且独立核验通过，将作为单板诊断记录。[对照代码](https://github.com/Igzela/cloud-pcb-studio/tree/0a05ff96b652adcfae841bf46866ed184bd8a090) · [试验导出](https://github.com/Igzela/cloud-pcb-studio/tree/work/pcb-main-land-export-experiment)
+主线对照已恢复复审。原父进程退出码不可回收，求解器最终标准输出的项目名及审计与落盘报告完全一致。恢复在副本完成，原输出不改动。重新读取保存板确认两处 LVS 开路，分别是 `/M3_N` 与 `/LED0`，零短路。Chromium 的板层、阻焊交互和 52 个器件均验证通过。当前已重建两棵冻结工作树，试验导出一侧正在第一次求解。[对照代码](https://github.com/Igzela/cloud-pcb-studio/tree/0a05ff96b652adcfae841bf46866ed184bd8a090) · [试验导出](https://github.com/Igzela/cloud-pcb-studio/tree/work/pcb-main-land-export-experiment)
 
 另一份同板导出对照已经确认旧投影 LVS 把内层信号铜盘算作 GND，产生 99 个虚假孤岛。试验修正从保存板只读取属于 GND 的覆铜，保留实际供电网的开路报告。[诊断修正](https://github.com/Igzela/cloud-pcb-studio/tree/work/pcb-main-land-projected-lvs)
+
+[保存板及浏览器复核](control-recovered-review.json) · [控制板归档](control-recovered-boards-and-audit.tar.gz) · [逐文件哈希](control-recovered-artifacts.sha256)
