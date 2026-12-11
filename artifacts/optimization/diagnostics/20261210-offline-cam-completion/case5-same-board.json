@@ -1,0 +1,67 @@
+{
+  "layers": {
+    "F.Cu": {
+      "old_match": 140,
+      "completed_match": 140,
+      "native_match": 140,
+      "complete_vs_trial_symmetric_difference_mm2": 0.0
+    },
+    "In1.Cu": {
+      "old_match": 40,
+      "completed_match": 140,
+      "native_match": 140,
+      "complete_vs_trial_symmetric_difference_mm2": 0.0
+    },
+    "In2.Cu": {
+      "old_match": 40,
+      "completed_match": 140,
+      "native_match": 140,
+      "complete_vs_trial_symmetric_difference_mm2": 0.0
+    },
+    "B.Cu": {
+      "old_match": 140,
+      "completed_match": 140,
+      "native_match": 140,
+      "complete_vs_trial_symmetric_difference_mm2": 0.0
+    }
+  },
+  "board_sha256": "ff877ba4f474220db1f1613babfd11db76184f1c023158c55a8259198fc61f09",
+  "changed": [
+    "gerbers/In1_Cu.gbr",
+    "gerbers/In2_Cu.gbr"
+  ],
+  "inner_edge_before": {
+    "In1.Cu": {
+      "distance_mm": 0.5,
+      "outside_board_mm2": 0.0
+    },
+    "In2.Cu": {
+      "distance_mm": 0.5,
+      "outside_board_mm2": 0.0
+    }
+  },
+  "inner_edge_after": {
+    "In1.Cu": {
+      "distance_mm": 0.3,
+      "outside_board_mm2": 0.0
+    },
+    "In2.Cu": {
+      "distance_mm": 0.3,
+      "outside_board_mm2": 0.0
+    }
+  },
+  "drills": {
+    "PTH": {
+      "expected_count": 140,
+      "observed_count": 140,
+      "missing": [],
+      "unexpected": []
+    },
+    "NPTH": {
+      "expected_count": 4,
+      "observed_count": 4,
+      "missing": [],
+      "unexpected": []
+    }
+  }
+}

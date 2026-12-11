@@ -132,7 +132,7 @@ def _read_plated_lands(text: str, y_flip_mm: float) -> tuple[tuple[str, ...], li
     return tuple(layer for layer in COPPER_LAYERS if layer in stack), lands
 
 
-def _read_artwork(text: str) -> tuple[list[tuple[int, str, Polygon]], list[tuple[int, Polygon]]]:
+def _read_artwork(text: str) -> tuple[list[tuple[int, str, Polygon]], list[tuple[int, Polygon]], GerberFile]:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     if not lines or lines[-1] != "M02*" or any(lines.count(token) != 1
                                                  for token in ("M02*", "%MOMM*%", "%FSLAX45Y45*%")):
@@ -173,16 +173,16 @@ def _read_artwork(text: str) -> tuple[list[tuple[int, str, Polygon]], list[tuple
                 clears.append((index, geometry))
         else:
             raise ValueError(f"unsupported solver Gerber object {type(obj).__name__}")
-    return candidates, clears
+    return candidates, clears, artwork
 
 
-def _layer_evidence(layer: str, lands: list[_Land], candidates, clears) -> dict[str, Any]:
+def _layer_evidence(layer: str, lands: list[_Land], candidates, clears) -> tuple[dict[str, Any], dict[int, int]]:
     observed = STRtree([item[2] for item in candidates])
     clear_geometry = STRtree([item[1] for item in clears])
     findings = []
     claimed: dict[int, dict[str, Any]] = {}
-    matched_count = 0
-    for land in lands:
+    matches = {}
+    for land_index, land in enumerate(lands):
         expected = land.outline
         live, erased = [], []
         for match in observed.query(expected):
@@ -207,9 +207,9 @@ def _layer_evidence(layer: str, lands: list[_Land], candidates, clears) -> dict[
             findings.append(dict(finding, reason="shared_artwork_object", other_source=claimed[live[0]]))
         else:
             claimed[live[0]] = land.source
-            matched_count += 1
-    return dict(expected_count=sum(layer in land.layers for land in lands), matched_count=matched_count,
-                findings=findings)
+            matches[land_index] = live[0]
+    return dict(expected_count=sum(layer in land.layers for land in lands), matched_count=len(matches),
+                findings=findings), matches
 
 
 def audit_fabrication_lands(pcb: Path, gerbers: Path, *, y_flip_mm: float) -> dict[str, Any]:
@@ -237,8 +237,8 @@ def audit_fabrication_lands(pcb: Path, gerbers: Path, *, y_flip_mm: float) -> di
     for layer in layers:
         path = gerbers / (layer.replace(".", "_") + ".gbr")
         try:
-            candidates, clears = _read_artwork(read(path))
-            reports[layer] = _layer_evidence(layer, lands, candidates, clears)
+            candidates, clears, _ = _read_artwork(read(path))
+            reports[layer], _ = _layer_evidence(layer, lands, candidates, clears)
         except (OSError, ValueError, TypeError, AttributeError, KeyError, SyntaxError, SyntaxWarning, ParseBaseException, GEOSException) as exc:
             issues.append(dict(path=str(path), reason=str(exc)))
 
