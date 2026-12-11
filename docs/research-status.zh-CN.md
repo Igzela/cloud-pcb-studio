@@ -107,6 +107,7 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 ## 接续顺序
 
 近期优先验证三条路径。
+局部样板已核实 35 处四层 GND 过孔与原生圆孔相符，两处新信号孔最近的接地孔中心距分别为 2.121 和 1.783 mm。仍需定位 In1 分片告警和参考铜窄颈。[原生证据](../artifacts/optimization/diagnostics/20261211-case5-local-ground/return-vias.json)
 
 1. 实测双孔换层附近的回流通路，定位 In1 孤铜警告与实际 GND 连通性的关系。
 2. 保留七包兼容性检查，继续验证跨导出器钻孔坐标精度差异。

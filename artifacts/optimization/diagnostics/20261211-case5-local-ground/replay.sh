@@ -15,3 +15,4 @@ run_python "$d/adjacent_planes.py" "$d" "$d/supplier-pad-clearance.kicad_pcb" "$
 run_python "$d/verify.py" "$d/supplier-pad-clearance.kicad_pcb" "$d/supplier-pad-clearance.kicad_pcb" "$d/local.kicad_pcb" "$d/effective_spec.json" "$d/blind_run_report.json" "$d/search.json" "$d/original-gerber" "$d/candidate-gerber" > "$d/native.json"
 run_python "$d/compare.py" "$d" > "$d/comparison.json"
 run_python "$d/coverage.py" "$d" > "$d/coverage.json"
+run_python "$d/return_vias.py" "$d" > "$d/return-vias.json"
