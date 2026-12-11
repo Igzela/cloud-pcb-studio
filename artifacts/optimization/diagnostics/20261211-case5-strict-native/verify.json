@@ -1,0 +1,314 @@
+{
+  "source_sha256": "5acb14e3494330346c1dcb4b5612bda4b1b086e11e59e433f8acb5783a316ab6",
+  "filled_control_sha256": "8aebec809bee16c76a2c8ad7a62d6b72b66a45093ca4dda3fb7ead2588d24707",
+  "candidate_sha256": "eb1f8d5c1b1988fb3e59776897636e555ba825fce33e57772269a3a20f66a848",
+  "source_lvs": {
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "via_in_pad_violations": []
+  },
+  "filled_control_lvs": {
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "via_in_pad_violations": []
+  },
+  "candidate_lvs": {
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "via_in_pad_violations": []
+  },
+  "all_foreign_tracks_and_vias_unchanged": true,
+  "unchanged_foreign_tracks_and_vias": 947,
+  "nominal_pair": {
+    "pos_net": "/U2D_P",
+    "neg_net": "/U2D_N",
+    "paths": {
+      "/U2D_P": {
+        "length_mm": 11.516303894381215,
+        "pad_alignment_bound_mm": 0.0,
+        "terminals": [
+          {
+            "pad": "R2-2",
+            "route_vertex": [
+              "F.Cu",
+              38.755,
+              8.609
+            ]
+          },
+          {
+            "pad": "USB1-3",
+            "route_vertex": [
+              "F.Cu",
+              46.7,
+              8.5
+            ]
+          }
+        ]
+      },
+      "/U2D_N": {
+        "length_mm": 11.51630350673163,
+        "pad_alignment_bound_mm": 0.0,
+        "terminals": [
+          {
+            "pad": "R3-2",
+            "route_vertex": [
+              "F.Cu",
+              39.325,
+              10.509
+            ]
+          },
+          {
+            "pad": "USB1-2",
+            "route_vertex": [
+              "F.Cu",
+              46.7,
+              10.5
+            ]
+          }
+        ]
+      }
+    },
+    "max_skew_mm": 0.2,
+    "status": "PASS",
+    "skew_mm": 3.876495853205597e-07,
+    "skew_interval_mm": [
+      3.876495853205597e-07,
+      3.876495853205597e-07
+    ]
+  },
+  "changed_tracks": [
+    {
+      "layer": "F.Cu",
+      "centerline_mm": [
+        [
+          40.525,
+          10.509
+        ],
+        [
+          40.9,
+          10.7
+        ]
+      ],
+      "off_pad_mm": 0.7849999999999971,
+      "plane_gap_outside_transition_mm": 0.0,
+      "actual_mm": 0.22848829672090548,
+      "near_net": "GND"
+    },
+    {
+      "layer": "F.Cu",
+      "centerline_mm": [
+        [
+          41.6,
+          11.0
+        ],
+        [
+          41.625,
+          10.509
+        ]
+      ],
+      "off_pad_mm": 1.8696675407904237,
+      "plane_gap_outside_transition_mm": 0.0,
+      "actual_mm": 0.2206166092958004,
+      "near_net": "GND"
+    },
+    {
+      "layer": "B.Cu",
+      "centerline_mm": [
+        [
+          40.9,
+          10.7
+        ],
+        [
+          41.149104,
+          11.085425
+        ]
+      ],
+      "off_pad_mm": 1.159999999999997,
+      "plane_gap_outside_transition_mm": 0.0,
+      "actual_mm": 0.2595485410957793,
+      "near_net": "+3V3"
+    },
+    {
+      "layer": "B.Cu",
+      "centerline_mm": [
+        [
+          41.149104,
+          11.085425
+        ],
+        [
+          41.6,
+          11.0
+        ]
+      ],
+      "off_pad_mm": 1.4431223842271321,
+      "plane_gap_outside_transition_mm": 0.0,
+      "actual_mm": 0.2595485410957793,
+      "near_net": "+3V3"
+    }
+  ],
+  "new_vias": [
+    {
+      "center_mm": [
+        41.6,
+        11.0
+      ],
+      "off_pad_mm": 1.7644679198239914,
+      "layers": {
+        "F.Cu": {
+          "actual_mm": 0.2511018638217748,
+          "near_net": "/U3STX_P"
+        },
+        "In1.Cu": {
+          "actual_mm": 0.20049914450751094,
+          "near_net": "GND"
+        },
+        "In2.Cu": {
+          "actual_mm": 0.20049914450751094,
+          "near_net": "GND"
+        },
+        "B.Cu": {
+          "actual_mm": 0.2204999382280317,
+          "near_net": "GND"
+        }
+      }
+    },
+    {
+      "center_mm": [
+        40.9,
+        10.7
+      ],
+      "off_pad_mm": 1.0499999999999972,
+      "layers": {
+        "F.Cu": {
+          "actual_mm": 0.22049993822803338,
+          "near_net": "GND"
+        },
+        "In1.Cu": {
+          "actual_mm": 0.20049914450751088,
+          "near_net": "GND"
+        },
+        "In2.Cu": {
+          "actual_mm": 0.20049914450751216,
+          "near_net": "GND"
+        },
+        "B.Cu": {
+          "actual_mm": 0.22049993822803265,
+          "near_net": "GND"
+        }
+      }
+    }
+  ],
+  "via_spacing_mm": 0.7615773105863937,
+  "full_board_width": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.1,
+    "measured_tracks": 848,
+    "violations": [],
+    "issues": []
+  },
+  "native_artwork_ground_delta_refill_control_to_candidate_mm2": {
+    "F.Cu": {
+      "added_mm2": 0.06765500260501137,
+      "removed_mm2": 0.5990355948385107
+    },
+    "In1.Cu": {
+      "added_mm2": 1.2154351087973868e-08,
+      "removed_mm2": 1.2570473792723513
+    },
+    "In2.Cu": {
+      "added_mm2": 8.725510195814659e-08,
+      "removed_mm2": 1.2609778415261048
+    },
+    "B.Cu": {
+      "added_mm2": 5.957000009210959e-09,
+      "removed_mm2": 1.5302242088735019
+    }
+  },
+  "control_refill_ground_copper": {
+    "status": "UNKNOWN",
+    "net": "GND",
+    "layers": {
+      "B.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_B_Cu': Ring Self-intersection[45.960005 11.676081]"
+        ]
+      },
+      "F.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_F_Cu': Ring Self-intersection[17.1595 15.642278]",
+          "Candidate: Invalid filled polygon 1 for zone 'GND_F_Cu': Ring Self-intersection[41.597488 16.129036]",
+          "Candidate: Invalid filled polygon 4 for zone 'GND_F_Cu': Ring Self-intersection[47.820499 11.676081]"
+        ]
+      },
+      "In1.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[45.8718 11.676081]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "In2.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In2_Cu': Ring Self-intersection[0.5005 6.223994]",
+          "Candidate: Invalid filled polygon 1 for zone 'GND_In2_Cu': Ring Self-intersection[40.746844 8.136357]",
+          "Candidate: Invalid filled polygon 2 for zone 'GND_In2_Cu': Ring Self-intersection[20.895082 12.857157]",
+          "Candidate: Invalid filled polygon 5 for zone 'GND_In2_Cu': Ring Self-intersection[40.154228 11.014557]",
+          "Candidate: Invalid filled polygon 7 for zone 'GND_In2_Cu': Ring Self-intersection[37.415215 8.946157]"
+        ]
+      }
+    },
+    "issues": []
+  },
+  "candidate_vs_control_refill_ground_copper": {
+    "status": "UNKNOWN",
+    "net": "GND",
+    "layers": {
+      "B.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Baseline: Invalid filled polygon 0 for zone 'GND_B_Cu': Ring Self-intersection[45.960005 11.676081]",
+          "Candidate: Invalid filled polygon 0 for zone 'GND_B_Cu': Ring Self-intersection[45.960005 11.676081]"
+        ]
+      },
+      "F.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Baseline: Invalid filled polygon 0 for zone 'GND_F_Cu': Ring Self-intersection[17.1595 15.642278]",
+          "Baseline: Invalid filled polygon 1 for zone 'GND_F_Cu': Ring Self-intersection[41.597488 16.129036]",
+          "Baseline: Invalid filled polygon 4 for zone 'GND_F_Cu': Ring Self-intersection[47.820499 11.676081]",
+          "Candidate: Invalid filled polygon 0 for zone 'GND_F_Cu': Ring Self-intersection[17.1595 15.642278]",
+          "Candidate: Invalid filled polygon 1 for zone 'GND_F_Cu': Ring Self-intersection[41.597488 16.129036]",
+          "Candidate: Invalid filled polygon 4 for zone 'GND_F_Cu': Ring Self-intersection[47.820499 11.676081]"
+        ]
+      },
+      "In1.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Baseline: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[45.8718 11.676081]",
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[45.8718 11.676081]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "In2.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Baseline: Invalid filled polygon 0 for zone 'GND_In2_Cu': Ring Self-intersection[0.5005 6.223994]",
+          "Baseline: Invalid filled polygon 1 for zone 'GND_In2_Cu': Ring Self-intersection[40.746844 8.136357]",
+          "Baseline: Invalid filled polygon 2 for zone 'GND_In2_Cu': Ring Self-intersection[20.895082 12.857157]",
+          "Baseline: Invalid filled polygon 5 for zone 'GND_In2_Cu': Ring Self-intersection[40.154228 11.014557]",
+          "Baseline: Invalid filled polygon 7 for zone 'GND_In2_Cu': Ring Self-intersection[37.415215 8.946157]",
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In2_Cu': Ring Self-intersection[0.5005 6.223994]",
+          "Candidate: Invalid filled polygon 1 for zone 'GND_In2_Cu': Ring Self-intersection[40.746844 8.136357]",
+          "Candidate: Invalid filled polygon 2 for zone 'GND_In2_Cu': Ring Self-intersection[20.895082 12.857157]",
+          "Candidate: Invalid filled polygon 7 for zone 'GND_In2_Cu': Ring Self-intersection[37.415215 8.946157]"
+        ]
+      }
+    },
+    "issues": []
+  }
+}
