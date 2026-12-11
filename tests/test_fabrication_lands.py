@@ -19,9 +19,13 @@ from kiutils.items.gritems import GrLine
 from shapely.geometry import Point, box
 
 from cloud_pcb.general_solver.optimization import GERBER_LAYERS
-from cloud_pcb.verify_gate.complete_fabrication_lands import _publish, complete_fabrication_lands
+from cloud_pcb.verify_gate.complete_fabrication_lands import (
+    _publish,
+    complete_fabrication_lands,
+    verify_completed_fabrication_lands,
+)
 from cloud_pcb.verify_gate.fabrication_lands import audit_fabrication_lands
-from cloud_pcb.verify_gate.gerber_drc import _gerber_layer_union
+from cloud_pcb.verify_gate.gerber_drc import _gerber_layer_union, _gerbonara_obj_to_shapely
 
 
 def _write_layer(path, objects):
@@ -230,7 +234,8 @@ def frozen_cam(board_and_artwork, tmp_path):
     for name in GERBER_LAYERS:
         if not (gerbers / name).exists():
             _write_layer(gerbers / name, [])
-    _write_layer(gerbers / "In1_Cu.gbr", geometry["In1_Cu"][:-1])
+    trace = Line(2, 3, 4, 3, CircleAperture(.2, unit=MM), unit=MM)
+    _write_layer(gerbers / "In1_Cu.gbr", [trace, *geometry["In1_Cu"][:-1]])
     _write_layer(gerbers / "In2_Cu.gbr", geometry["In2_Cu"][:-1])
     pth = [Flash(5, y, ExcellonTool(.4, plated=True, unit=MM), unit=MM) for y in (15, 17, 19, 21)]
     pth.append(Flash(10, 12, ExcellonTool(.3, plated=True, unit=MM), unit=MM))
@@ -262,8 +267,84 @@ def test_complete_missing_inner_lands_keeps_other_artifacts(frozen_cam, tmp_path
     assert audit_fabrication_lands(source / "routed.kicad_pcb", source / "gerbers", y_flip_mm=20)["status"] == "FAIL"
     assert audit_fabrication_lands(output / "routed.kicad_pcb", output / "gerbers", y_flip_mm=20)["passed"]
 
+    before = {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+    verified = verify_completed_fabrication_lands(output, source, manifest)
+    assert verified.pop("receipt_sha256") == hashlib.sha256(before[output / "receipt.json"]).hexdigest()
+    assert verified == result
+    assert before == {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+
     with pytest.raises(FileExistsError, match="destination already exists"):
         complete_fabrication_lands(source, manifest, output)
+
+
+def test_verify_completed_preserves_ordinary_gerber_comment_support(frozen_cam, tmp_path):
+    source, manifest, _, _ = frozen_cam
+    output = tmp_path / "completed"
+    receipt = complete_fabrication_lands(source, manifest, output)
+    name = "gerbers/In1_Cu.gbr"
+    layer = output / name
+    layer.write_bytes(b"G04 Ordinary drawing note*\n" + layer.read_bytes())
+    receipt["output_sha256"][name] = hashlib.sha256(layer.read_bytes()).hexdigest()
+    (output / "receipt.json").write_text(json.dumps(receipt))
+
+    assert verify_completed_fabrication_lands(output, source, manifest)["status"] == "PASS"
+
+
+@pytest.mark.parametrize("fault, reason", [
+    ("drill_bytes", r"receipt mismatch: output_sha256 \(gerbers/PTH.drl\)"),
+    ("rehashed_drill", "changed an artifact outside the inner copper layers"),
+    ("manifest_bytes", "receipt mismatch: source_manifest_sha256"),
+    ("rehashed_artwork", "does not contain exactly the verified additions"),
+    ("rehashed_aperture", "does not contain exactly the verified additions"),
+    ("rehashed_gerber_attribute", "unsupported structured Gerber attribute comment"),
+    ("incorrect_measurement", "receipt does not match independent measurement: added_plated_lands"),
+    ("duplicate_field", "duplicate receipt field"),
+])
+def test_verify_completed_rejects_tampering(frozen_cam, tmp_path, fault, reason):
+    source, manifest, _, _ = frozen_cam
+    output = tmp_path / "completed"
+    receipt = complete_fabrication_lands(source, manifest, output)
+    receipt_path = output / "receipt.json"
+    if fault in {"drill_bytes", "rehashed_drill"}:
+        name = "gerbers/PTH.drl"
+        drill = output / name
+        header, remaining = drill.read_bytes().split(b"\n", 1)
+        drill.write_bytes(header + b"\n;post-export comment\n" + remaining)
+        if fault == "rehashed_drill":
+            receipt["output_sha256"][name] = hashlib.sha256(drill.read_bytes()).hexdigest()
+            receipt["changed_artifacts"].append(name)
+            receipt_path.write_text(json.dumps(receipt))
+    elif fault == "manifest_bytes":
+        manifest.write_bytes(manifest.read_bytes() + b"\n")
+    elif fault == "rehashed_gerber_attribute":
+        name = "gerbers/In1_Cu.gbr"
+        layer = output / name
+        layer.write_bytes(b"G04 #@! TF.FileFunction,Soldermask,Top*\n" + layer.read_bytes())
+        receipt["output_sha256"][name] = hashlib.sha256(layer.read_bytes()).hexdigest()
+        receipt_path.write_text(json.dumps(receipt))
+    elif fault in {"rehashed_artwork", "rehashed_aperture"}:
+        name = "gerbers/In1_Cu.gbr"
+        layer = output / name
+        artwork = GerberFile.open(layer)
+        if fault == "rehashed_artwork":
+            artwork.objects.append(Flash(2, 2, CircleAperture(.4, unit=MM), unit=MM))
+        else:
+            # The clearance estimator approximates both apertures with the same circular sweep.
+            trace = artwork.objects[0]
+            approximate_sweep = _gerbonara_obj_to_shapely(trace).wkb
+            trace.aperture = RectangleAperture(.2, .4, unit=MM)
+            assert _gerbonara_obj_to_shapely(trace).wkb == approximate_sweep
+        _write_layer(layer, artwork.objects)
+        receipt["output_sha256"][name] = hashlib.sha256(layer.read_bytes()).hexdigest()
+        receipt_path.write_text(json.dumps(receipt))
+        assert audit_fabrication_lands(output / "routed.kicad_pcb", output / "gerbers", y_flip_mm=20)["passed"]
+    elif fault == "incorrect_measurement":
+        receipt["added_plated_lands"]["In1.Cu"] = True
+        receipt_path.write_text(json.dumps(receipt))
+    else:
+        receipt_path.write_text('{"status":"FAIL",' + receipt_path.read_text()[1:])
+    with pytest.raises(ValueError, match=reason):
+        verify_completed_fabrication_lands(output, source, manifest)
 
 
 @pytest.mark.parametrize("fault, reason", [

@@ -1,0 +1,84 @@
+{
+  "verified": {
+    "status": "PASS",
+    "case_id": "case5",
+    "source_manifest_sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418",
+    "receipt_sha256": "8380823873efbfc80fd5f603014fa5fd86d9173be58429469822e4e820578b3b",
+    "changed_artifacts": [
+      "gerbers/In1_Cu.gbr",
+      "gerbers/In2_Cu.gbr"
+    ],
+    "added_plated_lands": {
+      "In1.Cu": 98,
+      "In2.Cu": 98
+    },
+    "drill_evidence": {
+      "status": "PASS",
+      "input_sha256": {
+        "board": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+        "PTH": "27d89beeb2ab78b8e25aded55c56d8ac7cebb2af07bd2bccbb794e86a245edc8",
+        "NPTH": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d"
+      },
+      "passed": true,
+      "groups": {
+        "PTH": {
+          "expected_count": 137,
+          "observed_count": 137,
+          "missing": [],
+          "unexpected": []
+        },
+        "NPTH": {
+          "expected_count": 4,
+          "observed_count": 4,
+          "missing": [],
+          "unexpected": []
+        }
+      },
+      "issues": []
+    },
+    "inner_edge_before": {
+      "In1.Cu": {
+        "distance_mm": 0.5,
+        "outside_board_mm2": 0.0
+      },
+      "In2.Cu": {
+        "distance_mm": 0.5,
+        "outside_board_mm2": 0.0
+      }
+    },
+    "inner_edge_after": {
+      "In1.Cu": {
+        "distance_mm": 0.3,
+        "outside_board_mm2": 0.0
+      },
+      "In2.Cu": {
+        "distance_mm": 0.3,
+        "outside_board_mm2": 0.0
+      }
+    },
+    "copper_layers": {
+      "F.Cu": {
+        "expected_count": 137,
+        "matched_count": 137
+      },
+      "In1.Cu": {
+        "expected_count": 137,
+        "matched_count": 137
+      },
+      "In2.Cu": {
+        "expected_count": 137,
+        "matched_count": 137
+      },
+      "B.Cu": {
+        "expected_count": 137,
+        "matched_count": 137
+      }
+    }
+  },
+  "tampered": {
+    "status": "REJECTED",
+    "error": "receipt mismatch: output_sha256 (gerbers/PTH.drl)",
+    "exit_code": 1,
+    "drill_geometry": "PASS"
+  }
+}
