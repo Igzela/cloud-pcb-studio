@@ -97,3 +97,21 @@ def test_offset_terminal_does_not_measure_from_its_hole_anchor(pair_board):
     assert not result['passed']
     assert result['pairs'][0]['status'] == 'UNKNOWN'
     assert 'ap-1 has an unsupported offset copper terminal' in result['pairs'][0]['paths']['signal+']['reason']
+
+
+def test_pad_reentry_can_make_a_nominal_centerline_pass_ambiguous(pair_board):
+    board, spec = pair_board
+    board.footprints[0].pads[0].size = point((3., 1.))
+    board.footprints[3].position.X = 11.6
+    board.traceItems = [segment((0, 1), (0, 1.75)), segment((0, 1.75), (1, 1.75)),
+                        segment((1, 1.75), (1, 1)), segment((1, 1), (10, 1)),
+                        segment((0, 4), (11.6, 4), net=2)]
+    result = measure_differential_paths(board, spec)
+    row = result['pairs'][0]
+    assert row['skew_mm'] == pytest.approx(.1)
+    assert row['alternate_skew_mm'] == pytest.approx(1.6)
+    assert row['status'] == 'UNKNOWN'
+    assert row['reason_code'] == 'terminal_pad_bypass'
+    witness, = row['paths']['signal+']['terminal_shortcuts']
+    assert witness == dict(pad='ap-1', layer='F.Cu', point_xy_mm=[1.5, 1.],
+                           route_prefix_mm=3., direct_inside_pad_mm=1.5)

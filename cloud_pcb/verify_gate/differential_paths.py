@@ -5,8 +5,10 @@ from collections import defaultdict
 
 import networkx as nx
 from kiutils.items.brditems import Segment, Via
+from shapely import get_coordinates
+from shapely.affinity import rotate
 from shapely.errors import GEOSException
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 
 from cloud_pcb.general_solver.geometry import has_drill_offset, via_barrel_length_mm
@@ -15,6 +17,7 @@ from cloud_pcb.layout_route.dsn_ses_bridge import _rotate_kicad
 # 1 µm per axis covers native µm serialization and still requires a unique
 # route vertex at each pad. This distance contributes to the reported error.
 TERMINAL_TOLERANCE_MM = math.sqrt(2) / 1000
+TERMINAL_PAD_BYPASS = 'terminal_pad_bypass'
 
 
 def _terminals(board, net, endpoints):
@@ -39,7 +42,13 @@ def _terminals(board, net, endpoints):
         if any(not math.isfinite(value) for value in xy):
             raise ValueError('non-finite pad position')
         tolerance = min(TERMINAL_TOLERANCE_MM, pad.size.X / 2, pad.size.Y / 2)
-        pads.append((f'{ref}-{number}', xy, set(pad.layers), tolerance))
+        rectangle = None
+        if pad.type == 'smd' and pad.shape == 'rect' and not pad.chamfer and pad.chamferRatio is None:
+            x, y = xy
+            rectangle = rotate(box(x - pad.size.X / 2, y - pad.size.Y / 2,
+                                   x + pad.size.X / 2, y + pad.size.Y / 2),
+                               -float(pad.position.angle or 0), origin=xy)
+        pads.append((f'{ref}-{number}', xy, set(pad.layers), tolerance, rectangle))
     return pads
 
 
@@ -102,6 +111,31 @@ def _trace_graph(board, net_number):
     return graph
 
 
+def _pad_shortcut(path, rectangle):
+    """Find a geometric shortcut from the route anchor through actual terminal copper."""
+    layer = path[0][0]
+    start = Point(path[0][1:])
+    if not rectangle.covers(start):
+        return None
+    last = start
+    traveled = prefix_length = 0.
+    for before, after in zip(path, path[1:]):
+        if before[0] != layer or after[0] != layer:
+            break
+        segment = LineString([before[1:], after[1:]])
+        intersection = get_coordinates(segment.intersection(rectangle))
+        if len(intersection):
+            last = max((Point(xy) for xy in intersection), key=segment.project)
+            prefix_length = traveled + segment.project(last)
+        traveled += segment.length
+    chord = start.distance(last)
+    if prefix_length - chord <= 1e-8:
+        return None
+    # A rectangle is convex, so both endpoints lying in it prove the chord.
+    return dict(layer=layer, point_xy_mm=list(last.coords[0]), route_prefix_mm=prefix_length,
+                direct_inside_pad_mm=chord)
+
+
 def _net_length(board, spec, net):
     try:
         numbers = [entry.number for entry in board.nets if entry.name == net]
@@ -110,7 +144,7 @@ def _net_length(board, spec, net):
         terminals = _terminals(board, net, spec['nets'].get(net, []))
         graph = _trace_graph(board, numbers[0])
         nodes, errors = [], []
-        for label, xy, layers, tolerance in terminals:
+        for label, xy, layers, tolerance, _ in terminals:
             matches = [(vertex, math.dist(xy, vertex[1:])) for vertex in graph
                        if (vertex[0] in layers or '*.Cu' in layers) and math.dist(xy, vertex[1:]) <= tolerance]
             if len(matches) != 1:
@@ -125,8 +159,24 @@ def _net_length(board, spec, net):
             raise ValueError('the connected route contains multiple centerline paths')
         path = nx.shortest_path(connected, *nodes)
         length = sum(connected[a][b]['length'] for a, b in zip(path, path[1:]))
-        return {'length_mm': length, 'pad_alignment_bound_mm': sum(errors),
-                'terminals': [dict(pad=item[0], route_vertex=list(vertex)) for item, vertex in zip(terminals, nodes)]}
+        evidence = {'length_mm': length, 'pad_alignment_bound_mm': sum(errors),
+                    'terminals': [dict(pad=item[0], route_vertex=list(vertex)) for item, vertex in zip(terminals, nodes)]}
+        shortcuts = []
+        for terminal, oriented_path in zip(terminals, (path, path[::-1])):
+            label, _, _, _, rectangle = terminal
+            if rectangle is not None:
+                shortcut = _pad_shortcut(oriented_path, rectangle)
+                if shortcut is not None:
+                    shortcuts.append(dict(pad=label, **shortcut))
+        if shortcuts:
+            evidence['terminal_shortcuts'] = shortcuts
+            reductions = [item['route_prefix_mm'] - item['direct_inside_pad_mm'] for item in shortcuts]
+            # The two shortcuts can be combined only if their route intervals do not overlap.
+            if sum(item['route_prefix_mm'] for item in shortcuts) <= length:
+                evidence['alternate_length_mm'] = length - sum(reductions)
+            else:
+                evidence['alternate_length_mm'] = length - max(reductions)
+        return evidence
     except (GEOSException, KeyError, TypeError, ValueError) as exc:
         return {'length_mm': None, 'reason': str(exc)}
 
@@ -149,5 +199,13 @@ def measure_differential_paths(board, spec):
             minimum, maximum = max(0., skew - alignment), skew + alignment
             status = 'PASS' if maximum <= limit else 'FAIL' if minimum > limit else 'UNKNOWN'
             result.update(skew_mm=skew, skew_interval_mm=[minimum, maximum], status=status)
+            if status == 'PASS':
+                alternatives = [abs(measured[changed]['alternate_length_mm'] - measured[fixed]['length_mm'])
+                                for changed, fixed in ((positive, negative), (negative, positive))
+                                if 'alternate_length_mm' in measured[changed]]
+                if alternatives and max(alternatives) - alignment > limit:
+                    result.update(status='UNKNOWN', reason_code=TERMINAL_PAD_BYPASS,
+                                  reason='A continuous terminal pad provides an alternate path exceeding the skew limit',
+                                  alternate_skew_mm=max(alternatives))
         pairs.append(result)
     return {'passed': bool(pairs) and all(pair['status'] == 'PASS' for pair in pairs), 'pairs': pairs}
