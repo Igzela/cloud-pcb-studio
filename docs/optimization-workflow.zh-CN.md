@@ -225,6 +225,7 @@ python -m scripts.optimize_pcb run \
 ```
 
 每板目录新增 `fastroute_primary.log`、适用时的 `fastroute_individual.log`、`freerouting.log`，以及 `router_processes.json`。日志保留原 stdout/stderr；超时也保留已输出内容，退出码记为 null，并明确标注超时。路由器本身的线程异常、进程超时与板级 DRC/LVS 失败应分别判断。不能把崩溃引擎的未完成输出当作一次有效路由结果；同时也不能以次要比较引擎崩溃否认主引擎已有的板级审计证据。
+FastRoute 自行达到内部时限后可能保存最佳阶段并返回 0。可识别的进程日志另外记录 fastroute_progress，包括已报告的工作迭代数、内部限时告警及告警以前的报告数，分别保留外层 timed_out 和退出码。未知格式不推断迭代或截止状态。
 
 ## 双面布局恢复候选
 

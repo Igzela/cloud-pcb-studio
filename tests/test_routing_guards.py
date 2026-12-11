@@ -145,6 +145,26 @@ def test_router_log_preserves_actual_failure_and_timeout_evidence(tmp_path):
     assert save_router_log(path, ['router'], 0)['returncode'] == 0
 
 
+def test_fastroute_internal_limit_distinct_from_wrapper_timeout(tmp_path):
+    path = tmp_path / 'fastroute_primary.log'
+    stdout = ('   42.399 INFO  Auto-routing pass #1 was completed in 8.61 seconds\n'
+              '  110.343 INFO  Auto-routing pass #2 was completed in 2.06 seconds\n')
+    stderr = b'  110.038 WARN  --max-time (110 s) reached: finishing with the best result so far\n'
+    record = save_router_log(path, ['/opt/router/fastroute'], 0, stdout, stderr)
+
+    assert record['returncode'] == 0 and not record['timed_out']
+    assert record['fastroute_progress'] == {
+        'pass_reports': 2, 'last_reported_pass': 2, 'last_pass_report_time_s': 110.343,
+        'internal_time_limit': {'seconds': 110, 'reported_at_s': 110.038},
+        'pass_reports_before_limit': 1,
+    }
+    partial = save_router_log(path, ['fastroute'], -1, stdout, timed_out=True)
+    assert partial['returncode'] is None and partial['timed_out']
+    assert 'internal_time_limit' not in partial['fastroute_progress']
+    assert 'fastroute_progress' not in save_router_log(path, ['fastroute'], 0, 'unrecognized output')
+    assert 'fastroute_progress' not in save_router_log(path, ['other-router'], 0, stdout, stderr)
+
+
 def test_initial_fastroute_input_survives_winner_overwrite(tmp_path, monkeypatch):
     nets = ('signal_P', 'signal_N')
     input_spec = dict(
