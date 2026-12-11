@@ -1,0 +1,79 @@
+{
+  "case_id": "case2",
+  "status": "PASS",
+  "source_manifest_sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418",
+  "receipt_sha256": "a75f65723d3da6b39d608cc5b2c9188eef7bc1ea015318d8ae0839d6c3c97da1",
+  "output_sha256": {
+    "routed.kicad_pcb": "212b07c54088375faa9927d3f6f4d284ee06f65021ac523fd8e77cff7f4d1ee6",
+    "effective_spec.json": "fffafb6d1ef9c19fa6e4adf6d7d1c6fdcd7bf3561b941cedb0c919db41538ced",
+    "gerbers/B_Cu.gbr": "eb6946d2a11701696208c5036d11545bbd63e06258168f6bb2a01f86985e8ce9",
+    "gerbers/B_Mask.gbr": "876ae7b0cd11df376341c0e079af355142dffe8ce172b36bba51505df9e506ab",
+    "gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+    "gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+    "gerbers/Edge_Cuts.gbr": "4dc63cd6088a224d46131964cebe144fef778f3ff260932bf1b0ebeff81ba790",
+    "gerbers/F_Cu.gbr": "2968dc973ade759c91e0dc1824e906c974b457c85b743e8483d9c819ed71e9f1",
+    "gerbers/F_Mask.gbr": "6ec9c599b5ca026bc3b4f340df671cece157a31da8f94ccfd1797629c966e79a",
+    "gerbers/F_Paste.gbr": "556f129de3097d1063bb389363a70c329d61341f5a51fe4fdc7fe9b593688562",
+    "gerbers/F_SilkS.gbr": "5f5e0d989a447670da4132133723951949597f941b58fe4ff27b87dd90f00e1b",
+    "gerbers/In1_Cu.gbr": "40be8017029fd73140b144ea0ac5a6e214d47f68336702829d738bc177b92f92",
+    "gerbers/In2_Cu.gbr": "222701729944af9f888bd372b9badb962af80de71b05ace9581a2ab6ceaedadc",
+    "gerbers/NPTH.drl": "3effd2da232ad8238eef9b745f789eb8057412b4b8a96d9f6622f5900033b9a8",
+    "gerbers/PTH.drl": "cefd4e35674914a703a5adeacefd106ff64c1948bbf75a132f08c579c3ed9fb5"
+  },
+  "added_plated_lands": {
+    "In1.Cu": 72,
+    "In2.Cu": 72
+  },
+  "copper_layers": {
+    "F.Cu": {
+      "expected_count": 170,
+      "matched_count": 170
+    },
+    "In1.Cu": {
+      "expected_count": 170,
+      "matched_count": 170
+    },
+    "In2.Cu": {
+      "expected_count": 170,
+      "matched_count": 170
+    },
+    "B.Cu": {
+      "expected_count": 170,
+      "matched_count": 170
+    }
+  },
+  "drill_evidence": {
+    "status": "PASS",
+    "input_sha256": {
+      "board": "212b07c54088375faa9927d3f6f4d284ee06f65021ac523fd8e77cff7f4d1ee6",
+      "PTH": "cefd4e35674914a703a5adeacefd106ff64c1948bbf75a132f08c579c3ed9fb5",
+      "NPTH": "3effd2da232ad8238eef9b745f789eb8057412b4b8a96d9f6622f5900033b9a8"
+    },
+    "passed": true,
+    "groups": {
+      "PTH": {
+        "expected_count": 170,
+        "observed_count": 170,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 5,
+        "observed_count": 5,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "issues": []
+  },
+  "inner_edge_after": {
+    "In1.Cu": {
+      "distance_mm": 0.5,
+      "outside_board_mm2": 0.0
+    },
+    "In2.Cu": {
+      "distance_mm": 0.5,
+      "outside_board_mm2": 0.0
+    }
+  }
+}

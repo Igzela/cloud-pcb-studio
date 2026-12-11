@@ -4,6 +4,12 @@
 
 ## 2026 年 12 月 11 日 · 主线整合与可复现布线对照
 
+主线合入 [制板包独立复查 #45](https://github.com/Igzela/cloud-pcb-studio/pull/45)，提交 `c2d1a66`。430 项本地测试与合并后的 GitHub CI 通过。重建七套旧版制造包后，四层合计匹配 5,584 项，含补齐的 1,532 处内层铜盘。同步改写回执并把内层铜图声明为阻焊的实板反例已从误通过转为拒绝。[七包复查与测试](../artifacts/optimization/diagnostics/20261211-cam-receipt-compatibility/README.md)
+
+Case 5 严格样板采用 0.30 mm 孔和 0.50 mm 铜盘，目标差分盘内修正偏斜从 3.777673 降至 0.064236 mm。重灌对照与样板各有 929 条 DRC 记录，926 条逐项一致。重启后重新筛查恢复相同双孔，重新生成的证据以本次记录为准。[严格样板和对照](../artifacts/optimization/diagnostics/20261211-case5-strict-native/README.md)
+
+局部退让同时保留其它差分网的逐段参考投影，消除两处新顶层孤铜。独立保存板零开短路，四层 GND 均可测量。In1 多一条原生孤铜警告，新增四段均在换层排除区内，区外覆盖为 NOT_TESTED。下一轮需测量实际换层回流条件并验证地铜片的电气连接。未晋升。[局部退让与空样本反例](../artifacts/optimization/diagnostics/20261211-case5-local-ground/README.md)
+
 差分验收会将端子铜内存在旁路的名义通过结果退回 UNKNOWN，仍保留中心线测量。离线补盘在七组冻结制造包中补齐 1,532 处内层铜盘，各板只有两张内层铜图变化，独立铜图和钻孔检查均通过。两项均已合入主线，精确合并树完成 419 项本地测试，合并后 GitHub CI 通过。[差分旁路 #42](https://github.com/Igzela/cloud-pcb-studio/pull/42) · [离线补盘 #43](https://github.com/Igzela/cloud-pcb-studio/pull/43) · [组合测试证据](../artifacts/optimization/diagnostics/20261211-combined-main-regression/README.md)
 
 首次 FastRoute DSN 已纳入主线归档。用旧 Case 5 微逃逸 DSN 做固定三轮、串行对照，两次各约 11 秒且 SES 字节完全一致。两份报告均有 16 条路由器连接未完成。本对照验证该输入的运行可复现性。下一步用首轮 DSN 对照固定工作量下的布线质量，保留外部超时与原生验收。[首份路由输入 #41](https://github.com/Igzela/cloud-pcb-studio/pull/41) · [固定工作量对照](../artifacts/optimization/diagnostics/20261211-fastroute-work-budget/README.md)
@@ -102,8 +108,8 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 
 近期优先验证三条路径。
 
-1. 继续 Case 5 盘外差分，先冻结新双孔走线的原生 PCB、逐层回流证据和制造限制，再用 0.20 mm 净距及更大孔盘筛选可替代走廊。
-2. 继续从可信归档复查交付制造包。确保旧补盘包在新复查入口通过，再覆盖能重新写回执的铜图改动。
+1. 实测双孔换层附近的回流通路，定位 In1 孤铜警告与实际 GND 连通性的关系。
+2. 保留七包兼容性检查，继续验证跨导出器钻孔坐标精度差异。
 3. 用首轮 DSN 比较固定和释放阶段的工作量。只在缩小真实开路或退步且保存板独立通过时评估修改布线预算。
 
 此前轮次的接续入口如下。

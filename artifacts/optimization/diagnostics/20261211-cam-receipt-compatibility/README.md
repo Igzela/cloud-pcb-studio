@@ -13,3 +13,7 @@
 ```bash
 bash replay.sh "$old_checkout" "$main_checkout" "$original_run" "$results" case1 case2 case3 case4 case5 case10 case11
 ```
+
+七个公开制造包均由旧版生成，通过合入后的独立复查。四层合计匹配 5,584 项，其中两内层补齐 1,532 处。七份摘要和属性修复前的健康包逐字节一致。记录含逐文件 SHA-256、铜盘匹配数、PTH 与 NPTH 证据及板边距。
+
+[Case 1](case1.json) · [Case 2](case2.json) · [Case 3](case3.json) · [Case 4](case4.json) · [Case 5](case5.json) · [Case 10](case10.json) · [Case 11](case11.json)
