@@ -12,7 +12,7 @@ FastRoute 进程元数据已记录工具自身的限时与 pass 数，保留原�
 
 Case 5 差分盘外走廊筛查确认，保留原铜时 P 的两处同层引出在全板不连通，连接器区域没有 N 新贯通过孔的可用中心。开放 GND 重灌后，N 同线双孔跨度上限 0.569213 mm 仍低于试验阈值 0.601 mm。允许顶层局部引出时，共用底层空域的跨度上界增至 6.936276 mm，值得筛选两处实际落孔，再检查重灌后的参考面与独立电气结果。[详细筛查及重放](../artifacts/optimization/diagnostics/20261211-case5-compensation-corridor/README.md)
 
-首轮 Case 5 DSN 的两组计数预算对照否决了直接提高上限的方案。8 与 18 的锁定阶段前 8 轮工作统计一致；18 在释放差分图元后的第一轮触及 160 秒整体时限，未完成连接由 12 增至 18，独立保存板开路网络由 12 增至 15。下一轮按阶段分配工作量，并保留整体时限与保存板独立检查。[冻结首轮输入、日志与保存板审计](../artifacts/optimization/diagnostics/20261211-case5-primary-count/README.md)
+首轮 Case 5 DSN 的两组计数预算对照否决了直接提高上限的方案。8 与 18 的锁定阶段前 8 轮工作统计一致；18 在释放差分图元后的第一轮触及 160 秒整体时限，未完成连接由 12 增至 18，独立保存板开路网络由 12 增至 15。下一轮按阶段分配工作量，并保留整体时限与保存板独立检查。[冻结首轮输入、日志与保存板审计](../artifacts/optimization/diagnostics/20261211-case5-primary-count/README.md) · [阶段日志 #46](https://github.com/Igzela/cloud-pcb-studio/pull/46)
 
 ## 2026 年 12 月 10 日 · 检查点恢复与 Case 5
 
@@ -94,6 +94,14 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 原清单中的 `running` 是写盘时的状态。对应进程随环境重启终止。保留原始清单字节以便核验和续跑，当前观察状态单独记录为 `interrupted`。Case 10 的文件用于定位中断位置，续跑时重新求解 Case 10 和 11。[最新快速定位日志](../artifacts/optimization/diagnostics/20261130-closeout/round-console/native-zones-resumed.txt)
 
 ## 接续顺序
+
+近期优先验证三条路径。
+
+1. 继续 Case 5 盘外差分，先冻结新双孔走线的原生 PCB、逐层回流证据和制造限制，再用 0.20 mm 净距及更大孔盘筛选可替代走廊。
+2. 继续从可信归档复查交付制造包。确保旧补盘包在新复查入口通过，再覆盖能重新写回执的铜图改动。
+3. 用首轮 DSN 比较固定和释放阶段的工作量。只在缩小真实开路或退步且保存板独立通过时评估修改布线预算。
+
+此前轮次的接续入口如下。
 
 1. `primary-route-budget` 的七板回归已完成。Case 4 两次实测均为 3226.585 mm，消除上轮 8.232 mm 的增加。七板铜盘均通过，Case 5 的五项退步和一组缺失的差分路径证据阻止晋升。后续先定位微逃逸多起点对共享时限的依赖。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体与全量结果 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
 2. 继续 Case 5 的独立开路和回流问题，使用下文的已布通候选和逐层覆铜对照。
