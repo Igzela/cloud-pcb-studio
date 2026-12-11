@@ -165,6 +165,22 @@ def test_fastroute_internal_limit_distinct_from_wrapper_timeout(tmp_path):
     assert 'fastroute_progress' not in save_router_log(path, ['other-router'], 0, stdout, stderr)
 
 
+def test_fastroute_reports_work_before_and_after_differential_release(tmp_path):
+    path = tmp_path / 'fastroute_primary.log'
+    stdout = ('   20.004 INFO  Auto-routing pass #1 was completed in 8.14 seconds\n'
+              '   24.126 INFO  Auto-routing pass #2 was completed in 4.12 seconds\n'
+              '   29.971 INFO  Auto-routing pass #1 was completed in 5.51 seconds\n')
+    stderr = '   24.126 INFO  diff pairs released: 20 connections unrouted with the pairs fixed, routing again\n'
+    record = save_router_log(path, ['fastroute'], 0, stdout, stderr)
+
+    assert record['fastroute_progress']['pass_reports'] == 3
+    assert record['fastroute_progress']['last_reported_pass'] == 1
+    assert record['fastroute_progress']['pair_release'] == {
+        'reported_at_s': 24.126, 'unrouted_with_pairs_fixed': 20,
+        'pass_reports_before_release': 2, 'pass_reports_after_release': 1,
+    }
+
+
 def test_initial_fastroute_input_survives_winner_overwrite(tmp_path, monkeypatch):
     nets = ('signal_P', 'signal_N')
     input_spec = dict(
