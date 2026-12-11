@@ -17,6 +17,8 @@ Case 5 差分盘外走廊筛查确认，保留原铜时 P 的两处同层引出�
 Case 5 双孔实板把目标差分移出端子铜区。保存板零开路、零短路、零过孔压盘，校正后的偏斜为 0.064237 mm，低于 0.20 mm 门槛。首版 0.20 mm 钻孔、0.42 mm 孔盘和 0.184 mm 最小净距低于原生 DRC 对应要求。相同设置的无改动重灌对照已使 In2 地铜少 30.219881 mm²，并扩大其它差分的参考缺口。继续用更大的孔盘和局部重灌验证。
 [首块实板、原生制板包和复跑](../artifacts/optimization/diagnostics/20261211-case5-usb-n-layer-detour/README.md)
 
+FastRoute 已把差分图元释放前后的轮数分开记录并合入主线 `4deb71d`。另外单独验证了可推动差分图元的上游开关。在相同首轮输入上，试验臂触发整体限时且未进入释放阶段，保存板开路由 12 增至 22，保持原策略。[阶段记录 #46](https://github.com/Igzela/cloud-pcb-studio/pull/46) · [可推动锁定对照](../artifacts/optimization/diagnostics/20261211-case5-fastroute-shove-hold/README.md)
+
 ## 2026 年 12 月 10 日 · 检查点恢复与 Case 5
 
 偏心焊盘短路漏报已用 KiCad 原生 DRC 重现并合入主线 `f96a270`，修复将盲求解、CAM、DSN 和 LVS 未支持的偏心铜盘明确退回，偏心差分端子返回 UNKNOWN。另一处原生非镀通槽复测的四层 DSN 净空均为 0.500258 mm，140 项定向测试通过。检查点恢复已合入主线 `c8c798c`，90 项聚焦测试通过，实板还证明添加一行不改变钻孔的注释也会被来源哈希拒绝。[偏心焊盘 #39](https://github.com/Igzela/cloud-pcb-studio/pull/39) · [检查点恢复 #38](https://github.com/Igzela/cloud-pcb-studio/pull/38)
