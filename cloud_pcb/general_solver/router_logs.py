@@ -11,23 +11,36 @@ _FASTROUTE_DEADLINE = re.compile(
     r'^\s*(\d+\.\d+) WARN +--max-time \((\d+) s\) reached: finishing with the best result so far$',
     re.MULTILINE,
 )
+_FASTROUTE_PAIR_RELEASE = re.compile(
+    r'^[ \t]*(\d+\.\d+) INFO +diff pairs released: (\d+) connections unrouted with the pairs fixed, routing again$',
+    re.MULTILINE,
+)
 
 
 def fastroute_progress(log):
-    """Summarize only recognizable work and internal deadlines in FastRoute logs."""
-    passes = [(float(stamp), int(number)) for stamp, number in _FASTROUTE_PASS.findall(log)]
+    """Summarize recognizable work, pair release and internal deadlines in FastRoute logs."""
+    passes = [(float(match[1]), int(match[2]), match.start()) for match in _FASTROUTE_PASS.finditer(log)]
     deadlines = [(float(stamp), int(seconds)) for stamp, seconds in _FASTROUTE_DEADLINE.findall(log)]
-    if not passes and not deadlines:
+    release = _FASTROUTE_PAIR_RELEASE.search(log)
+    if not passes and not deadlines and release is None:
         return None
 
     result = dict(pass_reports=len(passes))
     if passes:
-        stamp, number = max(passes)
+        stamp, number, _ = max(passes)
         result.update(last_reported_pass=number, last_pass_report_time_s=stamp)
     if deadlines:
         stamp, seconds = min(deadlines)
         result.update(internal_time_limit=dict(seconds=seconds, reported_at_s=stamp),
-                      pass_reports_before_limit=sum(when < stamp for when, _ in passes))
+                      pass_reports_before_limit=sum(when < stamp for when, _, _ in passes))
+    if release is not None:
+        stamp = float(release[1])
+        boundary = (stamp, release.start())
+        before = sum((when, offset) < boundary for when, _, offset in passes)
+        result['pair_release'] = dict(
+            reported_at_s=stamp, unrouted_with_pairs_fixed=int(release[2]),
+            pass_reports_before_release=before, pass_reports_after_release=len(passes) - before,
+        )
     return result
 
 
