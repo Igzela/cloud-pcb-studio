@@ -8,6 +8,10 @@
 
 首次 FastRoute DSN 已纳入主线归档。用旧 Case 5 微逃逸 DSN 做固定三轮、串行对照，两次各约 11 秒且 SES 字节完全一致。两份报告均有 16 条路由器连接未完成。本对照验证该输入的运行可复现性。下一步用首轮 DSN 对照固定工作量下的布线质量，保留外部超时与原生验收。[首份路由输入 #41](https://github.com/Igzela/cloud-pcb-studio/pull/41) · [固定工作量对照](../artifacts/optimization/diagnostics/20261211-fastroute-work-budget/README.md)
 
+FastRoute 进程元数据已记录工具自身的限时与 pass 数，保留原外部超时字段及日志。四份历史实板首轮日志中进程均以 0 退出，工具内部却都触及 110 秒。精确 PR 提交通过 CI 后已合入主线 `7829ffb`。[路由日志 #44](https://github.com/Igzela/cloud-pcb-studio/pull/44)
+
+Case 5 差分盘外走廊筛查确认，保留原铜时 P 的两处同层引出在全板不连通，连接器区域没有 N 新贯通过孔的可用中心。开放 GND 重灌后，N 同线双孔跨度上限 0.569213 mm 仍低于试验阈值 0.601 mm。允许顶层局部引出时，共用底层空域的跨度上界增至 6.936276 mm，值得筛选两处实际落孔，再检查重灌后的参考面与独立电气结果。[详细筛查及重放](../artifacts/optimization/diagnostics/20261211-case5-compensation-corridor/README.md)
+
 ## 2026 年 12 月 10 日 · 检查点恢复与 Case 5
 
 偏心焊盘短路漏报已用 KiCad 原生 DRC 重现并合入主线 `f96a270`，修复将盲求解、CAM、DSN 和 LVS 未支持的偏心铜盘明确退回，偏心差分端子返回 UNKNOWN。另一处原生非镀通槽复测的四层 DSN 净空均为 0.500258 mm，140 项定向测试通过。检查点恢复已合入主线 `c8c798c`，90 项聚焦测试通过，实板还证明添加一行不改变钻孔的注释也会被来源哈希拒绝。[偏心焊盘 #39](https://github.com/Igzela/cloud-pcb-studio/pull/39) · [检查点恢复 #38](https://github.com/Igzela/cloud-pcb-studio/pull/38)
