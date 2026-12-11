@@ -1,0 +1,76 @@
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 50%]
+........................................................................ [ 66%]
+........................................................................ [ 83%]
+......................................................................   [100%]
+=============================== warnings summary ===============================
+tests/test_dense_escape_repair.py::test_inner_antipad_clearance_aligns_in1_pour_cutout_area
+tests/test_dense_escape_repair.py::test_inner_antipad_clearance_aligns_in1_pour_cutout_area
+tests/test_dense_escape_repair.py::test_inner_antipad_clearance_aligns_in1_pour_cutout_area
+tests/test_dense_escape_repair.py::test_inner_antipad_clearance_aligns_in1_pour_cutout_area
+tests/test_exact_geometry_replay.py::test_circumscribed_pad_polygon_strictly_contains_true_copper
+tests/test_exact_geometry_replay.py::test_circumscribed_pad_polygon_strictly_contains_true_copper
+tests/test_exact_geometry_replay.py::test_circumscribed_pad_polygon_strictly_contains_true_copper
+tests/test_exact_geometry_replay.py::test_circumscribed_pad_polygon_strictly_contains_true_copper
+tests/test_general_v3.py::test_inner_signal_is_cut_out_of_inner_ground_fill
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/shapely/decorators.py:184: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+    result = func(*args, **kwargs)
+
+tests/test_layout_route.py::test_pipeline_a_tscircuit_artifacts_and_physics
+tests/test_verify_gate.py::test_real_board1_pipelines_excellon_and_bakeoff
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/gerbonara/excellon.py:573: SyntaxWarning: /dev/shm/pcb-cam-final-regression.JQIW8M/artifacts/board1_tscircuit/PTH.drl:16 "G90": G90 header statement found after end of header
+    warnings.warn(f'{self.filename}:{self.lineno} "{self.line}": {msg}', SyntaxWarning)
+
+tests/test_layout_route.py::test_pipeline_a_tscircuit_artifacts_and_physics
+tests/test_verify_gate.py::test_real_board1_pipelines_excellon_and_bakeoff
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/gerbonara/excellon.py:573: SyntaxWarning: /dev/shm/pcb-cam-final-regression.JQIW8M/artifacts/board1_tscircuit/NPTH.drl:12 "G90": G90 header statement found after end of header
+    warnings.warn(f'{self.filename}:{self.lineno} "{self.line}": {msg}', SyntaxWarning)
+
+tests/test_special_ip.py: 19 warnings
+tests/test_verify_gate.py: 82 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:399: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    Literal("LM") + oneOf("N XY Y X").set_results_name("mirroring"),
+
+tests/test_special_ip.py: 19 warnings
+tests/test_verify_gate.py: 82 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:405: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    Literal("LP") + oneOf("C D").set_results_name("polarity"),
+
+tests/test_special_ip.py: 19 warnings
+tests/test_verify_gate.py: 82 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:435: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    Literal("AS") + oneOf("AXBY AYBX").set_results_name("correspondence"),
+
+tests/test_special_ip.py: 19 warnings
+tests/test_verify_gate.py: 82 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:296: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    Literal("IP") + oneOf("POS NEG").set_results_name("image_polarity"),
+
+tests/test_special_ip.py: 19 warnings
+tests/test_verify_gate.py: 82 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:459: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    + oneOf("L T").set_results_name("zeros_mode").set_name("zeros mode")
+
+tests/test_special_ip.py: 19 warnings
+tests/test_verify_gate.py: 82 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:460: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    + oneOf("A I")
+
+tests/test_special_ip.py: 19 warnings
+tests/test_verify_gate.py: 82 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:327: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    + oneOf("MM IN").set_results_name("unit").set_name("unit"),
+
+tests/test_special_ip.py: 114 warnings
+tests/test_verify_gate.py: 492 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:1002: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    Combine(Opt(oneOf("+ -")) + Word(nums)),
+
+tests/test_special_ip.py: 722 warnings
+tests/test_verify_gate.py: 3116 warnings
+  /dev/shm/pcb-cam-final-regression.JQIW8M/.venv/lib/python3.12/site-packages/pygerber/gerberx3/tokenizer/grammar.py:856: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    Suppress(oneOf("x X")),
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+430 passed, 5164 warnings in 298.20s (0:04:58)
