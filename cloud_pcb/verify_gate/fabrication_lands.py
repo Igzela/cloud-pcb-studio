@@ -139,6 +139,8 @@ def _read_artwork(text: str) -> tuple[list[tuple[int, str, Polygon]], list[tuple
         raise ValueError("requires complete absolute metric 4:5 solver Gerber")
     for line in lines:
         if re.fullmatch(r"G04[^*]*\*", line):
+            if line[3:].lstrip().startswith("#@!"):
+                raise ValueError("unsupported structured Gerber attribute comment")
             continue
         if not (_PARAMETER.fullmatch(line) or _OPERATION.fullmatch(line)):
             raise ValueError(f"unsupported solver Gerber statement {line[:60]!r}")

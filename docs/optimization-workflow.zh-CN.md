@@ -291,4 +291,4 @@ source scripts/env.sh
 python -m scripts.verify_completed_fabrication_lands <已完成包> <原案例目录> <原轮次>/manifest.json
 ```
 
-退出码 `0` 表示重新测量与回执一致，报告包含回执 SHA-256。退出码 `1` 表示 `REJECTED`，报告指出发生差异的字段、文件或几何层。[Case 5 复查与事后替换对照](../artifacts/optimization/diagnostics/20261211-offline-cam-receipt/README.zh-CN.md)
+退出码 `0` 表示重新测量与回执一致，报告包含回执 SHA-256。退出码 `1` 表示 `REJECTED`，报告指出发生差异的字段、文件或几何层。移动原案例目录时保留原编号作为目录名，例如 `case5`。将复查报告和其他说明文件保存在补盘包之外。[Case 5 复查与事后替换对照](../artifacts/optimization/diagnostics/20261211-offline-cam-receipt/README.zh-CN.md)

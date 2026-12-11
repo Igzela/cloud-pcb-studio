@@ -277,12 +277,26 @@ def test_complete_missing_inner_lands_keeps_other_artifacts(frozen_cam, tmp_path
         complete_fabrication_lands(source, manifest, output)
 
 
+def test_verify_completed_preserves_ordinary_gerber_comment_support(frozen_cam, tmp_path):
+    source, manifest, _, _ = frozen_cam
+    output = tmp_path / "completed"
+    receipt = complete_fabrication_lands(source, manifest, output)
+    name = "gerbers/In1_Cu.gbr"
+    layer = output / name
+    layer.write_bytes(b"G04 Ordinary drawing note*\n" + layer.read_bytes())
+    receipt["output_sha256"][name] = hashlib.sha256(layer.read_bytes()).hexdigest()
+    (output / "receipt.json").write_text(json.dumps(receipt))
+
+    assert verify_completed_fabrication_lands(output, source, manifest)["status"] == "PASS"
+
+
 @pytest.mark.parametrize("fault, reason", [
     ("drill_bytes", r"receipt mismatch: output_sha256 \(gerbers/PTH.drl\)"),
     ("rehashed_drill", "changed an artifact outside the inner copper layers"),
     ("manifest_bytes", "receipt mismatch: source_manifest_sha256"),
     ("rehashed_artwork", "does not contain exactly the verified additions"),
     ("rehashed_aperture", "does not contain exactly the verified additions"),
+    ("rehashed_gerber_attribute", "unsupported structured Gerber attribute comment"),
     ("incorrect_measurement", "receipt does not match independent measurement: added_plated_lands"),
     ("duplicate_field", "duplicate receipt field"),
 ])
@@ -302,6 +316,12 @@ def test_verify_completed_rejects_tampering(frozen_cam, tmp_path, fault, reason)
             receipt_path.write_text(json.dumps(receipt))
     elif fault == "manifest_bytes":
         manifest.write_bytes(manifest.read_bytes() + b"\n")
+    elif fault == "rehashed_gerber_attribute":
+        name = "gerbers/In1_Cu.gbr"
+        layer = output / name
+        layer.write_bytes(b"G04 #@! TF.FileFunction,Soldermask,Top*\n" + layer.read_bytes())
+        receipt["output_sha256"][name] = hashlib.sha256(layer.read_bytes()).hexdigest()
+        receipt_path.write_text(json.dumps(receipt))
     elif fault in {"rehashed_artwork", "rehashed_aperture"}:
         name = "gerbers/In1_Cu.gbr"
         layer = output / name

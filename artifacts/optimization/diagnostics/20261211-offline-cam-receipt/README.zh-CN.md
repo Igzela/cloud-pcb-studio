@@ -11,3 +11,7 @@ bash artifacts/optimization/diagnostics/20261211-offline-cam-receipt/replay.sh
 ```
 
 [机器可读结果](result.json)
+
+## Case 1 层用途属性对照
+
+使用 #43 生成的公开 Case 1 补盘包。在临时副本的 `gerbers/In1_Cu.gbr` 头部插入 `G04 #@! TF.FileFunction,Soldermask,Top*`，并将该文件的新 SHA-256 写入回执的 `output_sha256`。修复前的 `618e6ac` 返回 `PASS`。修复后的复查拒绝这份副本，原包仍可通过。普通 Gerber 注释仍受支持。`#@!` 是标准属性的注释写法，`.FileFunction` 指明制板层用途。[Ucamco Gerber 规范 4.1、5.1 与 5.6.2 节](https://www.ucamco.com/files/downloads/file_en/554/gerber-layer-format-specification-revision-2026-05_en.pdf)
