@@ -2,6 +2,12 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 11 日 · 主线整合与可复现布线对照
+
+差分验收会将端子铜内存在旁路的名义通过结果退回 UNKNOWN，仍保留中心线测量。离线补盘在七组冻结制造包中补齐 1,532 处内层铜盘，各板只有两张内层铜图变化，独立铜图和钻孔检查均通过。两项均已合入主线，精确合并树完成 419 项本地测试，合并后 GitHub CI 通过。[差分旁路 #42](https://github.com/Igzela/cloud-pcb-studio/pull/42) · [离线补盘 #43](https://github.com/Igzela/cloud-pcb-studio/pull/43) · [组合测试证据](../artifacts/optimization/diagnostics/20261211-combined-main-regression/README.md)
+
+首次 FastRoute DSN 已纳入主线归档。用旧 Case 5 微逃逸 DSN 做固定三轮、串行对照，两次各约 11 秒且 SES 字节完全一致。两份报告均有 16 条路由器连接未完成。本对照验证该输入的运行可复现性。下一步用首轮 DSN 对照固定工作量下的布线质量，保留外部超时与原生验收。[首份路由输入 #41](https://github.com/Igzela/cloud-pcb-studio/pull/41) · [固定工作量对照](../artifacts/optimization/diagnostics/20261211-fastroute-work-budget/README.md)
+
 ## 2026 年 12 月 10 日 · 检查点恢复与 Case 5
 
 偏心焊盘短路漏报已用 KiCad 原生 DRC 重现并合入主线 `f96a270`，修复将盲求解、CAM、DSN 和 LVS 未支持的偏心铜盘明确退回，偏心差分端子返回 UNKNOWN。另一处原生非镀通槽复测的四层 DSN 净空均为 0.500258 mm，140 项定向测试通过。检查点恢复已合入主线 `c8c798c`，90 项聚焦测试通过，实板还证明添加一行不改变钻孔的注释也会被来源哈希拒绝。[偏心焊盘 #39](https://github.com/Igzela/cloud-pcb-studio/pull/39) · [检查点恢复 #38](https://github.com/Igzela/cloud-pcb-studio/pull/38)
