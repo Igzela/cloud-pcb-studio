@@ -1,0 +1,65 @@
+    0.000 INFO  fastroute 0.1.14
+    0.001 INFO  parsed 'board.dsn' in 0.9 ms: 4 layers, 52 components, 43 nets, 0 wires
+    0.005 INFO  net class 'DIFF_PAIR_004': no neck-down
+    0.005 INFO  net class 'DIFF_PAIR_007': no neck-down
+    0.010 INFO  built board in 8.8 ms: 394 items (186 pins, 0 vias, 0 traces)
+    0.010 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.010 INFO  optimizer mode: JavaCompat, board time limits: Count { factor: 10 }, stage wall clock limits: disabled
+    9.496 INFO  diff pair /M0_P//M0_N (pre-routed): coupled 0.00 -> 0.00 mm of 12.98 mm, skew -12.98 mm (no improvement)
+    9.497 INFO  diff pair /M1_P//M1_N (pre-routed): coupled 0.00 -> 0.08 mm of 12.39 mm, skew -6.29 mm
+    9.497 INFO  diff pair /M2_P//M2_N (pre-routed): coupled 0.00 -> 0.00 mm of 13.18 mm, skew -13.18 mm (no improvement)
+    9.497 INFO  diff pair /M3_P//M3_N (pre-routed): coupled 0.00 -> 0.57 mm of 12.26 mm, skew -0.32 mm
+    9.497 INFO  diff pair /U2D_P//U2D_N (pre-routed): coupled 0.00 -> 0.09 mm of 14.81 mm, skew -4.30 mm
+    9.497 INFO  diff pair /U2_P//U2_N (pre-routed): coupled 0.00 -> 0.08 mm of 17.39 mm, skew -1.12 mm
+    9.497 INFO  diff pair /U3SRX_P//U3SRX_N (pre-routed): coupled 0.00 -> 9.03 mm of 32.82 mm, skew -2.01 mm
+    9.497 INFO  diff pair /U3STX_P//U3STX_N (pre-routed): coupled 0.00 -> 0.00 mm of 15.59 mm, skew -2.25 mm
+    9.497 INFO  diff pair /U3TX_P//U3TX_N (pre-routed): coupled 0.00 -> 0.00 mm of -0.00 mm, skew +0.00 mm (not routed)
+    9.497 INFO  diff pairs pre-routed in 9.49 s (74 items fixed during routing)
+    9.497 INFO  Pipeline thread limits: autorouter.max_threads=1, optimizer.max_threads=1.
+    9.828 INFO  Fanout pass #1 completed in 0.33 seconds with 32 SMD pins fanouted, 67 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+   10.205 INFO  Fanout pass #2 completed in 0.38 seconds with 2 SMD pins fanouted, 84 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+   10.586 INFO  Fanout pass #3 completed in 0.38 seconds with 0 SMD pins fanouted, 85 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+   10.586 INFO  Fanout stage completed: 3 passes, completed in 1.09 seconds.
+   10.594 INFO  checkpoint: best board so far (54 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/board.ses'
+   10.594 INFO  Auto-routing stage started with baseline score 306.67 for 54 unrouted items.
+   17.593 INFO  Auto-routing pass #1 was completed in 7.00 seconds with score 546.67 (34 unrouted and 0 violations) (routed 52, failed 25, ripped 40).
+   17.594 INFO  checkpoint: best board so far (34 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/board.ses'
+   24.029 INFO  Auto-routing pass #2 was completed in 6.43 seconds with score 333.33 (50 unrouted and 0 violations) (routed 26, failed 19, ripped 14).
+   27.164 INFO  Auto-routing pass #3 was completed in 3.13 seconds with score 573.33 (32 unrouted and 0 violations) (routed 42, failed 3, ripped 28).
+   27.165 INFO  checkpoint: best board so far (32 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/board.ses'
+   30.485 INFO  Auto-routing pass #4 was completed in 3.32 seconds with score 506.67 (37 unrouted and 0 violations) (routed 21, failed 5, ripped 15).
+   33.415 INFO  Auto-routing pass #5 was completed in 2.93 seconds with score 480.00 (39 unrouted and 0 violations) (routed 26, failed 5, ripped 12).
+   37.693 INFO  Auto-routing pass #6 was completed in 4.28 seconds with score 640.00 (27 unrouted and 0 violations) (routed 32, failed 1, ripped 20).
+   37.694 INFO  checkpoint: best board so far (27 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/board.ses'
+   39.810 INFO  Auto-routing pass #7 was completed in 2.12 seconds with score 586.67 (31 unrouted and 0 violations) (routed 14, failed 7, ripped 7).
+   53.289 INFO  Auto-routing pass #8 was completed in 13.48 seconds with score 733.33 (20 unrouted and 0 violations) (routed 19, failed 6, ripped 9).
+   53.291 INFO  checkpoint: best board so far (20 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/board.ses'
+   57.502 INFO  Auto-routing pass #9 was completed in 4.21 seconds with score 773.33 (17 unrouted and 0 violations) (routed 9, failed 4, ripped 10).
+   57.503 INFO  checkpoint: best board so far (17 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/board.ses'
+   63.122 INFO  Auto-routing pass #10 was completed in 5.62 seconds with score 786.67 (16 unrouted and 0 violations) (routed 5, failed 6, ripped 4).
+   63.225 INFO  checkpoint: best board so far (16 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/board.ses'
+   69.817 INFO  Auto-routing pass #11 was completed in 6.59 seconds with score 786.67 (16 unrouted and 0 violations) (routed 3, failed 7, ripped 11).
+   72.151 INFO  Auto-routing pass #12 was completed in 2.33 seconds with score 786.67 (16 unrouted and 0 violations) (routed 3, failed 4, ripped 4).
+   74.822 INFO  Auto-routing pass #13 was completed in 2.67 seconds with score 786.67 (16 unrouted and 0 violations) (routed 3, failed 4, ripped 3).
+   76.526 INFO  Auto-routing pass #14 was completed in 1.69 seconds with score 786.67 (16 unrouted and 0 violations) (routed 3, failed 4, ripped 4).
+   79.904 INFO  Auto-routing pass #15 was completed in 3.38 seconds with score 786.67 (16 unrouted and 0 violations) (routed 3, failed 4, ripped 3).
+   87.705 INFO  Auto-routing pass #16 was completed in 7.80 seconds with score 786.67 (16 unrouted and 0 violations) (routed 3, failed 4, ripped 4).
+  115.088 INFO  Auto-routing pass #17 was completed in 27.38 seconds with score 786.67 (16 unrouted and 0 violations) (routed 3, failed 5, ripped 3).
+  115.089 INFO  Stopping the auto-router: the last 3 passes (about 27 s each) reduced the unrouted items only from 16 to 16.
+  115.101 INFO  Auto-routing stage completed: started with 85 unrouted nets, completed in 104.51 seconds, final score: 786.67 (16 unrouted and 0 violations).
+  115.101 INFO  20 item(s) cannot be routed even on the board as loaded (blocked by pins, keepouts or fixed wiring); they were skipped after their second failure.
+  115.106 INFO  diff pairs released: 16 connections unrouted with the pairs fixed, routing again
+  115.106 INFO  Pipeline thread limits: autorouter.max_threads=1, optimizer.max_threads=1.
+  115.403 INFO  Fanout pass #1 completed in 0.30 seconds with 5 SMD pins fanouted, 18 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+  115.540 INFO  Fanout pass #2 completed in 0.14 seconds with 1 SMD pin fanouted, 19 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+  115.540 INFO  Fanout stopped after 2 passes: the last pass only re-fanned 1 pin of the previous pass.
+  115.540 INFO  Fanout stage completed: 2 passes, completed in 0.43 seconds.
+  115.586 INFO  Auto-routing stage started with baseline score 760.00 for 18 unrouted items.
+  152.323 INFO  Auto-routing pass #1: 18 of 36 items after 37 s (routed 10, failed 6, ripped 14).
+  160.020 WARN  --max-time (160 s) reached: finishing with the best result so far
+  160.422 INFO  Auto-routing pass #1 was completed in 44.84 seconds with score 760.00 (18 unrouted and 0 violations) (routed 11, failed 8, ripped 15).
+  160.785 INFO  Auto-routing stage completed: started with 16 unrouted nets, completed in 45.20 seconds, final score: 760.00 (18 unrouted and 0 violations).
+  160.785 INFO  6 item(s) cannot be routed even on the board as loaded (blocked by pins, keepouts or fixed wiring); they were skipped after their second failure.
+  161.122 INFO  routing finished in 151.63 s
+  161.432 INFO  saved '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/board.ses' (52391 bytes)
+  161.816 INFO  report written to '/workspace/cloud-pcb-studio/.run/dec11-primary-count-screen/pass-18/report.json'

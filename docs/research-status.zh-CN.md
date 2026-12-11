@@ -12,6 +12,8 @@ FastRoute 进程元数据已记录工具自身的限时与 pass 数，保留原�
 
 Case 5 差分盘外走廊筛查确认，保留原铜时 P 的两处同层引出在全板不连通，连接器区域没有 N 新贯通过孔的可用中心。开放 GND 重灌后，N 同线双孔跨度上限 0.569213 mm 仍低于试验阈值 0.601 mm。允许顶层局部引出时，共用底层空域的跨度上界增至 6.936276 mm，值得筛选两处实际落孔，再检查重灌后的参考面与独立电气结果。[详细筛查及重放](../artifacts/optimization/diagnostics/20261211-case5-compensation-corridor/README.md)
 
+首轮 Case 5 DSN 的两组计数预算对照否决了直接提高上限的方案。8 与 18 的锁定阶段前 8 轮工作统计一致；18 在释放差分图元后的第一轮触及 160 秒整体时限，未完成连接由 12 增至 18，独立保存板开路网络由 12 增至 15。下一轮按阶段分配工作量，并保留整体时限与保存板独立检查。[冻结首轮输入、日志与保存板审计](../artifacts/optimization/diagnostics/20261211-case5-primary-count/README.md)
+
 ## 2026 年 12 月 10 日 · 检查点恢复与 Case 5
 
 偏心焊盘短路漏报已用 KiCad 原生 DRC 重现并合入主线 `f96a270`，修复将盲求解、CAM、DSN 和 LVS 未支持的偏心铜盘明确退回，偏心差分端子返回 UNKNOWN。另一处原生非镀通槽复测的四层 DSN 净空均为 0.500258 mm，140 项定向测试通过。检查点恢复已合入主线 `c8c798c`，90 项聚焦测试通过，实板还证明添加一行不改变钻孔的注释也会被来源哈希拒绝。[偏心焊盘 #39](https://github.com/Igzela/cloud-pcb-studio/pull/39) · [检查点恢复 #38](https://github.com/Igzela/cloud-pcb-studio/pull/38)
