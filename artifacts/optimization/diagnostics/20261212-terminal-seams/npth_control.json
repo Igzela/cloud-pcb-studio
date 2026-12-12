@@ -1,0 +1,76 @@
+{
+  "native": {
+    "status": "PASS",
+    "input_sha256": {
+      "board": "72f06df7d37d69e0e67368a71441b6536b0815203f6bc3850b7e49c97dd597ca",
+      "PTH": "1c82b1eab5e3665b87e48118f4cb9d8b87e332b380ada88aa8b2586ac6874d92",
+      "NPTH": "e340e7cb775dd86d114b78c13050fe655e8a16feee4a652569c543fc0e2b5d2a"
+    },
+    "passed": true,
+    "groups": {
+      "PTH": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 1,
+        "observed_count": 1,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "issues": []
+  },
+  "swapped": {
+    "status": "UNKNOWN",
+    "passed": false,
+    "error": "ValueError: test-NPTH.drl: unsupported or ambiguous KiCad drill syntax"
+  },
+  "missing": {
+    "status": "FAIL",
+    "input_sha256": {
+      "board": "72f06df7d37d69e0e67368a71441b6536b0815203f6bc3850b7e49c97dd597ca",
+      "PTH": "1c82b1eab5e3665b87e48118f4cb9d8b87e332b380ada88aa8b2586ac6874d92",
+      "NPTH": "1ac153ca6282f43777ef042b74616434aac18cd3af1a0e75fd7e09251cdab6bd"
+    },
+    "passed": false,
+    "groups": {
+      "PTH": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 1,
+        "observed_count": 0,
+        "missing": [
+          {
+            "drill": {
+              "diameter_mm": 0.4,
+              "start_mm": [
+                10.0,
+                -0.5
+              ],
+              "end_mm": [
+                10.0,
+                -0.5
+              ]
+            },
+            "count": 1,
+            "sources": [
+              {
+                "refdes": "H1",
+                "pad": ""
+              }
+            ]
+          }
+        ],
+        "unexpected": []
+      }
+    },
+    "issues": []
+  }
+}
