@@ -1,0 +1,149 @@
+{
+  "case1": [
+    {
+      "case": "case1",
+      "metric": "open_net_components",
+      "net": "/NRST",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case1",
+      "metric": "open_net_components",
+      "net": "UART2_RTS",
+      "before": 1,
+      "after": 2
+    }
+  ],
+  "case4": [
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "/5V_USB",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case4",
+      "net": "/ESP_EN",
+      "metric": "open_pad_group",
+      "before": [
+        "SW2-2",
+        "U1-3"
+      ],
+      "after": [
+        [
+          "C21-1",
+          "R15-2",
+          "R8-1",
+          "SW2-2",
+          "SW2-2",
+          "U4-18"
+        ],
+        [
+          "U1-3"
+        ]
+      ]
+    },
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "/I2C_SCL",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "/I2C_SDA",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "/LED_ESP32",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "/M1_CS_ADC",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "/M1_PWM_ESP",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "/M2_CS_ADC",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "/M2_OUTA",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case4",
+      "metric": "open_net_components",
+      "net": "Net-(U4-A0)",
+      "before": 1,
+      "after": 2
+    }
+  ],
+  "case5": [
+    {
+      "case": "case5",
+      "metric": "open_net_components",
+      "net": "/LED0",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case5",
+      "metric": "open_net_components",
+      "net": "/LED1",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case5",
+      "metric": "open_net_components",
+      "net": "/U3SRX_N",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case5",
+      "metric": "open_net_components",
+      "net": "/U3SRX_P",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "case": "case5",
+      "metric": "open_net_components",
+      "net": "/V12",
+      "before": 2,
+      "after": 4
+    },
+    {
+      "case": "case5",
+      "metric": "open_net_components",
+      "net": "Net-(U3-CKXTAL2)",
+      "before": 2,
+      "after": 3
+    }
+  ]
+}

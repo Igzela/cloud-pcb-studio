@@ -55,3 +55,19 @@ PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$w/analyze.py" "$run" "$saved"
 source scripts/env.sh
 PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$w/projection.py" "$run" "$saved"
 ```
+
+## 焊盘分组与单层可达性
+
+在主线 1eb1927 上运行上述 replay_guard.py 得到[分组复核](regressions-with-groups.json)。Case 1、4、5 分别发现 2、10、6 个退步。新增的 Case 4 /ESP_EN 前后均为两组，原来与 SW2-2 相连的 U1-3 变成孤点。保留旧报告供对照。
+
+[短路径筛查](local-saved.json)覆盖六份已保存板的 59 个开路网次。排除 13 个保护网次，10 个有长度不超过 6 mm 的同层焊盘对供采样，均未找到满足间距的直线或有限折线。其余 36 个未测试。该步骤只筛选几何，不验证端子负载能力。
+
+[可达性](reach.json)进一步按线宽、层、钻孔和焊盘唯一性过滤，取消长度限制。分别取原生报告中可定位的最短端点对及不同连通组间最近的焊盘对，每种方法定位 44 个网次。各有 39 对分区、5 对端点受阻。仅在内存中忽略地网填充后，两种方法各有 22 对处于同一区域、17 对分区、5 对受阻。余下两个空记录未知。圆弧缓冲近似和过孔端点按坐标匹配只用于筛查。同一区域不保证存在符合转角与间距要求的实际走线。
+
+在上文 analyze.py 恢复的临时目录运行。reachability.py 逐板输出 reach.json，归档按 case/arm 汇总。
+```bash
+source scripts/env.sh
+python "$w/local_screen.py" "$run" "$saved" 2>"$saved/local-saved.json"
+source scripts/env.sh
+python "$w/reachability.py" "$run" "$saved"
+```
