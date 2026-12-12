@@ -197,12 +197,48 @@ def _compare_differential_paths(case, before, after, regressions, improvements, 
             improvements.append(change)
 
 
+def _open_components(measurement):
+    evidence = measurement.get('serialized_electrical')
+    if not isinstance(evidence, dict) or evidence.get('status') not in ('PASS', 'FAIL'):
+        return None
+    rows = evidence.get('lvs_opens')
+    if not isinstance(rows, list) or len(rows) != measurement['values']['opens']:
+        return None
+    if rows and evidence['status'] == 'PASS':
+        return None
+    components = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            return None
+        net, count = row.get('net'), row.get('components')
+        if not isinstance(net, str) or not net.strip() or net in components or type(count) is not int or count < 2:
+            return None
+        components[net] = count
+    return components
+
+
+def _compare_open_nets(case, before, after, regressions, invalid):
+    # Preserve report-only comparisons for historical metrics without serialized boards.
+    if not any('serialized_electrical' in item for item in (before, after)):
+        return
+    old, new = _open_components(before), _open_components(after)
+    if old is None or new is None:
+        invalid.append(dict(case=case, reason='missing or inconsistent serialized open-net evidence'))
+        return
+    for net, count in sorted(new.items()):
+        previous = old.get(net, 1)
+        if count > previous:
+            regressions.append(dict(case=case, metric='open_net_components', net=net,
+                                    before=previous, after=count))
+
+
 def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
     """Per-case Pareto guard; aggregate gains cannot hide a board regression."""
     regressions=[]; improvements=[]; invalid=[]
     for case, before in baseline.items():
         if case not in candidate:invalid.append(dict(case=case,reason='case not evaluated'));continue
         after=candidate[case]
+        _compare_open_nets(case, before, after, regressions, invalid)
         for stage,measurement in (('baseline',before),('candidate',after)):
             if measurement['evidence_errors']:invalid.append(dict(case=case,reason=stage+' evidence errors',details=measurement['evidence_errors']))
         if 'track_widths' in before and 'track_widths' not in after:

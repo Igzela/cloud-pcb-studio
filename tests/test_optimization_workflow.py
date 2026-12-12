@@ -909,3 +909,37 @@ def test_recheck_rejects_unresolved_zone():
     board.nets = [Net(0, ''), Net(1, 'rail')]
     board.zones = [SimpleNamespace(filledPolygons=[object()], net=1, netName='other')]
     assert recheck_electrical(board, {})['status'] == 'UNKNOWN'
+
+
+def measured_opens(**components):
+    metrics = measurement(opens=len(components))
+    metrics['serialized_electrical'] = dict(
+        status='FAIL' if components else 'PASS',
+        lvs_opens=[dict(net=net, components=count) for net, count in components.items()])
+    return metrics
+
+
+@pytest.mark.parametrize('after', [dict(b=2, c=2), dict(c=2), dict(b=3)])
+def test_fewer_or_equal_opens_cannot_hide_a_new_or_worse_disconnect(after):
+    baseline = measured_opens(a=2, b=2)
+    candidate = measured_opens(**after)
+    candidate['values']['cap_distance_mm'] -= 1
+    result = compare_candidate({'x': baseline}, {'x': candidate}, full_suite=True, tests_passed=True)
+    assert not result['eligible_for_baseline']
+    assert result['improvements']
+    assert any(r['metric'] == 'open_net_components' and r['net'] == ('c' if 'c' in after else 'b')
+               for r in result['regressions'])
+
+
+def test_retained_open_net_may_improve_but_evidence_cannot_disappear():
+    before = measured_opens(a=2, b=3)
+    after = measured_opens(b=2)
+    def compare():
+        return compare_candidate({'x': before}, {'x': after}, full_suite=True, tests_passed=True)
+    assert compare()['eligible_for_baseline']
+    after['serialized_electrical']['lvs_opens'][0]['components'] = 1
+    assert compare()['invalid']
+    after['serialized_electrical']['lvs_opens'] = []
+    assert compare()['invalid']
+    del after['serialized_electrical']
+    assert compare()['invalid']
