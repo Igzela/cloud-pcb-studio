@@ -292,3 +292,7 @@ python -m scripts.verify_completed_fabrication_lands <已完成包> <原案例�
 ```
 
 退出码 `0` 表示重新测量与回执一致，报告包含回执 SHA-256。退出码 `1` 表示 `REJECTED`，报告指出发生差异的字段、文件或几何层。移动原案例目录时保留原编号作为目录名，例如 `case5`。将复查报告和其他说明文件保存在补盘包之外。[Case 5 复查与事后替换对照](../artifacts/optimization/diagnostics/20261211-offline-cam-receipt/README.zh-CN.md)
+
+### 保存覆铜分裂诊断
+
+`python -m scripts.compare_reference_pours before.kicad_pcb after.kicad_pcb --net GND` 和逐板优化报告在可测量层提供 `fill_topology`。先合并共边分片。一个原区域与多个新区域内部有面积交集时，`splits` 给出原区域边界、对应新区域数量、最小新区域面积和位置。`merged_regions` 统计与多个原区域有面积交集的新区域数。仅边界接触不计为保留下来的铜。仅比较指定网络在该层保存的覆铜，跨层电气连接和实际回流路径需另行验证。

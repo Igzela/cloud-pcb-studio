@@ -76,3 +76,25 @@ def test_round_compares_the_baselines_saved_ground_domain(tmp_path):
     assert report['status'] == 'MEASURED' and report['net'] == 'PGND'
     assert report['layers']['F.Cu']['added_area_mm2'] == 2
     assert round_reference_pours(paths[0], tmp_path / 'missing.kicad_pcb')['status'] == 'UNKNOWN'
+
+
+def test_split_and_merge_can_hide_behind_equal_area_and_region_counts():
+    before = board(zone('In1.Cu', rectangle(0, 0, 5, 2), rectangle(7, 0, 9, 2)))
+    after = board(zone('In1.Cu', rectangle(0, 0, 1, 2), rectangle(3, 0, 9, 2)))
+    layer = compare_reference_pours(before, after, 'GND')['layers']['In1.Cu']
+    assert layer['change_mm2'] == 0
+    assert layer['fill_topology'] == {
+        'baseline_regions': 2, 'candidate_regions': 2, 'merged_regions': 1,
+        'splits': [{'baseline_bounds_xyxy_mm': [0, 0, 5, 2], 'candidate_regions': 2,
+                    'smallest_region_bounds_xyxy_mm': [0, 0, 1, 2], 'smallest_region_area_mm2': 2}],
+    }
+
+
+def test_shared_cuts_are_unioned_and_boundary_contact_is_not_a_split():
+    before = board(zone('F.Cu', rectangle(0, 0, 4, 2)))
+    after = board(zone('F.Cu', rectangle(0, 0, 1, 2), rectangle(1, 0, 2, 2),
+                       rectangle(4, 0, 5, 2), rectangle(4, 2, 6, 3)))
+    layer = compare_reference_pours(before, after, 'GND')['layers']['F.Cu']
+    assert layer['fill_topology'] == {
+        'baseline_regions': 1, 'candidate_regions': 2, 'merged_regions': 0, 'splits': [],
+    }
