@@ -85,3 +85,26 @@ python "$d/drill_delta.py" "$a"
 source scripts/env.sh
 python "$d/drill_delta.py" "$b"
 ```
+
+## 同一输入的三种钻孔输出
+
+用最少折点组的 4 个输入（单孔对照、F.Cu、In1.Cu、B.Cu）继续对照。每份都是同一保存板交给不同导出器。原生项目以板高减 Y，KiCad 绝对原点取负 Y。未修改板文件、孔径或验收精度。
+
+| 输出 | 镀孔对象 | 非镀孔对象 | 与输入逐项匹配 |
+|---|---:|---:|---|
+| 求解器原生 Excellon | 138 | 4 | 4/4 |
+| KiCad 9.0.2 默认公制 Excellon，两种槽写法 | 138 | 4 | 0/4 |
+| KiCad 六位小数 Gerber X2 钻孔 | 138 | 4 | 4/4 |
+
+[求解器结果](solver_drills.json)对输入文件摘要做同一性检查，只保留钻孔文件。原生导出函数同时写出的无覆铜图稿没有用于测量，脚本只删除本次新建临时目录内的这些图稿。对每份镀孔副本移动一个直槽端点 0.001 mm 后另存重读，均检出缺失和意外钻孔。
+
+[X2 结果](x2_probe.json)读取原生 Gerber 钻孔的层跨度、镀层声明、极性、孔径与坐标，将圆形闪绘和单直线槽映射到与 Excellon 相同的独立核对逻辑。另在内存中移动一个直槽端点 0.001 mm，四次都能定位差异。几何比较逻辑在两个实验中共享，不构成两套独立验证器。该脚本只处理本次本机生成的四层正极性样本，未验证不完整文件、未知语法、属性冲突或量产工厂兼容性。不能用其它格式的结果覆盖实际待交付文件的 FAIL。
+
+```bash
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/solver_drills.py" "$spec" "$b" "$new_drill_dir"
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/x2_probe.py" "$b" "$new_x2_dir"
+```
+
+两个目标目录均须是尚不存在的临时路径。这里的 b 为前文等长最少折点组。
