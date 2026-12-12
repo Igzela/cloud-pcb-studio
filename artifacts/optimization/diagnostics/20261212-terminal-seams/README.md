@@ -55,3 +55,33 @@ python "$d/saved_replay.py" "$run"
 source scripts/env.sh
 PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/inner.py" "$new_scratch"
 ```
+
+## 回到 Case 5 单孔退步
+
+输入使用[上一轮](../20261212-reference-contact/README.md)显式现代填充语义下的原板和第一个单孔副本。此处只研究该副本多出的地网未连接项，不改变活动基线。按新增孔所在分区，在各层寻找同网、同一并集分区但不在同一保存多边形中的最近原有过孔。端点吸附到 0.1 mm 网格且必须留在原孔盘内。按规格推导实际线宽 0.16 mm，限制中心线与保存填充边缘的距离，端点窗口外扩 6 mm。In2 没有符合条件的原有孔，记为 NO_ANCHOR。
+
+[普通搜索](transfer.json)和[最短路径中减少折点](turns.json)分别对三层独立改写，每个副本仅添加该层的线段。在同一八方向网格上，第二种方法按最短距离顺序保留每个入射方向的最小转折次数，回溯得到路径。无多次路由择优。
+
+| 层 | 普通线段数 | 优化后线段数 | 两次长度 mm |
+|---|---:|---:|---:|
+| F.Cu | 22 | 3 | 5.304163 |
+| In1.Cu | 8 | 2 | 5.304163 |
+| B.Cu | 8 | 2 | 5.304163 |
+
+六个候选各执行两次原生检查，均从对照的 4 个未连接项降至 3 个，等于加孔之前的数量。未解决原有电源网开路。四层 Gerber 并集相对单孔副本的对称差均小于 1e-12 mm²。原生 DRC 仍报 835 或 836 个错误，未验证全套保护网、重填及制板条件，拒绝生产晋升。
+
+普通组在 84d91a2 执行时严格钻孔检查为 UNKNOWN，原因是存在四个 G85 槽。直槽支持 ed82bea 后，对[普通组](drill_delta.json)和[折点优化组](turns_drill_delta.json)的原始文件重测，再独立导出 route 格式逐项对照。两种导出、各组及其对照的差异清单均相同。各有 138 个镀孔对象和 4 个非镀孔对象。按原五位小数规则，95 个镀孔对象和 2 个非镀孔对象不符，均为 FAIL。以同径同类的最近未匹配对象解释偏移，单坐标最大差为 0.0005 mm。该诊断不放宽原始比对。原冻结的求解器钻孔文件通过，此处失败发生在 KiCad 9 重新导出的副本。
+
+复核时 spec 取冻结 Case 5 的 effective_spec.json，arm 取上次 ablation.py 生成的临时 case5 目录。a、b 为两个不存在的新目录。用当前直槽支持源码重跑普通组时，预期钻孔状态从 UNKNOWN 变为 FAIL。DRC 个别记录与导出文件哈希可能变化。
+
+```bash
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+source scripts/env.sh
+python "$d/transfer.py" "$spec" "$arm/source.modern.kicad_pcb" "$arm/one_0.kicad_pcb" "$a"
+source scripts/env.sh
+python "$d/transfer.py" "$spec" "$arm/source.modern.kicad_pcb" "$arm/one_0.kicad_pcb" "$b" --fewest-turns
+source scripts/env.sh
+python "$d/drill_delta.py" "$a"
+source scripts/env.sh
+python "$d/drill_delta.py" "$b"
+```
