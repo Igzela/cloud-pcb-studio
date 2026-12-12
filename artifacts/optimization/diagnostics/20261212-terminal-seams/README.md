@@ -136,3 +136,35 @@ PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/span_controls.py" "$inner" "$new_sp
 source scripts/env.sh
 PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/x2_stack.py" "$scratch" "$inner" "$new_stack_dir"
 ```
+
+## 原生读入时的网络归属变化
+
+在 inner.py 输出的独立副本中，增加一条横穿旧绕行路径的异网线。分别使用[无端子](ownership1.json)和[两端固定通孔焊盘](ownership2.json)两组，合计 18 份合成样板。每份由系统 pcbnew 9.0.2 读入、构建连接、重新填充并另存，运行两次原生 DRC，导出四层铜和两份钻孔。两次错误与警告分类计数相同，所有钻孔与重新保存的板一致。输入与另存件按走线层、宽度和无向端点，过孔位置、大小、钻径和层对，加上网名和重数独立核对。此脚本仅处理样板中的直线与过孔。
+
+- 无端子时，旧自动路径和手工绕行均使 guard 线变为 GND，DRC 未报错，In1 铜图与有相同障碍的无绕行对照相差 1.33310293 mm²。即使导出铜面连通也必须拒绝。
+- 固定焊盘后，同两条路径分别有 20 和 5 个 GND 对象改归 guard，各出现 1 项开路、2 个悬空过孔和 1 个孤铜警告。独立铜图也失去端到端路径。两组[逐阶段计数](stages1.json)显示归属改变在 LoadBoard 返回时就已发生，后续 BuildConnectivity 和 Fill 的计数相同。不能把原因归给重填函数。
+- 按无绕行对照重新填充的 GND 铜面重算路径，绕行改走另一侧。两组均无归属变化，端子连通，四层对称差在 8 位小数下均为零。无端子组仍有悬空线警告，带焊盘组无警告。直穿避空对照没有改网，但仍增加 0.4 mm² 铜。检查须同时覆盖归属和铜面。
+- 无绕行对照本已连通。实际应用应先重填并复测，再决定是否需要新增走线。未将此策略用于生产布线。
+
+以下使用上文 inner.py 产物，两个全新输出目录分别命名为 refill-d1 和 refill-d2。系统 Python 提供 pcbnew，项目 Python 提供分析依赖。
+
+```bash
+for mode in prepare anchored; do
+  z="$scratch_root/refill-d1"
+  if [ "$mode" = anchored ]; then z="$scratch_root/refill-d2"; fi
+  source scripts/env.sh
+  PYTHONPATH="$PWD" python "$d/refill_test.py" "$mode" "$inner" "$z"
+  source scripts/env.sh
+  /usr/bin/python3 "$d/refill_native.py" "$z"/*
+  source scripts/env.sh
+  PYTHONPATH="$PWD" python "$d/refill_test.py" reroute "$inner" "$z"
+  source scripts/env.sh
+  /usr/bin/python3 "$d/refill_native.py" "$z/replanned-guard"
+  source scripts/env.sh
+  PYTHONPATH="$PWD" python "$d/refill_test.py" check "$inner" "$z" > "$z.json"
+  source scripts/env.sh
+  python "$d/refill_nets.py" "$z" "$z.json" > "$z-ownership.json"
+done
+source scripts/env.sh
+/usr/bin/python3 "$d/refill_stages.py" "$scratch_root"/refill-d{1,2}
+```
