@@ -407,3 +407,52 @@ def test_via_pad_bounding_box_overlap_requires_copper_area():
     assert not audit_general_board(board, spec([]), {}, [])['via_in_pad_violations']
     board.traceItems[0].position = Position(X=12.7, Y=5.7)
     assert audit_general_board(board, spec([]), {}, [])['via_in_pad_violations']
+
+
+def test_open_locations_do_not_bridge_projected_crossings():
+    board = crossing_board()
+    finding, = audit_general_board(board, spec([]), {}, [])['lvs_open_locations']
+    assert finding['status'] == 'UNKNOWN'
+    assert finding['closest_per_layer'] == []
+    assert sorted(g['layers'] for g in finding['groups'].values()) == [['B.Cu'], ['F.Cu']]
+    board.traceItems.append(Via(position=Position(X=2, Y=0), size=.6, drill=.3,
+                                layers=['F.Cu', 'B.Cu'], net=1))
+    assert audit_general_board(board, spec([]), {}, [])['lvs_open_locations'] == []
+
+
+def test_gap_uses_terminal_copper_and_ignores_floating_same_net_fragment():
+    board = crossing_board()
+    board.footprints = board.footprints[:2]
+    board.nets.append(Net(2, 'obstacle'))
+    board.traceItems = [
+        Segment(start=Position(X=0, Y=0), end=Position(X=1, Y=0), width=.2, layer='F.Cu', net=1),
+        Segment(start=Position(X=2, Y=0), end=Position(X=2.2, Y=0), width=.2, layer='F.Cu', net=1),
+        Segment(start=Position(X=3, Y=-1), end=Position(X=3, Y=1), width=.2, layer='F.Cu', net=2),
+        Segment(start=Position(X=3, Y=-1), end=Position(X=3, Y=1), width=.2, layer='B.Cu', net=1),
+    ]
+    result = audit_general_board(board, spec([]), {}, [])
+    finding, = result['lvs_open_locations']
+    gap, = finding['closest_per_layer']
+    assert finding['status'] == 'NOMINAL'
+    assert gap['distance_mm'] == pytest.approx(2.65)
+    assert gap['start_mm'] == pytest.approx([1.1, 0])
+    assert gap['end_mm'] == pytest.approx([3.75, 0])
+    assert gap['intersected_nets'] == ['obstacle']
+    assert [finding['groups'][key]['pads'] for key in gap['groups']] == [['p0-1'], ['p1-1']]
+    assert not result['passed']
+
+
+def test_gap_follows_plated_connection_without_duplicating_terminal():
+    board = crossing_board()
+    board.footprints = board.footprints[:2]
+    pad = board.footprints[0].pads[0]
+    pad.type = 'thru_hole'
+    pad.layers = ['*.Cu']
+    board.footprints[1].pads[0].layers = ['B.Cu']
+    board.traceItems = [Segment(start=Position(X=0, Y=0), end=Position(X=2, Y=0),
+                                width=.2, layer='B.Cu', net=1)]
+    finding, = audit_general_board(board, spec([]), {}, [])['lvs_open_locations']
+    gap, = finding['closest_per_layer']
+    assert gap['layer'] == 'B.Cu'
+    assert gap['distance_mm'] == pytest.approx(1.65)
+    assert finding['groups'][gap['groups'][0]]['pads'] == ['p0-1']
