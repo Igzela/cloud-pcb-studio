@@ -105,3 +105,14 @@ python "$w/drc_delta.py" "$saved" "$saved/probes.json" > "$saved/drc.json"
 source scripts/env.sh
 python "$w/drc_delta.py" "$saved" "$saved/weighted.json" weighted > "$saved/drc-weighted.json"
 ```
+
+## 分裂后的过孔与孤铜
+
+[分区复核](stitches.json)先在保存板测量各区域与相邻内层最大地铜区的共同贯通孔。只有两层都完全覆盖采样铜环才记录坐标。另移除内存副本的填充，单独测量到同层地网焊盘、过孔和走线的距离，计入几何余量。接近到 0.001 mm 内仅表示可能接触。两种方案都将同一块地铜切成五块，按面积降序分别找到 4、14、2、0、0 个直接贯通孔。缺少直接贯通孔的区域仍可能通过走线或焊盘互连。
+
+加权方案最小块 0.878615 mm² 距其他同层地铜填充 0.499550 mm，距最近地网对象至少 0.657689 mm，在保存板中孤立。未加权方案的两块小区各有三个可能接触对象，尚未证明其接地。不能把端子 LVS 未退步视为所有地铜都接地。该测量仅限此次只减铜的局部实验，未验证成品。
+
+```bash
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$w/stitch_probe.py" "$saved"
+```
