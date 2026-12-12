@@ -6,7 +6,7 @@
 
 主线 [#54](https://github.com/Igzela/cloud-pcb-studio/pull/54) 已合入 1eb1927，461 项本地测试通过，PR 和合并后 CI 通过。Case 4 的 /ESP_EN 总分量数不变但 U1-3 被拆出，三板退步数修正为 2、10、6。
 
-[六份保存板诊断](../artifacts/optimization/diagnostics/20261212-corridor-routing/README.md)发现内部间距检查遗漏了覆铜区自身的规则。KiCad 9.0.2 检出三份副本分别新增 1、1、18 条违规。[#55](https://github.com/Igzela/cloud-pcb-studio/pull/55) 按区提高间距下限，旧检查有四个反例，修复后 42 项直连测试通过。修正裁剪后的三份副本均无新增 KiCad 违规，已有违规仍在。当前生产路径在生成覆铜前调用此检查，不计为布通率改善。
+[六份保存板诊断](../artifacts/optimization/diagnostics/20261212-corridor-routing/README.md)发现内部间距检查遗漏了覆铜区自身的规则。KiCad 9.0.2 检出三份副本分别新增 1、1、18 条违规。[#55](https://github.com/Igzela/cloud-pcb-studio/pull/55) 已合入主线 0ae489a，按区提高间距下限。旧检查有四个反例，修复后 42 项直连测试通过。PR 的 CI 通过 470 项、跳过 1 项，含 KiCad 原生 DRC 的本地两模块合计 47 项全部通过。修正裁剪后的三份副本均无新增 KiCad 违规，已有违规仍在。当前生产路径在生成覆铜前调用此检查，不计为布通率改善。
 
 仅在诊断副本试验。Case 4 两臂各减少一个未连接项，仍有端子未接通。Case 5 原始臂开路网从 14 减至 13，但外层地铜从 6 块分裂到 10 块。按地铜面积加权仍分裂，且产生 0.878615 mm² 的孤铜，距最近同层地网对象至少 0.657689 mm。两种方案均拒绝。下一轮优先将地铜分裂设为局部路径的约束，复核另一层及过孔的真实连通性，避免用面积代替拓扑。未晋升，未开启密封集。
 
