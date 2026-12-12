@@ -153,6 +153,8 @@ python -m scripts.compare_reference_pours baseline.kicad_pcb candidate.kicad_pcb
 
 省略 `--layer` 时核对两块板中该网络声明的铜层。工具逐层合并同网覆铜，给出实际面积、增减总量和最大三个变化区域的坐标。缺失、未填充或无效的多边形会产生 `UNKNOWN`，退出码为 `2`。该比较仅覆盖文件中保存的填充多边形。回流连通、阻抗和制造验收仍以各自的工况及证据核对。
 
+`fill_topology` 中的 `new_regions` 和 `disappeared_regions` 分别列出与另一版没有正面积重叠的整块填充。`contact_screen` 另行检查前后两版的每块填充，包括分裂子区。`isolated_regions` 列出在本层距其他同网填充、焊盘、走线和过孔都超过 0.001 mm 几何余量的区域。检查采用四层板几何，无法解析铜件时接触检查单独返回 `UNKNOWN`。空列表无法证明接地，邻近铜件也可能悬空。面积测量成功和命令退出码为零均不代表电气验收通过。
+
 完整轮次和选板轮次都会随候选保存同样的对照，选择活动基线板的参考地网。轮次结果记录状态、文件路径及归档哈希，便于审阅未被 In1 单值反映的其他层变化。晋升继续使用现有门禁与质量指标。
 
 重放两轮七板产物，六板各层均可测量。Case 11 的顶层地铜在两轮均有一个自相交多边形，顶层标为 `UNKNOWN`，其余三层保持测量。由冻结板的实际走线重建覆铜后，导出前多边形有效。统一采用六位小数后，几何差异面积为 0.000136 mm²，所测顶层多边形均合法。[七板重放](../artifacts/optimization/diagnostics/20261128-reference-pour-replay/comparison.json) · [导出精度对照](../artifacts/optimization/diagnostics/20261128-reference-pour-replay/case11-precision-replay.json)

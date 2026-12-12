@@ -111,3 +111,47 @@ def test_whole_region_replacement_even_when_area_and_counts_match():
     topology = layer['fill_topology']
     assert topology['disappeared_regions'] == [{'area_mm2': 1, 'bounds_xyxy_mm': [0, 0, 1, 1]}]
     assert topology['new_regions'] == [{'area_mm2': 1, 'bounds_xyxy_mm': [1, 0, 2, 1]}]
+
+
+def test_contact_screen_finds_split_child_without_same_net_contact():
+    from kiutils.items.brditems import Segment, Via
+
+    before = board(zone('F.Cu', rectangle(0, 0, 5, 1)))
+    after = board(zone('F.Cu', rectangle(0, 0, 1, 1), rectangle(2, 0, 3, 1), rectangle(4, 0, 5, 1)))
+    for pcb in (before, after):
+        pcb.traceItems = [
+            Via(position=Position(X=.5, Y=.5), net=1, layers=['F.Cu', 'B.Cu'], size=.5, drill=.2),
+            Segment(start=Position(X=2, Y=1.1), end=Position(X=3, Y=1.1), width=.2, layer='F.Cu', net=1),
+            Segment(start=Position(X=4, Y=.5), end=Position(X=5, Y=.5), width=.2, layer='F.Cu', net=2),
+            Segment(start=Position(X=4, Y=.5), end=Position(X=5, Y=.5), width=.2, layer='B.Cu', net=1),
+        ]
+    screen = compare_reference_pours(before, after, 'GND')['layers']['F.Cu']['contact_screen']
+    assert screen['baseline']['isolated_regions'] == []
+    assert screen['candidate']['isolated_regions'] == [
+        {'area_mm2': 1, 'bounds_xyxy_mm': [4, 0, 5, 1]}]
+    assert len(after.zones[0].filledPolygons) == 3
+
+
+def test_nearby_fill_and_unsupported_objects_do_not_prove_isolation():
+    pcb = board(zone('F.Cu', rectangle(0, 0, 1, 1), rectangle(1.0005, 0, 2, 1)))
+    other = board(zone('F.Cu', rectangle(0, 0, 1, 1)))
+    other.traceItems.append(object())
+    layer = compare_reference_pours(pcb, other, 'GND')['layers']['F.Cu']
+    assert layer['status'] == 'MEASURED'
+    assert layer['contact_screen']['baseline']['isolated_regions'] == []
+    assert layer['contact_screen']['candidate']['status'] == 'UNKNOWN'
+
+
+def test_contact_screen_includes_pad_and_rejects_unknown_route_net():
+    from kiutils.footprint import Footprint, Pad
+    from kiutils.items.brditems import Segment
+
+    pcb = board(zone('F.Cu', rectangle(0, 0, 2, 2)))
+    pcb.footprints.append(Footprint(position=Position(X=1, Y=1), properties={'Reference': 'J1'},
+        pads=[Pad(number='1', type='smd', shape='rect', size=Position(X=1, Y=1),
+                  position=Position(X=0, Y=0), layers=['F.Cu'], net=pcb.nets[0])]))
+    other = board(zone('F.Cu', rectangle(0, 0, 2, 2)))
+    other.traceItems.append(Segment(net=99, width=.2, layer='F.Cu'))
+    screen = compare_reference_pours(pcb, other, 'GND')['layers']['F.Cu']['contact_screen']
+    assert screen['baseline']['isolated_regions'] == []
+    assert screen['candidate']['status'] == 'UNKNOWN'

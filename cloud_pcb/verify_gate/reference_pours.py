@@ -1,6 +1,7 @@
 """Compare saved KiCad zone fills in the same board coordinate frame."""
 
 from collections import defaultdict
+from copy import copy
 import math
 
 from shapely import STRtree, get_parts
@@ -94,11 +95,51 @@ def _fill_topology(before, after):
                 splits=sorted(splits, key=lambda item: item['baseline_bounds_xyxy_mm']))
 
 
+def _contact_objects(board, net_name):
+    """Index only non-zone copper, without touching either input board."""
+    from cloud_pcb.general_solver.direct_repair import _board_obstacles
+
+    stripped = copy(board)
+    stripped.zones = []
+    try:
+        numbers = {item.number for item in board.nets}
+        if any(track.net not in numbers for track in board.traceItems):
+            raise ValueError("Undeclared routed net")
+        _, layers = _board_obstacles(stripped, [])
+    except (ValueError, TypeError, AttributeError, KeyError, IndexError, GEOSException) as exc:
+        return None, str(exc) or 'Unsupported copper geometry'
+    return {layer: [item for item in items if item.net == net_name]
+            for layer, items in layers.items()}, None
+
+
+def _contact_screen(fill, layer, inventory):
+    """Flag detached regions only. A nearby object cannot establish a return path."""
+    objects, issue = inventory
+    if issue or layer not in objects:
+        return dict(status='UNKNOWN', issues=[issue or 'Unsupported copper layer'])
+    margin = .001
+    pieces = get_parts(fill)
+    tree = STRtree(pieces)
+    touched = set()
+    for item in objects[layer]:
+        touched.update(tree.query(item.geometry, predicate='dwithin',
+                                  distance=item.extra_radius_mm + margin))
+    isolated = []
+    for index, piece in enumerate(pieces):
+        if index in touched:
+            continue
+        # Point contacts or sub-micron slivers are inconclusive.
+        if len(tree.query(piece, predicate='dwithin', distance=margin)) == 1:
+            isolated.append(piece)
+    return dict(status='MEASURED', margin_mm=margin, isolated_regions=_locations(isolated))
+
+
 def compare_reference_pours(baseline, candidate, net_name, layers=()):
     """Measure union area and local area changes without certifying return paths."""
     old, old_issues, invalid_old = _collect_fills(baseline, net_name)
     new, new_issues, invalid_new = _collect_fills(candidate, net_name)
     reported = {}
+    inventories = None
     general_issues = [f'Baseline: {issue}' for issue in invalid_old]
     general_issues += [f'Candidate: {issue}' for issue in invalid_new]
     selected = sorted(set(layers) or old.keys() | new.keys() | old_issues.keys() | new_issues.keys())
@@ -115,11 +156,15 @@ def compare_reference_pours(baseline, candidate, net_name, layers=()):
         try:
             before, after = unary_union(old[layer]), unary_union(new[layer])
             added, removed = after.difference(before), before.difference(after)
+            if inventories is None:
+                inventories = (_contact_objects(baseline, net_name), _contact_objects(candidate, net_name))
             reported[layer] = dict(
                 status='MEASURED', baseline_area_mm2=round(before.area, 6), candidate_area_mm2=round(after.area, 6),
                 change_mm2=round(after.area - before.area, 6),
                 added_area_mm2=round(added.area, 6), removed_area_mm2=round(removed.area, 6),
                 fill_topology=_fill_topology(before, after),
+                contact_screen=dict(baseline=_contact_screen(before, layer, inventories[0]),
+                                    candidate=_contact_screen(after, layer, inventories[1])),
                 largest_added_regions=_regions(added), largest_removed_regions=_regions(removed),
             )
         except GEOSException as exc:
