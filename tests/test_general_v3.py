@@ -360,3 +360,50 @@ def test_electrolytic_identity_uses_diameter_and_height_not_flat_mlcc():
     assert env['family']=='electrolytic' and env['height_mm']==16
     assert abs(env['bbox_mm'][2]-env['bbox_mm'][0]-12)<1e-8
     assert abs(env['bbox_mm'][3]-env['bbox_mm'][1]-12)<1e-8
+
+
+def via_pad_board():
+    board = Board.create_new()
+    board.nets = [Net(0, ''), Net(1, 'plane'), Net(2, 'signal')]
+    fp = Footprint()
+    fp.position = Position(X=10, Y=5, angle=90)
+    fp.properties = {'Reference': 'P1'}
+    for i, (x, y) in enumerate([(0, 0), (-2, -2), (2, -2), (2, 2), (-2, 2), (0, 2)]):
+        pad = Pad(number=str(i), type='smd', shape='rect', position=Position(X=x, Y=y),
+                  size=Position(X=1, Y=1), layers=['B.Cu'])
+        if i == 0:
+            pad.net = board.nets[1]
+        fp.pads.append(pad)
+    board.footprints = [fp]
+    board.traceItems = [Via(position=Position(X=10, Y=5), size=.6, drill=.3,
+                            layers=['F.Cu', 'B.Cu'], net=1)]
+    return board
+
+
+def test_thermal_pad_exemption_is_per_via_net():
+    board = via_pad_board()
+    signal = deepcopy(board.traceItems[0])
+    signal.net = 2
+    board.traceItems.append(signal)
+    result = audit_general_board(board, spec([]), {}, [])
+    assert result['via_in_pad_violations'] == [dict(refdes='P1', pad='0', x=10, y=5)]
+    assert result['lvs_shorts']
+
+
+def test_via_pad_index_preserves_unconnected_rotated_pads_and_order():
+    board = via_pad_board()
+    board.traceItems[0].position = Position(X=12, Y=5)
+    duplicate = deepcopy(board.footprints[0])
+    duplicate.properties = {'Reference': 'A1'}
+    board.footprints.append(duplicate)
+    result = audit_general_board(board, spec([]), {}, [])
+    assert result['via_in_pad_violations'] == [
+        dict(refdes=ref, pad='5', x=12, y=5) for ref in ('P1', 'A1')]
+
+
+def test_via_pad_bounding_box_overlap_requires_copper_area():
+    board = via_pad_board()
+    board.traceItems[0].position = Position(X=12.78, Y=5.78)
+    assert not audit_general_board(board, spec([]), {}, [])['via_in_pad_violations']
+    board.traceItems[0].position = Position(X=12.7, Y=5.7)
+    assert audit_general_board(board, spec([]), {}, [])['via_in_pad_violations']

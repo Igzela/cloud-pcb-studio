@@ -872,19 +872,31 @@ def audit_general_board(board: Board, spec: dict[str, Any], placed: dict[str, An
         for l in COPPER_LAYERS:
             covered=unary_union(list(unions[l].values())).intersection(region).area
             rf.append(dict(refdes=ko.get('refdes'),layer=l,copper_mm2=round(covered,8),coverage_fraction=covered/region.area if region.area else None,passed=covered<=1e-8))
-    vip=[]
-    # Use the existing gate's proven thermal-pad classification as additional evidence.
-    for t in board.traceItems:
-        if not isinstance(t,Via): continue
-        vg=Point(t.position.X,t.position.Y).buffer(t.size/2)
+    vip = []
+    vias = [item for item in board.traceItems if isinstance(item, Via)]
+    if vias:
+        # Index every copper SMD pad, including unconnected pads omitted from LVS.
+        pads = []
         for fp in board.footprints:
-            ps=[p for p in fp.pads if p.type=='smd' and any(l.endswith('.Cu') for l in p.layers)]
-            for p in ps:
-                local=Point(p.position.X,p.position.Y)
-                centers=[Point(q.position.X,q.position.Y) for q in ps if q is not p]
-                thermal=(len(ps)>=6 and centers and MultiPoint([(q.x,q.y) for q in centers]).convex_hull.contains(local) and min(p.size.X,p.size.Y)>=0.8 and p.net and p.net.number==t.net)
-                if not thermal and vg.intersection(_pad_world_polygon_kicad(fp,p)).area>1e-6:
-                    vip.append(dict(refdes=fp.properties.get('Reference',''),pad=p.number,x=t.position.X,y=t.position.Y))
+            siblings = [p for p in fp.pads if p.type == 'smd' and any(l.endswith('.Cu') for l in p.layers)]
+            for pad in siblings:
+                pads.append((fp, pad, siblings, _pad_world_polygon_kicad(fp, pad)))
+        index = STRtree([entry[3] for entry in pads])
+        for via in vias:
+            vg = Point(via.position.X, via.position.Y).buffer(via.size / 2)
+            # Spatial query order is unspecified. Keep footprint/pad report order.
+            for i in sorted(index.query(vg)):
+                fp, pad, siblings, polygon = pads[i]
+                if vg.intersection(polygon).area <= 1e-6:
+                    continue
+                # Only actual overlaps need the existing thermal-pad exception.
+                if (len(siblings) >= 6 and min(pad.size.X, pad.size.Y) >= 0.8
+                        and pad.net and pad.net.number == via.net):
+                    centers = [(p.position.X, p.position.Y) for p in siblings if p is not pad]
+                    if centers and MultiPoint(centers).convex_hull.contains(Point(pad.position.X, pad.position.Y)):
+                        continue
+                vip.append(dict(refdes=fp.properties.get('Reference', ''), pad=pad.number,
+                                x=via.position.X, y=via.position.Y))
     return dict(lvs_opens=opens,lvs_shorts=shorts,rf_keepout=rf,via_in_pad_violations=vip,
                 mechanical=mechanical_check(spec, placed, board_thickness_mm=float(board.general.thickness)),
                 passed=not opens and not shorts and not vip and all(x['passed'] for x in rf))
