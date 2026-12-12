@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 参考铜分裂与分片
+
+主线 `578f08a` 新增逐层保存面分裂与合并定位，合并树与 432 项本地测试通过的树一致。测试覆盖总面积与区域数同时持平、区域内部已分裂的情况。七板自比较 27 层可测，未误报分裂或合并。第 28 层保留 UNKNOWN。[PR #47](https://github.com/Igzela/cloud-pcb-studio/pull/47) · [七板结果](../artifacts/optimization/diagnostics/20261212-reference-fill-regression/README.md)
+
+Case 5 将 In1 无直接接地孔的分片与共边 7.0502 mm 的相邻片合并，四层逐网原生铜图对称差均为零，额外孤铜警告消失。原板与实验板各有 1045 条原生 DRC 记录，1037 条逐项相同。保持现有基线。[原生证据](../artifacts/optimization/diagnostics/20261212-case5-in1-seam/README.md)
+
+旧七板 1,914 个填充轮廓中发现一处相邻线段原路折返，位于 Case 11 顶层。冻结输入仍返回 UNKNOWN。只在实验副本删除折返点，KiCad 9.0.2 导出的顶层 Gerber 除生成时间外逐字节一致。[诊断与导出](../artifacts/optimization/diagnostics/20261212-case11-backtrack/README.md)
+
 ## 2026 年 12 月 11 日 · 主线整合与可复现布线对照
 
 主线合入 [制板包独立复查 #45](https://github.com/Igzela/cloud-pcb-studio/pull/45)，提交 `c2d1a66`。430 项本地测试与合并后的 GitHub CI 通过。重建七套旧版制造包后，四层合计匹配 5,584 项，含补齐的 1,532 处内层铜盘。同步改写回执并把内层铜图声明为阻焊的实板反例已从误通过转为拒绝。[七包复查与测试](../artifacts/optimization/diagnostics/20261211-cam-receipt-compatibility/README.md)
@@ -109,7 +117,7 @@ python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
 近期优先验证三条路径。
 局部样板已核实 35 处四层 GND 过孔与原生圆孔相符，两处新信号孔最近的接地孔中心距分别为 2.121 和 1.783 mm。仍需定位 In1 分片告警和参考铜窄颈。[原生证据](../artifacts/optimization/diagnostics/20261211-case5-local-ground/return-vias.json)
 
-1. 实测双孔换层附近的回流通路，定位 In1 孤铜警告与实际 GND 连通性的关系。
+1. 验证按共边和直接接地孔选择可合并分片的通用方案，拒绝改变铜图、填平孔洞或跨越真实间隙的候选。同步评估换层附近的回流通道。
 2. 保留七包兼容性检查，继续验证跨导出器钻孔坐标精度差异。
 3. 用首轮 DSN 比较固定和释放阶段的工作量。只在缩小真实开路或退步且保存板独立通过时评估修改布线预算。
 

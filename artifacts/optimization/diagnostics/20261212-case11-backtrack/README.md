@@ -14,3 +14,12 @@ bash "$archive/replay.sh" "$d"
 ```
 
 [两份原生铜图](native.tar.gz) · [原测量](original.json) · [实验副本](edited.json)
+
+## 七板对照
+
+按 KiUtils 读出的坐标十进制表示做共线和方向判定。部分旧轮廓带有亚纳米小数，直接使用高精度十进制运算，避免把坐标取整创造伪折返。共遍历 1,914 个填充轮廓，检测到一处连续反向重叠，位于 Case 11 的上述位置。此检查仅针对相邻非零边，不能排除其它自交。[逐板记录](reversals.json)
+
+```bash
+source scripts/env.sh
+python "$archive/backtrack_screen.py" "$baseline_checkout/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape" case1 case2 case3 case4 case5 case10 case11
+```
