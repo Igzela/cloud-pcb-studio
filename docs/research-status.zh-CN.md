@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 钻孔跨度、孔径和用途
+
+[PR #60](https://github.com/Igzela/cloud-pcb-studio/pull/60) 在生产文件验收中核对 KiCad 公制 FMAT,2 钻孔组的声明层数与保存板铜层表。5 块四层样板的 15 份错误跨度全部从 PASS 改为 UNKNOWN，5 份正常输出仍通过。空非镀孔组也必须声明正确跨度。本地 518 项通过，85.64 秒。PR CI 517 项通过、1 项跳过，合入 a1e6270 后[主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49040626806) 通过。七板复核结果与上轮逐字节相同。未改变求解器或原生 XNC 规则。
+
+[X2 实验](../artifacts/optimization/diagnostics/20261212-terminal-seams/README.md)复现了 1 nm 孔径、位置变化和光圈缩放漏判。改为按实际刀具、落点、用途与六位网格交叉核对。4 份原始输入匹配，88 份变异按预期分为 28 FAIL、56 UNKNOWN、4 MATCH。另有 11 块双层或四层小板原件匹配，删孔 11 FAIL，改跨度 22 UNKNOWN。仍不替代交付文件，不覆盖 KiCad 默认 Excellon 重导出的精度失败。
+
+已完成 18 组原生重填样板。旧路径与相邻网络交叉时，KiCad 在 LoadBoard 返回前就可能将走线归入别的网络，无端子样板甚至 DRC 无错误。带固定焊盘时旧自动路径有 20 个对象改网，端子开路。按新铜面重算后归属不变，四层铜图无可测差异。下一轮优先在 Case 5 临时副本上做读入前后网络归属核对，再检查重填本身能否恢复连通，避免增加冗余走线。未通过原生检查前不得晋升。工作区磁盘余量约 34 MB，临时输出留在内存盘。
+
 ## 2026 年 12 月 12 日 · 连通性、双面与四层制板复核
 
 主线 [#57](https://github.com/Igzela/cloud-pcb-studio/pull/57) 纠正未填充轮廓、5 µm 缝隙和两个盲孔跨度的虚假连通，补了内层圆弧、无效钻径和过孔压盘边界。[#58](https://github.com/Igzela/cloud-pcb-studio/pull/58) 支持 KiCad 9 公制绝对坐标圆孔，保留原始摘要与镀层核对。两个 PR 的 CI 均通过，合并树 84d91a2 本地 508 项通过，合并后的主线 CI 通过。#57 单独的合并后构建被后续提交取消。
