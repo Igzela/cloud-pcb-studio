@@ -31,7 +31,7 @@ def check(root):
         for arm in ('source','locked'):
             p = folder/arm
             recorded = {line.split()[1]:line.split()[0] for line in (p/'inputs.sha256').read_text().splitlines()}
-            if recorded != {'board.dsn':seed[arm], 'diff_pairs.txt':digest(p/'diff_pairs.txt')}:
+            if digest(p/'board.dsn') != seed[arm] or recorded != {'board.dsn':seed[arm], 'diff_pairs.txt':digest(p/'diff_pairs.txt')}:
                 raise ValueError('design or pair drift')
             if (p/'exit.txt').read_text().strip() != '0':
                 raise ValueError('run incomplete')
@@ -41,7 +41,7 @@ def check(root):
             session = parse_ses(p/'result.ses')
             if not session['segments'] or (arm == 'locked' and seed['net'] in session['routed_net_names']):
                 raise ValueError('missing routing or seed repeated by native router')
-            for name in ('options.txt','diff_pairs.txt','inputs.sha256','exit.txt','native.log','report.json','result.ses'):
+            for name in ('board.dsn','options.txt','diff_pairs.txt','inputs.sha256','exit.txt','native.log','report.json','result.ses'):
                 manifest[str((p/name).relative_to(root))] = digest(p/name)
         manifest[str((folder/'audit.json').relative_to(root))] = digest(folder/'audit.json')
     return manifest

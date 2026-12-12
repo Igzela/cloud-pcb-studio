@@ -42,3 +42,16 @@ python "$w/analyze.py" "$run" "$out"
 source scripts/env.sh
 python "$w/overlap.py" "$run"/case{1,2,3,4,5,10,11}
 ```
+
+## 参考铜沿线投影
+
+[逐线结果](projection.json)仅针对有唯一可测端到端路径、未发现端子捷径的外层差分走线。将 F.Cu / B.Cu 中心线投影至内缩 0.10 mm 的 In1.Cu / In2.Cu 保存地铜，并计入换层附近的走线。这里只量未覆盖长度，不能用作阻抗、回流质量或制造合格判据。Case 1 没有两臂均可测的线。Case 4 两条 USB 线在两臂的未覆盖长度均为零。Case 5 共七条线能成对测量，四条缩短、三条增长。其中 /M3_P 从 6.043 增至 6.899 mm，/U2D_N 从 2.311 增至 2.708 mm，/U2_N 从 7.343 增至 7.460 mm。其余不可比，保留 UNKNOWN。
+
+从原生结果恢复保存板再测，无需重跑 FastRoute。先按上文解包并校验压缩包，以下步骤在独立临时目录进行，分析脚本会重写临时副本中的 audit.json。
+
+```bash
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$w/analyze.py" "$run" "$saved"
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$w/projection.py" "$run" "$saved"
+```

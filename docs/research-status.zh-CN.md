@@ -2,11 +2,19 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 预留走线回写和逐网退步
+
+主线 `d05b74e` 已合入 [PR #52](https://github.com/Igzela/cloud-pcb-studio/pull/52) 和 [PR #53](https://github.com/Igzela/cloud-pcb-studio/pull/53)。保护走线检查现在定位局部覆盖次数变化；优化晋升拒绝新开路和已有开路网分裂加重。两项分别新增四个能复现旧问题的失败对照。七板保护网自比较全部保留，七个额外反向线段均检出。合并树与 456 项本地全套通过的树一致，耗时 107.86 秒。两个 PR 的 CI 均通过。
+
+[三板六次原生单轮对照](../artifacts/optimization/diagnostics/20261212-corridor-routing/README.md)已完成。固定线均保留且未重复，但对照组也连通了这三条网。Case 1、4、5 各出现 2、9、6 个逐网退步。Case 5 总开路网从 14 降至 12，却新增四个开路网，另两网分裂加重；一组差分从 PASS 变 UNKNOWN，七条可比差分线中三条参考铜未覆盖长度增长。排除统一预留，不晋升。已从压缩包复测逐网变化、差分路径与参考铜投影，全部一致。
+
+下一轮优先从真实未连通记录中找出可保留其余布线的局部修复，先验证现有单层、无换层的确定性候选。以本轮实际失败作为保护对照，检查同一网络分量数不变时原本互通的焊盘是否被拆开。保留参考铜及差分独立检查。密封集仍未启用。
+
 ## 2026 年 12 月 12 日 · 序列化电气复核与预留通道
 
 主线 `eee7e01` 合入 [PR #51](https://github.com/Igzela/cloud-pcb-studio/pull/51)，[合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48991427753) 通过。完整优化验收从保存板重算开路、短路及过孔压焊盘，七个公开原件与归档一致。Case 5 的虚假零开路声明已拦截。[反例与复跑](../artifacts/optimization/diagnostics/20261212-serialized-lvs/README.md)
 
-[预留通道试验](../artifacts/optimization/diagnostics/20261212-blind-corridors/README.md)在 Case 1、4、5 的未布线板各找到一条 0.16 mm 双折线，实际网类及禁布区复核通过。原生导入各减少一条未连接。两组 SES 完全相同，固定走线必须同时保留在合并底板中。Case 4 原有两条间距问题仍在。下一轮先验证路由后固定铜是否丢失或重复，比较剩余网络的布通、差分和参考铜，再评估统一实验变体。未改变活动基线。
+[预留通道试验](../artifacts/optimization/diagnostics/20261212-blind-corridors/README.md)在 Case 1、4、5 的未布线板各找到一条 0.16 mm 双折线，实际网类及禁布区复核通过。原生导入各减少一条未连接。两组 SES 完全相同，固定走线必须同时保留在合并底板中。Case 4 原有两条间距问题仍在。后续原生验证见上。未改变活动基线。
 
 ## 2026 年 12 月 12 日 · 开路定位与端子核对
 
