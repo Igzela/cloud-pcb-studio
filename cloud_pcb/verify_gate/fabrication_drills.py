@@ -45,8 +45,8 @@ def read_fabrication_drill_file(path):
     return _parse_fabrication_drill_file(path.read_text(encoding='utf-8'), path)
 
 
-def _kicad_metric_hits(data, commands, path, group):
-    """Validate KiCad's absolute decimal hit-only subset before adapting G90."""
+def _kicad_metric_drills(data, commands, path, group):
+    """Validate KiCad's absolute decimal hits and single straight slots before adapting G90."""
     def require(ok):
         if not ok:
             raise ValueError(f'{path.name}: unsupported or ambiguous KiCad drill syntax')
@@ -72,30 +72,51 @@ def _kicad_metric_hits(data, commands, path, group):
         tool = re.fullmatch(r'(T[1-9][0-9]*)C([0-9]+\.[0-9]+)', line)
         require(tool and tool[1] not in tools and 0 < float(tool[2]) < math.inf)
         tools.add(tool[1])
+    xy = r'X(-?[0-9]+\.[0-9]+)Y(-?[0-9]+\.[0-9]+)'
     selected = False
-    hits = 0
-    for line in commands[split + 3:-1]:
+    expected = []
+    normalized = []
+    body = iter(commands[split + 3:-1])
+    for line in body:
         if line in tools:
             selected = True
+            normalized.append(line)
+            continue
+        require(selected)
+        if re.fullmatch(xy, line):
+            normalized.append(line)
+            expected.append(Flash)
+            continue
+        if line.startswith('G00'):
+            start = line[3:]
+            require(next(body, None) == 'M15')
+            cut = next(body, '')
+            require(cut.startswith('G01') and next(body, None) == 'M16')
+            end = cut[3:]
         else:
-            require(selected and re.fullmatch(r'X-?[0-9]+\.[0-9]+Y-?[0-9]+\.[0-9]+', line))
-            hits += 1
-    # Gerbonara expects the absolute-mode declaration before the header end.
-    # No coordinates or tool selections can precede it in this dialect.
+            start, sep, end = line.partition('G85')
+            require(sep)
+        require(next(body, None) == 'G05')
+        first, last = re.fullmatch(xy, start), re.fullmatch(xy, end)
+        require(first and last and tuple(map(float, first.groups())) != tuple(map(float, last.groups())))
+        # Gerbonara has no inline G85 reader. KiCad's route export uses
+        # exactly this single tool-down segment for the same two endpoints.
+        normalized.extend(['G00' + start, 'M15', 'G01' + end, 'M16', 'G05'])
+        expected.append(Line)
+    # Gerbonara expects absolute mode before the end of the header.
     lines = data.splitlines()
     markers = [i for i, line in enumerate(lines) if line.strip() == '%']
-    require(len(markers) == 1 and lines[markers[0]+1:markers[0]+2] == ['G90'])
-    i = markers[0]
-    lines[i:i+2] = ['G90', '%']
-    return '\n'.join(lines) + '\n', hits
+    require(len(markers) == 1)
+    header = lines[:markers[0]]
+    return '\n'.join([*header, 'G90', '%', 'G05', *normalized, 'M30', '']), expected
 
 
 def _parse_fabrication_drill_file(data, path, group=None):
     commands = [line.partition(';')[0].strip() for line in data.splitlines()]
     commands = [command for command in commands if command]
-    hits = None
+    expected = None
     if commands[:2] == ['M48', 'FMAT,2']:
-        data, hits = _kicad_metric_hits(data, commands, path, group)
+        data, expected = _kicad_metric_drills(data, commands, path, group)
     elif (len(commands) < 4 or commands[0] != 'M48' or '%' not in commands
             or commands[-1] != 'M30' or not commands[1].startswith(('METRIC', 'INCH'))):
         raise ValueError(f'{path.name}: missing native XNC header or end-of-program command')
@@ -103,7 +124,7 @@ def _parse_fabrication_drill_file(data, path, group=None):
         warnings.simplefilter('error', SyntaxWarning)
         try:
             parsed = ExcellonFile.from_string(data, filename=path)
-            if hits is not None and len(parsed.objects) != hits:
+            if expected is not None and [type(obj) for obj in parsed.objects] != expected:
                 raise ValueError(f'{path.name}: incomplete KiCad drill parsing')
             return parsed
         except (SyntaxError, SyntaxWarning) as exc:
