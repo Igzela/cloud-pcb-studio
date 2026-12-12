@@ -2,6 +2,18 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 连通性、双面与四层制板复核
+
+主线 [#57](https://github.com/Igzela/cloud-pcb-studio/pull/57) 纠正未填充轮廓、5 µm 缝隙和两个盲孔跨度的虚假连通，补了内层圆弧、无效钻径和过孔压盘边界。[#58](https://github.com/Igzela/cloud-pcb-studio/pull/58) 支持 KiCad 9 公制绝对坐标圆孔，保留原始摘要与镀层核对。两个 PR 的 CI 均通过，合并树 84d91a2 本地 508 项通过，合并后的主线 CI 通过。#57 单独的合并后构建被后续提交取消。
+
+[证据、脚本与复跑条件](../artifacts/optimization/diagnostics/20261212-terminal-seams/README.md)。七板保存文件由两种 LVS 复测，只出现 Case 5 原开路，未报短路或压盘。六个端子样板逐个删除一处镀孔，全部检出。四层避空样板的直穿和贴边方案都使原生未连接项归零，却额外增加 0.4 和 0.2 mm² 内层铜。全线宽绕行保持四层导出铜面不变。
+
+Case 5 现代填充单孔副本在三层分别实验，原生未连接项从 4 恢复到 3，未解决原电源开路。优化等长路径后各层分别由 22、8、8 段减至 3、2、2 段，四层铜图对称差小于 1e-12 mm²。该副本仍有大量 DRC 错误，未晋升。旧填充原板的 DRC 超时结论不变。
+
+[#59](https://github.com/Igzela/cloud-pcb-studio/pull/59) 已合入 2bf5515。支持 G85 与单段 G01 直槽，原有五位小数检查不变。该合并树与本地全测树一致，515 项通过，耗时 87.86 秒。PR CI 通过 514 项、跳过 1 项。七板复核与增加直槽支持前逐字节相同，冻结钻孔均通过。KiCad 9 重新导出的 Case 5 副本，两种槽格式得到相同的 FAIL，95 个镀孔对象及 2 个非镀孔对象不符，最大单坐标偏移 0.0005 mm。
+
+下一轮优先交叉测量同一板的 KiCad 与求解器钻孔输出，定位重新导出量化和实际误孔，不能放宽精度。将铜面内绕行继续限定在研究副本，下一步复核重填、非目标网和差分路径后才考虑统一变体。磁盘空间有限，主工作区不足 40 MB，测试临时目录用内存盘。不启动会覆盖留存证据的任务。
+
 ## 2026 年 12 月 12 日 · 过孔接地与原生退步
 
 [#56 合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49004127758) 通过。[七孔试验](../artifacts/optimization/diagnostics/20261212-reference-contact/README.md)在六块可完整筛查板的 141 个区域找到 7 个候选。Case 2、5、10 的副本分别减少 1、3、3 个无接触区，保存铜面能追踪到同网焊盘。Case 5 最大受影响区仍无合格点，15 个仅受孔距阻挡的点都同时靠近至少三个差分网络的已有过孔。
