@@ -34,3 +34,7 @@ python "$d/check_guard.py" "$out/case1/copy"
 source scripts/env.sh
 PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/electrical.py" "$run" "$out"
 ```
+
+## 独立复核
+
+使用主线 578f08a 对 14 份板文件调用 audit_general_board，逐板对比 electrical.json 中三项原始结果。七对完全相同，Case 5 仍有 C22-1 与 U3-27 之间的一处开路，其余六板无开路。无短路或过孔压焊盘报告。这里只检查板上连通性和过孔，未传入机械与射频要求，不能引用综合通过字段。Case 5 读写对照板执行 KiCad drc --format json --severity-all 达 120 秒后超时（124），未生成报告，没有执行候选 DRC，孤铜告警收益未测。
