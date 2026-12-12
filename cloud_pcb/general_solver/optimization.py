@@ -8,6 +8,8 @@ import hashlib
 import html
 import json
 import math
+from collections import Counter
+from itertools import chain
 from pathlib import Path
 
 from cloud_pcb.verify_gate.differential_paths import TERMINAL_PAD_BYPASS
@@ -217,6 +219,45 @@ def _open_components(measurement):
     return components
 
 
+def _pad_groups(row):
+    groups = row.get('pad_groups')
+    if type(row.get('pad_count')) is not int or row['pad_count'] < 2:
+        return None
+    if not isinstance(groups, dict) or len(groups) != row['components']:
+        return None
+    if not all(isinstance(group, list) and group and
+               all(isinstance(label, str) and label for label in group) for group in groups.values()):
+        return None
+    if sum(map(len, groups.values())) < row["pad_count"]:
+        return None
+    return sorted(tuple(sorted(group)) for group in groups.values())
+
+
+def _check_pad_groups(case, net, before, after, regressions, invalid):
+    """A repair may join old groups, but must not split one to close a different gap."""
+    old, new = _pad_groups(before), _pad_groups(after)
+    if (not old or not new or before.get('pad_count') != after.get('pad_count')
+            or sorted(chain.from_iterable(old)) != sorted(chain.from_iterable(new))):
+        invalid.append(dict(case=case, net=net, reason='incomplete or changed open-pad inventory'))
+        return
+    if old == new:
+        return
+    # Cancel identical groups first. Repeated pad labels are not unique identifiers.
+    remaining = list((Counter(old) - Counter(new)).elements())
+    available = [Counter(group) for group in (Counter(new) - Counter(old)).elements()]
+    for group in sorted(remaining, key=len, reverse=True):
+        counts = Counter(group)
+        matches = [dest for dest in available if counts <= dest]
+        if not matches:
+            regressions.append(dict(case=case, net=net, metric='open_pad_group',
+                                    before=list(group), after=[list(g) for g in new]))
+            return
+        if len(matches) > 1:
+            invalid.append(dict(case=case, net=net, reason='ambiguous repeated pad assignment during merge'))
+            return
+        matches[0].subtract(counts)
+
+
 def _compare_open_nets(case, before, after, regressions, invalid):
     # Preserve report-only comparisons for historical metrics without serialized boards.
     if not any('serialized_electrical' in item for item in (before, after)):
@@ -225,11 +266,15 @@ def _compare_open_nets(case, before, after, regressions, invalid):
     if old is None or new is None:
         invalid.append(dict(case=case, reason='missing or inconsistent serialized open-net evidence'))
         return
+    old_rows, new_rows = ({r["net"]: r for r in item["serialized_electrical"]["lvs_opens"]}
+                          for item in (before, after))
     for net, count in sorted(new.items()):
         previous = old.get(net, 1)
         if count > previous:
             regressions.append(dict(case=case, metric='open_net_components', net=net,
                                     before=previous, after=count))
+        elif net in old:
+            _check_pad_groups(case, net, old_rows[net], new_rows[net], regressions, invalid)
 
 
 def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
