@@ -2,6 +2,12 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 过孔接地与原生退步
+
+[#56 合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49004127758) 通过。[七孔试验](../artifacts/optimization/diagnostics/20261212-reference-contact/README.md)在六块可完整筛查板的 141 个区域找到 7 个候选。Case 2、5、10 的副本分别减少 1、3、3 个无接触区，保存铜面能追踪到同网焊盘。Case 5 最大受影响区仍无合格点，15 个仅受孔距阻挡的点都同时靠近至少三个差分网络的已有过孔。
+
+拒绝晋升。KiCad 9.0.2 检查旧填充语义超时。改用显式现代填充语义仅作诊断，Case 5 三孔合用的未连接项从 3 升到 4。第一个孔单独加入也出现退步，后两孔合用仍为 3。同一原板重复 DRC 的错误记录也发生变化。下一轮先用无既有违规的小板定位填充分区、孔环接触、未连接项变化和报告重复性。保留冻结与密封输入，不移动已有信号孔来规避孔距。
+
 ## 2026 年 12 月 12 日 · 参考铜接触与差分投影
 
 主线 [#56](https://github.com/Igzela/cloud-pcb-studio/pull/56) 已合入 d91333a。参考铜比较现定位整块增删，独立检查每个保存分区与同网铜件的接触。475 项本地测试通过，耗时 107.95 秒。PR CI 通过 474 项、跳过 1 项。主线合并树与本地全测树一致。未改布线器、冻结基线或密封集。

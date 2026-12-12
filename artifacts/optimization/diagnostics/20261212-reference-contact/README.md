@@ -71,3 +71,38 @@ Case 5 三个命中区域均未覆盖上述差分缺口。其 15.345638 mm² 的
 [焊盘路径](pad_witness.json)以重读后的同网填充并集为节点，完整覆盖孔环内缩样本才关联贯通孔。孔环内外径对应的半径各留 0.002 mm。焊盘内缩 0.01 mm 后与同层填充重叠须超过 0.01 mm²。7 个新增孔均在四层有孔环见证，能沿同层铜面接触同网 SMD 焊盘。该检查忽略实际蚀刻和内层净空重填影响，不能证明制板合格。
 
 对网格命中且仅被已有孔距排除的点，复核了周边过孔所属网络。Case 5 的 15.345638 mm² 区域内，15 个这样的点全部同时靠近 /U2D_P、/U2_N、/U2_P 的已有过孔，不能通过移动单个地孔解决。重新按阻挡网分类后，原候选位置和所有计数逐项一致。
+
+## 副本复核
+
+[临时过孔对照](stitch_trial.json)只在实验副本追加选定的同网过孔，不重填区域。Case 2、5、10 分别新增 1、3、3 个，In2 无接触区计数依次为 10 → 9、20 → 17、23 → 20。三板端子检查通过，开短路、过孔压盘、射频禁布区和差分测量与各自原板一致。并集面积没有测得变化。原 Case 5 的开路仍存在。不得据此更新生产默认策略。
+
+旧板含 KiCad 9.0.2 无法加载的填充语法。首次原样调用返回 3。DRC 比较副本仅删除旧的 mode solid，保留其余填充参数。另做[显式现代填充语义实验](modern_fill.json)，额外声明 filled_areas_thickness no，其结果不能替代旧板检查。尝试系统 pcbnew 绑定时，GetTracks 返回不可迭代的 SwigPyObject，进程异常退出，未产生可用的原生连通证据。以上焊盘路径来自保存板几何复核。
+
+在前文同一源码树运行，out 必须是不存在的临时目录。原板 DRC 有 120 秒上限，超时保留 UNKNOWN。本轮 Case 2 原板已先行超时，分板重放时传入 case2 复用超时结论。完整复核请省略该参数。
+
+```bash
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+source scripts/env.sh
+python "$w/stitch_space.py" "$run"
+source scripts/env.sh
+python "$w/stitch_trial.py" "$run" "$out"
+source scripts/env.sh
+python "$w/pad_witness.py" "$out"
+source scripts/env.sh
+python "$w/modern_fill.py" "$out"
+```
+
+三份旧语义原板均超过 120 秒，均为 UNKNOWN。显式现代语义下 Case 2、10 原板超过 45 秒，仍为 UNKNOWN。Case 5 前后错误总数均为 835，但未连接项从 3 增至 4，新增地网未连接项，拒绝整组方案。保留全部已观测差异。
+
+[单孔对照](ablation.json)在现代语义的原始文本中仅插入指定孔，排除其余重写影响。按记录顺序分别插入三孔，未连接项为 4、3、3，全部插入为 4，单独重写不插孔为 3。第一个孔单独插入即出现退步，但尚未证明特定位置必然导致开路。
+
+[后两个孔合用](pair_control.json)的未连接项为 3，错误总数相同但有 14 条间距记录进出。[重复性检查](pair_recheck.json)保留两孔输入并增加未改动原板的重复 DRC。连原板与自身比较也多出 28 条、少了 27 条错误记录，两孔输入的错误总数也从 835 变为 836。仅凭这些运行无法归因所有变化。全部保留，禁止选择较好的一份。下一步在没有饱和间距报错的独立小板上复核导入、填充分区和多层接触，再回到真实板。
+
+在上文现代填充实验后运行。下列步骤只复核 Case 5 诊断副本，不能替代生产板检查。
+
+```bash
+source scripts/env.sh
+python "$w/ablation.py" "$out/case5"
+source scripts/env.sh
+python "$w/pair_control.py" "$out/case5"
+```
