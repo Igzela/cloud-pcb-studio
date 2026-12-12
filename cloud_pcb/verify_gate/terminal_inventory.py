@@ -19,6 +19,10 @@ def audit_terminal_inventory(board, spec):
     if not expected:
         return dict(status='UNKNOWN', passed=False, error='no declared terminals')
 
+    for net in board.nets:
+        if (type(net.number) is not int or net.number < 0 or not isinstance(net.name, str)
+                or (net.number == 0) != (net.name == "") or (net.number and not net.name.strip())):
+            return dict(status="UNKNOWN", passed=False, error="invalid board net table entry")
     table = {n.number: n.name for n in board.nets}
     if len(table) != len(board.nets) or len(set(table.values())) != len(table):
         return dict(status='UNKNOWN', passed=False, error='ambiguous board net table')
@@ -31,9 +35,10 @@ def audit_terminal_inventory(board, spec):
                 continue
             if not any(layer in ('*.Cu', 'F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu') for layer in pad.layers):
                 continue
-            if pad.net.number == 0 and not pad.net.name:
+            if type(pad.net.number) is int and pad.net.number == 0 and not pad.net.name:
                 continue
-            if not pad.net.name or not pad.net.number or table.get(pad.net.number) != pad.net.name:
+            if (type(pad.net.number) is not int or pad.net.number <= 0
+                    or not pad.net.name or table.get(pad.net.number) != pad.net.name):
                 conflicts.append(dict(ref=ref, pad=pad.number, net=pad.net.name,
                                       number=pad.net.number, table_name=table.get(pad.net.number)))
                 continue

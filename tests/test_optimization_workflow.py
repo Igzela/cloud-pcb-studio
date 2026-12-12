@@ -790,8 +790,15 @@ def test_terminal_inventory_rejects_false_repair_and_repeated_pad_loss(tmp_path)
     pcb = tmp_path / 'candidate.kicad_pcb'
     board.to_file(str(pcb))
     assert not report_metrics(report(), spec=spec)["hard_pass"]
-    before = report_metrics(report(opens=1, unrouted=1), pcb, spec)
+    published = report(opens=1, unrouted=1)
+    published["audit"]["independent_4layer"]["lvs_opens"] = [
+        dict(net="rail", components=2, pad_count=2, pad_groups={"a": ["X1-1"], "b": ["X1-1"]})]
+    before = report_metrics(published, pcb, spec)
     assert before['terminal_inventory']['status'] == 'PASS'
+    published["audit"]["independent_4layer"]["lvs_opens"][0]["net"] = "different"
+    stale = report_metrics(published, pcb, spec)
+    assert stale["serialized_electrical"]["mismatches"] == ["lvs_opens"]
+    assert stale["evidence_errors"]
     assert not before['evidence_errors']
     fp.pads[1].net = None
     board.to_file(str(pcb))
@@ -825,3 +832,80 @@ def test_terminal_inventory_checks_copper_and_board_net_table():
     assert len(audit_terminal_inventory(board, spec)['differences']) == 2
     for invalid in ({}, {'nets': {}}, {'nets': {'rail': ['J1']}}):
         assert audit_terminal_inventory(board, invalid)['status'] == 'UNKNOWN'
+
+
+def test_remeasure_copper_when_terminal_inventory_is_unchanged(tmp_path):
+    from kiutils.board import Board
+    from kiutils.footprint import Footprint, Pad
+    from kiutils.items.brditems import Segment, Via
+    from kiutils.items.common import Net, Position
+
+    pcb = tmp_path / 'candidate.kicad_pcb'
+    board = Board.create_new()
+    board.nets = [Net(0, ''), Net(1, 'rail'), Net(2, 'signal')]
+    spec = {'components': [], 'nets': {'rail': [['X0', '1'], ['X1', '1']]}}
+    for i in range(2):
+        pad = Pad(number='1', type='smd', shape='rect', position=Position(X=0, Y=0),
+                  size=Position(X=.4, Y=.4), layers=['F.Cu'], net=Net(1, 'rail'))
+        board.footprints.append(Footprint(entryName='test', position=Position(X=2+2*i, Y=2),
+                                           properties={'Reference': f'X{i}'}, pads=[pad]))
+    trace = Segment(start=Position(X=2, Y=2), end=Position(X=4, Y=2), width=.10, layer='F.Cu', net=1,
+                    tstamp='12345678-1234-4321-1234-123456789abc')
+    board.traceItems = [trace]
+
+    def measure():
+        board.to_file(str(pcb))
+        result = report_metrics(report(), pcb, spec)
+        assert result['terminal_inventory']['passed']
+        return result
+
+    assert measure()['hard_pass']
+    trace.net = 2
+    wrong = measure()
+    assert not wrong['hard_pass']
+    assert wrong['values']['opens'] == wrong['values']['shorts'] == 1
+    assert set(wrong['serialized_electrical']['mismatches']) == {'lvs_opens', 'lvs_shorts'}
+    assert 'independent_lvs_opens_zero' in wrong['failed_gates']
+    assert 'independent_lvs_shorts_zero' in wrong['failed_gates']
+    assert wrong['evidence_errors']
+    for invalid in (99, 0, -1):
+        trace.net = invalid
+        unresolved = measure()
+        assert unresolved['serialized_electrical']['status'] == 'UNKNOWN'
+        assert unresolved['evidence_errors'] and not unresolved['hard_pass']
+    trace.net = 1
+    board.traceItems.append(Via(position=Position(X=2, Y=2), size=.5, drill=.3,
+                                layers=['F.Cu', 'B.Cu'], net=1))
+    via = measure()
+    assert via['values']['via_in_pad'] == 1
+    assert 'nonthermal_via_in_pad_zero' in via['failed_gates']
+    assert via['evidence_errors'] and not via['hard_pass']
+
+
+@pytest.mark.parametrize('number', [-1, 1.5, True, 1.0])
+def test_invalid_net_identifiers_are_not_terminals(number):
+    from kiutils.board import Board
+    from kiutils.footprint import Footprint, Pad
+    from kiutils.items.common import Net
+    from cloud_pcb.verify_gate.terminal_inventory import audit_terminal_inventory
+
+    board = Board.create_new()
+    pad = Pad(number='2', type='smd', layers=['F.Cu'], net=Net(number, 'rail'))
+    board.footprints = [Footprint(properties={'Reference': 'J1'}, pads=[pad])]
+    spec = {'nets': {'rail': [['J1', '2']]}}
+    board.nets = [Net(0, ''), Net(number, 'rail')]
+    assert audit_terminal_inventory(board, spec)['status'] == 'UNKNOWN'
+    board.nets = [Net(0, ''), Net(1, 'rail')]
+    assert audit_terminal_inventory(board, spec)['status'] == 'FAIL'
+
+
+def test_recheck_rejects_unresolved_zone():
+    from types import SimpleNamespace
+    from kiutils.board import Board
+    from kiutils.items.common import Net
+    from cloud_pcb.verify_gate.serialized_electrical import recheck_electrical
+
+    board = Board.create_new()
+    board.nets = [Net(0, ''), Net(1, 'rail')]
+    board.zones = [SimpleNamespace(filledPolygons=[object()], net=1, netName='other')]
+    assert recheck_electrical(board, {})['status'] == 'UNKNOWN'

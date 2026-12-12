@@ -140,6 +140,25 @@ def report_metrics(report, pcb=None, spec=None, *, verify_drills=False):
             if not inventory['passed']:
                 failed.add('terminal_inventory_matches')
                 errors.append('declared terminals could not be verified against the serialized PCB')
+            else:
+                from cloud_pcb.verify_gate.serialized_electrical import recheck_electrical
+                claims = published_audit.get('independent_4layer')
+                saved = recheck_electrical(board, claims if isinstance(claims, dict) else {})
+                derived['serialized_electrical'] = saved
+                if saved['status'] == 'UNKNOWN':
+                    failed.add('serialized_electrical_verified')
+                    errors.append('serialized electrical audit unavailable: ' + saved['error'])
+                else:
+                    for field, metric, gate in (
+                        ('lvs_opens', 'opens', 'independent_lvs_opens_zero'),
+                        ('lvs_shorts', 'shorts', 'independent_lvs_shorts_zero'),
+                        ('via_in_pad_violations', 'via_in_pad', 'nonthermal_via_in_pad_zero'),
+                    ):
+                        values[metric] = len(saved[field])
+                        if saved[field]:
+                            failed.add(gate)
+                        if field in saved['mismatches']:
+                            errors.append('serialized PCB contradicts reported ' + field)
         measured=_extract_metrics(Path(pcb),'optimization candidate',spec=spec,independent_audit=False)
         values['cap_distance_mm']=measured['avg_decoupling_dist_mm']; values['wirelength_mm']=measured['total_wirelength_mm']
         if spec.get('design_requirements', {}).get('differential_pairs'):
