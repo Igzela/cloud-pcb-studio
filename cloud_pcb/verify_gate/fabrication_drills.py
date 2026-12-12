@@ -27,9 +27,10 @@ def audit_fabrication_drill_files(board_path, pth_path, npth_path, *, y_flip_mm)
         if not isinstance(root, list) or not root or root[0] != 'kicad_pcb':
             raise ValueError('Expected a KiCad PCB S-expression')
         board = Board.from_sexpr(root)
+        copper = [layer.name for layer in board.layers if layer.name.endswith('.Cu')]
         report = audit_fabrication_drills(
-            board, _parse_fabrication_drill_file(pth_bytes.decode('utf-8'), pth_path, 'PTH'),
-            _parse_fabrication_drill_file(npth_bytes.decode('utf-8'), npth_path, 'NPTH'),
+            board, _parse_fabrication_drill_file(pth_bytes.decode('utf-8'), pth_path, 'PTH', copper),
+            _parse_fabrication_drill_file(npth_bytes.decode('utf-8'), npth_path, 'NPTH', copper),
             y_flip_mm=float(y_flip_mm),
         )
     except Exception as exc:
@@ -45,7 +46,7 @@ def read_fabrication_drill_file(path):
     return _parse_fabrication_drill_file(path.read_text(encoding='utf-8'), path)
 
 
-def _kicad_metric_drills(data, commands, path, group):
+def _kicad_metric_drills(data, commands, path, group, copper):
     """Validate KiCad's absolute decimal hits and single straight slots before adapting G90."""
     def require(ok):
         if not ok:
@@ -54,9 +55,15 @@ def _kicad_metric_drills(data, commands, path, group):
     comments = [line.strip() for line in data.splitlines() if line.lstrip().startswith(';')]
     functions = [line for line in comments if 'TF.FileFunction' in line]
     require(len(functions) == 1)
-    match = re.fullmatch(r'; #@! TF.FileFunction,(Plated|NonPlated),1,[1-9][0-9]*,(PTH|NPTH)', functions[0])
+    match = re.fullmatch(r'; #@! TF.FileFunction,(Plated|NonPlated),1,([1-9][0-9]*),(PTH|NPTH)', functions[0])
     require(match is not None)
-    role, label = match.groups()
+    role, last_layer, label = match.groups()
+    if copper is not None:
+        # KiCad FileFunction counts copper layers from 1, not the numeric B.Cu ID.
+        require(len(copper) >= 2 and len(set(copper)) == len(copper))
+        require(copper[0] == 'F.Cu' and copper[-1] == 'B.Cu')
+        if last_layer != str(len(copper)):
+            raise ValueError(f'{path.name}: drill span 1-{last_layer} disagrees with {len(copper)} copper layers')
     require(role == ('Plated' if label == 'PTH' else 'NonPlated'))
     require(group is None or group == label)
     for line in comments:
@@ -111,12 +118,12 @@ def _kicad_metric_drills(data, commands, path, group):
     return '\n'.join([*header, 'G90', '%', 'G05', *normalized, 'M30', '']), expected
 
 
-def _parse_fabrication_drill_file(data, path, group=None):
+def _parse_fabrication_drill_file(data, path, group=None, copper=None):
     commands = [line.partition(';')[0].strip() for line in data.splitlines()]
     commands = [command for command in commands if command]
     expected = None
     if commands[:2] == ['M48', 'FMAT,2']:
-        data, expected = _kicad_metric_drills(data, commands, path, group)
+        data, expected = _kicad_metric_drills(data, commands, path, group, copper)
     elif (len(commands) < 4 or commands[0] != 'M48' or '%' not in commands
             or commands[-1] != 'M30' or not commands[1].startswith(('METRIC', 'INCH'))):
         raise ValueError(f'{path.name}: missing native XNC header or end-of-program command')
