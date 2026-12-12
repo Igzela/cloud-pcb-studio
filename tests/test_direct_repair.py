@@ -404,3 +404,37 @@ def test_collinear_blocked_power_pins_use_three_segment_orthogonal_c_bypass():
     assert c_repairs[2].end_xy == (4.0, 6.0)
     assert c_repairs[0].end_xy[0] < 4.0
 
+
+
+@pytest.mark.parametrize("zone_gap,actual_gap,expected", [
+    (.22, .205, False),  # KiCad reported a zone violation despite the smaller class rule.
+    (.22, .2205, False),  # Reserve the serialization margin.
+    (.22, .222, True),
+    (0., .14, False),  # The board floor still applies.
+    (0., .205, True),
+    (-.1, .3, False),
+    (float("nan"), .3, False),
+])
+def test_filled_zone_clearance_is_a_local_minimum(clear_pair, zone_gap, actual_gap, expected):
+    board, _, _ = clear_pair
+    edge = 5. + RULE.trace_width_mm / 2 + actual_gap
+    points = [Position(X=x, Y=y) for x, y in box(5.4, edge, 5.6, 6.).exterior.coords]
+    board.zones.append(Zone(net=2, clearance=zone_gap,
+                            filledPolygons=[FilledPolygon(layer="F.Cu", coordinates=points)]))
+    assert bool(propose(clear_pair, layers={"DEFAULT": ("F.Cu",)})) is expected
+
+
+@pytest.mark.parametrize("net,layer,filled", [
+    (1, "F.Cu", True),
+    (2, "B.Cu", True),
+    (2, "F.Cu", False),
+])
+def test_zone_rule_only_blocks_other_net_fill_on_route_layer(clear_pair, net, layer, filled):
+    board, _, _ = clear_pair
+    points = [Position(X=x, Y=y) for x, y in box(5.4, 5.285, 5.6, 6.).exterior.coords]
+    zone = Zone(net=net, layers=[layer], clearance=.22 if filled else float("nan"),
+                polygons=[ZonePolygon(coordinates=points)])
+    if filled:
+        zone.filledPolygons.append(FilledPolygon(layer=layer, coordinates=points))
+    board.zones.append(zone)
+    assert propose(clear_pair, layers={"DEFAULT": ("F.Cu",)})
