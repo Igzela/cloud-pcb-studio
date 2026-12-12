@@ -71,3 +71,37 @@ python "$w/local_screen.py" "$run" "$saved" 2>"$saved/local-saved.json"
 source scripts/env.sh
 python "$w/reachability.py" "$run" "$saved"
 ```
+
+## 局部退让与 KiCad 反证
+
+使用主线 1eb1927 和 [PR #55](https://github.com/Igzela/cloud-pcb-studio/pull/55) 的间距修复（46e069c）。每份保存板只选一个端点对，按忽略地铜后同区的最近焊盘弦长、网名排序。保持原有线和孔，先试直线与简单折线，未命中时在端点包围框外扩 5 mm 内试 0.1 mm 八向 A*。搜索失败仅表示当前采样未找到路径。最终对完整障碍集再检查。仅临时修改目标层保存的地铜填充多边形，未改变区轮廓，重新填充可能改变结果。未做完整制板验收。
+
+[反例](control.json)按网类与 0.20 mm 下限再加 0.005 mm 裁剪地铜。旧检查接受了全部三条线。KiCad 9.0.2 独立发现地铜区要求 0.220 mm，实际约 0.205 mm。[逐项 DRC 差异](drc.json)按错误描述、对象描述及位置保留重数，忽略不稳定的 UUID。独立文件无项目规则文件，仅比较同设置前后差异。未连项的提示端点可能随重新加载变化，须结合焊盘分组复核。
+
+[按区域间距裁剪](probes.json)后，三条线均通过修复后的间距筛查，控制组全部被拒绝。三板端子检查通过、保护线保留、差分证据不变、无新增 LVS 短路或已连焊盘拆分。各板已有的 KiCad 错误全部保留。
+
+| 板与输入 | KiCad 原错误数 | 对照新增 | 修正新增 | 未连项变化 | 局部地铜减少 mm² |
+|---|---:|---:|---:|---:|---:|
+| 4 原始 | 476 | 1 | 0 | 11 → 10 | 0.228792 |
+| 4 固定 | 452 | 1 | 0 | 18 → 17 | 0.228792 |
+| 5 原始 | 720 | 18 | 0 | 20 → 19 | 6.848979 |
+
+Case 4 两臂的 2.54 mm 直线都只将目标网从三组降至两组，仍缺 D3，地铜区域数未变。Case 5 原始臂的 16.261 mm 路径使独立开路网从 14 降到 13，但地铜从 6 块分裂成 10 块，拒绝。Case 1 两臂和 Case 5 固定臂未找到路径。上述六份来自短预算诊断，对活动基线布通率没有结论。
+
+[地铜加权对照](weighted.json)在网格点按是否进入地铜外扩半线宽加 0、0.15、0.30 mm 的三个区域逐项增加步长代价。保持同样的端点、搜索窗口、网格和裁剪规则。Case 5 原始臂地铜损失降到 6.798089 mm²，仍分成 10 块。[KiCad 复核](drc-weighted.json)未新增违规，仍拒绝。另五个输入结果不变。下一步直接约束局部地铜连通性，避免将损失面积当作分裂的替代指标。
+
+在带有 PR #55 修复的主线工作树中使用上文的临时目录与已生成的 reach.json。诊断脚本保留在研究分支，w 指向该分支归档的绝对路径。下列操作只写临时目录，不执行原生重布线。
+
+```bash
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+source scripts/env.sh
+python "$w/local_probe.py" "$run" "$saved" --control > "$saved/control.json"
+source scripts/env.sh
+python "$w/local_probe.py" "$run" "$saved" > "$saved/probes.json"
+source scripts/env.sh
+python "$w/local_probe.py" "$run" "$saved" --weighted > "$saved/weighted.json"
+source scripts/env.sh
+python "$w/drc_delta.py" "$saved" "$saved/probes.json" > "$saved/drc.json"
+source scripts/env.sh
+python "$w/drc_delta.py" "$saved" "$saved/weighted.json" weighted > "$saved/drc-weighted.json"
+```

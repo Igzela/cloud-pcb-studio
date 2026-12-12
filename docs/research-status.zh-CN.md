@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 开路分组、覆铜间距与局部修复
+
+主线 [#54](https://github.com/Igzela/cloud-pcb-studio/pull/54) 已合入 1eb1927，461 项本地测试通过，PR 和合并后 CI 通过。Case 4 的 /ESP_EN 总分量数不变但 U1-3 被拆出，三板退步数修正为 2、10、6。
+
+[六份保存板诊断](../artifacts/optimization/diagnostics/20261212-corridor-routing/README.md)发现内部间距检查遗漏了覆铜区自身的规则。KiCad 9.0.2 检出三份副本分别新增 1、1、18 条违规。[#55](https://github.com/Igzela/cloud-pcb-studio/pull/55) 按区提高间距下限，旧检查有四个反例，修复后 42 项直连测试通过。修正裁剪后的三份副本均无新增 KiCad 违规，已有违规仍在。当前生产路径在生成覆铜前调用此检查，不计为布通率改善。
+
+仅在诊断副本试验。Case 4 两臂各减少一个未连接项，仍有端子未接通。Case 5 原始臂开路网从 14 减至 13，但外层地铜从 6 块分裂到 10 块。按地铜面积加权仍分裂，均拒绝。下一轮优先将地铜分裂设为局部路径的约束，复核另一层及过孔的真实连通性，避免用面积代替拓扑。未晋升，未开启密封集。
+
 ## 2026 年 12 月 12 日 · 预留走线回写和逐网退步
 
 主线 `d05b74e` 已合入 [PR #52](https://github.com/Igzela/cloud-pcb-studio/pull/52) 和 [PR #53](https://github.com/Igzela/cloud-pcb-studio/pull/53)。保护走线检查现在定位局部覆盖次数变化；优化晋升拒绝新开路和已有开路网分裂加重。两项分别新增四个能复现旧问题的失败对照。七板保护网自比较全部保留，七个额外反向线段均检出。合并树与 456 项本地全套通过的树一致，耗时 107.86 秒。两个 PR 的 CI 均通过。

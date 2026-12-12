@@ -1,0 +1,703 @@
+{
+  "case1/locked": {
+    "attempts": 462,
+    "grid": true,
+    "layer": "F.Cu",
+    "net": "Net-(J11-Pin_2)",
+    "status": "NO_PATH_FOUND",
+    "width_mm": 0.16
+  },
+  "case1/source": {
+    "attempts": 462,
+    "grid": true,
+    "layer": "F.Cu",
+    "net": "Net-(J11-Pin_2)",
+    "status": "NO_PATH_FOUND",
+    "width_mm": 0.16
+  },
+  "case4/locked": {
+    "attempts": 1,
+    "clearance": false,
+    "differential_unchanged": true,
+    "invalid": [],
+    "inventory": "PASS",
+    "layer": "B.Cu",
+    "length_mm": 2.539999999999999,
+    "lvs_shorts": [
+      [],
+      []
+    ],
+    "net": "Net-(D3-K)",
+    "opens": [
+      14,
+      14
+    ],
+    "points": [
+      [
+        17.5,
+        87.02
+      ],
+      [
+        14.96,
+        87.02
+      ]
+    ],
+    "protected": true,
+    "reference": {
+      "issues": [],
+      "layers": {
+        "B.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 9191.852966,
+          "candidate_area_mm2": 9191.640224,
+          "change_mm2": -0.212742,
+          "fill_topology": {
+            "baseline_regions": 1,
+            "candidate_regions": 1,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [
+            {
+              "area_mm2": 0.212742,
+              "bounds_xyxy_mm": [
+                16.0062,
+                86.7149,
+                16.41,
+                87.3251
+              ]
+            }
+          ],
+          "removed_area_mm2": 0.212742,
+          "status": "MEASURED"
+        },
+        "F.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 7896.796548,
+          "candidate_area_mm2": 7896.796548,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 4,
+            "candidate_regions": 4,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        },
+        "In1.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 9438.800232,
+          "candidate_area_mm2": 9438.800232,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 25,
+            "candidate_regions": 25,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        },
+        "In2.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 8958.875306,
+          "candidate_area_mm2": 8958.875306,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 50,
+            "candidate_regions": 50,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        }
+      },
+      "net": "GND",
+      "status": "MEASURED"
+    },
+    "regressions": [],
+    "rf_keepout": [
+      [
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "F.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "In1.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "In2.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "B.Cu",
+          "passed": true,
+          "refdes": "U1"
+        }
+      ],
+      [
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "F.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "In1.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "In2.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "B.Cu",
+          "passed": true,
+          "refdes": "U1"
+        }
+      ]
+    ],
+    "status": "MEASURED",
+    "target": [
+      {
+        "components": 3,
+        "net": "Net-(D3-K)",
+        "pad_count": 3,
+        "pad_groups": {
+          "0": [
+            "D3-1"
+          ],
+          "1": [
+            "J15-2",
+            "J15-2",
+            "J15-2",
+            "J15-2"
+          ],
+          "2": [
+            "J15-1",
+            "J15-1",
+            "J15-1",
+            "J15-1"
+          ]
+        }
+      },
+      {
+        "components": 2,
+        "net": "Net-(D3-K)",
+        "pad_count": 3,
+        "pad_groups": {
+          "0": [
+            "D3-1"
+          ],
+          "1": [
+            "J15-1",
+            "J15-1",
+            "J15-1",
+            "J15-1",
+            "J15-2",
+            "J15-2",
+            "J15-2",
+            "J15-2"
+          ]
+        }
+      }
+    ],
+    "via_in_pad_violations": [
+      [],
+      []
+    ],
+    "width_mm": 0.16
+  },
+  "case4/source": {
+    "attempts": 1,
+    "clearance": false,
+    "differential_unchanged": true,
+    "invalid": [],
+    "inventory": "PASS",
+    "layer": "B.Cu",
+    "length_mm": 2.539999999999999,
+    "lvs_shorts": [
+      [],
+      []
+    ],
+    "net": "Net-(D3-K)",
+    "opens": [
+      9,
+      9
+    ],
+    "points": [
+      [
+        17.5,
+        87.02
+      ],
+      [
+        14.96,
+        87.02
+      ]
+    ],
+    "protected": true,
+    "reference": {
+      "issues": [],
+      "layers": {
+        "B.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 9203.312794,
+          "candidate_area_mm2": 9203.100053,
+          "change_mm2": -0.212742,
+          "fill_topology": {
+            "baseline_regions": 1,
+            "candidate_regions": 1,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [
+            {
+              "area_mm2": 0.212742,
+              "bounds_xyxy_mm": [
+                16.0062,
+                86.7149,
+                16.41,
+                87.3251
+              ]
+            }
+          ],
+          "removed_area_mm2": 0.212742,
+          "status": "MEASURED"
+        },
+        "F.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 7794.27899,
+          "candidate_area_mm2": 7794.27899,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 4,
+            "candidate_regions": 4,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        },
+        "In1.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 9439.831186,
+          "candidate_area_mm2": 9439.831186,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 25,
+            "candidate_regions": 25,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        },
+        "In2.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 8951.659177,
+          "candidate_area_mm2": 8951.659177,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 45,
+            "candidate_regions": 45,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        }
+      },
+      "net": "GND",
+      "status": "MEASURED"
+    },
+    "regressions": [],
+    "rf_keepout": [
+      [
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "F.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "In1.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "In2.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "B.Cu",
+          "passed": true,
+          "refdes": "U1"
+        }
+      ],
+      [
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "F.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "In1.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "In2.Cu",
+          "passed": true,
+          "refdes": "U1"
+        },
+        {
+          "copper_mm2": 0.0,
+          "coverage_fraction": 0.0,
+          "layer": "B.Cu",
+          "passed": true,
+          "refdes": "U1"
+        }
+      ]
+    ],
+    "status": "MEASURED",
+    "target": [
+      {
+        "components": 3,
+        "net": "Net-(D3-K)",
+        "pad_count": 3,
+        "pad_groups": {
+          "0": [
+            "D3-1"
+          ],
+          "1": [
+            "J15-2",
+            "J15-2",
+            "J15-2",
+            "J15-2"
+          ],
+          "2": [
+            "J15-1",
+            "J15-1",
+            "J15-1",
+            "J15-1"
+          ]
+        }
+      },
+      {
+        "components": 2,
+        "net": "Net-(D3-K)",
+        "pad_count": 3,
+        "pad_groups": {
+          "0": [
+            "D3-1"
+          ],
+          "1": [
+            "J15-1",
+            "J15-1",
+            "J15-1",
+            "J15-1",
+            "J15-2",
+            "J15-2",
+            "J15-2",
+            "J15-2"
+          ]
+        }
+      }
+    ],
+    "via_in_pad_violations": [
+      [],
+      []
+    ],
+    "width_mm": 0.16
+  },
+  "case5/locked": {
+    "attempts": 240,
+    "grid": true,
+    "layer": "F.Cu",
+    "net": "/LED1",
+    "status": "NO_PATH_FOUND",
+    "width_mm": 0.16
+  },
+  "case5/source": {
+    "attempts": 144,
+    "clearance": false,
+    "differential_unchanged": true,
+    "grid": true,
+    "invalid": [],
+    "inventory": "PASS",
+    "layer": "F.Cu",
+    "length_mm": 16.26079660047861,
+    "lvs_shorts": [
+      [],
+      []
+    ],
+    "net": "Net-(U4-LX)",
+    "opens": [
+      14,
+      13
+    ],
+    "points": [
+      [
+        18.88,
+        16.464
+      ],
+      [
+        21.18,
+        16.464
+      ],
+      [
+        22.18,
+        17.464
+      ],
+      [
+        22.58,
+        17.464
+      ],
+      [
+        22.88,
+        17.764
+      ],
+      [
+        23.18,
+        17.764
+      ],
+      [
+        23.38,
+        17.964
+      ],
+      [
+        23.48,
+        17.964
+      ],
+      [
+        23.58,
+        18.064
+      ],
+      [
+        25.08,
+        18.064
+      ],
+      [
+        25.28,
+        18.264
+      ],
+      [
+        25.68,
+        18.264
+      ],
+      [
+        27.68,
+        16.264
+      ],
+      [
+        27.68,
+        14.264
+      ],
+      [
+        27.88,
+        14.064
+      ],
+      [
+        29.88,
+        14.064
+      ],
+      [
+        30.18,
+        14.364
+      ],
+      [
+        30.78,
+        14.364
+      ],
+      [
+        30.98,
+        14.564
+      ],
+      [
+        31.134,
+        14.564
+      ],
+      [
+        31.235,
+        14.665
+      ]
+    ],
+    "protected": true,
+    "reference": {
+      "issues": [],
+      "layers": {
+        "B.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 594.240578,
+          "candidate_area_mm2": 594.240578,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 3,
+            "candidate_regions": 3,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        },
+        "F.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 512.428105,
+          "candidate_area_mm2": 505.962227,
+          "change_mm2": -6.465878,
+          "fill_topology": {
+            "baseline_regions": 6,
+            "candidate_regions": 10,
+            "merged_regions": 0,
+            "splits": [
+              {
+                "baseline_bounds_xyxy_mm": [
+                  0.5,
+                  0.5,
+                  51.0,
+                  18.5
+                ],
+                "candidate_regions": 5,
+                "smallest_region_area_mm2": 1.679471482,
+                "smallest_region_bounds_xyxy_mm": [
+                  29.47124635193133,
+                  14.349,
+                  32.5517,
+                  16.1313
+                ]
+              }
+            ]
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [
+            {
+              "area_mm2": 6.465878,
+              "bounds_xyxy_mm": [
+                20.62,
+                13.7742,
+                30.968114786922833,
+                18.5
+              ]
+            }
+          ],
+          "removed_area_mm2": 6.465878,
+          "status": "MEASURED"
+        },
+        "In1.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 751.496737,
+          "candidate_area_mm2": 751.496737,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 1,
+            "candidate_regions": 1,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        },
+        "In2.Cu": {
+          "added_area_mm2": 0.0,
+          "baseline_area_mm2": 654.309126,
+          "candidate_area_mm2": 654.309126,
+          "change_mm2": 0.0,
+          "fill_topology": {
+            "baseline_regions": 9,
+            "candidate_regions": 9,
+            "merged_regions": 0,
+            "splits": []
+          },
+          "largest_added_regions": [],
+          "largest_removed_regions": [],
+          "removed_area_mm2": 0.0,
+          "status": "MEASURED"
+        }
+      },
+      "net": "GND",
+      "status": "MEASURED"
+    },
+    "regressions": [],
+    "rf_keepout": [
+      [],
+      []
+    ],
+    "status": "MEASURED",
+    "target": [
+      {
+        "components": 2,
+        "net": "Net-(U4-LX)",
+        "pad_count": 2,
+        "pad_groups": {
+          "0": [
+            "U4-3"
+          ],
+          "1": [
+            "L1-1"
+          ]
+        }
+      },
+      null
+    ],
+    "via_in_pad_violations": [
+      [],
+      []
+    ],
+    "width_mm": 0.16
+  }
+}
