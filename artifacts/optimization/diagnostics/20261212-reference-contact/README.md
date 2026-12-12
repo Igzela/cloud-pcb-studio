@@ -106,3 +106,25 @@ python "$w/ablation.py" "$out/case5"
 source scripts/env.sh
 python "$w/pair_control.py" "$out/case5"
 ```
+
+## 小板分区反证
+
+[构板与 DRC](seam.py)生成 20 × 10 mm 双面板，顶层参考铜为 18 × 8 mm，底层为三块互相分开的地铜。两端各有一个贯通孔，中间可选第三孔，均为 0.80 mm 孔盘和 0.40 mm 钻孔。只含铜区和过孔，没有器件端子。KiCad 9.0.2 每板执行两次，未连接项和分类计数均重复一致。各组均有孤铜警告，间距等 violations 中没有 error 项，未连接项独立记录。
+
+| F.Cu 保存方式 | 中孔关闭 / 开启时未连接项 | 顶层 Gerber 并集与整块基准对称差 mm² |
+|---|---|---|
+| 整块 | 0 / 0 | 0 / 0 |
+| 两块共边，中孔在边上 | 1 / 0 | 0 / 0 |
+| 三块共边，中孔位于中块内部 | 1 / 2 | 0 / 0 |
+| 两块之间留 1 mm 空隙 | 1 / 2 | 8 / 7.498152 |
+
+[原生报告汇总](seam.json)与[导出铜面测量](seam_cam.json)说明，单独更改已保存填充的分区方式就可以改变原生连通报告。三块共边和真实留缝得到相同的未连接项计数，却有不同的导出铜面。Gerbonara 测量顶层暗铜并集，真实间隙的负对照保留。没有核对钻孔加工、底层铜图或实际成品，不能依据单层铜面相同豁免原生错误，也未证明 Case 5 所有差异均由分区造成。
+
+```bash
+source scripts/env.sh
+python "$w/seam.py" "$scratch"
+source scripts/env.sh
+python "$w/seam_cam.py" "$scratch"
+```
+
+scratch 取不存在的新目录。第二步导出并检查八份 Gerber，断言整块基准面积、孔盘闪绘数、共边等价和留缝差异。
