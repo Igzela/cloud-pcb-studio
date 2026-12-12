@@ -2,6 +2,7 @@
 
 import hashlib
 import math
+import re
 import warnings
 from collections import Counter, defaultdict
 
@@ -27,8 +28,8 @@ def audit_fabrication_drill_files(board_path, pth_path, npth_path, *, y_flip_mm)
             raise ValueError('Expected a KiCad PCB S-expression')
         board = Board.from_sexpr(root)
         report = audit_fabrication_drills(
-            board, _parse_fabrication_drill_file(pth_bytes.decode('utf-8'), pth_path),
-            _parse_fabrication_drill_file(npth_bytes.decode('utf-8'), npth_path),
+            board, _parse_fabrication_drill_file(pth_bytes.decode('utf-8'), pth_path, 'PTH'),
+            _parse_fabrication_drill_file(npth_bytes.decode('utf-8'), npth_path, 'NPTH'),
             y_flip_mm=float(y_flip_mm),
         )
     except Exception as exc:
@@ -44,16 +45,67 @@ def read_fabrication_drill_file(path):
     return _parse_fabrication_drill_file(path.read_text(encoding='utf-8'), path)
 
 
-def _parse_fabrication_drill_file(data, path):
+def _kicad_metric_hits(data, commands, path, group):
+    """Validate KiCad's absolute decimal hit-only subset before adapting G90."""
+    def require(ok):
+        if not ok:
+            raise ValueError(f'{path.name}: unsupported or ambiguous KiCad drill syntax')
+
+    comments = [line.strip() for line in data.splitlines() if line.lstrip().startswith(';')]
+    functions = [line for line in comments if 'TF.FileFunction' in line]
+    require(len(functions) == 1)
+    match = re.fullmatch(r'; #@! TF.FileFunction,(Plated|NonPlated),1,[1-9][0-9]*,(PTH|NPTH)', functions[0])
+    require(match is not None)
+    role, label = match.groups()
+    require(role == ('Plated' if label == 'PTH' else 'NonPlated'))
+    require(group is None or group == label)
+    for line in comments:
+        if 'TA.AperFunction' in line:
+            require(line.startswith(f'; #@! TA.AperFunction,{role},{label},'))
+    require([line for line in comments if line.startswith('; FORMAT=')] ==
+            ['; FORMAT={-:-/ absolute / metric / decimal}'])
+    require(commands[:3] == ['M48', 'FMAT,2', 'METRIC'] and commands.count('%') == 1)
+    split = commands.index('%')
+    require(commands[split:split + 3] == ['%', 'G90', 'G05'] and commands[-1] == 'M30')
+    tools = set()
+    for line in commands[3:split]:
+        tool = re.fullmatch(r'(T[1-9][0-9]*)C([0-9]+\.[0-9]+)', line)
+        require(tool and tool[1] not in tools and 0 < float(tool[2]) < math.inf)
+        tools.add(tool[1])
+    selected = False
+    hits = 0
+    for line in commands[split + 3:-1]:
+        if line in tools:
+            selected = True
+        else:
+            require(selected and re.fullmatch(r'X-?[0-9]+\.[0-9]+Y-?[0-9]+\.[0-9]+', line))
+            hits += 1
+    # Gerbonara expects the absolute-mode declaration before the header end.
+    # No coordinates or tool selections can precede it in this dialect.
+    lines = data.splitlines()
+    markers = [i for i, line in enumerate(lines) if line.strip() == '%']
+    require(len(markers) == 1 and lines[markers[0]+1:markers[0]+2] == ['G90'])
+    i = markers[0]
+    lines[i:i+2] = ['G90', '%']
+    return '\n'.join(lines) + '\n', hits
+
+
+def _parse_fabrication_drill_file(data, path, group=None):
     commands = [line.partition(';')[0].strip() for line in data.splitlines()]
     commands = [command for command in commands if command]
-    if (len(commands) < 4 or commands[0] != 'M48' or '%' not in commands
+    hits = None
+    if commands[:2] == ['M48', 'FMAT,2']:
+        data, hits = _kicad_metric_hits(data, commands, path, group)
+    elif (len(commands) < 4 or commands[0] != 'M48' or '%' not in commands
             or commands[-1] != 'M30' or not commands[1].startswith(('METRIC', 'INCH'))):
         raise ValueError(f'{path.name}: missing native XNC header or end-of-program command')
     with warnings.catch_warnings():
         warnings.simplefilter('error', SyntaxWarning)
         try:
-            return ExcellonFile.from_string(data, filename=path)
+            parsed = ExcellonFile.from_string(data, filename=path)
+            if hits is not None and len(parsed.objects) != hits:
+                raise ValueError(f'{path.name}: incomplete KiCad drill parsing')
+            return parsed
         except (SyntaxError, SyntaxWarning) as exc:
             raise ValueError(f'{path.name}: {exc}') from exc
 
