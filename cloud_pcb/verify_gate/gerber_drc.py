@@ -787,6 +787,51 @@ def classify_router_violations(report: dict[str, Any], spec: dict[str, Any]) -> 
     return dict(raw_count=raw,excluded_same_net_pad_overlaps=len(excluded),real_count=max(raw-len(excluded),len(real)),excluded=excluded,real=real)
 
 
+def _open_location(net, nodes, roots, terminals, unions):
+    """Locate one closest terminal-island pair per shared layer, in board mm.
+
+    A zero-width probe reports intersected foreign copper only. It does not
+    establish clearance, a viable route, or a connection across layers.
+    """
+    from shapely.ops import nearest_points
+
+    groups = {}
+    missing = []
+    for label, ids in terminals:
+        if not ids:
+            missing.append(label)
+        for root in sorted(ids):
+            groups.setdefault(root, []).append(label)
+
+    layers = {root: {} for root in groups}
+    for (layer, polygon), root in zip(nodes, roots, strict=True):
+        if root in layers:
+            layers[root].setdefault(layer, []).append(polygon)
+
+    gaps = []
+    for layer in COPPER_LAYERS:
+        islands = [(root, unary_union(parts[layer])) for root, parts in layers.items() if layer in parts]
+        if len(islands) < 2:
+            continue
+        distance, i, j = min(
+            (a.distance(islands[j][1]), i, j)
+            for i, (_, a) in enumerate(islands) for j in range(i + 1, len(islands))
+        )
+        left, right = islands[i], islands[j]
+        start, end = nearest_points(left[1], right[1])
+        probe = LineString([start, end]) if distance else start
+        crossed = sorted(name for name, shape in unions[layer].items()
+                         if name != net and shape.intersects(probe))
+        gaps.append(dict(layer=layer, groups=[str(left[0]), str(right[0])],
+                         distance_mm=distance, start_mm=[start.x, start.y], end_mm=[end.x, end.y],
+                         intersected_nets=crossed))
+
+    return dict(net=net, unlocated_pads=missing, closest_per_layer=gaps,
+                status="UNKNOWN" if missing or not gaps else "NOMINAL",
+                groups={str(root): dict(pads=labels, layers=list(layers[root]))
+                        for root, labels in groups.items()})
+
+
 def audit_general_board(board: Board, spec: dict[str, Any], placed: dict[str, Any], keepouts: list[dict[str, Any]]) -> dict[str, Any]:
     """Layer-resolved copper LVS. Cross-layer joins require actual plated features.
 
@@ -840,6 +885,7 @@ def audit_general_board(board: Board, spec: dict[str, Any], placed: dict[str, An
                 area=g.intersection(og).area
                 if area>1e-6: shorts.append(dict(layer=l,net_a=n,net_b=other,overlap_mm2=round(area,6)))
     opens=[]
+    open_locations = []
     for n,pads in terminals.items():
         if len(pads)<2: continue
         nodes=[]
@@ -858,13 +904,17 @@ def audit_general_board(board: Board, spec: dict[str, Any], placed: dict[str, An
                 for i in ids[1:]: parent[find(i)]=root
         for layers,g in plated[n]:
             join([i for i,(l,p) in enumerate(nodes) if l in layers and p.intersection(g).area>1e-7])
-        roots=set(); pad_groups=defaultdict(list)
+        roots=set(); pad_groups=defaultdict(list); located=[]
         for layers,pt,label in pads:
             ids=[i for i,(l,p) in enumerate(nodes) if l in layers and p.distance(pt)<=0.0002]
-            roots.update(find(i) for i in ids)
+            terminal_roots = {find(i) for i in ids}
+            located.append((label, terminal_roots))
+            roots.update(terminal_roots)
             for i in ids: pad_groups[str(find(i))].append(label)
             if not ids: roots.add(('missing',len(roots)))
-        if len(roots)>1: opens.append(dict(net=n,components=len(roots),pad_count=len(pads),pad_groups=dict(pad_groups)))
+        if len(roots)>1:
+            open_locations.append(_open_location(n, nodes, map(find, range(len(nodes))), located, unions))
+            opens.append(dict(net=n,components=len(roots),pad_count=len(pads),pad_groups=dict(pad_groups)))
     rf=[]
     for ko in keepouts:
         if ko.get('kind')!='rf': continue
@@ -897,7 +947,7 @@ def audit_general_board(board: Board, spec: dict[str, Any], placed: dict[str, An
                         continue
                 vip.append(dict(refdes=fp.properties.get('Reference', ''), pad=pad.number,
                                 x=via.position.X, y=via.position.Y))
-    return dict(lvs_opens=opens,lvs_shorts=shorts,rf_keepout=rf,via_in_pad_violations=vip,
+    return dict(lvs_opens=opens,lvs_open_locations=open_locations,lvs_shorts=shorts,rf_keepout=rf,via_in_pad_violations=vip,
                 mechanical=mechanical_check(spec, placed, board_thickness_mm=float(board.general.thickness)),
                 passed=not opens and not shorts and not vip and all(x['passed'] for x in rf))
 
