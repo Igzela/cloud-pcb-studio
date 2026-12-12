@@ -1,0 +1,153 @@
+{
+  "case1": {
+    "target": "TIM2_CH2",
+    "target_open": [
+      false,
+      false
+    ],
+    "fixed_preserved": true,
+    "target_repeated_in_session": false,
+    "unrouted": [
+      5,
+      5
+    ],
+    "native_violations": [
+      0,
+      0
+    ],
+    "opens": [
+      5,
+      5
+    ],
+    "new_opens": [
+      "/NRST",
+      "UART2_RTS"
+    ],
+    "resolved": [
+      "IMU_CS",
+      "IMU_IDO"
+    ],
+    "pair_changes": [],
+    "reference_status": "MEASURED",
+    "reference_delta_mm2": {
+      "B.Cu": 7.890909,
+      "F.Cu": 6.609562,
+      "In1.Cu": -0.800564,
+      "In2.Cu": -66.724465
+    }
+  },
+  "case4": {
+    "target": "/SEL_0_CTRL",
+    "target_open": [
+      false,
+      false
+    ],
+    "fixed_preserved": true,
+    "target_repeated_in_session": false,
+    "unrouted": [
+      10,
+      15
+    ],
+    "native_violations": [
+      2,
+      2
+    ],
+    "opens": [
+      9,
+      14
+    ],
+    "new_opens": [
+      "/5V_USB",
+      "/I2C_SCL",
+      "/I2C_SDA",
+      "/LED_ESP32",
+      "/M1_CS_ADC",
+      "/M1_PWM_ESP",
+      "/M2_CS_ADC",
+      "/M2_OUTA",
+      "Net-(U4-A0)"
+    ],
+    "resolved": [
+      "/3V3_M1",
+      "/VMOT",
+      "Net-(U3-BST)",
+      "Net-(U4-A1)"
+    ],
+    "pair_changes": [],
+    "reference_status": "MEASURED",
+    "reference_delta_mm2": {
+      "B.Cu": -11.459829,
+      "F.Cu": 102.517557,
+      "In1.Cu": -1.030953,
+      "In2.Cu": 7.216129
+    }
+  },
+  "case5": {
+    "target": "Net-(U3-DVDD10_UPS)",
+    "target_open": [
+      false,
+      false
+    ],
+    "fixed_preserved": true,
+    "target_repeated_in_session": false,
+    "unrouted": [
+      18,
+      17
+    ],
+    "native_violations": [
+      0,
+      0
+    ],
+    "opens": [
+      14,
+      12
+    ],
+    "new_opens": [
+      "/LED0",
+      "/LED1",
+      "/U3SRX_N",
+      "/U3SRX_P"
+    ],
+    "resolved": [
+      "/U3TX_P",
+      "Net-(LAN1-P5)",
+      "Net-(U3-VDD5)",
+      "Net-(U3-XTALDET)",
+      "Net-(U4-FB)",
+      "Net-(U4-LX)"
+    ],
+    "pair_changes": [
+      {
+        "nets": [
+          "/U2_P",
+          "/U2_N"
+        ],
+        "before": "FAIL",
+        "after": "PASS"
+      },
+      {
+        "nets": [
+          "/U3SRX_P",
+          "/U3SRX_N"
+        ],
+        "before": "PASS",
+        "after": "UNKNOWN"
+      },
+      {
+        "nets": [
+          "/U3TX_P",
+          "/U3TX_N"
+        ],
+        "before": "UNKNOWN",
+        "after": "PASS"
+      }
+    ],
+    "reference_status": "MEASURED",
+    "reference_delta_mm2": {
+      "B.Cu": 44.276833,
+      "F.Cu": 4.664474,
+      "In1.Cu": -0.109902,
+      "In2.Cu": -51.241779
+    }
+  }
+}

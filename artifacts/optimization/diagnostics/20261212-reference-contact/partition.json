@@ -1,0 +1,250 @@
+{
+  "partition": {
+    "layer": {
+      "added_area_mm2": 0.0,
+      "baseline_area_mm2": 512.428105,
+      "candidate_area_mm2": 512.428105,
+      "change_mm2": 0.0,
+      "contact_screen": {
+        "baseline": {
+          "isolated_regions": [],
+          "margin_mm": 0.001,
+          "status": "MEASURED"
+        },
+        "candidate": {
+          "isolated_regions": [],
+          "margin_mm": 0.001,
+          "status": "MEASURED"
+        }
+      },
+      "fill_topology": {
+        "baseline_regions": 6,
+        "candidate_regions": 6,
+        "disappeared_regions": [],
+        "merged_regions": 0,
+        "new_regions": [],
+        "splits": []
+      },
+      "largest_added_regions": [],
+      "largest_removed_regions": [
+        {
+          "area_mm2": 0.0,
+          "bounds_xyxy_mm": [
+            31.718,
+            7.7849,
+            33.248,
+            9.3149
+          ]
+        },
+        {
+          "area_mm2": 0.0,
+          "bounds_xyxy_mm": [
+            38.0349,
+            9.373,
+            38.6357,
+            9.9738
+          ]
+        },
+        {
+          "area_mm2": 0.0,
+          "bounds_xyxy_mm": [
+            16.592,
+            3.8127,
+            17.268,
+            4.4886
+          ]
+        }
+      ],
+      "removed_area_mm2": 0.0,
+      "status": "MEASURED"
+    },
+    "polygons": 122,
+    "warnings": {
+      "Zone [GND] on B.Cu": 35,
+      "Zone [GND] on F.Cu": 75,
+      "Zone [GND] on In1.Cu": 15,
+      "Zone [GND] on In2.Cu": 24
+    }
+  },
+  "probe": {
+    "layer": {
+      "added_area_mm2": 0.0,
+      "baseline_area_mm2": 512.428105,
+      "candidate_area_mm2": 505.579126,
+      "change_mm2": -6.848979,
+      "contact_screen": {
+        "baseline": {
+          "isolated_regions": [],
+          "margin_mm": 0.001,
+          "status": "MEASURED"
+        },
+        "candidate": {
+          "isolated_regions": [],
+          "margin_mm": 0.001,
+          "status": "MEASURED"
+        }
+      },
+      "fill_topology": {
+        "baseline_regions": 6,
+        "candidate_regions": 10,
+        "disappeared_regions": [],
+        "merged_regions": 0,
+        "new_regions": [],
+        "splits": [
+          {
+            "baseline_bounds_xyxy_mm": [
+              0.5,
+              0.5,
+              51.0,
+              18.5
+            ],
+            "candidate_regions": 5,
+            "smallest_region_area_mm2": 1.658810687,
+            "smallest_region_bounds_xyxy_mm": [
+              29.48806153846154,
+              14.369,
+              32.5517,
+              16.1313
+            ]
+          }
+        ]
+      },
+      "largest_added_regions": [],
+      "largest_removed_regions": [
+        {
+          "area_mm2": 6.848979,
+          "bounds_xyxy_mm": [
+            20.62,
+            13.7544,
+            30.997335136523795,
+            18.5
+          ]
+        }
+      ],
+      "removed_area_mm2": 6.848979,
+      "status": "MEASURED"
+    },
+    "polygons": 50,
+    "warnings": {
+      "Zone [GND] on B.Cu": 35,
+      "Zone [GND] on F.Cu": 22,
+      "Zone [GND] on In1.Cu": 15,
+      "Zone [GND] on In2.Cu": 24
+    }
+  },
+  "result": {
+    "layer": {
+      "added_area_mm2": 0.0,
+      "baseline_area_mm2": 512.428105,
+      "candidate_area_mm2": 512.428105,
+      "change_mm2": 0.0,
+      "contact_screen": {
+        "baseline": {
+          "isolated_regions": [],
+          "margin_mm": 0.001,
+          "status": "MEASURED"
+        },
+        "candidate": {
+          "isolated_regions": [],
+          "margin_mm": 0.001,
+          "status": "MEASURED"
+        }
+      },
+      "fill_topology": {
+        "baseline_regions": 6,
+        "candidate_regions": 6,
+        "disappeared_regions": [],
+        "merged_regions": 0,
+        "new_regions": [],
+        "splits": []
+      },
+      "largest_added_regions": [],
+      "largest_removed_regions": [],
+      "removed_area_mm2": 0.0,
+      "status": "MEASURED"
+    },
+    "polygons": 44,
+    "warnings": {
+      "Zone [GND] on B.Cu": 35,
+      "Zone [GND] on F.Cu": 18,
+      "Zone [GND] on In1.Cu": 15,
+      "Zone [GND] on In2.Cu": 24
+    }
+  },
+  "weighted": {
+    "layer": {
+      "added_area_mm2": 0.0,
+      "baseline_area_mm2": 512.428105,
+      "candidate_area_mm2": 505.630016,
+      "change_mm2": -6.798089,
+      "contact_screen": {
+        "baseline": {
+          "isolated_regions": [],
+          "margin_mm": 0.001,
+          "status": "MEASURED"
+        },
+        "candidate": {
+          "isolated_regions": [
+            {
+              "area_mm2": 0.878615181,
+              "bounds_xyxy_mm": [
+                26.1844,
+                13.7768,
+                27.525164863476206,
+                15.322664863476207
+              ]
+            }
+          ],
+          "margin_mm": 0.001,
+          "status": "MEASURED"
+        }
+      },
+      "fill_topology": {
+        "baseline_regions": 6,
+        "candidate_regions": 10,
+        "disappeared_regions": [],
+        "merged_regions": 0,
+        "new_regions": [],
+        "splits": [
+          {
+            "baseline_bounds_xyxy_mm": [
+              0.5,
+              0.5,
+              51.0,
+              18.5
+            ],
+            "candidate_regions": 5,
+            "smallest_region_area_mm2": 0.878615181,
+            "smallest_region_bounds_xyxy_mm": [
+              26.1844,
+              13.7768,
+              27.525164863476206,
+              15.322664863476207
+            ]
+          }
+        ]
+      },
+      "largest_added_regions": [],
+      "largest_removed_regions": [
+        {
+          "area_mm2": 6.798089,
+          "bounds_xyxy_mm": [
+            20.18866486347621,
+            13.759,
+            30.797335136523795,
+            18.5
+          ]
+        }
+      ],
+      "removed_area_mm2": 6.798089,
+      "status": "MEASURED"
+    },
+    "polygons": 50,
+    "warnings": {
+      "Zone [GND] on B.Cu": 35,
+      "Zone [GND] on F.Cu": 22,
+      "Zone [GND] on In1.Cu": 15,
+      "Zone [GND] on In2.Cu": 24
+    }
+  }
+}

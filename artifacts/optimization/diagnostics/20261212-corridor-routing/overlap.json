@@ -1,0 +1,103 @@
+{
+  "case1": {
+    "self_check": true,
+    "protected": [
+      "/RCC_OSC_IN",
+      "CAN_H",
+      "CAN_L",
+      "IMU_CLK",
+      "IMU_CS",
+      "IMU_IDO",
+      "IMU_SDI"
+    ],
+    "duplicate_detected": true
+  },
+  "case2": {
+    "self_check": true,
+    "protected": [
+      "/usb+",
+      "/usb-",
+      "/usb_mcu+",
+      "/usb_mcu-",
+      "ESC1",
+      "ESC2",
+      "ESC3",
+      "ESC4",
+      "GPS RX",
+      "GPS TX",
+      "RX",
+      "SCL",
+      "SDA",
+      "TX"
+    ],
+    "duplicate_detected": true
+  },
+  "case3": {
+    "self_check": true,
+    "protected": [
+      "/Left Driver/HALL_U",
+      "/Left Driver/HALL_V",
+      "/Left Driver/HALL_W",
+      "/M1_PWM",
+      "/M1_TACHO",
+      "/M2_PWM",
+      "/M2_TACHO",
+      "/Right Driver/HALL_U",
+      "/Right Driver/HALL_V",
+      "/Right Driver/HALL_W",
+      "/WAVEARM_PWM_1",
+      "/WAVEARM_PWM_2"
+    ],
+    "duplicate_detected": true
+  },
+  "case4": {
+    "self_check": true,
+    "protected": [
+      "/USB_D+",
+      "/USB_D-"
+    ],
+    "duplicate_detected": true
+  },
+  "case5": {
+    "self_check": true,
+    "protected": [
+      "/M0_N",
+      "/M0_P",
+      "/M1_N",
+      "/M1_P",
+      "/M2_N",
+      "/M2_P",
+      "/M3_N",
+      "/M3_P",
+      "/U2D_N",
+      "/U2D_P",
+      "/U2_N",
+      "/U2_P",
+      "/U3SRX_N",
+      "/U3SRX_P",
+      "/U3STX_N",
+      "/U3STX_P",
+      "/U3TX_N",
+      "/U3TX_P"
+    ],
+    "duplicate_detected": true
+  },
+  "case10": {
+    "self_check": true,
+    "protected": [
+      "/D+",
+      "/D-"
+    ],
+    "duplicate_detected": true
+  },
+  "case11": {
+    "self_check": true,
+    "protected": [
+      "/Ethernet/PHY_RD+",
+      "/Ethernet/PHY_RD-",
+      "/Ethernet/PHY_TD+",
+      "/Ethernet/PHY_TD-"
+    ],
+    "duplicate_detected": true
+  }
+}

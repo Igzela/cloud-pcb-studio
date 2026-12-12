@@ -10,6 +10,7 @@ import json
 import math
 from pathlib import Path
 
+from cloud_pcb.verify_gate.fabrication_lands import PLATED_LANDS_GATE, audit_fabrication_lands
 from cloud_pcb.verify_gate.trace_widths import MINIMUM_TRACK_WIDTH_MM, TRACK_WIDTH_GATE, audit_trace_width_file
 
 GERBER_LAYERS = frozenset(f'{side}_{kind}.gbr' for side in ('F','B') for kind in ('Cu','Mask','Paste','SilkS')) | {'In1_Cu.gbr','In2_Cu.gbr','Edge_Cuts.gbr'}
@@ -52,7 +53,16 @@ def input_conflicts(spec, clearance_mm=.5):
     return result
 
 
-def report_metrics(report, pcb=None, spec=None):
+def _fabrication_land_evidence(audit):
+    """Compare by artifact name so a verified packet can be moved or resumed."""
+    inputs = audit['sha256']
+    digests = {Path(path).name: value for path, value in inputs.items()}
+    if len(digests) != len(inputs):
+        raise ValueError('duplicate fabrication land evidence filenames')
+    return audit['status'], audit['passed'], audit['y_flip_mm'], digests, audit['layers']
+
+
+def report_metrics(report, pcb=None, spec=None, *, require_land_report=False):
     """Recompute safety facts from raw audit fields; missing evidence is an error."""
     errors=[]; values={k:None for k in HARD_METRICS + QUALITY_METRICS + ('wirelength_mm',)}
     published_audit = report.get('audit', {})
@@ -112,6 +122,33 @@ def report_metrics(report, pcb=None, spec=None):
     elif width_claimed:
         failed.add(TRACK_WIDTH_GATE)
         errors.append('serialized PCB required to verify reported track width evidence')
+    land_claimed = PLATED_LANDS_GATE in gates or 'fabrication_lands' in published_audit
+    if pcb is not None and spec is not None:
+        try:
+            height = float(spec['board_outline_mm']['height'])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            height = math.nan
+        path = Path(pcb)
+        lands = audit_fabrication_lands(path, path.parent / 'gerbers', y_flip_mm=height)
+        derived['fabrication_lands'] = lands
+        if not lands['passed']:
+            failed.add(PLATED_LANDS_GATE)
+        if lands['issues']:
+            errors.append('fabrication land evidence incomplete in the saved PCB and Gerbers')
+        if land_claimed or require_land_report:
+            try:
+                claimed = published_audit['fabrication_lands']
+                matches = (gates.get(PLATED_LANDS_GATE) is lands['passed']
+                           and claimed['passed'] is lands['passed']
+                           and not claimed['issues']
+                           and _fabrication_land_evidence(claimed) == _fabrication_land_evidence(lands))
+            except (KeyError, TypeError, ValueError, AttributeError):
+                matches = False
+            if not matches:
+                errors.append('reported fabrication land gate or audit missing or inconsistent with the saved PCB and Gerbers')
+    elif land_claimed or require_land_report:
+        failed.add(PLATED_LANDS_GATE)
+        errors.append('serialized PCB, Gerbers and specification required for fabrication land verification')
     if pcb is not None and spec is not None:
         from kiutils.board import Board
         from cloud_pcb.general_solver.compare_reference import _extract_metrics
@@ -155,6 +192,9 @@ def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
             if measurement['evidence_errors']:invalid.append(dict(case=case,reason=stage+' evidence errors',details=measurement['evidence_errors']))
         if 'track_widths' in before and 'track_widths' not in after:
             invalid.append(dict(case=case, reason='minimum routed track width evidence missing from candidate'))
+        if 'fabrication_lands' in before or 'fabrication_lands' in after:
+            if after.get('fabrication_lands', {}).get('status') != 'PASS':
+                invalid.append(dict(case=case, reason='candidate fabrication lands did not pass'))
         for gate in set(before['failed_gates']) ^ set(after['failed_gates']):
             change=dict(case=case,metric=gate,before=gate not in before['failed_gates'],after=gate not in after['failed_gates'])
             (regressions if gate in after['failed_gates'] else improvements).append(change)
@@ -173,7 +213,7 @@ def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
             (regressions if new>old else improvements).append(change)
     if set(candidate)!=set(baseline):invalid.append(dict(reason='dataset coverage mismatch'))
     eligible=full_suite and tests_passed and not invalid and not regressions and bool(improvements)
-    return dict(eligible_for_baseline=eligible,hard_gates_passed=full_suite and tests_passed and bool(candidate) and all(c['hard_pass'] for c in candidate.values()),engineering_pass=None,engineering_acceptance='not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence',regressions=regressions,improvements=improvements,invalid=invalid,full_suite=full_suite,tests_passed=tests_passed,policy='per-case Pareto: every safety/QoR metric non-worse; incomplete wire length never rewarded; improvement is not engineering acceptance')
+    return dict(eligible_for_baseline=eligible,hard_gates_passed=full_suite and tests_passed and bool(candidate) and all(c['hard_pass'] for c in candidate.values()),engineering_pass=None,engineering_acceptance='not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence',regressions=regressions,improvements=improvements,invalid=invalid,full_suite=full_suite,tests_passed=tests_passed,policy='per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length never rewarded; improvement is not engineering acceptance')
 
 
 def triage(case, report, metrics, conflicts):
@@ -188,6 +228,9 @@ def triage(case, report, metrics, conflicts):
     track_widths = metrics.get('track_widths', {})
     if track_widths.get('status') == 'FAIL':
         add('track_width', 0, 'solver', '修复导出铜层中低于下限的走线', track_widths)
+    lands = metrics.get('fabrication_lands', {})
+    if lands.get('status') == 'FAIL':
+        add('fabrication_lands', 0, 'solver', '修复制板铜图中的镀通孔和过孔铜盘', lands['layers'])
     if values['opens'] or values['unrouted']:add('connectivity',1,'solver','按独立 LVS 断开组诊断布线拥塞',dict(unrouted=values['unrouted'],opens=independent.get('lvs_opens',[]),routing_candidates=report.get('routing_candidates',[])))
     differential_pairs = metrics.get('differential_paths', {}).get('pairs', [])
     skew_failures = [pair for pair in differential_pairs if pair['status'] == 'FAIL']

@@ -1,0 +1,54 @@
+{
+  "grid_report_sha256": "f9a18bd28aa57b580c7fe63d664509f105c2745591906788d571690760f2be2c",
+  "samples_per_via": 1256,
+  "distance_lipschitz_grid_slack_mm": 0.03535534005932738,
+  "via_clearance_bounds": [
+    {
+      "net": "/U2_P",
+      "site": [
+        37.0287,
+        8.8026
+      ],
+      "continuous_disk_clearance_upper_mm": 0.1701669827123177,
+      "ruled_out": true
+    },
+    {
+      "net": "/U2_P",
+      "site": [
+        28.3764,
+        13.0469
+      ],
+      "continuous_disk_clearance_upper_mm": 0.1701669827123196,
+      "ruled_out": true
+    },
+    {
+      "net": "/U2_N",
+      "site": [
+        39.939,
+        11.3643
+      ],
+      "continuous_disk_clearance_upper_mm": 0.16759993741967205,
+      "ruled_out": true
+    },
+    {
+      "net": "/U2_N",
+      "site": [
+        27.15,
+        12.7876
+      ],
+      "continuous_disk_clearance_upper_mm": 0.17324798154517343,
+      "ruled_out": true
+    }
+  ],
+  "optimistic_skew_lower_with_all_four_independent_improvements_mm": 0.560316490884702,
+  "relaxed_site": [
+    27.9514,
+    12.7969
+  ],
+  "minimum_saved_gnd_cutout_mm2_by_layer": {
+    "F.Cu": 0.0,
+    "In1.Cu": 0.37067741798748377,
+    "In2.Cu": 0.37067741798748377,
+    "B.Cu": 0.38409346733781297
+  }
+}

@@ -1,13 +1,148 @@
 # Cloud PCB Studio 研发交接
 
-2026 年 11 月 30 日。活动基线继续使用 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。全部成果按主题保留在草稿 PR，综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
+活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
+
+## 2026 年 12 月 12 日 · 过孔接地与原生退步
+
+[#56 合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49004127758) 通过。[七孔试验](../artifacts/optimization/diagnostics/20261212-reference-contact/README.md)在六块可完整筛查板的 141 个区域找到 7 个候选。Case 2、5、10 的副本分别减少 1、3、3 个无接触区，保存铜面能追踪到同网焊盘。Case 5 最大受影响区仍无合格点，15 个仅受孔距阻挡的点都同时靠近至少三个差分网络的已有过孔。
+
+拒绝晋升。KiCad 9.0.2 检查旧填充语义超时。改用显式现代填充语义仅作诊断，Case 5 三孔合用的未连接项从 3 升到 4。第一个孔单独加入也出现退步，后两孔合用仍为 3。同一原板重复 DRC 的错误记录也发生变化。小板八组原生对照各重复两次。三块共边时加孔使未连接项从 1 变成 2，整块保存时均为 0。六份无缝顶层 Gerber 的铜面并集完全相同，真实留缝时测出 8 mm² 缺铜。下一轮优先在带孔环和端子的板上比较填充序列化方案，同时核对跨层原生连通、Gerber 和钻孔。保留冻结与密封输入，不移动已有信号孔来规避孔距。
+
+## 2026 年 12 月 12 日 · 参考铜接触与差分投影
+
+主线 [#56](https://github.com/Igzela/cloud-pcb-studio/pull/56) 已合入 d91333a。参考铜比较现定位整块增删，独立检查每个保存分区与同网铜件的接触。475 项本地测试通过，耗时 107.95 秒。PR CI 通过 474 项、跳过 1 项。主线合并树与本地全测树一致。未改布线器、冻结基线或密封集。
+
+[七板自比较和重分区对照](../artifacts/optimization/diagnostics/20261212-reference-contact/README.md)在 27 个可测层记录 154 个内层无接触区，原 Case 11 顶层自交保留 UNKNOWN。Case 5 实验副本复现 0.878615 mm² 孤铜。仅拆分保存多边形也能使 KiCad 顶层孤铜警告从 18 增至 75，分区数和无接触筛查均不变。警告保留，不能按条数推断孤铜数量。
+
+32 条差分线中 18 条有可测外层投影。Case 5 三条线共约 4.552 mm 落在无接触区。下一轮优先沿最大受影响区寻找符合间距的地网贯通孔或已有地铜桥接方案，检验真实连通、禁布区、其他供电岛和差分几何。悬空铜件间的接触仍需多层连通复核。不可仅因投影改善而晋升。
+
+## 2026 年 12 月 12 日 · 开路分组、覆铜间距与局部修复
+
+主线 [#54](https://github.com/Igzela/cloud-pcb-studio/pull/54) 已合入 1eb1927，461 项本地测试通过，PR 和合并后 CI 通过。Case 4 的 /ESP_EN 总分量数不变但 U1-3 被拆出，三板退步数修正为 2、10、6。
+
+[六份保存板诊断](../artifacts/optimization/diagnostics/20261212-corridor-routing/README.md)发现内部间距检查遗漏了覆铜区自身的规则。KiCad 9.0.2 检出三份副本分别新增 1、1、18 条违规。[#55](https://github.com/Igzela/cloud-pcb-studio/pull/55) 已合入主线 0ae489a，按区提高间距下限。旧检查有四个反例，修复后 42 项直连测试通过。PR 的 CI 通过 470 项、跳过 1 项，含 KiCad 原生 DRC 的本地两模块合计 47 项全部通过。修正裁剪后的三份副本均无新增 KiCad 违规，已有违规仍在。当前生产路径在生成覆铜前调用此检查，不计为布通率改善。
+
+仅在诊断副本试验。Case 4 两臂各减少一个未连接项，仍有端子未接通。Case 5 原始臂开路网从 14 减至 13，但外层地铜从 6 块分裂到 10 块。按地铜面积加权仍分裂，且产生 0.878615 mm² 的孤铜，距最近同层地网对象至少 0.657689 mm。两种方案均拒绝。下一轮优先将地铜分裂设为局部路径的约束，复核另一层及过孔的真实连通性，避免用面积代替拓扑。未晋升，未开启密封集。
+
+## 2026 年 12 月 12 日 · 预留走线回写和逐网退步
+
+主线 `d05b74e` 已合入 [PR #52](https://github.com/Igzela/cloud-pcb-studio/pull/52) 和 [PR #53](https://github.com/Igzela/cloud-pcb-studio/pull/53)。保护走线检查现在定位局部覆盖次数变化；优化晋升拒绝新开路和已有开路网分裂加重。两项分别新增四个能复现旧问题的失败对照。七板保护网自比较全部保留，七个额外反向线段均检出。合并树与 456 项本地全套通过的树一致，耗时 107.86 秒。两个 PR 的 CI 均通过。
+
+[三板六次原生单轮对照](../artifacts/optimization/diagnostics/20261212-corridor-routing/README.md)已完成。固定线均保留且未重复，但对照组也连通了这三条网。Case 1、4、5 各出现 2、9、6 个逐网退步。Case 5 总开路网从 14 降至 12，却新增四个开路网，另两网分裂加重；一组差分从 PASS 变 UNKNOWN，七条可比差分线中三条参考铜未覆盖长度增长。排除统一预留，不晋升。已从压缩包复测逐网变化、差分路径与参考铜投影，全部一致。
+
+下一轮优先从真实未连通记录中找出可保留其余布线的局部修复，先验证现有单层、无换层的确定性候选。以本轮实际失败作为保护对照，检查同一网络分量数不变时原本互通的焊盘是否被拆开。保留参考铜及差分独立检查。密封集仍未启用。
+
+## 2026 年 12 月 12 日 · 序列化电气复核与预留通道
+
+主线 `eee7e01` 合入 [PR #51](https://github.com/Igzela/cloud-pcb-studio/pull/51)，[合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48991427753) 通过。完整优化验收从保存板重算开路、短路及过孔压焊盘，七个公开原件与归档一致。Case 5 的虚假零开路声明已拦截。[反例与复跑](../artifacts/optimization/diagnostics/20261212-serialized-lvs/README.md)
+
+[预留通道试验](../artifacts/optimization/diagnostics/20261212-blind-corridors/README.md)在 Case 1、4、5 的未布线板各找到一条 0.16 mm 双折线，实际网类及禁布区复核通过。原生导入各减少一条未连接。两组 SES 完全相同，固定走线必须同时保留在合并底板中。Case 4 原有两条间距问题仍在。后续原生验证见上。未改变活动基线。
+
+## 2026 年 12 月 12 日 · 开路定位与端子核对
+
+[PR #49](https://github.com/Igzela/cloud-pcb-studio/pull/49) 与 [PR #50](https://github.com/Igzela/cloud-pcb-studio/pull/50) 已合入主线 `46004cc`。独立 LVS 在 lvs_open_locations 下按层给出最近端子铜岛、间隙与直线探针相交的异网。优化验收按输入网表与序列化焊盘出现次数核对端子。七块公开板共 1903 个端子匹配，删除单个端子网络标记后七个副本均被拒绝，避免 Case 5 的开路消失被当作修复。两项改动本地分别 438 项和 440 项通过，后者耗时 110.99 秒，[PR CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48936414391) 439 项通过、1 项跳过。[合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48936767053) 通过。复核七板没有证据错误，仍无一板通过全部工程硬门。
+
+[脚本、逐板报告和反例](../artifacts/optimization/diagnostics/20261212-open-terminal-audit/README.md)显示 Case 5 同层铜边相距约 2.954 mm，五种临时连接均引入五处异网短路。忽略覆铜后逐档测试 40 个单网及 780 个双网移除组合。0.20 mm 间距下均未打通。既有闭合实验中相同端点使用三段顶层线，41 个网络图元集合不同。下一轮从盲输入研究拥挤双端网的预留通道，并与跨层方案对比参考铜、回流和差分代价。不得将 0.10 mm 下的同区结果作为放宽间距依据。活动基线保持不变。
+
+## 2026 年 12 月 12 日 · 参考铜分裂与分片
+[主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48931862269) 已通过。[Case 5 原生 DRC 复核](../artifacts/optimization/diagnostics/20261212-seam-export-guard/README.md)在延长时限后完成。读写对照、35 处合并及同输入复测均有 19 条孤铜警告，无改善。间距报告达到 KiCad 9.0.2 错误预算，未改板复测也有 14 条独有差异。排除本批晋升。后续开路定位见上。
+
+主线 `87234e7` 已合入 [PR #48](https://github.com/Igzela/cloud-pcb-studio/pull/48)。独立过孔压焊盘检查改用空间索引，Case 5 单次板级检查由 3.636 秒降至 0.584 秒。七对报告明细与冻结记录一致，本地 435 项通过，PR CI 434 项通过、1 项跳过。
+
+[分组复验](../artifacts/optimization/diagnostics/20261212-seam-export-guard/README.md)排除了简单读写引起的偏差。整层撤回保留 323 处合并，固定顺序二分复验保留 453/463 处。28 层原生铜图指令均与原件一致，仅忽略两处时间戳。101 次整板导出成本较高，未接入默认生成器。独立复核 14 份板文件，开路、短路及过孔压焊盘逐项无变化。首次 120 秒对照超时，延长时限的复核结论见上。
+
+[主线回归](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48925629667)通过。Case 5 局部板合并 41 处分片，孤铜警告由 98 降至 64，四层原生铜图对称差为零。扩至七块活动基线后，463 处合并均保持保存面并集，但 28 组原生导出有 7 组绘制指令改变。后续读写对照见上。实验仍未晋升。[七板对照与原生差异](../artifacts/optimization/diagnostics/20261212-reference-seam-batch/README.md)
+
+主线 `578f08a` 新增逐层保存面分裂与合并定位，合并树与 432 项本地测试通过的树一致。测试覆盖总面积与区域数同时持平、区域内部已分裂的情况。七板自比较 27 层可测，未误报分裂或合并。第 28 层保留 UNKNOWN。[PR #47](https://github.com/Igzela/cloud-pcb-studio/pull/47) · [七板结果](../artifacts/optimization/diagnostics/20261212-reference-fill-regression/README.md)
+
+Case 5 将 In1 无直接接地孔的分片与共边 7.0502 mm 的相邻片合并，四层逐网原生铜图对称差均为零，额外孤铜警告消失。原板与实验板各有 1045 条原生 DRC 记录，1037 条逐项相同。保持现有基线。[原生证据](../artifacts/optimization/diagnostics/20261212-case5-in1-seam/README.md)
+
+旧七板 1,914 个填充轮廓中发现一处相邻线段原路折返，位于 Case 11 顶层。冻结输入仍返回 UNKNOWN。只在实验副本删除折返点，KiCad 9.0.2 导出的顶层 Gerber 除生成时间外逐字节一致。[诊断与导出](../artifacts/optimization/diagnostics/20261212-case11-backtrack/README.md)
+
+## 2026 年 12 月 11 日 · 主线整合与可复现布线对照
+
+主线合入 [制板包独立复查 #45](https://github.com/Igzela/cloud-pcb-studio/pull/45)，提交 `c2d1a66`。430 项本地测试与合并后的 GitHub CI 通过。重建七套旧版制造包后，四层合计匹配 5,584 项，含补齐的 1,532 处内层铜盘。同步改写回执并把内层铜图声明为阻焊的实板反例已从误通过转为拒绝。[七包复查与测试](../artifacts/optimization/diagnostics/20261211-cam-receipt-compatibility/README.md)
+
+Case 5 严格样板采用 0.30 mm 孔和 0.50 mm 铜盘，目标差分盘内修正偏斜从 3.777673 降至 0.064236 mm。重灌对照与样板各有 929 条 DRC 记录，926 条逐项一致。重启后重新筛查恢复相同双孔，重新生成的证据以本次记录为准。[严格样板和对照](../artifacts/optimization/diagnostics/20261211-case5-strict-native/README.md)
+
+局部退让同时保留其它差分网的逐段参考投影，消除两处新顶层孤铜。独立保存板零开短路，四层 GND 均可测量。In1 多一条原生孤铜警告，新增四段均在换层排除区内，区外覆盖为 NOT_TESTED。下一轮需测量实际换层回流条件并验证地铜片的电气连接。未晋升。[局部退让与空样本反例](../artifacts/optimization/diagnostics/20261211-case5-local-ground/README.md)
+
+差分验收会将端子铜内存在旁路的名义通过结果退回 UNKNOWN，仍保留中心线测量。离线补盘在七组冻结制造包中补齐 1,532 处内层铜盘，各板只有两张内层铜图变化，独立铜图和钻孔检查均通过。两项均已合入主线，精确合并树完成 419 项本地测试，合并后 GitHub CI 通过。[差分旁路 #42](https://github.com/Igzela/cloud-pcb-studio/pull/42) · [离线补盘 #43](https://github.com/Igzela/cloud-pcb-studio/pull/43) · [组合测试证据](../artifacts/optimization/diagnostics/20261211-combined-main-regression/README.md)
+
+首次 FastRoute DSN 已纳入主线归档。用旧 Case 5 微逃逸 DSN 做固定三轮、串行对照，两次各约 11 秒且 SES 字节完全一致。两份报告均有 16 条路由器连接未完成。本对照验证该输入的运行可复现性。下一步用首轮 DSN 对照固定工作量下的布线质量，保留外部超时与原生验收。[首份路由输入 #41](https://github.com/Igzela/cloud-pcb-studio/pull/41) · [固定工作量对照](../artifacts/optimization/diagnostics/20261211-fastroute-work-budget/README.md)
+
+FastRoute 进程元数据已记录工具自身的限时与 pass 数，保留原外部超时字段及日志。四份历史实板首轮日志中进程均以 0 退出，工具内部却都触及 110 秒。精确 PR 提交通过 CI 后已合入主线 `7829ffb`。[路由日志 #44](https://github.com/Igzela/cloud-pcb-studio/pull/44)
+
+Case 5 差分盘外走廊筛查确认，保留原铜时 P 的两处同层引出在全板不连通，连接器区域没有 N 新贯通过孔的可用中心。开放 GND 重灌后，N 同线双孔跨度上限 0.569213 mm 仍低于试验阈值 0.601 mm。允许顶层局部引出时，共用底层空域的跨度上界增至 6.936276 mm，值得筛选两处实际落孔，再检查重灌后的参考面与独立电气结果。[详细筛查及重放](../artifacts/optimization/diagnostics/20261211-case5-compensation-corridor/README.md)
+
+首轮 Case 5 DSN 的两组计数预算对照否决了直接提高上限的方案。8 与 18 的锁定阶段前 8 轮工作统计一致；18 在释放差分图元后的第一轮触及 160 秒整体时限，未完成连接由 12 增至 18，独立保存板开路网络由 12 增至 15。下一轮按阶段分配工作量，并保留整体时限与保存板独立检查。[冻结首轮输入、日志与保存板审计](../artifacts/optimization/diagnostics/20261211-case5-primary-count/README.md) · [阶段日志 #46](https://github.com/Igzela/cloud-pcb-studio/pull/46)
+
+Case 5 双孔实板把目标差分移出端子铜区。保存板零开路、零短路、零过孔压盘，校正后的偏斜为 0.064237 mm，低于 0.20 mm 门槛。首版 0.20 mm 钻孔、0.42 mm 孔盘和 0.184 mm 最小净距低于原生 DRC 对应要求。相同设置的无改动重灌对照已使 In2 地铜少 30.219881 mm²，并扩大其它差分的参考缺口。继续用更大的孔盘和局部重灌验证。
+[首块实板、原生制板包和复跑](../artifacts/optimization/diagnostics/20261211-case5-usb-n-layer-detour/README.md)
+
+FastRoute 已把差分图元释放前后的轮数分开记录并合入主线 `4deb71d`。另外单独验证了可推动差分图元的上游开关。在相同首轮输入上，试验臂触发整体限时且未进入释放阶段，保存板开路由 12 增至 22，保持原策略。[阶段记录 #46](https://github.com/Igzela/cloud-pcb-studio/pull/46) · [可推动锁定对照](../artifacts/optimization/diagnostics/20261211-case5-fastroute-shove-hold/README.md)
+
+## 2026 年 12 月 10 日 · 检查点恢复与 Case 5
+
+偏心焊盘短路漏报已用 KiCad 原生 DRC 重现并合入主线 `f96a270`，修复将盲求解、CAM、DSN 和 LVS 未支持的偏心铜盘明确退回，偏心差分端子返回 UNKNOWN。另一处原生非镀通槽复测的四层 DSN 净空均为 0.500258 mm，140 项定向测试通过。检查点恢复已合入主线 `c8c798c`，90 项聚焦测试通过，实板还证明添加一行不改变钻孔的注释也会被来源哈希拒绝。[偏心焊盘 #39](https://github.com/Igzela/cloud-pcb-studio/pull/39) · [检查点恢复 #38](https://github.com/Igzela/cloud-pcb-studio/pull/38)
+
+主线导出对照已重新审查保存板和浏览器证据，确认两处开路、零短路。对同一保存板，两个内层的旧铜盘匹配各为 40/140，试验导出与 KiCad 原生导出均为 140/140。保留求解器实际结束输出，原父进程退出码未捕获。试验导出一侧已正常结束，独立复查同为两处开路、零短路。两组求解在 CAM 导出前已出现路由差异。逐 pass 日志将早期差异定位到内部 110 秒时限截断。两组一致的迭代前缀共有耦合 12 pass、独立 10 pass。首次 FastRoute DSN 已被获胜候选覆盖，下一步保存首份输入供归因。另在实板上确认旧投影 LVS 的 101 个 GND 孤岛是误报，独立保存板检查保留两处真实开路。[对照及三组铜图](../artifacts/optimization/diagnostics/20261205-main-land-route-comparison/README.md)
+
+Case 5 正极双绕线把偏斜从 3.469499 降至 3.138095 mm，超过 0.20 mm 上限。保存板维持零开短路、四层 0.500 mm 边距和原钻孔，邻层参考铜投影指标不变。固定两过孔且最多采用三处已筛查绕线时，偏斜下界仍为 1.241041 mm。后续优先研究换层点或一对线共同调整的走廊。[双绕线与下界证据](../artifacts/optimization/diagnostics/20261210-case5-joint-differential/README.md) 对四个现有过孔各筛查半径 0.50 mm 的位置，保留原填铜时整个圆域的净距上界仅 0.173248 mm，低于 0.18 mm 门槛。即便四处同时达到理论最优且近端锚点固定，偏斜也至少为 0.560316 mm。[移孔完整筛查](../artifacts/optimization/diagnostics/20261210-case5-via-shift-screen/README.md)
+USB 原厂信号盘加宽实测保留四层板边距离和零开短路；USB1-8 到相邻顶层差分补偿线的净距从 0.160 降到 0.060 mm，样板因局部净距退步保留作负例。[原厂宽度实板与铜图](../artifacts/optimization/diagnostics/20261210-case5-usb-supplier-width/README.md)
+相同保存板的差分走线中心线还存在端子铜盘内的几何旁路。原先约 0.10 mm 的两组中心线偏斜，在已被原生 Gerber 验证的盘内直线口径下分别变为 2.526980 和 0.292732 mm。下一轮把补偿移出端子铜区，并同步验证相邻参考铜。[端子铜内几何旁路](../artifacts/optimization/diagnostics/20261210-terminal-pad-bypass/README.md)
+
+在原厂宽度对照板上移除被 USB1-2 铜盘旁路的补偿线后，USB1-8 局部净距回到 0.139818 mm，四层边距、参考铜、钻孔和零开短路结果一致。原名义偏斜增加 0.90 mm，盘内直线口径的偏斜不变，两种均超限。后续需要在端子铜区之外联合安排补偿和连续回流走廊。[局部净距改板](../artifacts/optimization/diagnostics/20261210-case5-usb-nominal-clearance/README.md)
+
+## 2026 年 12 月 5 日 · 主线验证与 Case 5
+
+GitHub CI、受保护走线、参考铜报告、工程输入证据和中断状态已进入 `main`。差分端到端路径与最小线宽通过 PR #33 联合整合，合并提交 `c98f408` 的 GitHub 回归成功。[主线回归记录](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47050654560) · [线宽与差分整合](https://github.com/Igzela/cloud-pcb-studio/pull/33) KiCad 原生覆铜序列化已通过七板、32 个网层组合的几何对照并合入主线，提交为 `0a05ff9`。[覆铜格式整合 #35](https://github.com/Igzela/cloud-pcb-studio/pull/35) [合并后主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/47470445497) 钻孔独立验收和归档哈希绑定也已合入主线，提交为 `9630019`，覆盖 14 块归档板和误移槽孔的负向试验。[钻孔验收 #36](https://github.com/Igzela/cloud-pcb-studio/pull/36)
+
+研发分支已整合逐层参考铜晋升守门、保存板端子身份核对和新增 LVS 开路网络检测。Case 5 的纯旋转样板与活动基线同为一处开路，但原供电开路已闭合，新增开路在 `/M2_P`。新规则用这份实板证据检出退步。现有预算候选的全量退步和活动基线保持原始记录。[参考铜 #31](https://github.com/Igzela/cloud-pcb-studio/pull/31) · [端子身份 #32](https://github.com/Igzela/cloud-pcb-studio/pull/32) · [开路网络 #34](https://github.com/Igzela/cloud-pcb-studio/pull/34)
+
+三姿态对照均已完成独立保存板核验。原姿态零开短路且顶层地铜仍少 33.859396 mm²。纯旋转留有一个新增开路和两层内铜退步。第三组按冻结源码、摆位和工具链从持久目录重跑，新增开路在 `/M2_N`，顶层与 In1 地铜分别少 36.674307 和 0.720243 mm²。独立 Gerber 复核把共通的 0.300 mm 边距定位到固定 USB 接口的两枚镀通焊盘。保留原槽孔的缩短铜盘样板已经复核。项目导出和 KiCad 9.0.2 原生导出均确认四层边距从 0.300 mm 提至 0.500 mm，两个目标孔环各层为 0.300 mm，整板独立 LVS 零开短路。原差分和参考铜结果未变。52 个装配包络和供应商铜盘规格仍待核验。后续以零开路原姿态为起点，对照差分与顶层参考铜，并复核固定接口料号。[整板对照与板边定位](../artifacts/optimization/diagnostics/20261203-case5-placement-routing/README.md) · [固定 USB 焊盘双导出对照](../artifacts/optimization/diagnostics/20261205-case5-usb-land/README.md)
+
+独立铜盘验收已通过 GitHub CI 并经 PR #37 合入主线，合并提交为 `15eb147`。七板旧制造包缺 1,532 处内层铜盘。试验导出和原生 KiCad 的逐层计数一致。旧排序会读取制板审计，因此单独进行主线和试验导出的 Case 5 同输入求解。另一项实板试验证实旧投影 LVS 会把补齐的信号铜盘误报为 GND 孤岛，实验分支已按独立保存板几何核正。[独立验收 #37](https://github.com/Igzela/cloud-pcb-studio/pull/37) · [求解对照状态与复跑方式](../artifacts/optimization/diagnostics/20261205-main-land-route-comparison/README.md)
+
+偏心焊盘的合成异网对照中，KiCad 原生 DRC 检出短路，旧项目 LVS 未检出。七板冻结输入没有非零偏移。已确认保存板的孔锚点和铜盘偏移应分开，工作流正在加入明确拒绝和迁移说明。[坐标审查、原生重放及七板字段统计](../artifacts/optimization/diagnostics/20261205-pad-offset-semantics/README.md)
+
+USB 原厂图显示槽到板边的名义距离为 2.65 mm，当前板为 2.30 mm。保留原铜盘并延长右板边 0.35 mm 后，四层 Gerber 最小间距为 0.500 mm，目标铜距为 0.650 mm，钻孔程序和全部铜几何一致。另一方案只缩短偏心铜盘，铜边距达到 0.500 mm，保留原槽。标准件 USB1065-30-A 已停产，实际订货料号和装配仍待核验。[供应商证据](../artifacts/optimization/diagnostics/20261205-case5-usb-mechanical/README.md) · [两个原生导出样板](../artifacts/optimization/diagnostics/20261205-case5-usb-alternatives/README.md)
+
+差分两组实测偏斜为 2.941910 和 3.469499 mm，上限均为 0.20 mm。三块保存板中，小绕线保持开短路和参考铜指标但仍超限。另两块达到长度门槛，分别与 /V12 和 GND 相交，已拒绝。继续在保留连续参考面的条件下联合布置差分对和局部障碍。[差分路径、坐标和三块诊断板](../artifacts/optimization/diagnostics/20261205-case5-usb-differential/README.md) B.Cu 上 `/U2_P` 的大绕线还将相邻 In2 铜面未覆盖中心线从 3.939296 增至 5.143296 mm。小绕线保留该指标，可供后续同口径比较。[路径投影与缺口坐标](../artifacts/optimization/diagnostics/20261205-case5-reference-projection/README.md)
+
+## 2026 年 12 月 1 日 · 制板铜盘门禁
+
+12 月 2 日完成了 Case 1–5、10 和 11 的全量回归。两次中断后按原工具链、源码和输入复用前四板的 192 个文件并独立复审，重新求解后续三板。420 项测试全部通过，用时 105.58 秒。七板铜盘门禁全部通过，共匹配 5,632 项。归档中的 440 个逐板文件及完整轮次证据均核验哈希，另用 PR #24 的绑定逻辑核验了七组板文件与铜图哈希。[最终清单](../artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/manifest.json) · [哈希复核](../artifacts/optimization/diagnostics/20261202-completed-cam-round/integrity-receipt.json)
+
+正式比较发现八项改善，包括七板铜盘门禁和 Case 3 线长从 1123.486 降至 1115.612 mm。一项退步阻止晋升，Case 4 的线长从 3226.585 增至 3234.817 mm。六板独立 LVS 零开路，Case 5 保留已知的一处开路。整板硬门禁和工程验收状态详见轮次报告。[最终判定](../artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/review.md)
+
+候选检查点现在可将独立审计读到的板和四张铜图绑定到归档清单。80 项聚焦测试通过。真实 Case 1 制造包原样通过，审计后替换或移除内层铜图均被拒绝。改动在单独草稿提交，已完成的七板轮次使用原冻结源码，绑定逻辑用于独立的事后复核。[清单哈希绑定 PR #24](https://github.com/Igzela/cloud-pcb-studio/pull/24)
+
+`9875bf2` 将独立铜盘检查接入求解和优化。候选报告必须与重新读取的 KiCad 板和铜图一致，且每块候选板实际通过铜盘检查。历史制造包按原始文件重测。`6f55b48` 校正旧测试按地网名筛选铜盘的预期，继续验证地平面隔离，并检查两个回流域的镀通铜盘都出现在声明的内层。修正后 96 项聚焦测试通过。[综合草稿 PR #23](https://github.com/Igzela/cloud-pcb-studio/pull/23) · [首次全量测试中止记录](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/initial-round.json)
+
+冻结基线的 Case 3 在两张内层铜图各只匹配 76/183 个铜盘。使用同一块板重新导出后，四层均匹配 183/183 个。把修正版通过报告与旧铜图配对时，晋升复查判定失败。移走铜图后返回 `UNKNOWN`。[真实文件对照与 SHA-256](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/case3-workflow-replay.json)
+
+优化入口完成七块活动基线板的制造包对照。原始包全部因缺盘失败，共缺 1,532 个，全部位于内层。修复版通过全部 5,584 项逐层匹配，逐板匹配结果和板文件、四张铜图的哈希已保存。这轮使用冻结板重新导出的铜图，完整求解回归单独进行。[七板复测记录](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/seven-board-workflow-replay.json)
+
+Case 1 直接运行求解器后写出的四个铜层各匹配 122/122 个铜盘。优化入口重新读取这些文件后得到同样结果，审计证据一致。该次运行仍有一项机械包络门禁失败。[原始板、铜图和报告](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/direct-case1-cam.tar.gz) · [独立复查](../artifacts/optimization/diagnostics/20261201-integrated-cam-lands/direct-case1-recheck.json)
+
+修正后全量回归的 420 项 pytest 全部通过，用时 108.71 秒。轮次开始重新求解七块板，目录为 `artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression`。沿用既有变体，单板上限 900 秒。中断后可在同一源码和工具链上为下列命令加 `--resume-from` 和该目录，核验后复用清单已完成的板。[全量测试日志](../artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/pytest.log)
+
+全量轮次中，Case 1 和 2 都通过铜盘门禁，四层分别各匹配 122 和 170 个。两板的已比较数值指标与活动基线一致。Case 1 仍缺机械包络证据，Case 2 仍有机械包络及 RF 门禁失败。
+
+```bash
+source scripts/env.sh
+python -m scripts.optimize_pcb run --cases all --variant dense-escape-repair \
+  --case-timeout 900 --label integrated-cam-lands-regression \
+  --hypothesis 'Measure saved plated lands from independent solver and optimization re-reads. Recover missing inner-layer lands while preserving all routing metrics and existing hard gates.'
+```
 
 ## 完成并验证的工作
 
 | 工作 | 验证结果 | GitHub |
 | --- | --- | --- |
 | 镀通铜盘导出 | 七个冻结制造包共有 1,532 处内层铜盘遗漏。修复版与 KiCad 9.0.2 各通过 5,584 项逐层铜盘匹配。每板只改变两张内层 Gerber，其余 77 个文件逐字节一致。38 项聚焦测试通过。 | [导出修复 #21](https://github.com/Igzela/cloud-pcb-studio/pull/21) |
-| 独立 Gerber 验收 | 保存的 PCB 与实际铜图分别读取。Case 3 修复包四层各匹配 184 个铜盘，删除一个实际铜盘时精确报告一项失败。22 项测试通过。独立入口为 `python -m scripts.verify_fabrication_lands`，尚未接入自动晋升。 | [独立检查器 #22](https://github.com/Igzela/cloud-pcb-studio/pull/22) |
+| 独立 Gerber 验收 | 保存的 PCB 与实际铜图分别读取。Case 3 修复包四层各匹配 184 个铜盘，删除一个实际铜盘时精确报告一项失败。22 项测试通过。独立入口为 `python -m scripts.verify_fabrication_lands`。 | [独立检查器 #22](https://github.com/Igzela/cloud-pcb-studio/pull/22) |
 | KiCad 覆铜兼容 | 修正保存格式并保护舍入后的孔洞和连通性。七块旧版冻结板的格式对照中，32 个网与层组合在 1 nm 网格上等价。续跑后前五块板的 23 个网与层组合也与独立读取一致，各自成功导出四张原生铜图。 | [覆铜精度 #15](https://github.com/Igzela/cloud-pcb-studio/pull/15) · [原生格式 #17](https://github.com/Igzela/cloud-pcb-studio/pull/17) |
 | 运行恢复与证据 | 支持未完成状态显示及哈希验证后续跑。实际重启后复用 Case 1–3 共 141 个文件，重新跑完 383 项 pytest，另从头求解 Case 4 和 5。 | [中断状态 #16](https://github.com/Igzela/cloud-pcb-studio/pull/16) · [续跑 #19](https://github.com/Igzela/cloud-pcb-studio/pull/19) |
 | 旧版 Board 1 | 修复两个内层的反焊盘，按板的设计间距复查后铜间距违规及未连接均为 0。`J_RF` 和 `J_ACT` 的已保存庭院交叠 0.0726 mm²，实际装配间隙仍缺确切料号和图纸。22 条孤铜告警由共边分片触发，诊断副本用 KiCad 原生桥接轮廓保存后消除，真实间隙对照仍能触发告警。 | [实际内层覆铜 #18](https://github.com/Igzela/cloud-pcb-studio/pull/18) · [反焊盘与 DRC 证据 #20](https://github.com/Igzela/cloud-pcb-studio/pull/20) |
@@ -28,10 +163,39 @@
 
 ## 接续顺序
 
-1. 如需完成已经中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上启动下面的命令。最新检查点清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`。收尾时已用实际续跑入口校验，五个检查点的 280 个文件可复用。新轮次还会重新验证浏览器和板级指标，并保留已知退步。
-2. 制造输出的优先任务是将独立铜盘验收接入综合轮次，在固定源码和输入下用修复版重跑全七板。接入时保留历史报告，并对历史制造包据实复测，保留缺盘和未知状态。
-3. 继续 Case 5 的独立开路和回流问题。Case 4 可用一次固定 DSN 的有界对照验证时间上限影响。候选配置只把 FastRoute 总预算调至 130 秒、优化阶段预算调至 85 秒，单次子进程仍受 150 秒外层上限，整板的 900 秒上限沿用。复核首轮优化得分是否一致，保留原始路由日志和板级门禁。此实验尚未执行。
+近期优先验证三条路径。
+局部样板已核实 35 处四层 GND 过孔与原生圆孔相符，两处新信号孔最近的接地孔中心距分别为 2.121 和 1.783 mm。仍需定位 In1 分片告警和参考铜窄颈。[原生证据](../artifacts/optimization/diagnostics/20261211-case5-local-ground/return-vias.json)
+
+1. 验证按共边和直接接地孔选择可合并分片的通用方案，拒绝改变铜图、填平孔洞或跨越真实间隙的候选。同步评估换层附近的回流通道。
+2. 保留七包兼容性检查，继续验证跨导出器钻孔坐标精度差异。
+3. 用首轮 DSN 比较固定和释放阶段的工作量。只在缩小真实开路或退步且保存板独立通过时评估修改布线预算。
+
+此前轮次的接续入口如下。
+
+1. `primary-route-budget` 的七板回归已完成。Case 4 两次实测均为 3226.585 mm，消除上轮 8.232 mm 的增加。七板铜盘均通过，Case 5 的五项退步和一组缺失的差分路径证据阻止晋升。后续先定位微逃逸多起点对共享时限的依赖。[路由预算对照](../artifacts/optimization/diagnostics/20261202-case4-route-budget/comparison.json) · [预算变体与全量结果 PR #25](https://github.com/Igzela/cloud-pcb-studio/pull/25)
+2. 继续 Case 5 的独立开路和回流问题，使用下文的已布通候选和逐层覆铜对照。
+3. 如需完成中断的覆铜对照，从 `work/pcb-verification-integrity` 在兼容工具链上使用下方命令。源清单 SHA-256 为 `31220f0045e40c26d5642f575f90af08649f81745faa92be381b7b7a3c68251b`，已有五个检查点的 280 个文件可复用，续跑会重新执行浏览器和板级检查。
 4. 复核旧版 Board 1 两个连接器的确切料号和装配包络。生产覆铜只在真实孤岛仍可检出、保存铜面和孔洞独立复查通过后再采用单轮廓编码。所有新泛化结论仍需单独的密封批次实验。
+5. 核对铜图解析复用的全量收益。首个 `cProfile` 样本中，Case 1 的 36.67 秒有 34.97 秒用在严格 PyGerber 解析。新实现只在同次求解内复用内容完全相同且已严格校验的铜图，独立检查和优化轮次仍重新读取。39 项聚焦测试通过。真实 Case 1 制造包的第二次复查从 22.21 CPU 秒降到 1.10 秒，报告逐字段一致。该数据覆盖一个制造包。[严格解析复用 PR #26](https://github.com/Igzela/cloud-pcb-studio/pull/26)
+6. 求解器正常退出并核验源码、输入和工具链后立即登记原始产物哈希，可以在浏览器或审计中断后复用已完成的求解，随后重新复核。75 项工作流测试通过。[等待审计检查点 PR #27](https://github.com/Igzela/cloud-pcb-studio/pull/27)
+
+Case 5 的后续修复可从已布通且保留差分几何的候选出发，保持网络换层关系，尝试小范围移动必要过孔并补接同层线段。用反焊盘并集面积筛选候选，再从保存板复测最小线宽、间距、连通、各层参考铜面积及连通性。已保存板的 In1 地铜仍差 1.067780 mm²。复用现有插件焊盘的实验在 In1 回收 0.429748 mm²，同时在底层损失 4.120945 mm²。逐层面积已能独立测量，参考铜连通性还需单独验收。[已布通候选对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/corrected-vs-active.json) · [插件焊盘换层对照](../artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/reference-pour-comparison.json)
+
+局部移孔筛选保留了 39 个网络的既有铜。18 枚可编辑过孔中，只有一枚满足保守的双分支移动条件。对同一块源板做单网 LVS，确认移除该孔会断开连接。在 0.60 mm 范围内找到 173 个预计可增加 In1 地铜的点，全部与受保护铜发生净距冲突。下一项可检验的假设是允许重接同网多分支，同时保持受保护铜和电气连通关系。[移孔筛选与重放命令](../artifacts/optimization/diagnostics/20261202-case5-via-antipad/README.md)
+
+保留并重接同网多分支后，六枚过孔的最佳方案分别通过单网 LVS。五个相容移孔的组合板保存重读后，整板开短路均为零，39 个受保护网络与差分测量保留，最小线宽 0.100 mm，四层最小异网铜距 0.1266273 mm。实测 In1 回收 0.311646 mm²，距活动基线仍差 0.756134 mm²，顶层和 In2 地铜有所减少。[保存板、覆铜与独立审计](../artifacts/optimization/diagnostics/20261202-case5-multibranch-vias/README.md)
+
+使用逐层精确复现源板的匹配重覆铜流程，实测六个单移孔、三个双移孔和一个五移孔组合。10 个实测子集均未达到 In1 增益且其余三层面积不退步的条件，37 个兼容子集尚未实测。[样本、源板对照和重放包](../artifacts/optimization/diagnostics/20261202-case5-pour-subsets/README.md)
+
+四层地铜几何对照将 Case 5 的主要损失定位在 In2。闭合样板的 In2 地铜净少 17.361658 mm²，实际移除的 31.301797 mm² 中，31.301365 mm² 与新增走线或过孔的退让区重合，其中 18.750466 mm² 仅与 `+3V3` 走线的退让区重合。两次从冻结归档执行得到相同的几何测量，错误输入哈希被拒绝。下一轮保留闭合目标和受保护走线，优先比较相邻分支和过孔对四层参考铜的净占用。[测量、对照和重放脚本](../artifacts/optimization/diagnostics/20261202-case5-clearance-attribution/README.md)
+
+### 12 月 3 日并行对照
+
+| 改动 | 已验证结果 | 剩余工作 |
+| --- | --- | --- |
+| 预布线调整电容姿态 | 保留现有受保护走线和地铜时，788 个同面姿态均未找到可用走廊。开放未分配的信号铜后，原姿态复现旧预布线走廊。仅旋转可将供电链路从 4.149 降至 3.851 mm、地支路从 0.850 降至 0.650 mm。旋转加 0.25 mm 位移可将供电链路降至 3.642 mm。 | 用相同冻结输入对照三种姿态的整板保存结果。优先检查独立 LVS、差分、逐层参考铜和制造文件。[摆位重放](../artifacts/optimization/diagnostics/20261203-case5-placement-screen/README.md) |
+| 保留原器件和换层点，改 In2 供电分支 | 保存板的 In2 地铜较闭合样板增 0.993715 mm²，其他三层面积一致。独立 LVS 零开短路，受保护铜和九组差分测量一致，铜盘匹配 556 项，钻孔通过。 | 相较活动基线仍少 16.367943 mm² In2 地铜，另外三层也有原闭合样板的缺口。继续比较更低占用的布线走廊。[保存板与逐层实测](../artifacts/optimization/diagnostics/20261203-case5-plane-options/README.md) |
+| 保持现有异网铜，仅重新接地铜岛 | F.Cu 理论面积上界已低于活动基线。B.Cu 最大浮岛可覆盖面积缺口，但现有过孔间距和铜距下找不到可用的新增缝合孔。 | 另行验证有真实连接且符合铜距的同层地桥。该路线无法独立修复 F.Cu。[铜岛上界与约束](../artifacts/optimization/diagnostics/20261203-case5-plane-options/README.md) |
 
 ```bash
 source scripts/env.sh

@@ -1,0 +1,70 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 0,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 74,
+    "cap_distance_mm": 3.949,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 1115.612
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 937,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/gerbers",
+    "y_flip_mm": 50.0,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/routed.kicad_pcb": "2efa468f7f5b6e2d3844ba2b405607f0f223171d05d5b93f818f2caed5749c89",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/gerbers/F_Cu.gbr": "d9f4a723999578fc8ed1cb9203103e0410f2fa020a69f4dd8607f413dd7c56b2",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/gerbers/In1_Cu.gbr": "e60b48643e479e1167b7fc9c6d4800bbeb496c02fc2009f77f10f175548ab8af",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/gerbers/In2_Cu.gbr": "1f500ff7d72c8eb6a63dc5364d21a0d55421b7f7fe6e283716d6cd87a3b82abd",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/gerbers/B_Cu.gbr": "92728b6d03756738d50d9d40bb5fd859e7e18215ae14b0a1c1f950f714fdbad6"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 184,
+        "matched_count": 184,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 184,
+        "matched_count": 184,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 184,
+        "matched_count": 184,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 184,
+        "matched_count": 184,
+        "findings": []
+      }
+    },
+    "issues": []
+  }
+}

@@ -1,0 +1,60 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.003 INFO  parsed 'board.dsn' in 2.4 ms: 4 layers, 71 components, 49 nets, 41 wires
+    0.810 INFO  11 trace ends inside a pad but off its center joined to the center
+    0.810 INFO  built board in 807.8 ms: 369 items (270 pins, 41 vias, 52 traces)
+    0.811 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.811 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+   15.726 INFO  diff pair /Ethernet/PHY_RD+//Ethernet/PHY_RD- (pre-routed): coupled 0.72 -> 25.45 mm of 38.17 mm, skew +0.38 mm
+   15.727 INFO  diff pair /Ethernet/PHY_TD+//Ethernet/PHY_TD- (pre-routed): coupled 0.73 -> 14.30 mm of 45.70 mm, skew +4.54 mm
+   15.727 INFO  diff pairs pre-routed in 14.92 s (35 items fixed during routing)
+   15.727 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+   16.606 INFO  Fanout pass #1 completed in 0.85 seconds with 48 SMD pins fanouted, 87 not routed, 0 insert errors, +7 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+   16.990 INFO  Fanout pass #2 completed in 0.38 seconds with 2 SMD pins fanouted, 115 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+   17.324 INFO  Fanout pass #3 completed in 0.33 seconds with 0 SMD pins fanouted, 116 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+   17.325 INFO  Fanout stage completed: 3 passes, completed in 1.57 seconds.
+   17.599 INFO  checkpoint: best board so far (70 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses'
+   17.600 INFO  Auto-routing stage started with baseline score 535.66 for 70 unrouted items.
+   22.319 INFO  Auto-routing pass #1 was completed in 4.72 seconds with score 940.30 (9 unrouted and 0 violations) (routed 77, failed 4, ripped 22).
+   22.322 INFO  checkpoint: best board so far (9 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses'
+   25.701 INFO  Auto-routing pass #2 was completed in 3.38 seconds with score 960.20 (6 unrouted and 0 violations) (routed 10, failed 0, ripped 8).
+   25.703 INFO  checkpoint: best board so far (6 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses'
+   26.196 INFO  Auto-routing pass #3 was completed in 0.49 seconds with score 973.47 (4 unrouted and 0 violations) (routed 6, failed 0, ripped 5).
+   26.198 INFO  checkpoint: best board so far (4 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses'
+   26.974 INFO  Auto-routing pass #4 was completed in 0.78 seconds with score 986.73 (2 unrouted and 0 violations) (routed 4, failed 1, ripped 3).
+   26.978 INFO  checkpoint: best board so far (2 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses'
+   27.336 INFO  Auto-routing pass #5 was completed in 0.36 seconds with score 986.73 (2 unrouted and 0 violations) (routed 2, failed 0, ripped 2).
+   27.882 INFO  Auto-routing pass #6 was completed in 0.55 seconds with score 993.37 (1 unrouted and 0 violations) (routed 2, failed 0, ripped 1).
+   27.884 INFO  checkpoint: best board so far (1 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses'
+   28.195 INFO  Auto-routing pass #7 was completed in 0.31 seconds with score 993.37 (1 unrouted and 0 violations) (routed 1, failed 0, ripped 1).
+   28.550 INFO  Auto-routing pass #8 was completed in 0.36 seconds with score 993.37 (1 unrouted and 0 violations) (routed 1, failed 0, ripped 1).
+   28.881 INFO  Auto-routing pass #9 was completed in 0.33 seconds with score 993.37 (1 unrouted and 0 violations) (routed 1, failed 0, ripped 2).
+   29.972 INFO  Auto-routing pass #10 was completed in 1.09 seconds with score 993.37 (1 unrouted and 0 violations) (routed 1, failed 1, ripped 2).
+   31.433 INFO  Auto-routing pass #11 was completed in 1.46 seconds with score 986.73 (2 unrouted and 0 violations) (routed 1, failed 0, ripped 2).
+   32.551 INFO  Auto-routing pass #12 was completed in 0.83 seconds with score 993.37 (1 unrouted and 0 violations) (routed 2, failed 0, ripped 2).
+   33.962 INFO  Auto-routing pass #13 was completed in 1.41 seconds with score 986.73 (2 unrouted and 0 violations) (routed 1, failed 0, ripped 2).
+   35.451 INFO  Auto-routing pass #14 was completed in 1.49 seconds with score 986.73 (2 unrouted and 0 violations) (routed 2, failed 1, ripped 3).
+   35.899 INFO  Auto-routing pass #15 was completed in 0.45 seconds with score 993.37 (1 unrouted and 0 violations) (routed 2, failed 0, ripped 1).
+   36.225 INFO  Auto-routing pass #16 was completed in 0.33 seconds with score 993.37 (1 unrouted and 0 violations) (routed 1, failed 0, ripped 2).
+   37.002 INFO  Auto-routing pass #17 was completed in 0.78 seconds with score 993.37 (1 unrouted and 0 violations) (routed 1, failed 0, ripped 1).
+   37.293 INFO  Auto-routing pass #18 was completed in 0.29 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 1, failed 0, ripped 0).
+   37.295 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses'
+   37.296 INFO  Auto-routing pass #19 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+   37.297 INFO  Auto-routing stage completed: started with 113 unrouted nets, completed in 19.70 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+   37.787 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 557.41, incomplete connections: 0, clearance violations: 0.
+   37.787 INFO  Optimizer time budget: 60 s (as long as routing took; set router.optimizer.timeout to change).
+   74.422 INFO  Optimizer greedy phase stopped after 31 of 77 candidates (7.3 s, no further improvements).
+   74.423 INFO  Optimizer pass #1: applied 8 more improving candidate(s).
+   74.677 INFO  Optimizer pass #1 was completed in 36.89 seconds (181 of 181 candidates) with the score of 570.99 (0 unrouted and 0 violations).
+   74.687 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses'
+   74.687 INFO  Optimizer pass #1: optimizer score 557.41 -> 570.99 (IMPROVED, 2.4363%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+   74.687 INFO  Stopping optimizer because the improvement in this pass (2.4363%) is below the threshold (2.50%).
+   74.687 INFO  Optimization stage completed: Baseline router score: 1000.00, baseline optimizer score: 557.41, final router score: 1000.00, final optimizer score: 570.99, completed in 36.90 seconds.
+   74.703 INFO  routing finished in 58.98 s
+   83.989 INFO  diff pair /Ethernet/PHY_RD+//Ethernet/PHY_RD- (after routing): coupled 25.45 -> 25.45 mm of 38.17 mm, skew +0.38 mm (no improvement)
+   83.989 INFO  diff pair /Ethernet/PHY_TD+//Ethernet/PHY_TD- (after routing): coupled 14.30 -> 14.30 mm of 45.70 mm, skew +4.54 mm (no improvement)
+   84.054 INFO  diff pair /Ethernet/PHY_RD+ / /Ethernet/PHY_RD-: length difference +0.379 -> +0.100 mm (tolerance 0.20)
+   84.054 INFO  diff pair /Ethernet/PHY_TD+ / /Ethernet/PHY_TD-: length difference +4.535 -> +0.100 mm (tolerance 0.20)
+   84.054 INFO  diff pairs finished in 9.35 s
+   84.277 INFO  saved '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/board_fastroute.ses' (68257 bytes)
+   84.775 INFO  report written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case11/dense_escape_candidate/fastroute_report.json'

@@ -1,0 +1,146 @@
+{
+  "values": {
+    "unrouted": 0,
+    "opens": 0,
+    "shorts": 0,
+    "spacing": 0,
+    "via_in_pad": 0,
+    "gerber_failures": 0,
+    "annular_failures": 0,
+    "silk_overlap_mm2": 0.0,
+    "edge_deficit_mm": 0.0,
+    "rf_failures": 1,
+    "mechanical_collisions": 0,
+    "unverified_envelopes": 59,
+    "cap_distance_mm": 7.706,
+    "ground_fill_deficit": 0.0,
+    "wirelength_mm": 1248.608
+  },
+  "failed_gates": [
+    "mechanical_zero_with_verified_envelopes",
+    "rf_all_four_layers_clear"
+  ],
+  "hard_pass": false,
+  "evidence_errors": [],
+  "track_widths": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.125,
+    "measured_tracks": 628,
+    "violations": [],
+    "issues": []
+  },
+  "fabrication_lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case2/routed.kicad_pcb",
+    "gerbers": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case2/gerbers",
+    "y_flip_mm": 53.525,
+    "sha256": {
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case2/routed.kicad_pcb": "6bf3bee6996762c2c0531d42c196a42a6aad747a65b221b82976b0a0fa4d9abc",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case2/gerbers/F_Cu.gbr": "2968dc973ade759c91e0dc1824e906c974b457c85b743e8483d9c819ed71e9f1",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case2/gerbers/In1_Cu.gbr": "df8de740abb33da3923a6e7ffa0f853da0f5ac3bd761a9ffc35cfb8bc76837c9",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case2/gerbers/In2_Cu.gbr": "9bf69136ed3a1bd8d2d5789b581d65b52a66eb24c0f46372822c1dd451501fe2",
+      "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case2/gerbers/B_Cu.gbr": "eb6946d2a11701696208c5036d11545bbd63e06258168f6bb2a01f86985e8ce9"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 170,
+        "matched_count": 170,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 170,
+        "matched_count": 170,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 170,
+        "matched_count": 170,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 170,
+        "matched_count": 170,
+        "findings": []
+      }
+    },
+    "issues": []
+  },
+  "differential_paths": {
+    "passed": false,
+    "pairs": [
+      {
+        "pos_net": "/usb+",
+        "neg_net": "/usb-",
+        "paths": {
+          "/usb+": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          },
+          "/usb-": {
+            "length_mm": null,
+            "reason": "exactly two distinct declared terminals are required"
+          }
+        },
+        "max_skew_mm": null,
+        "status": "UNKNOWN",
+        "reason": "distinct pair nets and a finite non-negative skew limit are required"
+      },
+      {
+        "pos_net": "/usb_mcu+",
+        "neg_net": "/usb_mcu-",
+        "paths": {
+          "/usb_mcu+": {
+            "length_mm": 31.014213368655618,
+            "pad_alignment_bound_mm": 7.105427357601002e-15,
+            "terminals": [
+              {
+                "pad": "R12-1",
+                "route_vertex": [
+                  "F.Cu",
+                  28.124,
+                  36.869
+                ]
+              },
+              {
+                "pad": "U3-5",
+                "route_vertex": [
+                  "F.Cu",
+                  46.31,
+                  21.135
+                ]
+              }
+            ]
+          },
+          "/usb_mcu-": {
+            "length_mm": 25.05273595293309,
+            "pad_alignment_bound_mm": 7.105427357601002e-15,
+            "terminals": [
+              {
+                "pad": "R13-1",
+                "route_vertex": [
+                  "F.Cu",
+                  31.866,
+                  36.597
+                ]
+              },
+              {
+                "pad": "U3-6",
+                "route_vertex": [
+                  "F.Cu",
+                  46.31,
+                  22.405
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": null,
+        "status": "UNKNOWN",
+        "reason": "distinct pair nets and a finite non-negative skew limit are required"
+      }
+    ]
+  }
+}

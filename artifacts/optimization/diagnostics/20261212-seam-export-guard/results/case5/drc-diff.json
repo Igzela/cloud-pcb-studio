@@ -1,0 +1,2004 @@
+{
+  "final": {
+    "budget_flags": [
+      {
+        "clearance": {
+          "budget": 499,
+          "completeness": "UNKNOWN",
+          "reported": 501
+        },
+        "hole_clearance": {
+          "budget": 199,
+          "completeness": "UNKNOWN",
+          "reported": 199
+        }
+      },
+      {
+        "clearance": {
+          "budget": 499,
+          "completeness": "UNKNOWN",
+          "reported": 501
+        },
+        "hole_clearance": {
+          "budget": 199,
+          "completeness": "UNKNOWN",
+          "reported": 199
+        }
+      }
+    ],
+    "comparison": [
+      "copy",
+      "final"
+    ],
+    "schematic_parity": {
+      "copy_only": [],
+      "other_only": [],
+      "totals": [
+        0,
+        0
+      ],
+      "types": [
+        {},
+        {}
+      ]
+    },
+    "unconnected_items": {
+      "copy_only": [],
+      "other_only": [],
+      "totals": [
+        1,
+        1
+      ],
+      "types": [
+        {
+          "unconnected_items": 1
+        },
+        {
+          "unconnected_items": 1
+        }
+      ]
+    },
+    "violations": {
+      "copy_only": [
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1209 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on In2.Cu, length 0.2697 mm",
+              "pos": {
+                "x": 23.282,
+                "y": 17.475
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1209 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on In2.Cu, length 0.6542 mm",
+              "pos": {
+                "x": 27.8287,
+                "y": 17.2843
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1209 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on In2.Cu, length 1.9021 mm",
+              "pos": {
+                "x": 23.267,
+                "y": 6.0958
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1209 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on In2.Cu, length 4.3560 mm",
+              "pos": {
+                "x": 23.4727,
+                "y": 17.2843
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1210 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on In2.Cu, length 6.9327 mm",
+              "pos": {
+                "x": 23.267,
+                "y": 13.0285
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Pad 7 [unconnected-(U2-NC-Pad7)] of U2 on F.Cu",
+              "pos": {
+                "x": 34.518,
+                "y": 10.337
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.0787 mm",
+              "pos": {
+                "x": 35.788,
+                "y": 11.7137
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Pad 7 [unconnected-(U2-NC-Pad7)] of U2 on F.Cu",
+              "pos": {
+                "x": 34.518,
+                "y": 10.337
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.9987 mm",
+              "pos": {
+                "x": 34.7093,
+                "y": 11.7137
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1808 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on In2.Cu, length 0.6542 mm",
+              "pos": {
+                "x": 27.8287,
+                "y": 17.2843
+              }
+            },
+            {
+              "description": "Via [Net-(U4-FB)] on F.Cu - B.Cu",
+              "pos": {
+                "x": 27.6961,
+                "y": 16.7511
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1972 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [GND] of C11 on F.Cu",
+              "pos": {
+                "x": 37.615,
+                "y": 11.658
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.5156 mm",
+              "pos": {
+                "x": 37.615,
+                "y": 10.642
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1972 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [GND] of C15 on F.Cu",
+              "pos": {
+                "x": 34.312,
+                "y": 13.127
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.9987 mm",
+              "pos": {
+                "x": 34.7093,
+                "y": 11.7137
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1972 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [Net-(U3-GPIO)] of R11 on F.Cu",
+              "pos": {
+                "x": 28.41,
+                "y": 1.97
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.9164 mm",
+              "pos": {
+                "x": 27.394,
+                "y": 1.97
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.1194 mm",
+              "pos": {
+                "x": 26.8673,
+                "y": 1.8506
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.2634 mm",
+              "pos": {
+                "x": 29.745,
+                "y": 3.2293
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.5267 mm",
+              "pos": {
+                "x": 28.042,
+                "y": 3.263
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.7553 mm",
+              "pos": {
+                "x": 36.5433,
+                "y": 11.7137
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.7962 mm",
+              "pos": {
+                "x": 22.943,
+                "y": 1.2543
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.3767 mm",
+              "pos": {
+                "x": 35.788,
+                "y": 10.337
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.5156 mm",
+              "pos": {
+                "x": 37.615,
+                "y": 10.642
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.0997 mm",
+              "pos": {
+                "x": 25.3937,
+                "y": 0.6913
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.3143 mm",
+              "pos": {
+                "x": 25.4642,
+                "y": 0.7618
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.4000 mm",
+              "pos": {
+                "x": 29.4737,
+                "y": 7.15
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.6450 mm",
+              "pos": {
+                "x": 28.042,
+                "y": 2.618
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.9164 mm",
+              "pos": {
+                "x": 27.394,
+                "y": 1.97
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.0787 mm",
+              "pos": {
+                "x": 35.788,
+                "y": 11.7137
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.3767 mm",
+              "pos": {
+                "x": 35.788,
+                "y": 10.337
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.5398 mm",
+              "pos": {
+                "x": 25.7785,
+                "y": 0.7618
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.8877 mm",
+              "pos": {
+                "x": 23.506,
+                "y": 0.6913
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.9987 mm",
+              "pos": {
+                "x": 34.7093,
+                "y": 11.7137
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1742 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.2633 mm",
+              "pos": {
+                "x": 29.745,
+                "y": 2.966
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        }
+      ],
+      "other_only": [
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.3806 mm",
+              "pos": {
+                "x": 27.9546,
+                "y": 12.556
+              }
+            },
+            {
+              "description": "Via [/V12] on F.Cu - B.Cu",
+              "pos": {
+                "x": 28.152,
+                "y": 13.0327
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 5.0070 mm",
+              "pos": {
+                "x": 32.9616,
+                "y": 12.556
+              }
+            },
+            {
+              "description": "Via [/V12] on F.Cu - B.Cu",
+              "pos": {
+                "x": 28.152,
+                "y": 13.0327
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1277 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.6693 mm",
+              "pos": {
+                "x": 26.5648,
+                "y": 12.8251
+              }
+            },
+            {
+              "description": "Via [/U3TX_P] on F.Cu - B.Cu",
+              "pos": {
+                "x": 26.2493,
+                "y": 13.1838
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1277 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 1.1207 mm",
+              "pos": {
+                "x": 27.6855,
+                "y": 12.8251
+              }
+            },
+            {
+              "description": "Via [/U3TX_P] on F.Cu - B.Cu",
+              "pos": {
+                "x": 26.2493,
+                "y": 13.1838
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1373 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 1.1207 mm",
+              "pos": {
+                "x": 27.6855,
+                "y": 12.8251
+              }
+            },
+            {
+              "description": "Via [/U2_N] on F.Cu - B.Cu",
+              "pos": {
+                "x": 27.0729,
+                "y": 12.3378
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1549 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 0.7921 mm",
+              "pos": {
+                "x": 38.7847,
+                "y": 11.067
+              }
+            },
+            {
+              "description": "Via [/U2_N] on F.Cu - B.Cu",
+              "pos": {
+                "x": 38.6719,
+                "y": 11.7666
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1580 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [/U2_N] of R3 on F.Cu",
+              "pos": {
+                "x": 39.325,
+                "y": 11.525
+              }
+            },
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 1.1376 mm",
+              "pos": {
+                "x": 39.9223,
+                "y": 11.067
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1606 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 1.1207 mm",
+              "pos": {
+                "x": 27.6855,
+                "y": 12.8251
+              }
+            },
+            {
+              "description": "Via [/V12] on F.Cu - B.Cu",
+              "pos": {
+                "x": 28.152,
+                "y": 13.0327
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1679 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [/VBUS] of FB1 on B.Cu",
+              "pos": {
+                "x": 35.822,
+                "y": 13.514
+              }
+            },
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.1671 mm",
+              "pos": {
+                "x": 36.7059,
+                "y": 12.6061
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1742 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [/VBUS] of FB1 on B.Cu",
+              "pos": {
+                "x": 35.822,
+                "y": 13.514
+              }
+            },
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.7720 mm",
+              "pos": {
+                "x": 37.2518,
+                "y": 13.152
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1898 mm)",
+          "items": [
+            {
+              "description": "Pad 2 [Net-(U3-VDD5)] of FB1 on B.Cu",
+              "pos": {
+                "x": 33.79,
+                "y": 13.514
+              }
+            },
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 5.0070 mm",
+              "pos": {
+                "x": 32.9616,
+                "y": 12.556
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1950 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 0.5151 mm",
+              "pos": {
+                "x": 25.55,
+                "y": 12.0491
+              }
+            },
+            {
+              "description": "Via [/U3TX_N] on F.Cu - B.Cu",
+              "pos": {
+                "x": 25.8897,
+                "y": 12.3518
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1950 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 0.6436 mm",
+              "pos": {
+                "x": 25.0949,
+                "y": 12.5042
+              }
+            },
+            {
+              "description": "Via [/U3TX_N] on F.Cu - B.Cu",
+              "pos": {
+                "x": 25.8897,
+                "y": 12.3518
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1990 mm)",
+          "items": [
+            {
+              "description": "Pad 17 [GND] of U3 on F.Cu",
+              "pos": {
+                "x": 25.15,
+                "y": 11.5335
+              }
+            },
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 0.6436 mm",
+              "pos": {
+                "x": 25.0949,
+                "y": 12.5042
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on F.Cu, length 0.1706 mm",
+              "pos": {
+                "x": 40.0313,
+                "y": 7.706
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on F.Cu, length 0.5167 mm",
+              "pos": {
+                "x": 40.548,
+                "y": 7.706
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on F.Cu, length 0.8051 mm",
+              "pos": {
+                "x": 39.9107,
+                "y": 7.5854
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.2018 mm",
+              "pos": {
+                "x": 26.0915,
+                "y": 12.3518
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.3806 mm",
+              "pos": {
+                "x": 27.9546,
+                "y": 12.556
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.6693 mm",
+              "pos": {
+                "x": 26.5648,
+                "y": 12.8251
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 1.1207 mm",
+              "pos": {
+                "x": 27.6855,
+                "y": 12.8251
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on B.Cu, length 0.4748 mm",
+              "pos": {
+                "x": 26.2493,
+                "y": 13.1838
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on B.Cu, length 0.9611 mm",
+              "pos": {
+                "x": 25.7745,
+                "y": 13.1838
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 0.7921 mm",
+              "pos": {
+                "x": 38.7847,
+                "y": 11.067
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 1.1376 mm",
+              "pos": {
+                "x": 39.9223,
+                "y": 11.067
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.7147 mm",
+              "pos": {
+                "x": 33.467,
+                "y": 12.0506
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 5.0070 mm",
+              "pos": {
+                "x": 32.9616,
+                "y": 12.556
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 0.6436 mm",
+              "pos": {
+                "x": 25.0949,
+                "y": 12.5042
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1896 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_P] on F.Cu, length 0.5151 mm",
+              "pos": {
+                "x": 25.55,
+                "y": 12.0491
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        }
+      ],
+      "totals": [
+        1081,
+        1081
+      ],
+      "types": [
+        {
+          "clearance": 501,
+          "copper_edge_clearance": 2,
+          "drill_out_of_range": 112,
+          "hole_clearance": 199,
+          "isolated_copper": 19,
+          "lib_footprint_issues": 52,
+          "nonmirrored_text_on_back_layer": 8,
+          "silk_over_copper": 16,
+          "silk_overlap": 8,
+          "text_height": 52,
+          "via_diameter": 112
+        },
+        {
+          "clearance": 501,
+          "copper_edge_clearance": 2,
+          "drill_out_of_range": 112,
+          "hole_clearance": 199,
+          "isolated_copper": 19,
+          "lib_footprint_issues": 52,
+          "nonmirrored_text_on_back_layer": 8,
+          "silk_over_copper": 16,
+          "silk_overlap": 8,
+          "text_height": 52,
+          "via_diameter": 112
+        }
+      ]
+    }
+  },
+  "repeat": {
+    "budget_flags": [
+      {
+        "clearance": {
+          "budget": 499,
+          "completeness": "UNKNOWN",
+          "reported": 501
+        },
+        "hole_clearance": {
+          "budget": 199,
+          "completeness": "UNKNOWN",
+          "reported": 199
+        }
+      },
+      {
+        "clearance": {
+          "budget": 499,
+          "completeness": "UNKNOWN",
+          "reported": 501
+        },
+        "hole_clearance": {
+          "budget": 199,
+          "completeness": "UNKNOWN",
+          "reported": 199
+        }
+      }
+    ],
+    "comparison": [
+      "copy",
+      "repeat"
+    ],
+    "schematic_parity": {
+      "copy_only": [],
+      "other_only": [],
+      "totals": [
+        0,
+        0
+      ],
+      "types": [
+        {},
+        {}
+      ]
+    },
+    "unconnected_items": {
+      "copy_only": [],
+      "other_only": [],
+      "totals": [
+        1,
+        1
+      ],
+      "types": [
+        {
+          "unconnected_items": 1
+        },
+        {
+          "unconnected_items": 1
+        }
+      ]
+    },
+    "violations": {
+      "copy_only": [
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Pad 7 [unconnected-(U2-NC-Pad7)] of U2 on F.Cu",
+              "pos": {
+                "x": 34.518,
+                "y": 10.337
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.0787 mm",
+              "pos": {
+                "x": 35.788,
+                "y": 11.7137
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Pad 7 [unconnected-(U2-NC-Pad7)] of U2 on F.Cu",
+              "pos": {
+                "x": 34.518,
+                "y": 10.337
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.9987 mm",
+              "pos": {
+                "x": 34.7093,
+                "y": 11.7137
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1972 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [GND] of C11 on F.Cu",
+              "pos": {
+                "x": 37.615,
+                "y": 11.658
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.5156 mm",
+              "pos": {
+                "x": 37.615,
+                "y": 10.642
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1972 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [GND] of C15 on F.Cu",
+              "pos": {
+                "x": 34.312,
+                "y": 13.127
+              }
+            },
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.9987 mm",
+              "pos": {
+                "x": 34.7093,
+                "y": 11.7137
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.2634 mm",
+              "pos": {
+                "x": 29.745,
+                "y": 3.2293
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.5267 mm",
+              "pos": {
+                "x": 28.042,
+                "y": 3.263
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.7553 mm",
+              "pos": {
+                "x": 36.5433,
+                "y": 11.7137
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.3767 mm",
+              "pos": {
+                "x": 35.788,
+                "y": 10.337
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1195 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.5156 mm",
+              "pos": {
+                "x": 37.615,
+                "y": 10.642
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.4000 mm",
+              "pos": {
+                "x": 29.4737,
+                "y": 7.15
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.0787 mm",
+              "pos": {
+                "x": 35.788,
+                "y": 11.7137
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.3767 mm",
+              "pos": {
+                "x": 35.788,
+                "y": 10.337
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 1.9987 mm",
+              "pos": {
+                "x": 34.7093,
+                "y": 11.7137
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1742 mm)",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.2633 mm",
+              "pos": {
+                "x": 29.745,
+                "y": 2.966
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        }
+      ],
+      "other_only": [
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1209 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on In2.Cu, length 0.2554 mm",
+              "pos": {
+                "x": 28.2913,
+                "y": 16.8217
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1210 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-GPIO)] on In2.Cu, length 0.8848 mm",
+              "pos": {
+                "x": 30.6143,
+                "y": 7.439
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1210 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-GPIO)] on In2.Cu, length 1.3680 mm",
+              "pos": {
+                "x": 29.647,
+                "y": 6.4717
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-GPIO)] on In2.Cu, length 2.8345 mm",
+              "pos": {
+                "x": 29.647,
+                "y": 3.6372
+              }
+            },
+            {
+              "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 1.9539 mm",
+              "pos": {
+                "x": 31.3153,
+                "y": 2.5583
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-GPIO)] on In2.Cu, length 2.8345 mm",
+              "pos": {
+                "x": 29.647,
+                "y": 3.6372
+              }
+            },
+            {
+              "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 2.2682 mm",
+              "pos": {
+                "x": 29.9337,
+                "y": 3.9399
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-GPIO)] on In2.Cu, length 2.8345 mm",
+              "pos": {
+                "x": 29.647,
+                "y": 3.6372
+              }
+            },
+            {
+              "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 2.9427 mm",
+              "pos": {
+                "x": 29.9337,
+                "y": 6.2081
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1568 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-GPIO)] on In2.Cu, length 2.8345 mm",
+              "pos": {
+                "x": 29.647,
+                "y": 3.6372
+              }
+            },
+            {
+              "description": "Zone [GND] on In2.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1840 mm)",
+          "items": [
+            {
+              "description": "Pad 1 [GND] of C6 on F.Cu",
+              "pos": {
+                "x": 29.745,
+                "y": 1.95
+              }
+            },
+            {
+              "description": "Track [Net-(U3-GPIO)] on F.Cu, length 0.6459 mm",
+              "pos": {
+                "x": 28.8667,
+                "y": 1.97
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1898 mm)",
+          "items": [
+            {
+              "description": "Pad 2 [Net-(U3-VDD5)] of FB1 on B.Cu",
+              "pos": {
+                "x": 33.79,
+                "y": 13.514
+              }
+            },
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 5.0070 mm",
+              "pos": {
+                "x": 32.9616,
+                "y": 12.556
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on F.Cu, length 0.0987 mm",
+              "pos": {
+                "x": 23.1487,
+                "y": 17.3417
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on F.Cu, length 0.8067 mm",
+              "pos": {
+                "x": 23.05,
+                "y": 16.535
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1196 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-GPIO)] on F.Cu, length 0.6459 mm",
+              "pos": {
+                "x": 28.8667,
+                "y": 1.97
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.1200 mm)",
+          "items": [
+            {
+              "description": "Track [/U3TX_N] on B.Cu, length 0.7147 mm",
+              "pos": {
+                "x": 33.467,
+                "y": 12.0506
+              }
+            },
+            {
+              "description": "Zone [GND] on B.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        },
+        {
+          "description": "Clearance violation (zone clearance 0.2200 mm; actual 0.2010 mm)",
+          "items": [
+            {
+              "description": "Track [Net-(U3-CKXTAL2)] on F.Cu, length 0.1885 mm",
+              "pos": {
+                "x": 23.282,
+                "y": 17.475
+              }
+            },
+            {
+              "description": "Zone [GND] on F.Cu",
+              "pos": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "severity": "error",
+          "type": "clearance"
+        }
+      ],
+      "totals": [
+        1081,
+        1081
+      ],
+      "types": [
+        {
+          "clearance": 501,
+          "copper_edge_clearance": 2,
+          "drill_out_of_range": 112,
+          "hole_clearance": 199,
+          "isolated_copper": 19,
+          "lib_footprint_issues": 52,
+          "nonmirrored_text_on_back_layer": 8,
+          "silk_over_copper": 16,
+          "silk_overlap": 8,
+          "text_height": 52,
+          "via_diameter": 112
+        },
+        {
+          "clearance": 501,
+          "copper_edge_clearance": 2,
+          "drill_out_of_range": 112,
+          "hole_clearance": 199,
+          "isolated_copper": 19,
+          "lib_footprint_issues": 52,
+          "nonmirrored_text_on_back_layer": 8,
+          "silk_over_copper": 16,
+          "silk_overlap": 8,
+          "text_height": 52,
+          "via_diameter": 112
+        }
+      ]
+    }
+  }
+}
