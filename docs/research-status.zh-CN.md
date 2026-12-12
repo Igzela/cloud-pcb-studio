@@ -3,6 +3,7 @@
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
 ## 2026 年 12 月 12 日 · 参考铜分裂与分片
+[主线回归](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48925629667)通过。Case 5 局部板合并 41 处分片，孤铜警告由 98 降至 64，四层原生铜图对称差为零。扩至七块活动基线后，463 处合并均保持保存面并集，但 28 组原生导出有 7 组绘制指令改变。下一轮用未合并的读写副本隔离序列化差异，验证边界点保留策略。实验仍未晋升。[七板对照与原生差异](../artifacts/optimization/diagnostics/20261212-reference-seam-batch/README.md)
 
 主线 `578f08a` 新增逐层保存面分裂与合并定位，合并树与 432 项本地测试通过的树一致。测试覆盖总面积与区域数同时持平、区域内部已分裂的情况。七板自比较 27 层可测，未误报分裂或合并。第 28 层保留 UNKNOWN。[PR #47](https://github.com/Igzela/cloud-pcb-studio/pull/47) · [七板结果](../artifacts/optimization/diagnostics/20261212-reference-fill-regression/README.md)
 

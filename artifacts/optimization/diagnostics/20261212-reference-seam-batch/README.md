@@ -16,3 +16,23 @@ kicad-cli pcb export gerbers -l F.Cu,In1.Cu,In2.Cu,B.Cu -o "$out/cam/" "$out/loc
 source scripts/env.sh
 PYTHONPATH=".:$unpacked" python "$archive/../20261212-case5-in1-seam/compare_artwork.py" "$unpacked/candidate-gerber" "$out/cam"
 ```
+
+## 七板复查与拒绝原因
+
+另从 20261122 活动基线独立执行，顺序为 Case 1、2、3、4、5、10、11。五个合成对照验证了共边、1 nm 间隙、点接触、异网孔和相交。463 处合并均在保存重读后维持原分区的平面并集。Case 11 的无效顶层分区仍跳过。七板的原生 DRC 首次尝试在 Case 1 控制组中断，本次完整复查范围为四层铜图导出。
+
+两组旧格式输入各去掉已不支持的实心填充模式字段，KiCad 9.0.2 提示按最佳努力转换。直接解析原生区轮廓时，28 组均遇到无效区域，严格区域比较保留 UNKNOWN。另行在绝对 4:6 毫米坐标下检查原始指令，剔除生成日期后 21 组一致，7 组仍有差异。涉及 Case 2 顶层、Case 4 内层二、Case 5 与 10 顶底层、Case 11 内层二。共 9 个删点和 2 个坐标替换，最大单次删点对应三角形面积为 826909.5 nm²。这是相邻顶点的局部数值，尚未建立最后曝光铜面的等价证明。保留实验实现，禁止据此替换默认序列化。
+
+[保存板统计](seven-stats.json) · [原生指令与摘要](commands.json) · [七组差异图](changed-layers.tar.gz) · [严格区域比较](unsupported-regions.json)
+
+从主线根目录重放。运行目录为原始基线轮次，结果目录使用全新空目录。
+
+```bash
+source scripts/env.sh
+python "$archive/check_seams.py"
+bash "$archive/export.sh" "$run" "$out"
+source scripts/env.sh
+python "$archive/compare_commands.py" "$out"
+source scripts/env.sh
+python "$archive/compare_layers.py" "$out" case1 case2 case3 case4 case5 case10 case11
+```
