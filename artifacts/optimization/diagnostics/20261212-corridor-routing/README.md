@@ -1,0 +1,44 @@
+# 预留短双端网的原生单轮对照
+
+接续[仅导入诊断](../20261212-blind-corridors/README.md)，使用同一批有候选的公开板，按已归档 DSN 摘要重建原件与固定线输入。只改变是否预留该线。FastRoute 0.1.14，基于活动基线逐板读取差分对及禁止缩颈的类别。每臂一个起点、一个自动布线线程、一轮自动布线、关闭优化器、count 模式，保留程序的阶段时间限制和外部 150 秒超时。所有类别参与。每臂只执行一次，六次退出码均为零。
+
+按主线 eee7e01 的构板规则恢复禁布区、供电岛与四层覆铜。固定臂合并前先在原底板放回预留线。另存重读后独立检查端子、短路、开路、过孔压盘、差分与参考铜。保护线核对采用 [PR #52](https://github.com/Igzela/cloud-pcb-studio/pull/52) 的局部覆盖次数检查。固定臂的 SES 均未重复输出目标网，保存板目标线全部保留。六份端子清单匹配，独立短路和过孔压盘均为零。两臂目标网在三个案例中都已连接，不能声称是预留解决了活动基线开路。
+
+| 公开板 | 原生未连接 | 独立开路网 | 新开路网 | 恢复网 | 间距违规 | In2 参考铜变化 mm² |
+|---|---|---|---|---|---|---|
+| 1 | 5 → 5 | 5 → 5 | 2 | 2 | 0 → 0 | −66.724465 |
+| 4 | 10 → 15 | 9 → 14 | 9 | 4 | 2 → 2 | +7.216129 |
+| 5 | 18 → 17 | 14 → 12 | 4 | 6 | 0 → 0 | −51.241779 |
+
+拒绝统一启用。Case 5 的 /U3SRX 两线均新增开路，差分从 PASS 变 UNKNOWN。/U2 从 FAIL 变 PASS，/U3TX 从 UNKNOWN 变 PASS。参考铜数字是保存面并集面积的净变化，不能替代局部回流测量。该对照采用短预算，未运行生产优化和完整七板轮次，不更新活动基线。
+
+[逐网变化](delta.json) · [逐网退步复核](regressions.json) · [保护线反例](overlap.json) · [原生报告、SES、参数、日志和保存板测量](native.tar.gz) · [归档清单](checksums.json)
+
+[PR #53](https://github.com/Igzela/cloud-pcb-studio/pull/53) 的复核只使用本次真实开路分量记录，在三个案例分别识别 2、9、6 个退步。Case 5 除四个新开路外，另有两个已断开的网络分裂加重。任何一项都足以阻止晋升。此检查不评估同一网分量数相同但端子分组改变的情形。
+
+## 复核
+
+从合入上述两项改进的仓库根目录执行。w 指向本归档绝对目录。可直接用归档复核，不必重新布线。
+
+```bash
+export PYTHONPATH="$PWD:${PYTHONPATH:-}"
+saved=$(mktemp -d)
+tar xzf "$w/native.tar.gz" -C "$saved"
+source scripts/env.sh
+python "$w/check_archive.py" "$saved" > "$saved/checksums.json"
+cmp "$w/checksums.json" "$saved/checksums.json"
+source scripts/env.sh
+python "$w/delta.py" "$saved"
+source scripts/env.sh
+python "$w/replay_guard.py" "$saved"
+```
+
+需要从头执行时，run 为冻结活动基线目录，out 必须是不存在的新目录。原生 CLI 文件摘要见 tool.sha256。重跑时间和部分原生执行细节可能变化，不据此筛选结果。
+
+```bash
+bash "$w/route.sh" "$run" "$out" "$PWD/bin/fastroute"
+source scripts/env.sh
+python "$w/analyze.py" "$run" "$out"
+source scripts/env.sh
+python "$w/overlap.py" "$run"/case{1,2,3,4,5,10,11}
+```
