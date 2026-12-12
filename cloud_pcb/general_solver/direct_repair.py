@@ -42,6 +42,7 @@ class _Obstacle:
     # polygonized copper. Distances are tested against it as well as clearance.
     extra_radius_mm: float = 0.
     drill_owner: int | None = None
+    zone_clearance_mm: float = 0.
 
 
 def _point(position) -> tuple[float, float]:
@@ -109,10 +110,10 @@ def _board_obstacles(board, keepouts):
     if len(names) != len(board.nets) or len(set(names.values())) != len(names):
         raise ValueError("duplicate net data")
 
-    def add(layers, geometry, *, net=None, extra_radius_mm=0., drill_owner=None):
+    def add(layers, geometry, *, net=None, extra_radius_mm=0., drill_owner=None, zone_clearance_mm=0.):
         if geometry.is_empty or not geometry.is_valid:
             raise ValueError("invalid copper or hole geometry")
-        item = _Obstacle(geometry, net, extra_radius_mm, drill_owner)
+        item = _Obstacle(geometry, net, extra_radius_mm, drill_owner, zone_clearance_mm)
         for layer in layers:
             obstacles[layer].append(item)
 
@@ -188,9 +189,12 @@ def _board_obstacles(board, keepouts):
                         _polygon([_point(p) for p in polygon.coordinates]))
         else:
             for polygon in zone.filledPolygons:
+                gap = _finite(zone.clearance)
+                if gap < 0:
+                    raise ValueError("negative zone clearance")
                 add(_copper_layers([polygon.layer]),
                     _polygon([_point(p) for p in polygon.coordinates]),
-                    net=names.get(zone.net))
+                    net=names.get(zone.net), zone_clearance_mm=gap)
 
     for keepout in keepouts:
         kind = keepout.get("dsn_kind", "keepout")
@@ -238,7 +242,7 @@ def _can_fit(centerline, layer, net, width, drill_owners, board_poly, obstacles,
     for obstacle in obstacles[layer]:
         if obstacle.net == net or obstacle.drill_owner in drill_owners:
             continue
-        clearance = max(clearances[net], clearances[obstacle.net])
+        clearance = max(clearances[net], clearances[obstacle.net], obstacle.zone_clearance_mm)
         if centerline.distance(obstacle.geometry) < radius + clearance + obstacle.extra_radius_mm + GRID_MARGIN_MM:
             return False
     return True
