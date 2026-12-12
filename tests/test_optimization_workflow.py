@@ -769,3 +769,59 @@ def test_resume_rejects_incompatible_donor_before_work(resume_round, drift, erro
         workflow.run_round(attempt.args)
     assert list(attempt.donor.parent.iterdir()) == [attempt.donor]
     assert not attempt.commands
+
+
+def test_terminal_inventory_rejects_false_repair_and_repeated_pad_loss(tmp_path):
+    from kiutils.board import Board
+    from kiutils.footprint import Footprint, Pad
+    from kiutils.items.brditems import Segment
+    from kiutils.items.common import Net, Position
+
+    board = Board.create_new()
+    board.nets = [Net(0, ''), Net(1, 'rail')]
+    board.traceItems.append(Segment(start=Position(X=2, Y=2), end=Position(X=3, Y=2),
+                                    width=.10, layer='F.Cu', net=1,
+                                    tstamp='12345678-1234-4321-1234-123456789abc'))
+    fp = Footprint(entryName='test', position=Position(X=2, Y=2), properties={'Reference': 'X1'})
+    fp.pads = [Pad(number='1', type='smd', shape='rect', position=Position(X=x, Y=0),
+                   size=Position(X=.4, Y=.4), layers=['F.Cu'], net=Net(1, 'rail')) for x in (0, 2)]
+    board.footprints.append(fp)
+    spec = {'components': [], 'nets': {'rail': [['X1', '1'], ['X1', '1']]}}
+    pcb = tmp_path / 'candidate.kicad_pcb'
+    board.to_file(str(pcb))
+    assert not report_metrics(report(), spec=spec)["hard_pass"]
+    before = report_metrics(report(opens=1, unrouted=1), pcb, spec)
+    assert before['terminal_inventory']['status'] == 'PASS'
+    assert not before['evidence_errors']
+    fp.pads[1].net = None
+    board.to_file(str(pcb))
+    after = report_metrics(report(), pcb, spec)
+    assert after['terminal_inventory']['differences'] == [
+        dict(net='rail', ref='X1', pad='1', expected=2, observed=1)]
+    assert 'terminal_inventory_matches' in after['failed_gates']
+    assert not after['hard_pass']
+    decision = compare_candidate({'x': before}, {'x': after}, full_suite=True, tests_passed=True)
+    assert not decision['eligible_for_baseline']
+
+
+def test_terminal_inventory_checks_copper_and_board_net_table():
+    from kiutils.board import Board
+    from kiutils.footprint import Footprint, Pad
+    from kiutils.items.common import Net
+    from cloud_pcb.verify_gate.terminal_inventory import audit_terminal_inventory
+
+    board = Board.create_new()
+    board.nets = [Net(0, ''), Net(1, 'rail'), Net(2, 'other')]
+    pad = Pad(number='2', type='thru_hole', layers=['*.Cu'], net=Net(1, 'rail'))
+    board.footprints = [Footprint(properties={'Reference': 'J1'}, pads=[pad])]
+    spec = {'nets': {'rail': [['J1', '2']]}}
+    assert audit_terminal_inventory(board, spec)['passed']
+    pad.layers = ['F.Mask']
+    assert not audit_terminal_inventory(board, spec)['passed']
+    pad.layers = ['B.Cu']
+    pad.net = Net(2, 'rail')
+    assert audit_terminal_inventory(board, spec)['net_conflicts']
+    pad.net = Net(2, 'other')
+    assert len(audit_terminal_inventory(board, spec)['differences']) == 2
+    for invalid in ({}, {'nets': {}}, {'nets': {'rail': ['J1']}}):
+        assert audit_terminal_inventory(board, invalid)['status'] == 'UNKNOWN'

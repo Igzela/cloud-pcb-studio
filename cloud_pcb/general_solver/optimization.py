@@ -125,14 +125,25 @@ def report_metrics(report, pcb=None, spec=None, *, verify_drills=False):
             measured_audit = {key: drills[key] for key in ('passed', 'groups', 'issues')}
             if gates.get(FABRICATION_DRILL_GATE) is not drills['passed'] or published_audit.get('fabrication_drills') != measured_audit:
                 errors.append('reported fabrication drill evidence contradicts the serialized PCB or drill files')
+    if pcb is None and spec is not None and ('nets' in spec or spec.get('components')):
+        failed.add('terminal_inventory_matches')
+        errors.append('serialized PCB required to verify declared terminals')
     if pcb is not None and spec is not None:
         from kiutils.board import Board
         from cloud_pcb.general_solver.compare_reference import _extract_metrics
         from cloud_pcb.verify_gate.differential_paths import measure_differential_paths
+        from cloud_pcb.verify_gate.terminal_inventory import audit_terminal_inventory
+        board = Board.from_file(str(pcb))
+        if 'nets' in spec or spec.get('components'):
+            inventory = audit_terminal_inventory(board, spec)
+            derived['terminal_inventory'] = inventory
+            if not inventory['passed']:
+                failed.add('terminal_inventory_matches')
+                errors.append('declared terminals could not be verified against the serialized PCB')
         measured=_extract_metrics(Path(pcb),'optimization candidate',spec=spec,independent_audit=False)
         values['cap_distance_mm']=measured['avg_decoupling_dist_mm']; values['wirelength_mm']=measured['total_wirelength_mm']
         if spec.get('design_requirements', {}).get('differential_pairs'):
-            derived['differential_paths'] = measure_differential_paths(Board.from_file(str(pcb)), spec)
+            derived['differential_paths'] = measure_differential_paths(board, spec)
     return dict(values=values, failed_gates=sorted(failed), hard_pass=not errors and bool(gates) and not failed,
                 evidence_errors=errors, **derived)
 
