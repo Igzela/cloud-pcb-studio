@@ -79,47 +79,48 @@ def cam_connected(copper, plated):
     return nx.has_path(graph,2,18)
 
 
-root = Path(sys.argv[1])
-root.mkdir()
-results = {}
-for name,parts,bridge in [('whole',[(1,19)],False),('edge',[(1,10),(10,19)],False),
-                          ('overlap',[(1,10.01),(9.99,19)],False),
-                          ('strap',[(1,10),(10,19)],True),
-                          ('gap',[(1,9.5),(10.5,19)],False),
-                          ('microgap',[(1,10),(10.005,19)],False)]:
-    out = root/name
-    out.mkdir()
-    path = out/'board.kicad_pcb'
-    path.write_text(fixture(parts,bridge))
-    native = []
-    for i in range(2):
-        file = out/f'drc{i}.json'
-        run('drc','--all-track-errors','--format','json','-o',file,path)
-        data = json.loads(file.read_text())
-        native.append(dict(opens=len(data['unconnected_items']),
-                           violations=Counter((v['severity']+' '+v['type']) for v in data['violations'])))
-    run('export','gerbers','-l','F.Cu,B.Cu','-o',str(out)+'/',path)
-    run('export','drill','--excellon-separate-th','-o',str(out)+'/',path)
-    pth,npth = (out/('board-'+s+'.drl') for s in ('PTH','NPTH'))
-    strict = audit_fabrication_drill_files(path,pth,npth,y_flip_mm=0)
-    assert strict["passed"], strict
-    copper = {side:_gerber_layer_union(out/f'board-{side}_Cu.{ext}')[0]
-              for side,ext in [('F','gtl'),('B','gbl')]}
-    if name=='whole':
-        reference = copper
-    delta = {side:round(g.symmetric_difference(reference[side]).area,8) for side,g in copper.items()}
-    connected = cam_connected(copper,pth)
-    saved = _check_kicad_drc_and_lvs(path)
-    assert connected==(name not in ('gap','microgap'))
-    assert connected==bool(not saved['lvs_opens'])
-    assert native[0]==native[1]
-    assert not native[0]["violations"]
-    assert delta["B"] == 0 and delta["F"] == {"gap":8.0,"microgap":.04}.get(name,0.)
-    negative = out/"missing.drl"
-    negative.write_bytes(pth.read_bytes().replace(b"X17.0Y-5.0",b""))
-    assert audit_fabrication_drill_files(path,negative,npth,y_flip_mm=0)["status"]=="FAIL"
-    assert not cam_connected(copper,negative)
-    results[name] = dict(native=native,strict_xnc=strict['status'],delta_mm2=delta,cam_connected=connected,
-                         lvs_opens=saved['lvs_opens'],drills=strict['groups'])
-    print(name,native[0],delta,connected,file=sys.stderr)
-print(json.dumps(results,indent=2))
+if __name__ == "__main__":
+    root = Path(sys.argv[1])
+    root.mkdir()
+    results = {}
+    for name,parts,bridge in [('whole',[(1,19)],False),('edge',[(1,10),(10,19)],False),
+                              ('overlap',[(1,10.01),(9.99,19)],False),
+                              ('strap',[(1,10),(10,19)],True),
+                              ('gap',[(1,9.5),(10.5,19)],False),
+                              ('microgap',[(1,10),(10.005,19)],False)]:
+        out = root/name
+        out.mkdir()
+        path = out/'board.kicad_pcb'
+        path.write_text(fixture(parts,bridge))
+        native = []
+        for i in range(2):
+            file = out/f'drc{i}.json'
+            run('drc','--all-track-errors','--format','json','-o',file,path)
+            data = json.loads(file.read_text())
+            native.append(dict(opens=len(data['unconnected_items']),
+                               violations=Counter((v['severity']+' '+v['type']) for v in data['violations'])))
+        run('export','gerbers','-l','F.Cu,B.Cu','-o',str(out)+'/',path)
+        run('export','drill','--excellon-separate-th','-o',str(out)+'/',path)
+        pth,npth = (out/('board-'+s+'.drl') for s in ('PTH','NPTH'))
+        strict = audit_fabrication_drill_files(path,pth,npth,y_flip_mm=0)
+        assert strict["passed"], strict
+        copper = {side:_gerber_layer_union(out/f'board-{side}_Cu.{ext}')[0]
+                  for side,ext in [('F','gtl'),('B','gbl')]}
+        if name=='whole':
+            reference = copper
+        delta = {side:round(g.symmetric_difference(reference[side]).area,8) for side,g in copper.items()}
+        connected = cam_connected(copper,pth)
+        saved = _check_kicad_drc_and_lvs(path)
+        assert connected==(name not in ('gap','microgap'))
+        assert connected==bool(not saved['lvs_opens'])
+        assert native[0]==native[1]
+        assert not native[0]["violations"]
+        assert delta["B"] == 0 and delta["F"] == {"gap":8.0,"microgap":.04}.get(name,0.)
+        negative = out/"missing.drl"
+        negative.write_bytes(pth.read_bytes().replace(b"X17.0Y-5.0",b""))
+        assert audit_fabrication_drill_files(path,negative,npth,y_flip_mm=0)["status"]=="FAIL"
+        assert not cam_connected(copper,negative)
+        results[name] = dict(native=native,strict_xnc=strict['status'],delta_mm2=delta,cam_connected=connected,
+                             lvs_opens=saved['lvs_opens'],drills=strict['groups'])
+        print(name,native[0],delta,connected,file=sys.stderr)
+    print(json.dumps(results,indent=2))
