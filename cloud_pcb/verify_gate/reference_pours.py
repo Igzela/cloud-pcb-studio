@@ -3,6 +3,7 @@
 from collections import defaultdict
 import math
 
+from shapely import STRtree, get_parts
 from shapely.errors import GEOSException
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
@@ -59,6 +60,33 @@ def _regions(geometry):
     ]
 
 
+def _fill_topology(before, after):
+    """Count splits and merges of planar fill regions with shared interior area."""
+    baseline = get_parts(before)
+    candidate = get_parts(after)
+    tree = STRtree(candidate)
+    parents = [0] * len(candidate)
+    splits = []
+    for region in baseline:
+        children = []
+        for index in tree.query(region):
+            # Edge or point contact alone cannot establish retained copper.
+            if region.relate_pattern(candidate[index], '2********'):
+                children.append(candidate[index])
+                parents[index] += 1
+        if len(children) > 1:
+            children.sort(key=lambda piece: (-piece.area, piece.bounds))
+            splits.append(dict(
+                baseline_bounds_xyxy_mm=list(region.bounds),
+                candidate_regions=len(children),
+                smallest_region_bounds_xyxy_mm=list(children[-1].bounds),
+                smallest_region_area_mm2=round(children[-1].area, 9),
+            ))
+    return dict(baseline_regions=len(baseline), candidate_regions=len(candidate),
+                merged_regions=sum(count > 1 for count in parents),
+                splits=sorted(splits, key=lambda item: item['baseline_bounds_xyxy_mm']))
+
+
 def compare_reference_pours(baseline, candidate, net_name, layers=()):
     """Measure union area and local area changes without certifying return paths."""
     old, old_issues, invalid_old = _collect_fills(baseline, net_name)
@@ -84,6 +112,7 @@ def compare_reference_pours(baseline, candidate, net_name, layers=()):
                 status='MEASURED', baseline_area_mm2=round(before.area, 6), candidate_area_mm2=round(after.area, 6),
                 change_mm2=round(after.area - before.area, 6),
                 added_area_mm2=round(added.area, 6), removed_area_mm2=round(removed.area, 6),
+                fill_topology=_fill_topology(before, after),
                 largest_added_regions=_regions(added), largest_removed_regions=_regions(removed),
             )
         except GEOSException as exc:
