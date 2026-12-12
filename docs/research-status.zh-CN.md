@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 参考铜接触与差分投影
+
+主线 [#56](https://github.com/Igzela/cloud-pcb-studio/pull/56) 已合入 d91333a。参考铜比较现定位整块增删，独立检查每个保存分区与同网铜件的接触。475 项本地测试通过，耗时 107.95 秒。PR CI 通过 474 项、跳过 1 项。主线合并树与本地全测树一致。未改布线器、冻结基线或密封集。
+
+[七板自比较和重分区对照](../artifacts/optimization/diagnostics/20261212-reference-contact/README.md)在 27 个可测层记录 154 个内层无接触区，原 Case 11 顶层自交保留 UNKNOWN。Case 5 实验副本复现 0.878615 mm² 孤铜。仅拆分保存多边形也能使 KiCad 顶层孤铜警告从 18 增至 75，分区数和无接触筛查均不变。警告保留，不能按条数推断孤铜数量。
+
+32 条差分线中 18 条有可测外层投影。Case 5 三条线共约 4.552 mm 落在无接触区。下一轮优先沿最大受影响区寻找符合间距的地网贯通孔或已有地铜桥接方案，检验真实连通、禁布区、其他供电岛和差分几何。悬空铜件间的接触仍需多层连通复核。不可仅因投影改善而晋升。
+
 ## 2026 年 12 月 12 日 · 开路分组、覆铜间距与局部修复
 
 主线 [#54](https://github.com/Igzela/cloud-pcb-studio/pull/54) 已合入 1eb1927，461 项本地测试通过，PR 和合并后 CI 通过。Case 4 的 /ESP_EN 总分量数不变但 U1-3 被拆出，三板退步数修正为 2、10、6。

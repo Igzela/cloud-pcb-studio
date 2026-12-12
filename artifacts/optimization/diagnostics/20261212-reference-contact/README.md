@@ -44,3 +44,20 @@ python "$w/partition.py" "$saved/case5/source"
 source scripts/env.sh
 python -m scripts.compare_reference_pours "$saved/case5/source/result.kicad_pcb" "$saved/case5/source/weighted.kicad_pcb" --net GND --layer F.Cu
 ```
+
+## 差分线下方的无接触铜
+
+[逐线位置和长度](coverage.json)沿用[前次投影](../20261212-corridor-routing/projection.py)，仅测端到端证据明确、没有端子捷径的外层中心线。顶层对应 In1，底层对应 In2，填充向内收缩 0.1 mm。对 32 条线中的 18 条获得有效长度，14 条保持 UNKNOWN。按边界和面积唯一匹配无接触区，既直接量交集，也从填充并集中剔除后重测未覆盖长度。两种计算对每条可测线相差不足 0.000001 mm。
+
+| Case 5 网络 | 原未覆盖 mm | 增量 mm | 排除无接触铜后未覆盖 mm |
+|---|---:|---:|---:|
+| /U2_P | 3.208549 | 0.968723 | 4.177272 |
+| /U2_N | 10.690416 | 0.535724 | 11.226141 |
+| /U3TX_N | 10.970799 | 3.047708 | 14.018507 |
+
+其余 15 条可测线增量为零。保留的铜可能经由悬空走线或未接地过孔形成局部连接，不能把剩余投影长度作为可靠回流长度。该对照只测保存几何，不改变布线和晋升规则。
+
+```bash
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$w/coverage.py" "$run"
+```
