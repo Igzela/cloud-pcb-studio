@@ -22,7 +22,7 @@ def connected(outline, blocked, ends):
     return 'SAME_REGION' if set(ids[0]).intersection(ids[1]) else 'SEPARATED'
 
 
-def measure(path, probe):
+def geometry(path, probe, omit_tracks=(), omit_vias=()):
     if digest(path) != probe['source_sha256']:
         raise ValueError('Source mismatch')
     board = Board.from_file(str(path))
@@ -50,10 +50,10 @@ def measure(path, probe):
         if name == net:
             continue
         if isinstance(t, Via):
-            if layer in t.layers:
+            if layer in t.layers and name not in omit_vias:
                 routes[name].append(Point(t.position.X,t.position.Y).buffer(t.size/2))
         elif isinstance(t, Segment):
-            if t.layer == layer:
+            if t.layer == layer and name not in omit_tracks:
                 routes[name].append(LineString([(t.start.X,t.start.Y),(t.end.X,t.end.Y)]).buffer(t.width/2))
         else:
             raise ValueError('Unsupported track')
@@ -63,6 +63,11 @@ def measure(path, probe):
                          for f in z.filledPolygons if f.layer == layer)
     if any(not g.is_valid for g in zones):
         raise ValueError('Invalid zone')
+    return outline, pads, routes, zones, ends
+
+
+def measure(path, probe):
+    outline, pads, routes, zones, ends = geometry(path, probe)
     results = {}
     for clearance in (0, .1, .2):
         radius = probe['width_mm']/2 + clearance

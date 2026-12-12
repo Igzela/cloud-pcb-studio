@@ -2,8 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 开路定位与端子核对
+
+[PR #49](https://github.com/Igzela/cloud-pcb-studio/pull/49) 与 [PR #50](https://github.com/Igzela/cloud-pcb-studio/pull/50) 已合入主线 `46004cc`。独立 LVS 在 lvs_open_locations 下按层给出最近端子铜岛、间隙与直线探针相交的异网。优化验收按输入网表与序列化焊盘出现次数核对端子。七块公开板共 1903 个端子匹配，删除单个端子网络标记后七个副本均被拒绝，避免 Case 5 的开路消失被当作修复。两项改动本地分别 438 项和 440 项通过，后者耗时 110.99 秒，[PR CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48936414391) 439 项通过、1 项跳过。[合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48936767053) 通过。复核七板没有证据错误，仍无一板通过全部工程硬门。
+
+[脚本、逐板报告和反例](../artifacts/optimization/diagnostics/20261212-open-terminal-audit/README.md)显示 Case 5 同层铜边相距约 2.954 mm，五种临时连接均引入五处异网短路。忽略覆铜后逐档测试 40 个单网及 780 个双网移除组合。0.20 mm 间距下均未打通。既有闭合实验中相同端点使用三段顶层线，41 个网络图元集合不同。下一轮从盲输入研究拥挤双端网的预留通道，并与跨层方案对比参考铜、回流和差分代价。不得将 0.10 mm 下的同区结果作为放宽间距依据。活动基线保持不变。
+
 ## 2026 年 12 月 12 日 · 参考铜分裂与分片
-[主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48931862269) 已通过。[Case 5 原生 DRC 复核](../artifacts/optimization/diagnostics/20261212-seam-export-guard/README.md)在延长时限后完成。读写对照、35 处合并及同输入复测均有 19 条孤铜警告，无改善。间距报告达到 KiCad 9.0.2 错误预算，未改板复测也有 14 条独有差异。排除本批晋升，下一轮优先定位 Case 5 仍断开的两个焊盘所在铜岛，比较合法逃线与局部退让，保留独立连通和间距复检。
+[主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48931862269) 已通过。[Case 5 原生 DRC 复核](../artifacts/optimization/diagnostics/20261212-seam-export-guard/README.md)在延长时限后完成。读写对照、35 处合并及同输入复测均有 19 条孤铜警告，无改善。间距报告达到 KiCad 9.0.2 错误预算，未改板复测也有 14 条独有差异。排除本批晋升。后续开路定位见上。
 
 主线 `87234e7` 已合入 [PR #48](https://github.com/Igzela/cloud-pcb-studio/pull/48)。独立过孔压焊盘检查改用空间索引，Case 5 单次板级检查由 3.636 秒降至 0.584 秒。七对报告明细与冻结记录一致，本地 435 项通过，PR CI 434 项通过、1 项跳过。
 

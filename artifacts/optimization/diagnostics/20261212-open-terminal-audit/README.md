@@ -30,3 +30,27 @@ python "$d/planar.py" "$run/case5/routed.kicad_pcb"
 source scripts/env.sh
 python "$d/free_space.py" "$run/case5/routed.kicad_pcb"
 ```
+
+## 复核与间距敏感性
+
+[完整优化复核](metrics.json)使用主线 46004cc、归档输入和板文件，启用钻孔核查。七板均无证据读取或一致性错误，端子核对均通过，综合硬门全部未通过。七板都有机械包络问题，Case 2 另有射频门未通过，Case 5 另有板边铜距、未布通和独立开路门未通过。无证据错误不代表工程合格。
+
+[敏感性复核](sensitivity.json)从上一步自动提取全部 0.10 mm 下同区的双网组合，仍忽略覆铜。仅移除过孔时，所有 8 档间距均隔开。仅移除两网顶层走线与同时移除两网走线及过孔的结果一致，100、105、110 µm 同区，120、125、150、175、200 µm 隔开。这只是离散采样，不声称精确临界间距。下一步保留严格间距，优先评估跨层逃线并约束参考铜损失，不继续依赖这一狭窄平面通道。
+
+```bash
+source scripts/env.sh
+python "$d/metrics.py" "$run"
+source scripts/env.sh
+python "$d/sensitivity.py" "$run/case5/routed.kicad_pcb"
+```
+
+## 与既有闭合实验比较
+
+[既有生成样板的逐网对照](closed.json)取自前次局部退让归档中的 local.kicad_pcb。两端焊盘中心完全相同，闭合样板上本网络只用了三段 0.16 mm 顶层线，无过孔。按网比较线段的两端、层、宽度及过孔的位置、层、盘径和孔径，忽略标识与线段方向，有 41 个网的图元多重集不同。这包含可能的分段变化，不能据此认定全部需要重布。没有将样板坐标用于任何候选生成。
+
+后续应同时验证两条路线。第一条从盲输入独立识别逃线空间紧张的短双端网，提前预留顶层通道，再测其他网络的退步。第二条在保留当前大部分布线时评估跨层代价。闭合实验说明早期分配通道值得验证，尚不能断定布线顺序是唯一原因。
+
+```bash
+source scripts/env.sh
+python "$d/compare_closed.py" "$run/case5/routed.kicad_pcb"
+```
