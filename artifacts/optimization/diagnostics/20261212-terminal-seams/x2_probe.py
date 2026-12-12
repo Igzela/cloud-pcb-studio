@@ -18,12 +18,13 @@ from terminals import run
 from x2_geometry import raw_hits, points, nm, mismatches
 
 
-def read(path, plated):
+def read(path, plated, board):
     data = path.read_text(encoding='ascii')
     lines = data.splitlines()
     if not lines or lines[-1] != 'M02*':
         raise ValueError('invalid termination')
-    hits = raw_hits(lines[:-1], plated)
+    copper = [layer.name for layer in board.layers if layer.name.endswith(".Cu")]
+    hits = raw_hits(lines[:-1], plated, copper)
     with warnings.catch_warnings():
         warnings.simplefilter('error')
         try:
@@ -62,7 +63,7 @@ if __name__ == "__main__":
         folder.mkdir()
         run('export','drill','--format','gerber','--gerber-precision','6','-o',str(folder)+'/',path)
         board = Board.from_file(str(path))
-        p,n = [read(folder/f'board-{name}-drl.gbr',plated) for name,plated in [('PTH',True),('NPTH',False)]]
+        p,n = [read(folder/f'board-{name}-drl.gbr',plated,board) for name,plated in [('PTH',True),('NPTH',False)]]
         result = audit_x2(board,p,n)
         print(path.parent.name,result['passed'],len(p.objects),len(n.objects),file=sys.stderr)
         assert result['passed'],result

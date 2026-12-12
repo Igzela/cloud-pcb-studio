@@ -14,10 +14,10 @@ for path in sorted(source.glob('*/board.kicad_pcb')):
     folder = drills/path.parent.name
     pth = folder/'board-PTH-drl.gbr'
     raw = pth.read_text()
-    other = read(folder/'board-NPTH-drl.gbr',False)
+    other = read(folder/'board-NPTH-drl.gbr',False,board)
     def measure(file):
         try:
-            plated = read(file,True)
+            plated = read(file,True,board)
         except ValueError:
             return 'UNKNOWN'
         return 'MATCH' if audit_x2(board,plated,other)['passed'] else 'FAIL'
@@ -65,7 +65,7 @@ for path in sorted(source.glob('*/board.kicad_pcb')):
     file = target/(path.parent.name+'-nonplated_via.gbr')
     file.write_text((folder/'board-NPTH-drl.gbr').read_text().replace('ComponentDrill','ViaDrill',1))
     try:
-        read(file,False)
+        read(file,False,board)
     except ValueError:
         row['nonplated_via'] = 'UNKNOWN'
     else:

@@ -1,4 +1,4 @@
-"""KiCad 9 four-layer X2 diagnostic subset. Integer geometry in nm."""
+"""KiCad 9 X2 diagnostic subset. Integer geometry in nm."""
 from collections import Counter
 import re
 
@@ -11,9 +11,11 @@ def nm(mm):
     return round(mm * 1_000_000)
 
 
-def raw_hits(lines, plated):
+def raw_hits(lines, plated, copper):
     """Trace each explicit aperture selection to one flash or a two-point slot."""
-    prefix = 'Plated,1,4,PTH' if plated else 'NonPlated,1,4,NPTH'
+    if len(copper) < 2 or len(set(copper)) != len(copper) or copper[0] != 'F.Cu' or copper[-1] != 'B.Cu':
+        raise ValueError('ambiguous copper stack')
+    prefix = f'Plated,1,{len(copper)},PTH' if plated else f'NonPlated,1,{len(copper)},NPTH'
     header = []
     tools = {}
     if not plated and "%TA.AperFunction,ViaDrill*%" in lines:
@@ -62,11 +64,12 @@ def raw_hits(lines, plated):
             hits.append((*selected, point, point))
         else:
             raise ValueError('invalid drill operation')
-    if start is not None or not hits:
+    if start is not None or (tools and not hits):
         raise ValueError('incomplete geometry')
     kinds = {a == b for _, _, a, b in hits}
     mode = 'Mixed' if len(kinds) == 2 else ('Drill' if True in kinds else 'Rout')
-    if header != [f'%TF.FileFunction,{prefix},{mode}*%', '%TF.FilePolarity,Positive*%',
+    suffix = ',' + mode if hits else ''
+    if header != [f'%TF.FileFunction,{prefix}{suffix}*%', '%TF.FilePolarity,Positive*%',
                   '%FSLAX46Y46*%', '%MOMM*%', '%LPD*%', 'G01*']:
         raise ValueError('unsupported format or inconsistent drill group')
     return hits

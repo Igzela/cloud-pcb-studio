@@ -117,3 +117,22 @@ PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/x2_probe.py" "$b" "$new_x2_dir"
 source scripts/env.sh
 PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/x2_controls.py" "$b" "$new_x2_dir" "$new_mutation_dir"
 ```
+
+## 六位钻孔网格与实际刀具
+
+在原诊断 6cfc74b 上，首孔 X 增加 1 nm、D10 直径由 0.200000 改为 0.200001 mm、混合孔误标 Drill、首孔前插入光圈缩放 LS2 均仍得到 MATCH。前两项源于复用五位 XNC 网格，后两项分别是文件角色只比前缀和 Gerbonara 忽略未实现指令。实验限定 KiCad 9 明确指令子集。从原始指令按 D 码跟踪直径、用途和每个落点，与 Gerbonara 逐项互证。再按保存板的孔径、起止点、孔用途和镀层组成多重集，端点无序，整数单位为 nm。仍要求原有验收也通过。网格分辨率不代表制造精度。
+
+上节命令现运行扩展后的[对照](x2_controls.json)。4 个原始输入各有 22 份变异，合计 28 FAIL、56 UNKNOWN、4 个仅反转直槽方向的 MATCH。新增的[差异记录](x2_probe.json)按镀层布尔值、用途、直径、两端坐标排列。原始指令子集外的操作、非通孔及其他文件格式均不能据此认定制板通过。
+
+## 声明层跨度与板层表
+
+用上文 inner.py 的五组四层合成样板导出件，分别只改 PTH、只改空 NPTH、同时改两者的 FileFunction 终层 4 为 2。生产文件验收在 [2bf5515](span-before.json) 放行全部 15 份，改为 [c458532](span-after.json) 后全部 UNKNOWN，原始 5 份仍 PASS。两次使用同一批文件，可核对摘要。脚本在两个源码版本分别运行。
+
+另从 terminals.py 和 inner.py 输出重新导出六位 X2。[11 组结果](x2_stack.json)包括 6 块双层、5 块四层。各组正常空 NPTH 与非空 PTH 均匹配，22 份跨度冲突 UNKNOWN，11 份删孔 FAIL。空 NPTH 只有明确角色、无孔径和无操作时才接受，并须与板上预期数量一致。X2 仍限独立研究，不回填生产结果。
+
+```bash
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/span_controls.py" "$inner" "$new_span_dir"
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/x2_stack.py" "$scratch" "$inner" "$new_stack_dir"
+```
