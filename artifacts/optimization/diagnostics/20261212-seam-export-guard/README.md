@@ -38,3 +38,14 @@ PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/electrical.py" "$run" "$out"
 ## 独立复核
 
 使用主线 578f08a 对 14 份板文件调用 audit_general_board，逐板对比 electrical.json 中三项原始结果。七对完全相同，Case 5 仍有 C22-1 与 U3-27 之间的一处开路，其余六板无开路。无短路或过孔压焊盘报告。这里只检查板上连通性和过孔，未传入机械与射频要求，不能引用综合通过字段。Case 5 读写对照板执行 KiCad drc --format json --severity-all 达 120 秒后超时（124），未生成报告，没有执行候选 DRC，孤铜告警收益未测。
+
+## 索引优化回归
+
+[PR #48](https://github.com/Igzela/cloud-pcb-studio/pull/48) 在主线 87234e7 为铜层 SMD 焊盘建立空间索引，精确交叠面积和热焊盘判断沿用原阈值。对比 578f08a 归档的 14 份结果，逐项匹配开路、短路、过孔压焊盘，包括 Case 5 的已知开路。Case 5 原件单次 audit_general_board 实测由 3.636 秒降至 0.584 秒，计时不含读取文件，未做多次性能统计。全套本地 435 项通过，耗时 268.63 秒（并行运行两项 KiCad DRC）。[PR CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48931489746) 434 项通过、1 项跳过，耗时 89.21 秒。
+
+electrical.py 每次重算并与本目录冻结记录对比。分组记录不全、板哈希改变或双方结果一致但偏离冻结值均中止。使用上文环境运行两组额外反例。
+
+```bash
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/check_electrical.py"
+```

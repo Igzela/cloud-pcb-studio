@@ -3,7 +3,9 @@
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
 ## 2026 年 12 月 12 日 · 参考铜分裂与分片
-[分组复验](../artifacts/optimization/diagnostics/20261212-seam-export-guard/README.md)排除了简单读写引起的偏差。整层撤回保留 323 处合并，固定顺序二分复验保留 453/463 处。28 层原生铜图指令均与原件一致，仅忽略两处时间戳。101 次整板导出成本较高，未接入默认生成器。独立复核 14 份板文件，开路、短路及过孔压焊盘逐项无变化。Case 5 对照板原生 DRC 超时 120 秒，孤铜收益未测。下一步加速独立复核并定位原生 DRC 耗时。
+主线 `87234e7` 已合入 [PR #48](https://github.com/Igzela/cloud-pcb-studio/pull/48)。独立过孔压焊盘检查改用空间索引，Case 5 单次板级检查由 3.636 秒降至 0.584 秒。七对报告明细与冻结记录一致，本地 435 项通过，PR CI 434 项通过、1 项跳过。
+
+[分组复验](../artifacts/optimization/diagnostics/20261212-seam-export-guard/README.md)排除了简单读写引起的偏差。整层撤回保留 323 处合并，固定顺序二分复验保留 453/463 处。28 层原生铜图指令均与原件一致，仅忽略两处时间戳。101 次整板导出成本较高，未接入默认生成器。独立复核 14 份板文件，开路、短路及过孔压焊盘逐项无变化。Case 5 对照板原生 DRC 超时 120 秒，孤铜收益未测。下一步定位原生 DRC 耗时。
 
 [主线回归](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48925629667)通过。Case 5 局部板合并 41 处分片，孤铜警告由 98 降至 64，四层原生铜图对称差为零。扩至七块活动基线后，463 处合并均保持保存面并集，但 28 组原生导出有 7 组绘制指令改变。后续读写对照见上。实验仍未晋升。[七板对照与原生差异](../artifacts/optimization/diagnostics/20261212-reference-seam-batch/README.md)
 

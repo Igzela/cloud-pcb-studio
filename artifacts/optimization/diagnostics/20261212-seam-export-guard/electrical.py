@@ -12,19 +12,24 @@ def audit(path):
     return {k: data[k] for k in ('lvs_opens', 'lvs_shorts', 'via_in_pad_violations')}
 
 
-run, out = map(Path, sys.argv[1:])
-for case in CASES:
-    folder = out/case
-    if not (folder/'report.json').exists():
-        continue
-    destination = folder/'electrical.json'
-    if destination.exists():
-        continue
-    result = json.loads((folder/'report.json').read_text())
-    before = run/case/'routed.kicad_pcb'
-    after = folder/'final.kicad_pcb'
-    if digest(before) != result['control']['source'] or digest(after) != result['trials'][-1]['sha256']:
-        raise ValueError('Board mismatch')
-    pair = dict(original=audit(before), final=audit(after))
-    destination.write_text(json.dumps(pair, indent=2)+'\n')
-    print(case, pair['original'] == pair['final'], [len(v) for v in pair['final'].values()], flush=True)
+
+def verify(run, out, archive):
+    for case in CASES:
+        folder = out/case
+        reference = archive/case
+        result = json.loads((reference/'report.json').read_text())
+        if json.loads((folder/'report.json').read_text()) != result:
+            raise ValueError(f'{case} trial history mismatch')
+        before = run/case/'routed.kicad_pcb'
+        after = folder/'final.kicad_pcb'
+        if digest(before) != result['control']['source'] or digest(after) != result['trials'][-1]['sha256']:
+            raise ValueError(f'{case} board mismatch')
+        pair = dict(original=audit(before), final=audit(after))
+        expected = json.loads((reference/'electrical.json').read_text())
+        if pair != expected or pair['original'] != pair['final']:
+            raise ValueError(f'{case} electrical regression: {pair}')
+        print(case, 'unchanged', [len(v) for v in pair['final'].values()], flush=True)
+
+
+if __name__ == '__main__':
+    verify(*map(Path, sys.argv[1:]), Path(__file__).parent/'results')
