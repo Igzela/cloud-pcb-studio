@@ -69,3 +69,39 @@ def test_empty_kicad_layer_still_requires_correct_group(files):
     path = files[2]
     path.write_text(path.read_text().replace('NonPlated,1,2,NPTH', 'Plated,1,2,PTH'))
     assert audit_fabrication_drill_files(*files, y_flip_mm=0)['status'] == 'UNKNOWN'
+
+
+@pytest.mark.parametrize("slot", [
+    "X11.5Y-4.0G85X10.5Y-4.0\nG05",
+    "G00X10.5Y-4.0\nM15\nG01X11.5Y-4.0\nM16\nG05",
+])
+def test_straight_slot_is_one_cut_with_two_measured_ends(files, slot):
+    from kiutils.footprint import DrillDefinition, Footprint, Pad
+
+    board = Board.from_file(str(files[0]))
+    fp = Footprint(entryName="slot", position=Position(X=10, Y=6, angle=90))
+    fp.pads = [Pad(number="1", type="np_thru_hole", shape="oval", layers=["*.Cu"],
+                   position=Position(X=2, Y=1, angle=90), size=Position(X=.4, Y=1.4),
+                   drill=DrillDefinition(oval=True, diameter=.4, width=1.4))]
+    board.footprints.append(fp)
+    board.to_file(str(files[0]))
+    path = files[2]
+    path.write_text(path.read_text().replace('%', 'T1C0.400\n%').replace('M30', f'T1\n{slot}\nM30'))
+    result = audit_fabrication_drill_files(*files, y_flip_mm=0)
+    assert result['status'] == 'PASS', result
+    assert result['groups']['NPTH']['observed_count'] == 1
+    path.write_text(path.read_text().replace('11.5', '11.501'))
+    assert audit_fabrication_drill_files(*files, y_flip_mm=0)['status'] == 'FAIL'
+
+
+@pytest.mark.parametrize('invalid', [
+    'X3.0Y-5.0G85X3.0Y-5.0\nG05',
+    'X3.0Y-5.0G85X4.0Y-5.0',
+    'G00X3.0Y-5.0\nM15\nG01X4.0Y-5.0\nG05',
+    'G00X3.0Y-5.0\nM15\nG02X4.0Y-5.0\nM16\nG05',
+    'G00X3.0Y-5.0\nM15\nG01X4.0Y-5.0\nG01X5.0Y-5.0\nM16\nG05',
+])
+def test_invalid_or_unsupported_slots_cannot_become_round_hits(files, invalid):
+    path = files[1]
+    path.write_text(path.read_text().replace('X3.0Y-5.0', invalid))
+    assert audit_fabrication_drill_files(*files, y_flip_mm=0)['status'] == 'UNKNOWN'
