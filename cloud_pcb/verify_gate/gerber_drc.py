@@ -493,9 +493,6 @@ def _via_copper_span(via: KiVia) -> tuple[str, ...]:
     """Only a drilled barrel with positive annular width may join layers."""
     if not (math.isfinite(_fval(via.size)) and 0 < _fval(via.drill) < _fval(via.size)):
         raise ValueError("Invalid via drill or annular width")
-    if not via.layers and via.type is None:
-        # Older KiUtils boards omit endpoints on ordinary through vias.
-        return COPPER_LAYERS
     if len(via.layers) != 2 or via.layers[0] == via.layers[1]:
         raise ValueError("Invalid via layer span")
     start, end = sorted(COPPER_LAYERS.index(layer) for layer in via.layers)
@@ -637,13 +634,8 @@ def _check_kicad_drc_and_lvs(
             ).buffer(max(_fval(t.width) / 2.0, 1e-4))
             layer_net_geoms[t.layer].setdefault(int(t.net), []).append(g)
         elif isinstance(t, KiArc) and int(t.net) > 0 and t.layer in COPPER_LAYERS:
-            g = LineString(
-                [
-                    (_fval(t.start.X), _fval(t.start.Y)),
-                    (_fval(t.mid.X), _fval(t.mid.Y)),
-                    (_fval(t.end.X), _fval(t.end.Y)),
-                ]
-            ).buffer(max(_fval(t.width) / 2.0, 1e-4))
+            from cloud_pcb.general_solver.geometry import copper_arc_points
+            g = LineString(copper_arc_points(t)).buffer(max(_fval(t.width) / 2.0, 1e-4))
             layer_net_geoms[t.layer].setdefault(int(t.net), []).append(g)
         elif isinstance(t, KiVia) and int(t.net) > 0:
             g = Point(_fval(t.position.X), _fval(t.position.Y)).buffer(max(_fval(t.size) / 2.0, 1e-4))

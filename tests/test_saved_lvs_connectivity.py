@@ -95,3 +95,30 @@ def test_blind_via_only_hits_pads_on_its_span(tmp_path, layer, hit):
     assert bool(report(tmp_path, pcb)["via_in_pad_violations"]) is hit
     general = audit_general_board(pcb, {"components": []}, {}, [])
     assert bool(general["via_in_pad_violations"]) is hit
+
+
+@pytest.mark.parametrize("layers", [[], ["F.Cu"], ["F.Cu", "F.Cu"]])
+def test_missing_or_degenerate_layer_span_is_not_a_through_via(tmp_path, layers):
+    from cloud_pcb.verify_gate.serialized_electrical import recheck_electrical
+
+    pcb = fixture_board()
+    pcb.traceItems.append(Via(position=Position(X=5, Y=5), size=.6, drill=.3,
+                              layers=layers, net=1, tstamp="no-span"))
+    with pytest.raises(ValueError, match="Invalid via layer span"):
+        report(tmp_path, pcb)
+    assert recheck_electrical(pcb, {})["status"] == "UNKNOWN"
+
+
+@pytest.mark.parametrize("height,short", [(1., False), (3**.5, True)])
+def test_inner_arc_uses_curve_not_chords(tmp_path, height, short):
+    from kiutils.items.brditems import Arc
+
+    pcb = fixture_board()
+    pcb.nets.append(Net(2, "other"))
+    pcb.traceItems = [
+        Arc(start=Position(X=0, Y=0), mid=Position(X=2, Y=2), end=Position(X=4, Y=0),
+            width=.1, layer="In1.Cu", net=1, tstamp="curve"),
+        Segment(start=Position(X=.95, Y=height), end=Position(X=1.05, Y=height),
+                width=.1, layer="In1.Cu", net=2, tstamp="probe"),
+    ]
+    assert bool(report(tmp_path, pcb)["lvs_shorts"]) is short
