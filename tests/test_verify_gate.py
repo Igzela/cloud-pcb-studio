@@ -219,6 +219,7 @@ def test_kicad_drc_lvs_interior_epad_exemption_and_multilayer_zone_layer_filter(
     v.size = 0.55
     v.drill = 0.30
     v.net = 1
+    v.layers = ["F.Cu", "B.Cu"]
     v.tstamp = "via-1"
     b.traceItems.append(v)
 

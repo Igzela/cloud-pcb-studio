@@ -489,6 +489,16 @@ def audit_annular_geometry(
     return minimum, violations
 
 
+def _via_copper_span(via: KiVia) -> tuple[str, ...]:
+    """Only a drilled barrel with positive annular width may join layers."""
+    if not (math.isfinite(_fval(via.size)) and 0 < _fval(via.drill) < _fval(via.size)):
+        raise ValueError("Invalid via drill or annular width")
+    if len(via.layers) != 2 or via.layers[0] == via.layers[1]:
+        raise ValueError("Invalid via layer span")
+    start, end = sorted(COPPER_LAYERS.index(layer) for layer in via.layers)
+    return COPPER_LAYERS[start:end + 1]
+
+
 def _check_kicad_drc_and_lvs(
     pcb_path: Path,
     *,
@@ -496,12 +506,15 @@ def _check_kicad_drc_and_lvs(
     allow_electrode_vip: bool = False,
 ) -> dict[str, Any]:
     """Run independent Shapely topological LVS + via-in-pad + inter-net clearance on a KiCad PCB."""
+    from shapely.strtree import STRtree
+
     board = Board.from_file(str(pcb_path))
     require_centered_drill_pads(board)
     net_names = {int(n.number): str(n.name) for n in board.nets}
     layer_net_geoms: dict[str, dict[int, list[Any]]] = {l: {} for l in COPPER_LAYERS}
     pad_nodes: dict[int, list[tuple[str, set[str], Any]]] = {}
-    non_thermal_smt: list[tuple[str, str, str, Any]] = []
+    non_thermal_smt = []
+    plated_ids = set()
 
     for fidx, fp in enumerate(board.footprints):
         fx, fy = _fval(fp.position.X), _fval(fp.position.Y)
@@ -588,9 +601,11 @@ def _check_kicad_drc_and_lvs(
                 and not is_electrode
                 and ("F.Cu" in cu_layers or "B.Cu" in cu_layers)
             ):
-                non_thermal_smt.append((fp_name, str(p.number), net_name, geom))
+                non_thermal_smt.append((fp_name, str(p.number), net_name, geom, cu_layers))
 
-            if net_num > 0:
+            if net_num > 0 and p.type != "np_thru_hole":
+                if p.type == "thru_hole" and p.drill and _fval(p.drill.diameter) > 0:
+                    plated_ids.add(id(geom))
                 for lyr in cu_layers:
                     layer_net_geoms[lyr].setdefault(net_num, []).append(geom)
                 pad_nodes.setdefault(net_num, []).append((f"{fidx}:{p.number}", cu_layers, geom))
@@ -599,8 +614,9 @@ def _check_kicad_drc_and_lvs(
     vip_hits: list[dict[str, Any]] = []
     for v in vias:
         vp = Point(_fval(v.position.X), _fval(v.position.Y)).buffer(_fval(v.size) / 2.0)
-        for fp_name, pnum, nname, pgeom in non_thermal_smt:
-            if vp.intersects(pgeom):
+        span = _via_copper_span(v)
+        for fp_name, pnum, nname, pgeom, layers in non_thermal_smt:
+            if not layers.isdisjoint(span) and vp.intersects(pgeom):
                 vip_hits.append(
                     {
                         "footprint": fp_name,
@@ -618,42 +634,28 @@ def _check_kicad_drc_and_lvs(
             ).buffer(max(_fval(t.width) / 2.0, 1e-4))
             layer_net_geoms[t.layer].setdefault(int(t.net), []).append(g)
         elif isinstance(t, KiArc) and int(t.net) > 0 and t.layer in COPPER_LAYERS:
-            g = LineString(
-                [
-                    (_fval(t.start.X), _fval(t.start.Y)),
-                    (_fval(t.mid.X), _fval(t.mid.Y)),
-                    (_fval(t.end.X), _fval(t.end.Y)),
-                ]
-            ).buffer(max(_fval(t.width) / 2.0, 1e-4))
+            from cloud_pcb.general_solver.geometry import copper_arc_points
+            g = LineString(copper_arc_points(t)).buffer(max(_fval(t.width) / 2.0, 1e-4))
             layer_net_geoms[t.layer].setdefault(int(t.net), []).append(g)
         elif isinstance(t, KiVia) and int(t.net) > 0:
             g = Point(_fval(t.position.X), _fval(t.position.Y)).buffer(max(_fval(t.size) / 2.0, 1e-4))
-            for lyr in COPPER_LAYERS:
+            plated_ids.add(id(g))
+            for lyr in _via_copper_span(t):
                 layer_net_geoms[lyr].setdefault(int(t.net), []).append(g)
 
     for z in board.zones:
-        if int(z.net) > 0 and z.layers:
-            for lyr in z.layers:
-                if lyr not in COPPER_LAYERS:
-                    continue
-                if getattr(z, "filledPolygons", None):
-                    for fp in z.filledPolygons:
-                        fp_lyr = getattr(fp, "layer", None)
-                        if fp_lyr and fp_lyr != lyr:
-                            continue
-                        pts = [(_fval(pt.X), _fval(pt.Y)) for pt in fp.coordinates]
-                        if len(pts) >= 3:
-                            layer_net_geoms[lyr].setdefault(int(z.net), []).append(Polygon(pts).buffer(0))
-                elif getattr(z, "polygons", None):
-                    for poly in z.polygons:
-                        pts = [(_fval(pt.X), _fval(pt.Y)) for pt in poly.coordinates]
-                        if len(pts) >= 3:
-                            layer_net_geoms[lyr].setdefault(int(z.net), []).append(Polygon(pts).buffer(0))
+        if z.keepoutSettings or int(z.net) <= 0:
+            continue
+        # A zone outline is a fill instruction, not measured copper.
+        for fill in z.filledPolygons:
+            if fill.layer in COPPER_LAYERS and fill.layer in z.layers and len(fill.coordinates) >= 3:
+                pts = [(_fval(pt.X), _fval(pt.Y)) for pt in fill.coordinates]
+                layer_net_geoms[fill.layer].setdefault(int(z.net), []).append(Polygon(pts).buffer(0))
 
     shorts: list[dict[str, Any]] = []
     min_clearance_mm: float | None = None
     worst_pair: str = ""
-    for lyr in ("F.Cu", "B.Cu"):
+    for lyr in COPPER_LAYERS:
         net_unions = {n: unary_union(gs) for n, gs in layer_net_geoms[lyr].items() if gs}
         nlist = sorted(net_unions.keys())
         for i in range(len(nlist)):
@@ -697,48 +699,24 @@ def _check_kicad_drc_and_lvs(
             if ra != rb:
                 parent[ra] = rb
 
-        by_layer: dict[str, list[tuple[int, Any]]] = {}
-        for idx, (lyr, g) in enumerate(items):
-            by_layer.setdefault(lyr, []).append((idx, g))
-        for lyr, litems in by_layer.items():
-            for i in range(len(litems)):
-                idx1, g1 = litems[i]
-                b1 = g1.bounds
-                for j in range(i + 1, len(litems)):
-                    idx2, g2 = litems[j]
-                    b2 = g2.bounds
-                    if (
-                        b1[2] < b2[0] - 0.01
-                        or b2[2] < b1[0] - 0.01
-                        or b1[3] < b2[1] - 0.01
-                        or b2[3] < b1[1] - 0.01
-                    ):
-                        continue
-                    if g1.distance(g2) <= 0.01:
-                        union(idx1, idx2)
+        # Each plated object contributes the same geometry instance on its
+        # actual layers. Do not bridge unrelated items near its center.
+        by_layer = {}
+        barrels = {}
+        for idx, (layer, geom) in enumerate(items):
+            by_layer.setdefault(layer, []).append(idx)
+            if id(geom) in plated_ids:
+                union(idx, barrels.setdefault(id(geom), idx))
+        for indices in by_layer.values():
+            geometries = [items[idx][1] for idx in indices]
+            tree = STRtree(geometries)
+            for i, geom in enumerate(geometries):
+                for j in tree.query(geom, predicate="intersects"):
+                    if j > i and geom.intersection(geometries[j]).length > 0:
+                        union(indices[i], indices[j])
 
-        for v in vias:
-            if int(v.net) == n:
-                vp = Point(_fval(v.position.X), _fval(v.position.Y))
-                touching = [idx for idx, (_, g) in enumerate(items) if g.distance(vp) <= 0.05]
-                for k in range(1, len(touching)):
-                    union(touching[0], touching[k])
-
-        for _, clayers, pgeom in nodes:
-            if len(clayers) > 1:
-                c = pgeom.centroid
-                touching = [
-                    idx for idx, (lyr, g) in enumerate(items) if lyr in clayers and g.distance(c) <= 0.05
-                ]
-                for k in range(1, len(touching)):
-                    union(touching[0], touching[k])
-
-        pad_roots: set[Any] = set()
-        for pid, clayers, pgeom in nodes:
-            c = pgeom.centroid
-            l0 = next(iter(clayers))
-            match = [idx for idx, (lyr, g) in enumerate(items) if lyr == l0 and g.distance(c) <= 0.01]
-            pad_roots.add(find(match[0]) if match else ("missing", pid))
+        terminal_ids = {id(geom) for _, _, geom in nodes}
+        pad_roots = {find(i) for i, (_, geom) in enumerate(items) if id(geom) in terminal_ids}
         if len(pad_roots) > 1:
             opens.append(
                 {
@@ -866,8 +844,7 @@ def audit_general_board(board: Board, spec: dict[str, Any], placed: dict[str, An
             copper[t.layer][n].append(LineString(copper_arc_points(t)).buffer(t.width/2))
         elif isinstance(t,Via):
             g=Point(t.position.X,t.position.Y).buffer(t.size/2)
-            start,end=[COPPER_LAYERS.index(l) for l in t.layers]
-            layers=set(COPPER_LAYERS[min(start,end):max(start,end)+1])
+            layers=set(_via_copper_span(t))
             for l in layers: copper[l][n].append(g)
             plated[n].append((layers,g))
     for z in board.zones:
@@ -933,10 +910,13 @@ def audit_general_board(board: Board, spec: dict[str, Any], placed: dict[str, An
                 pads.append((fp, pad, siblings, _pad_world_polygon_kicad(fp, pad)))
         index = STRtree([entry[3] for entry in pads])
         for via in vias:
+            span = _via_copper_span(via)
             vg = Point(via.position.X, via.position.Y).buffer(via.size / 2)
             # Spatial query order is unspecified. Keep footprint/pad report order.
             for i in sorted(index.query(vg)):
                 fp, pad, siblings, polygon = pads[i]
+                if "*.Cu" not in pad.layers and set(span).isdisjoint(pad.layers):
+                    continue
                 if vg.intersection(polygon).area <= 1e-6:
                     continue
                 # Only actual overlaps need the existing thermal-pad exception.
