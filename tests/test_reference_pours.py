@@ -84,6 +84,7 @@ def test_split_and_merge_can_hide_behind_equal_area_and_region_counts():
     layer = compare_reference_pours(before, after, 'GND')['layers']['In1.Cu']
     assert layer['change_mm2'] == 0
     assert layer['fill_topology'] == {
+        'new_regions': [], 'disappeared_regions': [],
         'baseline_regions': 2, 'candidate_regions': 2, 'merged_regions': 1,
         'splits': [{'baseline_bounds_xyxy_mm': [0, 0, 5, 2], 'candidate_regions': 2,
                     'smallest_region_bounds_xyxy_mm': [0, 0, 1, 2], 'smallest_region_area_mm2': 2}],
@@ -96,5 +97,17 @@ def test_shared_cuts_are_unioned_and_boundary_contact_is_not_a_split():
                        rectangle(4, 0, 5, 2), rectangle(4, 2, 6, 3)))
     layer = compare_reference_pours(before, after, 'GND')['layers']['F.Cu']
     assert layer['fill_topology'] == {
+        'new_regions': [{'area_mm2': 4, 'bounds_xyxy_mm': [4, 0, 6, 3]}],
+        'disappeared_regions': [],
         'baseline_regions': 1, 'candidate_regions': 2, 'merged_regions': 0, 'splits': [],
     }
+
+
+def test_whole_region_replacement_even_when_area_and_counts_match():
+    before = board(zone('F.Cu', rectangle(0, 0, 1, 1), rectangle(3, 0, 4, 1)))
+    after = board(zone('F.Cu', rectangle(1, 0, 2, 1), rectangle(3.99999, 0, 4.99999, 1)))
+    layer = compare_reference_pours(before, after, 'GND')['layers']['F.Cu']
+    assert layer['change_mm2'] == 0
+    topology = layer['fill_topology']
+    assert topology['disappeared_regions'] == [{'area_mm2': 1, 'bounds_xyxy_mm': [0, 0, 1, 1]}]
+    assert topology['new_regions'] == [{'area_mm2': 1, 'bounds_xyxy_mm': [1, 0, 2, 1]}]

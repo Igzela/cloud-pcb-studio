@@ -49,15 +49,17 @@ def _collect_fills(board, net_name):
     return pieces, issues, []
 
 
+def _locations(pieces, limit=None, digits=9):
+    ordered = sorted(pieces, key=lambda shape: (-shape.area, shape.bounds))
+    return [dict(area_mm2=round(shape.area, digits), bounds_xyxy_mm=list(shape.bounds))
+            for shape in ordered[:limit]]
+
+
 def _regions(geometry):
     if geometry.is_empty:
         return []
     pieces = [geometry] if geometry.geom_type == 'Polygon' else list(geometry.geoms)
-    sorted_pieces = sorted(pieces, key=lambda shape: (-shape.area, shape.bounds))
-    return [
-        {'area_mm2': round(shape.area, 6), 'bounds_xyxy_mm': list(shape.bounds)}
-        for shape in sorted_pieces[:3]
-    ]
+    return _locations(pieces, limit=3, digits=6)
 
 
 def _fill_topology(before, after):
@@ -67,6 +69,7 @@ def _fill_topology(before, after):
     tree = STRtree(candidate)
     parents = [0] * len(candidate)
     splits = []
+    disappeared = []
     for region in baseline:
         children = []
         for index in tree.query(region):
@@ -74,7 +77,9 @@ def _fill_topology(before, after):
             if region.relate_pattern(candidate[index], '2********'):
                 children.append(candidate[index])
                 parents[index] += 1
-        if len(children) > 1:
+        if not children:
+            disappeared.append(region)
+        elif len(children) > 1:
             children.sort(key=lambda piece: (-piece.area, piece.bounds))
             splits.append(dict(
                 baseline_bounds_xyxy_mm=list(region.bounds),
@@ -83,6 +88,8 @@ def _fill_topology(before, after):
                 smallest_region_area_mm2=round(children[-1].area, 9),
             ))
     return dict(baseline_regions=len(baseline), candidate_regions=len(candidate),
+                disappeared_regions=_locations(disappeared),
+                new_regions=_locations(piece for piece, count in zip(candidate, parents) if count == 0),
                 merged_regions=sum(count > 1 for count in parents),
                 splits=sorted(splits, key=lambda item: item['baseline_bounds_xyxy_mm']))
 
