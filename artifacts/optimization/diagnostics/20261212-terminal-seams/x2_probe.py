@@ -14,30 +14,43 @@ from cloud_pcb.verify_gate.fabrication_drills import audit_fabrication_drills
 from terminals import run
 
 
-def read(path,plated):
-    lines = path.read_text().splitlines()
-    if not lines or lines[-1] != "M02*" or sum("M02*" in line for line in lines)!=1:
-        raise ValueError("invalid drill termination")
-    for prefix,expected in [("%MO","%MOMM*%"),("%LP","%LPD*%"),("%FS","%FSLAX46Y46*%"),
-                            ("%TF.FilePolarity,","%TF.FilePolarity,Positive*%")]:
-        if [line for line in lines if line.startswith(prefix)] != [expected]:
-            raise ValueError("unsupported or contradictory format")
-    if sum(line.startswith("%TF.FileFunction,") for line in lines)!=1:
-        raise ValueError("ambiguous file function")
-    artwork = GerberFile.open(path)
-    role = ('Plated','1','4','PTH') if plated else ('NonPlated','1','4','NPTH')
-    if artwork.file_attrs['.FileFunction'][:4]!=role:
-        raise ValueError('drill group mismatch')
-    assert artwork.file_attrs['.FilePolarity']==('Positive',)
+import warnings
+from x2_geometry import raw_hits, points, nm, mismatches
+
+
+def read(path, plated):
+    data = path.read_text(encoding='ascii')
+    lines = data.splitlines()
+    if not lines or lines[-1] != 'M02*':
+        raise ValueError('invalid termination')
+    hits = raw_hits(lines[:-1], plated)
+    with warnings.catch_warnings():
+        warnings.simplefilter('error')
+        try:
+            artwork = GerberFile.from_string(data)
+        except (Warning, SyntaxError) as exc:
+            raise ValueError('unconfirmed Gerber interpretation') from exc
     objects = []
-    for obj in artwork.objects:
+    for obj, hit in zip(artwork.objects, hits, strict=True):
+        coords = points(obj)
         ap = obj.aperture
-        assert type(obj) in (Flash,Line) and obj.polarity_dark and type(ap) is CircleAperture
-        assert not ap.hole_dia and obj.unit==ap.unit==MM
-        assert dict(ap.attrs)['.AperFunction'][0] in ('ViaDrill','ComponentDrill','Slot')
-        tool = ExcellonTool(ap.diameter,plated=plated,unit=ap.unit)
-        objects.append(replace(obj,aperture=tool))
+        if (not obj.polarity_dark or type(ap) is not CircleAperture or ap.hole_dia
+                or obj.unit != MM or ap.unit != MM
+                or (nm(ap.diameter), *coords) != (hit[0], *hit[2:])
+                or tuple(dict(ap.attrs).get('.AperFunction', ())) != (hit[1],)):
+            raise ValueError('aperture or geometry disagreement')
+        tool = ExcellonTool(ap.diameter, plated=plated, unit=ap.unit)
+        objects.append(replace(obj, aperture=tool))
     return ExcellonFile(objects=objects)
+
+
+def audit_x2(board, p, n):
+    result = audit_fabrication_drills(board, p, n, y_flip_mm=0)
+    delta = mismatches(board, p, n)
+    if delta:
+        result['passed'] = False
+        result['x2_delta_nm'] = delta
+    return result
 
 
 if __name__ == "__main__":
@@ -50,12 +63,12 @@ if __name__ == "__main__":
         run('export','drill','--format','gerber','--gerber-precision','6','-o',str(folder)+'/',path)
         board = Board.from_file(str(path))
         p,n = [read(folder/f'board-{name}-drl.gbr',plated) for name,plated in [('PTH',True),('NPTH',False)]]
-        result = audit_fabrication_drills(board,p,n,y_flip_mm=0)
+        result = audit_x2(board,p,n)
         print(path.parent.name,result['passed'],len(p.objects),len(n.objects),file=sys.stderr)
         assert result['passed'],result
         slot = next(o for o in p.objects if type(o) is Line)
         slot.x1 += .001
-        changed = audit_fabrication_drills(board,p,n,y_flip_mm=0)
+        changed = audit_x2(board,p,n)
         assert not changed['passed'] and changed['groups']['PTH']['missing']
         results[path.parent.name] = dict(measured=result,shifted_endpoint=changed)
     print(json.dumps(results,indent=2))

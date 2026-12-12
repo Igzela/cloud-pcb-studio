@@ -3,9 +3,8 @@ from pathlib import Path
 import json
 import sys
 import re
-from x2_probe import read
+from x2_probe import read, audit_x2
 from kiutils.board import Board
-from cloud_pcb.verify_gate.fabrication_drills import audit_fabrication_drills
 
 source,drills,target = map(Path,sys.argv[1:])
 target.mkdir()
@@ -21,7 +20,7 @@ for path in sorted(source.glob('*/board.kicad_pcb')):
             plated = read(file,True)
         except ValueError:
             return 'UNKNOWN'
-        return 'MATCH' if audit_fabrication_drills(board,plated,other,y_flip_mm=0)['passed'] else 'FAIL'
+        return 'MATCH' if audit_x2(board,plated,other)['passed'] else 'FAIL'
     assert measure(pth)=='MATCH'
     results[path.parent.name] = row = {}
     for name,old,new in [('span',',1,4,PTH',',1,2,PTH'), ('plating','Plated,1','NonPlated,1'),
@@ -40,4 +39,36 @@ for path in sorted(source.glob('*/board.kicad_pcb')):
     file.write_text(changed)
     row['endpoint'] = measure(file)
     assert row['endpoint']=='FAIL'
+    flash = re.search(r'X(-?\d+)Y-?\d+D03\*', raw)
+    slot = re.search(r'X-?\d+Y-?\d+D02\*\nX-?\d+Y-?\d+D01\*', raw)[0]
+    declaration = re.search(r'%ADD10C,\d+\.\d{6}\*%', raw)[0]
+    for name, old, new, expected in [
+        ('aperture_scale', 'D10*', 'D10*\n%LS2*%', 'UNKNOWN'),
+        ('early_stop', 'D10*', 'D10*\nM00*', 'UNKNOWN'),
+        ('wrong_mode', 'PTH,Mixed', 'PTH,Drill', 'UNKNOWN'),
+        ('duplicate_tool', declaration, declaration+'\n%TD*%\n%TA.AperFunction,ViaDrill*%\n'+declaration, 'UNKNOWN'),
+        ('undefined_tool', 'D10*', 'D999*', 'UNKNOWN'),
+        ('unpaired_move', slot, slot.splitlines()[0], 'UNKNOWN'),
+        ('diameter_nm', declaration, declaration[:-3]+'1*%', 'FAIL'),
+        ('position_nm', flash[0], flash[0].replace(flash[1], str(int(flash[1])+1), 1), 'FAIL'),
+        ('wrong_tool', 'D10*', 'D11*', 'FAIL'),
+        ('duplicate_hit', flash[0], flash[0]+'\n'+flash[0], 'FAIL'),
+        ('duplicate_slot', slot, slot+'\n'+slot, 'FAIL'),
+        ('reverse_slot', slot, slot.splitlines()[1][:-4]+'D02*\n'+slot.splitlines()[0][:-4]+'D01*', 'MATCH'),
+    ]:
+        assert old in raw and old != new
+        file = target/(path.parent.name+'-'+name+'.gbr')
+        file.write_text(raw.replace(old,new,1))
+        row[name] = measure(file)
+        assert row[name] == expected, (name, row[name])
+    file = target/(path.parent.name+'-nonplated_via.gbr')
+    file.write_text((folder/'board-NPTH-drl.gbr').read_text().replace('ComponentDrill','ViaDrill',1))
+    try:
+        read(file,False)
+    except ValueError:
+        row['nonplated_via'] = 'UNKNOWN'
+    else:
+        raise AssertionError('nonplated via accepted')
+if not results:
+    raise ValueError('missing controls')
 print(json.dumps(results,indent=2))
