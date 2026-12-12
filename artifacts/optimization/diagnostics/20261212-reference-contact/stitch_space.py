@@ -39,8 +39,11 @@ def screen(folder, entry):
                 kinds.append("pad")
                 shapes.append(_pad_world_polygon_kicad(fp,pad))
                 gaps.append(.65)
+    blockers = {}
+    names = {n.number:n.name for n in board.nets}
     for item in board.traceItems:
         if isinstance(item,Via):
+            blockers[len(shapes)] = names[item.net]
             kinds.append("via_spacing")
             shapes.append(Point(item.position.X,item.position.Y))
             gaps.append(2.5)
@@ -74,6 +77,9 @@ def screen(folder, entry):
                 rec['inner'] += 1
                 reasons = sorted({kinds[index] for index in nearby if p.distance(shapes[index])<gaps[index]})
                 if reasons:
+                    if reasons == ['via_spacing']:
+                        blocking = sorted({blockers[i] for i in nearby if i in blockers and p.distance(shapes[i])<gaps[i]})
+                        rec.setdefault('spacing_only',[]).append(dict(xy=list(p.coords[0]),nets=blocking))
                     label = '+'.join(reasons)
                     rec['blocked_by'][label] = rec['blocked_by'].get(label,0)+1
                     continue
