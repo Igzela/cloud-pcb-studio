@@ -1,0 +1,352 @@
+{
+  "case1": {
+    "inventory": {
+      "declared": 157,
+      "differences": [],
+      "net_conflicts": [],
+      "observed": 157,
+      "passed": true,
+      "status": "PASS"
+    },
+    "locations": [],
+    "missing_terminal": {
+      "electrical": {
+        "lvs_opens": [],
+        "lvs_shorts": [],
+        "via_in_pad_violations": []
+      },
+      "inventory": {
+        "declared": 157,
+        "differences": [
+          {
+            "expected": 1,
+            "net": "+3V3",
+            "observed": 0,
+            "pad": "1",
+            "ref": "C1"
+          }
+        ],
+        "net_conflicts": [],
+        "observed": 156,
+        "passed": false,
+        "status": "FAIL"
+      }
+    },
+    "original": {
+      "lvs_opens": [],
+      "lvs_shorts": [],
+      "via_in_pad_violations": []
+    },
+    "pcb_sha256": "35b0a778be5799106f383b49df64685c3b7a4ad8e1584d565dd7b2cdcd74bbd2",
+    "spec_sha256": "88ccaebe71ef73b1556e3d05e6b417dc4c765106a4a0253fb1b4918509ddf455"
+  },
+  "case10": {
+    "inventory": {
+      "declared": 274,
+      "differences": [],
+      "net_conflicts": [],
+      "observed": 274,
+      "passed": true,
+      "status": "PASS"
+    },
+    "locations": [],
+    "missing_terminal": {
+      "electrical": {
+        "lvs_opens": [],
+        "lvs_shorts": [],
+        "via_in_pad_violations": []
+      },
+      "inventory": {
+        "declared": 274,
+        "differences": [
+          {
+            "expected": 1,
+            "net": "/CE",
+            "observed": 0,
+            "pad": "9",
+            "ref": "IC1"
+          }
+        ],
+        "net_conflicts": [],
+        "observed": 273,
+        "passed": false,
+        "status": "FAIL"
+      }
+    },
+    "original": {
+      "lvs_opens": [],
+      "lvs_shorts": [],
+      "via_in_pad_violations": []
+    },
+    "pcb_sha256": "687acf8fbb8d0dd313c1e500b675e00f7dbacfc6df0ffc50a563c1c53c2250c8",
+    "spec_sha256": "9582e7478360ad636123a43ca5d1607f09885c4977f6163de17ac1a2ba7885f0"
+  },
+  "case11": {
+    "inventory": {
+      "declared": 270,
+      "differences": [],
+      "net_conflicts": [],
+      "observed": 270,
+      "passed": true,
+      "status": "PASS"
+    },
+    "locations": [],
+    "missing_terminal": {
+      "electrical": {
+        "lvs_opens": [],
+        "lvs_shorts": [],
+        "via_in_pad_violations": []
+      },
+      "inventory": {
+        "declared": 270,
+        "differences": [
+          {
+            "expected": 1,
+            "net": "+24V",
+            "observed": 0,
+            "pad": "1",
+            "ref": "J3"
+          }
+        ],
+        "net_conflicts": [],
+        "observed": 269,
+        "passed": false,
+        "status": "FAIL"
+      }
+    },
+    "original": {
+      "lvs_opens": [],
+      "lvs_shorts": [],
+      "via_in_pad_violations": []
+    },
+    "pcb_sha256": "3060bcabf6bd3cc770f3611bec2ef7c973ab5b766fd7e812927ffe056ae47861",
+    "spec_sha256": "3d49d186a6deba14fa60a02d90e9a44d5e5b1eeec3fba85f7eef3c6da17dd01a"
+  },
+  "case2": {
+    "inventory": {
+      "declared": 229,
+      "differences": [],
+      "net_conflicts": [],
+      "observed": 229,
+      "passed": true,
+      "status": "PASS"
+    },
+    "locations": [],
+    "missing_terminal": {
+      "electrical": {
+        "lvs_opens": [],
+        "lvs_shorts": [],
+        "via_in_pad_violations": []
+      },
+      "inventory": {
+        "declared": 229,
+        "differences": [
+          {
+            "expected": 1,
+            "net": "+3.3V",
+            "observed": 0,
+            "pad": "1",
+            "ref": "C11"
+          }
+        ],
+        "net_conflicts": [],
+        "observed": 228,
+        "passed": false,
+        "status": "FAIL"
+      }
+    },
+    "original": {
+      "lvs_opens": [],
+      "lvs_shorts": [],
+      "via_in_pad_violations": []
+    },
+    "pcb_sha256": "212b07c54088375faa9927d3f6f4d284ee06f65021ac523fd8e77cff7f4d1ee6",
+    "spec_sha256": "fffafb6d1ef9c19fa6e4adf6d7d1c6fdcd7bf3561b941cedb0c919db41538ced"
+  },
+  "case3": {
+    "inventory": {
+      "declared": 227,
+      "differences": [],
+      "net_conflicts": [],
+      "observed": 227,
+      "passed": true,
+      "status": "PASS"
+    },
+    "locations": [],
+    "missing_terminal": {
+      "electrical": {
+        "lvs_opens": [],
+        "lvs_shorts": [],
+        "via_in_pad_violations": []
+      },
+      "inventory": {
+        "declared": 227,
+        "differences": [
+          {
+            "expected": 1,
+            "net": "+3V3",
+            "observed": 0,
+            "pad": "19",
+            "ref": "J1"
+          }
+        ],
+        "net_conflicts": [],
+        "observed": 226,
+        "passed": false,
+        "status": "FAIL"
+      }
+    },
+    "original": {
+      "lvs_opens": [],
+      "lvs_shorts": [],
+      "via_in_pad_violations": []
+    },
+    "pcb_sha256": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+    "spec_sha256": "4ea9f3bbc5b47363365784287d528c78c232fda8c78cdb71e3d7ff6b758a7281"
+  },
+  "case4": {
+    "inventory": {
+      "declared": 560,
+      "differences": [],
+      "net_conflicts": [],
+      "observed": 560,
+      "passed": true,
+      "status": "PASS"
+    },
+    "locations": [],
+    "missing_terminal": {
+      "electrical": {
+        "lvs_opens": [],
+        "lvs_shorts": [],
+        "via_in_pad_violations": []
+      },
+      "inventory": {
+        "declared": 560,
+        "differences": [
+          {
+            "expected": 1,
+            "net": "/3V3",
+            "observed": 0,
+            "pad": "2",
+            "ref": "D6"
+          }
+        ],
+        "net_conflicts": [],
+        "observed": 559,
+        "passed": false,
+        "status": "FAIL"
+      }
+    },
+    "original": {
+      "lvs_opens": [],
+      "lvs_shorts": [],
+      "via_in_pad_violations": []
+    },
+    "pcb_sha256": "44b5ecd296be056606c4ba7fefe4be4dffa2e84cae3bde4f9d928af2ccc301e8",
+    "spec_sha256": "481d3b427c5f11aa2832d76cbe6271684c6d069e9c491145b11f08db2eaaa9dc"
+  },
+  "case5": {
+    "inventory": {
+      "declared": 186,
+      "differences": [],
+      "net_conflicts": [],
+      "observed": 186,
+      "passed": true,
+      "status": "PASS"
+    },
+    "locations": [
+      {
+        "closest_per_layer": [
+          {
+            "distance_mm": 2.9535964517855122,
+            "end_mm": [
+              29.197,
+              10.050000000000008
+            ],
+            "groups": [
+              "1",
+              "0"
+            ],
+            "intersected_nets": [
+              "+3V3",
+              "/U2_P",
+              "/V12",
+              "GND",
+              "Net-(U3-VDD5)"
+            ],
+            "layer": "F.Cu",
+            "start_mm": [
+              30.731,
+              12.574
+            ]
+          }
+        ],
+        "groups": {
+          "0": {
+            "layers": [
+              "F.Cu"
+            ],
+            "pads": [
+              "U3-27"
+            ]
+          },
+          "1": {
+            "layers": [
+              "F.Cu"
+            ],
+            "pads": [
+              "C22-1"
+            ]
+          }
+        },
+        "net": "Net-(U3-DVDD10_UPS)",
+        "status": "NOMINAL",
+        "unlocated_pads": []
+      }
+    ],
+    "missing_terminal": {
+      "electrical": {
+        "lvs_opens": [],
+        "lvs_shorts": [],
+        "via_in_pad_violations": []
+      },
+      "inventory": {
+        "declared": 186,
+        "differences": [
+          {
+            "expected": 1,
+            "net": "Net-(U3-DVDD10_UPS)",
+            "observed": 0,
+            "pad": "1",
+            "ref": "C22"
+          }
+        ],
+        "net_conflicts": [],
+        "observed": 185,
+        "passed": false,
+        "status": "FAIL"
+      }
+    },
+    "original": {
+      "lvs_opens": [
+        {
+          "components": 2,
+          "net": "Net-(U3-DVDD10_UPS)",
+          "pad_count": 2,
+          "pad_groups": {
+            "0": [
+              "U3-27"
+            ],
+            "1": [
+              "C22-1"
+            ]
+          }
+        }
+      ],
+      "lvs_shorts": [],
+      "via_in_pad_violations": []
+    },
+    "pcb_sha256": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+    "spec_sha256": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078"
+  }
+}
