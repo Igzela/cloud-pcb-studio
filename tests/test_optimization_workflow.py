@@ -915,7 +915,9 @@ def measured_opens(**components):
     metrics = measurement(opens=len(components))
     metrics['serialized_electrical'] = dict(
         status='FAIL' if components else 'PASS',
-        lvs_opens=[dict(net=net, components=count) for net, count in components.items()])
+        lvs_opens=[dict(net=net, components=count, pad_count=4,
+                        pad_groups={str(i): [str(i)] if i < count - 1 else [str(j) for j in range(i, 4)] for i in range(count)})
+                   for net, count in components.items()])
     return metrics
 
 
@@ -943,3 +945,44 @@ def test_retained_open_net_may_improve_but_evidence_cannot_disappear():
     assert compare()['invalid']
     del after['serialized_electrical']
     assert compare()['invalid']
+
+
+def compare_open_groups(old, new):
+    def snapshot(groups):
+        result = measured_opens(signal=len(groups))
+        row = result['serialized_electrical']['lvs_opens'][0]
+        row['pad_groups'] = {str(i): pads for i, pads in enumerate(groups)}
+        row['pad_count'] = sum(map(len, groups))
+        return result
+    before, after = snapshot(old), snapshot(new)
+    after['values']['cap_distance_mm'] -= 1
+    return compare_candidate({'x': before}, {'x': after}, full_suite=True, tests_passed=True)
+
+
+def test_equal_component_count_cannot_hide_lost_pad_connection():
+    result = compare_open_groups([['A','B','B'],['C','B']], [['B','A','B','B'],['C']])
+    assert not result['eligible_for_baseline']
+    assert any(r.get('metric') == 'open_pad_group' and r['net'] == 'signal' for r in result['regressions'])
+
+
+def test_fewer_components_cannot_hide_split_of_existing_group():
+    result = compare_open_groups([['A','B'],['C'],['D']], [['A','C'],['B','D']])
+    assert not result['eligible_for_baseline']
+    assert result['regressions']
+
+
+def test_group_ids_order_and_true_merges_are_not_regressions():
+    old = [['A','B'],['C','B'],['D']]
+    for new in ([['B','C'],['D'],['B','A']], [['B','D','C'],['B','A']]):
+        assert compare_open_groups(old, new)['eligible_for_baseline']
+
+
+def test_equal_group_union_cannot_mask_changed_multiplicity_or_missing_evidence():
+    result = compare_open_groups([['A','B','B'],['C','B']], [['A','B'],['C','B','B']])
+    assert not result['eligible_for_baseline']
+    assert compare_open_groups([['A','B'],['C']], [['A'],['C']])['invalid']
+
+
+def test_ambiguous_repeated_terminal_merge_cannot_qualify():
+    result = compare_open_groups([['A'], ['A'], ['B'], ['B']], [['A','B'], ['A','B']])
+    assert result['invalid'] and not result['eligible_for_baseline']
