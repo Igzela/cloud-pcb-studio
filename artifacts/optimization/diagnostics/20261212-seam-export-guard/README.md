@@ -49,3 +49,26 @@ electrical.py 每次重算并与本目录冻结记录对比。分组记录不全
 source scripts/env.sh
 PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/check_electrical.py"
 ```
+
+## Case 5 原生 DRC 与报告上限
+
+首次限时对照超时后，将读写对照与 35 处合并后的板同时以 360 秒时限执行。使用相同的四层导出输入副本，命令如下。另对同一个 copy 文件以相同参数独立复测一次，专门检查同输入的报告波动。保留每次原始报告，不选择较低值。
+
+```bash
+for arm in copy final repeat; do
+  input=$arm
+  if [ "$arm" = repeat ]; then input=copy; fi
+  timeout 360 kicad-cli pcb drc --all-track-errors --severity-all --format json \
+    --output "$out/case5/$arm-full.json" "$out/case5/$input/native.kicad_pcb"
+done
+source scripts/env.sh
+python "$d/check_drc.py"
+source scripts/env.sh
+python "$d/compare_drc.py"
+```
+
+compare_drc.py 读取本目录 results/case5 下归档的 gzip 原始报告。匹配时仅忽略对象 UUID 和对象排列，保留重复次数、报告位置、描述、严重性和类别。两个测试覆盖阈值上下界、未知版本、位置和严重性变化。复测时并发度可能影响报告顺序。
+
+[KiCad 9.0.2 的错误预算定义](https://github.com/KiCad/kicad-source-mirror/blob/9.0.2/pcbnew/drc/drc_engine.cpp#L50-L51)、[初始化](https://github.com/KiCad/kicad-source-mirror/blob/9.0.2/pcbnew/drc/drc_engine.cpp#L612-L623)及[扣减逻辑](https://github.com/KiCad/kicad-source-mirror/blob/9.0.2/pcbnew/drc/drc_engine.cpp#L1636-L1654)表明 all-track-errors 仍保留错误预算。铜间距与未连接项各 499，其他常规类型 199。计数可能超过预算。脚本只映射铜间距、孔间距和未连接项三类。触及预算后记录 UNKNOWN，低于预算也不自动判定完整。禁止将预算用作板级合格阈值。
+
+三次均为 1081 项违规、1 项未连接，孤铜均为 19 条。铜间距 501、孔间距 199，均已触及预算。[差异明细](results/case5/drc-diff.json)显示首次对照和候选各有 29 条独有铜间距记录，同输入重复对照也各有 14 条独有记录。首次对照相对复测独有的 14 条都在其相对候选独有的 29 条内。不能由这两次对比推断剩余差异都有几何成因。未观察到孤铜改善，不晋升本批。后续优先回到独立开路，若再评估间距，使用不依赖报告条数上限的局部几何测量，保留原始 DRC。
