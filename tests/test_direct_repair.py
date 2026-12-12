@@ -422,3 +422,19 @@ def test_filled_zone_clearance_is_a_local_minimum(clear_pair, zone_gap, actual_g
     board.zones.append(Zone(net=2, clearance=zone_gap,
                             filledPolygons=[FilledPolygon(layer="F.Cu", coordinates=points)]))
     assert bool(propose(clear_pair, layers={"DEFAULT": ("F.Cu",)})) is expected
+
+
+@pytest.mark.parametrize("net,layer,filled", [
+    (1, "F.Cu", True),
+    (2, "B.Cu", True),
+    (2, "F.Cu", False),
+])
+def test_zone_rule_only_blocks_other_net_fill_on_route_layer(clear_pair, net, layer, filled):
+    board, _, _ = clear_pair
+    points = [Position(X=x, Y=y) for x, y in box(5.4, 5.285, 5.6, 6.).exterior.coords]
+    zone = Zone(net=net, layers=[layer], clearance=.22 if filled else float("nan"),
+                polygons=[ZonePolygon(coordinates=points)])
+    if filled:
+        zone.filledPolygons.append(FilledPolygon(layer=layer, coordinates=points))
+    board.zones.append(zone)
+    assert propose(clear_pair, layers={"DEFAULT": ("F.Cu",)})
