@@ -15,3 +15,20 @@ python "$d/verify.py" "$run"
 source scripts/env.sh
 python "$d/clearance.py" "$run"
 ```
+
+## 网类和原生导入
+
+[网类复核](seed.json)从未布线板的实际位置重建规则，在原 DSN 中核对类名、线宽、间距和允许层。三条候选均为 DEFAULT，宽 0.16 mm，原始类间距分别为 0.13、0.13、0.125 mm。采用现有孔和禁布区检查，纳入 4、5、0 个禁布区，按既有下限及额外 0.20 mm 下限分别验证，三个选中路径均可容纳。不能推断阻抗或电流能力。Case 5 没有候选满足额外 0.22 mm 试验。
+
+用合成 SES 作为坐标转换输入，通过 prepare_protected_seed 生成只增加一条固定折线的 DSN。逐点核对 0.1 µm 格点、层、宽、网络和 fix 标记，拒绝重复添加。合成输入没有冒充路由结果。原生 FastRoute 0.1.14 二进制 SHA-256 为 a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f。两组都忽略全部网络类别，日志显示无新布线。真实输出及报告见 [归档](native.tar.gz)。
+
+[往返结果](roundtrip.json)中 Case 1、4、5 原生未连接条数分别由 82、247、98 降至 81、246、97。只有目标网消失。间距明细不变，Case 4 保留两条既有违规。三块板均提示一个盘内端点被路由器接到中心，不能宣称内部路径逐点不变。每对原生 SES 逐字节相等，不含固定铜。用原始底板和带固定线底板分别导入对应 SES，另存重读后开路网数分别为 37→36、98→97、43→42。两套计数口径不同。初次临时回写遗漏新线段标识，KiUtils 无法重读；补充确定性 UUID 后使用相同的原生输出复核。默认生成器不变。
+
+```bash
+out=$(mktemp -d)
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/seed.py" "$run"
+bash "$d/import_only.sh" "$run" "$out" "$PWD/bin/fastroute"
+source scripts/env.sh
+PYTHONPATH="$PWD:${PYTHONPATH:-}" python "$d/check_import.py" "$run" "$out"
+```

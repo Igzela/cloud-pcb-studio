@@ -2,6 +2,12 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 12 日 · 序列化电气复核与预留通道
+
+主线 `eee7e01` 合入 [PR #51](https://github.com/Igzela/cloud-pcb-studio/pull/51)，[合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48991427753) 通过。完整优化验收从保存板重算开路、短路及过孔压焊盘，七个公开原件与归档一致。Case 5 的虚假零开路声明已拦截。[反例与复跑](../artifacts/optimization/diagnostics/20261212-serialized-lvs/README.md)
+
+[预留通道试验](../artifacts/optimization/diagnostics/20261212-blind-corridors/README.md)在 Case 1、4、5 的未布线板各找到一条 0.16 mm 双折线，实际网类及禁布区复核通过。原生导入各减少一条未连接。两组 SES 完全相同，固定走线必须同时保留在合并底板中。Case 4 原有两条间距问题仍在。下一轮先验证路由后固定铜是否丢失或重复，比较剩余网络的布通、差分和参考铜，再评估统一实验变体。未改变活动基线。
+
 ## 2026 年 12 月 12 日 · 开路定位与端子核对
 
 [PR #49](https://github.com/Igzela/cloud-pcb-studio/pull/49) 与 [PR #50](https://github.com/Igzela/cloud-pcb-studio/pull/50) 已合入主线 `46004cc`。独立 LVS 在 lvs_open_locations 下按层给出最近端子铜岛、间隙与直线探针相交的异网。优化验收按输入网表与序列化焊盘出现次数核对端子。七块公开板共 1903 个端子匹配，删除单个端子网络标记后七个副本均被拒绝，避免 Case 5 的开路消失被当作修复。两项改动本地分别 438 项和 440 项通过，后者耗时 110.99 秒，[PR CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48936414391) 439 项通过、1 项跳过。[合并后 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/48936767053) 通过。复核七板没有证据错误，仍无一板通过全部工程硬门。
