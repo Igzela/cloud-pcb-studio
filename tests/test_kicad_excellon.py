@@ -105,3 +105,21 @@ def test_invalid_or_unsupported_slots_cannot_become_round_hits(files, invalid):
     path = files[1]
     path.write_text(path.read_text().replace('X3.0Y-5.0', invalid))
     assert audit_fabrication_drill_files(*files, y_flip_mm=0)['status'] == 'UNKNOWN'
+
+
+@pytest.mark.parametrize('groups', [(1,), (2,), (1, 2)])
+def test_through_drill_span_must_match_saved_copper_stack(files, groups):
+    from kiutils.board import LayerToken
+
+    board = Board.from_file(str(files[0]))
+    board.layers[1:1] = [LayerToken(ordinal=i, name=f'In{i}.Cu', type='signal') for i in (1, 2)]
+    board.to_file(str(files[0]))
+    for index in groups:
+        path = files[index]
+        path.write_text(path.read_text().replace(',1,2,', ',1,4,'))
+    result = audit_fabrication_drill_files(*files, y_flip_mm=0)
+    assert result['status'] == ('PASS' if len(groups) == 2 else 'UNKNOWN')
+    for index in groups:
+        path = files[index]
+        path.write_text(path.read_text().replace(',1,4,', ',1,2,'))
+    assert audit_fabrication_drill_files(*files, y_flip_mm=0)['status'] == 'UNKNOWN'
