@@ -84,9 +84,9 @@ def mismatches(board, plated, unplated):
     """Compare board geometry on the X2 grid, preserving multiplicity and plating."""
     expected, actual = Counter(), Counter()
 
-    def add(pth, width, a, b):
+    def add(pth, width, a, b, role='ComponentDrill'):
         ends = sorted((nm(x), nm(-y)) for x, y in (a, b or a))
-        expected[pth, nm(width), *ends] += 1
+        expected[pth, role, nm(width), *ends] += 1
 
     for fp in board.footprints:
         for pad in fp.pads:
@@ -94,9 +94,10 @@ def mismatches(board, plated, unplated):
                 add(pad.type == 'thru_hole', *drill_centerline(fp, pad))
     for via in board.traceItems:
         if isinstance(via, Via):
-            add(True, via.drill, (via.position.X, via.position.Y), None)
+            add(True, via.drill, (via.position.X, via.position.Y), None, 'ViaDrill')
     for pth, group in [(True, plated), (False, unplated)]:
         for obj in group.objects:
-            actual[pth, nm(obj.aperture.diameter), *sorted(points(obj))] += 1
+            role = dict(obj.aperture.attrs)['.AperFunction'][0]
+            actual[pth, role, nm(obj.aperture.diameter), *sorted(points(obj))] += 1
     return {name: [{'key': key, 'count': count} for key, count in delta.items()]
             for name, delta in [('missing', expected-actual), ('unexpected', actual-expected)] if delta}

@@ -51,6 +51,7 @@ for path in sorted(source.glob('*/board.kicad_pcb')):
         ('unpaired_move', slot, slot.splitlines()[0], 'UNKNOWN'),
         ('diameter_nm', declaration, declaration[:-3]+'1*%', 'FAIL'),
         ('position_nm', flash[0], flash[0].replace(flash[1], str(int(flash[1])+1), 1), 'FAIL'),
+        ('wrong_role', 'ViaDrill', 'ComponentDrill', 'FAIL'),
         ('wrong_tool', 'D10*', 'D11*', 'FAIL'),
         ('duplicate_hit', flash[0], flash[0]+'\n'+flash[0], 'FAIL'),
         ('duplicate_slot', slot, slot+'\n'+slot, 'FAIL'),

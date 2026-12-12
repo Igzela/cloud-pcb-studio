@@ -1,6 +1,7 @@
 """Research control for KiCad X2 drill artwork, never a substitute for production XNC."""
 from pathlib import Path
 import sys
+import warnings
 import json
 from dataclasses import replace
 
@@ -14,7 +15,6 @@ from cloud_pcb.verify_gate.fabrication_drills import audit_fabrication_drills
 from terminals import run
 
 
-import warnings
 from x2_geometry import raw_hits, points, nm, mismatches
 
 
@@ -39,7 +39,7 @@ def read(path, plated):
                 or (nm(ap.diameter), *coords) != (hit[0], *hit[2:])
                 or tuple(dict(ap.attrs).get('.AperFunction', ())) != (hit[1],)):
             raise ValueError('aperture or geometry disagreement')
-        tool = ExcellonTool(ap.diameter, plated=plated, unit=ap.unit)
+        tool = ExcellonTool(ap.diameter, plated=plated, unit=ap.unit, attrs=ap.attrs)
         objects.append(replace(obj, aperture=tool))
     return ExcellonFile(objects=objects)
 
@@ -71,4 +71,6 @@ if __name__ == "__main__":
         changed = audit_x2(board,p,n)
         assert not changed['passed'] and changed['groups']['PTH']['missing']
         results[path.parent.name] = dict(measured=result,shifted_endpoint=changed)
+    if not results:
+        raise ValueError("missing board inputs")
     print(json.dumps(results,indent=2))
