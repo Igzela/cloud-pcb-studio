@@ -63,3 +63,48 @@ def test_missing_and_unsupported_route_data_fail_closed(protected_board):
     assert not report['passed']
     assert report['protected_nets']['clock']['issues'] == ['candidate: unsupported routing item: Arc']
     assert len(report['protected_nets']['other']['issues']) == 2
+
+
+@pytest.mark.parametrize('extra', [
+    [((4, 4), (0, 0))],
+    [((1, 1), (3, 3))],
+    [((1, 1), (1.000001, 1.000001))],
+])
+def test_overlapping_segments_cannot_hide_in_equal_trace_union(protected_board, extra):
+    candidate = deepcopy(protected_board)
+    for start, end in extra:
+        candidate.traceItems.append(segment(start, end))
+    for before, after in [(protected_board, candidate), (candidate, protected_board)]:
+        result = compare_protected_routing(before, after, {'clock'})
+        assert not result['passed']
+        change, = result['protected_nets']['clock']['changed_trace_groups']
+        assert change['multiplicity_changes']
+
+
+def test_relocated_overlap_preserves_total_length_but_fails(protected_board):
+    candidate = deepcopy(protected_board)
+    protected_board.traceItems.append(segment((0, 0), (2, 2)))
+    candidate.traceItems.append(segment((2, 2), (4, 4)))
+    assert not compare_protected_routing(protected_board, candidate, {'clock'})['passed']
+
+
+def test_split_reverse_and_crossing_preserve_local_multiplicity(protected_board):
+    protected_board.traceItems.extend([segment((1, 1), (3, 3)), segment((2, 0), (2, 4))])
+    candidate = deepcopy(protected_board)
+    candidate.traceItems = [candidate.traceItems[1], segment((4, 4), (1, 1)),
+                            segment((3, 3), (0, 0)), segment((2, 4), (2, 2)), segment((2, 2), (2, 0))]
+    assert compare_protected_routing(protected_board, candidate, {'clock'})['passed']
+
+
+def test_decimal_diagonal_reports_exact_interval_and_counts(protected_board):
+    protected_board.traceItems = [segment((.1, .2), (.7, .8))]
+    candidate = deepcopy(protected_board)
+    candidate.traceItems = [segment((.1, .2), (.3, .4)), segment((.7, .8), (.3, .4))]
+    assert compare_protected_routing(protected_board, candidate, {'clock'})['passed']
+    candidate.traceItems.append(segment((.6, .7), (.2, .3)))
+    report = compare_protected_routing(protected_board, candidate, {'clock'})
+    change, = report['protected_nets']['clock']['changed_trace_groups']
+    assert change['multiplicity_changes'] == [
+        dict(start_mm=[.2, .3], end_mm=[.3, .4], before_count=1, after_count=2),
+        dict(start_mm=[.3, .4], end_mm=[.6, .7], before_count=1, after_count=2),
+    ]

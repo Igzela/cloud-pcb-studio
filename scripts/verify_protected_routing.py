@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 from collections import Counter, defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 from kiutils.board import Board
@@ -51,6 +52,37 @@ def _via_changes(changes):
             for (x, y, size, drill, layers, kind, remove_unused, keep_ends), count in sorted(changes.items())]
 
 
+def _multiplicity_changes(before, after):
+    """Sweep each supporting line independently so crossings never count as overlaps."""
+    events = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    for side, traces in enumerate((before, after)):
+        for trace in traces:
+            start, end = sorted(trace.coords)
+            # Keep decimal board coordinates exact when grouping collinear intervals.
+            x, y = (Fraction(str(c)) for c in start)
+            u, v = (Fraction(str(c)) for c in end)
+            if u == x:
+                key = ('vertical', x)
+            else:
+                slope = (v - y) / (u - x)
+                key = ('line', slope, y - slope * x)
+            events[key][start][side] += 1
+            events[key][end][side] -= 1
+
+    changes = []
+    for key in sorted(events):
+        left = right = 0
+        previous = None
+        for point, (a, b) in sorted(events[key].items()):
+            if previous is not None and left != right:
+                changes.append(dict(start_mm=list(previous), end_mm=list(point),
+                                    before_count=left, after_count=right))
+            left += a
+            right += b
+            previous = point
+    return changes
+
+
 def compare_protected_routing(before, after, protected):
     """Compare route paths by layer and width, independent of segment splits."""
     protected = set(protected)
@@ -70,9 +102,10 @@ def compare_protected_routing(before, after, protected):
             keys = (layer, width)
             a = unary_union(before_traces[net].get(keys, []))
             b = unary_union(after_traces[net].get(keys, []))
-            if not a.equals(b):
+            changes = _multiplicity_changes(before_traces[net].get(keys, []), after_traces[net].get(keys, []))
+            if changes or not a.equals(b):
                 changed.append(dict(layer=layer, width_mm=width, removed_length_mm=a.difference(b).length,
-                                    added_length_mm=b.difference(a).length))
+                                    added_length_mm=b.difference(a).length, multiplicity_changes=changes))
         removed = _via_changes(before_vias[net] - after_vias[net])
         added = _via_changes(after_vias[net] - before_vias[net])
         details[net] = dict(passed=not (changed or removed or added or issues), changed_trace_groups=changed,
