@@ -1,0 +1,345 @@
+{
+  "closure": "3ce2893fdcfc887b7c5d1e86f9db176c854b71c48cc026ee0a73f235f425f647",
+  "results": {
+    "base": {
+      "input": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+      "modern": "704d00914f87e02d577ae3b39b0e0ec93bb384ff6f8bc276ce512b8f3b7bb8dd",
+      "filled": "0d5db3449cf32aa266cf6c1a2284b25a3a829ffe923c451d3aa5aeb36f8edae7",
+      "audit": {
+        "footprints": 52,
+        "vias": 114,
+        "via_in_pad_violations": [],
+        "lvs_shorts": [],
+        "lvs_opens": [
+          {
+            "net": "Net-(U3-DVDD10_UPS)",
+            "pad_count": 2,
+            "components": 2
+          }
+        ],
+        "min_inter_net_clearance_mm": 0.1266,
+        "worst_clearance_pair": "F.Cu:/U3SRX_P<->/V12"
+      }
+    },
+    "donor": {
+      "input": "a4b3f7a85df0e3ea6cdc178ef48c0c53f4e1d5f29e71721f5bbe20a3b32a8909",
+      "modern": "a4b3f7a85df0e3ea6cdc178ef48c0c53f4e1d5f29e71721f5bbe20a3b32a8909",
+      "filled": "14cd04d6ef61c28ecfabe2642f8154da5e21634ba3149a93002923b0acac7c5a",
+      "audit": {
+        "footprints": 52,
+        "vias": 112,
+        "via_in_pad_violations": [],
+        "lvs_shorts": [],
+        "lvs_opens": [],
+        "min_inter_net_clearance_mm": 0.1265,
+        "worst_clearance_pair": "F.Cu:+3V3<->Net-(U3-VDD5)"
+      }
+    },
+    "stage0": {
+      "input": "9b27d253de5a2f8a482a5e969108e117ded65c8ff65b2c2508857c14af5e0d93",
+      "modern": "2df8fe7ef255a998fdaad21ed960b5f25444fc9c24b1e895ac56bf505ef037f0",
+      "filled": "a328c60840640e9482f5ab21711d3e9a02e1ba15c588a0139a33d7a43ddc9e58",
+      "audit": {
+        "footprints": 52,
+        "vias": 114,
+        "via_in_pad_violations": [],
+        "lvs_shorts": [
+          {
+            "layer": "F.Cu",
+            "net1": "+3V3",
+            "net2": "Net-(U3-DVDD10_UPS)",
+            "overlap_mm2": 0.016
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/U2_P",
+            "net2": "Net-(U3-DVDD10_UPS)",
+            "overlap_mm2": 0.0448
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/V12",
+            "net2": "Net-(U3-DVDD10_UPS)",
+            "overlap_mm2": 0.06146
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "Net-(U3-DVDD10_UPS)",
+            "net2": "Net-(U3-VDD5)",
+            "overlap_mm2": 0.05422
+          }
+        ],
+        "lvs_opens": [],
+        "min_inter_net_clearance_mm": 0.0,
+        "worst_clearance_pair": "F.Cu:+3V3<->Net-(U3-DVDD10_UPS)"
+      }
+    },
+    "stage1": {
+      "input": "8fa13b3a8e5adbe666e03922c81ece5a651c82f5d0a40bee4a06667f7b10f992",
+      "modern": "54c386d3e22c42b51923d50b9cceb989aba3a6fd8e415b35c807497f48c905a4",
+      "filled": "17bd8a9c6b1c8153bf34ab58981effdb8651d496da53d40b46666fa8f52940b1",
+      "audit": {
+        "footprints": 52,
+        "vias": 117,
+        "via_in_pad_violations": [],
+        "lvs_shorts": [
+          {
+            "layer": "F.Cu",
+            "net1": "+3V3",
+            "net2": "/LED0",
+            "overlap_mm2": 0.1304
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "+3V3",
+            "net2": "/M0_P",
+            "overlap_mm2": 0.14445
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "+3V3",
+            "net2": "/M3_N",
+            "overlap_mm2": 0.03019
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "+3V3",
+            "net2": "/M3_P",
+            "overlap_mm2": 0.11412
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "+3V3",
+            "net2": "Net-(U3-CKXTAL1)",
+            "overlap_mm2": 0.01864
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "+3V3",
+            "net2": "Net-(U3-RSET)",
+            "overlap_mm2": 0.01165
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/M2_P",
+            "net2": "/V12",
+            "overlap_mm2": 0.12948
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/M3_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.01853
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/U2_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.05004
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/U3SRX_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.02914
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/U3TX_P",
+            "net2": "/V12",
+            "overlap_mm2": 0.06495
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/U3TX_P",
+            "net2": "Net-(U3-VDD5)",
+            "overlap_mm2": 0.01675
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/V12",
+            "net2": "Net-(U3-CKXTAL1)",
+            "overlap_mm2": 0.04223
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/V12",
+            "net2": "Net-(U3-GPIO)",
+            "overlap_mm2": 0.06496
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "/V12",
+            "net2": "Net-(U3-XTALDET)",
+            "overlap_mm2": 0.01284
+          },
+          {
+            "layer": "F.Cu",
+            "net1": "Net-(U3-VDD5)",
+            "net2": "Net-(U4-LX)",
+            "overlap_mm2": 0.05088
+          },
+          {
+            "layer": "In1.Cu",
+            "net1": "+3V3",
+            "net2": "/LED0",
+            "overlap_mm2": 0.12243
+          },
+          {
+            "layer": "In1.Cu",
+            "net1": "+3V3",
+            "net2": "/M3_P",
+            "overlap_mm2": 0.01753
+          },
+          {
+            "layer": "In1.Cu",
+            "net1": "/U3SRX_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.02914
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "+3V3",
+            "net2": "/LED0",
+            "overlap_mm2": 0.13271
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "+3V3",
+            "net2": "/M2_N",
+            "overlap_mm2": 0.05111
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "+3V3",
+            "net2": "/M3_P",
+            "overlap_mm2": 0.01753
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "+3V3",
+            "net2": "Net-(LAN1-Pad14)",
+            "overlap_mm2": 0.06393
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "+3V3",
+            "net2": "Net-(U2-DI)",
+            "overlap_mm2": 0.06788
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "+3V3",
+            "net2": "Net-(U4-FB)",
+            "overlap_mm2": 0.0541
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "/M0_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.01047
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "/M0_P",
+            "net2": "/V12",
+            "overlap_mm2": 0.00019
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "/U2_P",
+            "net2": "Net-(U3-CKXTAL1)",
+            "overlap_mm2": 0.00594
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "/U3SRX_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.04103
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "/U3TX_P",
+            "net2": "/V12",
+            "overlap_mm2": 0.05771
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "/V12",
+            "net2": "Net-(U2-DI)",
+            "overlap_mm2": 0.10758
+          },
+          {
+            "layer": "In2.Cu",
+            "net1": "/V12",
+            "net2": "Net-(U3-CKXTAL2)",
+            "overlap_mm2": 0.02092
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "+3V3",
+            "net2": "/LED0",
+            "overlap_mm2": 0.15243
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "+3V3",
+            "net2": "/M3_P",
+            "overlap_mm2": 0.01753
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "+3V3",
+            "net2": "/U3TX_N",
+            "overlap_mm2": 0.15894
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "+3V3",
+            "net2": "Net-(U3-RSET)",
+            "overlap_mm2": 0.65066
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "/M1_P",
+            "net2": "/V12",
+            "overlap_mm2": 0.01975
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "/U2_N",
+            "net2": "/U2_P",
+            "overlap_mm2": 0.11087
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "/U2_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.38316
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "/U2_P",
+            "net2": "/U3TX_N",
+            "overlap_mm2": 0.11087
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "/U3SRX_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.02914
+          },
+          {
+            "layer": "B.Cu",
+            "net1": "/U3TX_N",
+            "net2": "/V12",
+            "overlap_mm2": 0.18264
+          }
+        ],
+        "lvs_opens": [],
+        "min_inter_net_clearance_mm": 0.0,
+        "worst_clearance_pair": "F.Cu:+3V3<->/LED0"
+      }
+    }
+  }
+}

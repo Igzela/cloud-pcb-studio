@@ -1,0 +1,77 @@
+{
+  "spec": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+  "boards": [
+    "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+    "a4b3f7a85df0e3ea6cdc178ef48c0c53f4e1d5f29e71721f5bbe20a3b32a8909",
+    "b66a26a3609e98ffe07b82e0b3d9a9075e1eecff87bd429028b64662d0a5a143"
+  ],
+  "added": [
+    "  (segment (start 28.733 9.95) (end 29.278 9.95) (width 0.16) (layer \"F.Cu\") (net 37) (tstamp 52bc903a-bf28-438f-9769-23969facb686))",
+    "  (segment (start 29.278 9.95) (end 30.981 11.653) (width 0.16) (layer \"F.Cu\") (net 37) (tstamp ea2c8e41-9a29-4cb3-a3f8-d6d20553339b))",
+    "  (segment (start 30.981 11.653) (end 30.981 12.849) (width 0.16) (layer \"F.Cu\") (net 37) (tstamp 91054280-dc43-4380-8ce2-703091cd6ff0))"
+  ],
+  "base": {
+    "footprints": 52,
+    "vias": 114,
+    "via_in_pad_violations": [],
+    "lvs_shorts": [],
+    "lvs_opens": [
+      {
+        "net": "Net-(U3-DVDD10_UPS)",
+        "pad_count": 2,
+        "components": 2
+      }
+    ],
+    "min_inter_net_clearance_mm": 0.1266,
+    "worst_clearance_pair": "F.Cu:/U3SRX_P<->/V12"
+  },
+  "donor": {
+    "footprints": 52,
+    "vias": 112,
+    "via_in_pad_violations": [],
+    "lvs_shorts": [],
+    "lvs_opens": [],
+    "min_inter_net_clearance_mm": 0.1265,
+    "worst_clearance_pair": "F.Cu:+3V3<->Net-(U3-VDD5)"
+  },
+  "trial": {
+    "footprints": 52,
+    "vias": 114,
+    "via_in_pad_violations": [],
+    "lvs_shorts": [
+      {
+        "layer": "F.Cu",
+        "net1": "GND",
+        "net2": "Net-(U3-DVDD10_UPS)",
+        "overlap_mm2": 0.10213
+      },
+      {
+        "layer": "F.Cu",
+        "net1": "+3V3",
+        "net2": "Net-(U3-DVDD10_UPS)",
+        "overlap_mm2": 0.016
+      },
+      {
+        "layer": "F.Cu",
+        "net1": "/U2_P",
+        "net2": "Net-(U3-DVDD10_UPS)",
+        "overlap_mm2": 0.0448
+      },
+      {
+        "layer": "F.Cu",
+        "net1": "/V12",
+        "net2": "Net-(U3-DVDD10_UPS)",
+        "overlap_mm2": 0.06146
+      },
+      {
+        "layer": "F.Cu",
+        "net1": "Net-(U3-DVDD10_UPS)",
+        "net2": "Net-(U3-VDD5)",
+        "overlap_mm2": 0.05422
+      }
+    ],
+    "lvs_opens": [],
+    "min_inter_net_clearance_mm": 0.0,
+    "worst_clearance_pair": "F.Cu:GND<->Net-(U3-DVDD10_UPS)"
+  }
+}
