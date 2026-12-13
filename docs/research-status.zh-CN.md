@@ -2,6 +2,12 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 远端窄颈与绕行退步
+
+[原生对照、退步与复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#孤岛远端窄颈和局部绕行)覆盖 18 次原生重填、两板局部绕行及 25 项合成对照。保留孤岛没有恢复具名地铜。Case 10 最大损失 1.632764 mm² 与匿名孤岛完全重合。两板瓶颈估宽分别约 0.1061 和 0.1670 mm，均低于 0.20 mm。Case 10 局部移线未改善投影。Case 5 恢复最大缺铜区但损伤另一差分线参考铜，净距读数恶化，拒绝晋升。主线 9a342f8、冻结基线 6/7 及原开路未变。
+
+下一轮先在模拟移线后重新搜索到接地孔的全部瓶颈，检查整段邻域净距及非目标投影，另比较安全接地过孔候选。禁止只看 DRC 总数。现有工作盘仅余约 30 MB，临时盘可供局部实验，整轮启动前需复查容量。
+
 ## 2026 年 12 月 13 日 · USB 投影缺铜复核
 
 [定位证据与复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#局部覆铜缺失复核)确认 Case 2 两处 USB 负线下方的名义铜图变化。交换布尔运算顺序并加密走线掩膜后，两处仍在，第三处不稳定，保留 UNKNOWN。18 个合成对照符合预期。五板底层回放中 Case 4 无适用投影。过孔交界模型在 Case 2 命中约 68% 损失面积，在 Case 5 和 10 漏报严重，不晋升。主线 9a342f8 和冻结基线未改。

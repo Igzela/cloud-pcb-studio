@@ -247,3 +247,52 @@ for n in 5 10; do
   python "$d/loss_split.py" "$z/test$n" "$base/case$n/effective_spec.json" "$d/corner$n.json"
 done
 ```
+
+### 孤岛、远端窄颈和局部绕行
+
+用每板同一份 loaded 副本固定 UUID，仅修改 In2 地区。KiCad 9.0.2 原生重填 3 板 × 原值、最小宽度加 0.01 mm、净距加 0.01 mm × 清除或保留孤岛。原比较器拒绝未标网的区域。实验读取器单列明确标为 NonConductor 的匿名区域，永不计为接地。9 对内的具名地铜钻后对称差均为零。原值清除组对上次重填的全层差异最大约 4.55e-8 mm²，未假设逐位一致。
+
+| 案例 | 原值下 B.Cu 投影接触铜损失 mm² | 与保留匿名区重合 mm² | 加宽后的损失 | 加大净距后的损失 |
+|---|---:|---:|---:|---:|
+| [2](isolation2.json) | 0.001028 | 0 | 0.001287 | 0.017668 |
+| [5](isolation5.json) | 0.597672 | 0.066326 | 0.606766 | 0.597672 |
+| [10](isolation10.json) | 1.638122 | 1.632764 | 1.716459 | 1.873811 |
+
+对最大损失区内点，从输入 Gerber 地区轮廓向内收缩，二分搜索其所在分量与所有镀孔中心脱离时的两倍半径。直槽取中点，未建模完整孔壁或跨层路径。首次仅接受圆孔的版本拒绝了两板。每象限 16、64 段的估计有微小偏差，不能把二分步长当作测量精度。最近相邻分量的中点用于定位候选瓶颈，不能推断唯一通路。
+
+- [Case 10](interval10.json) 约 0.1061 mm，[邻近物](obstacles10.json)为过孔和异网走线，板坐标约 (22.178, 23.561) mm。
+- [Case 5](interval5.json) 约 0.1670 mm，[邻近物](obstacles5.json)位置约 (29.240, 13.595) mm。两板的区最小宽度均为 0.20 mm。
+
+在临时副本中将相邻水平线改成五段 45° 绕行，目标间距按两侧净距、区最小宽度加 0.03 mm 余量估算。固定两端，复核线孔多重集及原生 DRC。此实验没有在绕行前检查完整邻域，禁止投产。
+
+- [Case 10](dog10.json) 线长增加 0.1010 mm，投影无增益，全层接触铜损失约 0.1401 mm²。620 项违规记录不变，无未连接项。
+- [Case 5](dog5.json) 线长增加 0.0679 mm，恢复原最大损失 0.066326 mm²，总新增覆盖 0.072123 mm²，但 /U3TX_N 损失 0.000057 mm²。仍有 971 项违规和 1 项未连接。逐条对比有 23 条替换，去除物件身份和位置仅比较严重程度、类型和描述，仍有 13 条净距读数替换。替换集合最小值由 0.1299 降至 0.1267 mm。两板均拒绝晋升。未执行新一轮独立全板 LVS 或阻抗检查。
+
+### 复跑孤岛实验
+
+用上文 prepare 和 export_cross 的副本。下列命令依赖同一批文件的摘要。新生成时将脚本和对应证据复制到全新实验目录 d，每轮更新其中的 corner、split、isolation、interval、obstacles JSON，避免混用不同导出。保留 Python 断言，根目录含 #62。
+
+```bash
+set -eu
+export PYTHONPATH="$PWD"
+for check in isolation_controls interval_controls detour_controls; do
+  source scripts/env.sh
+  python "$d/$check.py"
+done
+bash "$d/isolation_fill.sh" "$d" "$z" "$z/isolate"
+for n in 10 5 2; do
+  source scripts/env.sh
+  python "$d/isolation_score.py" "$z/test$n" "$z/isolate/test$n" "$base/case$n/effective_spec.json" "$d/corner$n.json" > "$d/isolation$n.json"
+done
+for n in 10 5; do
+  source scripts/env.sh
+  python "$d/neck_interval.py" "$z/test$n" "$d/corner$n.json" "$d/split$n.json" > "$d/interval$n.json"
+  source scripts/env.sh
+  python "$d/neck_obstacles.py" "$z/test$n" "$d/corner$n.json" "$d/split$n.json" "$d/interval$n.json" > "$d/obstacles$n.json"
+done
+bash "$d/neck_trial.sh" "$d" "$z" "$z/detour"
+for n in 10 5; do
+  source scripts/env.sh
+  python "$d/neck_evaluate.py" "$z/test$n" "$z/isolate/test$n/base-remove" "$z/detour/test$n" "$base/case$n/effective_spec.json" "$d/corner$n.json"
+done
+```
