@@ -199,3 +199,13 @@ python "$d/evaluate_ids.py" "$z" permutations > "$z/ids.json"
 python "$d/priority_contacts.py" "$z/test1" "$z/two-zones" "$base/case1/effective_spec.json" "$z/two.json"
 python "$d/priority_contacts.py" "$z/test2" "$z/permutations" "$base/case2/effective_spec.json" "$z/ids.json"
 ```
+
+对全部排列投影一致的两板，按固定顺序取 power-0 做局部定位。[Case 1](location1.json) 无损失。[Case 2](location2.json) 的 USB 负线损失集中于板坐标 (33.646–33.688, 35.470–35.512) 和 (44.256–44.282, 25.002–25.022) mm，分别约 0.000796 和 0.000232 mm²。另有 7.17e-15 mm² 的疑似浮点碎片，保留原始包围盒。逐网总面积与上表未舍入记录复核，误差小于 1e-10 mm²。尚需区分弧线离散和实际边界变化。
+
+将上一节两次 priority_contacts.py 的标准输出分别保存到 $z/coverage1.json 和 $z/coverage2.json，再执行以下命令。
+
+```bash
+source scripts/env.sh
+python "$d/local_loss.py" "$z/test1" "$base/case1/effective_spec.json" "$z/two-zones/power-0/refilled-In2_Cu.g2" "$z/coverage1.json" "$z/two.json"
+python "$d/local_loss.py" "$z/test2" "$base/case2/effective_spec.json" "$z/permutations/power-0/refilled-In2_Cu.g2" "$z/coverage2.json" "$z/ids.json"
+```
