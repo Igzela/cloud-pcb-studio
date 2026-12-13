@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 过孔和元件通孔的隐藏路径
+
+[主线 #64](https://github.com/Igzela/cloud-pcb-studio/pull/64) 合入 f61d85b，检查过孔跨度内未建模的接触，含端层已锚定时的额外偏心搭接。[主线 #65](https://github.com/Igzela/cloud-pcb-studio/pull/65) 合入 655cff8，检查元件通孔另一层的同网走线。旧版会因等效铜图的分段方式不同给出 PASS 或 UNKNOWN，新版对这些歧义保持 UNKNOWN。两次合并只更改独立验收和测试。#64 本地 543 项通过，PR CI 542 项通过、1 项跳过。#65 本地定向 37 项、全量 555 项通过（206.58 秒），PR CI 554 项通过、1 项跳过。[首次](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49135076484)和[第二次](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49135870907)合并后主线 CI 均通过。
+
+[证据与复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#过孔跨度与差分旁路)含 12 份过孔、8 份元件孔、4 份圆角 Gerber 实验。外接矩形初版误报 648 个分离样例，改为按实际半径计算后在 15360 个旋转样例中与解析判定一致。分别对两次改动回放七块公开板及 Case 10 两份过孔副本，差分报告均未变。真实多端点偏斜仍需显式端点和参考层。未更改冻结基线，Case 5 仍有开路，完整布通 6/7。
+
+下一轮优先验证同层端子焊盘和分支间的铜宽搭接、无网类覆盖时的孔盘约束，再评估接地过孔对板边及避让区的影响。对通孔移除未用层、非标准孔盘、未声明圆角比例及倒角仍应保守报告。工作盘约余 29 MB，整轮前复核容量。
+
 ## 2026 年 12 月 13 日 · 差分端子完整性与多端点证据
 
 [主线 #63](https://github.com/Igzela/cloud-pcb-studio/pull/63) 合入 687afda。规格漏报同网支路焊盘、板上焊盘网名与编号冲突两种虚假 PASS 均已复现并改为 UNKNOWN。3 至 16 端网络列出所有端对长度或无法测量的原因，不推定两侧端子对应关系。14 项定向、532 项本地全量通过（155.64 秒），PR CI 531 项通过、1 项跳过。[合并后主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49128051091) 通过。
