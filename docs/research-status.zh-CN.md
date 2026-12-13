@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 差分端子完整性与多端点证据
+
+[主线 #63](https://github.com/Igzela/cloud-pcb-studio/pull/63) 合入 687afda。规格漏报同网支路焊盘、板上焊盘网名与编号冲突两种虚假 PASS 均已复现并改为 UNKNOWN。3 至 16 端网络列出所有端对长度或无法测量的原因，不推定两侧端子对应关系。14 项定向、532 项本地全量通过（155.64 秒），PR CI 531 项通过、1 项跳过。[合并后主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49128051091) 通过。
+
+[公开回放和研究对照](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#多端点差分测量)覆盖全部七板，16 对差分状态均未变，50 个分支端对中可量 29 个。Case 10 两个过孔对照和原板的差分输出相同，偏斜仍 UNKNOWN。桥边实验对 10240 个小图端对与独立枚举一致，额外 4 个边界对照通过。三板 4 处双层焊盘均找到外层铜图和镀孔证据，20 个 CAM 反例被拒绝。研究代码不参与偏斜放行。
+
+下一轮优先验证显式端点与参考层声明，覆盖通孔跨层、环路旁支及端子焊盘内捷径。继续核对候选接地过孔的板边和制板规则。Case 5 原开路未解决，冻结轮次 6/7。工作盘仅余约 29 MB，运行全板优化前复核容量。
+
 ## 2026 年 12 月 13 日 · 接地过孔恢复孤岛
 
 [实验与复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#从孤岛到接地过孔)已在同一批现代副本上完成两次。三板候选决策一致，8 个对照符合预期。Case 10 单个过孔恢复 /D+ 下方原损失 1.632764 mm²，原损失还剩 0.005358 mm²。两面差分投影无新增损失。独立 LVS 无开短路，620 条原 DRC 记录不变，偏斜仍 UNKNOWN。[复测清单](../artifacts/optimization/diagnostics/20261213-native-ownership/stitch_confirm.json)绑定两次结果，几何、板级检查及违规比较结论一致。Case 2 无孤岛交集，Case 5 默认孔盘放不下。主线 9a342f8 未变，6/7，Case 5 开路仍在。
