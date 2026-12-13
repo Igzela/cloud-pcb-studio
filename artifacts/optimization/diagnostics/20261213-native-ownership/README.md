@@ -296,3 +296,22 @@ for n in 10 5; do
   python "$d/neck_evaluate.py" "$z/test$n" "$z/isolate/test$n/base-remove" "$z/detour/test$n" "$base/case$n/effective_spec.json" "$d/corner$n.json"
 done
 ```
+
+### 从孤岛到接地过孔
+
+局部实验沿用上节同一批 KiCad 9.0.2 loaded 副本和清除、保留孤岛对照。按与底层差分原有损失的交集面积选最大匿名区，仅允许一个候选。以默认网类的 0.60 mm 孔盘、0.30 mm 钻径，要求整个孔盘落在岛内及 In1 接触地铜内。四层固定图元、钻孔与异网区均作为障碍，闪绘采用保守包围盒。0.05 mm 网格按最大最小余量选点，固定坐标顺序解平局。网格筛选本身未检查板边、机械及全部规则。第一次尝试直接取 Excellon 直槽包围盒遇到单位异常，改用已验证毫米单位的轴线端点和半径。
+
+- [Case 2](stitch_plan2.json) 无重叠，不改板。[Case 5](stitch_space5.json) 孤岛最大内切半径约 0.255 mm，小于 0.30 mm 孔盘半径。两档连续内缩均为空，增加网格密度无法解决这个尺寸限制。未缩小孔盘。
+- [Case 10](stitch_plan10.json) 有 840 个初筛网格点。[连续偏移复核](stitch_space10.json)剩约 2.218 mm² 候选面积。仅测试排序第一的位置。四层 Gerber 新增相同的接地孔盘，Excellon 仅增加一个镀孔。钻后 In1 所在铜区还接触 56 个既有接地孔，In2 上穿过孔盘外延的地铜面积为 42.133102 mm²。
+- [逐网结果](stitch_score10.json)显示 /D+ 的底层走线投影下接触铜从 6.076179 增至 7.709352 mm²。其中恢复原损失 1.632764 mm²，仍缺 0.005358 mm²。顶、底层所有已测差分投影均未新增损失。In1 全层少了约 0.070657 mm²，符合新增钻孔扣除。未将接触面积折算为信号完整性。
+- [独立板级检查](stitch_audit10.json)中，两份重填板均匹配 274 个端子，无独立 LVS 开短路或孔入盘报告。KiCad 的 620 项既有违规逐条未变，其中有 392 项错误。差分路径因端子数量条件不满足仍为 UNKNOWN。未验证实物、阻抗、全板合规或密封样本，不晋升。
+
+复跑前先按上节生成同一批 isolate、corner 和 interval 证据。d 指向实验脚本目录，z 指向临时数据目录，base 指向冻结轮次。两个输出目录都必须不存在。相同输入复测用于检查确定性，任何差异均需保留。控制覆盖可落点、空间不足、锚定层缺失、障碍物、未新增孔、反向比较、错误坐标和错误网名。
+
+```bash
+export PYTHONPATH="$PWD"
+bash "$d/stitch_replay.sh" "$d" "$z" "$base" "$z/stitch"
+bash "$d/stitch_replay.sh" "$d" "$z" "$base" "$z/stitch-confirm"
+source scripts/env.sh
+python "$d/stitch_compare.py" "$z/stitch" "$z/stitch-confirm"
+```

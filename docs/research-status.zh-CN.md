@@ -2,6 +2,12 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 接地过孔恢复孤岛
+
+[实验与复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#从孤岛到接地过孔)已在同一批现代副本上完成两次。三板候选决策一致，8 个对照符合预期。Case 10 单个过孔恢复 /D+ 下方原损失 1.632764 mm²，原损失还剩 0.005358 mm²。两面差分投影无新增损失。独立 LVS 无开短路，620 条原 DRC 记录不变，偏斜仍 UNKNOWN。[复测清单](../artifacts/optimization/diagnostics/20261213-native-ownership/stitch_confirm.json)绑定两次结果，几何、板级检查及违规比较结论一致。Case 2 无孤岛交集，Case 5 默认孔盘放不下。主线 9a342f8 未变，6/7，Case 5 开路仍在。
+
+下一轮优先检查多端点差分支路的声明与测量边界，禁止自动挑两端判定偏斜。将过孔筛选扩展到已有公开四层回归板之前，先验证孔盘规则来源、板边和完整固定铜障碍。工作盘仅余约 30 MB，整轮前需确认容量。研究脚本只供临时副本试验。
+
 ## 2026 年 12 月 13 日 · 远端窄颈与绕行退步
 
 [原生对照、退步与复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#孤岛远端窄颈和局部绕行)覆盖 18 次原生重填、两板局部绕行及 25 项合成对照。保留孤岛没有恢复具名地铜。Case 10 最大损失 1.632764 mm² 与匿名孤岛完全重合。两板瓶颈估宽分别约 0.1061 和 0.1670 mm，均低于 0.20 mm。Case 10 局部移线未改善投影。Case 5 恢复最大缺铜区但损伤另一差分线参考铜，净距读数恶化，拒绝晋升。主线 9a342f8、冻结基线 6/7 及原开路未变。
