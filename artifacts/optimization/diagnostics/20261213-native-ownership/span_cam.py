@@ -17,7 +17,7 @@ from stitch_anchor import hits, require
 def fixture(offset, split):
     items = ['''(kicad_pcb (version 20241229) (generator pcbnew)
       (general (thickness 1.535))
-      (layers (0 "F.Cu" signal) (4 "In1.Cu" signal) (6 "In2.Cu" signal) (2 "B.Cu" signal))
+      (layers (0 "F.Cu" signal) (4 "In1.Cu" signal) (6 "In2.Cu" signal) (2 "B.Cu" signal) (5 "F.SilkS" user "F.Silkscreen"))
       (setup (stackup
         (layer "F.Cu" (type "copper") (thickness 0.035))
         (layer "dielectric 1" (type "prepreg") (thickness 0.165))
@@ -29,7 +29,7 @@ def fixture(offset, split):
       (net 0 "") (net 1 "P") (net 2 "N")''']
     for ref,x,y,net,name in [('A',10,10,1,'P'),('B',14,10,1,'P'),('C',10,13,2,'N'),('D',17,13,2,'N')]:
         items.append(f'''(footprint "endpoint" (layer "F.Cu") (at {x} {y})
-          (property "Reference" "{ref}" (at 0 0) (layer "F.Cu"))
+          (property "Reference" "{ref}" (at 0 0) (layer "F.SilkS"))
           (pad "1" smd rect (at 0 0) (size 0.5 0.5) (layers "F.Cu") (net {net} "{name}")))''')
     for x in (11,13):
         items.append(f'(via (at {x} 10) (size 0.5) (drill 0.25) (layers "F.Cu" "B.Cu") (net 1))')

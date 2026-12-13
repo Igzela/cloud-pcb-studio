@@ -356,3 +356,34 @@ python "$d/branch_cam.py" "$base" "$z/branch-cam" "$d/branches.json" "$d/branch_
 source scripts/env.sh
 python "$d/branch_cam_controls.py" "$z/branch-cam" "$d/branch_topology.json"
 ```
+
+### 过孔跨度与差分旁路
+
+原版 687afda 仅在过孔起止层切分走线中心线。即使同网内层直线穿过两个过孔，也可能漏掉更短路径。合成板的外层路径为 7 mm，内层中心线若经两段 0.20 mm 孔壁则为 4.4 mm。未切分时原检查器给出 PASS，在两个过孔中心切分则为 UNKNOWN。[PR #64](https://github.com/Igzela/cloud-pcb-studio/pull/64) 在忽略单端过孔之前检查同网铜的潜在搭接。只有叠层明确时才排除跨度外的已知层。端层已有中心线锚点时，仍要检查附近其他走线是否经局部端点连接。相切和未建模接触保留 UNKNOWN。此检查对非标准孔盘、去除未用焊盘、端点不一致的分段可能偏保守，不是全板连通证明。
+
+[内层对照](span_cam.json)和[外层对照](span_end.json)使用 KiCad 9.0.2 导出 Gerber 和 Excellon，按钻后接触孔壁的铜分量复核。每个偏移各跑整线、分段两种形式。最初夹具将位号放在 F.Cu，外层导出出现无网文字铜，严格解析按预期拒绝。改到丝印层后重新导出全部组合，未忽略未知铜。
+
+| 层 | 线距孔心 mm | 钻后接触孔壁的分量数 | 原始整线 / 分段 | 新版整线 / 分段 |
+|---|---:|---:|---|---|
+| In1 | 0 | 1 | PASS / UNKNOWN | UNKNOWN / UNKNOWN |
+| In1 | 0.30 | 1 | PASS / PASS | UNKNOWN / UNKNOWN |
+| In1 | 0.35 | 2 | PASS / PASS | UNKNOWN / UNKNOWN |
+| In1 | 0.351 | 2 | PASS / PASS | PASS / PASS |
+| F | 0.30 | 1 | PASS / PASS | UNKNOWN / UNKNOWN |
+| F | 0.351 | 2 | PASS / PASS | PASS / PASS |
+
+0.35 mm 恰好相切，没有证明存在正宽度连接。0.351 mm 的净间隙仅用于验证接触边界，不能推断可制造性。六组整线与分段铜图对称差均为零。[七板回放](span_replay.json)同时覆盖接地过孔前后两个临时副本。
+
+```bash
+set -eu
+export PYTHONPATH="$PWD"
+git show 687afda:cloud_pcb/verify_gate/differential_paths.py > "$z/before_span.py"
+source scripts/env.sh
+python -m pytest -q tests/test_differential_paths.py
+for arm in end cam; do
+  source scripts/env.sh
+  python "$d/span_$arm.py" "$z/span-new-$arm" "$z/before_span.py"
+done
+source scripts/env.sh
+python "$d/branch_replay.py" "$base" "$z/before_span.py" "$z/stitch/test10"
+```
