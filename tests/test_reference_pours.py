@@ -155,3 +155,44 @@ def test_contact_screen_includes_pad_and_rejects_unknown_route_net():
     screen = compare_reference_pours(pcb, other, 'GND')['layers']['F.Cu']['contact_screen']
     assert screen['baseline']['isolated_regions'] == []
     assert screen['candidate']['status'] == 'UNKNOWN'
+
+
+def test_native_fractured_fill_preserves_void_and_works_in_both_directions():
+    # A native outline visits a hole by traversing one horizontal edge twice.
+    outline = [(0, 0), (8, 0), (8, 6), (0, 6), (0, 2),
+               (2, 2), (2, 4), (6, 4), (6, 2), (2, 2), (0, 2)]
+    full = board(zone('In1.Cu', rectangle(0, 0, 8, 6)))
+    for walk in (outline, list(reversed(outline)), outline[6:] + outline[:6]):
+        candidate = board(zone('In1.Cu', walk))
+        layer = compare_reference_pours(full, candidate, 'GND')['layers']['In1.Cu']
+        assert layer['status'] == 'MEASURED'
+        assert layer['candidate_area_mm2'] == 40
+        assert layer['largest_removed_regions'] == [{'area_mm2': 8, 'bounds_xyxy_mm': [2, 2, 6, 4]}]
+
+
+def test_fracture_detection_rejects_ambiguous_walks():
+    shell = [(0, 0), (8, 0), (8, 6), (0, 6), (0, 2)]
+    for excursion in (
+        [(2, 2)],  # stray spike without an interior
+        [(2, 2), (6, 2), (6, 4), (2, 4), (2, 2)],  # same winding
+        [(2, 2), (2, 4), (9, 4), (9, 2), (2, 2)],  # crosses shell
+        [(2, 2), (2, 4), (6, 4), (6, 2), (2, 2.000001)],  # inexact return
+        [(6, 2), (4, 1), (4, 3), (6, 2)],  # bridge crosses its own hole
+    ):
+        invalid = board(zone('In1.Cu', shell + excursion + [(0, 2)]))
+        assert compare_reference_pours(invalid, invalid, 'GND')['status'] == 'UNKNOWN'
+
+
+def test_chained_bridges_keep_both_holes_and_do_not_change_solver_input():
+    from cloud_pcb.verify_gate.reference_pours import _collect_fills
+
+    outline = [(0, 0), (10, 0), (10, 6), (0, 6), (0, 2),
+               (2, 2), (2, 4), (4, 4), (4, 3),
+               (6, 3), (6, 4), (8, 4), (8, 2), (6, 2), (6, 3),
+               (4, 3), (4, 2), (2, 2), (0, 2)]
+    candidate = board(zone('In2.Cu', outline))
+    full = board(zone('In2.Cu', rectangle(0, 0, 10, 6)))
+    result = compare_reference_pours(full, candidate, 'GND')['layers']['In2.Cu']
+    assert result['removed_area_mm2'] == 8
+    assert len(result['largest_removed_regions']) == 2
+    assert _collect_fills(candidate, 'GND')[1]['In2.Cu']
