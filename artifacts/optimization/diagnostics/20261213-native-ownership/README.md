@@ -88,3 +88,30 @@ bash "$d/verify_regions.sh" "$z"
 source scripts/env.sh
 python "$d/verify_regions.py" "$z"
 ```
+
+## 其他五块公开板上的同规则筛查
+
+Case 1、2、4、5、10 含声明差分对。Case 3 没有声明差分对，未参与。用已有现代格式副本与重填件，不调整走线。直槽按工具中心线缓冲扣除，筛查接触时用真实槽周界，预测时用槽中点。所有结果以各网、各层投影面积逐项相加，不能解释为布通率、通用准确率或实测阻抗。
+
+| 参考铜消失的预测条件 | 命中面积 mm² | 误报面积 mm² |
+|---|---:|---:|
+| 仅按区最小铜宽内缩、外扩 | 0.097792 | 0.087020 |
+| 增加内缩后镀孔接触 | 1.796882 | 0.087020 |
+| 另按临时项目默认净距和区净距的较大值排除异网铜 | 2.593979 | 0.107251 |
+
+[初次两组](cross_before.json)与[增加第三组后](cross.json)的前两组数值完全一致。五板实测消失总面积 2.648063 mm²。第三组仍漏 0.054084 mm²，Case 10 底层贡献 0.078077 mm² 误报。Case 2 底层仅损失 0.001028 mm²，误报约为其 6.7 倍。尚不能作为硬门禁。本实验仅支持单一 Default 类，按预先导出的内层非区域图元预测额外避让。临时 KiCad 工程配置不能充当用户的设计要求。
+
+Case 5 的两层地铜分区净距为 0.16 mm，原生另存产生的工程 Default 为 0.20 mm。增加净距条件后在该板的命中面积由 0.156299 增至 0.953396 mm²，误报从 0.001653 增至 0.021885 mm²。[显式净距对照](explicit.json)只把两层分区净距提高到 0.20 mm 并再次通过原生重填，四层地铜与之前的原生重填件对称差均为零，897 项归属未变。该观察支持在检查中记录并核对实际生效规则，不证明修改分区值可以恢复覆盖。未降低任何净距，也未改变冻结输入。
+
+```bash
+source scripts/env.sh
+bash "$d/export_cross.sh" "$z"
+source scripts/env.sh
+python "$d/cross.py" "$z" "$base"
+source scripts/env.sh
+python "$d/explicit.py" "$z/test5" prepare
+source scripts/env.sh
+/usr/bin/python3 "$d/native.py" "$z/test5/explicit.kicad_pcb" "$z/test5/explicit"
+source scripts/env.sh
+python "$d/explicit.py" "$z/test5" check
+```

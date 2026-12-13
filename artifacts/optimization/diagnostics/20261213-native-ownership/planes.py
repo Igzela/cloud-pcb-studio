@@ -5,7 +5,7 @@ import json
 from shapely import get_parts
 from shapely.geometry import LineString,Point
 from shapely.ops import unary_union
-from gerbonara.graphic_objects import Flash
+from gerbonara.graphic_objects import Flash,Line
 from kiutils.board import Board
 from kiutils.items.brditems import Segment,Via
 from cloud_pcb.verify_gate.fabrication_drills import read_fabrication_drill_file
@@ -37,16 +37,16 @@ def traces(pcb,spec):
     return paths
 
 
-def plane(path,drills):
+def plane(path,drills,ground="GND"):
     _,full=read(path)
-    cu=full['GND']
+    cu=full[ground]
     holes=[]
     lands=[]
     for plated,f in drills:
         for o in read_fabrication_drill_file(f).objects:
-            if type(o)!=Flash or str(o.unit)!='mm':
-                raise ValueError('expected metric round hits')
-            p=Point(o.x,o.y)
+            if type(o) not in (Flash,Line) or str(o.unit)!='mm':
+                raise ValueError('expected metric hits or straight slots')
+            p=Point(o.x,o.y) if type(o)==Flash else LineString([(o.x1,o.y1),(o.x2,o.y2)])
             radius=o.aperture.diameter/2
             holes.append(p.buffer(radius,quad_segs=32))
             if plated and cu.contains(p) and cu.boundary.distance(p)>radius:
