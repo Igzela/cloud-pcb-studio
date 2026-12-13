@@ -6,12 +6,54 @@ import math
 
 from shapely import STRtree, get_parts
 from shapely.errors import GEOSException
-from shapely.geometry import Polygon
+from shapely.geometry import MultiLineString, Polygon
 from shapely.ops import unary_union
 from shapely.validation import explain_validity
 
 
-def _collect_fills(board, net_name):
+def _fractured_fill(points):
+    """Recognize KiCad hole bridges without repairing arbitrary self-intersections."""
+    if points[0] == points[-1]:
+        points = points[:-1]
+    edges = set(zip(points, points[1:] + points[:1]))
+    if len(edges) != len(points) or any(a == b for a, b in edges):
+        return None
+    # Each artificial cut occurs once in each direction, at identical coordinates.
+    paired = {(a, b) for a, b in edges if (b, a) in edges}
+    if not paired or any(a[1] != b[1] for a, b in paired):
+        return None
+    cuts = [(a, b) for a, b in paired if a < b]
+    boundary = edges - paired
+    successor = dict(boundary)
+    if len(successor) != len(boundary) or set(successor.values()) != successor.keys():
+        return None
+    if any(p not in successor for cut in cuts for p in cut):
+        return None
+    # Keep a single copy of each cut to reject crossings and partial overlaps.
+    if not MultiLineString([*boundary, *cuts]).is_simple:
+        return None
+    rings = []
+    while successor:
+        start = next(iter(successor))
+        ring = [start]
+        while (point := successor.pop(ring[-1])) != start:
+            ring.append(point)
+        if len(ring) < 3:
+            return None
+        rings.append(Polygon(ring))
+    if len(rings) != len(cuts) + 1:
+        return None
+    rings.sort(key=lambda ring: ring.area, reverse=True)
+    shell, *holes = rings
+    if any(h.exterior.is_ccw == shell.exterior.is_ccw for h in holes):
+        return None
+    result = Polygon(shell.exterior, [h.exterior for h in holes])
+    if result.is_valid and result.area > 0 and result.covers(MultiLineString(cuts)):
+        return result
+    return None
+
+
+def _collect_fills(board, net_name, *, read_bridges=False):
     matching = [net for net in board.nets if net.name == net_name]
     if len(matching) != 1:
         return {}, {}, [f'Expected one declared net named {net_name!r}']
@@ -40,6 +82,13 @@ def _collect_fills(board, net_name):
                 issues[fill.layer].append(f'Invalid coordinates for zone {name!r}')
                 continue
             polygon = Polygon(coordinates)
+            if read_bridges and not polygon.is_valid:
+                try:
+                    decoded = _fractured_fill(coordinates)
+                except GEOSException:
+                    decoded = None
+                if decoded is not None:
+                    polygon = decoded
             if not polygon.is_valid or polygon.is_empty or polygon.area <= 0:
                 issues[fill.layer].append(
                     f'Invalid filled polygon {index} for zone {name!r}: {explain_validity(polygon)}')
@@ -136,8 +185,8 @@ def _contact_screen(fill, layer, inventory):
 
 def compare_reference_pours(baseline, candidate, net_name, layers=()):
     """Measure union area and local area changes without certifying return paths."""
-    old, old_issues, invalid_old = _collect_fills(baseline, net_name)
-    new, new_issues, invalid_new = _collect_fills(candidate, net_name)
+    old, old_issues, invalid_old = _collect_fills(baseline, net_name, read_bridges=True)
+    new, new_issues, invalid_new = _collect_fills(candidate, net_name, read_bridges=True)
     reported = {}
     inventories = None
     general_issues = [f'Baseline: {issue}' for issue in invalid_old]
