@@ -1,0 +1,269 @@
+{
+  "plan": "da5a865cf11cb4ff533689bcf014ccf6a6e6217496b4f0c8d866e5f7518911fb",
+  "neck": "92c78d6f6fe58ce433616a64f43e925e5f45169e5bbd350449b747643d9e4b3f",
+  "diameter": 0.6,
+  "offsets": {
+    "16": {
+      "direct_overlap_check": {},
+      "covered": true,
+      "outside_margin_mm": 0.8594993606017666,
+      "all_lines": {
+        "fixed_cover": false,
+        "residual_mm2": 0.835714395440867,
+        "movable_count": 10,
+        "still_covered_at_um": 77
+      },
+      "all_objects": {
+        "fixed_cover": false,
+        "residual_mm2": 1.091092676451497,
+        "movable_count": 24,
+        "still_covered_at_um": 77
+      },
+      "by_net": [
+        {
+          "net": "/U3SRX_N",
+          "lines": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 1
+          },
+          "copper": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 1
+          },
+          "layers": {
+            "gbl": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 1
+            }
+          }
+        },
+        {
+          "net": "/U3TX_P",
+          "lines": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 2
+          },
+          "copper": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 2
+          },
+          "layers": {
+            "gtl": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 2
+            }
+          }
+        },
+        {
+          "net": "Net-(U3-CKXTAL1)",
+          "lines": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 3
+          },
+          "copper": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 3
+          },
+          "layers": {
+            "g2": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 3
+            }
+          }
+        },
+        {
+          "net": "Net-(U3-VDD5)",
+          "lines": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 1
+          },
+          "copper": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 1
+          },
+          "layers": {
+            "gtl": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 1
+            }
+          }
+        },
+        {
+          "net": "Net-(U4-LX)",
+          "lines": {
+            "fixed_cover": false,
+            "residual_mm2": 0.042446109730229206,
+            "movable_count": 3,
+            "still_covered_at_um": 155
+          },
+          "copper": {
+            "fixed_cover": false,
+            "residual_mm2": 0.042446109730229206,
+            "movable_count": 11,
+            "still_covered_at_um": 155
+          },
+          "layers": {
+            "g2": {
+              "fixed_cover": false,
+              "residual_mm2": 0.042446109730229206,
+              "movable_count": 2,
+              "still_covered_at_um": 155
+            },
+            "gtl": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 1
+            }
+          }
+        }
+      ]
+    },
+    "64": {
+      "direct_overlap_check": {
+        "radius": 0.3,
+        "cells": 30
+      },
+      "covered": true,
+      "outside_margin_mm": 0.8594993606017666,
+      "all_lines": {
+        "fixed_cover": false,
+        "residual_mm2": 0.8350107778372106,
+        "movable_count": 10,
+        "still_covered_at_um": 77,
+        "certified_cells": 488
+      },
+      "all_objects": {
+        "fixed_cover": false,
+        "residual_mm2": 1.091092676451497,
+        "movable_count": 24,
+        "still_covered_at_um": 77,
+        "certified_cells": 494
+      },
+      "by_net": [
+        {
+          "net": "/U3SRX_N",
+          "lines": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 1
+          },
+          "copper": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 1
+          },
+          "layers": {
+            "gbl": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 1
+            }
+          }
+        },
+        {
+          "net": "/U3TX_P",
+          "lines": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 2
+          },
+          "copper": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 2
+          },
+          "layers": {
+            "gtl": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 2
+            }
+          }
+        },
+        {
+          "net": "Net-(U3-CKXTAL1)",
+          "lines": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 3
+          },
+          "copper": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 3
+          },
+          "layers": {
+            "g2": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 3
+            }
+          }
+        },
+        {
+          "net": "Net-(U3-VDD5)",
+          "lines": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 1
+          },
+          "copper": {
+            "fixed_cover": true,
+            "residual_mm2": 0.0,
+            "movable_count": 1
+          },
+          "layers": {
+            "gtl": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 1
+            }
+          }
+        },
+        {
+          "net": "Net-(U4-LX)",
+          "lines": {
+            "fixed_cover": false,
+            "residual_mm2": 0.042446109730229206,
+            "movable_count": 3,
+            "still_covered_at_um": 155,
+            "certified_cells": 1712
+          },
+          "copper": {
+            "fixed_cover": false,
+            "residual_mm2": 0.042446109730229206,
+            "movable_count": 11,
+            "still_covered_at_um": 155,
+            "certified_cells": 1714
+          },
+          "layers": {
+            "g2": {
+              "fixed_cover": false,
+              "residual_mm2": 0.042446109730229206,
+              "movable_count": 2,
+              "still_covered_at_um": 155,
+              "certified_cells": 1712
+            },
+            "gtl": {
+              "fixed_cover": true,
+              "residual_mm2": 0.0,
+              "movable_count": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}
