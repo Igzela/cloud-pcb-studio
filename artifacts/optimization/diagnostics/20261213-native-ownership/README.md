@@ -420,3 +420,31 @@ python "$d/corner_compare.py" "$z/corner-exports"
 source scripts/env.sh
 python "$d/branch_replay.py" "$base" "$z/before_pth.py" "$z/stitch/test10"
 ```
+
+## 板边与钻孔约束复跑
+
+此前的接地过孔实验可用 7e32832 回看。本轮以主线 655cff8、KiCad 9.0.2 和同批隔离输入重跑。仅处理支持的闭合直线或矩形板框，遇到弧线、歧义、禁布区等拒绝推断。绑定临时工程、板文件、隔离记录，另起目录从板重新导出四层铜与 PTH、NPTH，限于识别的时间头作归一化。未覆盖整个交付包。板框 3 组测试、规则 4 正例及 42 拒绝、重复导出 1 组及 10 拒绝、位置 8 项和 CAM 4 项对照通过，含删除真实铜线或钻孔指令。
+
+[两次对照](limited_compare.json)的计划、搜索面积、几何、DRC 与连通性结论一致。[Case 2](limited_plan2.json) 无重叠。[Case 10](limited_plan10.json) 盘边距板边 5.25 mm。孔与铜统一保守避让半径增至 0.55 mm，可选点 840 降至 680，位置仍为 (26.45, 19.85) mm。[复跑评分](limited_confirm_score10.json)恢复底层差分投影 1.632764 mm²，In1 孔占去约 0.070657 mm²，未新增 DRC，仍有 620 项含 392 个错误。[独立复核](limited_confirm_audit10.json)未见开短路，偏斜未知，禁止据此晋升。
+
+[Case 5](limited_envelope5.json) 即使只要求中心落在岛内并取消锚定，仍无候选。忽略障碍时锚定区与岛相交约 0.830772 mm²。[Case 10 对照](limited_envelope10.json)默认可用 1.719831 mm²。0.50 mm 仅为固定孔径 0.30 mm 时临时规则下限的敏感性分析，未生成小过孔。
+
+[分层排除](limited_blockers5.json)仅取异网圆形闪孔、圆光圈线段与钻孔。按对象分别计算间距，排除半径再缩 0.001 mm，内接圆每象限 16 和 64 段分别验证覆盖，按组数递增至四组，输出首个覆盖组合。默认直径 0.60 mm 时仅 In2 的 CKXTAL1 与 LX 已覆盖全岛。移除 In2 整组 LX 后剩余约 0.042446 mm²，但单独移除其中任一图元仍无面积。0.50 mm 时 In2 LX、底层 U3SRX_N、顶层 U3TX_P 共同覆盖。省略了其他障碍和完整盘约束，腾出的面积只是上界。空集、双圆覆盖、缺一圆和重复圆对照均符合预期。此分析只针对原孤岛，不能推断其他铺铜拓扑或解决 LVS 开路。
+
+从主线根目录运行。沿用前文 z 和 base，d 为诊断脚本的工作副本，先在其中保留与 z 同批生成的 corner、interval、isolation JSON，尤其不要混用不同导出的原始哈希。两个输出目录必须不存在。
+
+```bash
+export PYTHONPATH="$PWD"
+for run in limited-first limited-confirm; do
+  bash "$d/stitch_replay.sh" "$d" "$z" "$base" "$z/$run" || exit 1
+done
+source scripts/env.sh
+python "$d/stitch_compare.py" "$z/limited-first" "$z/limited-confirm"
+python "$d/stitch_edge_controls.py"
+python "$d/stitch_limit_controls.py" "$z/limited-first/test10/control/filled.kicad_pro"
+python "$d/stitch_binding_controls.py" "$z/limited-first/test10/control" "$z/limited-confirm/test10/control"
+for n in 5 10; do
+  python "$d/stitch_envelope.py" "$z/limited-first/test$n" "$z/isolate/test$n/base-retain" "$d/interval$n.json"
+done
+python "$d/stitch_blockers.py" "$z/limited-first/test5" "$z/isolate/test5/base-retain" "$d/interval5.json"
+```

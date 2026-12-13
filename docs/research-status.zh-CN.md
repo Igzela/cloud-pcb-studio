@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 接地过孔候选复核
+
+[板边与钻孔约束复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#板边与钻孔约束复跑)两次一致。Case 10 保留原候选，恢复 1.632764 mm² 投影，无新增 DRC，仍有 392 个错误且偏斜未知。Case 5 原孤岛被异网铜覆盖，默认尺寸下移去单个图元仍无可用面积。下一步优先评估相邻走线和过孔联合移位或改接地路径，独立比较回流投影、差分、DRC 和 LVS。孤岛实验未修复原开路。研究草稿 #23 保留，未改冻结基线。
+
 ## 2026 年 12 月 13 日 · 过孔和元件通孔的隐藏路径
 
 [主线 #64](https://github.com/Igzela/cloud-pcb-studio/pull/64) 合入 f61d85b，检查过孔跨度内未建模的接触，含端层已锚定时的额外偏心搭接。[主线 #65](https://github.com/Igzela/cloud-pcb-studio/pull/65) 合入 655cff8，检查元件通孔另一层的同网走线。旧版会因等效铜图的分段方式不同给出 PASS 或 UNKNOWN，新版对这些歧义保持 UNKNOWN。两次合并只更改独立验收和测试。#64 本地 543 项通过，PR CI 542 项通过、1 项跳过。#65 本地定向 37 项、全量 555 项通过（206.58 秒），PR CI 554 项通过、1 项跳过。[首次](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49135076484)和[第二次](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49135870907)合并后主线 CI 均通过。
