@@ -175,15 +175,32 @@ def _other_pad_contacts(board, pad, xy, anchor_layer):
     """Find possible contact on a second layer even without a centerline vertex."""
     if pad.type != 'thru_hole':
         return []
-    # For rounded and oval lands use the enclosing rotated rectangle. This
-    # can withhold a length near a rounded corner, never certify a gap there.
+    # Each supported land is a point, line or rectangle swept by a disk.
+    # Distance to that core avoids polygonizing arcs or filling empty corners.
     x, y = xy
     w, h = pad.size.X / 2, pad.size.Y / 2
+    radius = 0.
     if pad.shape == 'circle':
-        land, radius = Point(xy), max(w, h)
+        if w != h:
+            raise ValueError('circular through pad has unequal diameters')
+        radius = w
+    elif pad.shape == 'oval':
+        radius = min(w, h)
+    elif pad.shape == 'roundrect' and pad.roundrectRatio is not None:
+        if not 0 < pad.roundrectRatio <= .5:
+            raise ValueError('invalid through pad corner ratio')
+        radius = 2 * min(w, h) * pad.roundrectRatio
+    w, h = w - radius, h - radius
+    angle = float(pad.position.angle or 0)
+    if not math.isfinite(angle):
+        raise ValueError('invalid through pad angle')
+    if w == h == 0:
+        core = Point(xy)
+    elif min(w, h) == 0:
+        core = LineString([(x-w, y-h), (x+w, y+h)])
     else:
-        land = rotate(box(x-w, y-h, x+w, y+h), -float(pad.position.angle or 0), origin=xy)
-        radius = 0.
+        core = box(x-w, y-h, x+w, y+h)
+    land = rotate(core, -angle, origin=xy)
     contacts = set()
     for item in board.traceItems:
         if not isinstance(item, Segment) or item.net != pad.net.number or item.layer == anchor_layer:

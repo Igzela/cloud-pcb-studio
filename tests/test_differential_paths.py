@@ -313,3 +313,17 @@ def test_rotated_through_pad_guard_reports_layer_and_anchor(pair_board, shape):
     assert path['route_vertex'] == ['F.Cu', 0, 1]
     pad.position.angle = 0
     assert measure_differential_paths(board, spec)['passed']
+
+
+@pytest.mark.parametrize('shape,y,expected', [('oval', .30, 'PASS'), ('oval', .19, 'UNKNOWN'),
+                                               ('roundrect', .34, 'PASS'), ('roundrect', .29, 'UNKNOWN')])
+def test_through_pad_corner_is_not_a_square(pair_board, shape, y, expected):
+    board, spec = pair_board
+    pad = board.footprints[0].pads[0]
+    pad.type, pad.shape = 'thru_hole', shape
+    pad.size = point((1.2, .6))
+    pad.roundrectRatio = .25
+    pad.drill = DrillDefinition(diameter=.25)
+    pad.layers = ['*.Cu', '*.Mask']
+    board.traceItems.append(segment((.65, 1+y), (1, 1+y), layer='B.Cu'))
+    assert measure_differential_paths(board, spec)['pairs'][0]['status'] == expected
