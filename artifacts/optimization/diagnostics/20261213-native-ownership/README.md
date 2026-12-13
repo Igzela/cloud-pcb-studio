@@ -394,3 +394,29 @@ python "$d/branch_replay.py" "$base" "$z/before_span.py" "$z/stitch/test10"
 source scripts/env.sh
 PYTHONPATH="$PWD" python "$d/span_sweep.py"
 ```
+
+### 元件通孔的第二层接触
+
+[PR #65](https://github.com/Igzela/cloud-pcb-studio/pull/65) 延续过孔检查，单独处理元件引脚。旧版 f61d85b 在顶层有唯一锚点、另一层同网走线穿过通孔焊盘但没有中心顶点时仍可能放行。新版对同网其他层线段求到孔盘核心的距离，若可能相交则报告引脚、已知锚点及可能接入层，保留 UNKNOWN。圆形、椭圆形、矩形及有明确圆角比例的圆角矩形分别用点、线段、矩形核心与半径表示。未给比例时保留外接矩形上界，倒角没有被精确扣除。没有把穿过焊盘的其他线路计算成已知信号路径。
+
+[八组通孔对照](terminal_cam.json)中顶层两网均为 10 mm。0 和 0.35 mm 偏移时，背面线段使两个孔盘接入同一钻后铜分量。新版在两种分段下均返回 UNKNOWN。0.40 mm 相切保留 UNKNOWN，0.401 mm 分离时仍可测量。每组分段前后背面铜图对称差为零。[七板回放](terminal_replay.json)含两份接地过孔临时副本，所有差分报告不变。
+
+[初始包围盒](terminal_corners_before.json)在 15360 个旋转几何样例中多报 480 个椭圆及 168 个圆角矩形可能接触。[圆角修正后](terminal_corners_after.json)，与局部坐标的解析距离判定一致。测试仅涵盖给定尺寸和沿焊盘局部轴线延伸的线段。[四份实际 Gerber](corner_compare.json)另从 KiCad 9.0.2 孔径和宏图元重建背面局部铜图。每象限 32 和 128 段均确认两处搭接和两处分离。128 段时，分离间距约 0.0610 和 0.0259 mm。此处 PASS 仅为路径偏斜判定，不能用作铜间距验收。
+
+从主线根目录运行，下列命令需要此前的临时副本和全新导出目录。初始包围盒对照使用 PR 中的 0dce3ed，最终对照使用 582b545。
+
+```bash
+set -eu
+export PYTHONPATH="$PWD"
+git show f61d85b:cloud_pcb/verify_gate/differential_paths.py > "$z/before_pth.py"
+source scripts/env.sh
+python "$d/terminal_cam.py" "$z/terminal-final" "$z/before_pth.py"
+source scripts/env.sh
+python "$d/terminal_corners.py"
+source scripts/env.sh
+python "$d/corner_cam.py" "$z/corner-exports"
+source scripts/env.sh
+python "$d/corner_compare.py" "$z/corner-exports"
+source scripts/env.sh
+python "$d/branch_replay.py" "$base" "$z/before_pth.py" "$z/stitch/test10"
+```
