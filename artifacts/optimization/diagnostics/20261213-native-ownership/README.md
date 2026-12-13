@@ -179,3 +179,23 @@ done
 source scripts/env.sh
 python "$d/priority_replay.py" "$z" "$base"
 ```
+
+### 编号变化与差分投影
+
+[Case 1 四次](coverage1.json)和[Case 2 十二次](coverage2.json)均使用各自原始副本的固定 PTH、NPTH 钻孔图。对比重填后的 In2 Gerber 与输入 Gerber，只统计钻后接触至少一个名义镀孔边界的地铜。核对逐板线孔归属、排列清单、保存板及 Gerber 摘要。反例将 Case 1 的 tied-0 Gerber 摘要改成 bad，脚本在比较前拒绝。运行时保留 Python 断言。
+
+| 案例 | 接触孔数 | 全部重填的接触地铜面积范围 mm² | B.Cu 差分线投影 | 相对输入损失 / 增加 mm² |
+|---|---:|---:|---|---|
+| 1 | 58 | 1552.523–1879.288 | CAN_L | 0 / 0.010816 |
+| 2 | 98 | 2845.829–3047.012 | /usb_mcu+ | 0 / 0.017121 |
+| 2 | 98 | 同上 | /usb_mcu- | 0.001028 / 0.029458 |
+
+每条线下方的接触地铜与同板首个排列的对称差在所有重填中均为零。USB 负线局部损失不能用编号变化解释。此试验没有验证 F.Cu、阻抗、跨层回流或实物孔壁。先按上一节生成副本和排列，再执行以下命令。
+
+```bash
+source scripts/env.sh
+python "$d/evaluate_ids.py" "$z" two-zones > "$z/two.json"
+python "$d/evaluate_ids.py" "$z" permutations > "$z/ids.json"
+python "$d/priority_contacts.py" "$z/test1" "$z/two-zones" "$base/case1/effective_spec.json" "$z/two.json"
+python "$d/priority_contacts.py" "$z/test2" "$z/permutations" "$base/case2/effective_spec.json" "$z/ids.json"
+```
