@@ -53,6 +53,28 @@ def _terminals(board, net, endpoints):
     return pads
 
 
+def _unmodeled_contact(lines, center, diameter, anchored):
+    """Require every contacting trace to join the center locally on this layer."""
+    # Connect short subdivisions through common endpoints inside the
+    # contact envelope. A remote junction cannot account for a local touch.
+    local = nx.Graph()
+    xy = center.coords[0]
+    local.add_node(xy)
+    for index, (line, width) in enumerate(lines):
+        reach = (diameter + width) / 2 + 1e-9
+        if line.distance(center) > reach:
+            continue
+        if not anchored:
+            return True
+        local.add_node(index)
+        if line.covers(center):
+            local.add_edge(index, xy)
+        for end in line.coords:
+            if math.dist(end, xy) <= reach:
+                local.add_edge(index, end)
+    return not nx.is_connected(local)
+
+
 def _trace_graph(board, net_number):
     graph = nx.Graph()
     layer_traces = defaultdict(list)
@@ -110,11 +132,9 @@ def _trace_graph(board, net_number):
         for layer, lines in layer_traces.items():
             if span is not None and layer in copper_order and layer not in span:
                 continue
-            if layer in item.layers and (layer, *xy) in graph:
-                continue
-            for line, width in lines:
-                if line.distance(center) <= (item.size + width) / 2 + 1e-9:
-                    raise ValueError(f'unmodeled via contact on {layer} at {xy}')
+            anchored = layer in item.layers and (layer, *xy) in graph
+            if _unmodeled_contact(lines, center, item.size, anchored):
+                raise ValueError(f'unmodeled via contact on {layer} at {xy}')
 
         if not all((layer, *xy) in graph for layer in item.layers):
             continue

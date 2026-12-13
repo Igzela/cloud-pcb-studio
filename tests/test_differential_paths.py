@@ -254,3 +254,20 @@ def test_same_copper_has_same_result_across_inner_layer_segmentation(pair_board,
     row = measure_differential_paths(board, spec)['pairs'][0]
     assert row['status'] == 'UNKNOWN'
     assert 'In1.Cu' in row['paths']['signal+']['reason']
+
+
+def test_end_layer_anchor_does_not_mask_a_second_land_contact(pair_board):
+    board, spec = pair_board
+    add_parallel_layer(board, 'F.Cu', 1.30)
+    row = measure_differential_paths(board, spec)['pairs'][0]
+    assert row['status'] == 'UNKNOWN'
+    assert 'F.Cu' in row['paths']['signal+']['reason']
+
+
+def test_short_connected_segments_near_via_keep_the_same_path(pair_board):
+    board, spec = pair_board
+    board.traceItems[0:1] = [segment((a, 1), (b, 1)) for a, b in
+                             [(0, 5), (5, 5.1), (5.1, 5.2), (5.2, 10)]]
+    board.traceItems.append(Via(position=point((5, 1)), size=.5, drill=.25,
+                                layers=['F.Cu', 'B.Cu'], net=1))
+    assert measure_differential_paths(board, spec)['passed']
