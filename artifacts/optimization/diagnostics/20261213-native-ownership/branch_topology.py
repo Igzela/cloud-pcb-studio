@@ -50,7 +50,7 @@ def probe(board, name, pins):
     joins = []
     for pin in pins:
         other = next(p for p in pins if p!=pin)
-        label, xy, layers, tolerance, _ = _terminals(board,name,[pin,other])[0]
+        label, xy, layers, tolerance, *_ = _terminals(board,name,[pin,other])[0]
         matches = sorted(v for v in graph if (v[0] in layers or '*.Cu' in layers)
                          and math.dist(v[1:],xy)<=tolerance)
         anchors[tuple(pin)] = matches
