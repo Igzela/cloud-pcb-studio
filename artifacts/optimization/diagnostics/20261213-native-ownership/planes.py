@@ -39,7 +39,10 @@ def traces(pcb,spec):
 
 def plane(path,drills,ground="GND"):
     _,full=read(path)
-    cu=full[ground]
+    return contact_copper(full[ground],drills)
+
+
+def contact_copper(cu,drills):
     holes=[]
     lands=[]
     for plated,f in drills:
