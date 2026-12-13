@@ -53,6 +53,28 @@ def _terminals(board, net, endpoints):
     return pads
 
 
+def _unmodeled_contact(lines, center, diameter, anchored):
+    """Require every contacting trace to join the center locally on this layer."""
+    # Connect short subdivisions through common endpoints inside the
+    # contact envelope. A remote junction cannot account for a local touch.
+    local = nx.Graph()
+    xy = center.coords[0]
+    local.add_node(xy)
+    for index, (line, width) in enumerate(lines):
+        reach = (diameter + width) / 2 + 1e-9
+        if line.distance(center) > reach:
+            continue
+        if not anchored:
+            return True
+        local.add_node(index)
+        if line.covers(center):
+            local.add_edge(index, xy)
+        for end in line.coords:
+            if math.dist(end, xy) <= reach:
+                local.add_edge(index, end)
+    return not nx.is_connected(local)
+
+
 def _trace_graph(board, net_number):
     graph = nx.Graph()
     layer_traces = defaultdict(list)
@@ -66,7 +88,7 @@ def _trace_graph(board, net_number):
             if (not item.layer.endswith('.Cu') or item.width <= 0 or a == b
                     or not all(math.isfinite(v) for v in (*a, *b, item.width))):
                 raise ValueError('invalid route segment geometry')
-            layer_traces[item.layer].append(LineString([a, b]))
+            layer_traces[item.layer].append((LineString([a, b]), item.width))
         elif isinstance(item, Via):
             xy = (item.position.X, item.position.Y)
             if (len(item.layers) != 2 or len(set(item.layers)) != 2 or not 0 < item.drill < item.size
@@ -81,7 +103,7 @@ def _trace_graph(board, net_number):
         raise ValueError('the net contains zone copper, without a unique centerline')
 
     for layer, lines in layer_traces.items():
-        combined = unary_union(lines)
+        combined = unary_union([line for line, _ in lines])
         parts = combined.geoms if combined.geom_type == 'MultiLineString' else (combined,)
         for part in parts:
             points = list(part.coords)
@@ -97,17 +119,29 @@ def _trace_graph(board, net_number):
     copper_order = [layer.name for layer in stackup if layer.name.endswith('.Cu')]
     for item, xy in vias:
         first, last = item.layers
-        attached = {layer for layer in layer_traces if (layer, *xy) in graph}
-        if len(attached) < 2:
+        span = None
+        if (len(copper_order) == len(set(copper_order))
+                and first in copper_order and last in copper_order):
+            low, high = sorted((copper_order.index(first), copper_order.index(last)))
+            span = set(copper_order[low:high + 1])
+
+        # Centerline noding only models the two end layers. A trace crossing
+        # the land on another layer, or grazing it off axis, can close a loop
+        # without creating a graph vertex. Do this before skipping one-ended vias.
+        center = Point(xy)
+        for layer, lines in layer_traces.items():
+            if span is not None and layer in copper_order and layer not in span:
+                continue
+            anchored = layer in item.layers and (layer, *xy) in graph
+            if _unmodeled_contact(lines, center, item.size, anchored):
+                raise ValueError(f'unmodeled via contact on {layer} at {xy}')
+
+        if not all((layer, *xy) in graph for layer in item.layers):
             continue
-        if (len(copper_order) != len(set(copper_order)) or first not in copper_order or last not in copper_order
-                or any(
+        if span is None or any(
             layer.thickness is None or not math.isfinite(layer.thickness) or layer.thickness <= 0 for layer in stackup
-        )):
+        ):
             raise ValueError('declared stackup thickness is required to measure a via path')
-        low, high = sorted((copper_order.index(first), copper_order.index(last)))
-        if attached.intersection(copper_order[low:high + 1]) != {first, last}:
-            raise ValueError('routing attaches to an unmodeled layer within the via span')
         graph.add_edge((first, *xy), (last, *xy), length=via_barrel_length_mm(board, item))
     return graph
 
