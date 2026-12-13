@@ -209,3 +209,31 @@ source scripts/env.sh
 python "$d/local_loss.py" "$z/test1" "$base/case1/effective_spec.json" "$z/two-zones/power-0/refilled-In2_Cu.g2" "$z/coverage1.json" "$z/two.json"
 python "$d/local_loss.py" "$z/test2" "$base/case2/effective_spec.json" "$z/permutations/power-0/refilled-In2_Cu.g2" "$z/coverage2.json" "$z/ids.json"
 ```
+
+### 局部覆铜缺失复核
+
+从 [Case 1](witness1.json) 和 [Case 2](witness2.json) 上一节的同一组 power-0 副本提取候选点。用原始直线覆铜区域、线段距离减半径、钻孔距离及矩形保守包围盒重新判定。两个 USB 负线候选点满足线内、原地铜内、重填全部覆铜及固定图元外、孔外五项条件，最小余量分别约 10.15 和 3.37 µm。只证明名义导出图局部缺铜，不验证整片电气连通或制造偏差。交换求差与掩膜相交顺序，再把走线掩膜每象限分段由 32 提到 128，两处面积一致。第三处无正余量，换序后消失，保留 UNKNOWN。
+
+[过孔交界预测](via_corners.py)按各自孔盘半径加区净距构造异网通孔避让区，以最小宽度一半为半径做闭运算，仅测新增避让与原有接触地铜、原覆铜及底层差分投影的交集。这里只比较 test 系列原生重填，未改输入，也未涵盖焊盘、走线、网类优先级或孤岛。128 分段结果如下，面积单位 mm²。
+
+| 案例 | 实测损失 | 预测命中 | 漏报 |
+|---|---:|---:|---:|
+| [1](corner1.json) | 0 | 0 | 0 |
+| [2](corner2.json) | 0.001028 | 0.000700 | 0.000328 |
+| [4](corner4.json) | 无底层投影 | 不适用 | 不适用 |
+| [5](corner5.json) | 0.597672 | 0.003436 | 0.594236 |
+| [10](corner10.json) | 1.638122 | 0 | 1.638122 |
+
+Case 2 两档命中约 67% 和 68%，不足以确定唯一成因。Case 5、10 漏报过大，拒绝用作独立门禁。两组对照合计 3 个正例和 15 个排除项。使用前述副本、排列及 coverage 文件，在含 #62 的主线根目录执行，保留断言。
+
+```bash
+source scripts/env.sh
+export PYTHONPATH="$PWD"
+python "$d/witness_controls.py"
+python "$d/corner_controls.py"
+python "$d/loss_witness.py" "$z/test1" "$base/case1/effective_spec.json" "$z/two-zones/power-0/refilled-In2_Cu.g2" "$z/coverage1.json" "$z/two.json"
+python "$d/loss_witness.py" "$z/test2" "$base/case2/effective_spec.json" "$z/permutations/power-0/refilled-In2_Cu.g2" "$z/coverage2.json" "$z/ids.json"
+for n in 1 2 4 5 10; do
+  python "$d/via_corners.py" "$z/test$n" "$base/case$n/effective_spec.json"
+done
+```

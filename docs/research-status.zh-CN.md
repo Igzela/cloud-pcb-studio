@@ -2,6 +2,12 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · USB 投影缺铜复核
+
+[定位证据与复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#局部覆铜缺失复核)确认 Case 2 两处 USB 负线下方的名义铜图变化。交换布尔运算顺序并加密走线掩膜后，两处仍在，第三处不稳定，保留 UNKNOWN。18 个合成对照符合预期。五板底层回放中 Case 4 无适用投影。过孔交界模型在 Case 2 命中约 68% 损失面积，在 Case 5 和 10 漏报严重，不晋升。主线 9a342f8 和冻结基线未改。
+
+下一轮优先按最大漏报区域分解 Case 10 的固定图元、区域切除和钻后失联，复用局部见证点对照。继续交叉核对 F.Cu。Case 5 开路仍在，完整布通仍为 6/7。
+
 ## 2026 年 12 月 13 日 · 重填优先级与接触地铜
 
 - [#62](https://github.com/Igzela/cloud-pcb-studio/pull/62) 已合入主线 9a342f8。参考铜比较器独立提示同层、等优先级、异网轮廓竞争。七板回放提示 Case 1、2 的 In2，Case 11 多外轮廓仍为 UNKNOWN。诊断不改变生成规则，也不直接判定短路。
