@@ -3,6 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 import uuid
+import re
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 from kiutils.board import Board
@@ -18,6 +19,9 @@ def polygon(obj):
 
 
 def split(zone, holes):
+    if (len(zone.layers)!=1 or not re.fullmatch(r'(F|B|In[1-9][0-9]*)\.Cu',zone.layers[0])
+            or any(f.layer!=zone.layers[0] for f in zone.filledPolygons)):
+        raise ValueError('expected one explicit matching copper layer')
     outlines=list(map(polygon,zone.polygons))
     if len(outlines)<2 or any(a.intersects(b) for i,a in enumerate(outlines) for b in outlines[:i]):
         raise ValueError('require disjoint exteriors')
@@ -34,12 +38,13 @@ def split(zone, holes):
         if union.geom_type!='Polygon' or union.is_empty:
             raise ValueError('disconnected fill')
         part=deepcopy(zone)
-        part.tstamp=str(uuid.uuid5(uuid.NAMESPACE_URL,f'{zone.name}/{zone.net}/{i}'))
-        part.polygons=[zone.polygons[i]]
+        key = (zone.tstamp, zone.name, zone.net, zone.layers[0], outlines[i].normalize().wkb_hex)
+        part.tstamp=str(uuid.uuid5(uuid.NAMESPACE_URL,repr(key)))
+        part.polygons=[deepcopy(zone.polygons[i])]
         if holes:
             for ring in union.interiors:
                 part.polygons.append(ZonePolygon(coordinates=[Coordinate(X=x,Y=y) for x,y in ring.coords]))
-        part.filledPolygons=group
+        part.filledPolygons=deepcopy(group)
         result.append(part)
     return result
 

@@ -102,4 +102,19 @@ other = zone([box(30,0,31,1),box(32,0,33,1)],[box(30,0,31,1),box(32,0,33,1)])
 other.tstamp = 'b4ea4d37-ef1b-4437-ac0b-9cbe73b1a4e3'
 ids = [z.tstamp for src in (source,other) for z in split(src,True)]
 results['probes']['duplicate_child_ids'] = len(ids)-len(set(ids))
+assert len(ids)==len(set(ids))
+assert all(results["probes"][key]["status"]=="REJECTED" for key in ("wrong_layer","mixed_layer_union"))
+for layer in ("*.Cu","F&B.Cu","F.Mask"):
+    invalid=deepcopy(source)
+    invalid.layers=[layer]
+    for f in invalid.filledPolygons:
+        f.layer=layer
+    try:
+        split(invalid,False)
+    except ValueError:
+        continue
+    raise AssertionError(layer)
+for item in (source,other):
+    item.tstamp=None
+assert len({p.tstamp for item in (source,other) for p in split(item,True)})==5
 print(json.dumps(results,indent=2,sort_keys=True))
