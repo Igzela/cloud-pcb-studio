@@ -98,7 +98,7 @@ def bound(target, groups, q, radius):
                 all_lines=screen(lines), all_objects=screen(set(range(len(items)))), by_net=by_net)
 
 
-def measure(root, retained, neck, evaluate=bound):
+def inputs(root, retained, neck):
     path = root/'plan.json'
     plan = json.loads(path.read_text())
     folder = root/'control/cam'
@@ -111,6 +111,12 @@ def measure(root, retained, neck, evaluate=bound):
     islands = artwork(keep, drills(retained, 'filled'), plan['ground'])[3]
     target, = [p for p in get_parts(islands) if p.contains(Point(x, -y))]
     require(abs(target.area-plan['target']) < 1e-9, 'target mismatch')
+    return plan, target, folder
+
+
+def measure(root, retained, neck, evaluate=bound):
+    path = root/"plan.json"
+    plan, target, folder = inputs(root, retained, neck)
     rules = plan['limits']
     groups = constraints(folder, plan['ground'], target, rules, rules['size']/2)
     return dict(plan=digest(path), neck=digest(neck), diameter=rules['size'],
