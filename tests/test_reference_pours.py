@@ -196,3 +196,59 @@ def test_chained_bridges_keep_both_holes_and_do_not_change_solver_input():
     assert result['removed_area_mm2'] == 8
     assert len(result['largest_removed_regions']) == 2
     assert _collect_fills(candidate, 'GND')[1]['In2.Cu']
+
+
+def outlined(layer, outer, *holes, net=1, name='GND', priority=None):
+    from kiutils.items.zones import ZonePolygon
+    z = zone(layer, rectangle(0, 0, 1, 1), net=net, name=name)
+    z.priority = priority
+    z.polygons = [ZonePolygon(coordinates=[Position(X=x, Y=y) for x, y in pts])
+                  for pts in (outer, *holes)]
+    return z
+
+
+def test_distinct_saved_fills_can_still_have_competing_zone_outlines():
+    ground = outlined('In2.Cu', rectangle(0, 0, 10, 10))
+    power = outlined('In2.Cu', rectangle(3, 3, 6, 5), net=2, name='VCC', priority=0)
+    power.filledPolygons = []
+    tied = board(ground, power)
+    explicit = board(ground, outlined('In2.Cu', rectangle(3, 3, 6, 5), net=2, name='VCC', priority=1))
+    report = compare_reference_pours(tied, explicit, 'GND')
+    layer = report['layers']['In2.Cu']
+    assert layer['change_mm2'] == 0 and layer['baseline_area_mm2'] == 1
+    screen = layer['refill_priority']
+    assert screen['baseline']['status'] == 'TIED'
+    assert screen['baseline']['ties'] == [dict(other_net='VCC', priority=0, overlap_mm2=6,
+                                              bounds_xyxy_mm=[3, 3, 6, 5])]
+    assert screen['candidate']['status'] == 'NO_TIES'
+
+
+def test_refill_screen_respects_holes_touching_same_net_and_other_layers():
+    outer = rectangle(0, 0, 10, 10)
+    pcb = board(outlined('In2.Cu', outer, rectangle(2, 2, 7, 7)),
+                outlined('In2.Cu', rectangle(3, 3, 6, 5), net=2, name='VCC'),
+                outlined('In2.Cu', rectangle(10, 0, 12, 1), net=2, name='VCC'),
+                outlined('In1.Cu', outer, net=2, name='VCC'),
+                outlined('In2.Cu', rectangle(0, 0, 1, 1)))
+    layer = compare_reference_pours(pcb, pcb, 'GND')['layers']['In2.Cu']
+    assert layer['refill_priority']['baseline']['status'] == 'NO_TIES'
+
+
+def test_refill_screen_keeps_unreadable_outline_separate_from_saved_geometry():
+    outer = rectangle(0, 0, 10, 10)
+    malformed = outlined('In2.Cu', outer, rectangle(12, 0, 13, 2), net=2, name='VCC')
+    before = board(outlined('In2.Cu', outer), malformed)
+    after = board(zone('In2.Cu', outer))
+    layer = compare_reference_pours(before, after, 'GND')['layers']['In2.Cu']
+    assert layer['status'] == 'MEASURED'
+    assert all(item['status'] == 'UNKNOWN' for item in layer['refill_priority'].values())
+
+
+def test_refill_screen_keeps_tie_evidence_if_another_outline_is_unknown():
+    outer = rectangle(0, 0, 8, 8)
+    pcb = board(outlined('F.Cu', outer), outlined('F.Cu', outer, net=2, name='VCC'),
+                zone('F.Cu', outer, net=2, name='VCC'))
+    layer = compare_reference_pours(pcb, pcb, 'GND')['layers']['F.Cu']
+    screen = layer['refill_priority']['candidate']
+    assert screen['status'] == 'UNKNOWN' and screen['issues']
+    assert screen['ties'][0]['overlap_mm2'] == 64
