@@ -2,6 +2,12 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 重填后电源与接地焊盘冲突
+
+[七板实验和可独立复查的错误制板文件](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md)。现代格式副本的 7055 个走线和过孔对象在读入、连接重建、重填阶段均未改网。Case 5 重填后只消除了两项地铜未连接，电源开路仍在。原件直接原生读入未验证通过。
+
+Case 11 重填后两枚接地通孔焊盘落在电源铜内，钻后名义冲突仍各有 2.822 mm²。将不相连的外轮廓拆为独立区并提高电源优先级，四次复测均消除该冲突，电源覆铜约 281.064 mm²。地铜面积减少约 87.529 mm²，另有 441 项 DRC 错误。保留研究方案，未改生产默认值。下一轮优先检查参考面丢失与差分投影，再用合成多岛、孔洞及相切案例验证写入规则。原始副本四板 DRC 超时，记为 NOT_TESTED。主工作区磁盘不足 40 MB，回归临时目录使用内存盘。
+
 ## 2026 年 12 月 12 日 · 钻孔跨度、孔径和用途
 
 [PR #60](https://github.com/Igzela/cloud-pcb-studio/pull/60) 在生产文件验收中核对 KiCad 公制 FMAT,2 钻孔组的声明层数与保存板铜层表。5 块四层样板的 15 份错误跨度全部从 PASS 改为 UNKNOWN，5 份正常输出仍通过。空非镀孔组也必须声明正确跨度。本地 518 项通过，85.64 秒。PR CI 517 项通过、1 项跳过，合入 a1e6270 后[主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49040626806) 通过。七板复核结果与上轮逐字节相同。未改变求解器或原生 XNC 规则。
