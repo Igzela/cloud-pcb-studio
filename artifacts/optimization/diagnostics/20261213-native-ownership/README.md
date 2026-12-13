@@ -55,3 +55,36 @@ kicad-cli pcb export drill --excellon-separate-th -o "$z/test11/refilled/" "$z/t
 source scripts/env.sh
 python "$d/annulus.py" "$z/test11/refilled"
 ```
+
+## 分区约束与差分线下方参考铜
+
+[原始合成测试](zone_before.json)复现错层片被接受、多层并集虚构两个孔和两个重复子区 ID。[修正后](zone_after.json)只处理显式单铜层，检查所有片层，以父区身份和规范化轮廓派生子区 ID。三外轮廓、八片、两孔均可往返，两种模式各拒绝 13 类异常。两个错层例也被拒绝。无父 ID、同名但异地的区可区分。全同的重复源区仍须由调用者识别。[四次重新导出](zone_recheck.json)的结果与 priority.json 除 PCB 和导出摘要外逐项一致。
+
+[投影](planes.json)以输入板差分线段按实际半宽缓冲，顶层对应 In1，底层对应 In2。按层与网分别计算覆盖，先扣除导出钻孔，再筛查该地铜分量是否与至少一个镀孔周界相交。只支持这批四层、直线、圆钻输入。孔中心落于铜内且铜边距离大于半径才计。接触不能证明实际回流、阻抗或制造可靠性。
+
+四次明确电源优先级的重填结果相同。初始 In2 有约 84.965 mm² 地铜未测到直接孔接触。底层差分线投影损失 3.278206 mm²，其中 3.140227 mm² 来自这些区域。只统计有接触的参考铜，底层损失 0.137979、增加 0.006891 mm²，顶层损失 0.020828、增加 0.000160 mm²。不可将新增面积抵消异地损失。[位置](locations.json)为板坐标，最大损失在 PHY_TD- 下方，面积 0.091794 mm²。
+
+[窄颈对照](necks.json)从输入区读取最小宽度 0.2 mm。在原始地铜面内缩半宽后再外扩，对照方案在外扩前仅保留仍含镀孔中心的分量。四个合成例覆盖 0.19 和 0.21 mm 宽、单侧和两侧有孔。Case 11 两对差分逐网逐层合计损失 0.158806 mm²，纯宽度筛查命中 0.051282 mm²，增加孔接触筛查后命中 0.142454 mm²，仍遗漏 0.016353 mm²，误报 0.000082 mm²。此为一块公开板的事后定位，不作为晋升指标。
+
+## 原生填充轮廓读取
+
+[PR #61](https://github.com/Igzela/cloud-pcb-studio/pull/61) 仅在参考铜比较时识别精确往返的水平切口。必须能恢复单个有效外环和反向孔环，拒绝交叉、悬边和不精确返回。默认求解器读取行为不变。[12 份内层交叉复核](check-planes.json)及[七板全层复核](regions.json)以独立 Gerber 奇偶域为准，仅比较地铜填充区，不含线和孔盘。七块重填板均可读取四层，28 层对称差为零。与输入副本比较时 Case 11 顶层仍 UNKNOWN，其他 27 层可测。Case 10 用 PGND。验证的是保存轮廓与其导出的几何一致性。
+
+复跑沿用上文变量及主线 41edb8a 对应代码。首次分区对照保留于 f9acc49。修正后需在新目录重复拆分与 priority.sh。以下导出需尚无同名子目录。
+
+```bash
+source scripts/env.sh
+python "$d/zone_controls.py"
+source scripts/env.sh
+bash "$d/export_planes.sh" "$z"
+for script in planes locate necks; do
+  source scripts/env.sh
+  python "$d/$script.py" "$z" "$base/case11/effective_spec.json"
+done
+source scripts/env.sh
+python "$d/compare_planes.py" "$z"
+source scripts/env.sh
+bash "$d/verify_regions.sh" "$z"
+source scripts/env.sh
+python "$d/verify_regions.py" "$z"
+```
