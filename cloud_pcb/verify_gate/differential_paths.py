@@ -2,6 +2,7 @@
 
 import math
 from collections import defaultdict
+from itertools import combinations
 
 import networkx as nx
 from kiutils.items.brditems import Segment, Via
@@ -136,19 +137,17 @@ def _pad_shortcut(path, rectangle):
                 direct_inside_pad_mm=chord)
 
 
-def _net_length(board, spec, net):
+def _path_evidence(board, net, endpoints, graph):
     try:
-        numbers = [entry.number for entry in board.nets if entry.name == net]
-        if len(numbers) != 1 or sum(entry.number == numbers[0] for entry in board.nets) != 1:
-            raise ValueError('net assignment is missing or ambiguous')
-        terminals = _terminals(board, net, spec['nets'].get(net, []))
-        graph = _trace_graph(board, numbers[0])
+        terminals = _terminals(board, net, endpoints)
         nodes, errors = [], []
         for label, xy, layers, tolerance, _ in terminals:
             matches = [(vertex, math.dist(xy, vertex[1:])) for vertex in graph
                        if (vertex[0] in layers or '*.Cu' in layers) and math.dist(xy, vertex[1:]) <= tolerance]
             if len(matches) != 1:
-                raise ValueError(f'{label} has {len(matches)} possible route vertices at the pad center')
+                return {'length_mm': None, 'pad': label,
+                        'reason': f'{label} has {len(matches)} possible route vertices at the pad center',
+                        'candidate_vertices': [list(vertex) for vertex, _ in sorted(matches)]}
             vertex, error = matches[0]
             nodes.append(vertex)
             errors.append(error)
@@ -177,6 +176,64 @@ def _net_length(board, spec, net):
             else:
                 evidence['alternate_length_mm'] = length - max(reductions)
         return evidence
+    except (GEOSException, KeyError, TypeError, ValueError) as exc:
+        return {'length_mm': None, 'reason': str(exc)}
+
+
+def _net_length(board, spec, net):
+    try:
+        if not isinstance(net, str) or not net.strip():
+            raise ValueError('a named differential net is required')
+        numbers = [entry.number for entry in board.nets if entry.name == net]
+        if len(numbers) != 1 or numbers[0] <= 0 or sum(entry.number == numbers[0] for entry in board.nets) != 1:
+            raise ValueError('net assignment is missing or ambiguous')
+        number = numbers[0]
+        declared = spec['nets'].get(net, [])
+        endpoints = []
+        for endpoint in declared:
+            if not isinstance(endpoint, (list, tuple)) or len(endpoint) != 2:
+                raise ValueError('invalid terminal declaration')
+            ref, pin = endpoint
+            if not isinstance(ref, str) or not ref or type(pin) not in (str, int) or not str(pin):
+                raise ValueError('invalid terminal identity')
+            endpoints.append((ref, str(pin)))
+        if len(endpoints) < 2 or len(set(endpoints)) != len(endpoints):
+            raise ValueError('distinct declared terminals are required')
+
+        observed = set()
+        for fp in board.footprints:
+            for pad in fp.pads:
+                if pad.net is None or (pad.net.name != net and pad.net.number != number):
+                    continue
+                if pad.net.name != net or pad.net.number != number:
+                    raise ValueError('pad net name and number disagree')
+                observed.add((str(fp.properties.get('Reference') or ''), str(pad.number)))
+        extra = observed.difference(endpoints)
+        if extra:
+            return {'length_mm': None, 'reason': 'the board has undeclared same-net pads',
+                    'undeclared_pads': [list(item) for item in sorted(extra)]}
+
+        graph = _trace_graph(board, number)
+        if len(endpoints) == 2:
+            return _path_evidence(board, net, endpoints, graph)
+
+        # No implicit endpoint correspondence across differential nets. Bound
+        # quadratic diagnostics without selecting a favored subset of terminals.
+        result = {'length_mm': None, 'terminal_count': len(endpoints),
+                  'reason': 'multiple terminals require explicit path correspondence'}
+        if len(endpoints) <= 16:
+            components = sorted(nx.connected_components(graph), key=min)
+            result['centerline_components'] = [
+                {'vertices': len(nodes), 'independent_cycles': graph.subgraph(nodes).number_of_edges() - len(nodes) + 1}
+                for nodes in components
+            ]
+            result['terminal_paths'] = [
+                {'endpoints': [list(item) for item in pair], **_path_evidence(board, net, pair, graph)}
+                for pair in combinations(sorted(endpoints), 2)
+            ]
+        else:
+            result['diagnostic_limit'] = 16
+        return result
     except (GEOSException, KeyError, TypeError, ValueError) as exc:
         return {'length_mm': None, 'reason': str(exc)}
 

@@ -115,3 +115,76 @@ def test_pad_reentry_can_make_a_nominal_centerline_pass_ambiguous(pair_board):
     witness, = row['paths']['signal+']['terminal_shortcuts']
     assert witness == dict(pad='ap-1', layer='F.Cu', point_xy_mm=[1.5, 1.],
                            route_prefix_mm=3., direct_inside_pad_mm=1.5)
+
+
+def add_branch(board, spec, *, declare=True):
+    fp = Footprint(position=point((5, 3)), properties={'Reference': 'tap'})
+    fp.pads.append(Pad(number='1', type='smd', shape='rect', position=point((0, 0)),
+                       size=point((.5, .5)), net=board.nets[1], layers=['F.Cu']))
+    board.footprints.append(fp)
+    board.traceItems.append(segment((5, 1), (5, 3)))
+    if declare:
+        spec['nets']['signal+'].append(['tap', '1'])
+
+
+def test_undeclared_branch_pad_prevents_partial_pair_pass(pair_board):
+    board, spec = pair_board
+    add_branch(board, spec, declare=False)
+    row = measure_differential_paths(board, spec)['pairs'][0]
+    assert row['status'] == 'UNKNOWN'
+    assert row['paths']['signal+']['undeclared_pads'] == [['tap', '1']]
+
+
+def test_conflicting_numeric_pad_net_is_not_evidence(pair_board):
+    board, spec = pair_board
+    board.footprints[0].pads[0].net = Net(2, 'signal+')
+    assert measure_differential_paths(board, spec)['pairs'][0]['status'] == 'UNKNOWN'
+
+
+def test_all_branch_distances_are_diagnostic_only(pair_board):
+    board, spec = pair_board
+    add_branch(board, spec)
+    row = measure_differential_paths(board, spec)['pairs'][0]
+    assert row['status'] == 'UNKNOWN' and 'skew_mm' not in row
+    path = row['paths']['signal+']
+    assert path['length_mm'] is None
+    assert [r['length_mm'] for r in path['terminal_paths']] == [10., 7., 7.]
+    spec['nets']['signal+'].reverse()
+    assert measure_differential_paths(board, spec)['pairs'][0] == row
+
+
+def test_unresolved_branch_does_not_hide_other_evidence(pair_board):
+    board, spec = pair_board
+    add_branch(board, spec)
+    board.traceItems.pop()
+    row = measure_differential_paths(board, spec)['pairs'][0]
+    assert row['status'] == 'UNKNOWN'
+    first, *missing = row['paths']['signal+']['terminal_paths']
+    assert first['length_mm'] == 10.
+    assert len(missing) == 2
+    assert all(p['length_mm'] is None and 'tap-1' in p['reason'] for p in missing)
+
+
+def test_terminal_diagnostics_are_bounded_without_sampling(pair_board):
+    board, spec = pair_board
+    spec['nets']['signal+'].extend([f'tap{i}', 1] for i in range(15))
+    row = measure_differential_paths(board, spec)['pairs'][0]
+    path = row['paths']['signal+']
+    assert row['status'] == 'UNKNOWN' and path['terminal_count'] == 17
+    assert path['diagnostic_limit'] == 16 and 'terminal_paths' not in path
+
+
+def test_duplicate_identity_with_numeric_pin_is_unknown(pair_board):
+    board, spec = pair_board
+    spec['nets']['signal+'].append(['ap', 1])
+    path = measure_differential_paths(board, spec)['pairs'][0]['paths']['signal+']
+    assert path['length_mm'] is None and 'terminal_paths' not in path
+
+
+def test_multi_terminal_loop_does_not_choose_shortest_path(pair_board):
+    board, spec = pair_board
+    add_branch(board, spec)
+    board.traceItems.extend([segment((0, 1), (5, 0)), segment((5, 0), (10, 1))])
+    path = measure_differential_paths(board, spec)['pairs'][0]['paths']['signal+']
+    assert path['centerline_components'] == [{'vertices': 5, 'independent_cycles': 1}]
+    assert all(p['length_mm'] is None for p in path['terminal_paths'])
