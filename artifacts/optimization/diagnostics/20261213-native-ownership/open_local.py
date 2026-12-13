@@ -35,7 +35,7 @@ def centers(areas, required):
                                                    for i,p in selected.items()))
 
 
-def reconnect(source, alt, start, adjacent, omit, branch, old, required):
+def reconnect(source, alt, start, adjacent, omit, branch, old, required, selector=centers):
     """Require a common middle component and a return to the severed inner stub."""
     layer, ends, layers, _ = source
     far, = [p for p in ends if not p.equals(start)]
@@ -60,13 +60,13 @@ def reconnect(source, alt, start, adjacent, omit, branch, old, required):
                     continue
                 fits = [packing(x,y,required) for x,y in combinations([near,distant,available],2)]
                 options.setdefault(middle,[]).append(dict(areas=[near.area,distant.area,available.area],
-                    witness=centers([near,distant,available],required),
+                    witness=selector([near,distant,available],required),
                     upper_mm=[p['maximum_mm'] for p in fits],
                     pairwise_possible=all(p['status']=='UNRESOLVED' for p in fits)))
     return dict(anchor=list(anchor.coords)[0],layer=return_layer,options=options)
 
 
-def screen(root, layers, joint):
+def screen(root, layers, joint, policy=None):
     saved = json.loads(layers.read_text())
     report = json.loads(joint.read_text())
     require(report['source']==digest(layers),'wrong packing source')
@@ -137,8 +137,9 @@ def screen(root, layers, joint):
                 row = trial(keys)
                 count += 1
                 if row['packing']['status']=='UNRESOLVED' and row['escape']=='TWO_VIA_REGION':
+                    selector = centers if policy is None else policy(second,keys,objects,gap_mm,rule)
                     row["return_check"] = reconnect(source,alt,start,adjacent,{"branch",*keys},
-                                                    objects["branch"],old,rule["size"]+gap_mm)
+                                                    objects["branch"],old,rule["size"]+gap_mm,selector)
                     hits.append(row)
             tests[size] = dict(tested=count,hits=hits)
             if hits:
