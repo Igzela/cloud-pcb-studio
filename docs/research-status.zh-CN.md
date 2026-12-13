@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 参考铜孔洞识别、差分投影与净距
+
+[PR #61](https://github.com/Igzela/cloud-pcb-studio/pull/61) 合入 a48fc02，[主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49067204544) 通过。本地全量 521 项通过，82.39 秒，PR CI 520 项通过、跳过 1 项。仅在比较器识别可严格复原的 KiCad 往返切口，未改求解器默认行为。七块重填副本的 28 层地铜区与独立 Gerber 测量对称差均为零。与输入副本比较时仍有 Case 11 顶层 UNKNOWN。
+
+[复跑与证据](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md)。修正实验分区器错层、跨层合并及子区 ID 冲突，四次导出重测与上轮几何一致。Case 11 分区方案仍损失有孔接触的参考铜投影，顶层 0.020828、底层 0.137979 mm²。另五板实测合计损失 2.648063 mm²，铜宽、孔接触和净距合用时命中 2.593979 mm²、误报 0.107251 mm²。临时工程 Default 净距不可代替设计契约。Case 5 仅提高分区声明值未改变重填地铜，开路仍在。
+
+下一轮先定位 Case 10 底层和 Case 2 的误报，核对非区域同网铜和孔接触，补充真实项目规则来源及未知分支。对照多分区的地铜变化时优先保护差分下方有接触的铜。尚未满足晋升要求，不要把此诊断作为布通或信号完整性结论。临时输出继续用内存盘。
+
 ## 2026 年 12 月 13 日 · 重填后电源与接地焊盘冲突
 
 [七板实验和可独立复查的错误制板文件](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md)。现代格式副本的 7055 个走线和过孔对象在读入、连接重建、重填阶段均未改网。Case 5 重填后只消除了两项地铜未连接，电源开路仍在。原件直接原生读入未验证通过。
