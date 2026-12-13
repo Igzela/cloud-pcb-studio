@@ -115,3 +115,67 @@ source scripts/env.sh
 source scripts/env.sh
 python "$d/explicit.py" "$z/test5" check
 ```
+
+## 误报复核与窄铜带
+
+临时盘重置后从冻结板重做现代格式副本。使用主线 a48fc02 的验证器。KiCad 9.0.2 新副本摘要因另存时间和编号而变化，五板输入摘要、各层投影损失与原 adjusted 误报及命中数值一致。[净距来源](spacing_rules.py)只读取临时工程的单一 Default 观测值，检查各阶段净距一致，拒绝自定义规则、赋值覆盖和不完整项目。设计契约仍为未知。3 个正例和 26 个负例通过。
+
+[五板逐层统计](contact_results/)与[重建边界对照](outline_results/)均只以输入铜图预测，重填结果只用于计分。指标为各差分线投影下的面积之和，单位 mm²。总损失 2.648063。Case 4 无网名的两处闪绘视为非地铜障碍，不作为接地证据。面积布尔运算只取多边形，零面积共边和点不计，保留所有有面积的部分。
+
+| 筛查方式 | 命中 | 误报 | 漏检 |
+|---|---:|---:|---:|
+| 上轮净距修正 | 2.593979 | 0.107251 | 0.054084 |
+| 排除已有线盘，或开运算后合回线盘重查孔接触 | 2.593979 | 0.107251 | 0.054084 |
+| 先合入同网线盘再开运算 | 2.593956 | 0.107251 | 0.054107 |
+| 根据区边界、固定障碍、避空和其他电源铜重建 | 2.588858 | 0.078078 | 0.059205 |
+| 仅在原填充附近恢复边界 | 2.588858 | 0.078078 | 0.059205 |
+
+Case 2 底层误报由 0.006902 降到近零，但漏检增加 0.000346。两种重建都未解决 Case 10 的误报。不替换原策略，不挑选逐板最优值。
+
+[平行边筛查](width.json)和[截线复核](sections.json)区分铜消失与保留但偏窄。仅检查平行共段至少达到声明最小宽度、投影内有面积的直边，排除空隙和无关铜带。未命中不代表全板线宽合格。Case 10 的 /D+ 下有一段 11.47 mm 的平行边，垂直截宽 0.198172 mm，略低于分区声明的 0.20 mm。保存板、钻后铜图和有接触分量三者一致。Case 5 输入的 0.055649 mm 细条在有接触分量中无对应截线。结果是名义几何观察，不推断工厂能力。
+
+[只提高 In2 地铜最小宽度](strict.json)到 0.21 mm 后，Case 10 不再检出这段窄铜，但有接触投影损失 0.078733 mm²，Case 5 另损失 0.010887 mm²。原生 DRC 分类与未连接项计数未变。Case 2 地铜面积大幅波动，不能归因于线宽，下面单独控制。
+
+## 区优先级与标识符
+
+[初步分组](identity.json)在两份原生另存件上固定各自编号，分别对比 0.20、0.21 mm 及默认和显式优先级。随后冻结同一个 loaded 文件，仅交换 In2 三个区的 UUID，枚举六种排列。每一组另测电源区优先级为 1 的副本。逐个核对另存前后的编号、优先级、线孔归属和实际导出铜面。测量面积按各网络填充区，差异按各区所属网络的全铜图并集。比较参照为每组首个排列，保留所有结果。
+
+- [Case 2](ids.json) 等优先级六次出现四组几何，5 V 区约 9.120 至 143.298 mm²，3.3 V 区约 3.609 至 36.639 mm²。对照组的 GND 对称差最大 201.183 mm²。电源区优先级改为 1 后六次各网对称差全为零。
+- [Case 1](two.json) 等优先级两次的 5 V 区面积分别约 347.120、24.227 mm²。电源区优先级为 1 后两次各网对称差为零。
+- [比较器回放](priority_replay.json)在七块公开输入中提示 Case 1 和 Case 2 的 In2 竞争区，Case 11 多外轮廓保留 UNKNOWN。提示只表明重填存在竞争风险，不将轮廓重叠视为实测短路。未自行决定生产板应让哪个网络优先。无显式编号的输入首次原生另存会生成新 ID，复跑时按清单核对全部排列的结果集合，不能要求单次各网面积或摘要固定。
+
+复跑使用上文 prepare.sh 和 export_cross.sh 生成的同一批副本，输出目录必须全新。以下从含 PR #62 的仓库根目录执行。将 d、z、base 设为绝对路径。
+
+```bash
+export PYTHONPATH="$PWD"
+for check in spacing_rules contact_controls; do
+  source scripts/env.sh
+  python "$d/$check.py"
+done
+for run in contact_variants outline_screen; do
+  source scripts/env.sh
+  python "$d/$run.py" "$z" "$base" "$z/$run"
+done
+source scripts/env.sh
+python "$d/width_witness.py" "$z" "$base" > "$z/width.json"
+source scripts/env.sh
+python "$d/check_sections.py" "$z" "$z/width.json"
+bash "$d/strict_width.sh" "$d" "$z"
+source scripts/env.sh
+for i in 2 5 10; do
+  timeout 40 kicad-cli pcb drc --format json --all-track-errors -o "$z/test$i/check.json" "$z/test$i/refilled.kicad_pcb"
+done
+source scripts/env.sh
+python "$d/strict_width.py" "$z" "$base"
+bash "$d/identity.sh" "$d" "$z"
+source scripts/env.sh
+python "$d/identity.py" "$z"
+bash "$d/permute.sh" "$d" "$z"
+bash "$d/permute.sh" "$d" "$z" test1 two-zones
+for run in permutations two-zones; do
+  source scripts/env.sh
+  python "$d/evaluate_ids.py" "$z" "$run"
+done
+source scripts/env.sh
+python "$d/priority_replay.py" "$z" "$base"
+```
