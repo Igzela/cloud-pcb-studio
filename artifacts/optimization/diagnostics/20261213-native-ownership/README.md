@@ -469,3 +469,41 @@ done
 source scripts/env.sh
 python "$d/stitch_elbow.py" "$z/limited-first/test5" "$z/isolate/test5/base-retain" "$d/interval5.json"
 ```
+
+## 外部引线与开路移植
+
+[Case 5 引线](lead5.json)与[Case 10 对照](lead10.json)使用同一默认 0.20 mm 线宽、0.20 mm 间距与 0.60 mm 过孔。只看 In2 圆形异网铜盘、圆光圈线段对引线的限制，孔位另看四层异网圆盘、线段及钻孔。沿用缩小 0.001 mm 的排除区，忽略完整锚定、边距和部分障碍，按连续连通区域筛查。允许引线边缘接触原岛。两批 CAM 结果相同，每象限 16、64 段结论一致。
+
+Case 5 默认宽度下可达中心线到孔位至少约 0.958 mm，盘加线半径仅 0.40 mm。到当前有孔接触的地铜约 0.349 mm，超过线半径 0.10 mm。0.18 和 0.16 mm 也断开。0.10 mm 与 Case 10 默认孔位仅为未排除，未接受窄线或生成实体。原岛及现有接触铜固定，不能推断改线重铺后的所有路径。触边、分离、完全阻断、开口和无障碍对照通过，原移位指标逐字节复现。
+
+[缺线实验](open_transplant.json)单独核对冻结 Case 5 的 U3-27 与 C22-1。读取[历史原姿态归档](../20261203-case5-placement-routing/README.md)及冻结板，核对需求哈希、网号、52 件板面和姿态，角度按整圈折算。仅复制缺网三段 0.16 mm 顶层线。[第二组](open_closure.json)连同首次碰撞的五网整体替换，移除 357 个线孔对象、加入 339 个。保留原覆铜时两组分别出现 5 和 54 组逐层短路，其中第二组有 12 组发生在已替换集合内部，停止扩大替换。
+
+旧式 mode solid 直接导入失败，按前文转换临时副本。[KiCad 9.0.2 原生重铺后](open_audit.json)四板线孔几何与网名多重集均未变。独立 LVS 以开路数和短路数计，冻结对照为 1 和 0，原姿态对照为 0 和 0，单网为 0 和 4，六网为 0 和 42。两种移植均拒绝。单网的地铜碰撞消失。[逐对象定位](open_witness.json)从线孔重算与移入走线的相交面积，按网取并集，四组与重铺后独立检查在五位小数一致。涉及六段线和两个过孔，包含 /U2_P。结果依赖现有 LVS 的几何与面积判定。未运行全套制板验收或晋升。跨集合扩展、空冲突、两侧内部冲突、颠倒来源及错阶段输入均按预期处理。
+
+在主线 655cff8 等价源码根目录运行，沿用前文 d、z、base 和同批证据，diag 为研究分支的 diagnostics 目录，t 为新临时目录。首组命令可将 strict-stitch 换成另一批输出。原生保存会产生新的标识符，应比较实测结果。
+
+```bash
+set -e
+export PYTHONPATH="$PWD"
+source scripts/env.sh
+python "$d/stitch_lead_controls.py"
+for n in 5 10; do
+  source scripts/env.sh
+  python "$d/stitch_lead.py" "$z/strict-stitch/test$n" "$z/isolate/test$n/base-retain" "$d/interval$n.json" "$d/isolation$n.json"
+done
+a="$diag/20261203-case5-placement-routing/original-boards-and-audit.tar.gz"
+test "$(sha256sum "$a" | cut -d' ' -f1)" = "$(cat "$a.sha256")"
+mkdir "$t" "$t/pose"
+tar -C "$t/pose" -xf "$a" ./routed.kicad_pcb ./effective_spec.json
+f="$base/case5/routed.kicad_pcb"
+g="$t/pose/routed.kicad_pcb"
+source scripts/env.sh
+python "$d/open_transplant.py" "$base/case5" "$t/pose" "$t/single.kicad_pcb" > "$t/single.json"
+source scripts/env.sh
+python "$d/open_closure.py" "$f" "$g" "$t/single.json" "$t/stages" > "$t/stages.json"
+bash "$d/open_refill.sh" "$d" "$base/case5" "$t/pose" "$t/stages" "$t/native"
+source scripts/env.sh
+python "$d/open_audit.py" "$f" "$g" "$t/stages" "$t/single.json" "$t/stages.json" "$t/native" > "$t/audit.json"
+source scripts/env.sh
+python "$d/open_witness.py" "$t/stages/stage0.kicad_pcb" "$t/single.kicad_pcb" "$t/single.json" "$t/audit.json"
+```

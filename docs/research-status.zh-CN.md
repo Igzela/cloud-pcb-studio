@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 缺线与参考铜分开复核
+
+[两组移植与外部引线](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#外部引线与开路移植)均未改变 6/7。Case 5 原岛默认线宽无法接到外部孔位。单独移入缺线后重铺仍有 4 组短路，连同首轮碰撞五网整体替换后有 42 组。已标出六段冲突线和两个孔。下一轮从盲输入和当前板推导局部拆线边界，保护差分对，优先测试换层与局部绕行。历史成功板只用于诊断，不能提供求解器坐标。
+
 ## 2026 年 12 月 13 日 · 原孤岛的移位下界
 
 [距离复核和换向实验](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#固定孤岛的移位下界)排除 Case 5 原岛的小幅移位和盘边直接搭接。仅动 In2 两段 LX，155 µm 内仍被覆盖，交换两段顺序也无解。未改板，未改善 6/7。下一步优先寻找接地引线可到达的外部孔位并重铺复核，单独跟踪原 LVS 开路。不能把移位下界当成可行解。
