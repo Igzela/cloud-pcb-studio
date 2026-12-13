@@ -12,7 +12,7 @@ for n in 10 5 2; do
   cp "$z/isolate/test$n/base-remove/filled.kicad_pcb" "$z/isolate/test$n/base-remove/filled.kicad_pro" "$t/control/"
   bash "$d/stitch_export.sh" "$t/control"
   source scripts/env.sh
-  python "$d/stitch_plan.py" "$z/test$n" "$t/control" "$z/isolate/test$n/base-retain" "$base/case$n/effective_spec.json" "$d/corner$n.json" "$t/trial.kicad_pcb" > "$t/plan.json"
+  python "$d/stitch_plan.py" "$z/test$n" "$t/control" "$z/isolate/test$n/base-retain" "$base/case$n/effective_spec.json" "$d/corner$n.json" "$d/isolation$n.json" "$t/trial.kicad_pcb" > "$t/plan.json"
   status=$(jq -er .status "$t/plan.json")
   if [ "$status" = NO_OVERLAP ]; then continue; fi
   source scripts/env.sh

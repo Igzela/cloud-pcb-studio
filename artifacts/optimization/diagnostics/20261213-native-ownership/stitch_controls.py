@@ -7,10 +7,15 @@ from stitch_anchor import check
 
 region = box(0,-2,2,0)
 away = box(4,-6,6,-4)
-assert choose(region,region,away,.3,.2)[1]['x'] == 1
-assert choose(region,region,region,.3,.2) == (0,None)
-assert choose(region,away,away,.3,.2) == (0,None)
-assert choose(region,region,away,1,.2) == (0,None)
+rules = dict(size=.6,edge_radius=.8,obstacle_radius=.55)
+assert choose(region,region,away,region,rules)[1]['x'] == 1
+assert choose(region,region,away,away,rules)==(0,None)
+assert choose(region,region,away,region.difference(box(.9,-1.1,1.1,-.9)),rules)==(0,None)
+assert choose(region,region,away,region,dict(rules,edge_radius=1.))==(0,None)
+assert choose(region,region,box(1.3,-2,2,0),region,rules)==(0,None)
+assert choose(region,region,region,region,rules) == (0,None)
+assert choose(region,away,away,region,rules) == (0,None)
+assert choose(region,region,away,region,dict(rules,size=2)) == (0,None)
 t = Path(sys.argv[1])
 co, tr = t/'control/cam', t/'base-remove/cam'
 plan = json.loads((t/'plan.json').read_text())
@@ -23,4 +28,4 @@ for args in [(co,co,x,y,g),(tr,co,x,y,g),(co,tr,x+.01,y,g),(co,tr,x,y,g+'-missin
         print(exc)
     else:
         raise AssertionError('bad witness accepted')
-print('4 placement and 4 export controls passed')
+print('8 placement and 4 export controls passed')

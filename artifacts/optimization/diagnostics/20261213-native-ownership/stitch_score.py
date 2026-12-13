@@ -7,6 +7,9 @@ import sys
 from shapely.ops import unary_union
 from planes import plane, traces, digest, delta
 from ownership import inventory, nm
+from stitch_binding import manifest, verify
+from stitch_edges import outline
+from shapely.geometry import Point
 from stitch_anchor import check, drills, pads, require
 
 
@@ -19,6 +22,14 @@ def report(src, root, spec, proof):
     x,y = plan['site']['x'], plan['site']['y']
     require(digest(src/'loaded.kicad_pcb') == plan['input'], 'changed source')
     require(digest(tr/'input.kicad_pcb') == plan['output'], 'changed edit')
+    require(manifest(co/'cam')==plan['control_files'], 'control artwork changed')
+    require(digest(tr/'filled.kicad_pro')==plan['limits']['project'], 'trial rules changed')
+    material=outline(tr/'filled.kicad_pcb')
+    require(material.equals(outline(co/'filled.kicad_pcb')), 'outline changed')
+    point=Point(x,-y)
+    require(material.contains(point) and point.distance(material.boundary)>plan['limits']['edge_radius'],
+            'trial land violates edge limit')
+    verify(tr)
     before, after = [inventory(f/'filled.kicad_pcb') for f in (co,tr)]
     require(before == inventory(src/'loaded.kicad_pcb'), 'control reassignment')
     via = ('via', (nm(x),nm(y)),nm(plan['size']),nm(plan['drill']),('B.Cu','F.Cu'))
