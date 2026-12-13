@@ -183,6 +183,52 @@ def _contact_screen(fill, layer, inventory):
     return dict(status='MEASURED', margin_mm=margin, isolated_regions=_locations(isolated))
 
 
+def _refill_priority(board, net_name, layer):
+    """Screen declared outlines for ties, independently of saved copper coverage."""
+    reference, others, issues, ties = [], [], [], []
+    nets = [(n.number, n.name) for n in board.nets]
+    if len({n for n, _ in nets}) != len(nets) or len({name for _, name in nets}) != len(nets):
+        issues.append("Ambiguous net table")
+    for index, zone in enumerate(board.zones):
+        if zone.keepoutSettings or not {layer, '*.Cu'}.intersection(zone.layers):
+            continue
+        label = zone.name or f'zone {index}'
+        try:
+            priority = 0 if zone.priority is None else zone.priority
+            if type(priority) is not int or priority < 0:
+                raise ValueError('unsupported priority')
+            if not zone.netName or (zone.net, zone.netName) not in nets:
+                raise ValueError('unassigned or inconsistent net')
+            if not zone.polygons:
+                raise ValueError('missing outline')
+            rings = [[(p.X, p.Y) for p in poly.coordinates] for poly in zone.polygons]
+            if any(len(ring) < 3 or not all(math.isfinite(v) for xy in ring for v in xy)
+                   for ring in rings):
+                raise ValueError('invalid outline coordinates')
+            shape = Polygon(rings[0], rings[1:])
+            if not shape.is_valid or shape.is_empty:
+                raise ValueError('expected one exterior with optional cutouts')
+            target = reference if zone.netName == net_name else others
+            target.append((priority, zone.netName, shape))
+        except (ValueError, TypeError, GEOSException) as exc:
+            issues.append(f'{label}: {exc}')
+    for priority, _, shape in reference:
+        for level, other, candidate in others:
+            if level != priority:
+                continue
+            try:
+                overlap = shape.intersection(candidate)
+                if overlap.area > 0:
+                    ties.append(dict(other_net=other, priority=level, overlap_mm2=overlap.area,
+                                     bounds_xyxy_mm=list(overlap.bounds)))
+            except GEOSException as exc:
+                issues.append(str(exc))
+    if not reference and not issues:
+        issues.append('No reference zone outline')
+    status = 'UNKNOWN' if issues else 'TIED' if ties else 'NO_TIES'
+    return dict(status=status, ties=ties, issues=issues)
+
+
 def compare_reference_pours(baseline, candidate, net_name, layers=()):
     """Measure union area and local area changes without certifying return paths."""
     old, old_issues, invalid_old = _collect_fills(baseline, net_name, read_bridges=True)
@@ -218,6 +264,9 @@ def compare_reference_pours(baseline, candidate, net_name, layers=()):
             )
         except GEOSException as exc:
             reported[layer] = {'status': 'UNKNOWN', 'issues': [str(exc)]}
+    for layer, report in reported.items():
+        report["refill_priority"] = dict(baseline=_refill_priority(baseline, net_name, layer),
+                                        candidate=_refill_priority(candidate, net_name, layer))
     measured = not general_issues and all(item['status'] == 'MEASURED' for item in reported.values())
     return {'status': 'MEASURED' if measured else 'UNKNOWN', 'net': net_name,
             'layers': reported, 'issues': general_issues}
