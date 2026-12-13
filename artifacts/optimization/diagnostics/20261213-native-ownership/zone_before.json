@@ -1,0 +1,79 @@
+{
+  "probes": {
+    "duplicate_child_ids": 2,
+    "mixed_layer_union": {
+      "holes": 2,
+      "status": "UNSAFE_ACCEPT"
+    },
+    "wrong_layer": {
+      "holes": 0,
+      "status": "UNSAFE_ACCEPT"
+    }
+  },
+  "rejected": {
+    "disconnected": [
+      "disconnected fill",
+      "disconnected fill"
+    ],
+    "edge_touch": [
+      "require disjoint exteriors",
+      "require disjoint exteriors"
+    ],
+    "empty_group": [
+      "disconnected fill",
+      "disconnected fill"
+    ],
+    "invalid_fill": [
+      "invalid contour",
+      "invalid contour"
+    ],
+    "invalid_outline": [
+      "invalid contour",
+      "invalid contour"
+    ],
+    "nested": [
+      "require disjoint exteriors",
+      "require disjoint exteriors"
+    ],
+    "one_nm_outside": [
+      "unassigned or ambiguous fragment",
+      "unassigned or ambiguous fragment"
+    ],
+    "outside": [
+      "unassigned or ambiguous fragment",
+      "unassigned or ambiguous fragment"
+    ],
+    "overlapping": [
+      "require disjoint exteriors",
+      "require disjoint exteriors"
+    ],
+    "point_touch": [
+      "require disjoint exteriors",
+      "require disjoint exteriors"
+    ],
+    "point_touch_fragments": [
+      "disconnected fill",
+      "disconnected fill"
+    ],
+    "single": [
+      "require disjoint exteriors",
+      "require disjoint exteriors"
+    ],
+    "straddling": [
+      "unassigned or ambiguous fragment",
+      "unassigned or ambiguous fragment"
+    ]
+  },
+  "valid": {
+    "with_holes": {
+      "fragments": 8,
+      "holes": 2,
+      "outlines": 3
+    },
+    "without_holes": {
+      "fragments": 8,
+      "holes": 0,
+      "outlines": 3
+    }
+  }
+}
