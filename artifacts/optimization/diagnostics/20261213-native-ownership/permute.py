@@ -5,7 +5,7 @@ from kiutils.utils.sexpr import parse_sexp
 from island import digest
 
 root=Path(sys.argv[1])
-source=root/'test2/loaded.kicad_pcb'
+source=root/(sys.argv[2] if len(sys.argv)>2 else "test2")/"loaded.kicad_pcb"
 raw=source.read_text()
 ids={}
 for node in parse_sexp(raw)[1:]:
@@ -15,8 +15,8 @@ for node in parse_sexp(raw)[1:]:
     if prop.get('layer')=='In2.Cu':
         assert not prop.get('priority')
         ids[prop['net_name']]=prop['uuid']
-assert len(ids)==len(set(ids.values()))==3
-out=root/'permutations'
+assert len(ids)==len(set(ids.values())) and len(ids) in (2,3)
+out=root/(sys.argv[3] if len(sys.argv)>3 else "permutations")
 out.mkdir()
 manifest={'source':digest(source),'source_ids':ids,'variants':{}}
 for pos,values in enumerate(itertools.permutations(sorted(ids.values()))):
@@ -29,7 +29,7 @@ for pos,values in enumerate(itertools.permutations(sorted(ids.values()))):
             text=text.replace(f'__ZONE_{j}__',new)
         if mode=='power':
             name='(name "POWER_island")'
-            assert text.count(name)==2
+            assert text.count(name)==len(ids)-1
             text=text.replace(name,name+'\n\t\t(priority 1)')
         control=text.replace('\n\t\t(priority 1)','')
         for old in ids.values():

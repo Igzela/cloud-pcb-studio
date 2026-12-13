@@ -2,8 +2,8 @@ set -eu
 d=$1
 z=$2
 source scripts/env.sh
-python "$d/permute.py" "$z"
-for input in "$z"/permutations/*.kicad_pcb; do
+python "$d/permute.py" "$z" "${3:-test2}" "${4:-permutations}"
+for input in "$z"/"${4:-permutations}"/*.kicad_pcb; do
   out=${input%.kicad_pcb}
   source scripts/env.sh
   /usr/bin/python3 "$d/native.py" "$input" "$out"

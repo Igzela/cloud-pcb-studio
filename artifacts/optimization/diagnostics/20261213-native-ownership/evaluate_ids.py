@@ -5,12 +5,12 @@ from island import digest,read
 from ownership import inventory,compare
 from kiutils.utils.sexpr import parse_sexp
 
-root=Path(sys.argv[1])/'permutations'
+root=Path(sys.argv[1])/(sys.argv[2] if len(sys.argv)>2 else 'permutations')
 manifest=json.loads((root/'manifest.json').read_text())
 before=inventory(root/'tied-0.kicad_pcb')
 result={}
 for mode in ('tied','power'):
-    for i in range(6):
+    for i in range(len(manifest['variants'])//2):
         name=f'{mode}-{i}'
         folder=root/name
         saved=folder/'refilled.kicad_pcb'
