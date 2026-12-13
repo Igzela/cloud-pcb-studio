@@ -137,7 +137,7 @@ def screen(root, layers, joint, policy=None):
                 row = trial(keys)
                 count += 1
                 if row['packing']['status']=='UNRESOLVED' and row['escape']=='TWO_VIA_REGION':
-                    selector = centers if policy is None else policy(second,keys,objects,gap_mm,rule)
+                    selector = centers if policy is None else policy(second,keys,objects,gap_mm,rule,source,start)
                     row["return_check"] = reconnect(source,alt,start,adjacent,{"branch",*keys},
                                                     objects["branch"],old,rule["size"]+gap_mm,selector)
                     hits.append(row)

@@ -25,7 +25,7 @@ def cuts(keys, objects):
 
 
 def policy(text,q):
-    def factory(power,keys,objects,gap,route):
+    def factory(power,keys,objects,gap,route,source=None,start=None):
         objects = {k:[dict(layer=l,axis=list(g.coords)) for g,r,l in objects[k]] for k in keys}
         width = rules(text,power)['width']
         r = width/2+gap+route['size']/2
