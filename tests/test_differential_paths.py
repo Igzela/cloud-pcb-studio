@@ -271,3 +271,59 @@ def test_short_connected_segments_near_via_keep_the_same_path(pair_board):
     board.traceItems.append(Via(position=point((5, 1)), size=.5, drill=.25,
                                 layers=['F.Cu', 'B.Cu'], net=1))
     assert measure_differential_paths(board, spec)['passed']
+
+
+@pytest.mark.parametrize('y', [1., 1.30, 1.35, 1.351])
+def test_through_pad_detects_second_layer_path_even_without_vertex(pair_board, y):
+    board, spec = pair_board
+    for fp in board.footprints[:2]:
+        pad = fp.pads[0]
+        pad.type, pad.shape = 'thru_hole', 'circle'
+        pad.layers = ['*.Cu', '*.Mask']
+        pad.drill = DrillDefinition(diameter=.25)
+    assert measure_differential_paths(board, spec)['passed']
+    board.traceItems.append(segment((-1, y), (11, y), layer='B.Cu'))
+    row = measure_differential_paths(board, spec)['pairs'][0]
+    if y > 1.35:
+        assert row['status'] == 'PASS'
+    else:
+        assert row['status'] == 'UNKNOWN'
+        assert 'B.Cu' in row['paths']['signal+']['reason']
+
+
+def test_smd_terminal_does_not_bridge_to_another_layer(pair_board):
+    board, spec = pair_board
+    board.traceItems.append(segment((-1, 1), (11, 1), layer='B.Cu'))
+    assert measure_differential_paths(board, spec)['passed']
+
+
+@pytest.mark.parametrize('shape', ['rect', 'oval', 'roundrect'])
+def test_rotated_through_pad_guard_reports_layer_and_anchor(pair_board, shape):
+    board, spec = pair_board
+    pad = board.footprints[0].pads[0]
+    pad.type, pad.shape = 'thru_hole', shape
+    pad.size = point((1.2, .5))
+    pad.position.angle = 90
+    pad.drill = DrillDefinition(diameter=.25)
+    pad.layers = ['*.Cu', '*.Mask']
+    board.traceItems.append(segment((-1, 1.5), (1, 1.5), layer='In1.Cu'))
+    path = measure_differential_paths(board, spec)['pairs'][0]['paths']['signal+']
+    assert path['length_mm'] is None
+    assert path['possible_contact_layers'] == ['In1.Cu']
+    assert path['route_vertex'] == ['F.Cu', 0, 1]
+    pad.position.angle = 0
+    assert measure_differential_paths(board, spec)['passed']
+
+
+@pytest.mark.parametrize('shape,y,expected', [('oval', .30, 'PASS'), ('oval', .19, 'UNKNOWN'),
+                                               ('roundrect', .34, 'PASS'), ('roundrect', .29, 'UNKNOWN')])
+def test_through_pad_corner_is_not_a_square(pair_board, shape, y, expected):
+    board, spec = pair_board
+    pad = board.footprints[0].pads[0]
+    pad.type, pad.shape = 'thru_hole', shape
+    pad.size = point((1.2, .6))
+    pad.roundrectRatio = .25
+    pad.drill = DrillDefinition(diameter=.25)
+    pad.layers = ['*.Cu', '*.Mask']
+    board.traceItems.append(segment((.65, 1+y), (1, 1+y), layer='B.Cu'))
+    assert measure_differential_paths(board, spec)['pairs'][0]['status'] == expected

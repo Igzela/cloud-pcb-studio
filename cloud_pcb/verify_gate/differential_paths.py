@@ -49,7 +49,7 @@ def _terminals(board, net, endpoints):
             rectangle = rotate(box(x - pad.size.X / 2, y - pad.size.Y / 2,
                                    x + pad.size.X / 2, y + pad.size.Y / 2),
                                -float(pad.position.angle or 0), origin=xy)
-        pads.append((f'{ref}-{number}', xy, set(pad.layers), tolerance, rectangle))
+        pads.append((f'{ref}-{number}', xy, set(pad.layers), tolerance, rectangle, pad))
     return pads
 
 
@@ -171,11 +171,51 @@ def _pad_shortcut(path, rectangle):
                 direct_inside_pad_mm=chord)
 
 
+def _other_pad_contacts(board, pad, xy, anchor_layer):
+    """Find possible contact on a second layer even without a centerline vertex."""
+    if pad.type != 'thru_hole':
+        return []
+    # Each supported land is a point, line or rectangle swept by a disk.
+    # Distance to that core avoids polygonizing arcs or filling empty corners.
+    x, y = xy
+    w, h = pad.size.X / 2, pad.size.Y / 2
+    radius = 0.
+    if pad.shape == 'circle':
+        if w != h:
+            raise ValueError('circular through pad has unequal diameters')
+        radius = w
+    elif pad.shape == 'oval':
+        radius = min(w, h)
+    elif pad.shape == 'roundrect' and pad.roundrectRatio is not None:
+        if not 0 < pad.roundrectRatio <= .5:
+            raise ValueError('invalid through pad corner ratio')
+        radius = 2 * min(w, h) * pad.roundrectRatio
+    w, h = w - radius, h - radius
+    angle = float(pad.position.angle or 0)
+    if not math.isfinite(angle):
+        raise ValueError('invalid through pad angle')
+    if w == h == 0:
+        core = Point(xy)
+    elif min(w, h) == 0:
+        core = LineString([(x-w, y-h), (x+w, y+h)])
+    else:
+        core = box(x-w, y-h, x+w, y+h)
+    land = rotate(core, -angle, origin=xy)
+    contacts = set()
+    for item in board.traceItems:
+        if not isinstance(item, Segment) or item.net != pad.net.number or item.layer == anchor_layer:
+            continue
+        trace = LineString([(item.start.X, item.start.Y), (item.end.X, item.end.Y)])
+        if trace.distance(land) <= radius + item.width / 2 + 1e-9:
+            contacts.add(item.layer)
+    return sorted(contacts)
+
+
 def _path_evidence(board, net, endpoints, graph):
     try:
         terminals = _terminals(board, net, endpoints)
         nodes, errors = [], []
-        for label, xy, layers, tolerance, _ in terminals:
+        for label, xy, layers, tolerance, _, pad in terminals:
             matches = [(vertex, math.dist(xy, vertex[1:])) for vertex in graph
                        if (vertex[0] in layers or '*.Cu' in layers) and math.dist(xy, vertex[1:]) <= tolerance]
             if len(matches) != 1:
@@ -183,6 +223,11 @@ def _path_evidence(board, net, endpoints, graph):
                         'reason': f'{label} has {len(matches)} possible route vertices at the pad center',
                         'candidate_vertices': [list(vertex) for vertex, _ in sorted(matches)]}
             vertex, error = matches[0]
+            contacts = _other_pad_contacts(board, pad, xy, vertex[0])
+            if contacts:
+                return {'length_mm': None, 'pad': label, 'route_vertex': list(vertex),
+                        'possible_contact_layers': contacts,
+                        'reason': f'{label} has possible through-pad contact on {", ".join(contacts)}'}
             nodes.append(vertex)
             errors.append(error)
         if nodes[0] == nodes[1] or not nx.has_path(graph, *nodes):
@@ -196,7 +241,7 @@ def _path_evidence(board, net, endpoints, graph):
                     'terminals': [dict(pad=item[0], route_vertex=list(vertex)) for item, vertex in zip(terminals, nodes)]}
         shortcuts = []
         for terminal, oriented_path in zip(terminals, (path, path[::-1])):
-            label, _, _, _, rectangle = terminal
+            label, _, _, _, rectangle, _ = terminal
             if rectangle is not None:
                 shortcut = _pad_shortcut(oriented_path, rectangle)
                 if shortcut is not None:
