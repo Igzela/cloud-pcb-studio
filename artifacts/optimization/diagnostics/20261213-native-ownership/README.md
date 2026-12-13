@@ -507,3 +507,32 @@ python "$d/open_audit.py" "$f" "$g" "$t/stages" "$t/single.json" "$t/stages.json
 source scripts/env.sh
 python "$d/open_witness.py" "$t/stages/stage0.kicad_pcb" "$t/single.kicad_pcb" "$t/single.json" "$t/audit.json"
 ```
+
+## 跨层逃线与相邻过孔共存
+
+直接从保存板的单一开路、冻结 DSN 类和有效需求取输入。以两个焊盘中心的包围盒向外各扩 3 mm，固定全部焊盘和九对差分线孔。按 0.16 mm 线宽、0.42/0.20 mm 贯通孔、0.125 mm DSN 间距与另一个 0.15 mm 间距分别检查。顶层中心线可达分量须分别有四层共用孔位，且有同一个允许的中间层分量接触两端孔位。移除指计算时忽略相应障碍，未删改板文件。忽略铺铜、板边与禁布约束，只考虑从焊盘中心出发、两孔一次跨层的局部模型。曲线用多边形近似，未考虑线段对彼此的阻挡。间距分组不能替代完整规则验收。
+
+- [16 段](open_layers16.json)和[64 段](open_layers64.json)为每象限离散精度。固定现有孔位时，每档 13 个单网、78 个双网组合均未打通。即使忽略全部非保护网走线，U3-27 仍无正面积孔位。另算允许本网络焊盘与孔盘相切的情形，结论相同。
+- 若放开非保护网过孔，两档均仅 VDD5 一组单网、包含它的 12 组双网留下换层区域。[相邻过孔](open_packing64.json)按最近同网端子 U3-26 估计回接需求。单网情况下两块孔位区域重合。按 0.125 mm 间距，两孔最远 0.163910 mm，小于 0.545 mm。按 0.15 mm 间距，额外计 0.001 mm 后没有孔位。只有再移走 +3V3 时未被两孔间距上界排除。[低精度复核](open_packing16.json)结论一致。
+- [局部筛查](open_local64.json)将第一组缩至 U3-26 所连三段顶层线、一孔、一段 In2 线。对 +3V3 距 U3-27 中心 2 mm 内的 14 个图元，分档检查 1、14、91、364 种零至三图元组合。0.125 mm 档只有三组未排除，均涉及同一条 In2 线和两条相邻顶层线。0.15 mm 档无解限于这次枚举。半径只决定纳入哪些图元，移除整段可能超出窗口。
+- 回接初版把残留同网内层线当作障碍，错误封死了断端。改为允许同网回接，孔位仍避开残留走线。分别检查两端经 In2 或底层连通、原孔迁移后可接回内层断端。按面积从小到大选最大内切圆中心，扣除已选孔位的间距后再选下一点。三个中心的顺序为 U3-27、C22-1、U3-26。两层各三组均给出三个共存点，距可用区边界最少约 0.020 mm。[另一离散精度](open_local16.json)结果一致。该数值只描述孔位空间。未补回 +3V3、未同时布线或原生重铺。下一步先检查 +3V3 两处断口能否在相同孔位下复连，随后才值得写入临时板验证。
+
+在主线等价源码根目录执行。base 为冻结轮次路径，d 为脚本目录，t 为新输出目录。两组对照覆盖连续区域、层间隔断、缺失孔位、孔距不足、DSN 歧义和回接端被隔离。未跑全量求解或晋升。
+
+```bash
+set -e
+export PYTHONPATH="$PWD"
+mkdir "$t"
+source scripts/env.sh
+python "$d/open_controls.py"
+source scripts/env.sh
+python "$d/open_return_controls.py"
+for q in 16 64; do
+  source scripts/env.sh
+  python "$d/open_layers.py" "$base/case5" "$q" > "$t/layers$q.json"
+  source scripts/env.sh
+  python "$d/open_packing.py" "$base/case5" "$t/layers$q.json" > "$t/packing$q.json"
+  source scripts/env.sh
+  python "$d/open_local.py" "$base/case5" "$t/layers$q.json" "$t/packing$q.json" > "$t/local$q.json"
+done
+```
