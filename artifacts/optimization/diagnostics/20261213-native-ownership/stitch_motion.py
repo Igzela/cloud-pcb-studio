@@ -98,7 +98,7 @@ def bound(target, groups, q, radius):
                 all_lines=screen(lines), all_objects=screen(set(range(len(items)))), by_net=by_net)
 
 
-def measure(root, retained, neck):
+def measure(root, retained, neck, evaluate=bound):
     path = root/'plan.json'
     plan = json.loads(path.read_text())
     folder = root/'control/cam'
@@ -114,7 +114,7 @@ def measure(root, retained, neck):
     rules = plan['limits']
     groups = constraints(folder, plan['ground'], target, rules, rules['size']/2)
     return dict(plan=digest(path), neck=digest(neck), diameter=rules['size'],
-                offsets={q:bound(target, groups, q, rules["size"]/2) for q in (16, 64)})
+                offsets={q:evaluate(target, groups, q, rules["size"]/2) for q in (16, 64)})
 
 
 if __name__ == '__main__':

@@ -21,6 +21,19 @@ def main():
         gap = bound(target, {key: [(Point(0, 0), .11)]}, q, .3)
         assert not gap['covered'] and 'still_covered_at_um' not in gap['all_objects']
         assert not bound(target, {}, q, .3)['covered']
+    from stitch_elbow import exchange, evaluate
+    left = LineString([(0, 0), (1, 0)])
+    right = LineString([(1, 1), (1, 0)])
+    pair = [(left, .1), (right, .1)]
+    assert exchange(pair)[1] == [(0, 0), (0, 1), (1, 1)]
+    assert exchange([(left, .1), (right, .2)]) is None
+    assert exchange([(axis, .1), (right, .1)]) is not None
+    assert exchange([(left, .1), (left, .1)]) is None
+    assert exchange([(left, .1), (LineString([(1, 0), (2, 0)]), .1)]) is None
+    for q in (16, 64):
+        item, = evaluate(box(.4, -.02, .6, .02), {key:pair}, q, .3)
+        assert item['control']['covered'] and not item['alternate']['covered']
+        assert item['alternate'] == item['removed']
     print('motion controls passed')
 
 

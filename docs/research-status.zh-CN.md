@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 原孤岛的移位下界
+
+[距离复核和换向实验](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#固定孤岛的移位下界)排除 Case 5 原岛的小幅移位和盘边直接搭接。仅动 In2 两段 LX，155 µm 内仍被覆盖，交换两段顺序也无解。未改板，未改善 6/7。下一步优先寻找接地引线可到达的外部孔位并重铺复核，单独跟踪原 LVS 开路。不能把移位下界当成可行解。
+
 ## 2026 年 12 月 13 日 · 接地过孔候选复核
 
 [板边与钻孔约束复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#板边与钻孔约束复跑)两次一致。Case 10 保留原候选，恢复 1.632764 mm² 投影，无新增 DRC，仍有 392 个错误且偏斜未知。Case 5 原孤岛被异网铜覆盖，默认尺寸下移去单个图元仍无可用面积。下一步优先评估相邻走线和过孔联合移位或改接地路径，独立比较回流投影、差分、DRC 和 LVS。孤岛实验未修复原开路。研究草稿 #23 保留，未改冻结基线。

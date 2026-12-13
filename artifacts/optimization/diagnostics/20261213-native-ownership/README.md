@@ -448,3 +448,24 @@ for n in 5 10; do
 done
 python "$d/stitch_blockers.py" "$z/limited-first/test5" "$z/isolate/test5/base-retain" "$d/interval5.json"
 ```
+
+## 固定孤岛的移位下界
+
+沿用上节两组 CAM 和默认 0.60 mm 过孔。仅对原孤岛研究必要条件。保留异网圆盘、圆光圈线段和钻孔的内缩排除区。假设原轴线上每一点在移动后都能在距离 δ 内找到不更窄的对应轴线，则将活动对象排除半径减 δ 后，剩余区域仍禁止放置中心。按微米二分查找仍覆盖全岛的 δ。每象限 16、64 段分别筛查。另对 64 段给出的下界递归分割包围盒，要求每个与目标相交的小盒四角都严格落入同一线段或点的距离阈值内。由凸性可覆盖整盒。该复核独立于缓冲区并集算法，共用原始 CAM 解析。
+
+- [Case 5](motion5.json) 全部 24 个对象同时允许移动 77 µm 时仍覆盖全岛。只动 In2 上两段 LX，固定过孔、其余走线与钻孔，155 µm 仍被覆盖。数值是必要位移下界，未证明再多移 1 µm 就有解。保持障碍不动时，把岛向外扩 0.301 mm 后仍通过 30 个盒子的距离检查，排除了用半径 0.30 mm 的盘从外侧直接搭接。没有排除新增接地引线或重铺后改变岛形。
+- [固定端点交换两段顺序](elbow5.json)不增加长度。原轴线与交换后的 LX 分别用 28、41 个盒子复核，均无落点。仅删除两段会露出至多 0.042446 mm²，但会断线。顶层另一对线段交换也无落点。未写板或把几何排除实验计为 DRC、LVS 通过。
+- [Case 10](motion10.json) 保留了未覆盖区。合成对照含 200 与 201 µm 边界、固定闪孔、空集、不等宽、共线以及交换后确实腾出空间的正例。两批导出的诊断结果逐字节相同。脚本使用上节已验证的计划，未另行验签。
+
+在上节相同环境中运行，第二批将 limited-first 换成 limited-confirm。
+
+```bash
+source scripts/env.sh
+python "$d/stitch_motion_controls.py"
+for n in 5 10; do
+  source scripts/env.sh
+  python "$d/stitch_motion.py" "$z/limited-first/test$n" "$z/isolate/test$n/base-retain" "$d/interval$n.json"
+done
+source scripts/env.sh
+python "$d/stitch_elbow.py" "$z/limited-first/test5" "$z/isolate/test5/base-retain" "$d/interval5.json"
+```
