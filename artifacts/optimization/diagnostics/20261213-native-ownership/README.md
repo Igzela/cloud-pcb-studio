@@ -315,3 +315,44 @@ bash "$d/stitch_replay.sh" "$d" "$z" "$base" "$z/stitch-confirm"
 source scripts/env.sh
 python "$d/stitch_compare.py" "$z/stitch" "$z/stitch-confirm"
 ```
+
+### 多端点差分测量
+
+[PR #63](https://github.com/Igzela/cloud-pcb-studio/pull/63) 的旧版对照取自 9a342f8。原检查器在规格漏写同网第三个焊盘，或者焊盘网名正确但编号指向别网时都给出了 PASS。新版先核对焊盘声明和网号，两项反例均为 UNKNOWN。三到十六个端点的网络按排序列出所有无序端对。超过十六个时只报告数量及诊断上限。没有推断发射端、接收端或差分两侧的对应关系。支路长度是中心线模型的局部量，不进入偏斜放行逻辑。
+
+[公开板回放](branches.json)包含源码摘要、每板各输入摘要和所有发生变化的报告。七板共 16 对，1 PASS、9 FAIL、6 UNKNOWN，判定全部保持。五对增加诊断信息，50 个端对中 29 个可量。Case 10 原板和两份接地过孔对照的新版差分报告相同。/D− 六个端对均可量。/D+ 的 J2-B6 同时匹配两层，中心线图有两个分量，其中一个含三个独立环。中心线分量分离不能作为实际开路证据。
+
+[研究对照](branch_topology.json)用无向图的桥边判别端对是否存在唯一简单路径。额外假设双层中心匹配的镀孔焊盘可跨层，只研究连通性，不为假设连接赋长度。Case 10 的 /D+ 在该假设下由两分量变成一分量。IC1-2 到 J2-A6 可见一条 46.894517 mm 的唯一中心线，另两对需要焊盘跨层，三对锚定层有歧义。原生铜宽、焊盘内捷径和电气延时仍需单独验证。保留 UNKNOWN，不把本研究的桥边推断接入放行。
+
+[小图验证](branch_controls.json)穷举五顶点的全部 1024 张简单无向图，逐端对对比独立简单路径枚举。1500 对不连通、2640 对路径唯一、6100 对多路径。另测缺失锚点、双层歧义、同点和假设跨层四个边界条件。该验证只覆盖图算法。
+
+在含 #63 的代码根目录运行，d 为本目录绝对路径，base、z 同上。需要上节三板实验中 Case 10 的对照和候选临时副本。
+
+```bash
+set -eu
+export PYTHONPATH="$PWD"
+git show 9a342f8:cloud_pcb/verify_gate/differential_paths.py > "$z/before_branches.py"
+source scripts/env.sh
+python -m pytest -q tests/test_differential_paths.py
+source scripts/env.sh
+python "$d/branch_replay.py" "$base" "$z/before_branches.py" "$z/stitch/test10" > "$z/branches.json"
+source scripts/env.sh
+python "$d/branch_topology.py" "$base" "$z/branches.json"
+source scripts/env.sh
+python "$d/branch_controls.py"
+```
+
+### 通孔端点的外层铜图对照
+
+[四处名义连接](branch_cam.json)按上节假设自动提取，逐一对照 KiCad 9.0.2 外层 Gerber 与镀孔、非镀孔 Excellon。只检查公开板 1、10、11。使用冻结板的临时现代语法副本，不重填。两层都要求同网线段端点、明确引脚的实心焊盘闪绘、正孔环余量和独立的镀孔记录。J11-1、J13-3、J2-B6、J5-6 的名义孔环余量下界分别为 0.35、0.35、0.15、0.305 mm。直接支持四处焊盘跨层连接的建模假设，未核实孔壁制造、内层接入或端点的信号参考层。禁止据此自动放行偏斜。
+
+20 个负对照均被拒绝，包括错误网名、引脚、重复层、用非镀孔组替代镀孔组、单侧铜图改网。只改临时副本。以下命令从主线根目录执行，使用新的输出目录。
+
+```bash
+export PYTHONPATH="$PWD"
+bash "$d/branch_export.sh" "$base" "$z/branch-cam"
+source scripts/env.sh
+python "$d/branch_cam.py" "$base" "$z/branch-cam" "$d/branches.json" "$d/branch_topology.json"
+source scripts/env.sh
+python "$d/branch_cam_controls.py" "$z/branch-cam" "$d/branch_topology.json"
+```
