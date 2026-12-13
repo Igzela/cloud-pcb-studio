@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 相邻孔阻断与电源支路
+
+[电源断点和四图元筛查](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#电源断点与过孔阻挡)排除上轮三种组合，U3-26 过孔会隔断 U3-27。扩大至每档 1001 组四图元组合并保留 In2 电源 T 接点后，0.15 mm 档无剩余，0.125 mm 档三组仍未知。下一轮在这些子区寻找能同时接回各支路的实线路径。尚无可送验的候选，未改主线和冻结板，完整布通 6/7。
+
 ## 2026 年 12 月 13 日 · 相邻电源网与缺线争用孔位
 
 [跨层筛查与三孔复核](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#跨层逃线与相邻过孔共存)固定九对差分。Case 5 只移动 VDD5 会争用唯一可用区。再放开 +3V3 局部三段，0.125 mm 间距下有三种组合留下共存孔位和回接区域，0.15 mm 档均未通过同样筛查。下一轮先检查被移除的 +3V3 能否复连及新线互斥，再原生重铺、核对差分、参考铜及独立 LVS。没有改板，活动基线仍为 6/7。
