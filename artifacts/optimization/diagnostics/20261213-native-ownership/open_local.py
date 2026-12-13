@@ -66,7 +66,7 @@ def reconnect(source, alt, start, adjacent, omit, branch, old, required, selecto
     return dict(anchor=list(anchor.coords)[0],layer=return_layer,options=options)
 
 
-def screen(root, layers, joint, policy=None):
+def screen(root, layers, joint, policy=None, sizes=range(4)):
     saved = json.loads(layers.read_text())
     report = json.loads(joint.read_text())
     require(report['source']==digest(layers),'wrong packing source')
@@ -130,7 +130,7 @@ def screen(root, layers, joint, policy=None):
                         layers=sorted(route.get('links',{})))
         pool = sorted(set(objects)-{'branch'})
         tests = {}
-        for size in range(4):
+        for size in sizes:
             hits = []
             count = 0
             for keys in combinations(pool,size):
