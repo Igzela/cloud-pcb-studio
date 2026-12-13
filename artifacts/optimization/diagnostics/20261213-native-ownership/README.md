@@ -237,3 +237,13 @@ for n in 1 2 4 5 10; do
   python "$d/via_corners.py" "$z/test$n" "$base/case$n/effective_spec.json"
 done
 ```
+
+### 大面积漏报的阶段定位
+
+按输入接触铜与重填接触铜之差，逐级区分重填 Gerber 已缺地铜、钻孔扣除、钻后仍有铜但未接触名义孔壁。三类面积和与上表逐板复核，差值小于 1e-9 mm²。[Case 5](split5.json) 和 [Case 10](split10.json) 损失均已出现在钻前名义地铜图，后两类为零。Case 10 最大连片为 1.632764 mm²，内点约 (29.983, 17.098) mm。仅凭此分解不能确定切除原因。使用同一批导出文件，若重新导出，先将上一步 via_corners.py 的标准输出分别写入临时目录的 corner5.json 和 corner10.json，并将下面的清单路径改为对应临时文件。
+
+```bash
+for n in 5 10; do
+  python "$d/loss_split.py" "$z/test$n" "$base/case$n/effective_spec.json" "$d/corner$n.json"
+done
+```
