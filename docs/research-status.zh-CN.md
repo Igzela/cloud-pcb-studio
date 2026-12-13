@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 13 日 · 重填优先级与接触地铜
+
+- [#62](https://github.com/Igzela/cloud-pcb-studio/pull/62) 已合入主线 9a342f8。参考铜比较器独立提示同层、等优先级、异网轮廓竞争。七板回放提示 Case 1、2 的 In2，Case 11 多外轮廓仍为 UNKNOWN。诊断不改变生成规则，也不直接判定短路。
+- PR CI 524 通过、1 跳过，[合并后主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49088725059) 成功。本地首次因临时工作树缺 ngspice 路径失败 3 项，补齐后这 3 项复测通过，全量重跑 525 通过（200.77 秒）。
+- [证据和复跑](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md)覆盖 KiCad 9.0.2 现代副本。仅交换分区 UUID，Case 1 两次、Case 2 六次分别出现 2、4 种电源布局。显式提高电源优先级后各自全部排列逐网铜图一致。16 次重填的 B.Cu 差分投影在各板内一致，Case 2 的 USB 负线相对输入仍损失 0.001028 mm² 接触地铜。暂不晋升。
+- 五板轮廓重建将误报面积从 0.107251 降至 0.078078 mm²，但漏报从 0.054084 增至 0.059205 mm²。Case 10 将最小宽度从 0.20 提至 0.21 mm 会丢失 0.078733 mm² 参考覆盖。均不采用。
+- 下一步先复核 USB 负线两处损失的弧线离散误差，交叉核对 F.Cu 与跨层接触，再用显式优先级变体复核多分区板独立 LVS、DRC 和差分。Case 5 原开路未解决，冻结轮次仍为 6/7。工作盘只余约 30 MB，继续用临时盘，启动整轮前需扩容或腾出空间。
+
 ## 2026 年 12 月 13 日 · 参考铜孔洞识别、差分投影与净距
 
 [PR #61](https://github.com/Igzela/cloud-pcb-studio/pull/61) 合入 a48fc02，[主线 CI](https://github.com/Igzela/cloud-pcb-studio/actions/runs/49067204544) 通过。本地全量 521 项通过，82.39 秒，PR CI 520 项通过、跳过 1 项。仅在比较器识别可严格复原的 KiCad 往返切口，未改求解器默认行为。七块重填副本的 28 层地铜区与独立 Gerber 测量对称差均为零。与输入副本比较时仍有 Case 11 顶层 UNKNOWN。
