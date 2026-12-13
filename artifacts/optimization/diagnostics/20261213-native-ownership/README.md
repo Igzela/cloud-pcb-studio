@@ -387,3 +387,10 @@ done
 source scripts/env.sh
 python "$d/branch_replay.py" "$base" "$z/before_span.py" "$z/stitch/test10"
 ```
+
+[旋转与细分扫描](span_sweep.json)在每 5° 一个方向的 72 个方向上覆盖三种孔盘半径、三种线宽、0.01 mm 搭接、相切及 0.001 mm 间隔。比较两类锚定条件和三种分段，共 7776 个潜在搭接、3888 个分离对照，另有 144 个局部细分正反向对照。输入均为合成几何，不计为公开板或密封板成绩。
+
+```bash
+source scripts/env.sh
+PYTHONPATH="$PWD" python "$d/span_sweep.py"
+```
