@@ -903,3 +903,10 @@ for arm in joint bend offset45 quarter45 split8 split16; do
   python "$d/npth_stack_reference.py" "$r/control/poured-$arm.kicad_pcb" "$r/$arm/poured-$arm.kicad_pcb"
 done
 ```
+
+[短段复核](npth/grid/bends.json) 从 joint 到各臂逐条检查新增直线，延伸同层同网等宽共线邻段，仅沿端点相接的二度直线节点继续，分叉停止。包含保留邻段后，仅 split8 有一段短于线宽，15.149 µm 对 160 µm。五组在所查节点未检出至少 90° 转向。此启发式筛查不解析中途接触、焊盘、圆弧或跨层连接，不作为工艺放行标准。脚本同时运行等宽延伸、宽度改变、直角和 45° 对照。
+
+```bash
+source scripts/env.sh
+python "$d/npth_bends.py" "$r" bend offset45 quarter45 split8 split16
+```
