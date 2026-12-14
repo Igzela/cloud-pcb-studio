@@ -777,3 +777,34 @@ python "$d/npth_lead_check.py" "$base/case11" "$r" "$t/lead-fill.json"
 ### 12 月 14 日 · 同一支路的多个接点
 
 原规则只从旧接点查找幸存区域。合成反例保留起点，但新路径与同一条支路产生另外两个交点，旧规则未拦截。现在将每个新旧接触区域按正面积重叠双向匹配，新增、丢失、分裂或合并均拒绝。15 组对照通过。引入段每次接受修改后刷新障碍。验证时对当前未铺铜板重新运行 KiCad DRC，避免沿用同名旧报告。重新导入保留的 SES 并复测四档和引入段，剔除重建 UUID 引起的文件摘要变化后，测量结果与此前记录一致。以下记录保留复测时的板摘要及原生 DRC 摘要。
+
+### 12 月 14 日 · Case 5 多孔共线
+
+从公开冻结板复制走线、焊盘、过孔和禁布区，移除铺铜后对照组与实验组使用相同的求解器重铺。原板和对照路线对象多重集必须相同，重铺后再次验证。只筛查圆孔中心位于同一水平或垂直线段的非差分网络。比较两侧各四档路径，按固定顺序取最短可行路径。
+
+首版全长净距检查将原有两端同网金属化槽孔计作新障碍，8 条路径全部被拒。修正后，两个原直线端部保留，检查两个转折点之间新增的铜，整条路径仍做接点保护。7 条通过局部 0.20 mm 筛查。[双孔绕行](npth/tandem.json)修复 Net-(C5-Pad1)。再串接[单孔绕行](npth/tandem-local.json)修复 Net-(LAN1-Pad12)。所有组均在重铺后重读，按钻孔后端子分组核对两条独立检查路径。
+
+| 实验 | 开路网络 | 短路 | 未铺铜原生孔线违规 | 未铺铜原生 clearance | F.Cu / In2.Cu 地铜变化 mm² |
+| --- | --- | --- | --- | --- | --- |
+| 对照 | 6 | 0 | 8 | 499 | 0 / 0 |
+| 双孔绕行 | 5 | 0 | 6 | 500 | 0 / −2.262 |
+| 再做单孔绕行 | 4 | 0 | 5 | 501 | −1.894 / −2.366 |
+
+清单保留上述原生净距计数退步。同一份后续板再次运行原生检查得到 499 项，具体条目也有波动，不能推断净距无退步。九对差分均 FAIL，最终仍有 +3V3、Net-(U3-DVDD10_UPS)、/LED0、Net-(LAN1-Pad14) 开路。未晋级，不能将局部实验计入冻结基线或泛化成绩。
+
+```bash
+export PYTHONPATH="$PWD"
+source scripts/env.sh
+python "$d/npth_tandem_controls.py"
+r="$t/tandem"
+source scripts/env.sh
+python "$d/npth_tandem.py" "$base/case5" "$r" > "$t/edits.json"
+source scripts/env.sh
+python "$d/npth_detour.py" "$base/case5" "$r/tandem/routed.kicad_pcb" "$r/local" .20
+for arm in tandem local; do
+  source scripts/env.sh
+  python "$d/npth_pour.py" "$base/case5" "$r" "$arm" > "$r/$arm-fill.json"
+  source scripts/env.sh
+  python "$d/npth_tandem_check.py" "$base/case5" "$r" "$arm" > "$t/$arm-check.json"
+done
+```
