@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · 双向逃线与顶层冲突
+
+[逐孔区与实线路径诊断](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#双向逃线与必经截面)排除前三组局部方案。两组存在双向过孔阻断，最后一组在 16 份搜索中均只接回八段中的七段。U3-27 必经截面与 0.30 mm 电源回接冲突。保持接入点时分别移除附近单条走线未解决。下一轮优先从盲输入尝试改变多端电源接入点或提前预留逃线通道，禁止套用冻结坐标。没有完整候选可重铺，基线仍为 6/7。
+
 ## 2026 年 12 月 13 日 · 相邻孔阻断与电源支路
 
 [电源断点和四图元筛查](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#电源断点与过孔阻挡)排除上轮三种组合，U3-26 过孔会隔断 U3-27。扩大至每档 1001 组四图元组合并保留 In2 电源 T 接点后，0.15 mm 档无剩余，0.125 mm 档三组仍未知。下一轮在这些子区寻找能同时接回各支路的实线路径。尚无可送验的候选，未改主线和冻结板，完整布通 6/7。

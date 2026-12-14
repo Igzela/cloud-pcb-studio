@@ -81,7 +81,7 @@ def solve(jobs, barrels, blocked, radius, gap, order, margin):
     return records
 
 
-def run(root,folder,q):
+def run(root,folder,q,study=None):
     files = [folder/f'open_{s}{q}.json' for s in ('layers','packing','four','junction','pair')]
     base,packing,four,junction,pairs = [json.loads(p.read_text()) for p in files]
     for prev,new in zip(files,[packing,four,junction,pairs]):
@@ -134,6 +134,9 @@ def run(root,folder,q):
                 jobs = dict(near=(net,front,w,start,vs[0]),far=(net,front,w,far,vs[1]),
                             adjacent=(other,front,w,adjacent,vs[2]),back=(other,inner[1],w,anchor,vs[2]),
                             middle=(net,middle,w,vs[0],vs[1]),**rail_jobs)
+                if study is not None:
+                    results.append(study(board,rows,jobs,radius,gap,[(net,hint["a"]),(other,hint["b"])],q,middle,keys))
+                    continue
                 trials = {}
                 for margin in (.001,0):
                     for n,l,t,_,_ in jobs.values():
