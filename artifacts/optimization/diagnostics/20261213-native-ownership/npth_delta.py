@@ -39,7 +39,7 @@ def screen(case, root, arm):
                     continue
                 if o.drill_owner in npth:
                     kind='npth'
-                elif o.drill_owner is not None or isinstance(o.geometry,Point):
+                elif o.drill_owner is not None or (isinstance(o.geometry,Point) and o.net is None):
                     kind='drill'
                 else:
                     kind='copper'

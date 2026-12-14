@@ -848,3 +848,18 @@ done
 source scripts/env.sh
 python "$d/npth_delta.py" "$base/case5" "$r" joint
 ```
+
+### 12 月 14 日 · 新增铜逐对象核查
+
+对联合绕行的六个变更网络，按网络和铜层分别合并修改前后线段的铜形状，取新增区域逐一检查异网直线、焊盘、过孔、钻孔、禁布区与板边。对照保留的同网过孔按层、孔心、孔径和唯一网名核对，避免把 /LED0 接入自身过孔误判成异网孔铜冲突。合成反例发现过孔铜盘和钻孔都用点表示，已分别按铜间距和孔间距核对。
+
+[新增铜结果](npth/added-joint.json) 最小异网铜间距约 0.225053 mm，按本次铜 0.20、异网钻孔 0.25、非金属孔和板边 0.50 mm 筛查未检出新增违规。[反向恢复](npth/added-control.json) 检出 13 项。四个合成对照覆盖临界值、同一对网络已有更差间距时的另一处冲突、同网与异网过孔。局限包括圆形离散近似、仅覆盖此次直线修改和未铺铜对象，未验证全板规则或原生 DRC 报告完整性。保留原始计数差异。
+
+```bash
+source scripts/env.sh
+python "$d/npth_copper_controls.py"
+source scripts/env.sh
+python "$d/npth_new_copper.py" "$base/case5" "$r/control/routed.kicad_pcb" "$r/joint/routed.kicad_pcb"
+source scripts/env.sh
+python "$d/npth_new_copper.py" "$base/case5" "$r/joint/routed.kicad_pcb" "$r/control/routed.kicad_pcb"
+```
