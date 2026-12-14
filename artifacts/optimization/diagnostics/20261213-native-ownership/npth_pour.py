@@ -10,12 +10,12 @@ from npth_evaluate import (Board, audit_general_board, audit_terminal_inventory,
                            measure_differential_paths, audit_npth_tracks, digest)
 
 
-def pour(case, root):
+def pour(case, root, variant="protected"):
     spec = json.loads((case/'effective_spec.json').read_text())
     report = json.loads((case/'blind_run_report.json').read_text())
     outline = Polygon(spec['board_outline_mm']['vertices_mm'])
     results = {}
-    for arm in ('control', sys.argv[3] if len(sys.argv) == 4 else 'protected'):
+    for arm in ('control', variant):
         folder = root/arm
         raw = folder/'routed.kicad_pcb'
         trial = json.loads((folder/'trial.json').read_text())
@@ -25,7 +25,7 @@ def pour(case, root):
         keepouts = report['keepouts']
         islands = power_islands(board, outline, spec, keepouts)
         _, stats = _build_4layer_pours_and_stitching(board, outline, keepouts=keepouts, islands=islands)
-        output = folder/('poured-' + (sys.argv[3] if len(sys.argv)==4 else 'protected') + '.kicad_pcb')
+        output = folder/('poured-' + variant + '.kicad_pcb')
         board.to_file(str(output))
         saved = Board.from_file(str(output))
         if arm == 'control':
@@ -42,4 +42,4 @@ def pour(case, root):
 
 
 if __name__ == '__main__':
-    print(json.dumps(pour(*map(Path, sys.argv[1:3])), indent=2, allow_nan=False))
+    print(json.dumps(pour(*map(Path, sys.argv[1:3]), *sys.argv[3:]), indent=2, allow_nan=False))

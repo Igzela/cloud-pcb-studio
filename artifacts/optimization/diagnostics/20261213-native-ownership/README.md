@@ -749,3 +749,29 @@ python "$d/npth_pour.py" "$base/case11" "$t/raw/11" strict
 source scripts/env.sh
 python "$d/npth_connectivity.py" "$base" "$t/raw/11" "$d"
 ```
+
+### 12 月 14 日 · 接点保护与相邻参考铜
+
+局部绕线现在检查同网支线、焊盘和过孔。原接触区域需要保留正面积交集，新增触点和仅相切的接触也会被拒绝。仅接受未铺铜输入，避免依赖随后会改变的铜皮。10 个合成对照覆盖丢失接点、新增接点、保留端点和其他层走线。
+
+[固定参数扫描](npth/route-sweep.json) 保留 0.505、0.525、0.550、0.600 mm 全部四档。Case 11 四组修改均通过端子清点、扣孔连通和 0.50 mm 非金属孔筛查，差分均未知。顶层地铜损失依次为 5.725、5.945、6.217、6.749 mm²。两条变更走线的中心线投影在 In1.Cu 地铜外的长度合计从 9.818065 mm 降为 0，但考虑线宽后仍有 0.000827 mm² 投影缺口。扩大绕孔半径没有解决这个问题。
+
+[引入段实验](npth/lead-check.json) 在原 0.505 mm 对照上，将两条平行线间的对角段平移半线宽。计入相邻原有走线后，这一段的投影缺口从 0.003556 mm² 降至 0，段长保持 14.588206 mm。重新铺铜后两条变更路径的全宽投影缺口均为零。顶层地铜损失增加至 5.757181 mm²，未铺铜临时工程仍有 660 项 DRC 违规及 48 项未连接。几何投影没有证明回流连续、阻抗或时序合格。未改变默认求解器。
+
+以下命令接续前文恢复的 SES，使用新目录，不重跑路由。
+
+```bash
+source scripts/env.sh
+python "$d/npth_contact_controls.py"
+r="$t/raw/11"
+source scripts/env.sh
+python "$d/npth_sweep.py" "$base/case11" "$r" > "$t/sweep.json"
+source scripts/env.sh
+python "$d/npth_lead.py" "$base/case11" "$r/reserve-505" "$r/lead"
+source scripts/env.sh
+python "$d/npth_pour.py" "$base/case11" "$r" lead > "$t/lead-fill.json"
+source scripts/env.sh
+kicad-cli pcb drc --all-track-errors --format json -o "$r/lead/native.json" "$r/lead/routed.kicad_pcb"
+source scripts/env.sh
+python "$d/npth_lead_check.py" "$base/case11" "$r" "$t/lead-fill.json"
+```

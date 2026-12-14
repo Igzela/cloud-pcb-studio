@@ -1,7 +1,12 @@
 # Cloud PCB Studio 研发交接
 
-活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
+活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。冻结时按钻孔前口径为 6/7，主线扣孔复测为 5/7 无开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · 扣孔连通与参考铜
+
+[主线 #68](https://github.com/Igzela/cloud-pcb-studio/pull/68) 合入 8742076，主线 CI 通过。本地 609 项通过，用时 213.85 秒。公开板扣孔后五块无开路，Case 5 六个开路网络，Case 11 两个。未改变冻结记录或密封案例。
+
+[接点保护与参考铜复测](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md) 已保留四档避让与引入段对照。Case 11 引入段平移半线宽，消除变更区域的全宽投影缺口，扣孔后零开短路，顶层地铜损失 5.757 mm²。两对差分未知，未达到交付条件。下一步检查同网接点变化及重放证据绑定，优先拆解 Case 5 的多孔同时穿线。
 ## 2026 年 12 月 14 日 · 非金属孔穿线
 
 [主线 #67](https://github.com/Igzela/cloud-pcb-studio/pull/67) 已合入 3f49270。本地专项 23 项、全量 593 项通过（101.62 秒）。独立检查发现 Case 5 有 8 对、Case 11 有 2 对孔线相交。公开基线 6/7 仅沿用原布通口径，不能据此推定钻孔后仍导通。Case 3、10 无非金属孔，专项为 UNKNOWN。
