@@ -2,6 +2,13 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · 非金属孔穿线
+
+[主线 #67](https://github.com/Igzela/cloud-pcb-studio/pull/67) 已合入 3f49270。本地专项 23 项、全量 593 项通过（101.62 秒）。独立检查发现 Case 5 有 8 对、Case 11 有 2 对孔线相交。公开基线 6/7 仅沿用原布通口径，不能据此推定钻孔后仍导通。Case 3、10 无非金属孔，专项为 UNKNOWN。
+
+[研究对照与恢复命令](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md) 保留全局避让的退步和局部绕线结果。Case 11 全局避让增加 12 个开路网络。局部偏移引入后，两处穿孔消失，最小间距 0.505 mm，严格臂铺铜后仍零开短路，顶层地铜减少 5.73 mm²，两对差分仍 UNKNOWN。Case 5 短时两臂均未布完。均未晋级。
+
+下一步优先保护走线中段分支、焊盘和过孔接点，量化穿孔导致的实际铜断裂，再评估局部绕孔对回流和差分的影响。先做独立反例和盲输入变体，再跑完整公开回归。临时工程净距不得代替板厂规则。
 ## 2026 年 12 月 14 日 · 孔铜间距交叉检查
 
 [背面障碍、孔铜距离与临界值](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md) 已完成。24 个合成组合中拦截 11 个，仅看铜会漏 4 个。六份重铺板独立复现全部原生过孔与异网直线间距错误，并各多检出同一处 0.2498 mm 间距。保留 0.25 mm 临时工程门槛。下一步核实盲输入和板厂规则是否显式提供孔铜要求，缺失时保留未知。优先检查真实通孔焊盘、非金属孔与异网走线，区分临时工程默认值和交付规则。短路比较器 #66 经 CI 通过已合入主线 827122b。公开基线仍为 6/7。

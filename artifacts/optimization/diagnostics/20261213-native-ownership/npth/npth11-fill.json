@@ -1,0 +1,344 @@
+{
+  "control": {
+    "input": "9892899e470ca473a3da5d9d891a416b28cb4f9c03bb09d7553ed1d2fe6ef4ba",
+    "board": "d2b4c60a6a8b2039d9057f6af9724e196cc365409596977162c596981e8ddf70",
+    "fill_ratio": 0.8996,
+    "ground_delta_mm2": {
+      "B.Cu": 0.0,
+      "F.Cu": 0.0,
+      "In1.Cu": 0.0,
+      "In2.Cu": 0.0
+    },
+    "terminals": {
+      "status": "PASS",
+      "passed": true,
+      "declared": 270,
+      "observed": 270,
+      "differences": [],
+      "net_conflicts": []
+    },
+    "npth": {
+      "status": "FAIL",
+      "required_mm": 0.5,
+      "measured_min_mm": -1.4191,
+      "holes": 2,
+      "segments": 842,
+      "violations": [
+        {
+          "footprint_index": 31,
+          "pad_index": 0,
+          "drill_axis_mm": [
+            [
+              17.845000000000002,
+              65.57000000000001
+            ]
+          ],
+          "diameter_mm": 3.25,
+          "segment_index": 612,
+          "layer": "F.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            18.1633,
+            58.3744
+          ],
+          "end_mm": [
+            18.1633,
+            69.1583
+          ],
+          "clearance_mm": -1.3867
+        },
+        {
+          "footprint_index": 31,
+          "pad_index": 1,
+          "drill_axis_mm": [
+            [
+              29.275,
+              65.57000000000001
+            ]
+          ],
+          "diameter_mm": 3.25,
+          "segment_index": 616,
+          "layer": "F.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            28.9891,
+            53.8618
+          ],
+          "end_mm": [
+            28.9891,
+            69.1259
+          ],
+          "clearance_mm": -1.4191
+        }
+      ],
+      "issues": [],
+      "board_sha256": "d2b4c60a6a8b2039d9057f6af9724e196cc365409596977162c596981e8ddf70"
+    },
+    "opens": [],
+    "shorts": [],
+    "via_in_pad": [],
+    "pairs": [
+      {
+        "pos_net": "/Ethernet/PHY_RD+",
+        "neg_net": "/Ethernet/PHY_RD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      },
+      {
+        "pos_net": "/Ethernet/PHY_TD+",
+        "neg_net": "/Ethernet/PHY_TD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      }
+    ]
+  },
+  "protected": {
+    "input": "078faa07620590f913ee8d57f0982a9445280d998ad0324b543a23803be461a3",
+    "board": "40799a6b206ee74d50e603eba6f245911f672842af345b39a6df290e0226d35e",
+    "fill_ratio": 0.9043,
+    "ground_delta_mm2": {
+      "B.Cu": 80.704401,
+      "F.Cu": 72.61827,
+      "In1.Cu": 14.320943,
+      "In2.Cu": -50.072191
+    },
+    "terminals": {
+      "status": "PASS",
+      "passed": true,
+      "declared": 270,
+      "observed": 270,
+      "differences": [],
+      "net_conflicts": []
+    },
+    "npth": {
+      "status": "PASS",
+      "required_mm": 0.5,
+      "measured_min_mm": 0.6878,
+      "holes": 2,
+      "segments": 704,
+      "violations": [],
+      "issues": [],
+      "board_sha256": "40799a6b206ee74d50e603eba6f245911f672842af345b39a6df290e0226d35e"
+    },
+    "opens": [
+      {
+        "net": "Net-(U2-VDD1A)",
+        "components": 2,
+        "pad_count": 5,
+        "pad_groups": {
+          "0": [
+            "C10-1",
+            "C11-1",
+            "L1-1",
+            "U2-1"
+          ],
+          "1": [
+            "U2-19"
+          ]
+        }
+      },
+      {
+        "net": "+3.3V",
+        "components": 2,
+        "pad_count": 31,
+        "pad_groups": {
+          "4": [
+            "C14-1",
+            "C15-1",
+            "C2-1",
+            "C3-1",
+            "C6-2",
+            "C7-2",
+            "C8-1",
+            "C9-1",
+            "D13-2",
+            "J1-6",
+            "J1-6",
+            "J1-6",
+            "J1-6",
+            "J5-9",
+            "J5-9",
+            "J5-9",
+            "J5-9",
+            "J5-12",
+            "J5-12",
+            "J5-12",
+            "J5-12",
+            "L1-2",
+            "L2-2",
+            "R1-2",
+            "R10-2",
+            "R11-1",
+            "R12-1",
+            "R15-1",
+            "R2-2",
+            "R5-2",
+            "R6-2",
+            "R7-2",
+            "R8-1",
+            "R9-1",
+            "U1-2",
+            "U2-6",
+            "U4-3",
+            "U5-3",
+            "U5-3",
+            "U5-3",
+            "U5-3",
+            "Y1-4"
+          ],
+          "2": [
+            "U2-9"
+          ]
+        }
+      },
+      {
+        "net": "PHY_RST",
+        "components": 2,
+        "pad_count": 3,
+        "pad_groups": {
+          "2": [
+            "C5-2",
+            "R11-2"
+          ],
+          "0": [
+            "U2-15"
+          ]
+        }
+      },
+      {
+        "net": "ETH_MDIO",
+        "components": 2,
+        "pad_count": 3,
+        "pad_groups": {
+          "0": [
+            "R12-2",
+            "U1-30"
+          ],
+          "1": [
+            "U2-12"
+          ]
+        }
+      },
+      {
+        "net": "Net-(U2-CRS_DV{slash}MODE2)",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "1": [
+            "R14-2"
+          ],
+          "0": [
+            "U2-11"
+          ]
+        }
+      },
+      {
+        "net": "Net-(U2-RXER{slash}PHYAD0)",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "1": [
+            "R15-2"
+          ],
+          "0": [
+            "U2-10"
+          ]
+        }
+      },
+      {
+        "net": "Net-(U2-~{INT}{slash}REFCLKO)",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "1": [
+            "R18-2"
+          ],
+          "0": [
+            "U2-14"
+          ]
+        }
+      },
+      {
+        "net": "Net-(U2-RXD0{slash}MODE0)",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "0": [
+            "R19-2"
+          ],
+          "1": [
+            "U2-8"
+          ]
+        }
+      },
+      {
+        "net": "ETH_TXD0",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "0": [
+            "U1-31"
+          ],
+          "1": [
+            "U2-17"
+          ]
+        }
+      },
+      {
+        "net": "ETH_TXEN",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "0": [
+            "U1-33"
+          ],
+          "1": [
+            "U2-16"
+          ]
+        }
+      },
+      {
+        "net": "ETH_TXD1",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "0": [
+            "U1-36"
+          ],
+          "1": [
+            "U2-18"
+          ]
+        }
+      },
+      {
+        "net": "ETH_MDC",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "0": [
+            "U1-37"
+          ],
+          "1": [
+            "U2-13"
+          ]
+        }
+      }
+    ],
+    "shorts": [],
+    "via_in_pad": [],
+    "pairs": [
+      {
+        "pos_net": "/Ethernet/PHY_RD+",
+        "neg_net": "/Ethernet/PHY_RD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      },
+      {
+        "pos_net": "/Ethernet/PHY_TD+",
+        "neg_net": "/Ethernet/PHY_TD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      }
+    ]
+  }
+}

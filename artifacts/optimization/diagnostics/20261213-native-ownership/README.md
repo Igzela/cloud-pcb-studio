@@ -675,3 +675,56 @@ for q in 16 64; do
   python "$d/feed_drills.py" "$t/partial$q" "$t/feedAudit$q.json"
 done
 ```
+
+### 12 月 14 日 · 非金属孔穿线与局部绕孔
+
+主线 3f49270 的独立检查从保存板量取孔轴至直线段的距离，扣除两个半径。盲输入未提供统一板厂孔铜规则。用临时 KiCad 工程的 0.25 mm 和现有铺铜及可选 DSN 保护的 0.50 mm 分别筛查。负值表示几何相交，不能仅凭路由完成数判定成品导通。
+
+| 公开板 | NPTH 数 | 相交对 | 小于 0.25 mm | 小于 0.50 mm |
+| --- | --- | --- | --- | --- |
+| 1 | 4 | 0 | 0 | 0 |
+| 2 | 5 | 0 | 4 | 6 |
+| 4 | 6 | 0 | 0 | 7 |
+| 5 | 4 | 8 | 8 | 9 |
+| 11 | 2 | 2 | 2 | 2 |
+
+3 和 10 没有 NPTH，记为 UNKNOWN。旧式铺铜语法不能直接读入，转换后保留全部铺铜的首板 DRC 耗时过长，主动中断。改为仅在临时副本移除 zone，先确认直线及非金属孔测量结果不变，再比对 KiCad 9.0.2 报告中的走线起点和孔位多重集。上表五板 0.25 mm 的结果全部吻合。另对前述六份 Case 5 重铺板按 UUID 比对，每份 8 对全部吻合。见 [公开板记录](npth/npth-result.json) 和 [原生定位](npth/native.json)。
+
+#### 全局避让对照
+
+固定使用两块有相交的公开板保存的 board.dsn（含预布线，不是重建历史首轮），每臂一次 FastRoute 0.1.14、单线程、单起点、45 秒。唯一输入干预为加入已有的四层 NPTH 禁布多边形。初版在声明层前插入导致解析器报错，保留失败记录，改到层和板界之后插入，仅跑缺失的实验臂。保留全部四份 SES 和测量报告。统一导入并使用求解器铺铜，不做额外修复。
+
+- Case 11 从 0 变为 12 个未布通连接，独立铺铜后开路网络从 0 变为 12，短路均为 0。最小孔铜间距从 −1.4191 到 0.6878 mm，In2 地铜减少 50.07 mm²。拒绝。
+- Case 5 两臂均为 82 个未布通连接、铺铜后 26 个开路网络。两份残缺板都未与非金属孔相交，不能推断原问题解决。不能将这个预算的筛查与完整冻结轮次直接比较。
+
+#### 局部绕孔
+
+仅在 Case 11 未铺铜的对照上试验。对非差分的轴向直线段，沿圆孔两侧枚举八边形切线，保留两端、层、宽度、网络。首版仅一处可行，另一处原线靠近异网焊盘。增加左右偏移一条线宽的引入段，使用既有障碍物检查。均不改默认生成器。
+
+| 方案 | 最小 NPTH 间距 mm | 顶层 GND 变化 mm² | 铺铜后开路 / 短路 | 未铺铜原生 DRC 违规数 |
+| --- | --- | --- | --- | --- |
+| 对照 | −1.4191 | 0 | 0 / 0 | 664 |
+| 0.15 mm 铜间距筛查 | 0.504999 | −5.649780 | 0 / 0 | 661 |
+| 0.20 mm 铜间距筛查 | 0.504999 | −5.725278 | 0 / 0 | 660 |
+
+三者端子清点通过，两对差分均 UNKNOWN。未铺铜临时工程均有 48 项未连接，严格臂仍有 317 项铜间距违规。原生 DRC 与求解器铺铜后的独立 LVS 检查对象不同。局部原型未处理分支接点、多个孔共同作用、非轴向线或真实回流连续性，不能晋级。恢复 SES 后严格臂的两处绕线、间距、铺铜差值及电气结果复现，导入时重新分配 UUID。
+
+在主线加载下列研究脚本，base 为冻结轮次目录，d 为本目录，t 为新的临时目录。npth_trial.py 可在独立新目录重建两臂，默认复查直接使用保留的 SES，避免重跑挑选。npth_replay.py 的额外输入是前文重铺铜实验的临时目录及其匹配审计文件目录。
+
+```bash
+export PYTHONPATH="$PWD"
+source scripts/env.sh
+python "$d/npth_native.py" "$base" "$t/native"
+source scripts/env.sh
+python "$d/npth_restore.py" "$base" "$d/npth" "$t/raw"
+for i in 5 11; do
+  source scripts/env.sh
+  python "$d/npth_evaluate.py" "$base/case$i" "$t/raw/$i"
+  source scripts/env.sh
+  python "$d/npth_pour.py" "$base/case$i" "$t/raw/$i"
+done
+source scripts/env.sh
+python "$d/npth_detour.py" "$base/case11" "$t/raw/11/control/routed.kicad_pcb" "$t/raw/11/strict" .20
+source scripts/env.sh
+python "$d/npth_pour.py" "$base/case11" "$t/raw/11" strict
+```
