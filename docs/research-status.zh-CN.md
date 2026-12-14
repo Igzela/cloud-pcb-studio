@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。冻结时按钻孔前口径为 6/7，主线扣孔复测为 5/7 无开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · Case 5 电源出口阻挡
+
+[三对象组合和孔区移动复查](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#相邻引线孔和电源的联合阻挡) 表明，在现有七支替换方案中，为 U3-27 预留通道后，U3-26 正面引线或过孔各自足以阻挡 U3-28。两种分辨率、两种中间层下放宽到原候选孔区和焊盘边缘接触仍未恢复电源出口。新对照、既有电源和网格对照均通过。未改生成器，未新增布通板。下一步检查哪些保留铜限制了候选孔区，扩大重布范围时必须同时记录新增待接端点。
+
 ## 2026 年 12 月 14 日 · Case 5 绕孔路径方向与逐层参考铜
 
 [五组搜索与验收证据](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#联合绕孔后的-45-路径与逐层地铜投影) 已保留。三档拐点偏移均剩 5 段，八和十六等分取点均把新增非 45° 段从 9 降到 0。后两组 In2 地铜损失分别降至 10.728 和 10.341 mm²，但 LAN1-14 在 B.Cu 的未覆盖面积都有增加，八等分还出现 15 µm 短段。投影仅作诊断。

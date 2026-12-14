@@ -910,3 +910,26 @@ done
 source scripts/env.sh
 python "$d/npth_bends.py" "$r" bend offset45 quarter45 split8 split16
 ```
+
+### 相邻引线、孔和电源的联合阻挡
+
+沿用 open_paths 的公开板七支替换问题，未改板。此前 open_feed_release 排除了正在重布的相邻网，本次在同一底图上逐项加入该网的三个新对象。每象限 16、64 段各跑两种中间层，完整对照与原 open_feed 的 reserved、simultaneous 可达区逐字段一致。首次比较遇到元组和 JSON 数组类型差异，现统一序列化后严格比较。
+
+[分组数据](open_feed_ablation64.json) 中 none 仍保留相邻网原有的其他铜。只保留原有铜时，预留信号必经截面后的电源孔心可达面积为 0.281618 mm²，仅加入另一层引线后为 0.156772 mm²。含正面新引线或新过孔的六种组合均为零。未预留信号时八种组合均非零。单独加入引线或孔会留下悬空对象，作用仅为定位阻挡。额外放开成组网络的对照如触及计算窗口边界，面积无板内意义。
+
+[移动孔位](open_feed_boxes64.json) 固定既有障碍和重建的电源目标铜，移去新增信号和相邻网引线，不要求信号远端接通。每个孔只扣除其矩形四角禁区的公共交集。按信号起点至最近孔区边缘之间的必经截面估算电源障碍，同时测试从焊盘外扩半线宽的矩形内任意接触点出发。两个中间层的重复候选框须相同。保留每象限 [16 段对照](open_feed_boxes16.json)。
+
+在完整候选框和焊盘接触放宽组中，两种分辨率下电源可达中心区距其他电源铜至少 0.769 mm，距可选孔心区至少 0.817 mm，均超过本模型的接触距离 0.15 和 0.36 mm。未触及计算边界。截面为离散采样，改变起点会改变采样位置。结论仅涉及当前孔区、线宽、余铜和局部几何近似，未排除其他布线拓扑、调整目标铜或改动布局的方案。下一轮应扩大可移动对象集合，追踪新增待重接端点，避免转移开路。
+
+```bash
+for q in 16 64; do
+  source scripts/env.sh
+  python "$d/open_feed_ablation.py" "$base/case5" "$d" "$q" > "$t/ab$q.json"
+  source scripts/env.sh
+  python "$d/open_feed_boxes.py" "$base/case5" "$d" "$q" > "$t/edge$q.json"
+  cmp "$t/ab$q.json" "$d/open_feed_ablation$q.json"
+  cmp "$t/edge$q.json" "$d/open_feed_boxes$q.json"
+done
+source scripts/env.sh
+python "$d/open_feed_box_controls.py"
+```
