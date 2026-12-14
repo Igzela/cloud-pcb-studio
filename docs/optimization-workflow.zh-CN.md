@@ -300,3 +300,14 @@ python -m scripts.verify_completed_fabrication_lands <已完成包> <原案例�
 ### 保存覆铜分裂诊断
 
 `python -m scripts.compare_reference_pours before.kicad_pcb after.kicad_pcb --net GND` 和逐板优化报告在可测量层提供 `fill_topology`。先合并共边分片。一个原区域与多个新区域内部有面积交集时，`splits` 给出原区域边界、对应新区域数量、最小新区域面积和位置。`merged_regions` 统计与多个原区域有面积交集的新区域数。仅边界接触不计为保留下来的铜。仅比较指定网络在该层保存的覆铜，跨层电气连接和实际回流路径需另行验证。
+
+### 非金属孔与直线走线的独立间距检查
+
+```bash
+source scripts/env.sh
+python -m scripts.verify_npth_tracks routed.kicad_pcb --min-clearance-mm 0.25
+```
+
+示例中的 0.25 mm 是显式筛查值。实际使用时按项目要求指定，不能据此推定板厂能力。命令对保存板中的圆形、长槽非金属孔和所有铜层直线段计算有符号间距。孔轴到有限线段的最短距离扣除孔半径和半线宽，负值表示相交。JSON 保留输入摘要、最小间距以及每处违规的孔轴、层和走线端点。
+
+退出码 0 表示该项通过，1 表示存在实测违规，2 表示证据不足。没有可测量对象、缺少尺寸或含走线圆弧时不能通过。存在实测违规时仍报告失败并保留覆盖限制。该命令不检查金属化孔、过孔、覆铜或焊盘铜，不改变优化基线或制板验收状态。
