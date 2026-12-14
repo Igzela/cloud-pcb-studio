@@ -19,9 +19,11 @@ from stitch_anchor import require
 def surface(parts, paths, via, gap, q):
     result = []
     for i,(region,start,w,_) in enumerate(paths):
-        blocked = core(parts[1-i].bounds,via+w/2+gap,q)
+        peers = [p for j,p in enumerate(parts) if j!=i]
+        blocked = unary_union([core(p.bounds,via+w/2+gap,q) for p in peers])
         free = component(region.difference(blocked),start)
-        reach = parts[i].intersection(free).difference(core(parts[1-i].bounds,2*via+gap,q))
+        reach = parts[i].intersection(free).difference(
+            unary_union([core(p.bounds,2*via+gap,q) for p in peers]))
         if reach.is_empty:
             return None
         result.append((free,reach))
@@ -39,7 +41,7 @@ def study(board,rows,jobs,work,before,rail,rule,origin,front,gap,q,middle,**kwar
     return screen(board,state,jobs,rail,rule,origin,front,gap,q,middle,extension)
 
 
-def screen(board,state,jobs,rail,rule,origin,front,gap,q,middle,extension,depth=0):
+def screen(board,state,jobs,rail,rule,origin,front,gap,q,middle,extension,depth=0,extra=None):
     via = rule['size']/2
     half = rule['width']/2
     zone = box(-100,-100,100,100)
@@ -51,16 +53,27 @@ def screen(board,state,jobs,rail,rule,origin,front,gap,q,middle,extension,depth=
     forbidden.extend(g.buffer(via+half+gap,quad_segs=q) for g in anchors)
     sites = zone.difference(unary_union(forbidden))
     paths,groups = [],[]
-    for key in ('near','adjacent'):
-        n,_,w,start,end = jobs[key]
+    signals = [jobs[key] for key in ('near','adjacent')]
+    if extra:
+        signals.append(extra['front'])
+    for i,(n,_,w,start,end) in enumerate(signals):
         fixed,_ = mask(board,state,n,front,w,gap,q)
         area = zone.difference(fixed).difference(unary_union([
             g.buffer(half+gap+w/2,quad_segs=q) for g in anchors]))
         region = component(area,start)
         require(not region.intersects(zone.boundary),'unbounded terminal region')
         paths.append((region,start,w,end))
-        window = end.buffer(2*via,quad_segs=q)
-        groups.append([g for g in get_parts(region.intersection(sites).intersection(window)) if g.area>0])
+        window = end.buffer(2*via*(extra['span'] if i==2 else 1),quad_segs=q)
+        allowed = region.intersection(sites).intersection(window)
+        if extra and i<2:
+            allowed = allowed.intersection(box(*extra['boxes'][i]))
+        if extra and i==2:
+            rear,anchor = extra['rear']
+            walls,_ = mask(board,state,n,rear,w,gap,q)
+            back = component(extra['outline'].buffer(-w/2).difference(walls),anchor)
+            require(not back.intersects(zone.boundary),'unbounded return region')
+            allowed = allowed.intersection(back)
+        groups.append([g for g in get_parts(allowed) if g.area>0])
     fixed,copper = mask(board,state,rail,front,2*half,gap,q)
     own = component(copper,origin)
     others = copper.difference(own)

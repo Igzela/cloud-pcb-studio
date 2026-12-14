@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。冻结时按钻孔前口径为 6/7，主线扣孔复测为 5/7 无开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · 三孔与 GPIO 回接
+
+[三孔筛查](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#三孔联合筛查与背面回接) 纳入 GPIO 背面保留端和表层引线，在移动半径 0.42、0.84、1.68 mm 下，先前四个 UNKNOWN 区域均被电源或表层条件排除。两档近似结果一致。仅针对当前重接拓扑，未证明全板无解。停止细分同批孔位，下一轮优先比较替代电源孔和多网联合改线。仍有一处开路和九对差分失败，未改生成器或冻结基线。
+
 ## 2026 年 12 月 14 日 · 双孔联合移动
 
 [双孔区域与逐对象拆分](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#双孔连续区域与相邻网拆分) 在两种分辨率下均排除当前电源分叉方案和 12 种单对象释放。整组 LED0 的粗筛 UNKNOWN 经细分排除，整组 GPIO 仍有四个未知子区。下一步需保留 GPIO 两端并验证新过孔、表层引线、背面回接及两条既有信号路径。未生成新板，未晋级。
