@@ -2,6 +2,11 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。冻结时按钻孔前口径为 6/7，主线扣孔复测为 5/7 无开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · Case 5 联合绕孔
+
+[研究脚本、逐项证据和复跑入口](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md) 已保存。Case 5 公开冻结板复制到临时目录，逐步进行多孔绕行、单孔绕行、折线搜索和邻线调整。扣孔后开路网络数 6 → 5 → 4 → 2 → 1，短路保持 0，非金属孔与直线冲突 8 → 0，最小间距 0.505 mm。未重新运行全局路由，未改默认求解器。Case 11 增强同一支路的多接点保护后，四档及引入段实验重放结果一致。
+
+剩余开路仍为 U3-27 与 C22-1。九对差分仍失败，In2 和 F.Cu 地铜分别损失 11.677 和 1.894 mm²。临时原生检查 clearance 499 → 500，按组最小间距未检出变差，尚不能排除同组新冲突。下一步逐对象定位新增间距问题，复核非 45° 线和参考铜连续性，再用公开合成对照验证联合搜索。不要把局部候选当成新基线。
 ## 2026 年 12 月 14 日 · 扣孔连通与参考铜
 
 [主线 #68](https://github.com/Igzela/cloud-pcb-studio/pull/68) 合入 8742076，主线 CI 通过。本地 609 项通过，用时 213.85 秒。公开板扣孔后五块无开路，Case 5 六个开路网络，Case 11 两个。未改变冻结记录或密封案例。

@@ -790,7 +790,7 @@ python "$d/npth_lead_check.py" "$base/case11" "$r" "$t/lead-fill.json"
 | 双孔绕行 | 5 | 0 | 6 | 500 | 0 / −2.262 |
 | 再做单孔绕行 | 4 | 0 | 5 | 501 | −1.894 / −2.366 |
 
-清单保留上述原生净距计数退步。同一份后续板再次运行原生检查得到 499 项，具体条目也有波动，不能推断净距无退步。九对差分均 FAIL，最终仍有 +3V3、Net-(U3-DVDD10_UPS)、/LED0、Net-(LAN1-Pad14) 开路。未晋级，不能将局部实验计入冻结基线或泛化成绩。
+清单保留上述原生净距计数退步。同一份后续板另一次原生检查得到 499 项，具体条目也有波动，不能推断净距无退步。九对差分均 FAIL，最终仍有 +3V3、Net-(U3-DVDD10_UPS)、/LED0、Net-(LAN1-Pad14) 开路。未晋级，不能将局部实验计入冻结基线或泛化成绩。
 
 ```bash
 export PYTHONPATH="$PWD"
@@ -807,4 +807,44 @@ for arm in tandem local; do
   source scripts/env.sh
   python "$d/npth_tandem_check.py" "$base/case5" "$r" "$arm" > "$t/$arm-check.json"
 done
+```
+
+### 12 月 14 日 · 折线局部搜索与相邻网络联合绕行
+
+[局部窗口](npth/window-check.json) 延续上一步 local 的保存板。对同网同层同宽、相邻的一至两条线段，按板边、线路、焊盘、钻孔和禁布区构造可达域。限定原路径包围盒外扩 5 mm，复用受约束三角剖分找通路，保留同网接点，跳过差分对。路径允许非 45° 走线。调整 +3V3 和 /LED0 后，扣孔开路网络从 4 降至 2，非金属孔与走线冲突从 5 对降至 2 对。
+
+Net-(LAN1-Pad14) 的尾端位于不可达区域。沿唯一同网续线最多延至六段，保留或加宽原线宽，两个端点都可用时仍不连通。[障碍筛查](npth/barrier.json) 仅作诊断，逐一假设移除七个异网的铜，发现其中两种能恢复可达性。没有将移除网络的方案用于验收。
+
+[联合绕行](npth/joint-trial.json) 在候选障碍上测试 34 种位移，5 种满足局部间距及同网接点，3 种同时能恢复被阻塞线路。按总增量长度取最短，将一条相邻直线向外偏移 0.32 mm。没有变动过孔或差分铜。三阶段均使用同一原始布线，未重跑求解器。
+
+| 相对重铺对照 | 扣孔开路网络 | 短路 | 原生非金属孔与线冲突 | 原生 clearance | In2 地铜变化 mm² |
+| --- | --- | --- | --- | --- | --- |
+| 对照 | 6 | 0 | 8 | 499 | 0 |
+| 局部窗口 | 2 | 0 | 2 | 499 | −9.502 |
+| 联合绕行 | 1 | 0 | 0 | 500 | −11.677 |
+
+[联合绕行复测](npth/joint-check.json) 的两个连通性实现均仅检出 Net-(U3-DVDD10_UPS) 的 U3-27 与 C22-1 开路。四孔和 797 条直线最小间距 0.505 mm，端子清点通过。九对差分测量与对照一致且均为 FAIL，F.Cu 地铜另减少 1.894 mm²。未铺铜时原生工程仍有 35 项未连接。原生净距计数增加一项，不能用总数证明或排除退步。
+
+[补充比较](npth/delta.json) 对六个变更网络，在原始未铺铜几何上按层、网络和保留障碍比较最小间距，网络之间按对比较。低于筛查值且变差的组为零。逆向比较能检出 10 组变差，其中非金属孔 7 组。组内最小值可能掩盖新位置问题，未涵盖铺铜及板厂完整规则。局部实验不晋级。
+
+```bash
+# 接续上一节，r 为含 control、tandem、local 的临时目录
+source scripts/env.sh
+python "$d/npth_window_controls.py"
+source scripts/env.sh
+python "$d/npth_window.py" "$base/case5" "$r" .20 "$r/window"
+source scripts/env.sh
+python "$d/npth_window.py" "$base/case5" "$r" .20 "$r/extended" --extend
+source scripts/env.sh
+python "$d/npth_barrier.py" "$base/case5" "$r/extended"
+source scripts/env.sh
+python "$d/npth_joint.py" "$base/case5" "$r/extended" "$r/joint"
+for arm in window joint; do
+  source scripts/env.sh
+  python "$d/npth_pour.py" "$base/case5" "$r" "$arm" > "$r/$arm-fill.json"
+  source scripts/env.sh
+  python "$d/npth_tandem_check.py" "$base/case5" "$r" "$arm" > "$t/$arm-check.json"
+done
+source scripts/env.sh
+python "$d/npth_delta.py" "$base/case5" "$r" joint
 ```
