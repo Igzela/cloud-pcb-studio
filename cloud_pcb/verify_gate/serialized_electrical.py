@@ -38,10 +38,13 @@ def recheck_electrical(board, claimed):
                                     or table[zone.net] != zone.netName):
             return dict(status='UNKNOWN', error=f'unresolved filled zone net at index {i}')
     try:
-        measured = audit_general_board(board, {'components': []}, {}, [])
+        measured = audit_general_board(board, {'components': []}, {}, [], drilled=True)
     except (ValueError, KeyError, GEOSException) as exc:
         return dict(status='UNKNOWN', error=str(exc))
     fields = ('lvs_opens', 'lvs_shorts', 'via_in_pad_violations')
-    mismatches = [key for key in fields if _canonical(claimed.get(key)) != _canonical(measured[key])]
+    # Router claims describe the uncut copper. Compare like for like, then
+    # gate on actual connectivity after removing the non-plated holes.
+    nominal = dict(measured, lvs_opens=measured['nominal_lvs_opens'])
+    mismatches = [key for key in fields if _canonical(claimed.get(key)) != _canonical(nominal[key])]
     return dict(status='FAIL' if mismatches or any(measured[k] for k in fields) else 'PASS',
-                mismatches=mismatches, **{key: measured[key] for key in (*fields, 'lvs_open_locations')})
+                mismatches=mismatches, **{key: measured[key] for key in (*fields, 'lvs_open_locations', 'nominal_lvs_opens')})
