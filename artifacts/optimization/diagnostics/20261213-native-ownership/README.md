@@ -600,3 +600,33 @@ for q in 16 64; do
   done
 done
 ```
+
+### 12 月 14 日 · 同时保留电源接入与信号逃线
+
+沿用 open_paths 的七支替换和两种中间层，尝试把 U3-28 接到任意保留的同网铜或新孔。按 DSN 间距 0.125 mm、电源线宽 0.30 mm 和信号线宽 0.16 mm，分别以每象限 16、64 段计算。64 段时，未放信号线的 reserved 对照可以接到同网铜，可达孔心面积 0.086919 mm²。加入信号路径必经截面的避让区后，可达线心到其余电源铜和候选孔心至少还有 0.867808 和 0.965442 mm，分别超过 0.15 和 0.36 mm 接触距离。允许同网孔贴焊盘的乐观筛查也无解。另对 1.68 mm 内的非差分异网分支做释放筛查，每种中间层 11 组均未恢复接入。结论只适用于本次固定孔位和局部搜索范围。
+
+为检验只修原开路的代价，保留电源缺口，把 9 个走线或孔对象换成 19 个，按前述兼容方式处理旧填充语法。对四份未完成板和两份对照用 KiCad 9.0.2 重铺铜再做 DRC。每份均通过端子清点，独立 LVS 均为一处开路、零短路。原 U3-27 到 C22-1 的开路移至 U3-28 的 +3V3。重读哈希匹配的板文件并调用主线开路比较，四次均报告 +3V3 从 1 变 2 个连通分量，两次自比较均无退步。九对差分铜与测量结果不变，不能推断差分合格。
+
+| 每象限分段 | 对照违规数 / 错误数 | In2.Cu | B.Cu |
+| --- | --- | --- | --- |
+| 16 | 971 / 835 | 985 / 848 | 984 / 847 |
+| 64 | 972 / 836 | 985 / 848 | 984 / 847 |
+
+同源对照相差一项，保留两次结果。候选顶层 GND 减少 8.58–8.60 mm²，In1.Cu 减少约 0.90 mm²，底层分别减少约 1.02 和 2.91 mm²。全部拒绝。临时工程 DRC 不代表板厂验收。
+
+从含开路比较器的主线运行，d 指向本目录，base 指向冻结轮次，t 为新建临时目录。重铺可能生成不同标识，比较时使用本次清单和审计。
+
+```bash
+set -e
+export PYTHONPATH="$PWD"
+source scripts/env.sh
+python "$d/open_feed_controls.py"
+for q in 16 64; do
+  python "$d/open_feed.py" "$base/case5" "$d" "$q" > "$t/feed$q.json"
+  python "$d/open_feed_release.py" "$base/case5" "$d" "$q" > "$t/release$q.json"
+  python "$d/open_feed_board.py" "$base/case5" "$d" "$q" "$t/partial$q" > "$t/edit$q.json"
+  bash "$d/open_feed_refill.sh" "$d" "$t/partial$q"
+  python "$d/open_feed_audit.py" "$base/case5" "$t/partial$q" "$t/edit$q.json" > "$t/feedAudit$q.json"
+  python "$d/open_feed_compare.py" "$t/partial$q" "$t/edit$q.json" "$t/feedAudit$q.json"
+done
+```

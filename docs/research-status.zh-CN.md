@@ -2,6 +2,14 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · 电源接入与故障迁移
+
+[重铺铜、独立复测和复跑入口](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md) 覆盖两种分辨率和两种中间层。固定孔位后，释放附近分支仍未找到同时满足电源和信号的出口。四份未完成板均把开路转至 +3V3，顶层地铜损失超过 8.5 mm²。对照重跑原生 DRC 相差一项。重读六份板的独立比较正确拦截四次退步，对照无误报。未晋级，未启动新一轮全板布线。
+
+[主线比较器改进 #66](https://github.com/Igzela/cloud-pcb-studio/pull/66) 另用保存后重读的交叉走线复现四个短路误选，按铜层和无序网络对检查后均被拦截。本地全量 570 项通过。同层同网络对内的接触位置仍无法区分。
+
+下一步在相邻孔位确定之前联合搜索电源和信号出口。先用公开合成几何验证双路可达性，再按盲测流程评估。保留全部失败和地铜差异，不把本次诊断的坐标、网络名或候选顺序带入生成器。
+
 ## 2026 年 12 月 14 日 · 双向逃线与顶层冲突
 
 [逐孔区与实线路径诊断](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#双向逃线与必经截面)排除前三组局部方案。两组存在双向过孔阻断，最后一组在 16 份搜索中均只接回八段中的七段。U3-27 必经截面与 0.30 mm 电源回接冲突。保持接入点时分别移除附近单条走线未解决。下一轮优先从盲输入尝试改变多端电源接入点或提前预留逃线通道，禁止套用冻结坐标。没有完整候选可重铺，基线仍为 6/7。
