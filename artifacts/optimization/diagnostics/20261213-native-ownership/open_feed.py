@@ -96,7 +96,7 @@ def evaluate(root,folder,q,experiment=None):
             row[2]==front and row[0].equals(LineString(lines['near'])))]
         require(len(before[near])+1==len(work[near]),'missing escape segment')
         if experiment is not None:
-            return experiment(board,rows,jobs,work,before,rail,rule,origin,front,gap,res,middle)
+            return experiment(board,rows,jobs,work,before,rail,rule,origin,front,gap,res,middle,case=case,lines=lines)
         signal,_,w,start,end = jobs['near']
         obstacle,_ = mask(board,before,signal,front,w,gap,res)
         region = component(box(-100,-100,100,100).difference(obstacle),start)
