@@ -499,6 +499,87 @@ def _via_copper_span(via: KiVia) -> tuple[str, ...]:
     return COPPER_LAYERS[start:end + 1]
 
 
+def _npth_masks(board):
+    """Bound round and slotted cuts with nested polygons, without a clearance halo."""
+    from cloud_pcb.general_solver.geometry import drill_centerline
+
+    inner, outer = [], []
+    quadrants = 64
+    for fp in board.footprints:
+        for pad in fp.pads:
+            if pad.type != "np_thru_hole":
+                continue
+            drill = pad.drill
+            if drill is None:
+                raise ValueError("Missing NPTH drill")
+            dimensions = (drill.diameter, drill.width) if drill.oval else (drill.diameter,)
+            if not all(type(v) in (int, float) and math.isfinite(v) and v > 0 for v in dimensions):
+                raise ValueError("Invalid NPTH dimensions")
+            diameter, start, end = drill_centerline(fp, pad)
+            axis = Point(start) if end is None else LineString([start, end])
+            if not axis.is_valid:
+                raise ValueError("Invalid NPTH axis")
+            radius = diameter / 2
+            inner.append(axis.buffer(radius, quad_segs=quadrants))
+            outer.append(axis.buffer(radius / math.cos(math.pi / (4 * quadrants)), quad_segs=quadrants))
+    return (unary_union(inner), unary_union(outer)) if inner else (None,)
+
+
+def _remaining_copper(items, mask, protected):
+    """Keep untouched object identities for terminal and plated layer joins."""
+    from shapely import get_parts
+
+    for layer, geom in items:
+        if mask is None or not mask.intersects(geom):
+            yield layer, geom
+            continue
+        if id(geom) in protected:
+            raise ValueError("NPTH intersects a terminal or plated feature")
+        for piece in get_parts(geom.difference(mask)):
+            if piece.area > 0:
+                yield layer, piece
+
+
+def _terminal_partition(items, plated_ids, terminal_ids):
+    from shapely.strtree import STRtree
+
+    parent = list(range(len(items)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[ra] = rb
+
+    # Each plated object contributes the same geometry instance on its
+    # actual layers. Do not bridge unrelated items near its center.
+    by_layer = {}
+    barrels = {}
+    for idx, (layer, geom) in enumerate(items):
+        by_layer.setdefault(layer, []).append(idx)
+        if id(geom) in plated_ids:
+            union(idx, barrels.setdefault(id(geom), idx))
+    for indices in by_layer.values():
+        geometries = [items[idx][1] for idx in indices]
+        tree = STRtree(geometries)
+        for i, geom in enumerate(geometries):
+            for j in tree.query(geom, predicate="intersects"):
+                if j > i and geom.intersection(geometries[j]).length > 0:
+                    union(indices[i], indices[j])
+
+
+    groups = {}
+    for i, (_, geom) in enumerate(items):
+        if id(geom) in terminal_ids:
+            groups.setdefault(find(i), set()).add(id(geom))
+    return frozenset(frozenset(group) for group in groups.values())
+
+
 def _check_kicad_drc_and_lvs(
     pcb_path: Path,
     *,
@@ -506,8 +587,6 @@ def _check_kicad_drc_and_lvs(
     allow_electrode_vip: bool = False,
 ) -> dict[str, Any]:
     """Run independent Shapely topological LVS + via-in-pad + inter-net clearance on a KiCad PCB."""
-    from shapely.strtree import STRtree
-
     board = Board.from_file(str(pcb_path))
     require_centered_drill_pads(board)
     net_names = {int(n.number): str(n.name) for n in board.nets}
@@ -682,41 +761,20 @@ def _check_kicad_drc_and_lvs(
                         )
 
     opens: list[dict[str, Any]] = []
+    masks = _npth_masks(board)
     for n, nodes in pad_nodes.items():
         if len(nodes) <= 1:
             continue
         items = [(lyr, g) for lyr in COPPER_LAYERS for g in layer_net_geoms[lyr].get(n, [])]
-        parent = list(range(len(items)))
-
-        def find(x: int) -> int:
-            while parent[x] != x:
-                parent[x] = parent[parent[x]]
-                x = parent[x]
-            return x
-
-        def union(a: int, b: int) -> None:
-            ra, rb = find(a), find(b)
-            if ra != rb:
-                parent[ra] = rb
-
-        # Each plated object contributes the same geometry instance on its
-        # actual layers. Do not bridge unrelated items near its center.
-        by_layer = {}
-        barrels = {}
-        for idx, (layer, geom) in enumerate(items):
-            by_layer.setdefault(layer, []).append(idx)
-            if id(geom) in plated_ids:
-                union(idx, barrels.setdefault(id(geom), idx))
-        for indices in by_layer.values():
-            geometries = [items[idx][1] for idx in indices]
-            tree = STRtree(geometries)
-            for i, geom in enumerate(geometries):
-                for j in tree.query(geom, predicate="intersects"):
-                    if j > i and geom.intersection(geometries[j]).length > 0:
-                        union(indices[i], indices[j])
-
         terminal_ids = {id(geom) for _, _, geom in nodes}
-        pad_roots = {find(i) for i, (_, geom) in enumerate(items) if id(geom) in terminal_ids}
+        partitions = [
+            _terminal_partition(list(_remaining_copper(items, mask, terminal_ids | plated_ids)),
+                                plated_ids, terminal_ids)
+            for mask in masks
+        ]
+        if partitions[0] != partitions[-1]:
+            raise ValueError("Ambiguous NPTH cut at copper connectivity boundary")
+        pad_roots = partitions[0]
         if len(pad_roots) > 1:
             opens.append(
                 {
