@@ -933,3 +933,23 @@ done
 source scripts/env.sh
 python "$d/open_feed_box_controls.py"
 ```
+
+### 移动电源接点到下一分叉
+
+在 open_paths 底图中沿八个方向分别检查首个孔盘障碍，最多移动一个孔盘直径。[孔位边界](open_via_limits64.json) 记录去掉单个障碍后的直线增量，仅供定位。U3-26 孔向负 Y 受电源待重接端点约束，正 Y 和正 X 受保留的顶层电源线约束。沿电源断端继续移除两段等候重连的直线，遇到分叉停止。[接点轨迹](open_via_extension64.json) 保留两步。只延伸一段时，按 0.30 mm 重接线宽，端点禁区与现孔冲突约 0.036 mm。延伸两段后负 Y 移动范围从 0.051 增至 0.276 mm，正 X 从 0.028 增至 0.099 mm。移动范围只计孔盘避障，未计入引线。
+
+[16 段](open_via_spokes16.json) 和 [64 段](open_via_spokes64.json) 各在两种中间层记录八方向 0.01 mm 步进结果。固定信号近端孔，每组 70 个移动点。分别有 26、25 点允许两条表层引线各自到达，差异为方向 (1,-1) 移动 0.02 mm。未要求两条线同时容纳。负 Y 方向所有离散点均切断信号出口。
+
+对剩下的点，仅预留信号必经截面及两孔禁区，放开未接的内层电源段、相邻引线和信号远端走线。电源可达中心区距其他电源铜最小 1.025 mm，距可选孔心区至少 0.839 mm，均无法接回目标。电源检查加入前后逐点表层结果相同。此处使用焊盘中心出发、既定孔径和离散方向，两个中间层共享相同表层条件，不能视为独立板样本。未生成候选板。下一步需要联合移动两个孔，或改变电源接出方向并重验原有支路。
+
+```bash
+for q in 16 64; do
+  for name in limits extension spokes; do
+    source scripts/env.sh
+    python "$d/open_via_$name.py" "$base/case5" "$d" "$q" > "$t/$name$q.json"
+    cmp "$t/$name$q.json" "$d/open_via_$name$q.json"
+  done
+done
+source scripts/env.sh
+python "$d/open_via_controls.py"
+```

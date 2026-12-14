@@ -1,0 +1,745 @@
+{
+  "source": "f599eee73ded148080ea43f6440ecbf968a8fe7fa0c1d181438f3788a2b41db0",
+  "results": [
+    {
+      "middle": "In2.Cu",
+      "results": {
+        "near": {
+          "center": [
+            30.6326,
+            9.858370648105389
+          ],
+          "rays": [
+            {
+              "direction": [
+                -1,
+                -1
+              ],
+              "distance_mm": 0.028284271247461298,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "In2.Cu",
+                "endpoints": [
+                  [
+                    30.1276,
+                    7.8031
+                  ],
+                  [
+                    30.1276,
+                    10.2302
+                  ]
+                ],
+                "radius_mm": 0.15,
+                "margin_mm": 0.019999999999999157
+              },
+              "gain_if_omitted_mm": 0.012444849548409954
+            },
+            {
+              "direction": [
+                -1,
+                0
+              ],
+              "distance_mm": 0.019999999999999574,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "In2.Cu",
+                "endpoints": [
+                  [
+                    30.1276,
+                    7.8031
+                  ],
+                  [
+                    30.1276,
+                    10.2302
+                  ]
+                ],
+                "radius_mm": 0.15,
+                "margin_mm": 0.019999999999999157
+              },
+              "gain_if_omitted_mm": 0.06172383225420219
+            },
+            {
+              "direction": [
+                -1,
+                1
+              ],
+              "distance_mm": 0.028284271247461298,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "In2.Cu",
+                "endpoints": [
+                  [
+                    30.1276,
+                    7.8031
+                  ],
+                  [
+                    30.1276,
+                    10.2302
+                  ]
+                ],
+                "radius_mm": 0.15,
+                "margin_mm": 0.019999999999999157
+              },
+              "gain_if_omitted_mm": 0.1159796614421559
+            },
+            {
+              "direction": [
+                0,
+                -1
+              ],
+              "distance_mm": 0.04979014130640991,
+              "obstacle": {
+                "kind": "route",
+                "net": "/LED0",
+                "layer": "B.Cu",
+                "endpoints": [
+                  [
+                    27.9579,
+                    9.5079
+                  ],
+                  [
+                    30.3925,
+                    9.5079
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.03982665309913476
+              },
+              "gain_if_omitted_mm": 1.7763568394002505e-15
+            },
+            {
+              "direction": [
+                0,
+                1
+              ],
+              "distance_mm": 0.05495713038096817,
+              "obstacle": {
+                "kind": "route",
+                "net": "/V12",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    31.0376,
+                    10.0528
+                  ],
+                  [
+                    30.1608,
+                    10.9296
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.038860559566937194
+              },
+              "gain_if_omitted_mm": 0.3650428696190318
+            },
+            {
+              "direction": [
+                1,
+                -1
+              ],
+              "distance_mm": 0.028284271247461298,
+              "obstacle": {
+                "kind": "route",
+                "net": "/V12",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    31.0376,
+                    8.1674
+                  ],
+                  [
+                    31.0376,
+                    10.0528
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020000000000001142
+              },
+              "gain_if_omitted_mm": 0.06028093100070078
+            },
+            {
+              "direction": [
+                1,
+                0
+              ],
+              "distance_mm": 0.019999999999999574,
+              "obstacle": {
+                "kind": "route",
+                "net": "/V12",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    31.0376,
+                    8.1674
+                  ],
+                  [
+                    31.0376,
+                    10.0528
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020000000000001142
+              },
+              "gain_if_omitted_mm": 0.03495713038096682
+            },
+            {
+              "direction": [
+                1,
+                1
+              ],
+              "distance_mm": 0.028284271247461298,
+              "obstacle": {
+                "kind": "route",
+                "net": "/V12",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    31.0376,
+                    8.1674
+                  ],
+                  [
+                    31.0376,
+                    10.0528
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020000000000001142
+              },
+              "gain_if_omitted_mm": 0.010576288319474523
+            }
+          ]
+        },
+        "adjacent": {
+          "center": [
+            29.54316273457153,
+            10.168213262831024
+          ],
+          "rays": [
+            {
+              "direction": [
+                -1,
+                -1
+              ],
+              "distance_mm": 0.034877784089030424,
+              "obstacle": {
+                "kind": "pad",
+                "ref": "U3",
+                "number": "27",
+                "margin_mm": 0.03079094345704622
+              },
+              "gain_if_omitted_mm": 0.009289886180999983
+            },
+            {
+              "direction": [
+                -1,
+                0
+              ],
+              "distance_mm": 0.021715536936142144,
+              "obstacle": {
+                "kind": "pad",
+                "ref": "U3",
+                "number": "26",
+                "margin_mm": 0.020693279642427648
+              },
+              "gain_if_omitted_mm": 0.011374618300212802
+            },
+            {
+              "direction": [
+                -1,
+                1
+              ],
+              "distance_mm": 0.024676280795102,
+              "obstacle": {
+                "kind": "pad",
+                "ref": "U3",
+                "number": "26",
+                "margin_mm": 0.020693279642427648
+              },
+              "gain_if_omitted_mm": 0.0544914880490544
+            },
+            {
+              "direction": [
+                0,
+                -1
+              ],
+              "distance_mm": 0.05175450520623315,
+              "obstacle": {
+                "kind": "rail_anchor",
+                "xy": [
+                  29.9668,
+                  9.881
+                ],
+                "margin_mm": 0.02682027217154373
+              },
+              "gain_if_omitted_mm": 0.22355875762479194
+            },
+            {
+              "direction": [
+                0,
+                1
+              ],
+              "distance_mm": 0.02845178108380253,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    29.9668,
+                    10.3175
+                  ],
+                  [
+                    29.5343,
+                    10.75
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020118447341192627
+              },
+              "gain_if_omitted_mm": 0.02549175135538384
+            },
+            {
+              "direction": [
+                1,
+                -1
+              ],
+              "distance_mm": 0.02742915041475495,
+              "obstacle": {
+                "kind": "rail_anchor",
+                "xy": [
+                  29.9668,
+                  9.881
+                ],
+                "margin_mm": 0.02682027217154373
+              },
+              "gain_if_omitted_mm": 0.027212194367191276
+            },
+            {
+              "direction": [
+                1,
+                0
+              ],
+              "distance_mm": 0.02845178108380253,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    29.9668,
+                    10.3175
+                  ],
+                  [
+                    29.5343,
+                    10.75
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020118447341192627
+              },
+              "gain_if_omitted_mm": 0.005095696749570777
+            },
+            {
+              "direction": [
+                1,
+                1
+              ],
+              "distance_mm": 0.02011844734119191,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    29.9668,
+                    10.3175
+                  ],
+                  [
+                    29.5343,
+                    10.75
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020118447341192627
+              },
+              "gain_if_omitted_mm": 0.03452289744075432
+            }
+          ]
+        }
+      }
+    },
+    {
+      "middle": "B.Cu",
+      "results": {
+        "near": {
+          "center": [
+            30.6326,
+            9.858370648105389
+          ],
+          "rays": [
+            {
+              "direction": [
+                -1,
+                -1
+              ],
+              "distance_mm": 0.028284271247461298,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "In2.Cu",
+                "endpoints": [
+                  [
+                    30.1276,
+                    7.8031
+                  ],
+                  [
+                    30.1276,
+                    10.2302
+                  ]
+                ],
+                "radius_mm": 0.15,
+                "margin_mm": 0.019999999999999157
+              },
+              "gain_if_omitted_mm": 0.012444849548409954
+            },
+            {
+              "direction": [
+                -1,
+                0
+              ],
+              "distance_mm": 0.019999999999999574,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "In2.Cu",
+                "endpoints": [
+                  [
+                    30.1276,
+                    7.8031
+                  ],
+                  [
+                    30.1276,
+                    10.2302
+                  ]
+                ],
+                "radius_mm": 0.15,
+                "margin_mm": 0.019999999999999157
+              },
+              "gain_if_omitted_mm": 0.06172383225420219
+            },
+            {
+              "direction": [
+                -1,
+                1
+              ],
+              "distance_mm": 0.028284271247461298,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "In2.Cu",
+                "endpoints": [
+                  [
+                    30.1276,
+                    7.8031
+                  ],
+                  [
+                    30.1276,
+                    10.2302
+                  ]
+                ],
+                "radius_mm": 0.15,
+                "margin_mm": 0.019999999999999157
+              },
+              "gain_if_omitted_mm": 0.1159796614421559
+            },
+            {
+              "direction": [
+                0,
+                -1
+              ],
+              "distance_mm": 0.04979014130640991,
+              "obstacle": {
+                "kind": "route",
+                "net": "/LED0",
+                "layer": "B.Cu",
+                "endpoints": [
+                  [
+                    27.9579,
+                    9.5079
+                  ],
+                  [
+                    30.3925,
+                    9.5079
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.03982665309913476
+              },
+              "gain_if_omitted_mm": 1.7763568394002505e-15
+            },
+            {
+              "direction": [
+                0,
+                1
+              ],
+              "distance_mm": 0.05495713038096817,
+              "obstacle": {
+                "kind": "route",
+                "net": "/V12",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    31.0376,
+                    10.0528
+                  ],
+                  [
+                    30.1608,
+                    10.9296
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.038860559566937194
+              },
+              "gain_if_omitted_mm": 0.3650428696190318
+            },
+            {
+              "direction": [
+                1,
+                -1
+              ],
+              "distance_mm": 0.028284271247461298,
+              "obstacle": {
+                "kind": "route",
+                "net": "/V12",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    31.0376,
+                    8.1674
+                  ],
+                  [
+                    31.0376,
+                    10.0528
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020000000000001142
+              },
+              "gain_if_omitted_mm": 0.06028093100070078
+            },
+            {
+              "direction": [
+                1,
+                0
+              ],
+              "distance_mm": 0.019999999999999574,
+              "obstacle": {
+                "kind": "route",
+                "net": "/V12",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    31.0376,
+                    8.1674
+                  ],
+                  [
+                    31.0376,
+                    10.0528
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020000000000001142
+              },
+              "gain_if_omitted_mm": 0.03495713038096682
+            },
+            {
+              "direction": [
+                1,
+                1
+              ],
+              "distance_mm": 0.028284271247461298,
+              "obstacle": {
+                "kind": "route",
+                "net": "/V12",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    31.0376,
+                    8.1674
+                  ],
+                  [
+                    31.0376,
+                    10.0528
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020000000000001142
+              },
+              "gain_if_omitted_mm": 0.010576288319474523
+            }
+          ]
+        },
+        "adjacent": {
+          "center": [
+            29.54316273457153,
+            10.168213262831024
+          ],
+          "rays": [
+            {
+              "direction": [
+                -1,
+                -1
+              ],
+              "distance_mm": 0.034877784089030424,
+              "obstacle": {
+                "kind": "pad",
+                "ref": "U3",
+                "number": "27",
+                "margin_mm": 0.03079094345704622
+              },
+              "gain_if_omitted_mm": 0.009289886180999983
+            },
+            {
+              "direction": [
+                -1,
+                0
+              ],
+              "distance_mm": 0.021715536936142144,
+              "obstacle": {
+                "kind": "pad",
+                "ref": "U3",
+                "number": "26",
+                "margin_mm": 0.020693279642427648
+              },
+              "gain_if_omitted_mm": 0.011374618300212802
+            },
+            {
+              "direction": [
+                -1,
+                1
+              ],
+              "distance_mm": 0.024676280795102,
+              "obstacle": {
+                "kind": "pad",
+                "ref": "U3",
+                "number": "26",
+                "margin_mm": 0.020693279642427648
+              },
+              "gain_if_omitted_mm": 0.0544914880490544
+            },
+            {
+              "direction": [
+                0,
+                -1
+              ],
+              "distance_mm": 0.05175450520623315,
+              "obstacle": {
+                "kind": "rail_anchor",
+                "xy": [
+                  29.9668,
+                  9.881
+                ],
+                "margin_mm": 0.02682027217154373
+              },
+              "gain_if_omitted_mm": 0.22355875762479194
+            },
+            {
+              "direction": [
+                0,
+                1
+              ],
+              "distance_mm": 0.02845178108380253,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    29.9668,
+                    10.3175
+                  ],
+                  [
+                    29.5343,
+                    10.75
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020118447341192627
+              },
+              "gain_if_omitted_mm": 0.02549175135538384
+            },
+            {
+              "direction": [
+                1,
+                -1
+              ],
+              "distance_mm": 0.02742915041475495,
+              "obstacle": {
+                "kind": "rail_anchor",
+                "xy": [
+                  29.9668,
+                  9.881
+                ],
+                "margin_mm": 0.02682027217154373
+              },
+              "gain_if_omitted_mm": 0.027212194367191276
+            },
+            {
+              "direction": [
+                1,
+                0
+              ],
+              "distance_mm": 0.02845178108380253,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    29.9668,
+                    10.3175
+                  ],
+                  [
+                    29.5343,
+                    10.75
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020118447341192627
+              },
+              "gain_if_omitted_mm": 0.005095696749570777
+            },
+            {
+              "direction": [
+                1,
+                1
+              ],
+              "distance_mm": 0.02011844734119191,
+              "obstacle": {
+                "kind": "route",
+                "net": "+3V3",
+                "layer": "F.Cu",
+                "endpoints": [
+                  [
+                    29.9668,
+                    10.3175
+                  ],
+                  [
+                    29.5343,
+                    10.75
+                  ]
+                ],
+                "radius_mm": 0.05,
+                "margin_mm": 0.020118447341192627
+              },
+              "gain_if_omitted_mm": 0.03452289744075432
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

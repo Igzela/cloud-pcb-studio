@@ -1,0 +1,675 @@
+{
+  "source": "f599eee73ded148080ea43f6440ecbf968a8fe7fa0c1d181438f3788a2b41db0",
+  "results": [
+    {
+      "middle": "In2.Cu",
+      "moves": [
+        {
+          "start": [
+            29.9668,
+            9.881
+          ],
+          "end": [
+            29.9668,
+            10.3175
+          ],
+          "width": 0.1,
+          "adjacent": {
+            "center": [
+              29.54316273457153,
+              10.168213262831024
+            ],
+            "rays": [
+              {
+                "direction": [
+                  -1,
+                  -1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.034877784089030424
+              },
+              {
+                "direction": [
+                  -1,
+                  0
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.021715536936142144
+              },
+              {
+                "direction": [
+                  -1,
+                  1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.024676280795102
+              },
+              {
+                "direction": [
+                  0,
+                  -1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.2753132628310251
+              },
+              {
+                "direction": [
+                  0,
+                  1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.02845178108380253
+              },
+              {
+                "direction": [
+                  1,
+                  -1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.140625529374236
+              },
+              {
+                "direction": [
+                  1,
+                  0
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.02845178108380253
+              },
+              {
+                "direction": [
+                  1,
+                  1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.02011844734119191
+              }
+            ]
+          }
+        },
+        {
+          "start": [
+            29.9668,
+            10.3175
+          ],
+          "end": [
+            29.5343,
+            10.75
+          ],
+          "width": 0.1,
+          "adjacent": {
+            "center": [
+              29.54316273457153,
+              10.168213262831024
+            ],
+            "rays": [
+              {
+                "direction": [
+                  -1,
+                  -1
+                ],
+                "distance_mm": 0.034877784089030424,
+                "obstacle": {
+                  "kind": "pad",
+                  "ref": "U3",
+                  "number": "27",
+                  "margin_mm": 0.03079094345704622
+                },
+                "gain_if_omitted_mm": 0.009289886180999983
+              },
+              {
+                "direction": [
+                  -1,
+                  0
+                ],
+                "distance_mm": 0.021715536936142144,
+                "obstacle": {
+                  "kind": "pad",
+                  "ref": "U3",
+                  "number": "26",
+                  "margin_mm": 0.020693279642427648
+                },
+                "gain_if_omitted_mm": 0.011374618300212802
+              },
+              {
+                "direction": [
+                  -1,
+                  1
+                ],
+                "distance_mm": 0.024676280795102,
+                "obstacle": {
+                  "kind": "pad",
+                  "ref": "U3",
+                  "number": "26",
+                  "margin_mm": 0.020693279642427648
+                },
+                "gain_if_omitted_mm": 0.0544914880490544
+              },
+              {
+                "direction": [
+                  0,
+                  -1
+                ],
+                "distance_mm": 0.2753132628310251,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "/LED0",
+                  "layer": "B.Cu",
+                  "endpoints": [
+                    [
+                      27.9579,
+                      9.5079
+                    ],
+                    [
+                      30.3925,
+                      9.5079
+                    ]
+                  ],
+                  "radius_mm": 0.05,
+                  "margin_mm": 0.27531326283102503
+                },
+                "gain_if_omitted_mm": 0.1446867371689749
+              },
+              {
+                "direction": [
+                  0,
+                  1
+                ],
+                "distance_mm": 0.05394353243918637,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "+3V3",
+                  "layer": "*.Cu",
+                  "endpoints": [
+                    [
+                      29.5359,
+                      10.7668
+                    ]
+                  ],
+                  "radius_mm": 0.21,
+                  "margin_mm": 0.05363079542240132
+                },
+                "gain_if_omitted_mm": 0.043278602959631485
+              },
+              {
+                "direction": [
+                  1,
+                  -1
+                ],
+                "distance_mm": 0.140625529374236,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "+3V3",
+                  "layer": "In2.Cu",
+                  "endpoints": [
+                    [
+                      30.1276,
+                      7.8031
+                    ],
+                    [
+                      30.1276,
+                      10.2302
+                    ]
+                  ],
+                  "radius_mm": 0.15,
+                  "margin_mm": 0.0994372654284699
+                },
+                "gain_if_omitted_mm": 0.06838040738194334
+              },
+              {
+                "direction": [
+                  1,
+                  0
+                ],
+                "distance_mm": 0.09943726542847031,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "+3V3",
+                  "layer": "In2.Cu",
+                  "endpoints": [
+                    [
+                      30.1276,
+                      7.8031
+                    ],
+                    [
+                      30.1276,
+                      10.2302
+                    ]
+                  ],
+                  "radius_mm": 0.15,
+                  "margin_mm": 0.0994372654284699
+                },
+                "gain_if_omitted_mm": 0.004478628822585762
+              },
+              {
+                "direction": [
+                  1,
+                  1
+                ],
+                "distance_mm": 0.08197102140873538,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "+3V3",
+                  "layer": "*.Cu",
+                  "endpoints": [
+                    [
+                      29.5359,
+                      10.7668
+                    ]
+                  ],
+                  "radius_mm": 0.21,
+                  "margin_mm": 0.05363079542240132
+                },
+                "gain_if_omitted_mm": 0.06139084304191186
+              }
+            ]
+          }
+        }
+      ],
+      "remaining_incident": 2,
+      "target": [
+        29.5343,
+        10.75
+      ]
+    },
+    {
+      "middle": "B.Cu",
+      "moves": [
+        {
+          "start": [
+            29.9668,
+            9.881
+          ],
+          "end": [
+            29.9668,
+            10.3175
+          ],
+          "width": 0.1,
+          "adjacent": {
+            "center": [
+              29.54316273457153,
+              10.168213262831024
+            ],
+            "rays": [
+              {
+                "direction": [
+                  -1,
+                  -1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.034877784089030424
+              },
+              {
+                "direction": [
+                  -1,
+                  0
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.021715536936142144
+              },
+              {
+                "direction": [
+                  -1,
+                  1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.024676280795102
+              },
+              {
+                "direction": [
+                  0,
+                  -1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.2753132628310251
+              },
+              {
+                "direction": [
+                  0,
+                  1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.02845178108380253
+              },
+              {
+                "direction": [
+                  1,
+                  -1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.140625529374236
+              },
+              {
+                "direction": [
+                  1,
+                  0
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.02845178108380253
+              },
+              {
+                "direction": [
+                  1,
+                  1
+                ],
+                "distance_mm": 0.0,
+                "obstacle": {
+                  "kind": "rail_anchor",
+                  "xy": [
+                    29.9668,
+                    10.3175
+                  ],
+                  "margin_mm": -0.035828470899736065
+                },
+                "gain_if_omitted_mm": 0.02011844734119191
+              }
+            ]
+          }
+        },
+        {
+          "start": [
+            29.9668,
+            10.3175
+          ],
+          "end": [
+            29.5343,
+            10.75
+          ],
+          "width": 0.1,
+          "adjacent": {
+            "center": [
+              29.54316273457153,
+              10.168213262831024
+            ],
+            "rays": [
+              {
+                "direction": [
+                  -1,
+                  -1
+                ],
+                "distance_mm": 0.034877784089030424,
+                "obstacle": {
+                  "kind": "pad",
+                  "ref": "U3",
+                  "number": "27",
+                  "margin_mm": 0.03079094345704622
+                },
+                "gain_if_omitted_mm": 0.009289886180999983
+              },
+              {
+                "direction": [
+                  -1,
+                  0
+                ],
+                "distance_mm": 0.021715536936142144,
+                "obstacle": {
+                  "kind": "pad",
+                  "ref": "U3",
+                  "number": "26",
+                  "margin_mm": 0.020693279642427648
+                },
+                "gain_if_omitted_mm": 0.011374618300212802
+              },
+              {
+                "direction": [
+                  -1,
+                  1
+                ],
+                "distance_mm": 0.024676280795102,
+                "obstacle": {
+                  "kind": "pad",
+                  "ref": "U3",
+                  "number": "26",
+                  "margin_mm": 0.020693279642427648
+                },
+                "gain_if_omitted_mm": 0.0544914880490544
+              },
+              {
+                "direction": [
+                  0,
+                  -1
+                ],
+                "distance_mm": 0.2753132628310251,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "/LED0",
+                  "layer": "B.Cu",
+                  "endpoints": [
+                    [
+                      27.9579,
+                      9.5079
+                    ],
+                    [
+                      30.3925,
+                      9.5079
+                    ]
+                  ],
+                  "radius_mm": 0.05,
+                  "margin_mm": 0.27531326283102503
+                },
+                "gain_if_omitted_mm": 0.1446867371689749
+              },
+              {
+                "direction": [
+                  0,
+                  1
+                ],
+                "distance_mm": 0.05394353243918637,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "+3V3",
+                  "layer": "*.Cu",
+                  "endpoints": [
+                    [
+                      29.5359,
+                      10.7668
+                    ]
+                  ],
+                  "radius_mm": 0.21,
+                  "margin_mm": 0.05363079542240132
+                },
+                "gain_if_omitted_mm": 0.043278602959631485
+              },
+              {
+                "direction": [
+                  1,
+                  -1
+                ],
+                "distance_mm": 0.140625529374236,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "+3V3",
+                  "layer": "In2.Cu",
+                  "endpoints": [
+                    [
+                      30.1276,
+                      7.8031
+                    ],
+                    [
+                      30.1276,
+                      10.2302
+                    ]
+                  ],
+                  "radius_mm": 0.15,
+                  "margin_mm": 0.0994372654284699
+                },
+                "gain_if_omitted_mm": 0.06838040738194334
+              },
+              {
+                "direction": [
+                  1,
+                  0
+                ],
+                "distance_mm": 0.09943726542847031,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "+3V3",
+                  "layer": "In2.Cu",
+                  "endpoints": [
+                    [
+                      30.1276,
+                      7.8031
+                    ],
+                    [
+                      30.1276,
+                      10.2302
+                    ]
+                  ],
+                  "radius_mm": 0.15,
+                  "margin_mm": 0.0994372654284699
+                },
+                "gain_if_omitted_mm": 0.004478628822585762
+              },
+              {
+                "direction": [
+                  1,
+                  1
+                ],
+                "distance_mm": 0.08197102140873538,
+                "obstacle": {
+                  "kind": "route",
+                  "net": "+3V3",
+                  "layer": "*.Cu",
+                  "endpoints": [
+                    [
+                      29.5359,
+                      10.7668
+                    ]
+                  ],
+                  "radius_mm": 0.21,
+                  "margin_mm": 0.05363079542240132
+                },
+                "gain_if_omitted_mm": 0.06139084304191186
+              }
+            ]
+          }
+        }
+      ],
+      "remaining_incident": 2,
+      "target": [
+        29.5343,
+        10.75
+      ]
+    }
+  ]
+}

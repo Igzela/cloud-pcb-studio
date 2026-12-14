@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。冻结时按钻孔前口径为 6/7，主线扣孔复测为 5/7 无开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · 延伸电源分支
+
+[孔位边界、断端轨迹与负例](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#移动电源接点到下一分叉) 已保存。延伸到下一分叉后，U3-26 孔沿负 Y 的避障余量增至 0.276 mm，但该方向所测点均阻断 U3-27。八方向各组合计 70 点，16 和 64 段近似下分别有 26 和 25 点可让两条引线各自到达，均未恢复 U3-28。未改板。下一轮联合移动两个孔，保持电源重接及其他支路约束，优先核实负 Y 方向的信号通道。
+
 ## 2026 年 12 月 14 日 · Case 5 电源出口阻挡
 
 [三对象组合和孔区移动复查](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#相邻引线孔和电源的联合阻挡) 表明，在现有七支替换方案中，为 U3-27 预留通道后，U3-26 正面引线或过孔各自足以阻挡 U3-28。两种分辨率、两种中间层下放宽到原候选孔区和焊盘边缘接触仍未恢复电源出口。新对照、既有电源和网格对照均通过。未改生成器，未新增布通板。下一步检查哪些保留铜限制了候选孔区，扩大重布范围时必须同时记录新增待接端点。
