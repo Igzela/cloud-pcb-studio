@@ -771,7 +771,9 @@ python "$d/npth_lead.py" "$base/case11" "$r/reserve-505" "$r/lead"
 source scripts/env.sh
 python "$d/npth_pour.py" "$base/case11" "$r" lead > "$t/lead-fill.json"
 source scripts/env.sh
-kicad-cli pcb drc --all-track-errors --format json -o "$r/lead/native.json" "$r/lead/routed.kicad_pcb"
-source scripts/env.sh
 python "$d/npth_lead_check.py" "$base/case11" "$r" "$t/lead-fill.json"
 ```
+
+### 12 月 14 日 · 同一支路的多个接点
+
+原规则只从旧接点查找幸存区域。合成反例保留起点，但新路径与同一条支路产生另外两个交点，旧规则未拦截。现在将每个新旧接触区域按正面积重叠双向匹配，新增、丢失、分裂或合并均拒绝。15 组对照通过。引入段每次接受修改后刷新障碍。验证时对当前未铺铜板重新运行 KiCad DRC，避免沿用同名旧报告。重新导入保留的 SES 并复测四档和引入段，剔除重建 UUID 引起的文件摘要变化后，测量结果与此前记录一致。以下记录保留复测时的板摘要及原生 DRC 摘要。

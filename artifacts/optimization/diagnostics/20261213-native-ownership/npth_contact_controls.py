@@ -34,3 +34,24 @@ for kind, x, y, expected in [
     if original not in accepted or (issues[0][0][1] if issues else None) != expected:
         raise AssertionError((kind,x,y,issues))
     print(kind,x,y,expected)
+
+# One peer can be touched multiple times. Preserving the first junction is insufficient.
+from npth_contacts import changes
+from shapely.geometry import box
+
+branch = LineString([(0,0),(6,2)]).buffer(.05)
+straight = original.buffer(.05)
+bent = bypass.buffer(.05)
+for old, new, expected in [(straight, bent, 'new'), (bent, straight, 'lost_or_tangent'),
+                            (bent, bent, None)]:
+    issues = list(changes(old, new, [('branch',branch)]))
+    if (issues[0][1] if issues else None) != expected:
+        raise AssertionError((expected, issues))
+    print('three contacts',expected)
+
+whole = box(0,0,3,1)
+halves = box(0,0,1,1).union(box(2,0,3,1))
+for a,b in [(whole,halves),(halves,whole)]:
+    if not list(changes(a,b,[('branch',whole)])):
+        raise AssertionError('split or merged contact accepted')
+print('split and merge blocked')

@@ -35,19 +35,32 @@ def peers(board, target):
                 yield ('pad', i, j), _pad_world_polygon_kicad(fp, pad)
 
 
+def _parts(g):
+    if g.is_empty:
+        return
+    if hasattr(g, 'geoms'):
+        for part in g.geoms:
+            yield from _parts(part)
+    else:
+        yield g
+
+
 def changes(old, new, peers):
     for key, copper in peers:
-        was = old.intersection(copper)
-        now = new.intersection(copper)
-        if was.is_empty and not now.is_empty:
+        if not old.intersects(copper) and not new.intersects(copper):
+            continue
+        prior = list(_parts(old.intersection(copper)))
+        current = list(_parts(new.intersection(copper)))
+        matches = [(i,j) for i,a in enumerate(prior) for j,b in enumerate(current)
+                   if a.intersection(b).area > 1e-9]
+        left = {i for i,_ in matches}
+        right = {j for _,j in matches}
+        if len(left) != len(prior):
+            yield key, 'lost_or_tangent'
+        elif len(right) != len(current):
             yield key, 'new'
-        elif not was.is_empty:
-            # A long branch may touch the original segment in multiple places.
-            # Each contact needs surviving positive-area copper at its own location.
-            for piece in getattr(was, 'geoms', (was,)):
-                if piece.intersection(now).area <= 1e-9:
-                    yield key, 'lost_or_tangent'
-                    break
+        elif len(matches) != len(left) or len(matches) != len(right):
+            yield key, 'split_or_merge'
 
 
 def filter_paths(board, target, candidates):

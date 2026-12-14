@@ -61,6 +61,8 @@ def adjust(case, root, dest):
             continue
         items = [s for s in rows if s.net==a.net and s in board.traceItems]
         for b in items:
+            if a not in board.traceItems:
+                break
             if a.end != b.start or a.width != b.width:
                 continue
             diagonal = LineString([axis(a).coords[0], axis(b).coords[-1]])
@@ -92,6 +94,7 @@ def adjust(case, root, dest):
                     s.start,s.end = Position(X=p[0],Y=p[1]),Position(X=q[0],Y=q[1])
                     s.tstamp = str(uuid4())
                     board.traceItems.append(s)
+                _,obstacles = _board_obstacles(board,keepouts)
                 break
     dest.mkdir()
     output = dest/'routed.kicad_pcb'
