@@ -1,0 +1,120 @@
+{
+  "control": "678d6fe1f3805117570ec972b5d145c07aa043838bad951ab31317d8379141bc",
+  "candidate": "da4a0f940925bbdb8b7ff22cf3f33072a44e91a2d647d2755185b8524e1615c1",
+  "nets": [
+    "+3V3",
+    "/LED0",
+    "Net-(C5-Pad1)",
+    "Net-(C9-Pad1)",
+    "Net-(LAN1-Pad12)",
+    "Net-(LAN1-Pad14)"
+  ],
+  "limits": {
+    "npth": 0.5,
+    "drill": 0.25,
+    "copper": 0.2,
+    "pair": 0.2
+  },
+  "worse": [
+    {
+      "key": [
+        "copper",
+        "In2.Cu",
+        "Net-(LAN1-Pad14)",
+        27
+      ],
+      "prior_mm": 0.2058465668279575,
+      "current_mm": 0.13860625136926702
+    },
+    {
+      "key": [
+        "copper",
+        "In2.Cu",
+        "Net-(LAN1-Pad14)",
+        33
+      ],
+      "prior_mm": 0.20932269429493394,
+      "current_mm": 0.14151363868723987
+    },
+    {
+      "key": [
+        "npth",
+        "F.Cu",
+        "Net-(LAN1-Pad12)",
+        52
+      ],
+      "prior_mm": 0.5030125027385336,
+      "current_mm": -0.08198749726146554
+    },
+    {
+      "key": [
+        "npth",
+        "In2.Cu",
+        "+3V3",
+        1
+      ],
+      "prior_mm": 0.531965525290842,
+      "current_mm": -0.15198749726146552
+    },
+    {
+      "key": [
+        "npth",
+        "In2.Cu",
+        "/LED0",
+        0
+      ],
+      "prior_mm": 0.6854747635605948,
+      "current_mm": -0.05198749726146554
+    },
+    {
+      "key": [
+        "npth",
+        "In2.Cu",
+        "Net-(C5-Pad1)",
+        44
+      ],
+      "prior_mm": 0.5043977281025871,
+      "current_mm": -0.0806022718974138
+    },
+    {
+      "key": [
+        "npth",
+        "In2.Cu",
+        "Net-(C5-Pad1)",
+        45
+      ],
+      "prior_mm": 0.5043977281025871,
+      "current_mm": -0.0806022718974138
+    },
+    {
+      "key": [
+        "npth",
+        "In2.Cu",
+        "Net-(C9-Pad1)",
+        0
+      ],
+      "prior_mm": 0.5030125027385347,
+      "current_mm": 0.4530125027385346
+    },
+    {
+      "key": [
+        "npth",
+        "In2.Cu",
+        "Net-(LAN1-Pad14)",
+        1
+      ],
+      "prior_mm": 0.5080724359803516,
+      "current_mm": -0.08198749726146554
+    },
+    {
+      "key": [
+        "pair",
+        "In2.Cu",
+        "Net-(C9-Pad1)",
+        "Net-(LAN1-Pad14)"
+      ],
+      "prior_mm": 0.23738900000000043,
+      "current_mm": 0.12899999999999787
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "original_case": "case1",
+  "original_writer": "cc5c32c5b17e77341c4d1e8273fb9b3ff2093d14",
+  "prior_verifier": "618e6acc6d2954286870353056287939c011dfad",
+  "fixed_verifier": "e726a933979c52a3dc7e82ceb5893cbc716dba6d",
+  "native_attribute": "G04 #@! TF.FileFunction,Soldermask,Top*",
+  "unchanged_packet": {
+    "status": "PASS",
+    "receipt_sha256": "ff698f606f3b0ff8e69bfcb5b43811e63ebb92b910045f3be998e8df8570743f",
+    "source_manifest_sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418",
+    "added_plated_lands": {
+      "In1.Cu": 64,
+      "In2.Cu": 64
+    }
+  },
+  "altered_received_artifact_sha256": "ef942b0f83e4d07d686983894a52ed61a08d0c7b5fb6c3b11453b622c9a893dc",
+  "before_fix": {
+    "status": "PASS",
+    "receipt_sha256": "a3acff26baa3372c36e70c52bceb48c8e9dbaea3a62349ae62bdc06370a387b4",
+    "case_id": "case1"
+  },
+  "after_fix": {
+    "status": "REJECTED",
+    "error": "unsupported structured Gerber attribute comment"
+  }
+}

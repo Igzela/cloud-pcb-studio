@@ -1,0 +1,316 @@
+{
+  "edits": "036712f17fd219444cdcf259a59b5c55fcf1d6d49c96cc8d6c64787ddc5f722e",
+  "spec": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+  "saved_report": "33b8ae86f45fd695928db844c03ef7c1fc13a499d515d94cdae444a2488638a0",
+  "results": {
+    "control": {
+      "source": "704d00914f87e02d577ae3b39b0e0ec93bb384ff6f8bc276ce512b8f3b7bb8dd",
+      "filled": "cfd4e93a15743c1be7580636ee6f3f8d18d1eb3781029b576717321af0dd7971",
+      "drc": "9ddcb2e11339419835f18622ab577004fdd60bf4fe437383740689629c807760",
+      "violations": 972,
+      "by_type": {
+        "clearance": 500,
+        "hole_clearance": 110,
+        "copper_edge_clearance": 2,
+        "drill_out_of_range": 112,
+        "lib_footprint_issues": 52,
+        "text_height": 52,
+        "via_diameter": 112,
+        "silk_over_copper": 16,
+        "silk_overlap": 8,
+        "nonmirrored_text_on_back_layer": 8
+      },
+      "errors": 836,
+      "missing": [
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Pad 27 [Net-(U3-DVDD10_UPS)] of U3 on F.Cu",
+              "pos": {
+                "x": 28.7335,
+                "y": 9.95
+              },
+              "uuid": "9ead7b33-63d3-4c56-b2bd-4f2f86b57530"
+            },
+            {
+              "description": "Pad 1 [Net-(U3-DVDD10_UPS)] of C22 on F.Cu",
+              "pos": {
+                "x": 30.981,
+                "y": 12.849
+              },
+              "uuid": "240cf275-96f2-4888-9f75-6b0b639c89cf"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items"
+        }
+      ],
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 186,
+        "observed": 186,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "0": [
+              "U3-27"
+            ],
+            "1": [
+              "C22-1"
+            ]
+          }
+        }
+      ],
+      "shorts": [],
+      "via_in_pad": [],
+      "pair_copper_same": true,
+      "pair_metrics_same": true,
+      "ground": {
+        "B.Cu": {
+          "status": "MEASURED",
+          "change_mm2": 0.0
+        },
+        "F.Cu": {
+          "status": "MEASURED",
+          "change_mm2": 0.0
+        },
+        "In1.Cu": {
+          "status": "MEASURED",
+          "change_mm2": 0.0
+        },
+        "In2.Cu": {
+          "status": "MEASURED",
+          "change_mm2": 0.0
+        }
+      }
+    },
+    "In2.Cu": {
+      "source": "40f3a33a3f90ee7ef6a1ca6afa6a2b4a3d67ee45eff04811a365bf97f61720cf",
+      "filled": "1fad98e46fb4065847ec9e99937b4d56356610ce498bcaab3f47060354c4ee21",
+      "drc": "2c84aa9995b1adc7a4a9c0589d995493e03e8d3244a10c81a13fcad88bf770bc",
+      "violations": 985,
+      "by_type": {
+        "track_dangling": 1,
+        "clearance": 499,
+        "hole_clearance": 119,
+        "copper_edge_clearance": 2,
+        "drill_out_of_range": 114,
+        "lib_footprint_issues": 52,
+        "text_height": 52,
+        "via_diameter": 114,
+        "silk_over_copper": 16,
+        "silk_overlap": 8,
+        "nonmirrored_text_on_back_layer": 8
+      },
+      "errors": 848,
+      "missing": [
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.8013 mm",
+              "pos": {
+                "x": 28.733,
+                "y": 10.75
+              },
+              "uuid": "a266df90-801b-45e9-a6ea-1c1750ed8bba"
+            },
+            {
+              "description": "Pad 28 [+3V3] of U3 on F.Cu",
+              "pos": {
+                "x": 28.7335,
+                "y": 9.55
+              },
+              "uuid": "84da243c-43f9-4faf-b36b-cf41383060e1"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items"
+        }
+      ],
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 186,
+        "observed": 186,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [
+        {
+          "net": "+3V3",
+          "components": 2,
+          "pad_count": 19,
+          "pad_groups": {
+            "1": [
+              "C11-2",
+              "R13-1",
+              "C6-2",
+              "C27-1",
+              "R11-2",
+              "U2-8",
+              "U3-1",
+              "U3-12",
+              "U3-25",
+              "U3-34",
+              "U3-35",
+              "U3-43",
+              "U3-48",
+              "C10-2",
+              "C15-2",
+              "LAN1-13",
+              "LAN1-13",
+              "LAN1-13",
+              "LAN1-13",
+              "R9-1",
+              "C14-2"
+            ],
+            "4": [
+              "U3-28"
+            ]
+          }
+        }
+      ],
+      "shorts": [],
+      "via_in_pad": [],
+      "pair_copper_same": true,
+      "pair_metrics_same": true,
+      "ground": {
+        "B.Cu": {
+          "status": "MEASURED",
+          "change_mm2": -1.024707
+        },
+        "F.Cu": {
+          "status": "MEASURED",
+          "change_mm2": -8.58014
+        },
+        "In1.Cu": {
+          "status": "MEASURED",
+          "change_mm2": -0.899858
+        },
+        "In2.Cu": {
+          "status": "MEASURED",
+          "change_mm2": -0.210671
+        }
+      }
+    },
+    "B.Cu": {
+      "source": "c752b57e3c1ffba5bc72a4bb9e940cfc957e946f53f8080a60a5ca193cfa4e9d",
+      "filled": "851ca30ae75b6f9ce74dcca9de006407932e214f4eeff6f1a5414a629a807be9",
+      "drc": "9c7f1c8a5a2616e2ed3523dcaa53696ab89bc54e2fe59bbf7597f55c44a0e358",
+      "violations": 984,
+      "by_type": {
+        "track_dangling": 1,
+        "clearance": 499,
+        "hole_clearance": 118,
+        "copper_edge_clearance": 2,
+        "drill_out_of_range": 114,
+        "lib_footprint_issues": 52,
+        "text_height": 52,
+        "via_diameter": 114,
+        "silk_over_copper": 16,
+        "silk_overlap": 8,
+        "nonmirrored_text_on_back_layer": 8
+      },
+      "errors": 847,
+      "missing": [
+        {
+          "description": "Missing connection between items",
+          "items": [
+            {
+              "description": "Track [+3V3] on F.Cu, length 0.8013 mm",
+              "pos": {
+                "x": 28.733,
+                "y": 10.75
+              },
+              "uuid": "a266df90-801b-45e9-a6ea-1c1750ed8bba"
+            },
+            {
+              "description": "Pad 28 [+3V3] of U3 on F.Cu",
+              "pos": {
+                "x": 28.7335,
+                "y": 9.55
+              },
+              "uuid": "13ee2969-df24-4815-8d85-33ff4be36634"
+            }
+          ],
+          "severity": "error",
+          "type": "unconnected_items"
+        }
+      ],
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 186,
+        "observed": 186,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [
+        {
+          "net": "+3V3",
+          "components": 2,
+          "pad_count": 19,
+          "pad_groups": {
+            "1": [
+              "U2-8",
+              "C14-2",
+              "C27-1",
+              "C15-2",
+              "C10-2",
+              "U3-1",
+              "U3-12",
+              "U3-25",
+              "U3-34",
+              "U3-35",
+              "U3-43",
+              "U3-48",
+              "LAN1-13",
+              "LAN1-13",
+              "LAN1-13",
+              "LAN1-13",
+              "R11-2",
+              "C6-2",
+              "R9-1",
+              "R13-1",
+              "C11-2"
+            ],
+            "4": [
+              "U3-28"
+            ]
+          }
+        }
+      ],
+      "shorts": [],
+      "via_in_pad": [],
+      "pair_copper_same": true,
+      "pair_metrics_same": true,
+      "ground": {
+        "B.Cu": {
+          "status": "MEASURED",
+          "change_mm2": -2.906206
+        },
+        "F.Cu": {
+          "status": "MEASURED",
+          "change_mm2": -8.580121
+        },
+        "In1.Cu": {
+          "status": "MEASURED",
+          "change_mm2": -0.899858
+        },
+        "In2.Cu": {
+          "status": "MEASURED",
+          "change_mm2": -0.210671
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1994 @@
+{
+  "case5": {
+    "original_sha256": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+    "input": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/M0_P",
+            "neg_net": "/M0_N",
+            "paths": {
+              "/M0_P": {
+                "length_mm": 13.090856063092717,
+                "pad_alignment_bound_mm": 0.000999999999995893,
+                "terminals": [
+                  {
+                    "pad": "U3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.767,
+                      6.75
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-1",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      3.785
+                    ]
+                  }
+                ]
+              },
+              "/M0_N": {
+                "length_mm": 9.958577413171634,
+                "pad_alignment_bound_mm": 0.0009999999999941167,
+                "terminals": [
+                  {
+                    "pad": "U3-3",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.767,
+                      7.15
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-2",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      5.055
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 3.1322786499210835,
+            "skew_interval_mm": [
+              3.1302786499210935,
+              3.1342786499210735
+            ]
+          },
+          {
+            "pos_net": "/M1_P",
+            "neg_net": "/M1_N",
+            "paths": {
+              "/M1_P": {
+                "length_mm": 12.309275927716824,
+                "pad_alignment_bound_mm": 0.0009999999999994458,
+                "terminals": [
+                  {
+                    "pad": "U3-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      7.95
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-3",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      6.325
+                    ]
+                  }
+                ],
+                "terminal_shortcuts": [
+                  {
+                    "pad": "U3-5",
+                    "layer": "F.Cu",
+                    "point_xy_mm": [
+                      22.302999999999997,
+                      7.9346
+                    ],
+                    "route_prefix_mm": 0.4693788888605471,
+                    "direct_inside_pad_mm": 0.4632560415148419
+                  }
+                ],
+                "alternate_length_mm": 12.303153080371118
+              },
+              "/M1_N": {
+                "length_mm": 8.181332955276671,
+                "pad_alignment_bound_mm": 0.0009999999999976694,
+                "terminals": [
+                  {
+                    "pad": "U3-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      8.35
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-4",
+                    "route_vertex": [
+                      "F.Cu",
+                      15.232,
+                      7.595
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 4.127942972440152,
+            "skew_interval_mm": [
+              4.125942972440155,
+              4.1299429724401495
+            ]
+          },
+          {
+            "pos_net": "/M2_P",
+            "neg_net": "/M2_N",
+            "paths": {
+              "/M2_P": {
+                "length_mm": 12.781562231534625,
+                "pad_alignment_bound_mm": 0.0009999999999994458,
+                "terminals": [
+                  {
+                    "pad": "U3-7",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      8.75
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-7",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      11.405
+                    ]
+                  }
+                ],
+                "terminal_shortcuts": [
+                  {
+                    "pad": "U3-7",
+                    "layer": "F.Cu",
+                    "point_xy_mm": [
+                      22.303,
+                      8.6872
+                    ],
+                    "route_prefix_mm": 0.4890126117170275,
+                    "direct_inside_pad_mm": 0.46723959592482905
+                  }
+                ],
+                "alternate_length_mm": 12.759789215742426
+              },
+              "/M2_N": {
+                "length_mm": 10.549902807365159,
+                "pad_alignment_bound_mm": 0.0009999999999976694,
+                "terminals": [
+                  {
+                    "pad": "U3-8",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      9.15
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-8",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      12.675
+                    ]
+                  }
+                ],
+                "terminal_shortcuts": [
+                  {
+                    "pad": "U3-8",
+                    "layer": "F.Cu",
+                    "point_xy_mm": [
+                      22.302999999999997,
+                      9.1798
+                    ],
+                    "route_prefix_mm": 0.47534356415871964,
+                    "direct_inside_pad_mm": 0.4639580153419066
+                  }
+                ],
+                "alternate_length_mm": 10.538517258548346
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.2316594241694663,
+            "skew_interval_mm": [
+              2.229659424169469,
+              2.2336594241694634
+            ]
+          },
+          {
+            "pos_net": "/M3_P",
+            "neg_net": "/M3_N",
+            "paths": {
+              "/M3_P": {
+                "length_mm": 13.284583181680514,
+                "pad_alignment_bound_mm": 0.0009999999999994458,
+                "terminals": [
+                  {
+                    "pad": "U3-10",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      9.95
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-9",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      13.945
+                    ]
+                  }
+                ]
+              },
+              "/M3_N": {
+                "length_mm": 11.529644148224612,
+                "pad_alignment_bound_mm": 0.0009999999999976694,
+                "terminals": [
+                  {
+                    "pad": "U3-11",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      10.35
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-10",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      15.215
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.7549390334559014,
+            "skew_interval_mm": [
+              1.7529390334559043,
+              1.7569390334558985
+            ]
+          },
+          {
+            "pos_net": "/U2D_P",
+            "neg_net": "/U2D_N",
+            "paths": {
+              "/U2D_P": {
+                "length_mm": 11.770606593008516,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R2-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      38.755,
+                      8.609
+                    ]
+                  },
+                  {
+                    "pad": "USB1-3",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      8.5
+                    ]
+                  }
+                ]
+              },
+              "/U2D_N": {
+                "length_mm": 10.63530266889194,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      39.325,
+                      10.509
+                    ]
+                  },
+                  {
+                    "pad": "USB1-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      10.5
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.1353039241165757,
+            "skew_interval_mm": [
+              1.1353039241165614,
+              1.1353039241165899
+            ]
+          },
+          {
+            "pos_net": "/U2_P",
+            "neg_net": "/U2_N",
+            "paths": {
+              "/U2_P": {
+                "length_mm": 15.835962019779629,
+                "pad_alignment_bound_mm": 0.0005000000000006111,
+                "terminals": [
+                  {
+                    "pad": "R2-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      37.739,
+                      8.609
+                    ]
+                  },
+                  {
+                    "pad": "U3-23",
+                    "route_vertex": [
+                      "F.Cu",
+                      27.55,
+                      11.534
+                    ]
+                  }
+                ]
+              },
+              "/U2_N": {
+                "length_mm": 16.85573711833271,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "R3-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      39.325,
+                      11.525
+                    ]
+                  },
+                  {
+                    "pad": "U3-22",
+                    "route_vertex": [
+                      "F.Cu",
+                      27.15,
+                      11.534
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.0197750985530796,
+            "skew_interval_mm": [
+              1.0187750985530766,
+              1.0207750985530826
+            ]
+          },
+          {
+            "pos_net": "/U3SRX_P",
+            "neg_net": "/U3SRX_N",
+            "paths": {
+              "/U3SRX_P": {
+                "length_mm": 31.70212000054644,
+                "pad_alignment_bound_mm": 0.0005000000000077165,
+                "terminals": [
+                  {
+                    "pad": "U3-14",
+                    "route_vertex": [
+                      "F.Cu",
+                      23.95,
+                      11.533
+                    ]
+                  },
+                  {
+                    "pad": "USB1-9",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      13.5
+                    ]
+                  }
+                ]
+              },
+              "/U3SRX_N": {
+                "length_mm": 34.31945223284634,
+                "pad_alignment_bound_mm": 0.0005000000000077165,
+                "terminals": [
+                  {
+                    "pad": "U3-15",
+                    "route_vertex": [
+                      "F.Cu",
+                      24.35,
+                      11.533
+                    ]
+                  },
+                  {
+                    "pad": "USB1-8",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      11.5
+                    ]
+                  }
+                ],
+                "terminal_shortcuts": [
+                  {
+                    "pad": "U3-15",
+                    "layer": "F.Cu",
+                    "point_xy_mm": [
+                      24.3913,
+                      11.997
+                    ],
+                    "route_prefix_mm": 0.4811070201260091,
+                    "direct_inside_pad_mm": 0.46583440190694414
+                  }
+                ],
+                "alternate_length_mm": 34.30417961462727
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.6173322322998978,
+            "skew_interval_mm": [
+              2.6163322322998823,
+              2.618332232299913
+            ]
+          },
+          {
+            "pos_net": "/U3STX_P",
+            "neg_net": "/U3STX_N",
+            "paths": {
+              "/U3STX_P": {
+                "length_mm": 10.509066113599063,
+                "pad_alignment_bound_mm": 1.4210854715202004e-14,
+                "terminals": [
+                  {
+                    "pad": "C1-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      42.157,
+                      11.859
+                    ]
+                  },
+                  {
+                    "pad": "USB1-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      7.5
+                    ]
+                  }
+                ]
+              },
+              "/U3STX_N": {
+                "length_mm": 6.367075631857546,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "C2-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.564,
+                      7.706
+                    ]
+                  },
+                  {
+                    "pad": "USB1-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      5.5
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 4.141990481741518,
+            "skew_interval_mm": [
+              4.141990481741496,
+              4.141990481741539
+            ]
+          },
+          {
+            "pos_net": "/U3TX_P",
+            "neg_net": "/U3TX_N",
+            "paths": {
+              "/U3TX_P": {
+                "length_mm": 22.703988755852965,
+                "pad_alignment_bound_mm": 0.0005000000000006111,
+                "terminals": [
+                  {
+                    "pad": "U3-18",
+                    "route_vertex": [
+                      "F.Cu",
+                      25.55,
+                      11.534
+                    ]
+                  },
+                  {
+                    "pad": "C1-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.141,
+                      11.859
+                    ]
+                  }
+                ]
+              },
+              "/U3TX_N": {
+                "length_mm": 25.689927561629585,
+                "pad_alignment_bound_mm": 0.0005000000000077165,
+                "terminals": [
+                  {
+                    "pad": "C2-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      40.548,
+                      7.706
+                    ]
+                  },
+                  {
+                    "pad": "U3-19",
+                    "route_vertex": [
+                      "F.Cu",
+                      25.95,
+                      11.534
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.9859388057766196,
+            "skew_interval_mm": [
+              2.9849388057766113,
+              2.986938805776628
+            ]
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 186,
+        "observed": 186,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "pad_count": 2,
+          "components": 2
+        }
+      ],
+      "shorts": [],
+      "vip": []
+    },
+    "refilled": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/M0_P",
+            "neg_net": "/M0_N",
+            "paths": {
+              "/M0_P": {
+                "length_mm": 13.090856063092717,
+                "pad_alignment_bound_mm": 0.0009999999999994458,
+                "terminals": [
+                  {
+                    "pad": "U3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.767,
+                      6.75
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-1",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      3.785
+                    ]
+                  }
+                ]
+              },
+              "/M0_N": {
+                "length_mm": 9.958577413171634,
+                "pad_alignment_bound_mm": 0.0009999999999976694,
+                "terminals": [
+                  {
+                    "pad": "U3-3",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.767,
+                      7.15
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-2",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      5.055
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 3.1322786499210835,
+            "skew_interval_mm": [
+              3.1302786499210864,
+              3.1342786499210806
+            ]
+          },
+          {
+            "pos_net": "/M1_P",
+            "neg_net": "/M1_N",
+            "paths": {
+              "/M1_P": {
+                "length_mm": 12.309275927716824,
+                "pad_alignment_bound_mm": 0.0010000000000029985,
+                "terminals": [
+                  {
+                    "pad": "U3-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      7.95
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-3",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      6.325
+                    ]
+                  }
+                ],
+                "terminal_shortcuts": [
+                  {
+                    "pad": "U3-5",
+                    "layer": "F.Cu",
+                    "point_xy_mm": [
+                      22.303000000000004,
+                      7.9346
+                    ],
+                    "route_prefix_mm": 0.46937888886054,
+                    "direct_inside_pad_mm": 0.4632560415148348
+                  }
+                ],
+                "alternate_length_mm": 12.303153080371118
+              },
+              "/M1_N": {
+                "length_mm": 8.181332955276671,
+                "pad_alignment_bound_mm": 0.0010000000000012221,
+                "terminals": [
+                  {
+                    "pad": "U3-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      8.35
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-4",
+                    "route_vertex": [
+                      "F.Cu",
+                      15.232,
+                      7.595
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 4.127942972440152,
+            "skew_interval_mm": [
+              4.125942972440148,
+              4.129942972440157
+            ]
+          },
+          {
+            "pos_net": "/M2_P",
+            "neg_net": "/M2_N",
+            "paths": {
+              "/M2_P": {
+                "length_mm": 12.781562231534625,
+                "pad_alignment_bound_mm": 0.0010000000000029985,
+                "terminals": [
+                  {
+                    "pad": "U3-7",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      8.75
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-7",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      11.405
+                    ]
+                  }
+                ],
+                "terminal_shortcuts": [
+                  {
+                    "pad": "U3-7",
+                    "layer": "F.Cu",
+                    "point_xy_mm": [
+                      22.302999999999997,
+                      8.6872
+                    ],
+                    "route_prefix_mm": 0.489012611717031,
+                    "direct_inside_pad_mm": 0.46723959592483255
+                  }
+                ],
+                "alternate_length_mm": 12.759789215742426
+              },
+              "/M2_N": {
+                "length_mm": 10.549902807365159,
+                "pad_alignment_bound_mm": 0.0010000000000012221,
+                "terminals": [
+                  {
+                    "pad": "U3-8",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      9.15
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-8",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      12.675
+                    ]
+                  }
+                ],
+                "terminal_shortcuts": [
+                  {
+                    "pad": "U3-8",
+                    "layer": "F.Cu",
+                    "point_xy_mm": [
+                      22.302999999999997,
+                      9.1798
+                    ],
+                    "route_prefix_mm": 0.47534356415871964,
+                    "direct_inside_pad_mm": 0.4639580153419066
+                  }
+                ],
+                "alternate_length_mm": 10.538517258548346
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.2316594241694663,
+            "skew_interval_mm": [
+              2.229659424169462,
+              2.2336594241694705
+            ]
+          },
+          {
+            "pos_net": "/M3_P",
+            "neg_net": "/M3_N",
+            "paths": {
+              "/M3_P": {
+                "length_mm": 13.284583181680514,
+                "pad_alignment_bound_mm": 0.0010000000000029985,
+                "terminals": [
+                  {
+                    "pad": "U3-10",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      9.95
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-9",
+                    "route_vertex": [
+                      "B.Cu",
+                      12.692,
+                      13.945
+                    ]
+                  }
+                ]
+              },
+              "/M3_N": {
+                "length_mm": 11.529644148224612,
+                "pad_alignment_bound_mm": 0.0010000000000012221,
+                "terminals": [
+                  {
+                    "pad": "U3-11",
+                    "route_vertex": [
+                      "F.Cu",
+                      22.766,
+                      10.35
+                    ]
+                  },
+                  {
+                    "pad": "LAN1-10",
+                    "route_vertex": [
+                      "B.Cu",
+                      15.232,
+                      15.215
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.7549390334559014,
+            "skew_interval_mm": [
+              1.7529390334558972,
+              1.7569390334559056
+            ]
+          },
+          {
+            "pos_net": "/U2D_P",
+            "neg_net": "/U2D_N",
+            "paths": {
+              "/U2D_P": {
+                "length_mm": 11.770606593008516,
+                "pad_alignment_bound_mm": 0.0,
+                "terminals": [
+                  {
+                    "pad": "R2-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      38.755,
+                      8.609
+                    ]
+                  },
+                  {
+                    "pad": "USB1-3",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      8.5
+                    ]
+                  }
+                ]
+              },
+              "/U2D_N": {
+                "length_mm": 10.63530266889194,
+                "pad_alignment_bound_mm": 0.0,
+                "terminals": [
+                  {
+                    "pad": "R3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      39.325,
+                      10.509
+                    ]
+                  },
+                  {
+                    "pad": "USB1-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      10.5
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.1353039241165757,
+            "skew_interval_mm": [
+              1.1353039241165757,
+              1.1353039241165757
+            ]
+          },
+          {
+            "pos_net": "/U2_P",
+            "neg_net": "/U2_N",
+            "paths": {
+              "/U2_P": {
+                "length_mm": 15.835962019779629,
+                "pad_alignment_bound_mm": 0.0005000000000006111,
+                "terminals": [
+                  {
+                    "pad": "R2-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      37.739,
+                      8.609
+                    ]
+                  },
+                  {
+                    "pad": "U3-23",
+                    "route_vertex": [
+                      "F.Cu",
+                      27.55,
+                      11.534
+                    ]
+                  }
+                ]
+              },
+              "/U2_N": {
+                "length_mm": 16.85573711833271,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "R3-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      39.325,
+                      11.525
+                    ]
+                  },
+                  {
+                    "pad": "U3-22",
+                    "route_vertex": [
+                      "F.Cu",
+                      27.15,
+                      11.534
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 1.0197750985530796,
+            "skew_interval_mm": [
+              1.0187750985530766,
+              1.0207750985530826
+            ]
+          },
+          {
+            "pos_net": "/U3SRX_P",
+            "neg_net": "/U3SRX_N",
+            "paths": {
+              "/U3SRX_P": {
+                "length_mm": 31.70212000054644,
+                "pad_alignment_bound_mm": 0.0005000000000006111,
+                "terminals": [
+                  {
+                    "pad": "U3-14",
+                    "route_vertex": [
+                      "F.Cu",
+                      23.95,
+                      11.533
+                    ]
+                  },
+                  {
+                    "pad": "USB1-9",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      13.5
+                    ]
+                  }
+                ]
+              },
+              "/U3SRX_N": {
+                "length_mm": 34.31945223284634,
+                "pad_alignment_bound_mm": 0.0005000000000006111,
+                "terminals": [
+                  {
+                    "pad": "U3-15",
+                    "route_vertex": [
+                      "F.Cu",
+                      24.35,
+                      11.533
+                    ]
+                  },
+                  {
+                    "pad": "USB1-8",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      11.5
+                    ]
+                  }
+                ],
+                "terminal_shortcuts": [
+                  {
+                    "pad": "U3-15",
+                    "layer": "F.Cu",
+                    "point_xy_mm": [
+                      24.3913,
+                      11.997
+                    ],
+                    "route_prefix_mm": 0.4811070201260091,
+                    "direct_inside_pad_mm": 0.46583440190694414
+                  }
+                ],
+                "alternate_length_mm": 34.30417961462727
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.6173322322998978,
+            "skew_interval_mm": [
+              2.6163322322998965,
+              2.618332232299899
+            ]
+          },
+          {
+            "pos_net": "/U3STX_P",
+            "neg_net": "/U3STX_N",
+            "paths": {
+              "/U3STX_P": {
+                "length_mm": 10.509066113599063,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "C1-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      42.157,
+                      11.859
+                    ]
+                  },
+                  {
+                    "pad": "USB1-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      7.5
+                    ]
+                  }
+                ]
+              },
+              "/U3STX_N": {
+                "length_mm": 6.367075631857546,
+                "pad_alignment_bound_mm": 0.0,
+                "terminals": [
+                  {
+                    "pad": "C2-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.564,
+                      7.706
+                    ]
+                  },
+                  {
+                    "pad": "USB1-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.7,
+                      5.5
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 4.141990481741518,
+            "skew_interval_mm": [
+              4.1419904817415105,
+              4.141990481741525
+            ]
+          },
+          {
+            "pos_net": "/U3TX_P",
+            "neg_net": "/U3TX_N",
+            "paths": {
+              "/U3TX_P": {
+                "length_mm": 22.703988755852965,
+                "pad_alignment_bound_mm": 0.0005000000000006111,
+                "terminals": [
+                  {
+                    "pad": "U3-18",
+                    "route_vertex": [
+                      "F.Cu",
+                      25.55,
+                      11.534
+                    ]
+                  },
+                  {
+                    "pad": "C1-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.141,
+                      11.859
+                    ]
+                  }
+                ]
+              },
+              "/U3TX_N": {
+                "length_mm": 25.689927561629585,
+                "pad_alignment_bound_mm": 0.0005000000000077165,
+                "terminals": [
+                  {
+                    "pad": "C2-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      40.548,
+                      7.706
+                    ]
+                  },
+                  {
+                    "pad": "U3-19",
+                    "route_vertex": [
+                      "F.Cu",
+                      25.95,
+                      11.534
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "FAIL",
+            "skew_mm": 2.9859388057766196,
+            "skew_interval_mm": [
+              2.9849388057766113,
+              2.986938805776628
+            ]
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 186,
+        "observed": 186,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "pad_count": 2,
+          "components": 2
+        }
+      ],
+      "shorts": [],
+      "vip": []
+    },
+    "pairs_identical": false,
+    "ground": {
+      "B.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 12 for zone 'GND_B_Cu': Ring Self-intersection[45.562126 11.676081]"
+        ]
+      },
+      "F.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_F_Cu': Ring Self-intersection[17.1595 15.642278]",
+          "Candidate: Invalid filled polygon 1 for zone 'GND_F_Cu': Ring Self-intersection[47.8205 11.676081]"
+        ]
+      },
+      "In1.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[45.0368 13.359957]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "In2.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In2_Cu': Ring Self-intersection[41.8847 10.629957]",
+          "Candidate: Invalid filled polygon 2 for zone 'GND_In2_Cu': Ring Self-intersection[8.242 15.113994]",
+          "Candidate: Invalid filled polygon 10 for zone 'GND_In2_Cu': Ring Self-intersection[19.800724 5.690957]"
+        ]
+      }
+    }
+  },
+  "case1": {
+    "original_sha256": "35b0a778be5799106f383b49df64685c3b7a4ad8e1584d565dd7b2cdcd74bbd2",
+    "input": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "CAN_H",
+            "neg_net": "CAN_L",
+            "paths": {
+              "CAN_H": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "CAN_L": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 157,
+        "observed": 157,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "refilled": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "CAN_H",
+            "neg_net": "CAN_L",
+            "paths": {
+              "CAN_H": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "CAN_L": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 157,
+        "observed": 157,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "pairs_identical": true,
+    "ground": {
+      "B.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_B_Cu': Ring Self-intersection[39.570499 41.294562]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "F.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_F_Cu': Ring Self-intersection[25.593867 31.520766]",
+          "Candidate: Invalid filled polygon 7 for zone 'GND_F_Cu': Ring Self-intersection[39.570499 41.294562]"
+        ]
+      },
+      "In1.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[39.570499 41.294562]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "In2.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 10 for zone 'GND_In2_Cu': Ring Self-intersection[38.423025 38.865174]"
+        ]
+      }
+    }
+  },
+  "case2": {
+    "original_sha256": "212b07c54088375faa9927d3f6f4d284ee06f65021ac523fd8e77cff7f4d1ee6",
+    "input": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/usb+",
+            "neg_net": "/usb-",
+            "paths": {
+              "/usb+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/usb-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          },
+          {
+            "pos_net": "/usb_mcu+",
+            "neg_net": "/usb_mcu-",
+            "paths": {
+              "/usb_mcu+": {
+                "length_mm": 31.014213368655618,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R12-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      28.124,
+                      36.869
+                    ]
+                  },
+                  {
+                    "pad": "U3-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.31,
+                      21.135
+                    ]
+                  }
+                ]
+              },
+              "/usb_mcu-": {
+                "length_mm": 25.05273595293309,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R13-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      31.866,
+                      36.597
+                    ]
+                  },
+                  {
+                    "pad": "U3-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.31,
+                      22.405
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 229,
+        "observed": 229,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "refilled": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/usb+",
+            "neg_net": "/usb-",
+            "paths": {
+              "/usb+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/usb-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          },
+          {
+            "pos_net": "/usb_mcu+",
+            "neg_net": "/usb_mcu-",
+            "paths": {
+              "/usb_mcu+": {
+                "length_mm": 31.014213368655618,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R12-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      28.124,
+                      36.869
+                    ]
+                  },
+                  {
+                    "pad": "U3-5",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.31,
+                      21.135
+                    ]
+                  }
+                ]
+              },
+              "/usb_mcu-": {
+                "length_mm": 25.05273595293309,
+                "pad_alignment_bound_mm": 7.105427357601002e-15,
+                "terminals": [
+                  {
+                    "pad": "R13-1",
+                    "route_vertex": [
+                      "F.Cu",
+                      31.866,
+                      36.597
+                    ]
+                  },
+                  {
+                    "pad": "U3-6",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.31,
+                      22.405
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": null,
+            "status": "UNKNOWN",
+            "reason": "distinct pair nets and a finite non-negative skew limit are required"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 229,
+        "observed": 229,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "pairs_identical": true,
+    "ground": {
+      "B.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_B_Cu': Ring Self-intersection[61.7745 49.25371]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "F.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 5 for zone 'GND_F_Cu': Ring Self-intersection[61.7745 49.25371]"
+        ]
+      },
+      "In1.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[61.7745 49.25371]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "In2.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 4 for zone 'GND_In2_Cu': Ring Self-intersection[20.254311 6.005766]",
+          "Candidate: Invalid filled polygon 8 for zone 'GND_In2_Cu': Ring Self-intersection[61.7745 49.25371]"
+        ]
+      }
+    }
+  },
+  "case3": {
+    "original_sha256": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+    "input": {
+      "pairs": {
+        "passed": false,
+        "pairs": []
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 227,
+        "observed": 227,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "refilled": {
+      "pairs": {
+        "passed": false,
+        "pairs": []
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 227,
+        "observed": 227,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "pairs_identical": true,
+    "ground": {
+      "B.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 1 for zone 'GND_B_Cu': Ring Self-intersection[29.402 23.976557]",
+          "Candidate: Invalid filled polygon 4 for zone 'GND_B_Cu': Ring Self-intersection[43.565956 31.894562]"
+        ]
+      },
+      "F.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 8 for zone 'GND_F_Cu': Ring Self-intersection[42.046499 38.934847]"
+        ]
+      },
+      "In1.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[43.565956 31.894562]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "In2.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 2 for zone 'GND_In2_Cu': Ring Self-intersection[43.5705 26.009819]"
+        ]
+      }
+    }
+  },
+  "case4": {
+    "original_sha256": "44b5ecd296be056606c4ba7fefe4be4dffa2e84cae3bde4f9d928af2ccc301e8",
+    "input": {
+      "pairs": {
+        "passed": true,
+        "pairs": [
+          {
+            "pos_net": "/USB_D+",
+            "neg_net": "/USB_D-",
+            "paths": {
+              "/USB_D+": {
+                "length_mm": 5.709427991297964,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "U1-14",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      17.47
+                    ]
+                  },
+                  {
+                    "pad": "R3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.625,
+                      15.878
+                    ]
+                  }
+                ]
+              },
+              "/USB_D-": {
+                "length_mm": 5.692532722495603,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "R4-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      42.174,
+                      13.488
+                    ]
+                  },
+                  {
+                    "pad": "U1-13",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      16.2
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "PASS",
+            "skew_mm": 0.016895268802361585,
+            "skew_interval_mm": [
+              0.01589526880235681,
+              0.01789526880236636
+            ]
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 560,
+        "observed": 560,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "refilled": {
+      "pairs": {
+        "passed": true,
+        "pairs": [
+          {
+            "pos_net": "/USB_D+",
+            "neg_net": "/USB_D-",
+            "paths": {
+              "/USB_D+": {
+                "length_mm": 5.709427991297964,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "U1-14",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      17.47
+                    ]
+                  },
+                  {
+                    "pad": "R3-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      41.625,
+                      15.878
+                    ]
+                  }
+                ]
+              },
+              "/USB_D-": {
+                "length_mm": 5.692532722495603,
+                "pad_alignment_bound_mm": 0.0005000000000023874,
+                "terminals": [
+                  {
+                    "pad": "R4-2",
+                    "route_vertex": [
+                      "F.Cu",
+                      42.174,
+                      13.488
+                    ]
+                  },
+                  {
+                    "pad": "U1-13",
+                    "route_vertex": [
+                      "F.Cu",
+                      46.675,
+                      16.2
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "PASS",
+            "skew_mm": 0.016895268802361585,
+            "skew_interval_mm": [
+              0.01589526880235681,
+              0.01789526880236636
+            ]
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 560,
+        "observed": 560,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "pairs_identical": true,
+    "ground": {
+      "B.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 1 for zone 'GND_B_Cu': Ring Self-intersection[102.1545 49.855002]"
+        ]
+      },
+      "F.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 5 for zone 'GND_F_Cu': Ring Self-intersection[51.940237 27.187566]",
+          "Candidate: Invalid filled polygon 8 for zone 'GND_F_Cu': Ring Self-intersection[73.5674 17.194266]",
+          "Candidate: Invalid filled polygon 12 for zone 'GND_F_Cu': Ring Self-intersection[102.1545 49.855]"
+        ]
+      },
+      "In1.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[82.145315 49.855002]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "In2.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 2 for zone 'GND_In2_Cu': Ring Self-intersection[53.9978 30.764966]",
+          "Candidate: Invalid filled polygon 4 for zone 'GND_In2_Cu': Ring Self-intersection[42.7428 14.499666]",
+          "Candidate: Invalid filled polygon 5 for zone 'GND_In2_Cu': Ring Self-intersection[80.256233 4.969562]"
+        ]
+      }
+    }
+  },
+  "case10": {
+    "original_sha256": "687acf8fbb8d0dd313c1e500b675e00f7dbacfc6df0ffc50a563c1c53c2250c8",
+    "input": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/D+",
+            "neg_net": "/D-",
+            "paths": {
+              "/D+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/D-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 274,
+        "observed": 274,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "refilled": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/D+",
+            "neg_net": "/D-",
+            "paths": {
+              "/D+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/D-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 274,
+        "observed": 274,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "pairs_identical": true,
+    "ground": {}
+  },
+  "case11": {
+    "original_sha256": "3060bcabf6bd3cc770f3611bec2ef7c973ab5b766fd7e812927ffe056ae47861",
+    "input": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/Ethernet/PHY_RD+",
+            "neg_net": "/Ethernet/PHY_RD-",
+            "paths": {
+              "/Ethernet/PHY_RD+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/Ethernet/PHY_RD-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          },
+          {
+            "pos_net": "/Ethernet/PHY_TD+",
+            "neg_net": "/Ethernet/PHY_TD-",
+            "paths": {
+              "/Ethernet/PHY_TD+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/Ethernet/PHY_TD-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 270,
+        "observed": 270,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "refilled": {
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/Ethernet/PHY_RD+",
+            "neg_net": "/Ethernet/PHY_RD-",
+            "paths": {
+              "/Ethernet/PHY_RD+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/Ethernet/PHY_RD-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          },
+          {
+            "pos_net": "/Ethernet/PHY_TD+",
+            "neg_net": "/Ethernet/PHY_TD-",
+            "paths": {
+              "/Ethernet/PHY_TD+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/Ethernet/PHY_TD-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 270,
+        "observed": 270,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [
+        {
+          "layer": "In2.Cu",
+          "net1": "GND",
+          "net2": "+3.3V",
+          "overlap_mm2": 9.80171
+        }
+      ],
+      "vip": []
+    },
+    "pairs_identical": true,
+    "ground": {
+      "B.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_B_Cu': Ring Self-intersection[20.1295 46.392057]",
+          "Candidate: Invalid filled polygon 4 for zone 'GND_B_Cu': Ring Self-intersection[34.2553 40.622357]"
+        ]
+      },
+      "F.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Baseline: Invalid filled polygon 20 for zone 'GND_F_Cu': Self-intersection[7.38370000000001 54.4087]",
+          "Candidate: Invalid filled polygon 0 for zone 'GND_F_Cu': Ring Self-intersection[6.3065 58.216]",
+          "Candidate: Invalid filled polygon 1 for zone 'GND_F_Cu': Ring Self-intersection[38.9305 48.673002]",
+          "Candidate: Invalid filled polygon 2 for zone 'GND_F_Cu': Ring Self-intersection[25.170499 59.114411]",
+          "Candidate: Invalid filled polygon 4 for zone 'GND_F_Cu': Ring Self-intersection[12.4135 34.045]"
+        ]
+      },
+      "In1.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In1_Cu': Ring Self-intersection[35.609774 33.980457]",
+          "Saved fills are required on both boards"
+        ]
+      },
+      "In2.Cu": {
+        "status": "UNKNOWN",
+        "issues": [
+          "Candidate: Invalid filled polygon 0 for zone 'GND_In2_Cu': Ring Self-intersection[32.9962 14.329057]",
+          "Candidate: Invalid filled polygon 1 for zone 'GND_In2_Cu': Ring Self-intersection[19.3352 44.410557]"
+        ]
+      }
+    }
+  }
+}

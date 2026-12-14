@@ -1,0 +1,1266 @@
+{
+  "synthetic_control": {
+    "layer": "F.Cu",
+    "start_xy_mm": [
+      0.0,
+      0.0
+    ],
+    "last_copper_contact_xy_mm": [
+      2.0,
+      0.0
+    ],
+    "trace_prefix_mm": 6.0,
+    "direct_inside_pad_mm": 2.0,
+    "bypassed_centerline_mm": 4.0
+  },
+  "boards": {
+    "nominal-width": {
+      "board_sha256": "f6128ec4a57fcb3f88acaeb3970c66d0529ed581c6ae9577406e9f49719f18e0",
+      "spec_sha256": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+      "pairs": [
+        {
+          "pos_net": "/M0_P",
+          "neg_net": "/M0_N",
+          "status": "PASS",
+          "skew_mm": 0.09966210432157396,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.09966210432157396,
+          "paths": {
+            "/M0_P": {
+              "raw_centerline_mm": 13.525014432532375,
+              "terminal_observations": [
+                {
+                  "pad": "U3-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.767,
+                    6.75
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.303,
+                    6.75
+                  ],
+                  "trace_prefix_mm": 0.46399999999999864,
+                  "direct_inside_pad_mm": 0.46399999999999864,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 13.525014432532375
+            },
+            "/M0_N": {
+              "raw_centerline_mm": 13.425352328210801,
+              "terminal_observations": [
+                {
+                  "pad": "U3-3",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.767,
+                    7.15
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.302999999999997,
+                    7.15
+                  ],
+                  "trace_prefix_mm": 0.4640000000000022,
+                  "direct_inside_pad_mm": 0.4640000000000022,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 13.425352328210801
+            }
+          }
+        },
+        {
+          "pos_net": "/M1_P",
+          "neg_net": "/M1_N",
+          "status": "PASS",
+          "skew_mm": 0.10021916267340103,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.10021916267340103,
+          "paths": {
+            "/M1_P": {
+              "raw_centerline_mm": 11.02529272351596,
+              "terminal_observations": [
+                {
+                  "pad": "U3-5",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    7.95
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.302999999999997,
+                    7.95
+                  ],
+                  "trace_prefix_mm": 0.46300000000000097,
+                  "direct_inside_pad_mm": 0.46300000000000097,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 11.02529272351596
+            },
+            "/M1_N": {
+              "raw_centerline_mm": 10.92507356084256,
+              "terminal_observations": [
+                {
+                  "pad": "U3-6",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    8.35
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.303000000000004,
+                    8.35
+                  ],
+                  "trace_prefix_mm": 0.46299999999999386,
+                  "direct_inside_pad_mm": 0.46299999999999386,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 10.92507356084256
+            }
+          }
+        },
+        {
+          "pos_net": "/M2_P",
+          "neg_net": "/M2_N",
+          "status": "PASS",
+          "skew_mm": 0.10014714059796859,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.10014714059796859,
+          "paths": {
+            "/M2_P": {
+              "raw_centerline_mm": 12.909527967721003,
+              "terminal_observations": [
+                {
+                  "pad": "U3-7",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    8.75
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.303,
+                    8.75
+                  ],
+                  "trace_prefix_mm": 0.4629999999999974,
+                  "direct_inside_pad_mm": 0.4629999999999974,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 12.909527967721003
+            },
+            "/M2_N": {
+              "raw_centerline_mm": 12.809380827123034,
+              "terminal_observations": [
+                {
+                  "pad": "U3-8",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    9.15
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.302999999999997,
+                    9.15
+                  ],
+                  "trace_prefix_mm": 0.46300000000000097,
+                  "direct_inside_pad_mm": 0.46300000000000097,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 12.809380827123034
+            }
+          }
+        },
+        {
+          "pos_net": "/M3_P",
+          "neg_net": "/M3_N",
+          "status": "PASS",
+          "skew_mm": 0.10024726059600653,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.10024726059600653,
+          "paths": {
+            "/M3_P": {
+              "raw_centerline_mm": 13.397912012345792,
+              "terminal_observations": [
+                {
+                  "pad": "U3-10",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    9.95
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.302999999999997,
+                    9.95
+                  ],
+                  "trace_prefix_mm": 0.4630000000000009,
+                  "direct_inside_pad_mm": 0.46300000000000097,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 13.397912012345792
+            },
+            "/M3_N": {
+              "raw_centerline_mm": 13.297664751749785,
+              "terminal_observations": [
+                {
+                  "pad": "U3-11",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    10.35
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.303000000000004,
+                    10.35
+                  ],
+                  "trace_prefix_mm": 0.46299999999999386,
+                  "direct_inside_pad_mm": 0.46299999999999386,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 13.297664751749785
+            }
+          }
+        },
+        {
+          "pos_net": "/U2D_P",
+          "neg_net": "/U2D_N",
+          "status": "FAIL",
+          "skew_mm": 2.941910331497942,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 3.7776734726632384,
+          "paths": {
+            "/U2D_P": {
+              "raw_centerline_mm": 11.516303894381215,
+              "terminal_observations": [
+                {
+                  "pad": "R2-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    38.755,
+                    8.609
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    39.005,
+                    8.609
+                  ],
+                  "trace_prefix_mm": 0.24999999999999997,
+                  "direct_inside_pad_mm": 0.25,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "USB1-3",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    8.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    45.8,
+                    8.7178
+                  ],
+                  "trace_prefix_mm": 0.990215713884865,
+                  "direct_inside_pad_mm": 0.9259788550501628,
+                  "bypassed_centerline_mm": 0.0642368588347022
+                }
+              ],
+              "with_proven_pad_chords_mm": 11.452067035546513
+            },
+            "/U2D_N": {
+              "raw_centerline_mm": 8.574393562883273,
+              "terminal_observations": [
+                {
+                  "pad": "R3-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    39.325,
+                    10.509
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    39.6,
+                    10.509
+                  ],
+                  "trace_prefix_mm": 0.27499999999999863,
+                  "direct_inside_pad_mm": 0.2749999999999986,
+                  "bypassed_centerline_mm": 5.551115123125783e-17
+                },
+                {
+                  "pad": "USB1-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    10.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    45.8,
+                    10.5
+                  ],
+                  "trace_prefix_mm": 1.8000000000000043,
+                  "direct_inside_pad_mm": 0.9000000000000057,
+                  "bypassed_centerline_mm": 0.8999999999999986
+                }
+              ],
+              "with_proven_pad_chords_mm": 7.6743935628832745
+            }
+          }
+        },
+        {
+          "pos_net": "/U2_P",
+          "neg_net": "/U2_N",
+          "status": "FAIL",
+          "skew_mm": 3.469499330335541,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 3.469499330335541,
+          "paths": {
+            "/U2_P": {
+              "raw_centerline_mm": 16.226457414738423,
+              "terminal_observations": [
+                {
+                  "pad": "R2-1",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    37.739,
+                    8.609
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    37.489,
+                    8.609
+                  ],
+                  "trace_prefix_mm": 0.24999999999999997,
+                  "direct_inside_pad_mm": 0.25,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "U3-23",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    27.55,
+                    11.534
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    27.55,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.46299999999999913,
+                  "direct_inside_pad_mm": 0.4629999999999992,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 16.226457414738423
+            },
+            "/U2_N": {
+              "raw_centerline_mm": 19.695956745073964,
+              "terminal_observations": [
+                {
+                  "pad": "R3-1",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    39.325,
+                    11.525
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    39.6,
+                    11.525
+                  ],
+                  "trace_prefix_mm": 0.27499999999999863,
+                  "direct_inside_pad_mm": 0.2749999999999986,
+                  "bypassed_centerline_mm": 5.551115123125783e-17
+                },
+                {
+                  "pad": "U3-22",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    27.15,
+                    11.534
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    27.15,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.4629999999999992,
+                  "direct_inside_pad_mm": 0.4629999999999992,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 19.695956745073964
+            }
+          }
+        },
+        {
+          "pos_net": "/U3SRX_P",
+          "neg_net": "/U3SRX_N",
+          "status": "PASS",
+          "skew_mm": 0.100026762201189,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 2.697403231875377,
+          "paths": {
+            "/U3SRX_P": {
+              "raw_centerline_mm": 34.965322661785706,
+              "terminal_observations": [
+                {
+                  "pad": "U3-14",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    23.95,
+                    11.533
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    23.95,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.46400000000000047,
+                  "direct_inside_pad_mm": 0.4640000000000004,
+                  "bypassed_centerline_mm": 5.551115123125783e-17
+                },
+                {
+                  "pad": "USB1-9",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    13.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    46.289300000000004,
+                    13.850000000000001
+                  ],
+                  "trace_prefix_mm": 3.1369823350982027,
+                  "direct_inside_pad_mm": 0.5396058654240147,
+                  "bypassed_centerline_mm": 2.597376469674188
+                }
+              ],
+              "with_proven_pad_chords_mm": 32.36794619211152
+            },
+            "/U3SRX_N": {
+              "raw_centerline_mm": 35.065349423986895,
+              "terminal_observations": [
+                {
+                  "pad": "U3-15",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    24.35,
+                    11.533
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    24.35,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.4640000000000004,
+                  "direct_inside_pad_mm": 0.4640000000000004,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "USB1-8",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    11.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    45.8,
+                    11.5
+                  ],
+                  "trace_prefix_mm": 0.9000000000000056,
+                  "direct_inside_pad_mm": 0.9000000000000057,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 35.065349423986895
+            }
+          }
+        },
+        {
+          "pos_net": "/U3STX_P",
+          "neg_net": "/U3STX_N",
+          "status": "PASS",
+          "skew_mm": 0.0996579064284191,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.3429256926510984,
+          "paths": {
+            "/U3STX_P": {
+              "raw_centerline_mm": 10.650533538285963,
+              "terminal_observations": [
+                {
+                  "pad": "C1-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    42.157,
+                    11.859
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    42.157,
+                    11.584
+                  ],
+                  "trace_prefix_mm": 0.27500000000000036,
+                  "direct_inside_pad_mm": 0.27500000000000036,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "USB1-6",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    7.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    45.8,
+                    7.5
+                  ],
+                  "trace_prefix_mm": 0.9000000000000056,
+                  "direct_inside_pad_mm": 0.9000000000000057,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 10.650533538285963
+            },
+            "/U3STX_N": {
+              "raw_centerline_mm": 10.550875631857544,
+              "terminal_observations": [
+                {
+                  "pad": "C2-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    41.564,
+                    7.706
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    41.564,
+                    7.431
+                  ],
+                  "trace_prefix_mm": 0.27500000000000036,
+                  "direct_inside_pad_mm": 0.27500000000000036,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "USB1-5",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    5.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    46.1795,
+                    5.149999999999999
+                  ],
+                  "trace_prefix_mm": 0.8705000000000069,
+                  "direct_inside_pad_mm": 0.6272322137773273,
+                  "bypassed_centerline_mm": 0.24326778622267964
+                }
+              ],
+              "with_proven_pad_chords_mm": 10.307607845634864
+            }
+          }
+        },
+        {
+          "pos_net": "/U3TX_P",
+          "neg_net": "/U3TX_N",
+          "status": "PASS",
+          "skew_mm": 0.09996590949671713,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.09996590949671713,
+          "paths": {
+            "/U3TX_P": {
+              "raw_centerline_mm": 29.51093769113842,
+              "terminal_observations": [
+                {
+                  "pad": "U3-18",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    25.55,
+                    11.534
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    25.55,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.46299999999999925,
+                  "direct_inside_pad_mm": 0.4629999999999992,
+                  "bypassed_centerline_mm": 5.551115123125783e-17
+                },
+                {
+                  "pad": "C1-1",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    41.141,
+                    11.859
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    41.391,
+                    12.108999999999998
+                  ],
+                  "trace_prefix_mm": 0.3535533905932725,
+                  "direct_inside_pad_mm": 0.3535533905932725,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 29.51093769113842
+            },
+            "/U3TX_N": {
+              "raw_centerline_mm": 29.410971781641702,
+              "terminal_observations": [
+                {
+                  "pad": "C2-1",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    40.548,
+                    7.706
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    40.297999999999995,
+                    7.706
+                  ],
+                  "trace_prefix_mm": 0.25000000000000705,
+                  "direct_inside_pad_mm": 0.2500000000000071,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "U3-19",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    25.95,
+                    11.534
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    25.95,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.4629999999999992,
+                  "direct_inside_pad_mm": 0.4629999999999992,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 29.410971781641702
+            }
+          }
+        }
+      ]
+    },
+    "removed-bypass": {
+      "board_sha256": "5acb14e3494330346c1dcb4b5612bda4b1b086e11e59e433f8acb5783a316ab6",
+      "spec_sha256": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+      "pairs": [
+        {
+          "pos_net": "/M0_P",
+          "neg_net": "/M0_N",
+          "status": "PASS",
+          "skew_mm": 0.09966210432157396,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.09966210432157396,
+          "paths": {
+            "/M0_P": {
+              "raw_centerline_mm": 13.525014432532375,
+              "terminal_observations": [
+                {
+                  "pad": "U3-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.767,
+                    6.75
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.303,
+                    6.75
+                  ],
+                  "trace_prefix_mm": 0.46399999999999864,
+                  "direct_inside_pad_mm": 0.46399999999999864,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 13.525014432532375
+            },
+            "/M0_N": {
+              "raw_centerline_mm": 13.425352328210801,
+              "terminal_observations": [
+                {
+                  "pad": "U3-3",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.767,
+                    7.15
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.302999999999997,
+                    7.15
+                  ],
+                  "trace_prefix_mm": 0.4640000000000022,
+                  "direct_inside_pad_mm": 0.4640000000000022,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 13.425352328210801
+            }
+          }
+        },
+        {
+          "pos_net": "/M1_P",
+          "neg_net": "/M1_N",
+          "status": "PASS",
+          "skew_mm": 0.10021916267340103,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.10021916267340103,
+          "paths": {
+            "/M1_P": {
+              "raw_centerline_mm": 11.02529272351596,
+              "terminal_observations": [
+                {
+                  "pad": "U3-5",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    7.95
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.302999999999997,
+                    7.95
+                  ],
+                  "trace_prefix_mm": 0.46300000000000097,
+                  "direct_inside_pad_mm": 0.46300000000000097,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 11.02529272351596
+            },
+            "/M1_N": {
+              "raw_centerline_mm": 10.92507356084256,
+              "terminal_observations": [
+                {
+                  "pad": "U3-6",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    8.35
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.303000000000004,
+                    8.35
+                  ],
+                  "trace_prefix_mm": 0.46299999999999386,
+                  "direct_inside_pad_mm": 0.46299999999999386,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 10.92507356084256
+            }
+          }
+        },
+        {
+          "pos_net": "/M2_P",
+          "neg_net": "/M2_N",
+          "status": "PASS",
+          "skew_mm": 0.10014714059796859,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.10014714059796859,
+          "paths": {
+            "/M2_P": {
+              "raw_centerline_mm": 12.909527967721003,
+              "terminal_observations": [
+                {
+                  "pad": "U3-7",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    8.75
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.303,
+                    8.75
+                  ],
+                  "trace_prefix_mm": 0.4629999999999974,
+                  "direct_inside_pad_mm": 0.4629999999999974,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 12.909527967721003
+            },
+            "/M2_N": {
+              "raw_centerline_mm": 12.809380827123034,
+              "terminal_observations": [
+                {
+                  "pad": "U3-8",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    9.15
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.302999999999997,
+                    9.15
+                  ],
+                  "trace_prefix_mm": 0.46300000000000097,
+                  "direct_inside_pad_mm": 0.46300000000000097,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 12.809380827123034
+            }
+          }
+        },
+        {
+          "pos_net": "/M3_P",
+          "neg_net": "/M3_N",
+          "status": "PASS",
+          "skew_mm": 0.10024726059600653,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.10024726059600653,
+          "paths": {
+            "/M3_P": {
+              "raw_centerline_mm": 13.397912012345792,
+              "terminal_observations": [
+                {
+                  "pad": "U3-10",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    9.95
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.302999999999997,
+                    9.95
+                  ],
+                  "trace_prefix_mm": 0.4630000000000009,
+                  "direct_inside_pad_mm": 0.46300000000000097,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 13.397912012345792
+            },
+            "/M3_N": {
+              "raw_centerline_mm": 13.297664751749785,
+              "terminal_observations": [
+                {
+                  "pad": "U3-11",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    22.766,
+                    10.35
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    22.303000000000004,
+                    10.35
+                  ],
+                  "trace_prefix_mm": 0.46299999999999386,
+                  "direct_inside_pad_mm": 0.46299999999999386,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 13.297664751749785
+            }
+          }
+        },
+        {
+          "pos_net": "/U2D_P",
+          "neg_net": "/U2D_N",
+          "status": "FAIL",
+          "skew_mm": 3.8419103314979406,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 3.7776734726632384,
+          "paths": {
+            "/U2D_P": {
+              "raw_centerline_mm": 11.516303894381215,
+              "terminal_observations": [
+                {
+                  "pad": "R2-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    38.755,
+                    8.609
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    39.005,
+                    8.609
+                  ],
+                  "trace_prefix_mm": 0.24999999999999997,
+                  "direct_inside_pad_mm": 0.25,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "USB1-3",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    8.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    45.8,
+                    8.7178
+                  ],
+                  "trace_prefix_mm": 0.990215713884865,
+                  "direct_inside_pad_mm": 0.9259788550501628,
+                  "bypassed_centerline_mm": 0.0642368588347022
+                }
+              ],
+              "with_proven_pad_chords_mm": 11.452067035546513
+            },
+            "/U2D_N": {
+              "raw_centerline_mm": 7.6743935628832745,
+              "terminal_observations": [
+                {
+                  "pad": "R3-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    39.325,
+                    10.509
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    39.6,
+                    10.509
+                  ],
+                  "trace_prefix_mm": 0.27499999999999863,
+                  "direct_inside_pad_mm": 0.2749999999999986,
+                  "bypassed_centerline_mm": 5.551115123125783e-17
+                },
+                {
+                  "pad": "USB1-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    10.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    45.8,
+                    10.5
+                  ],
+                  "trace_prefix_mm": 0.9000000000000057,
+                  "direct_inside_pad_mm": 0.9000000000000057,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 7.6743935628832745
+            }
+          }
+        },
+        {
+          "pos_net": "/U2_P",
+          "neg_net": "/U2_N",
+          "status": "FAIL",
+          "skew_mm": 3.469499330335541,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 3.469499330335541,
+          "paths": {
+            "/U2_P": {
+              "raw_centerline_mm": 16.226457414738423,
+              "terminal_observations": [
+                {
+                  "pad": "R2-1",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    37.739,
+                    8.609
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    37.489,
+                    8.609
+                  ],
+                  "trace_prefix_mm": 0.24999999999999997,
+                  "direct_inside_pad_mm": 0.25,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "U3-23",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    27.55,
+                    11.534
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    27.55,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.46299999999999913,
+                  "direct_inside_pad_mm": 0.4629999999999992,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 16.226457414738423
+            },
+            "/U2_N": {
+              "raw_centerline_mm": 19.695956745073964,
+              "terminal_observations": [
+                {
+                  "pad": "R3-1",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    39.325,
+                    11.525
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    39.6,
+                    11.525
+                  ],
+                  "trace_prefix_mm": 0.27499999999999863,
+                  "direct_inside_pad_mm": 0.2749999999999986,
+                  "bypassed_centerline_mm": 5.551115123125783e-17
+                },
+                {
+                  "pad": "U3-22",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    27.15,
+                    11.534
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    27.15,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.4629999999999992,
+                  "direct_inside_pad_mm": 0.4629999999999992,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 19.695956745073964
+            }
+          }
+        },
+        {
+          "pos_net": "/U3SRX_P",
+          "neg_net": "/U3SRX_N",
+          "status": "PASS",
+          "skew_mm": 0.100026762201189,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 2.697403231875377,
+          "paths": {
+            "/U3SRX_P": {
+              "raw_centerline_mm": 34.965322661785706,
+              "terminal_observations": [
+                {
+                  "pad": "U3-14",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    23.95,
+                    11.533
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    23.95,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.46400000000000047,
+                  "direct_inside_pad_mm": 0.4640000000000004,
+                  "bypassed_centerline_mm": 5.551115123125783e-17
+                },
+                {
+                  "pad": "USB1-9",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    13.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    46.289300000000004,
+                    13.850000000000001
+                  ],
+                  "trace_prefix_mm": 3.1369823350982027,
+                  "direct_inside_pad_mm": 0.5396058654240147,
+                  "bypassed_centerline_mm": 2.597376469674188
+                }
+              ],
+              "with_proven_pad_chords_mm": 32.36794619211152
+            },
+            "/U3SRX_N": {
+              "raw_centerline_mm": 35.065349423986895,
+              "terminal_observations": [
+                {
+                  "pad": "U3-15",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    24.35,
+                    11.533
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    24.35,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.4640000000000004,
+                  "direct_inside_pad_mm": 0.4640000000000004,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "USB1-8",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    11.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    45.8,
+                    11.5
+                  ],
+                  "trace_prefix_mm": 0.9000000000000056,
+                  "direct_inside_pad_mm": 0.9000000000000057,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 35.065349423986895
+            }
+          }
+        },
+        {
+          "pos_net": "/U3STX_P",
+          "neg_net": "/U3STX_N",
+          "status": "PASS",
+          "skew_mm": 0.0996579064284191,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.3429256926510984,
+          "paths": {
+            "/U3STX_P": {
+              "raw_centerline_mm": 10.650533538285963,
+              "terminal_observations": [
+                {
+                  "pad": "C1-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    42.157,
+                    11.859
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    42.157,
+                    11.584
+                  ],
+                  "trace_prefix_mm": 0.27500000000000036,
+                  "direct_inside_pad_mm": 0.27500000000000036,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "USB1-6",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    7.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    45.8,
+                    7.5
+                  ],
+                  "trace_prefix_mm": 0.9000000000000056,
+                  "direct_inside_pad_mm": 0.9000000000000057,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 10.650533538285963
+            },
+            "/U3STX_N": {
+              "raw_centerline_mm": 10.550875631857544,
+              "terminal_observations": [
+                {
+                  "pad": "C2-2",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    41.564,
+                    7.706
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    41.564,
+                    7.431
+                  ],
+                  "trace_prefix_mm": 0.27500000000000036,
+                  "direct_inside_pad_mm": 0.27500000000000036,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "USB1-5",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    46.7,
+                    5.5
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    46.1795,
+                    5.149999999999999
+                  ],
+                  "trace_prefix_mm": 0.8705000000000069,
+                  "direct_inside_pad_mm": 0.6272322137773273,
+                  "bypassed_centerline_mm": 0.24326778622267964
+                }
+              ],
+              "with_proven_pad_chords_mm": 10.307607845634864
+            }
+          }
+        },
+        {
+          "pos_net": "/U3TX_P",
+          "neg_net": "/U3TX_N",
+          "status": "PASS",
+          "skew_mm": 0.09996590949671713,
+          "max_skew_mm": 0.2,
+          "with_proven_pad_chords_skew_mm": 0.09996590949671713,
+          "paths": {
+            "/U3TX_P": {
+              "raw_centerline_mm": 29.51093769113842,
+              "terminal_observations": [
+                {
+                  "pad": "U3-18",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    25.55,
+                    11.534
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    25.55,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.46299999999999925,
+                  "direct_inside_pad_mm": 0.4629999999999992,
+                  "bypassed_centerline_mm": 5.551115123125783e-17
+                },
+                {
+                  "pad": "C1-1",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    41.141,
+                    11.859
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    41.391,
+                    12.108999999999998
+                  ],
+                  "trace_prefix_mm": 0.3535533905932725,
+                  "direct_inside_pad_mm": 0.3535533905932725,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 29.51093769113842
+            },
+            "/U3TX_N": {
+              "raw_centerline_mm": 29.410971781641702,
+              "terminal_observations": [
+                {
+                  "pad": "C2-1",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    40.548,
+                    7.706
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    40.297999999999995,
+                    7.706
+                  ],
+                  "trace_prefix_mm": 0.25000000000000705,
+                  "direct_inside_pad_mm": 0.2500000000000071,
+                  "bypassed_centerline_mm": 0.0
+                },
+                {
+                  "pad": "U3-19",
+                  "layer": "F.Cu",
+                  "start_xy_mm": [
+                    25.95,
+                    11.534
+                  ],
+                  "last_copper_contact_xy_mm": [
+                    25.95,
+                    11.997
+                  ],
+                  "trace_prefix_mm": 0.4629999999999992,
+                  "direct_inside_pad_mm": 0.4629999999999992,
+                  "bypassed_centerline_mm": 0.0
+                }
+              ],
+              "with_proven_pad_chords_mm": 29.410971781641702
+            }
+          }
+        }
+      ]
+    }
+  }
+}

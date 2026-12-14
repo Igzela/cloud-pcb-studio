@@ -1,0 +1,518 @@
+{
+  "input_sha256": {
+    "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/routed.kicad_pcb": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+    "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/effective_spec.json": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+    "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/blind_run_report.json": "33b8ae86f45fd695928db844c03ef7c1fc13a499d515d94cdae444a2488638a0",
+    "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/dense_escape_candidate/micro_escape/board_unrouted.kicad_pcb": "2050938ae173716bc67bb740fed9027a6f3de431e2526729766b060a5805ce25",
+    "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/dense_escape_candidate/micro_escape/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce"
+  },
+  "manifest_sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418",
+  "imported_source_sha256": {
+    "cloud_pcb/general_solver/direct_repair.py": "bd2f4bca93ec232508fa730fc4bbaa104797f5c18b6c1c4173c1ea4cbb7f50ed",
+    "cloud_pcb/general_solver/electrical.py": "4d9c021541e5bdb52b3c5afe5bf2afd2756f9dc6be45ab99cf9593da31aa99b7",
+    "cloud_pcb/general_solver/geometry.py": "2a710efb273665b7177877bf68023579ae19a560f43ba167f88954c383524285",
+    "cloud_pcb/general_solver/run_blind.py": "e4e4901761f3210c8d23a8ba7dcc5d2da7d5a4094ef34c427670a08d2ccd162a",
+    "cloud_pcb/general_solver/semantics.py": "8a00188c3ca9917aeee9dfc493b83ef7be6a4bd31c1005b5727aeb7391e6a907",
+    "cloud_pcb/layout_route/dsn_ses_bridge.py": "5bd655e942032e7ac0766a106c747f592791871120761b4b421173eef1b5e446"
+  },
+  "prior_fixed_link_control": {
+    "evidence": "artifacts/optimization/runs/20261126T012118417153Z-local-output-preroute/case5/dense_escape_candidate/micro_escape/local_output_preroute.json",
+    "evidence_sha256": "56190119e72d86ac0da3b365fd658413ba5d06899f92d9dd026e119e6bcff876",
+    "manifest_sha256": "b5b77af243e527744198f7fd043f65613f7a631fb316d68162c8bd7aef643125",
+    "hausdorff_distance_mm": 0.0005
+  },
+  "scope": "geometric feasibility screen only; saved copper, assembly and independent gates not regenerated",
+  "target": {
+    "component": "C22",
+    "owner": "U3",
+    "net": "Net-(U3-DVDD10_UPS)",
+    "return_net": "GND",
+    "source_pin": "27",
+    "cap_pin": "1",
+    "original_pose": [
+      31.489,
+      12.849,
+      0.0
+    ],
+    "original_signal_pad_xy": [
+      30.981,
+      12.849
+    ],
+    "owner_pad_xy": [
+      28.7335,
+      9.95
+    ],
+    "ground_via_xy": [
+      31.997,
+      13.699
+    ],
+    "original_ground_stub_mm": 0.85
+  },
+  "search": {
+    "grid_step_mm": 0.25,
+    "grid_radius_mm": 2.0,
+    "angles_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "body_margin_mm": 0.28,
+    "in_plane_edge_clearance_mm": 0.5,
+    "routed_class_width_mm": 0.16,
+    "minimum_screen_clearance_mm": 0.151,
+    "physical_clearance_in_dsn_mm": 0.125
+  },
+  "original_pose_result": {
+    "frozen_rest": "link_escape",
+    "protected_and_ground": "link_escape",
+    "unrouted_ground_skeleton": {
+      "pose_xy_angle": [
+        31.489,
+        12.849,
+        0.0
+      ],
+      "displacement_mm": 0.0,
+      "fixed_return_not_longer": true,
+      "copper_gap_mm": 0.189408,
+      "link_mm": 4.148906,
+      "return_mm": 0.85,
+      "link_points_xy": [
+        [
+          28.7335,
+          9.95
+        ],
+        [
+          29.278,
+          9.95
+        ],
+        [
+          30.981,
+          11.653
+        ],
+        [
+          30.981,
+          12.849
+        ]
+      ],
+      "return_points_xy": [
+        [
+          31.997,
+          12.849
+        ],
+        [
+          31.997,
+          13.699
+        ]
+      ]
+    }
+  },
+  "pose_rejections": {
+    "body_clearance": 340
+  },
+  "strategies": {
+    "frozen_rest": {
+      "counts": {
+        "pad_clearance": 374,
+        "link_escape": 74
+      },
+      "qualifying_return_count": 0,
+      "best": []
+    },
+    "protected_and_ground": {
+      "counts": {
+        "pad_clearance": 368,
+        "link_escape": 80
+      },
+      "qualifying_return_count": 0,
+      "best": []
+    },
+    "unrouted_ground_skeleton": {
+      "counts": {
+        "link_escape": 87,
+        "path_pair": 208,
+        "return_escape": 17,
+        "pad_clearance": 136
+      },
+      "qualifying_return_count": 36,
+      "best": [
+        {
+          "pose_xy_angle": [
+            31.489,
+            12.599,
+            270.0
+          ],
+          "displacement_mm": 0.25,
+          "fixed_return_not_longer": true,
+          "copper_gap_mm": 0.22,
+          "link_mm": 3.642331,
+          "return_mm": 0.80242,
+          "link_points_xy": [
+            [
+              28.7335,
+              9.95
+            ],
+            [
+              29.348,
+              9.95
+            ],
+            [
+              31.489,
+              12.091
+            ]
+          ],
+          "return_points_xy": [
+            [
+              31.489,
+              13.107
+            ],
+            [
+              31.997,
+              13.615
+            ],
+            [
+              31.997,
+              13.699
+            ]
+          ]
+        },
+        {
+          "pose_xy_angle": [
+            31.489,
+            12.849,
+            270.0
+          ],
+          "displacement_mm": 0.0,
+          "fixed_return_not_longer": true,
+          "copper_gap_mm": 0.189408,
+          "link_mm": 3.851326,
+          "return_mm": 0.649661,
+          "link_points_xy": [
+            [
+              28.7335,
+              9.95
+            ],
+            [
+              29.278,
+              9.95
+            ],
+            [
+              31.489,
+              12.161
+            ],
+            [
+              31.489,
+              12.341
+            ]
+          ],
+          "return_points_xy": [
+            [
+              31.489,
+              13.357
+            ],
+            [
+              31.831,
+              13.699
+            ],
+            [
+              31.997,
+              13.699
+            ]
+          ]
+        },
+        {
+          "pose_xy_angle": [
+            31.239,
+            13.099,
+            270.0
+          ],
+          "displacement_mm": 0.353553,
+          "fixed_return_not_longer": true,
+          "copper_gap_mm": 0.189408,
+          "link_mm": 3.997773,
+          "return_mm": 0.796108,
+          "link_points_xy": [
+            [
+              28.7335,
+              9.95
+            ],
+            [
+              29.278,
+              9.95
+            ],
+            [
+              31.239,
+              11.911
+            ],
+            [
+              31.239,
+              12.591
+            ]
+          ],
+          "return_points_xy": [
+            [
+              31.239,
+              13.607
+            ],
+            [
+              31.331,
+              13.699
+            ],
+            [
+              31.997,
+              13.699
+            ]
+          ]
+        },
+        {
+          "pose_xy_angle": [
+            31.489,
+            13.099,
+            270.0
+          ],
+          "displacement_mm": 0.25,
+          "fixed_return_not_longer": true,
+          "copper_gap_mm": 0.189408,
+          "link_mm": 4.101326,
+          "return_mm": 0.546108,
+          "link_points_xy": [
+            [
+              28.7335,
+              9.95
+            ],
+            [
+              29.278,
+              9.95
+            ],
+            [
+              31.489,
+              12.161
+            ],
+            [
+              31.489,
+              12.591
+            ]
+          ],
+          "return_points_xy": [
+            [
+              31.489,
+              13.607
+            ],
+            [
+              31.581,
+              13.699
+            ],
+            [
+              31.997,
+              13.699
+            ]
+          ]
+        },
+        {
+          "pose_xy_angle": [
+            31.489,
+            12.849,
+            0.0
+          ],
+          "displacement_mm": 0.0,
+          "fixed_return_not_longer": true,
+          "copper_gap_mm": 0.189408,
+          "link_mm": 4.148906,
+          "return_mm": 0.85,
+          "link_points_xy": [
+            [
+              28.7335,
+              9.95
+            ],
+            [
+              29.278,
+              9.95
+            ],
+            [
+              30.981,
+              11.653
+            ],
+            [
+              30.981,
+              12.849
+            ]
+          ],
+          "return_points_xy": [
+            [
+              31.997,
+              12.849
+            ],
+            [
+              31.997,
+              13.699
+            ]
+          ]
+        },
+        {
+          "pose_xy_angle": [
+            30.989,
+            13.099,
+            0.0
+          ],
+          "displacement_mm": 0.559017,
+          "fixed_return_not_longer": true,
+          "copper_gap_mm": 0.189408,
+          "link_mm": 4.191799,
+          "return_mm": 0.807107,
+          "link_points_xy": [
+            [
+              28.7335,
+              9.95
+            ],
+            [
+              29.278,
+              9.95
+            ],
+            [
+              30.481,
+              11.153
+            ],
+            [
+              30.481,
+              13.099
+            ]
+          ],
+          "return_points_xy": [
+            [
+              31.497,
+              13.099
+            ],
+            [
+              31.997,
+              13.599
+            ],
+            [
+              31.997,
+              13.699
+            ]
+          ]
+        },
+        {
+          "pose_xy_angle": [
+            31.739,
+            13.099,
+            270.0
+          ],
+          "displacement_mm": 0.353553,
+          "fixed_return_not_longer": true,
+          "copper_gap_mm": 0.189408,
+          "link_mm": 4.20488,
+          "return_mm": 0.296108,
+          "link_points_xy": [
+            [
+              28.7335,
+              9.95
+            ],
+            [
+              29.278,
+              9.95
+            ],
+            [
+              31.739,
+              12.411
+            ],
+            [
+              31.739,
+              12.591
+            ]
+          ],
+          "return_points_xy": [
+            [
+              31.739,
+              13.607
+            ],
+            [
+              31.831,
+              13.699
+            ],
+            [
+              31.997,
+              13.699
+            ]
+          ]
+        },
+        {
+          "pose_xy_angle": [
+            31.239,
+            13.349,
+            270.0
+          ],
+          "displacement_mm": 0.559017,
+          "fixed_return_not_longer": true,
+          "copper_gap_mm": 0.189408,
+          "link_mm": 4.247773,
+          "return_mm": 0.823446,
+          "link_points_xy": [
+            [
+              28.7335,
+              9.95
+            ],
+            [
+              29.278,
+              9.95
+            ],
+            [
+              31.239,
+              11.911
+            ],
+            [
+              31.239,
+              12.841
+            ]
+          ],
+          "return_points_xy": [
+            [
+              31.239,
+              13.857
+            ],
+            [
+              31.839,
+              13.857
+            ],
+            [
+              31.997,
+              13.699
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "mandatory_egress": {
+    "point_xy": [
+      29.278,
+      9.95
+    ],
+    "frozen_copper_obstacles": [
+      {
+        "net": "Net-(U3-VDD5)",
+        "kind": "Segment",
+        "min_edge_to_centerline_mm": 0.20086,
+        "required_mm": 0.231,
+        "position_xy": null
+      },
+      {
+        "net": "Net-(U3-VDD5)",
+        "kind": "Segment",
+        "min_edge_to_centerline_mm": 0.186084,
+        "required_mm": 0.231,
+        "position_xy": null
+      },
+      {
+        "net": "Net-(U3-VDD5)",
+        "kind": "Via",
+        "min_edge_to_centerline_mm": 0.078016,
+        "required_mm": 0.231,
+        "position_xy": [
+          29.5441,
+          10.0602
+        ]
+      }
+    ]
+  }
+}

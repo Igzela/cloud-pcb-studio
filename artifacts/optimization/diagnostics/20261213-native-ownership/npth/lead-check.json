@@ -1,0 +1,212 @@
+{
+  "edit": {
+    "source": "88dc6155cdd509ec98d8c6dc700d84fe4f22b89919a97c896d60d01cfa8b569d",
+    "edits": [
+      {
+        "net": "Net-(J5-Pad10)",
+        "before": [
+          [
+            18.639,
+            48.118
+          ],
+          [
+            18.639,
+            57.8987
+          ],
+          [
+            18.0033,
+            58.5344
+          ],
+          [
+            18.0033,
+            62.44289
+          ]
+        ],
+        "after": [
+          [
+            18.639,
+            48.118
+          ],
+          [
+            18.639,
+            57.8187
+          ],
+          [
+            18.0033,
+            58.4544
+          ],
+          [
+            18.0033,
+            62.44289
+          ]
+        ]
+      }
+    ],
+    "rejections": [],
+    "npth": {
+      "status": "PASS",
+      "required_mm": 0.5,
+      "measured_min_mm": 0.504998604988,
+      "holes": 2,
+      "segments": 855,
+      "violations": [],
+      "issues": [],
+      "board_sha256": "62644f464efd27d9e10cf3979401d4a08b83c7831acf6416d58f05220975f545"
+    }
+  },
+  "native_unfilled": {
+    "sha256": "dd1d3e440af88e0b0e2511ae2e7501828f94bcb747e6cd35ad3c14afdade5993",
+    "board": "62644f464efd27d9e10cf3979401d4a08b83c7831acf6416d58f05220975f545",
+    "violations": {
+      "via_dangling": 41,
+      "track_dangling": 1,
+      "clearance": 317,
+      "drill_out_of_range": 142,
+      "lib_footprint_issues": 71,
+      "text_height": 71,
+      "silk_over_copper": 13,
+      "silk_overlap": 4
+    },
+    "missing": 48
+  },
+  "lvs": {
+    "board_sha256": "0d8b1182445e15286778f4b70c3679ec4bc7b0b85538d869d1bf71dfdca3fb25",
+    "spec_sha256": "3d49d186a6deba14fa60a02d90e9a44d5e5b1eeec3fba85f7eef3c6da17dd01a",
+    "terminals": "PASS",
+    "independent": [],
+    "status": "PASS",
+    "mismatches": [],
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "via_in_pad_violations": [],
+    "lvs_open_locations": [],
+    "nominal_lvs_opens": []
+  },
+  "fill": {
+    "input": "62644f464efd27d9e10cf3979401d4a08b83c7831acf6416d58f05220975f545",
+    "board": "0d8b1182445e15286778f4b70c3679ec4bc7b0b85538d869d1bf71dfdca3fb25",
+    "fill_ratio": 0.8996,
+    "ground_delta_mm2": {
+      "B.Cu": 0.0,
+      "F.Cu": -5.757181,
+      "In1.Cu": 0.0,
+      "In2.Cu": 0.0
+    },
+    "terminals": {
+      "status": "PASS",
+      "passed": true,
+      "declared": 270,
+      "observed": 270,
+      "differences": [],
+      "net_conflicts": []
+    },
+    "npth": {
+      "status": "PASS",
+      "required_mm": 0.5,
+      "measured_min_mm": 0.504998604988,
+      "holes": 2,
+      "segments": 855,
+      "violations": [],
+      "issues": [],
+      "board_sha256": "0d8b1182445e15286778f4b70c3679ec4bc7b0b85538d869d1bf71dfdca3fb25"
+    },
+    "opens": [],
+    "shorts": [],
+    "via_in_pad": [],
+    "pairs": [
+      {
+        "pos_net": "/Ethernet/PHY_RD+",
+        "neg_net": "/Ethernet/PHY_RD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      },
+      {
+        "pos_net": "/Ethernet/PHY_TD+",
+        "neg_net": "/Ethernet/PHY_TD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      }
+    ]
+  },
+  "from_control": {
+    "control": {
+      "board": "3c2d4e794171d353eb9aca318a9fe3c730d4f8718029205c7a997943821d7117",
+      "changed": {
+        "Net-(J5-Pad10)": {
+          "length_mm": 21.237341,
+          "unsupported_axis_mm": 5.607305,
+          "unsupported_trace_mm2": 0.853222,
+          "unsupported_exclusive_mm2": 0.853221725,
+          "gap_bounds_mm": [
+            18.0833,
+            58.273008,
+            18.377829,
+            67.681217
+          ]
+        },
+        "Net-(J5-Pad11)": {
+          "length_mm": 15.2641,
+          "unsupported_axis_mm": 4.21076,
+          "unsupported_trace_mm2": 0.673558,
+          "unsupported_exclusive_mm2": 0.673558131,
+          "gap_bounds_mm": [
+            28.9091,
+            63.455164,
+            29.0691,
+            67.684836
+          ]
+        }
+      }
+    },
+    "bypass": {
+      "board": "0d8b1182445e15286778f4b70c3679ec4bc7b0b85538d869d1bf71dfdca3fb25",
+      "changed": {
+        "Net-(J5-Pad10)": {
+          "length_mm": 22.937025,
+          "unsupported_axis_mm": 0.0,
+          "unsupported_trace_mm2": 0.0,
+          "unsupported_exclusive_mm2": 0.0,
+          "gap_bounds_mm": null
+        },
+        "Net-(J5-Pad11)": {
+          "length_mm": 16.990625,
+          "unsupported_axis_mm": 0.0,
+          "unsupported_trace_mm2": 0.0,
+          "unsupported_exclusive_mm2": 0.0,
+          "gap_bounds_mm": null
+        }
+      }
+    }
+  },
+  "from_bypass": {
+    "control": {
+      "board": "86f40dbe780c10d35706c8e0b3373da9fb969cccbb06bc5aa968e4a126ac7030",
+      "changed": {
+        "Net-(J5-Pad10)": {
+          "length_mm": 14.588206,
+          "unsupported_axis_mm": 0.0,
+          "unsupported_trace_mm2": 0.003556,
+          "unsupported_exclusive_mm2": 0.003555532,
+          "gap_bounds_mm": [
+            18.183008,
+            58.273008,
+            18.377829,
+            58.467829
+          ]
+        }
+      }
+    },
+    "bypass": {
+      "board": "0d8b1182445e15286778f4b70c3679ec4bc7b0b85538d869d1bf71dfdca3fb25",
+      "changed": {
+        "Net-(J5-Pad10)": {
+          "length_mm": 14.588206,
+          "unsupported_axis_mm": 0.0,
+          "unsupported_trace_mm2": 0.0,
+          "unsupported_exclusive_mm2": 0.0,
+          "gap_bounds_mm": null
+        }
+      }
+    }
+  }
+}

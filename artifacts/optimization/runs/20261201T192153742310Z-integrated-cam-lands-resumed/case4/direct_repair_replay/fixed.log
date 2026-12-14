@@ -1,0 +1,16 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.014 INFO  parsed 'board.dsn' in 14.3 ms: 4 layers, 117 components, 98 nets, 1 wires
+    0.068 INFO  net class 'DIFF_PAIR_000': no neck-down
+    0.099 INFO  initial session '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/board_fastroute.ses': 765 wires and 130 vias imported (0 errors)
+    0.161 WARN  Board has 2 pre-existing clearance violation(s) in the loaded design (2 unfixable).
+    0.170 INFO  61 trace ends inside a pad but off its center joined to the center
+    0.173 INFO  built board in 156.0 ms: 1979 items (562 pins, 130 vias, 822 traces)
+    0.173 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.173 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+    0.174 INFO  routing finished in 0.00 s
+    0.227 WARN  2 clearance violation(s) in the result:
+    0.227 WARN    F.Cu at (23.910, 7.345) mm: clearance 0.050 mm, actual 0.000 mm (pre-existing, unfixable): pin J1 [] / pin J1 []
+    0.227 WARN    F.Cu at (17.410, 7.345) mm: clearance 0.050 mm, actual 0.000 mm (pre-existing, unfixable): pin J1 [] / pin J1 []
+    0.234 INFO  saved '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/direct_repair_replay/fixed.ses' (130531 bytes)
+    0.365 INFO  report written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case4/direct_repair_replay/fixed.json'

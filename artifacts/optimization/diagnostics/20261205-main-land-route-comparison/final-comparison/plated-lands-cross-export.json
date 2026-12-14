@@ -1,0 +1,105 @@
+{
+  "plated-lands": {
+    "board_sha256": "8cb6e59a2730941866c66c46ac7eca0042606f3c6a462054e7966e5da21c09cb",
+    "results": {
+      "historical": {
+        "status": "FAIL",
+        "layers": {
+          "F.Cu": {
+            "expected": 140,
+            "matched": 140,
+            "findings": {}
+          },
+          "In1.Cu": {
+            "expected": 140,
+            "matched": 40,
+            "findings": {
+              "missing_land": 100
+            }
+          },
+          "In2.Cu": {
+            "expected": 140,
+            "matched": 40,
+            "findings": {
+              "missing_land": 100
+            }
+          },
+          "B.Cu": {
+            "expected": 140,
+            "matched": 140,
+            "findings": {}
+          }
+        },
+        "inner_edge_clearance_mm": {
+          "In1_Cu.gbr": 0.5,
+          "In2_Cu.gbr": 0.5
+        }
+      },
+      "trial": {
+        "status": "PASS",
+        "layers": {
+          "F.Cu": {
+            "expected": 140,
+            "matched": 140,
+            "findings": {}
+          },
+          "In1.Cu": {
+            "expected": 140,
+            "matched": 140,
+            "findings": {}
+          },
+          "In2.Cu": {
+            "expected": 140,
+            "matched": 140,
+            "findings": {}
+          },
+          "B.Cu": {
+            "expected": 140,
+            "matched": 140,
+            "findings": {}
+          }
+        },
+        "inner_edge_clearance_mm": {
+          "In1_Cu.gbr": 0.3,
+          "In2_Cu.gbr": 0.3
+        }
+      }
+    },
+    "hashes": {
+      "historical": {
+        "B_Cu.gbr": "f9218fe308a66b314dc444c02cdfcc53b2bfef9fe8844c0dd06444608a81f941",
+        "B_Mask.gbr": "e5aebe6bbce35af18856713c24f63f678f10ef9487a83d437362664c94401d15",
+        "B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+        "B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+        "Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+        "F_Cu.gbr": "9eb558b15b2d44d21594e69d5b3ea6574bf95e5a8550b41f2701c9bb327e1008",
+        "F_Mask.gbr": "ee24cda292d8f18f256b9b8479ab87e00f6d78b52db42c46cf0759b4784bf73a",
+        "F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+        "F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+        "In1_Cu.gbr": "06cc38990f20d5764efe9cb4c7baab46f383626662c771416b88d7baf23e9f0d",
+        "In2_Cu.gbr": "cbfedb7e7e3c9c89f8800c25cb2c4ef32d59747ed8abf0ab8b743f027622a8da",
+        "NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+        "PTH.drl": "1e1c9d901d557467441d8e9d00c84cf0c35010184054bde6a3eda88c478cb7c5"
+      },
+      "trial": {
+        "B_Cu.gbr": "f9218fe308a66b314dc444c02cdfcc53b2bfef9fe8844c0dd06444608a81f941",
+        "B_Mask.gbr": "e5aebe6bbce35af18856713c24f63f678f10ef9487a83d437362664c94401d15",
+        "B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+        "B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+        "Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+        "F_Cu.gbr": "9eb558b15b2d44d21594e69d5b3ea6574bf95e5a8550b41f2701c9bb327e1008",
+        "F_Mask.gbr": "ee24cda292d8f18f256b9b8479ab87e00f6d78b52db42c46cf0759b4784bf73a",
+        "F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+        "F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+        "In1_Cu.gbr": "9905761b67caf2ee843f3f0624256f304916e8a74fd5f93d3c1cee69b17aaacc",
+        "In2_Cu.gbr": "db44f4acddcfc7d43a42746450c6ebc7ce768fb3071c4357a0333d5582b2c5c2",
+        "NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+        "PTH.drl": "1e1c9d901d557467441d8e9d00c84cf0c35010184054bde6a3eda88c478cb7c5"
+      }
+    },
+    "changed_files": [
+      "In1_Cu.gbr",
+      "In2_Cu.gbr"
+    ]
+  }
+}

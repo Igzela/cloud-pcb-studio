@@ -1,0 +1,82 @@
+{
+  "score": "967ffd51423a3bc7c65a12ad6133665e7cd0cb6a023eacb97ac9e397691b9ebc",
+  "same": {
+    "pairs": true,
+    "terminals": true,
+    "opens": true,
+    "shorts": true,
+    "vip": true
+  },
+  "results": {
+    "control": {
+      "board": "e61e3f9ce9523c923f8367d20b1ae7f647e6c3377b213504c45693ca6b1f0534",
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/D+",
+            "neg_net": "/D-",
+            "paths": {
+              "/D+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/D-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 274,
+        "observed": 274,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "trial": {
+      "board": "ad2d0ba3ec7c54bbe036024e9cbd12576e84f37132867adfe569bac500a2b66a",
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/D+",
+            "neg_net": "/D-",
+            "paths": {
+              "/D+": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              },
+              "/D-": {
+                "length_mm": null,
+                "reason": "exactly two distinct declared terminals are required"
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 274,
+        "observed": 274,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    }
+  }
+}

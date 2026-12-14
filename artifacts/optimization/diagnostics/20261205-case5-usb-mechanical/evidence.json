@@ -1,0 +1,142 @@
+{
+  "scope": "Exposed Case5 USB1 saved board and public manufacturer/package documentation",
+  "qualification_status": "UNKNOWN",
+  "measured_at_utc": "2026-12-05",
+  "identity": {
+    "design_value": "USB1065",
+    "design_footprint": "OLIMEX_Connectors-FP:USB3_A_MALE",
+    "design_source_status": "CONFIRMED",
+    "standard_vendor_order_code": "USB1065-30-A",
+    "standard_vendor_variant": "GCT horizontal top-mount USB Type-A 3.0 plug, nine contacts, shell stakes and plastic locating pegs",
+    "vendor_obsolescence_notice_id": "USB1065 X EOLN 20160927",
+    "vendor_notice_date_iso": "2017-11-08",
+    "alternate_vendor_special": "SP-120803-001 (no plastic locating pegs; drawing and procurement records unavailable)",
+    "procured_exact_order_code": null,
+    "procured_status": "UNKNOWN",
+    "procured_status_reason": "Rev.E source schematic and its native BOM export give only USB1065. Datasheet field is empty. No procurement record or part marking was supplied."
+  },
+  "dimensions_mm": {
+    "dimension_convention": "local footprint width across the slot and length along the slot; all values nominal",
+    "gct_rev_e": {
+      "shell_stake_copper_wh": [1.60, 4.00],
+      "shell_stake_slot_wh": [1.00, 2.50],
+      "shell_stake_pitch": 11.70,
+      "stake_and_peg_line_to_pcb_edge": 2.65,
+      "signal_land_wh": [0.70, 1.80],
+      "signal_pitch": 1.00,
+      "signal_center_line_to_stake_line": 2.50,
+      "signal_pad_order_across": ["5", "4", "6", "3", "7", "2", "8", "1", "9"],
+      "locating_hole_diameter": 1.00,
+      "locating_hole_pitch": 4.50,
+      "part_locating_peg_diameter": 0.80,
+      "shell_nominal_length_width_height": [18.80, 12.00, 4.50],
+      "front_shell_step_to_tip_nominal": 14.80,
+      "derived_target_copper_centerline_to_edge": 0.65,
+      "derived_target_slot_to_edge": 1.40
+    },
+    "original_and_prototype": {
+      "right_board_edge_x": 51.50,
+      "board_thickness_setting": 1.60,
+      "footprint_origin_xy": [51.85, 9.50],
+      "rotation_deg": -90,
+      "shell_stake_slot_centers_pcb_xy": [[49.20, 3.65], [49.20, 15.35]],
+      "shell_stake_slot_wh": [1.00, 2.50],
+      "shell_stake_pitch": 11.70,
+      "stake_and_peg_line_to_pcb_edge": 2.30,
+      "stake_and_peg_line_to_pcb_edge_delta_gct": -0.35,
+      "slot_to_nominal_edge": 1.05,
+      "signal_land_wh": [0.50, 1.80],
+      "signal_width_delta_gct": -0.20,
+      "signal_pitch": 1.00,
+      "signal_center_line_to_stake_line": 2.50,
+      "signal_pad_order_across": ["5", "4", "6", "3", "7", "2", "8", "1", "9"],
+      "locating_hole_diameter": 1.00,
+      "locating_hole_pitch": 4.50,
+      "locating_hole_centers_pcb_xy": [[49.20, 7.25], [49.20, 11.75]]
+    },
+    "original": {
+      "shell_stake_copper_wh": [1.60, 4.00],
+      "target_land_to_nominal_edge": 0.30,
+      "measured_whole_layer_minimum_gerber_clearance": 0.30
+    },
+    "prototype": {
+      "shell_stake_copper_wh": [1.60, 3.56],
+      "shell_stake_copper_length_delta_gct": -0.44,
+      "target_land_to_nominal_edge": 0.52,
+      "measured_whole_layer_minimum_gerber_clearance": 0.50,
+      "target_slot_minimum_annular_ring": 0.30,
+      "copper_area_loss_per_isolated_target_land_mm2": 0.704,
+      "pth_drill_bytes_match_original": true,
+      "npth_drill_bytes_match_original": true
+    },
+    "alternative_wuerth_692112030100": {
+      "status": "SCREENING_ONLY",
+      "shell_stake_copper_wh": [1.60, 4.00],
+      "shell_stake_slot_wh": [1.00, 2.50],
+      "part_shell_stake_pitch_nominal": 11.70,
+      "stake_line_to_pcb_edge": 2.65,
+      "signal_land_wh": [0.70, 1.80],
+      "signal_center_line_to_stake_line": 2.45,
+      "signal_land_pattern_tolerance_mm": 0.05,
+      "locating_hole_diameter": 1.10,
+      "locating_hole_pitch": 4.50,
+      "part_locating_peg_diameter_and_tolerance": [0.90, 0.05],
+      "part_body_length_width_height": [18.80, 12.00, 4.50],
+      "pcb_thickness_recommended": 1.60
+    }
+  },
+  "sources": {
+    "olimex_schematic_source": {
+      "url": "https://github.com/OLIMEX/USB-GIGABIT/blob/e30a671f84527391f9f351bd8a0563ab36cceb6f/HARDWARE/USB-GIGABIT-Rev.E/USB-GIGABIT_Rev_E.kicad_sch#L7381-L7395",
+      "sha256": "3d2404184547a9ee2e6a59601175a128f16f90a99dec790a51dd19f03a99c3ed",
+      "derived_bom_tool": "kicad-cli 9.0.2 sch export bom",
+      "derived_bom_sha256": "b9ed070398a50351e8d2014f226f9281121c5a3e46faefe990bbf0199558c144"
+    },
+    "olimex_schematic_pdf": {
+      "url": "https://github.com/OLIMEX/USB-GIGABIT/blob/e30a671f84527391f9f351bd8a0563ab36cceb6f/HARDWARE/USB-GIGABIT-Rev.E/USB-GIGABIT_Rev_E.pdf",
+      "sha256": "59dbd8ae98d76c3ed295f2bd447fc75bf224948598347d6ebf2d566a210f85b8"
+    },
+    "gct_product": {
+      "url": "https://gct.co/connector/usb1065",
+      "findings": "Obsolete; through-hole shell stake; with locating peg; 4.50 mm profile"
+    },
+    "gct_eol": {
+      "url": "https://gct.co/files/obsolete/gct%20usb1065%20x%20eoln%2020160927.pdf",
+      "pdf_page": 1,
+      "retrieval": "Web source accessible. Local curl returned 403."
+    },
+    "gct_engineering_drawing_rev_e": {
+      "url": "https://www.farnell.com/datasheets/1793012.pdf",
+      "sha256": "b58cf3bf4c9811d2e67c965f7b4e7f15ce717cab663988647a14d28d4459d6ba",
+      "locations": ["sheet 1 of 2 recommended PCB layout, component-side view", "sheet 1 orthographic/section views", "sheet 1 ordering grid", "sheet 2 product P/N"]
+    },
+    "gct_pcn_rev_e": {
+      "url": "https://gct.co/files/pcns/gct%20pcn%20usb1065-002%2020131209.pdf",
+      "pdf_page": 1,
+      "finding": "2013-12-09 drawing change with no physical product change"
+    },
+    "wuerth_drawing": {
+      "url": "https://www.we-online.com/components/products/datasheet/692112030100.pdf",
+      "sha256": "fc4ec57762c08f28ef3a25dfbf1b515e921ae2c1aebd6cd35c0b6c810774275c",
+      "revision": "002.000",
+      "page": 1
+    },
+    "olimex_public_housing": {
+      "url": "https://github.com/OLIMEX/USB-GIGABIT/tree/e30a671f84527391f9f351bd8a0563ab36cceb6f/HARDWARE/BOXED-3D-design",
+      "readme_pdf_sha256": "ccaf05b2c5aa32422edcfefbe5e4098cb2abaeeac8ca321d7e4fc58e4e34041c",
+      "finding": "Two enclosure STL models and a description PDF; the PDF does not define mating datums or production assembly tolerances."
+    },
+    "exposed_saved_geometry": {
+      "path": "read-exposed.json",
+      "sha256": "ee9ee36c6971fe0ea0b29467b9c731ca0fec7733b546ac9ad363c3f26d80f56e",
+      "native_replay": "../case5-usb-land-replay/native-plot-replay.json",
+      "native_replay_receipt": "../case5-usb-land-replay/receipt.json"
+    }
+  },
+  "unknown": [
+    "Actual ordered and installed supplier part and revision",
+    "Supplier approval of shortened shell copper and narrower signal pads, assembly paste and wetting",
+    "Released enclosure registration, plug axis and worst-case host insertion depth",
+    "Finished plating, slot and edge tolerance and qualified joint strength"
+  ]
+}

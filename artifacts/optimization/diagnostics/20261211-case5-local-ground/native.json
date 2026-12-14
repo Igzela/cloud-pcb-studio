@@ -1,0 +1,376 @@
+{
+  "source_sha256": "5acb14e3494330346c1dcb4b5612bda4b1b086e11e59e433f8acb5783a316ab6",
+  "filled_control_sha256": "5acb14e3494330346c1dcb4b5612bda4b1b086e11e59e433f8acb5783a316ab6",
+  "candidate_sha256": "2849245113139f5bbc805a74d02cc8a2a74a639f1f8aad14c8589cea56e70651",
+  "source_lvs": {
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "via_in_pad_violations": []
+  },
+  "filled_control_lvs": {
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "via_in_pad_violations": []
+  },
+  "candidate_lvs": {
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "via_in_pad_violations": []
+  },
+  "all_foreign_tracks_and_vias_unchanged": true,
+  "unchanged_foreign_tracks_and_vias": 947,
+  "nominal_pair": {
+    "pos_net": "/U2D_P",
+    "neg_net": "/U2D_N",
+    "paths": {
+      "/U2D_P": {
+        "length_mm": 11.516303894381215,
+        "pad_alignment_bound_mm": 7.105427357601002e-15,
+        "terminals": [
+          {
+            "pad": "R2-2",
+            "route_vertex": [
+              "F.Cu",
+              38.755,
+              8.609
+            ]
+          },
+          {
+            "pad": "USB1-3",
+            "route_vertex": [
+              "F.Cu",
+              46.7,
+              8.5
+            ]
+          }
+        ],
+        "terminal_shortcuts": [
+          {
+            "pad": "USB1-3",
+            "layer": "F.Cu",
+            "point_xy_mm": [
+              45.8,
+              8.7178
+            ],
+            "route_prefix_mm": 0.990215713884865,
+            "direct_inside_pad_mm": 0.9259788550501628
+          }
+        ],
+        "alternate_length_mm": 11.452067035546513
+      },
+      "/U2D_N": {
+        "length_mm": 11.51630350673163,
+        "pad_alignment_bound_mm": 7.32410687763558e-15,
+        "terminals": [
+          {
+            "pad": "R3-2",
+            "route_vertex": [
+              "F.Cu",
+              39.325,
+              10.509
+            ]
+          },
+          {
+            "pad": "USB1-2",
+            "route_vertex": [
+              "F.Cu",
+              46.7,
+              10.5
+            ]
+          }
+        ]
+      }
+    },
+    "max_skew_mm": 0.2,
+    "status": "PASS",
+    "skew_mm": 3.876495853205597e-07,
+    "skew_interval_mm": [
+      3.876495708910255e-07,
+      3.876495997500939e-07
+    ]
+  },
+  "changed_tracks": [
+    {
+      "layer": "F.Cu",
+      "centerline_mm": [
+        [
+          40.525,
+          10.509
+        ],
+        [
+          40.9,
+          10.7
+        ]
+      ],
+      "off_pad_mm": 0.7849999999999971,
+      "plane_gap_outside_transition_mm": 0.0,
+      "actual_mm": 0.20096883328619225,
+      "near_net": "GND"
+    },
+    {
+      "layer": "F.Cu",
+      "centerline_mm": [
+        [
+          41.6,
+          11.0
+        ],
+        [
+          41.625,
+          10.509
+        ]
+      ],
+      "off_pad_mm": 1.8696675407904237,
+      "plane_gap_outside_transition_mm": 0.0,
+      "actual_mm": 0.2200000000000012,
+      "near_net": "GND"
+    },
+    {
+      "layer": "B.Cu",
+      "centerline_mm": [
+        [
+          40.9,
+          10.7
+        ],
+        [
+          41.149104,
+          11.085425
+        ]
+      ],
+      "off_pad_mm": 1.159999999999997,
+      "plane_gap_outside_transition_mm": 0.0,
+      "actual_mm": 0.20127773768735618,
+      "near_net": "GND"
+    },
+    {
+      "layer": "B.Cu",
+      "centerline_mm": [
+        [
+          41.149104,
+          11.085425
+        ],
+        [
+          41.6,
+          11.0
+        ]
+      ],
+      "off_pad_mm": 1.4431223842271321,
+      "plane_gap_outside_transition_mm": 0.0,
+      "actual_mm": 0.2009437463828337,
+      "near_net": "GND"
+    }
+  ],
+  "new_vias": [
+    {
+      "center_mm": [
+        41.6,
+        11.0
+      ],
+      "off_pad_mm": 1.7644679198239914,
+      "layers": {
+        "F.Cu": {
+          "actual_mm": 0.2008371825348551,
+          "near_net": "GND"
+        },
+        "In1.Cu": {
+          "actual_mm": 0.2008371825348551,
+          "near_net": "GND"
+        },
+        "In2.Cu": {
+          "actual_mm": 0.2008371825348551,
+          "near_net": "GND"
+        },
+        "B.Cu": {
+          "actual_mm": 0.20083722939115017,
+          "near_net": "GND"
+        }
+      }
+    },
+    {
+      "center_mm": [
+        40.9,
+        10.7
+      ],
+      "off_pad_mm": 1.0499999999999972,
+      "layers": {
+        "F.Cu": {
+          "actual_mm": 0.20083722939115017,
+          "near_net": "GND"
+        },
+        "In1.Cu": {
+          "actual_mm": 0.2008371825348551,
+          "near_net": "GND"
+        },
+        "In2.Cu": {
+          "actual_mm": 0.2008371825348551,
+          "near_net": "GND"
+        },
+        "B.Cu": {
+          "actual_mm": 0.2008179676987104,
+          "near_net": "GND"
+        }
+      }
+    }
+  ],
+  "via_spacing_mm": 0.7615773105863937,
+  "full_board_width": {
+    "status": "PASS",
+    "passed": true,
+    "required_min_width_mm": 0.1,
+    "observed_min_width_mm": 0.1,
+    "measured_tracks": 848,
+    "violations": [],
+    "issues": []
+  },
+  "native_artwork_ground_delta_refill_control_to_candidate_mm2": {
+    "F.Cu": {
+      "added_mm2": 0.0,
+      "removed_mm2": 0.5466033549999998
+    },
+    "In1.Cu": {
+      "added_mm2": 0.0,
+      "removed_mm2": 1.2315665199999997
+    },
+    "In2.Cu": {
+      "added_mm2": 0.0,
+      "removed_mm2": 1.1423915000000004
+    },
+    "B.Cu": {
+      "added_mm2": 0.0,
+      "removed_mm2": 1.1946128800000038
+    }
+  },
+  "control_refill_ground_copper": {
+    "status": "MEASURED",
+    "net": "GND",
+    "layers": {
+      "B.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 598.817985,
+        "candidate_area_mm2": 598.817985,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "F.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 478.460769,
+        "candidate_area_mm2": 478.460769,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "In1.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 772.775474,
+        "candidate_area_mm2": 772.775474,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "In2.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 620.843403,
+        "candidate_area_mm2": 620.843403,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      }
+    },
+    "issues": []
+  },
+  "candidate_vs_control_refill_ground_copper": {
+    "status": "MEASURED",
+    "net": "GND",
+    "layers": {
+      "B.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 598.817985,
+        "candidate_area_mm2": 597.623372,
+        "change_mm2": -1.194613,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 1.194613,
+        "largest_added_regions": [],
+        "largest_removed_regions": [
+          {
+            "area_mm2": 1.194613,
+            "bounds_xyxy_mm": [
+              39.2574,
+              9.4477,
+              42.051,
+              11.5707
+            ]
+          }
+        ]
+      },
+      "F.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 478.460769,
+        "candidate_area_mm2": 477.914165,
+        "change_mm2": -0.546603,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.546603,
+        "largest_added_regions": [],
+        "largest_removed_regions": [
+          {
+            "area_mm2": 0.546603,
+            "bounds_xyxy_mm": [
+              40.4805,
+              10.869,
+              42.2175,
+              11.8759
+            ]
+          }
+        ]
+      },
+      "In1.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 772.775474,
+        "candidate_area_mm2": 771.543908,
+        "change_mm2": -1.231567,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 1.231567,
+        "largest_added_regions": [],
+        "largest_removed_regions": [
+          {
+            "area_mm2": 1.231567,
+            "bounds_xyxy_mm": [
+              40.449,
+              10.249,
+              42.051,
+              11.451
+            ]
+          }
+        ]
+      },
+      "In2.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 620.843403,
+        "candidate_area_mm2": 619.701011,
+        "change_mm2": -1.142392,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 1.142392,
+        "largest_added_regions": [],
+        "largest_removed_regions": [
+          {
+            "area_mm2": 1.142392,
+            "bounds_xyxy_mm": [
+              40.449,
+              10.427,
+              42.051,
+              11.451
+            ]
+          }
+        ]
+      }
+    },
+    "issues": []
+  }
+}

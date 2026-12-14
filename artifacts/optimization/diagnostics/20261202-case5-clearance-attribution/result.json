@@ -1,0 +1,3936 @@
+{
+  "status": "MEASURED",
+  "scope": "Saved zone area and geometric overlap with changed trace/via clearance masks",
+  "limitations": [
+    "Inclusive per-group areas can overlap. Exclusive areas omit copper shared with any other changed-net or primitive-kind group.",
+    "Residual includes connectivity-driven fill and changes outside direct track/via clearance. Its causes are unclassified.",
+    "This diagnostic does not establish clearance, net connectivity, impedance or return-path acceptance."
+  ],
+  "code_sha256": {
+    "cloud_pcb/general_solver/direct_repair.py": "bd2f4bca93ec232508fa730fc4bbaa104797f5c18b6c1c4173c1ea4cbb7f50ed",
+    "cloud_pcb/general_solver/run_blind.py": "e4e4901761f3210c8d23a8ba7dcc5d2da7d5a4094ef34c427670a08d2ccd162a",
+    "cloud_pcb/verify_gate/reference_pours.py": "6a945252470d188aa6a1516c5abb240ccdc6e59bcc8245787edee594a2184413",
+    "/workspace/pcb-cam-digest-binding/.run/case5-clearance-attribution.zhBnwa/attribute.py": "7d52fd444539ae6015c329ee21d922f8d49f5c72ae565b710c79ad4bca184311"
+  },
+  "input_sha256": {
+    "active_board": {
+      "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/routed.kicad_pcb",
+      "sha256": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb"
+    },
+    "spec": {
+      "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/effective_spec.json",
+      "sha256": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078"
+    },
+    "active_audit": {
+      "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/blind_run_report.json",
+      "sha256": "33b8ae86f45fd695928db844c03ef7c1fc13a499d515d94cdae444a2488638a0"
+    },
+    "dsn": {
+      "path": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/dense_escape_candidate/micro_escape/board.dsn",
+      "sha256": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce"
+    },
+    "closed_board": {
+      "path": "artifacts/optimization/diagnostics/20261127-case5-track-width-and-fill/width-corrected/reconstructed-whole-case5.kicad_pcb",
+      "sha256": "af5ba6f5c6c5246667015c0650d6a981978805497155b7d2ecfd3f08ede29718"
+    },
+    "closed_audit": {
+      "path": "artifacts/optimization/diagnostics/20261127-case5-track-width-and-fill/width-corrected/independent-audit.json",
+      "sha256": "4114a97106f6bd69a6a6c329938a49ae016786ee6fe48f87e8b22997a8139f96"
+    },
+    "bypass_board": {
+      "path": "artifacts/optimization/diagnostics/20261128-case5-led-bottom-bypass/reconstructed-whole-case5.kicad_pcb",
+      "sha256": "104357ee28e08db8f0b293d9d3592ca524c66307420bac55bc3b61f55032d77b"
+    },
+    "combined_board": {
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-clearance-attribution.zhBnwa/verification.owHgez/combined.kicad_pcb",
+      "sha256": "27b3fb0f444326c041024c6f5d5243b28c360148e17811caaf497730b9b3e2fc"
+    },
+    "closed_noop_shell": {
+      "path": "/workspace/pcb-cam-digest-binding/.run/case5-clearance-attribution.zhBnwa/verification.owHgez/noop.kicad_pcb",
+      "sha256": "600571cc8df65cb72d03ef733a3b05e237c296454fa2c2d62d1903519885cd36"
+    }
+  },
+  "tooling": {
+    "kiutils": "1.4.8",
+    "shapely": "2.2.0",
+    "geos": "3.14.1"
+  },
+  "rules": {
+    "dsn_clearance_mm": [
+      0.125
+    ],
+    "inner_via_clearance_mm": 0.16,
+    "outer_via_clearance_mm": 0.25,
+    "inner_segment_clearance_mm": 0.221,
+    "outer_segment_clearance_mm": 0.22,
+    "outer_minimum_segment_half_width_mm": 0.05
+  },
+  "control": {
+    "exact_noop_repour": {
+      "layers": {
+        "F.Cu": {
+          "before_mm2": 511.0641862,
+          "after_mm2": 511.0641862,
+          "net_change_mm2": 0.0,
+          "removed_mm2": 0.0,
+          "added_mm2": 0.0,
+          "largest_removed_regions": [],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          }
+        },
+        "In1.Cu": {
+          "before_mm2": 770.5929884,
+          "after_mm2": 770.5929884,
+          "net_change_mm2": 0.0,
+          "removed_mm2": 0.0,
+          "added_mm2": 0.0,
+          "largest_removed_regions": [],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          }
+        },
+        "In2.Cu": {
+          "before_mm2": 580.62516733,
+          "after_mm2": 580.62516733,
+          "net_change_mm2": 0.0,
+          "removed_mm2": 0.0,
+          "added_mm2": 0.0,
+          "largest_removed_regions": [],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          }
+        },
+        "B.Cu": {
+          "before_mm2": 573.3552101,
+          "after_mm2": 573.3552101,
+          "net_change_mm2": 0.0,
+          "removed_mm2": 0.0,
+          "added_mm2": 0.0,
+          "largest_removed_regions": [],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          }
+        }
+      },
+      "new_trace_via_records": {},
+      "old_trace_via_records": {}
+    },
+    "route_delta_absent_negative": {
+      "layers": {
+        "F.Cu": {
+          "before_mm2": 512.32016467,
+          "after_mm2": 511.0641862,
+          "net_change_mm2": -1.25597847,
+          "removed_mm2": 12.50988204,
+          "added_mm2": 11.25390357,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 5.33174995,
+              "bounds_xyxy_mm": [
+                31.231,
+                8.4216,
+                35.3473,
+                13.1475
+              ]
+            },
+            {
+              "area_mm2": 3.62678935,
+              "bounds_xyxy_mm": [
+                29.8437,
+                3.2857,
+                32.0034,
+                7.0097
+              ]
+            },
+            {
+              "area_mm2": 1.9860136,
+              "bounds_xyxy_mm": [
+                34.44838402,
+                7.0994,
+                38.5197,
+                8.2643
+              ]
+            },
+            {
+              "area_mm2": 0.43670855,
+              "bounds_xyxy_mm": [
+                33.1331,
+                14.3515,
+                34.5691,
+                15.089
+              ]
+            },
+            {
+              "area_mm2": 0.36660718,
+              "bounds_xyxy_mm": [
+                17.60310221,
+                4.7136,
+                18.3913,
+                5.69639831
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 12.50988204,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 5.33174995,
+                "bounds_xyxy_mm": [
+                  31.231,
+                  8.4216,
+                  35.3473,
+                  13.1475
+                ]
+              },
+              {
+                "area_mm2": 3.62678935,
+                "bounds_xyxy_mm": [
+                  29.8437,
+                  3.2857,
+                  32.0034,
+                  7.0097
+                ]
+              },
+              {
+                "area_mm2": 1.9860136,
+                "bounds_xyxy_mm": [
+                  34.44838402,
+                  7.0994,
+                  38.5197,
+                  8.2643
+                ]
+              },
+              {
+                "area_mm2": 0.43670855,
+                "bounds_xyxy_mm": [
+                  33.1331,
+                  14.3515,
+                  34.5691,
+                  15.089
+                ]
+              },
+              {
+                "area_mm2": 0.36660718,
+                "bounds_xyxy_mm": [
+                  17.60310221,
+                  4.7136,
+                  18.3913,
+                  5.69639831
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 11.25390357,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 3.65617331,
+                "bounds_xyxy_mm": [
+                  38.54890075,
+                  10.869,
+                  43.73449114,
+                  12.7936
+                ]
+              },
+              {
+                "area_mm2": 2.11123164,
+                "bounds_xyxy_mm": [
+                  30.166,
+                  14.3721,
+                  32.8492,
+                  16.2564
+                ]
+              },
+              {
+                "area_mm2": 1.09757974,
+                "bounds_xyxy_mm": [
+                  28.5037,
+                  3.3694,
+                  29.8437,
+                  5.4091
+                ]
+              },
+              {
+                "area_mm2": 1.08519118,
+                "bounds_xyxy_mm": [
+                  31.0256,
+                  7.6994,
+                  36.0496,
+                  8.6987
+                ]
+              },
+              {
+                "area_mm2": 0.8103727,
+                "bounds_xyxy_mm": [
+                  33.786,
+                  11.3437,
+                  35.788,
+                  13.1603
+                ]
+              }
+            ]
+          }
+        },
+        "In1.Cu": {
+          "before_mm2": 771.66076865,
+          "after_mm2": 770.5929884,
+          "net_change_mm2": -1.06778024,
+          "removed_mm2": 4.27754709,
+          "added_mm2": 3.20976684,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 0.45635988,
+              "bounds_xyxy_mm": [
+                30.1523,
+                9.9981,
+                30.8923,
+                11.2996
+              ]
+            },
+            {
+              "area_mm2": 0.42974856,
+              "bounds_xyxy_mm": [
+                44.4534,
+                11.7006,
+                45.1934,
+                12.4406
+              ]
+            },
+            {
+              "area_mm2": 0.42974816,
+              "bounds_xyxy_mm": [
+                33.2805,
+                8.5116,
+                34.0205,
+                9.2516
+              ]
+            },
+            {
+              "area_mm2": 0.42974716,
+              "bounds_xyxy_mm": [
+                17.6925,
+                4.9006,
+                18.4325,
+                5.6406
+              ]
+            },
+            {
+              "area_mm2": 0.42974716,
+              "bounds_xyxy_mm": [
+                33.7725,
+                14.2618,
+                34.5125,
+                15.0018
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 4.27754709,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 0.45635988,
+                "bounds_xyxy_mm": [
+                  30.1523,
+                  9.9981,
+                  30.8923,
+                  11.2996
+                ]
+              },
+              {
+                "area_mm2": 0.42974856,
+                "bounds_xyxy_mm": [
+                  44.4534,
+                  11.7006,
+                  45.1934,
+                  12.4406
+                ]
+              },
+              {
+                "area_mm2": 0.42974816,
+                "bounds_xyxy_mm": [
+                  33.2805,
+                  8.5116,
+                  34.0205,
+                  9.2516
+                ]
+              },
+              {
+                "area_mm2": 0.42974716,
+                "bounds_xyxy_mm": [
+                  28.5108,
+                  11.0788,
+                  29.2508,
+                  11.8188
+                ]
+              },
+              {
+                "area_mm2": 0.42974716,
+                "bounds_xyxy_mm": [
+                  17.6925,
+                  4.9006,
+                  18.4325,
+                  5.6406
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 3.20976684,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 0.88698327,
+                "bounds_xyxy_mm": [
+                  29.1659,
+                  9.6902,
+                  30.19829088,
+                  11.2996
+                ]
+              },
+              {
+                "area_mm2": 0.42974716,
+                "bounds_xyxy_mm": [
+                  20.0664,
+                  4.8838,
+                  20.8064,
+                  5.6238
+                ]
+              },
+              {
+                "area_mm2": 0.41972932,
+                "bounds_xyxy_mm": [
+                  31.8399,
+                  14.2457,
+                  32.5876,
+                  14.9857
+                ]
+              },
+              {
+                "area_mm2": 0.38213872,
+                "bounds_xyxy_mm": [
+                  29.3342,
+                  7.0097,
+                  30.0742,
+                  7.7248
+                ]
+              },
+              {
+                "area_mm2": 0.37615239,
+                "bounds_xyxy_mm": [
+                  11.7113,
+                  6.9558,
+                  12.4917,
+                  7.7357
+                ]
+              }
+            ]
+          }
+        },
+        "In2.Cu": {
+          "before_mm2": 597.98682578,
+          "after_mm2": 580.62516733,
+          "net_change_mm2": -17.36165845,
+          "removed_mm2": 31.3017972,
+          "added_mm2": 13.94013875,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 15.99602621,
+              "bounds_xyxy_mm": [
+                30.907,
+                2.9111,
+                46.2397,
+                12.4416
+              ]
+            },
+            {
+              "area_mm2": 6.30419454,
+              "bounds_xyxy_mm": [
+                8.07122741,
+                1.8778,
+                18.4325,
+                5.6406
+              ]
+            },
+            {
+              "area_mm2": 1.93008293,
+              "bounds_xyxy_mm": [
+                30.4986,
+                8.5899,
+                34.0215,
+                9.8592
+              ]
+            },
+            {
+              "area_mm2": 1.73159015,
+              "bounds_xyxy_mm": [
+                31.3276,
+                14.2618,
+                34.5125,
+                15.9237
+              ]
+            },
+            {
+              "area_mm2": 1.63526036,
+              "bounds_xyxy_mm": [
+                18.8144,
+                4.7247,
+                22.005,
+                6.7063
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 31.3017972,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 15.99602621,
+                "bounds_xyxy_mm": [
+                  30.907,
+                  2.9111,
+                  46.2397,
+                  12.4416
+                ]
+              },
+              {
+                "area_mm2": 6.30419454,
+                "bounds_xyxy_mm": [
+                  8.07122741,
+                  1.8778,
+                  18.4325,
+                  5.6406
+                ]
+              },
+              {
+                "area_mm2": 1.93008293,
+                "bounds_xyxy_mm": [
+                  30.4986,
+                  8.5899,
+                  34.0215,
+                  9.8592
+                ]
+              },
+              {
+                "area_mm2": 1.73159015,
+                "bounds_xyxy_mm": [
+                  31.3276,
+                  14.2618,
+                  34.5125,
+                  15.9237
+                ]
+              },
+              {
+                "area_mm2": 1.63526036,
+                "bounds_xyxy_mm": [
+                  18.8144,
+                  4.7247,
+                  22.005,
+                  6.7063
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 13.94013875,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 3.93788869,
+                "bounds_xyxy_mm": [
+                  30.80937074,
+                  9.8592,
+                  37.32705722,
+                  11.0634
+                ]
+              },
+              {
+                "area_mm2": 2.93140775,
+                "bounds_xyxy_mm": [
+                  8.4299,
+                  3.2745,
+                  12.4917,
+                  7.7357
+                ]
+              },
+              {
+                "area_mm2": 2.47371213,
+                "bounds_xyxy_mm": [
+                  34.0923,
+                  11.6654,
+                  38.4795,
+                  12.9093
+                ]
+              },
+              {
+                "area_mm2": 1.10872843,
+                "bounds_xyxy_mm": [
+                  29.5398,
+                  7.0087,
+                  30.4986,
+                  9.73715367
+                ]
+              },
+              {
+                "area_mm2": 0.92564625,
+                "bounds_xyxy_mm": [
+                  25.57273579,
+                  9.6902,
+                  29.74442707,
+                  14.57525243
+                ]
+              }
+            ]
+          }
+        },
+        "B.Cu": {
+          "before_mm2": 576.03344505,
+          "after_mm2": 573.3552101,
+          "net_change_mm2": -2.67823495,
+          "removed_mm2": 18.4634634,
+          "added_mm2": 15.78522844,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 10.25894422,
+              "bounds_xyxy_mm": [
+                15.7912,
+                4.15,
+                29.0934,
+                9.2379
+              ]
+            },
+            {
+              "area_mm2": 2.71327622,
+              "bounds_xyxy_mm": [
+                31.0834,
+                6.7275,
+                34.1105,
+                9.3416
+              ]
+            },
+            {
+              "area_mm2": 2.22508421,
+              "bounds_xyxy_mm": [
+                22.47891723,
+                11.45068193,
+                29.0812,
+                11.8188
+              ]
+            },
+            {
+              "area_mm2": 0.84405124,
+              "bounds_xyxy_mm": [
+                28.52,
+                4.4169,
+                31.738,
+                4.9936
+              ]
+            },
+            {
+              "area_mm2": 0.64299434,
+              "bounds_xyxy_mm": [
+                33.1571,
+                14.389,
+                34.6025,
+                14.8915
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 18.4634634,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 10.25894422,
+                "bounds_xyxy_mm": [
+                  15.7912,
+                  4.15,
+                  29.0934,
+                  9.2379
+                ]
+              },
+              {
+                "area_mm2": 2.71327622,
+                "bounds_xyxy_mm": [
+                  31.0834,
+                  6.7275,
+                  34.1105,
+                  9.3416
+                ]
+              },
+              {
+                "area_mm2": 2.22508421,
+                "bounds_xyxy_mm": [
+                  22.47891723,
+                  11.45068193,
+                  29.0812,
+                  11.8188
+                ]
+              },
+              {
+                "area_mm2": 0.84405124,
+                "bounds_xyxy_mm": [
+                  28.52,
+                  4.4169,
+                  31.738,
+                  4.9936
+                ]
+              },
+              {
+                "area_mm2": 0.64299434,
+                "bounds_xyxy_mm": [
+                  33.1571,
+                  14.389,
+                  34.6025,
+                  14.8915
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 15.78522844,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 10.813931,
+                "bounds_xyxy_mm": [
+                  11.6213,
+                  6.69,
+                  28.41917566,
+                  9.9063
+                ]
+              },
+              {
+                "area_mm2": 3.16556484,
+                "bounds_xyxy_mm": [
+                  22.78877391,
+                  9.8174,
+                  30.0808,
+                  11.243
+                ]
+              },
+              {
+                "area_mm2": 0.81056488,
+                "bounds_xyxy_mm": [
+                  31.7499,
+                  13.216,
+                  32.8407,
+                  14.8915
+                ]
+              },
+              {
+                "area_mm2": 0.49938557,
+                "bounds_xyxy_mm": [
+                  29.2442,
+                  6.9197,
+                  30.1642,
+                  7.7465
+                ]
+              },
+              {
+                "area_mm2": 0.23827666,
+                "bounds_xyxy_mm": [
+                  30.22845657,
+                  8.80179142,
+                  31.1073,
+                  9.7779
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "new_trace_via_records": {},
+      "old_trace_via_records": {}
+    },
+    "synthetic_equal_split": {
+      "covered_mm2": 1.0,
+      "residual_mm2": 1.0,
+      "groups": [
+        {
+          "net": "test",
+          "kind": "segment",
+          "inclusive_intersection_mm2": 1.0,
+          "exclusive_intersection_mm2": 1.0,
+          "overlap_bounds_xyxy_mm": [
+            1.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        }
+      ],
+      "largest_residual_regions": [
+        {
+          "area_mm2": 1.0,
+          "bounds_xyxy_mm": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "synthetic_overlap": {
+      "covered_mm2": 3.0,
+      "residual_mm2": 0.0,
+      "groups": [
+        {
+          "net": "net1",
+          "kind": "segment",
+          "inclusive_intersection_mm2": 2.0,
+          "exclusive_intersection_mm2": 1.0,
+          "overlap_bounds_xyxy_mm": [
+            0.0,
+            0.0,
+            2.0,
+            1.0
+          ]
+        },
+        {
+          "net": "net2",
+          "kind": "via",
+          "inclusive_intersection_mm2": 2.0,
+          "exclusive_intersection_mm2": 1.0,
+          "overlap_bounds_xyxy_mm": [
+            1.0,
+            0.0,
+            3.0,
+            1.0
+          ]
+        }
+      ],
+      "largest_residual_regions": []
+    },
+    "frozen_active_lvs_opens": [
+      {
+        "net": "Net-(U3-DVDD10_UPS)",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "1": [
+            "C22-1"
+          ],
+          "0": [
+            "U3-27"
+          ]
+        }
+      }
+    ],
+    "frozen_closed_lvs_opens": []
+  },
+  "comparisons": {
+    "active_to_closed": {
+      "layers": {
+        "F.Cu": {
+          "before_mm2": 512.32016467,
+          "after_mm2": 511.0641862,
+          "net_change_mm2": -1.25597847,
+          "removed_mm2": 12.50988204,
+          "added_mm2": 11.25390357,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 5.33174995,
+              "bounds_xyxy_mm": [
+                31.231,
+                8.4216,
+                35.3473,
+                13.1475
+              ]
+            },
+            {
+              "area_mm2": 3.62678935,
+              "bounds_xyxy_mm": [
+                29.8437,
+                3.2857,
+                32.0034,
+                7.0097
+              ]
+            },
+            {
+              "area_mm2": 1.9860136,
+              "bounds_xyxy_mm": [
+                34.44838402,
+                7.0994,
+                38.5197,
+                8.2643
+              ]
+            },
+            {
+              "area_mm2": 0.43670855,
+              "bounds_xyxy_mm": [
+                33.1331,
+                14.3515,
+                34.5691,
+                15.089
+              ]
+            },
+            {
+              "area_mm2": 0.36660718,
+              "bounds_xyxy_mm": [
+                17.60310221,
+                4.7136,
+                18.3913,
+                5.69639831
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 11.19703586,
+            "residual_mm2": 1.31284618,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 5.84926697,
+                "exclusive_intersection_mm2": 4.11515266,
+                "overlap_bounds_xyxy_mm": [
+                  19.37518896,
+                  0.5,
+                  45.1934,
+                  12.62755405
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 1.51436339,
+                "exclusive_intersection_mm2": 0.18522752,
+                "overlap_bounds_xyxy_mm": [
+                  19.30157648,
+                  4.0736,
+                  45.2834,
+                  12.5306
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.35711063,
+                "exclusive_intersection_mm2": 0.35711063,
+                "overlap_bounds_xyxy_mm": [
+                  17.60310221,
+                  4.81096933,
+                  18.37203109,
+                  5.69638846
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 1.99943659,
+                "exclusive_intersection_mm2": 1.99943659,
+                "overlap_bounds_xyxy_mm": [
+                  20.3281,
+                  4.2578,
+                  38.5197,
+                  12.7305
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.01352838,
+                "exclusive_intersection_mm2": 0.01350434,
+                "overlap_bounds_xyxy_mm": [
+                  30.6033,
+                  10.79652616,
+                  30.6956,
+                  11.0545
+                ]
+              },
+              {
+                "net": "Net-(U3-DVDD10_UPS)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 2.88067781,
+                "exclusive_intersection_mm2": 2.47569937,
+                "overlap_bounds_xyxy_mm": [
+                  31.23797953,
+                  8.6928,
+                  32.9885,
+                  13.14715305
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.23067354,
+                "exclusive_intersection_mm2": 4.871e-05,
+                "overlap_bounds_xyxy_mm": [
+                  33.8425,
+                  14.3721,
+                  34.41739695,
+                  15.08370569
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.31674174,
+                "exclusive_intersection_mm2": 0.08609286,
+                "overlap_bounds_xyxy_mm": [
+                  30.66779422,
+                  10.51359367,
+                  34.56907829,
+                  15.07506593
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.14249567,
+                "bounds_xyxy_mm": [
+                  29.8437,
+                  4.9503,
+                  31.438,
+                  6.5515
+                ]
+              },
+              {
+                "area_mm2": 0.1329944,
+                "bounds_xyxy_mm": [
+                  33.1331,
+                  14.3721,
+                  33.76298901,
+                  14.673
+                ]
+              },
+              {
+                "area_mm2": 0.01935405,
+                "bounds_xyxy_mm": [
+                  30.67705891,
+                  10.6692,
+                  30.8694,
+                  10.96367814
+                ]
+              },
+              {
+                "area_mm2": 0.00948763,
+                "bounds_xyxy_mm": [
+                  18.0701,
+                  4.7136,
+                  18.2146,
+                  4.83660715
+                ]
+              },
+              {
+                "area_mm2": 0.00823293,
+                "bounds_xyxy_mm": [
+                  32.79066407,
+                  8.9802,
+                  33.20532148,
+                  9.0253
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 8.47169284,
+            "residual_mm2": 2.78221073,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 6.64393515,
+                "exclusive_intersection_mm2": 6.40257787,
+                "overlap_bounds_xyxy_mm": [
+                  20.2847,
+                  0.5,
+                  43.73445404,
+                  13.02530555
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.25566037,
+                "exclusive_intersection_mm2": 0.01430309,
+                "overlap_bounds_xyxy_mm": [
+                  29.26631819,
+                  7.52,
+                  39.4687,
+                  12.59643445
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.49102574,
+                "exclusive_intersection_mm2": 0.48490235,
+                "overlap_bounds_xyxy_mm": [
+                  11.6213,
+                  6.97076536,
+                  30.89300542,
+                  8.9216
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.77526167,
+                "exclusive_intersection_mm2": 0.76913828,
+                "overlap_bounds_xyxy_mm": [
+                  30.7676,
+                  4.56516001,
+                  40.67286493,
+                  10.51356418
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.53927359,
+                "exclusive_intersection_mm2": 0.28391187,
+                "overlap_bounds_xyxy_mm": [
+                  31.9580424,
+                  14.3721,
+                  32.8492,
+                  15.67103203
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.26937871,
+                "exclusive_intersection_mm2": 0.01401699,
+                "overlap_bounds_xyxy_mm": [
+                  32.04972624,
+                  14.3721,
+                  32.60866787,
+                  15.0757
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.55773485,
+                "bounds_xyxy_mm": [
+                  30.166,
+                  14.965,
+                  32.58296797,
+                  16.2564
+                ]
+              },
+              {
+                "area_mm2": 0.97744976,
+                "bounds_xyxy_mm": [
+                  40.1054,
+                  10.869,
+                  42.584,
+                  12.0408
+                ]
+              },
+              {
+                "area_mm2": 0.11026195,
+                "bounds_xyxy_mm": [
+                  39.83258734,
+                  11.3665,
+                  40.34308506,
+                  11.86958506
+                ]
+              },
+              {
+                "area_mm2": 0.10143432,
+                "bounds_xyxy_mm": [
+                  28.38691001,
+                  2.3834,
+                  29.1018,
+                  2.6294
+                ]
+              },
+              {
+                "area_mm2": 0.03294119,
+                "bounds_xyxy_mm": [
+                  43.00100065,
+                  11.8875,
+                  43.39606388,
+                  12.0408
+                ]
+              }
+            ]
+          }
+        },
+        "In1.Cu": {
+          "before_mm2": 771.66076865,
+          "after_mm2": 770.5929884,
+          "net_change_mm2": -1.06778024,
+          "removed_mm2": 4.27754709,
+          "added_mm2": 3.20976684,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 0.45635988,
+              "bounds_xyxy_mm": [
+                30.1523,
+                9.9981,
+                30.8923,
+                11.2996
+              ]
+            },
+            {
+              "area_mm2": 0.42974856,
+              "bounds_xyxy_mm": [
+                44.4534,
+                11.7006,
+                45.1934,
+                12.4406
+              ]
+            },
+            {
+              "area_mm2": 0.42974816,
+              "bounds_xyxy_mm": [
+                33.2805,
+                8.5116,
+                34.0205,
+                9.2516
+              ]
+            },
+            {
+              "area_mm2": 0.42974716,
+              "bounds_xyxy_mm": [
+                17.6925,
+                4.9006,
+                18.4325,
+                5.6406
+              ]
+            },
+            {
+              "area_mm2": 0.42974716,
+              "bounds_xyxy_mm": [
+                33.7725,
+                14.2618,
+                34.5125,
+                15.0018
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 4.27741231,
+            "residual_mm2": 0.00013477,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 2.79172802,
+                "exclusive_intersection_mm2": 2.79172802,
+                "overlap_bounds_xyxy_mm": [
+                  19.3598,
+                  4.1636,
+                  45.1934,
+                  12.4406
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.59960314,
+                "exclusive_intersection_mm2": 0.59960314,
+                "overlap_bounds_xyxy_mm": [
+                  17.6925,
+                  4.9006,
+                  30.69550301,
+                  9.51780966
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.05523749,
+                "exclusive_intersection_mm2": 0.04201179,
+                "overlap_bounds_xyxy_mm": [
+                  30.1982,
+                  10.5596,
+                  30.6056,
+                  11.2996
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.84406936,
+                "exclusive_intersection_mm2": 0.83084367,
+                "overlap_bounds_xyxy_mm": [
+                  30.1523,
+                  9.9981,
+                  34.5125,
+                  15.0018
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.47e-06,
+                "bounds_xyxy_mm": [
+                  44.6818,
+                  11.70431367,
+                  44.7717845,
+                  11.7288
+                ]
+              },
+              {
+                "area_mm2": 1.47e-06,
+                "bounds_xyxy_mm": [
+                  44.69499622,
+                  12.41739945,
+                  44.7717845,
+                  12.43688633
+                ]
+              },
+              {
+                "area_mm2": 1.25e-06,
+                "bounds_xyxy_mm": [
+                  21.4924,
+                  4.71851658,
+                  21.58418395,
+                  4.7433
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  34.48929945,
+                  14.6801,
+                  34.5093,
+                  14.76020378
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  33.52209622,
+                  8.51766491,
+                  33.58464322,
+                  8.53480055
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 3.20966928,
+            "residual_mm2": 9.757e-05,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 1.78420848,
+                "exclusive_intersection_mm2": 1.75896885,
+                "overlap_bounds_xyxy_mm": [
+                  19.234,
+                  4.8838,
+                  39.3787,
+                  12.55372918
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.54600826,
+                "exclusive_intersection_mm2": 0.54600826,
+                "overlap_bounds_xyxy_mm": [
+                  11.7113,
+                  7.00895699,
+                  31.0173,
+                  9.6231
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.05523644,
+                "exclusive_intersection_mm2": 0.03484421,
+                "overlap_bounds_xyxy_mm": [
+                  29.7908,
+                  10.5596,
+                  30.19829088,
+                  11.2996
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.84945572,
+                "exclusive_intersection_mm2": 0.84460832,
+                "overlap_bounds_xyxy_mm": [
+                  29.1741,
+                  9.6902,
+                  32.57395473,
+                  14.9857
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.52e-06,
+                "bounds_xyxy_mm": [
+                  30.71315678,
+                  9.59989945,
+                  30.77570378,
+                  9.61703509
+                ]
+              },
+              {
+                "area_mm2": 1.52e-06,
+                "bounds_xyxy_mm": [
+                  30.71315678,
+                  8.88916491,
+                  30.7889,
+                  8.9113
+                ]
+              },
+              {
+                "area_mm2": 1.25e-06,
+                "bounds_xyxy_mm": [
+                  32.55669945,
+                  14.48729622,
+                  32.5876,
+                  14.55056789
+                ]
+              },
+              {
+                "area_mm2": 1.06e-06,
+                "bounds_xyxy_mm": [
+                  29.5924,
+                  9.6934,
+                  29.6857,
+                  9.7184
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  39.35549945,
+                  12.2514,
+                  39.3755,
+                  12.33150378
+                ]
+              }
+            ]
+          }
+        },
+        "In2.Cu": {
+          "before_mm2": 597.98682578,
+          "after_mm2": 580.62516733,
+          "net_change_mm2": -17.36165845,
+          "removed_mm2": 31.3017972,
+          "added_mm2": 13.94013875,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 15.99602621,
+              "bounds_xyxy_mm": [
+                30.907,
+                2.9111,
+                46.2397,
+                12.4416
+              ]
+            },
+            {
+              "area_mm2": 6.30419454,
+              "bounds_xyxy_mm": [
+                8.07122741,
+                1.8778,
+                18.4325,
+                5.6406
+              ]
+            },
+            {
+              "area_mm2": 1.93008293,
+              "bounds_xyxy_mm": [
+                30.4986,
+                8.5899,
+                34.0215,
+                9.8592
+              ]
+            },
+            {
+              "area_mm2": 1.73159015,
+              "bounds_xyxy_mm": [
+                31.3276,
+                14.2618,
+                34.5125,
+                15.9237
+              ]
+            },
+            {
+              "area_mm2": 1.63526036,
+              "bounds_xyxy_mm": [
+                18.8144,
+                4.7247,
+                22.005,
+                6.7063
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 31.3013655,
+            "residual_mm2": 0.00043171,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 20.83265214,
+                "exclusive_intersection_mm2": 18.75046602,
+                "overlap_bounds_xyxy_mm": [
+                  13.9695,
+                  2.9111,
+                  46.2397,
+                  12.4416
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 2.38260078,
+                "exclusive_intersection_mm2": 0.36855711,
+                "overlap_bounds_xyxy_mm": [
+                  19.36807915,
+                  4.1636,
+                  45.1934,
+                  12.4406
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 6.21140219,
+                "exclusive_intersection_mm2": 5.87439173,
+                "overlap_bounds_xyxy_mm": [
+                  8.07122741,
+                  1.8778,
+                  18.3635,
+                  5.5716
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.44305744,
+                "exclusive_intersection_mm2": 0.10604698,
+                "overlap_bounds_xyxy_mm": [
+                  17.6925,
+                  4.9006,
+                  30.69550301,
+                  8.9145
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 1.79298996,
+                "exclusive_intersection_mm2": 1.79283413,
+                "overlap_bounds_xyxy_mm": [
+                  16.58108276,
+                  4.1227,
+                  39.6904,
+                  12.9093
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.00575389,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  30.32098842,
+                  10.6012,
+                  30.50643861,
+                  11.28941158
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 2.12164025,
+                "exclusive_intersection_mm2": 1.5263122,
+                "overlap_bounds_xyxy_mm": [
+                  25.44619366,
+                  10.6012,
+                  34.4435,
+                  15.9237
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.46340492,
+                "exclusive_intersection_mm2": 0.10751817,
+                "overlap_bounds_xyxy_mm": [
+                  30.3309,
+                  10.6012,
+                  34.5125,
+                  15.0018
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 6.818e-05,
+                "bounds_xyxy_mm": [
+                  40.511,
+                  3.6531,
+                  43.05790184,
+                  6.19998243
+                ]
+              },
+              {
+                "area_mm2": 3.062e-05,
+                "bounds_xyxy_mm": [
+                  26.41484612,
+                  13.18446007,
+                  27.8202,
+                  14.58443721
+                ]
+              },
+              {
+                "area_mm2": 2.978e-05,
+                "bounds_xyxy_mm": [
+                  28.84067828,
+                  11.54197828,
+                  30.21566636,
+                  12.9093
+                ]
+              },
+              {
+                "area_mm2": 2.938e-05,
+                "bounds_xyxy_mm": [
+                  16.3974,
+                  9.7782,
+                  17.4951,
+                  10.8759
+                ]
+              },
+              {
+                "area_mm2": 2.129e-05,
+                "bounds_xyxy_mm": [
+                  16.3023,
+                  3.589,
+                  17.25047743,
+                  4.5441
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 13.93941994,
+            "residual_mm2": 0.00071881,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 6.77811354,
+                "exclusive_intersection_mm2": 6.2245377,
+                "overlap_bounds_xyxy_mm": [
+                  13.3785,
+                  4.8828,
+                  39.23121283,
+                  12.6243
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.47741129,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  19.24227915,
+                  4.8838,
+                  39.23044585,
+                  12.3242
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 2.82853136,
+                "exclusive_intersection_mm2": 2.55492817,
+                "overlap_bounds_xyxy_mm": [
+                  8.44620133,
+                  3.34734946,
+                  12.3523,
+                  7.6367
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.48232438,
+                "exclusive_intersection_mm2": 0.2087212,
+                "overlap_bounds_xyxy_mm": [
+                  11.7113,
+                  7.00895699,
+                  31.0173,
+                  9.4396
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 2.48109721,
+                "exclusive_intersection_mm2": 2.40493265,
+                "overlap_bounds_xyxy_mm": [
+                  17.1709,
+                  4.7247,
+                  40.1072,
+                  12.9093
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 1.60122041,
+                "exclusive_intersection_mm2": 1.16893752,
+                "overlap_bounds_xyxy_mm": [
+                  25.57273579,
+                  9.7592,
+                  32.5109,
+                  15.5429
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.55018367,
+                "exclusive_intersection_mm2": 0.11790078,
+                "overlap_bounds_xyxy_mm": [
+                  29.1741,
+                  9.6902,
+                  32.57395473,
+                  14.92754911
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 0.0001638,
+                "bounds_xyxy_mm": [
+                  8.4299,
+                  3.2745,
+                  11.77046429,
+                  6.67161242
+                ]
+              },
+              {
+                "area_mm2": 0.00015656,
+                "bounds_xyxy_mm": [
+                  8.4631254,
+                  4.13078441,
+                  11.71204473,
+                  7.38844925
+                ]
+              },
+              {
+                "area_mm2": 5.147e-05,
+                "bounds_xyxy_mm": [
+                  33.1239,
+                  2.7194,
+                  34.1533,
+                  3.7488
+                ]
+              },
+              {
+                "area_mm2": 5.054e-05,
+                "bounds_xyxy_mm": [
+                  39.1024,
+                  11.7689,
+                  44.1878,
+                  16.8542
+                ]
+              },
+              {
+                "area_mm2": 4.971e-05,
+                "bounds_xyxy_mm": [
+                  25.83911942,
+                  11.9149,
+                  28.1533,
+                  14.2291023
+                ]
+              }
+            ]
+          }
+        },
+        "B.Cu": {
+          "before_mm2": 576.03344505,
+          "after_mm2": 573.3552101,
+          "net_change_mm2": -2.67823495,
+          "removed_mm2": 18.4634634,
+          "added_mm2": 15.78522844,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 10.25894422,
+              "bounds_xyxy_mm": [
+                15.7912,
+                4.15,
+                29.0934,
+                9.2379
+              ]
+            },
+            {
+              "area_mm2": 2.71327622,
+              "bounds_xyxy_mm": [
+                31.0834,
+                6.7275,
+                34.1105,
+                9.3416
+              ]
+            },
+            {
+              "area_mm2": 2.22508421,
+              "bounds_xyxy_mm": [
+                22.47891723,
+                11.45068193,
+                29.0812,
+                11.8188
+              ]
+            },
+            {
+              "area_mm2": 0.84405124,
+              "bounds_xyxy_mm": [
+                28.52,
+                4.4169,
+                31.738,
+                4.9936
+              ]
+            },
+            {
+              "area_mm2": 0.64299434,
+              "bounds_xyxy_mm": [
+                33.1571,
+                14.389,
+                34.6025,
+                14.8915
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 14.08441216,
+            "residual_mm2": 4.37905124,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 5.01012107,
+                "exclusive_intersection_mm2": 3.78349131,
+                "overlap_bounds_xyxy_mm": [
+                  19.37518896,
+                  6.7275,
+                  34.0205,
+                  11.8188
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 2.6512196,
+                "exclusive_intersection_mm2": 1.42458985,
+                "overlap_bounds_xyxy_mm": [
+                  19.27055615,
+                  4.4169,
+                  45.2214,
+                  12.2
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 6.38324008,
+                "exclusive_intersection_mm2": 5.98725908,
+                "overlap_bounds_xyxy_mm": [
+                  17.7625,
+                  4.9706,
+                  30.22845657,
+                  9.8344
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.61408832,
+                "exclusive_intersection_mm2": 0.21810733,
+                "overlap_bounds_xyxy_mm": [
+                  17.60307244,
+                  4.8106,
+                  30.73634189,
+                  8.80179142
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.04329658,
+                "exclusive_intersection_mm2": 0.01778187,
+                "overlap_bounds_xyxy_mm": [
+                  30.19818614,
+                  10.4696,
+                  30.6956,
+                  11.0492
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.35142082,
+                "exclusive_intersection_mm2": 0.03814139,
+                "overlap_bounds_xyxy_mm": [
+                  33.49202233,
+                  14.389,
+                  34.4425,
+                  14.8915
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.99243059,
+                "exclusive_intersection_mm2": 0.65363644,
+                "overlap_bounds_xyxy_mm": [
+                  30.0623,
+                  9.9081,
+                  34.6025,
+                  14.8915
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 3.42798432,
+                "bounds_xyxy_mm": [
+                  15.7912,
+                  4.15,
+                  20.2044,
+                  5.7153
+                ]
+              },
+              {
+                "area_mm2": 0.47323342,
+                "bounds_xyxy_mm": [
+                  28.52,
+                  4.4169,
+                  30.8331246,
+                  4.6503
+                ]
+              },
+              {
+                "area_mm2": 0.27312805,
+                "bounds_xyxy_mm": [
+                  18.17995225,
+                  5.5706,
+                  20.45003593,
+                  5.7153
+                ]
+              },
+              {
+                "area_mm2": 0.16695494,
+                "bounds_xyxy_mm": [
+                  33.1571,
+                  14.389,
+                  33.76298901,
+                  14.8915
+                ]
+              },
+              {
+                "area_mm2": 0.03734856,
+                "bounds_xyxy_mm": [
+                  30.67705891,
+                  10.67113465,
+                  30.86836332,
+                  11.0492
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 13.3618147,
+            "residual_mm2": 2.42341374,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 2.82624404,
+                "exclusive_intersection_mm2": 2.24532456,
+                "overlap_bounds_xyxy_mm": [
+                  19.234,
+                  9.6132,
+                  29.88167354,
+                  11.45068193
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 1.25171276,
+                "exclusive_intersection_mm2": 0.61641706,
+                "overlap_bounds_xyxy_mm": [
+                  19.144,
+                  6.9197,
+                  30.1642,
+                  11.18662401
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 8.2231756,
+                "exclusive_intersection_mm2": 7.93247065,
+                "overlap_bounds_xyxy_mm": [
+                  11.8113,
+                  7.11569562,
+                  30.9173,
+                  9.9063
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.69644329,
+                "exclusive_intersection_mm2": 0.40573835,
+                "overlap_bounds_xyxy_mm": [
+                  11.6213,
+                  6.97076536,
+                  31.1073,
+                  9.7131
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.04210146,
+                "exclusive_intersection_mm2": 0.00469445,
+                "overlap_bounds_xyxy_mm": [
+                  29.7008,
+                  10.47766229,
+                  30.0808,
+                  11.0492
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.67073303,
+                "exclusive_intersection_mm2": 0.33204476,
+                "overlap_bounds_xyxy_mm": [
+                  31.9099,
+                  13.21602233,
+                  32.8407,
+                  14.8915
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.98486416,
+                "exclusive_intersection_mm2": 0.56043596,
+                "overlap_bounds_xyxy_mm": [
+                  29.0841,
+                  9.8174,
+                  32.60866787,
+                  14.8915
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 0.98350206,
+                "bounds_xyxy_mm": [
+                  15.99877467,
+                  7.1165,
+                  19.0788,
+                  8.3328
+                ]
+              },
+              {
+                "area_mm2": 0.84036388,
+                "bounds_xyxy_mm": [
+                  13.31131102,
+                  6.69,
+                  14.6718,
+                  8.3328
+                ]
+              },
+              {
+                "area_mm2": 0.32844816,
+                "bounds_xyxy_mm": [
+                  19.74843766,
+                  8.0095,
+                  21.05528662,
+                  8.3408
+                ]
+              },
+              {
+                "area_mm2": 0.27092565,
+                "bounds_xyxy_mm": [
+                  18.9379,
+                  8.3251,
+                  19.84650336,
+                  8.862
+                ]
+              },
+              {
+                "area_mm2": 9.96e-06,
+                "bounds_xyxy_mm": [
+                  32.24420001,
+                  13.88,
+                  32.5213,
+                  14.15710322
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "new_trace_via_records": {
+        "+3V3": {
+          "segment": 98,
+          "via": 7
+        },
+        "/LED0": {
+          "segment": 35,
+          "via": 2
+        },
+        "/V12": {
+          "segment": 44,
+          "via": 1
+        },
+        "Net-(U3-DVDD10_UPS)": {
+          "segment": 12
+        },
+        "Net-(U3-VDD5)": {
+          "segment": 22,
+          "via": 2
+        }
+      },
+      "old_trace_via_records": {
+        "+3V3": {
+          "segment": 86,
+          "via": 5
+        },
+        "/LED0": {
+          "segment": 19,
+          "via": 2
+        },
+        "/V12": {
+          "segment": 50,
+          "via": 1
+        },
+        "Net-(U3-VDD5)": {
+          "segment": 19,
+          "via": 2
+        }
+      }
+    },
+    "closed_to_combined_five_vias": {
+      "layers": {
+        "F.Cu": {
+          "before_mm2": 511.0641862,
+          "after_mm2": 510.7741588,
+          "net_change_mm2": -0.2900274,
+          "removed_mm2": 0.41721981,
+          "added_mm2": 0.12719241,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 0.20116372,
+              "bounds_xyxy_mm": [
+                16.0471,
+                7.4611,
+                16.70238324,
+                8.3713
+              ]
+            },
+            {
+              "area_mm2": 0.11015792,
+              "bounds_xyxy_mm": [
+                39.2314,
+                9.56472912,
+                39.5936,
+                10.019
+              ]
+            },
+            {
+              "area_mm2": 0.04356455,
+              "bounds_xyxy_mm": [
+                30.7022,
+                8.5193,
+                31.2382,
+                8.9216
+              ]
+            },
+            {
+              "area_mm2": 0.02289678,
+              "bounds_xyxy_mm": [
+                30.9216,
+                10.2833772,
+                31.13227899,
+                10.5963
+              ]
+            },
+            {
+              "area_mm2": 0.02145177,
+              "bounds_xyxy_mm": [
+                45.2646,
+                11.94070279,
+                45.5079,
+                12.0707
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.41717615,
+            "residual_mm2": 4.367e-05,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.03024279,
+                "exclusive_intersection_mm2": 0.01703714,
+                "overlap_bounds_xyxy_mm": [
+                  44.6635619,
+                  11.9413,
+                  45.39206845,
+                  12.629
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.02239631,
+                "exclusive_intersection_mm2": 0.00919066,
+                "overlap_bounds_xyxy_mm": [
+                  44.92342855,
+                  11.94070279,
+                  45.48244511,
+                  12.52917729
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.02322098,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  30.7022,
+                  8.70819496,
+                  30.92814877,
+                  8.9216
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.04355174,
+                "exclusive_intersection_mm2": 0.02033076,
+                "overlap_bounds_xyxy_mm": [
+                  30.7022,
+                  8.59805957,
+                  31.05293926,
+                  8.9216
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.13057425,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  16.15010375,
+                  7.54611209,
+                  39.5762,
+                  9.89992641
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.31129678,
+                "exclusive_intersection_mm2": 0.18072253,
+                "overlap_bounds_xyxy_mm": [
+                  16.05901098,
+                  7.4611,
+                  39.5936,
+                  10.019
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.00180671,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  30.9216,
+                  10.49238524,
+                  30.98979821,
+                  10.5963
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.02289419,
+                "exclusive_intersection_mm2": 0.02108747,
+                "overlap_bounds_xyxy_mm": [
+                  30.9216,
+                  10.28342706,
+                  31.13227899,
+                  10.5963
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 9.26e-06,
+                "bounds_xyxy_mm": [
+                  31.05290808,
+                  8.5193,
+                  31.2382,
+                  8.70456074
+                ]
+              },
+              {
+                "area_mm2": 5.86e-06,
+                "bounds_xyxy_mm": [
+                  16.44666403,
+                  7.4611,
+                  16.4544,
+                  7.46261519
+                ]
+              },
+              {
+                "area_mm2": 3.29e-06,
+                "bounds_xyxy_mm": [
+                  39.2664334,
+                  9.81417406,
+                  39.31668944,
+                  9.90449899
+                ]
+              },
+              {
+                "area_mm2": 3.29e-06,
+                "bounds_xyxy_mm": [
+                  16.52887406,
+                  8.28601056,
+                  16.61919899,
+                  8.3362666
+                ]
+              },
+              {
+                "area_mm2": 3.29e-06,
+                "bounds_xyxy_mm": [
+                  16.08640101,
+                  8.28601056,
+                  16.17672594,
+                  8.3362666
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.12714724,
+            "residual_mm2": 4.517e-05,
+            "groups": [
+              {
+                "net": "/V12",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.03855886,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  39.86976508,
+                  9.913,
+                  40.29076407,
+                  10.0881
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.10465385,
+                "exclusive_intersection_mm2": 0.06609498,
+                "overlap_bounds_xyxy_mm": [
+                  16.702392,
+                  8.1872,
+                  40.39623733,
+                  10.149
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.00021088,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  30.7495,
+                  10.17539587,
+                  30.77781911,
+                  10.21156983
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.02249339,
+                "exclusive_intersection_mm2": 0.02228251,
+                "overlap_bounds_xyxy_mm": [
+                  30.7495,
+                  10.06266533,
+                  30.97428625,
+                  10.28335552
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 3.41e-05,
+                "bounds_xyxy_mm": [
+                  30.7667,
+                  9.2928,
+                  31.6361,
+                  10.1621
+                ]
+              },
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  30.89701056,
+                  10.10170101,
+                  30.9666,
+                  10.249
+                ]
+              },
+              {
+                "area_mm2": 2.74e-06,
+                "bounds_xyxy_mm": [
+                  16.70238324,
+                  8.1872,
+                  16.8947,
+                  8.3611
+                ]
+              },
+              {
+                "area_mm2": 1.32e-06,
+                "bounds_xyxy_mm": [
+                  40.3563,
+                  10.006,
+                  40.3962,
+                  10.0681
+                ]
+              },
+              {
+                "area_mm2": 7.5e-07,
+                "bounds_xyxy_mm": [
+                  40.2947,
+                  10.0914,
+                  40.3372,
+                  10.1339
+                ]
+              }
+            ]
+          }
+        },
+        "In1.Cu": {
+          "before_mm2": 770.5929884,
+          "after_mm2": 770.90463482,
+          "net_change_mm2": 0.31164642,
+          "removed_mm2": 0.87234867,
+          "added_mm2": 1.18399508,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 0.24838182,
+              "bounds_xyxy_mm": [
+                16.0547,
+                7.5063,
+                16.66749329,
+                8.2813
+              ]
+            },
+            {
+              "area_mm2": 0.17807905,
+              "bounds_xyxy_mm": [
+                30.27688531,
+                8.60333932,
+                31.0072,
+                9.23429332
+              ]
+            },
+            {
+              "area_mm2": 0.17391603,
+              "bounds_xyxy_mm": [
+                39.3214,
+                9.2704,
+                39.98870491,
+                10.0081
+              ]
+            },
+            {
+              "area_mm2": 0.16533313,
+              "bounds_xyxy_mm": [
+                30.5512,
+                10.33902453,
+                31.0828,
+                11.0381
+              ]
+            },
+            {
+              "area_mm2": 0.106637,
+              "bounds_xyxy_mm": [
+                44.9234,
+                11.7006,
+                45.3934,
+                12.4406
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.87232043,
+            "residual_mm2": 2.824e-05,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.10663309,
+                "exclusive_intersection_mm2": 0.10663309,
+                "overlap_bounds_xyxy_mm": [
+                  44.92343295,
+                  11.7006,
+                  45.3934,
+                  12.4406
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.17807348,
+                "exclusive_intersection_mm2": 0.17807348,
+                "overlap_bounds_xyxy_mm": [
+                  30.27690164,
+                  8.60333932,
+                  31.0072,
+                  9.23429332
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.4222845,
+                "exclusive_intersection_mm2": 0.4222845,
+                "overlap_bounds_xyxy_mm": [
+                  16.0564693,
+                  7.5413,
+                  39.98870491,
+                  10.0081
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.16532936,
+                "exclusive_intersection_mm2": 0.16532936,
+                "overlap_bounds_xyxy_mm": [
+                  30.5512,
+                  10.33902453,
+                  31.08140206,
+                  11.0381
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.56e-06,
+                "bounds_xyxy_mm": [
+                  16.2123,
+                  7.5063,
+                  16.21539933,
+                  7.56790539
+                ]
+              },
+              {
+                "area_mm2": 1.14e-06,
+                "bounds_xyxy_mm": [
+                  39.3246,
+                  9.50913039,
+                  39.3448115,
+                  9.5898
+                ]
+              },
+              {
+                "area_mm2": 1.04e-06,
+                "bounds_xyxy_mm": [
+                  16.22213883,
+                  7.5445,
+                  16.3045,
+                  7.56535017
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  39.56299622,
+                  9.98489945,
+                  39.62554322,
+                  10.00203509
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  39.32746491,
+                  9.70395678,
+                  39.34460055,
+                  9.76650378
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 1.18395451,
+            "residual_mm2": 4.057e-05,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.14611662,
+                "exclusive_intersection_mm2": 0.14611662,
+                "overlap_bounds_xyxy_mm": [
+                  44.4534,
+                  11.7006,
+                  44.92336705,
+                  12.4406
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.22919631,
+                "exclusive_intersection_mm2": 0.22919631,
+                "overlap_bounds_xyxy_mm": [
+                  30.0672,
+                  8.81770668,
+                  30.79749836,
+                  9.521
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.56437776,
+                "exclusive_intersection_mm2": 0.56437776,
+                "overlap_bounds_xyxy_mm": [
+                  16.48810671,
+                  7.3913,
+                  40.3614,
+                  10.1581
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.24426382,
+                "exclusive_intersection_mm2": 0.24426382,
+                "overlap_bounds_xyxy_mm": [
+                  30.1523,
+                  9.9981,
+                  30.89101448,
+                  10.5823
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.47e-06,
+                "bounds_xyxy_mm": [
+                  44.6818,
+                  11.70431367,
+                  44.7717845,
+                  11.7288
+                ]
+              },
+              {
+                "area_mm2": 1.47e-06,
+                "bounds_xyxy_mm": [
+                  44.69499622,
+                  12.41739945,
+                  44.7717845,
+                  12.43688633
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  40.05725678,
+                  9.42416491,
+                  40.11980378,
+                  9.44130055
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  40.05725678,
+                  10.13489945,
+                  40.11980378,
+                  10.15203509
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  40.33819945,
+                  9.65969622,
+                  40.3582,
+                  9.7398
+                ]
+              }
+            ]
+          }
+        },
+        "In2.Cu": {
+          "before_mm2": 580.62516733,
+          "after_mm2": 580.23901226,
+          "net_change_mm2": -0.38615507,
+          "removed_mm2": 0.97221274,
+          "added_mm2": 0.58605767,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 0.28378335,
+              "bounds_xyxy_mm": [
+                16.0547,
+                4.8457,
+                19.2002,
+                8.2813
+              ]
+            },
+            {
+              "area_mm2": 0.18444471,
+              "bounds_xyxy_mm": [
+                44.9234,
+                11.0253,
+                46.2397,
+                12.4416
+              ]
+            },
+            {
+              "area_mm2": 0.17807976,
+              "bounds_xyxy_mm": [
+                30.27688531,
+                8.60333932,
+                31.0072,
+                9.23429332
+              ]
+            },
+            {
+              "area_mm2": 0.16533333,
+              "bounds_xyxy_mm": [
+                30.5512,
+                10.33902453,
+                31.0828,
+                11.0381
+              ]
+            },
+            {
+              "area_mm2": 0.16057081,
+              "bounds_xyxy_mm": [
+                39.3214,
+                9.318,
+                39.8857,
+                10.0628
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.97206017,
+            "residual_mm2": 0.00015257,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.18443643,
+                "exclusive_intersection_mm2": 0.1651727,
+                "overlap_bounds_xyxy_mm": [
+                  44.9234,
+                  11.0253,
+                  46.2397,
+                  12.4416
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.01926373,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  44.92518161,
+                  12.02789873,
+                  45.3934,
+                  12.4406
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.17807419,
+                "exclusive_intersection_mm2": 0.17807419,
+                "overlap_bounds_xyxy_mm": [
+                  30.27690164,
+                  8.60333932,
+                  31.0072,
+                  9.23429332
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.35876215,
+                "exclusive_intersection_mm2": 0.03686712,
+                "overlap_bounds_xyxy_mm": [
+                  16.09553259,
+                  7.3678,
+                  39.8857,
+                  10.0628
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.40735282,
+                "exclusive_intersection_mm2": 0.08545778,
+                "overlap_bounds_xyxy_mm": [
+                  16.0564693,
+                  7.5413,
+                  39.8857,
+                  10.00806726
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.1244359,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  30.5512,
+                  10.40987183,
+                  31.02010955,
+                  10.9691
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.16532962,
+                "exclusive_intersection_mm2": 0.04089372,
+                "overlap_bounds_xyxy_mm": [
+                  30.5512,
+                  10.33902453,
+                  31.08140206,
+                  11.0381
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 0.00012184,
+                "bounds_xyxy_mm": [
+                  16.59,
+                  4.8457,
+                  19.2002,
+                  7.456
+                ]
+              },
+              {
+                "area_mm2": 2.48e-06,
+                "bounds_xyxy_mm": [
+                  45.48644471,
+                  11.95965115,
+                  45.65902208,
+                  12.1332
+                ]
+              },
+              {
+                "area_mm2": 1.56e-06,
+                "bounds_xyxy_mm": [
+                  16.2123,
+                  7.5063,
+                  16.21539933,
+                  7.56790539
+                ]
+              },
+              {
+                "area_mm2": 1.14e-06,
+                "bounds_xyxy_mm": [
+                  39.3246,
+                  9.50913039,
+                  39.3448115,
+                  9.5898
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  16.22213883,
+                  7.5466,
+                  16.2919,
+                  7.56535017
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.58601337,
+            "residual_mm2": 4.431e-05,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.29303709,
+                "exclusive_intersection_mm2": 0.14997661,
+                "overlap_bounds_xyxy_mm": [
+                  44.4524,
+                  10.87162677,
+                  45.4977,
+                  12.4416
+                ]
+              },
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.14306047,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  44.4534,
+                  11.7006,
+                  44.92161839,
+                  12.4406
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.20353058,
+                "exclusive_intersection_mm2": 0.20353058,
+                "overlap_bounds_xyxy_mm": [
+                  30.0672,
+                  8.81770668,
+                  30.79749836,
+                  9.43963986
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.03409437,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  16.69817547,
+                  7.79548033,
+                  17.10177373,
+                  8.0623
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.07888962,
+                "exclusive_intersection_mm2": 0.04479525,
+                "overlap_bounds_xyxy_mm": [
+                  16.66749329,
+                  7.72638843,
+                  17.1728,
+                  8.1313
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 5.12e-06,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  30.7584,
+                  10.1816,
+                  30.81772973,
+                  10.31060743
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.01055609,
+                "exclusive_intersection_mm2": 0.01055096,
+                "overlap_bounds_xyxy_mm": [
+                  30.7584,
+                  10.1816,
+                  30.89101448,
+                  10.33902453
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 2.027e-05,
+                "bounds_xyxy_mm": [
+                  44.5611,
+                  10.8716,
+                  45.4977,
+                  11.8083
+                ]
+              },
+              {
+                "area_mm2": 1.09e-06,
+                "bounds_xyxy_mm": [
+                  44.6327,
+                  12.3888,
+                  44.69618734,
+                  12.41905398
+                ]
+              },
+              {
+                "area_mm2": 1.09e-06,
+                "bounds_xyxy_mm": [
+                  44.47494602,
+                  11.8799,
+                  44.5052,
+                  11.94338734
+                ]
+              },
+              {
+                "area_mm2": 1.09e-06,
+                "bounds_xyxy_mm": [
+                  44.47494602,
+                  12.19781266,
+                  44.5052,
+                  12.2613
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  16.66749329,
+                  8.10548424,
+                  16.73694322,
+                  8.12523509
+                ]
+              }
+            ]
+          }
+        },
+        "B.Cu": {
+          "before_mm2": 573.3552101,
+          "after_mm2": 574.07307369,
+          "net_change_mm2": 0.71786359,
+          "removed_mm2": 0.44136959,
+          "added_mm2": 1.15923318,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 0.20229512,
+              "bounds_xyxy_mm": [
+                16.0471,
+                7.3988,
+                16.70238324,
+                8.3713
+              ]
+            },
+            {
+              "area_mm2": 0.12851643,
+              "bounds_xyxy_mm": [
+                30.7022,
+                8.5794,
+                31.0972,
+                9.29523406
+              ]
+            },
+            {
+              "area_mm2": 0.07747065,
+              "bounds_xyxy_mm": [
+                39.3229,
+                9.5905,
+                39.64987918,
+                10.0959923
+              ]
+            },
+            {
+              "area_mm2": 0.02289678,
+              "bounds_xyxy_mm": [
+                30.9216,
+                10.2833772,
+                31.13227899,
+                10.5963
+              ]
+            },
+            {
+              "area_mm2": 0.01019061,
+              "bounds_xyxy_mm": [
+                39.8548,
+                9.2115,
+                40.03292082,
+                9.3491
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.44133406,
+            "residual_mm2": 3.554e-05,
+            "groups": [
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.03555131,
+                "exclusive_intersection_mm2": 0.0,
+                "overlap_bounds_xyxy_mm": [
+                  30.7022,
+                  8.70819496,
+                  30.9372,
+                  9.06399448
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.12850292,
+                "exclusive_intersection_mm2": 0.09295161,
+                "overlap_bounds_xyxy_mm": [
+                  30.7022,
+                  8.59805957,
+                  31.0972,
+                  9.29519304
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.28993695,
+                "exclusive_intersection_mm2": 0.28993695,
+                "overlap_bounds_xyxy_mm": [
+                  16.05901098,
+                  7.4513,
+                  40.03292082,
+                  10.09598847
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.02289419,
+                "exclusive_intersection_mm2": 0.02289419,
+                "overlap_bounds_xyxy_mm": [
+                  30.9216,
+                  10.28342706,
+                  31.13227899,
+                  10.5963
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  31.01191056,
+                  8.63460101,
+                  31.07844806,
+                  8.77179701
+                ]
+              },
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  31.01191056,
+                  9.03020299,
+                  31.07844806,
+                  9.16739899
+                ]
+              },
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  16.4719,
+                  8.2762,
+                  16.6328,
+                  8.3556
+                ]
+              },
+              {
+                "area_mm2": 3.29e-06,
+                "bounds_xyxy_mm": [
+                  16.0728,
+                  8.2762,
+                  16.17672594,
+                  8.3362666
+                ]
+              },
+              {
+                "area_mm2": 2.6e-06,
+                "bounds_xyxy_mm": [
+                  39.8908,
+                  9.2115,
+                  39.95779899,
+                  9.26338944
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 1.15912532,
+            "residual_mm2": 0.00010786,
+            "groups": [
+              {
+                "net": "+3V3",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.08345305,
+                "exclusive_intersection_mm2": 0.08345305,
+                "overlap_bounds_xyxy_mm": [
+                  44.3634,
+                  11.7827,
+                  44.6649,
+                  12.2
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 0.01534225,
+                "exclusive_intersection_mm2": 0.0030099,
+                "overlap_bounds_xyxy_mm": [
+                  30.2441,
+                  9.3596,
+                  30.65170104,
+                  9.7663
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.0671729,
+                "exclusive_intersection_mm2": 0.05484055,
+                "overlap_bounds_xyxy_mm": [
+                  30.35843351,
+                  9.2952486,
+                  30.87388402,
+                  9.611
+                ]
+              },
+              {
+                "net": "/V12",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.71748345,
+                "exclusive_intersection_mm2": 0.71748345,
+                "overlap_bounds_xyxy_mm": [
+                  16.45321676,
+                  7.3013,
+                  40.4514,
+                  10.2481
+                ]
+              },
+              {
+                "net": "Net-(U3-VDD5)",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.28800601,
+                "exclusive_intersection_mm2": 0.28800601,
+                "overlap_bounds_xyxy_mm": [
+                  30.0623,
+                  9.9081,
+                  30.97428625,
+                  10.49658946
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 4.91e-06,
+                "bounds_xyxy_mm": [
+                  39.5906,
+                  10.0867,
+                  39.7458,
+                  10.2418
+                ]
+              },
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  30.078,
+                  10.0881,
+                  30.1574,
+                  10.249
+                ]
+              },
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  30.2423,
+                  9.9238,
+                  30.4032,
+                  10.0032
+                ]
+              },
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  16.5228,
+                  7.317,
+                  16.6837,
+                  7.3964
+                ]
+              },
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  16.9219,
+                  7.317,
+                  17.0828,
+                  7.3964
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "new_trace_via_records": {
+        "+3V3": {
+          "segment": 4,
+          "via": 1
+        },
+        "/LED0": {
+          "segment": 4,
+          "via": 1
+        },
+        "/V12": {
+          "segment": 8,
+          "via": 2
+        },
+        "Net-(U3-VDD5)": {
+          "segment": 4,
+          "via": 1
+        }
+      },
+      "old_trace_via_records": {
+        "+3V3": {
+          "segment": 2,
+          "via": 1
+        },
+        "/LED0": {
+          "segment": 2,
+          "via": 1
+        },
+        "/V12": {
+          "segment": 4,
+          "via": 2
+        },
+        "Net-(U3-VDD5)": {
+          "segment": 2,
+          "via": 1
+        }
+      }
+    },
+    "closed_to_through_pad_bypass": {
+      "layers": {
+        "F.Cu": {
+          "before_mm2": 511.0641862,
+          "after_mm2": 511.43078569,
+          "net_change_mm2": 0.36659949,
+          "removed_mm2": 1.297e-05,
+          "added_mm2": 0.36661246,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 1.293e-05,
+              "bounds_xyxy_mm": [
+                17.8262,
+                9.3351,
+                18.2998,
+                9.8088
+              ]
+            },
+            {
+              "area_mm2": 3e-08,
+              "bounds_xyxy_mm": [
+                17.6023,
+                5.288,
+                17.60310221,
+                5.2885
+              ]
+            },
+            {
+              "area_mm2": 1e-08,
+              "bounds_xyxy_mm": [
+                18.2364,
+                5.69639831,
+                18.2397,
+                5.7019
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 1.297e-05,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.293e-05,
+                "bounds_xyxy_mm": [
+                  17.8262,
+                  9.3351,
+                  18.2998,
+                  9.8088
+                ]
+              },
+              {
+                "area_mm2": 3e-08,
+                "bounds_xyxy_mm": [
+                  17.6023,
+                  5.288,
+                  17.60310221,
+                  5.2885
+                ]
+              },
+              {
+                "area_mm2": 1e-08,
+                "bounds_xyxy_mm": [
+                  18.2364,
+                  5.69639831,
+                  18.2397,
+                  5.7019
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.35711063,
+            "residual_mm2": 0.00950183,
+            "groups": [
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.35711063,
+                "exclusive_intersection_mm2": 0.35711063,
+                "overlap_bounds_xyxy_mm": [
+                  17.60310221,
+                  4.81096933,
+                  18.37203109,
+                  5.69638846
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 0.00948763,
+                "bounds_xyxy_mm": [
+                  18.0701,
+                  4.7136,
+                  18.2146,
+                  4.83660715
+                ]
+              },
+              {
+                "area_mm2": 3.91e-06,
+                "bounds_xyxy_mm": [
+                  17.6182,
+                  5.3897,
+                  17.6976,
+                  5.5506
+                ]
+              },
+              {
+                "area_mm2": 3.29e-06,
+                "bounds_xyxy_mm": [
+                  18.23857406,
+                  5.6355,
+                  18.3425,
+                  5.6955666
+                ]
+              },
+              {
+                "area_mm2": 1.81e-06,
+                "bounds_xyxy_mm": [
+                  15.7438,
+                  4.1216,
+                  15.8132,
+                  4.1632
+                ]
+              },
+              {
+                "area_mm2": 1.5e-06,
+                "bounds_xyxy_mm": [
+                  17.60438309,
+                  5.30980501,
+                  17.6182,
+                  5.3897
+                ]
+              }
+            ]
+          }
+        },
+        "In1.Cu": {
+          "before_mm2": 770.5929884,
+          "after_mm2": 771.02273634,
+          "net_change_mm2": 0.42974794,
+          "removed_mm2": 0.0,
+          "added_mm2": 0.42974794,
+          "largest_removed_regions": [],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 0.0,
+            "groups": [],
+            "largest_residual_regions": []
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 0.42973528,
+            "residual_mm2": 1.266e-05,
+            "groups": [
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.42973528,
+                "exclusive_intersection_mm2": 0.42973528,
+                "overlap_bounds_xyxy_mm": [
+                  17.6925,
+                  4.9006,
+                  18.4325,
+                  5.6406
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  18.1108,
+                  5.6124,
+                  18.2041,
+                  5.6374
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  17.93409622,
+                  5.61739945,
+                  18.0142,
+                  5.6374
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  17.9209,
+                  4.9038,
+                  18.0142,
+                  4.9288
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  18.1108,
+                  4.9038,
+                  18.19090378,
+                  4.92380055
+                ]
+              },
+              {
+                "area_mm2": 1.01e-06,
+                "bounds_xyxy_mm": [
+                  18.40929945,
+                  5.3189,
+                  18.4293,
+                  5.39900378
+                ]
+              }
+            ]
+          }
+        },
+        "In2.Cu": {
+          "before_mm2": 580.62516733,
+          "after_mm2": 586.92936164,
+          "net_change_mm2": 6.30419432,
+          "removed_mm2": 5.6e-07,
+          "added_mm2": 6.30419488,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 3.2e-07,
+              "bounds_xyxy_mm": [
+                13.6518,
+                3.569,
+                13.6559,
+                3.5852
+              ]
+            },
+            {
+              "area_mm2": 1.9e-07,
+              "bounds_xyxy_mm": [
+                8.061,
+                2.4945,
+                8.07122741,
+                2.5083
+              ]
+            },
+            {
+              "area_mm2": 5e-08,
+              "bounds_xyxy_mm": [
+                35.3017,
+                3.6545,
+                35.3122,
+                3.6694
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 0.0,
+            "residual_mm2": 5.6e-07,
+            "groups": [],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 3.2e-07,
+                "bounds_xyxy_mm": [
+                  13.6518,
+                  3.569,
+                  13.6559,
+                  3.5852
+                ]
+              },
+              {
+                "area_mm2": 1.9e-07,
+                "bounds_xyxy_mm": [
+                  8.061,
+                  2.4945,
+                  8.07122741,
+                  2.5083
+                ]
+              },
+              {
+                "area_mm2": 5e-08,
+                "bounds_xyxy_mm": [
+                  35.3017,
+                  3.6545,
+                  35.3122,
+                  3.6694
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 6.3041401,
+            "residual_mm2": 5.478e-05,
+            "groups": [
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 6.21140219,
+                "exclusive_intersection_mm2": 5.87439173,
+                "overlap_bounds_xyxy_mm": [
+                  8.07122741,
+                  1.8778,
+                  18.3635,
+                  5.5716
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.42974837,
+                "exclusive_intersection_mm2": 0.09273791,
+                "overlap_bounds_xyxy_mm": [
+                  17.6925,
+                  4.9006,
+                  18.4325,
+                  5.6406
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 2.129e-05,
+                "bounds_xyxy_mm": [
+                  16.3023,
+                  3.589,
+                  17.2572,
+                  4.5441
+                ]
+              },
+              {
+                "area_mm2": 5.69e-06,
+                "bounds_xyxy_mm": [
+                  12.8176,
+                  2.0562,
+                  13.7684,
+                  3.007
+                ]
+              },
+              {
+                "area_mm2": 1.63e-06,
+                "bounds_xyxy_mm": [
+                  12.5569,
+                  2.5903,
+                  12.77031672,
+                  2.80371073
+                ]
+              },
+              {
+                "area_mm2": 1.36e-06,
+                "bounds_xyxy_mm": [
+                  12.23472773,
+                  2.5903,
+                  12.5569,
+                  2.91255056
+                ]
+              },
+              {
+                "area_mm2": 1.28e-06,
+                "bounds_xyxy_mm": [
+                  11.7876,
+                  2.39052477,
+                  11.90539694,
+                  2.5083
+                ]
+              }
+            ]
+          }
+        },
+        "B.Cu": {
+          "before_mm2": 573.3552101,
+          "after_mm2": 569.23426547,
+          "net_change_mm2": -4.12094463,
+          "removed_mm2": 14.83011629,
+          "added_mm2": 10.70917166,
+          "largest_removed_regions": [
+            {
+              "area_mm2": 14.69974024,
+              "bounds_xyxy_mm": [
+                3.4812,
+                3.7593,
+                28.2007906,
+                9.975
+              ]
+            },
+            {
+              "area_mm2": 0.12444086,
+              "bounds_xyxy_mm": [
+                28.44928508,
+                8.975,
+                29.10068974,
+                9.2174
+              ]
+            },
+            {
+              "area_mm2": 0.00586922,
+              "bounds_xyxy_mm": [
+                29.78168224,
+                9.6096,
+                30.4029,
+                9.85
+              ]
+            },
+            {
+              "area_mm2": 6.468e-05,
+              "bounds_xyxy_mm": [
+                29.21451111,
+                9.8174,
+                29.23884762,
+                9.82850366
+              ]
+            },
+            {
+              "area_mm2": 1.27e-06,
+              "bounds_xyxy_mm": [
+                21.8885,
+                7.0747,
+                21.90126954,
+                7.0986
+              ]
+            }
+          ],
+          "removed_vs_new_track_via_cutouts": {
+            "covered_mm2": 12.42766136,
+            "residual_mm2": 2.40245492,
+            "groups": [
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 12.42766136,
+                "exclusive_intersection_mm2": 12.42766136,
+                "overlap_bounds_xyxy_mm": [
+                  3.502,
+                  3.78127526,
+                  30.35367414,
+                  9.975
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 1.43092876,
+                "bounds_xyxy_mm": [
+                  15.976,
+                  7.1165,
+                  19.0187,
+                  8.3562
+                ]
+              },
+              {
+                "area_mm2": 0.96877375,
+                "bounds_xyxy_mm": [
+                  18.9379,
+                  8.3031,
+                  21.15243593,
+                  8.862
+                ]
+              },
+              {
+                "area_mm2": 0.00256554,
+                "bounds_xyxy_mm": [
+                  4.1218,
+                  3.7593,
+                  4.19278555,
+                  3.84352148
+                ]
+              },
+              {
+                "area_mm2": 7.653e-05,
+                "bounds_xyxy_mm": [
+                  6.28297852,
+                  5.93371445,
+                  8.413,
+                  8.06373593
+                ]
+              },
+              {
+                "area_mm2": 2.952e-05,
+                "bounds_xyxy_mm": [
+                  3.5899,
+                  4.0891,
+                  6.99595248,
+                  7.49521655
+                ]
+              }
+            ]
+          },
+          "added_vs_old_track_via_cutouts": {
+            "covered_mm2": 6.96871102,
+            "residual_mm2": 3.74046064,
+            "groups": [
+              {
+                "net": "/LED0",
+                "kind": "segment",
+                "inclusive_intersection_mm2": 6.75273406,
+                "exclusive_intersection_mm2": 6.35675307,
+                "overlap_bounds_xyxy_mm": [
+                  17.7625,
+                  4.9706,
+                  29.78168224,
+                  9.8935
+                ]
+              },
+              {
+                "net": "/LED0",
+                "kind": "via",
+                "inclusive_intersection_mm2": 0.61195795,
+                "exclusive_intersection_mm2": 0.21597696,
+                "overlap_bounds_xyxy_mm": [
+                  17.60307244,
+                  4.8106,
+                  18.5225,
+                  5.7153
+                ]
+              }
+            ],
+            "largest_residual_regions": [
+              {
+                "area_mm2": 3.44283082,
+                "bounds_xyxy_mm": [
+                  15.7912,
+                  4.15,
+                  21.0739,
+                  5.7262
+                ]
+              },
+              {
+                "area_mm2": 0.2975383,
+                "bounds_xyxy_mm": [
+                  18.17995225,
+                  5.5706,
+                  20.45003593,
+                  5.7153
+                ]
+              },
+              {
+                "area_mm2": 1.531e-05,
+                "bounds_xyxy_mm": [
+                  25.93490637,
+                  6.76245534,
+                  26.6842,
+                  7.5252
+                ]
+              },
+              {
+                "area_mm2": 1.379e-05,
+                "bounds_xyxy_mm": [
+                  25.68963203,
+                  7.32262193,
+                  26.37459007,
+                  8.00715967
+                ]
+              },
+              {
+                "area_mm2": 1.061e-05,
+                "bounds_xyxy_mm": [
+                  26.7109,
+                  8.0852,
+                  27.3017541,
+                  8.67601817
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "new_trace_via_records": {
+        "/LED0": {
+          "segment": 18
+        }
+      },
+      "old_trace_via_records": {
+        "/LED0": {
+          "segment": 27,
+          "via": 1
+        }
+      }
+    }
+  },
+  "cpu_seconds": 5.76
+}

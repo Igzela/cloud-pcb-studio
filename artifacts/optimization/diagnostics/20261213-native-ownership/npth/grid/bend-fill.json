@@ -1,0 +1,504 @@
+{
+  "control": {
+    "input": "da4a0f940925bbdb8b7ff22cf3f33072a44e91a2d647d2755185b8524e1615c1",
+    "board": "054d1756d3a50a1d5a5cdced6e1ecb43f61faf0a6599c6647ea51f78ae7f13ab",
+    "fill_ratio": 0.7602,
+    "ground_delta_mm2": {
+      "B.Cu": 0.0,
+      "F.Cu": 0.0,
+      "In1.Cu": 0.0,
+      "In2.Cu": 0.0
+    },
+    "terminals": {
+      "status": "PASS",
+      "passed": true,
+      "declared": 186,
+      "observed": 186,
+      "differences": [],
+      "net_conflicts": []
+    },
+    "npth": {
+      "status": "FAIL",
+      "required_mm": 0.5,
+      "measured_min_mm": -0.7682,
+      "holes": 4,
+      "segments": 783,
+      "violations": [
+        {
+          "footprint_index": 31,
+          "pad_index": 0,
+          "drill_axis_mm": [
+            [
+              6.3415000000000035,
+              3.785
+            ]
+          ],
+          "diameter_mm": 3.3,
+          "segment_index": 165,
+          "layer": "In2.Cu",
+          "width_mm": 0.1,
+          "start_mm": [
+            3.802,
+            2.769
+          ],
+          "end_mm": [
+            7.4846,
+            2.769
+          ],
+          "clearance_mm": -0.684
+        },
+        {
+          "footprint_index": 31,
+          "pad_index": 0,
+          "drill_axis_mm": [
+            [
+              6.3415000000000035,
+              3.785
+            ]
+          ],
+          "diameter_mm": 3.3,
+          "segment_index": 166,
+          "layer": "In2.Cu",
+          "width_mm": 0.1,
+          "start_mm": [
+            7.4846,
+            2.769
+          ],
+          "end_mm": [
+            12.0813,
+            7.3657
+          ],
+          "clearance_mm": -0.170642746118
+        },
+        {
+          "footprint_index": 31,
+          "pad_index": 0,
+          "drill_axis_mm": [
+            [
+              6.3415000000000035,
+              3.785
+            ]
+          ],
+          "diameter_mm": 3.3,
+          "segment_index": 535,
+          "layer": "In2.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            7.9353,
+            1.6
+          ],
+          "end_mm": [
+            0.7398,
+            1.6
+          ],
+          "clearance_mm": 0.455
+        },
+        {
+          "footprint_index": 31,
+          "pad_index": 0,
+          "drill_axis_mm": [
+            [
+              6.3415000000000035,
+              3.785
+            ]
+          ],
+          "diameter_mm": 3.3,
+          "segment_index": 559,
+          "layer": "F.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            3.955,
+            4.954
+          ],
+          "end_mm": [
+            13.0889,
+            4.954
+          ],
+          "clearance_mm": -0.561
+        },
+        {
+          "footprint_index": 31,
+          "pad_index": 1,
+          "drill_axis_mm": [
+            [
+              6.3415000000000035,
+              15.215
+            ]
+          ],
+          "diameter_mm": 3.3,
+          "segment_index": 123,
+          "layer": "In2.Cu",
+          "width_mm": 0.3,
+          "start_mm": [
+            3.802,
+            16.231
+          ],
+          "end_mm": [
+            9.7282,
+            10.3048
+          ],
+          "clearance_mm": -0.722722818862
+        },
+        {
+          "footprint_index": 31,
+          "pad_index": 1,
+          "drill_axis_mm": [
+            [
+              6.3415000000000035,
+              15.215
+            ]
+          ],
+          "diameter_mm": 3.3,
+          "segment_index": 573,
+          "layer": "In2.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            13.4669,
+            16.1768
+          ],
+          "end_mm": [
+            5.3713,
+            16.1768
+          ],
+          "clearance_mm": -0.7682
+        },
+        {
+          "footprint_index": 31,
+          "pad_index": 1,
+          "drill_axis_mm": [
+            [
+              6.3415000000000035,
+              15.215
+            ]
+          ],
+          "diameter_mm": 3.3,
+          "segment_index": 574,
+          "layer": "In2.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            5.3713,
+            16.1768
+          ],
+          "end_mm": [
+            4.6895,
+            16.8586
+          ],
+          "clearance_mm": -0.363856786424
+        },
+        {
+          "footprint_index": 50,
+          "pad_index": 0,
+          "drill_axis_mm": [
+            [
+              49.199999999999996,
+              7.25
+            ]
+          ],
+          "diameter_mm": 1.0,
+          "segment_index": 526,
+          "layer": "In2.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            49.2,
+            3.65
+          ],
+          "end_mm": [
+            49.2,
+            15.35
+          ],
+          "clearance_mm": -0.58
+        },
+        {
+          "footprint_index": 50,
+          "pad_index": 1,
+          "drill_axis_mm": [
+            [
+              49.199999999999996,
+              11.75
+            ]
+          ],
+          "diameter_mm": 1.0,
+          "segment_index": 526,
+          "layer": "In2.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            49.2,
+            3.65
+          ],
+          "end_mm": [
+            49.2,
+            15.35
+          ],
+          "clearance_mm": -0.58
+        }
+      ],
+      "issues": [],
+      "board_sha256": "054d1756d3a50a1d5a5cdced6e1ecb43f61faf0a6599c6647ea51f78ae7f13ab"
+    },
+    "opens": [
+      {
+        "net": "Net-(U3-DVDD10_UPS)",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "1": [
+            "C22-1"
+          ],
+          "0": [
+            "U3-27"
+          ]
+        }
+      }
+    ],
+    "shorts": [],
+    "via_in_pad": [],
+    "pairs": [
+      {
+        "pos_net": "/M0_P",
+        "neg_net": "/M0_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 3.1322786499210835,
+        "skew_interval_mm": [
+          3.1302786499210935,
+          3.1342786499210735
+        ]
+      },
+      {
+        "pos_net": "/M1_P",
+        "neg_net": "/M1_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 4.127942972440152,
+        "skew_interval_mm": [
+          4.125942972440155,
+          4.1299429724401495
+        ]
+      },
+      {
+        "pos_net": "/M2_P",
+        "neg_net": "/M2_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 2.2316594241694663,
+        "skew_interval_mm": [
+          2.229659424169469,
+          2.2336594241694634
+        ]
+      },
+      {
+        "pos_net": "/M3_P",
+        "neg_net": "/M3_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 1.7549390334559014,
+        "skew_interval_mm": [
+          1.7529390334559043,
+          1.7569390334558985
+        ]
+      },
+      {
+        "pos_net": "/U2D_P",
+        "neg_net": "/U2D_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 1.1353039241165757,
+        "skew_interval_mm": [
+          1.1353039241165614,
+          1.1353039241165899
+        ]
+      },
+      {
+        "pos_net": "/U2_P",
+        "neg_net": "/U2_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 1.0197750985530796,
+        "skew_interval_mm": [
+          1.0187750985530766,
+          1.0207750985530826
+        ]
+      },
+      {
+        "pos_net": "/U3SRX_P",
+        "neg_net": "/U3SRX_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 2.6173322322998978,
+        "skew_interval_mm": [
+          2.6163322322998823,
+          2.618332232299913
+        ]
+      },
+      {
+        "pos_net": "/U3STX_P",
+        "neg_net": "/U3STX_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 4.141990481741518,
+        "skew_interval_mm": [
+          4.141990481741496,
+          4.141990481741539
+        ]
+      },
+      {
+        "pos_net": "/U3TX_P",
+        "neg_net": "/U3TX_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 2.9859388057766196,
+        "skew_interval_mm": [
+          2.9849388057766113,
+          2.986938805776628
+        ]
+      }
+    ]
+  },
+  "bend": {
+    "input": "2a33aad5a9f97c1b08521f6be25c49869e30d22ce15fd5c3b40743d0e94974ca",
+    "board": "bf7ac360e6c66226f311927b1ed2ddb3ff2ffebe4db2d808de2a55daf9318ba0",
+    "fill_ratio": 0.7602,
+    "ground_delta_mm2": {
+      "B.Cu": 0.0,
+      "F.Cu": -1.894346,
+      "In1.Cu": 0.0,
+      "In2.Cu": -12.395789
+    },
+    "terminals": {
+      "status": "PASS",
+      "passed": true,
+      "declared": 186,
+      "observed": 186,
+      "differences": [],
+      "net_conflicts": []
+    },
+    "npth": {
+      "status": "PASS",
+      "required_mm": 0.5,
+      "measured_min_mm": 0.505,
+      "holes": 4,
+      "segments": 799,
+      "violations": [],
+      "issues": [],
+      "board_sha256": "bf7ac360e6c66226f311927b1ed2ddb3ff2ffebe4db2d808de2a55daf9318ba0"
+    },
+    "opens": [
+      {
+        "net": "Net-(U3-DVDD10_UPS)",
+        "components": 2,
+        "pad_count": 2,
+        "pad_groups": {
+          "1": [
+            "C22-1"
+          ],
+          "0": [
+            "U3-27"
+          ]
+        }
+      }
+    ],
+    "shorts": [],
+    "via_in_pad": [],
+    "pairs": [
+      {
+        "pos_net": "/M0_P",
+        "neg_net": "/M0_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 3.1322786499210835,
+        "skew_interval_mm": [
+          3.1302786499210935,
+          3.1342786499210735
+        ]
+      },
+      {
+        "pos_net": "/M1_P",
+        "neg_net": "/M1_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 4.127942972440152,
+        "skew_interval_mm": [
+          4.125942972440155,
+          4.1299429724401495
+        ]
+      },
+      {
+        "pos_net": "/M2_P",
+        "neg_net": "/M2_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 2.2316594241694663,
+        "skew_interval_mm": [
+          2.229659424169469,
+          2.2336594241694634
+        ]
+      },
+      {
+        "pos_net": "/M3_P",
+        "neg_net": "/M3_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 1.7549390334559014,
+        "skew_interval_mm": [
+          1.7529390334559043,
+          1.7569390334558985
+        ]
+      },
+      {
+        "pos_net": "/U2D_P",
+        "neg_net": "/U2D_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 1.1353039241165757,
+        "skew_interval_mm": [
+          1.1353039241165614,
+          1.1353039241165899
+        ]
+      },
+      {
+        "pos_net": "/U2_P",
+        "neg_net": "/U2_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 1.0197750985530796,
+        "skew_interval_mm": [
+          1.0187750985530766,
+          1.0207750985530826
+        ]
+      },
+      {
+        "pos_net": "/U3SRX_P",
+        "neg_net": "/U3SRX_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 2.6173322322998978,
+        "skew_interval_mm": [
+          2.6163322322998823,
+          2.618332232299913
+        ]
+      },
+      {
+        "pos_net": "/U3STX_P",
+        "neg_net": "/U3STX_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 4.141990481741518,
+        "skew_interval_mm": [
+          4.141990481741496,
+          4.141990481741539
+        ]
+      },
+      {
+        "pos_net": "/U3TX_P",
+        "neg_net": "/U3TX_N",
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 2.9859388057766196,
+        "skew_interval_mm": [
+          2.9849388057766113,
+          2.986938805776628
+        ]
+      }
+    ]
+  }
+}

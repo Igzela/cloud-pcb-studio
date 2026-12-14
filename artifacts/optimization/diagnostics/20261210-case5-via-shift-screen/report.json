@@ -1,0 +1,428 @@
+{
+  "board_sha256": "9939d00a15d6acaa7275a5eb689a764081b5f4914054383d3ba88e19bd1079bd",
+  "source_receipt_sha256": "d23291b278fe613df5e3c433e72704b0ffc316e0c231e285a58ce8d996d34d63",
+  "baseline_diff_skew_mm": 3.138094922181647,
+  "original_limit_mm": 0.2,
+  "max_via_move_mm": 0.5,
+  "grid_pitch_mm": 0.025,
+  "min_clearance_mm": 0.18,
+  "solver_grid_margin_mm": 0.001,
+  "min_edge_mm": 0.5,
+  "reference_erosion_mm": 0.1,
+  "scope": "One existing through via; reconnect direct or axis and diagonal to immediate fixed track vertices.",
+  "candidates": [
+    {
+      "net": "/U2_P",
+      "origin": [
+        37.0287,
+        8.8026
+      ],
+      "drill_mm": 0.2,
+      "annulus_diameter_mm": 0.42,
+      "segments": {
+        "F.Cu": [
+          [
+            37.2223,
+            8.609
+          ],
+          0.28
+        ],
+        "B.Cu": [
+          [
+            36.5087,
+            8.8026
+          ],
+          0.28
+        ]
+      },
+      "baseline_uncovered_mm": {
+        "F.Cu": 0.2737917456754287,
+        "B.Cu": 0.46994540366753057
+      },
+      "counts": {
+        "sites": 1256,
+        "via_ignoring_fill_only": 549,
+        "failed_reconnect_even_ignoring_fills": 549,
+        "via_reserved_or_in_pad": 199
+      },
+      "number_fully_legal_combinations": 0,
+      "best_legal": null,
+      "legal_move_bbox_xy_mm": null,
+      "optimistic_improvement_upper_bound_mm": 1.0829922002923948,
+      "frozen_via_blockers": [
+        {
+          "layer": "In1.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "count": 1118
+        },
+        {
+          "layer": "F.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "count": 84
+        },
+        {
+          "layer": "F.Cu",
+          "net": "/V12",
+          "kind": "fixed_geometry",
+          "count": 54
+        }
+      ],
+      "best_ignoring_saved_fill_constraints": null,
+      "best_via_clearance": {
+        "site": [
+          37.0037,
+          8.8026
+        ],
+        "obstacle": {
+          "gap_mm": 0.1348116426529903,
+          "layer": "In1.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "bounds": [
+            36.0447,
+            0.5,
+            37.0287,
+            18.5
+          ]
+        }
+      }
+    },
+    {
+      "net": "/U2_P",
+      "origin": [
+        28.3764,
+        13.0469
+      ],
+      "drill_mm": 0.2,
+      "annulus_diameter_mm": 0.42,
+      "segments": {
+        "B.Cu": [
+          [
+            29.9472,
+            13.0469
+          ],
+          0.28
+        ],
+        "F.Cu": [
+          [
+            28.276,
+            13.0469
+          ],
+          0.28
+        ]
+      },
+      "baseline_uncovered_mm": {
+        "B.Cu": 1.5707999999999984,
+        "F.Cu": 0.10040000000000049
+      },
+      "counts": {
+        "sites": 1256,
+        "via_ignoring_fill_only": 247,
+        "sites_with_geometric_reconnect_ignoring_fills": 247
+      },
+      "number_fully_legal_combinations": 0,
+      "best_legal": null,
+      "legal_move_bbox_xy_mm": null,
+      "optimistic_improvement_upper_bound_mm": 1.0829922002923937,
+      "frozen_via_blockers": [
+        {
+          "layer": "In1.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "count": 1085
+        },
+        {
+          "layer": "F.Cu",
+          "net": "/U3TX_N",
+          "kind": "fixed_geometry",
+          "count": 171
+        }
+      ],
+      "best_ignoring_saved_fill_constraints": {
+        "site": [
+          27.9514,
+          12.7969
+        ],
+        "moved_mm": 0.4930770730829011,
+        "predicted_skew_mm": 2.281788140995099,
+        "skew_improvement_mm": 0.8563067811865483,
+        "via_frozen_clearance": {
+          "gap_mm": -0.21,
+          "layer": "In1.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "bounds": [
+            26.8254,
+            0.5,
+            28.3764,
+            18.5
+          ]
+        },
+        "frozen_clearance_ok": false,
+        "projection_gaps_preserved": false,
+        "new_segments_continuously_covered": false,
+        "reconnect": {
+          "F.Cu": {
+            "form": "axis_and_diagonal_0",
+            "points": [
+              [
+                28.276,
+                13.0469
+              ],
+              [
+                28.026,
+                12.7969
+              ],
+              [
+                27.9514,
+                12.7969
+              ]
+            ],
+            "frozen_obstacle": {
+              "gap_mm": 0.2201999999999995,
+              "layer": "F.Cu",
+              "net": "/U3TX_N",
+              "kind": "fixed_geometry",
+              "bounds": [
+                28.0798,
+                13.5471,
+                28.7706,
+                13.5471
+              ]
+            },
+            "uncovered_mm": 0.40089724926241815,
+            "new_uncovered_mm": 0.40089624926241696
+          },
+          "B.Cu": {
+            "form": "axis_and_diagonal_0",
+            "points": [
+              [
+                29.9472,
+                13.0469
+              ],
+              [
+                29.6972,
+                12.7969
+              ],
+              [
+                27.9514,
+                12.7969
+              ]
+            ],
+            "frozen_obstacle": {
+              "gap_mm": -0.14,
+              "layer": "B.Cu",
+              "net": "GND",
+              "kind": "saved_fill",
+              "bounds": [
+                27.5118,
+                12.5037,
+                28.8969,
+                13.0449
+              ]
+            },
+            "uncovered_mm": 2.0720972492624172,
+            "new_uncovered_mm": 2.0720958350488545
+          }
+        }
+      },
+      "best_via_clearance": {
+        "site": [
+          28.3514,
+          13.0469
+        ],
+        "obstacle": {
+          "gap_mm": 0.1348116426529922,
+          "layer": "In1.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "bounds": [
+            26.8254,
+            0.5,
+            28.3764,
+            18.5
+          ]
+        }
+      }
+    },
+    {
+      "net": "/U2_N",
+      "origin": [
+        39.939,
+        11.3643
+      ],
+      "drill_mm": 0.2,
+      "annulus_diameter_mm": 0.42,
+      "segments": {
+        "F.Cu": [
+          [
+            39.8667,
+            11.4366
+          ],
+          0.28
+        ],
+        "B.Cu": [
+          [
+            33.5868,
+            11.3643
+          ],
+          0.28
+        ]
+      },
+      "baseline_uncovered_mm": {
+        "F.Cu": 0.10224764055957387,
+        "B.Cu": 5.552159774257191
+      },
+      "counts": {
+        "sites": 1256,
+        "via_reserved_or_in_pad": 352
+      },
+      "number_fully_legal_combinations": 0,
+      "best_legal": null,
+      "legal_move_bbox_xy_mm": null,
+      "optimistic_improvement_upper_bound_mm": 0.17413146221313447,
+      "frozen_via_blockers": [
+        {
+          "layer": "In1.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "count": 870
+        },
+        {
+          "layer": "B.Cu",
+          "net": "+3V3",
+          "kind": "fixed_geometry",
+          "count": 206
+        },
+        {
+          "layer": "In2.Cu",
+          "net": "Net-(LAN1-Pad14)",
+          "kind": "fixed_geometry",
+          "count": 127
+        },
+        {
+          "layer": "F.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "count": 49
+        },
+        {
+          "layer": "In2.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "count": 4
+        }
+      ],
+      "best_ignoring_saved_fill_constraints": null,
+      "best_via_clearance": {
+        "site": [
+          39.914,
+          11.3643
+        ],
+        "obstacle": {
+          "gap_mm": 0.13224459736034466,
+          "layer": "In2.Cu",
+          "net": "Net-(LAN1-Pad14)",
+          "kind": "fixed_geometry",
+          "bounds": [
+            34.5149,
+            11.7442,
+            39.7297,
+            11.7442
+          ]
+        }
+      }
+    },
+    {
+      "net": "/U2_N",
+      "origin": [
+        27.15,
+        12.7876
+      ],
+      "drill_mm": 0.2,
+      "annulus_diameter_mm": 0.42,
+      "segments": {
+        "B.Cu": [
+          [
+            28.6225,
+            14.2601
+          ],
+          0.28
+        ],
+        "F.Cu": [
+          [
+            27.15,
+            11.534
+          ],
+          0.28
+        ]
+      },
+      "baseline_uncovered_mm": {
+        "B.Cu": 1.7217773925250517,
+        "F.Cu": 0.46994540366753235
+      },
+      "counts": {
+        "sites": 1256,
+        "via_ignoring_fill_only": 118,
+        "failed_reconnect_even_ignoring_fills": 118
+      },
+      "number_fully_legal_combinations": 0,
+      "best_legal": null,
+      "legal_move_bbox_xy_mm": null,
+      "optimistic_improvement_upper_bound_mm": 0.2376625684990219,
+      "frozen_via_blockers": [
+        {
+          "layer": "In1.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "count": 1065
+        },
+        {
+          "layer": "B.Cu",
+          "net": "/V12",
+          "kind": "fixed_geometry",
+          "count": 119
+        },
+        {
+          "layer": "F.Cu",
+          "net": "/V12",
+          "kind": "fixed_geometry",
+          "count": 61
+        },
+        {
+          "layer": "F.Cu",
+          "net": "/U2_P",
+          "kind": "fixed_geometry",
+          "count": 10
+        },
+        {
+          "layer": "In2.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "count": 1
+        }
+      ],
+      "best_ignoring_saved_fill_constraints": null,
+      "best_via_clearance": {
+        "site": [
+          27.125,
+          12.7876
+        ],
+        "obstacle": {
+          "gap_mm": 0.13789264148584604,
+          "layer": "In1.Cu",
+          "net": "GND",
+          "kind": "saved_fill",
+          "bounds": [
+            26.2426,
+            4.5895,
+            26.8254,
+            12.6149
+          ]
+        }
+      }
+    }
+  ]
+}

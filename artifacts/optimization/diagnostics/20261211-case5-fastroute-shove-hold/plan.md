@@ -1,0 +1,3 @@
+# Initial Case 5 pair-hold alternative
+
+One experimental arm with upstream FASTROUTE_PAIR_HOLD=shove, compared with the archived eight-pass arm using the default UserFixed hold. Same first DSN, same pair rules, same FastRoute binary, same serial count settings, pass cap, internal 160-second deadline and external 180-second cap. No outcomes are discarded or used to promote a baseline. Compare reported stage work and independent unpoured saved-board opens, shorts, via-in-pad, and differential measurements. A routing improvement requires fewer independent open nets without any new open identity, short, via-in-pad, or worse differential result. Otherwise preserve the tradeoff.

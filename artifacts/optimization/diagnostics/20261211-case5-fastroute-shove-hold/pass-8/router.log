@@ -1,0 +1,36 @@
+    0.000 INFO  fastroute 0.1.14
+    0.001 INFO  parsed 'board.dsn' in 0.9 ms: 4 layers, 52 components, 43 nets, 0 wires
+    0.070 INFO  net class 'DIFF_PAIR_004': no neck-down
+    0.070 INFO  net class 'DIFF_PAIR_007': no neck-down
+    0.187 INFO  built board in 186.4 ms: 394 items (186 pins, 0 vias, 0 traces)
+    0.188 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.188 INFO  optimizer mode: JavaCompat, board time limits: Count { factor: 10 }, stage wall clock limits: disabled
+   84.300 INFO  diff pair /M0_P//M0_N (pre-routed): coupled 0.00 -> 0.00 mm of 12.98 mm, skew -12.98 mm (no improvement)
+   84.300 INFO  diff pair /M1_P//M1_N (pre-routed): coupled 0.00 -> 0.08 mm of 12.39 mm, skew -6.29 mm
+   84.300 INFO  diff pair /M2_P//M2_N (pre-routed): coupled 0.00 -> 0.00 mm of 13.18 mm, skew -13.18 mm (no improvement)
+   84.300 INFO  diff pair /M3_P//M3_N (pre-routed): coupled 0.00 -> 0.57 mm of 12.26 mm, skew -0.32 mm
+   84.300 INFO  diff pair /U2D_P//U2D_N (pre-routed): coupled 0.00 -> 0.09 mm of 14.81 mm, skew -4.30 mm
+   84.300 INFO  diff pair /U2_P//U2_N (pre-routed): coupled 0.00 -> 0.08 mm of 17.39 mm, skew -1.12 mm
+   84.300 INFO  diff pair /U3SRX_P//U3SRX_N (pre-routed): coupled 0.00 -> 9.03 mm of 32.82 mm, skew -2.01 mm
+   84.300 INFO  diff pair /U3STX_P//U3STX_N (pre-routed): coupled 0.00 -> 0.00 mm of 15.59 mm, skew -2.25 mm
+   84.300 INFO  diff pair /U3TX_P//U3TX_N (pre-routed): coupled 0.00 -> 0.00 mm of -0.00 mm, skew +0.00 mm (not routed)
+   84.300 INFO  diff pairs pre-routed in 84.11 s (74 items fixed during routing)
+   84.300 INFO  Pipeline thread limits: autorouter.max_threads=1, optimizer.max_threads=1.
+   87.613 INFO  Fanout pass #1 completed in 3.31 seconds with 40 SMD pins fanouted, 63 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+   89.372 INFO  Fanout pass #2 completed in 1.76 seconds with 3 SMD pins fanouted, 87 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+   90.994 INFO  Fanout pass #3 completed in 1.62 seconds with 2 SMD pins fanouted, 88 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+   91.967 INFO  Fanout pass #4 completed in 0.97 seconds with 0 SMD pins fanouted, 89 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+   91.967 INFO  Fanout stage completed: 4 passes, completed in 7.67 seconds.
+   91.989 INFO  checkpoint: best board so far (53 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-fastroute-pair-hold/pass-8/board.ses'
+   91.989 INFO  Auto-routing stage started with baseline score 313.33 for 53 unrouted items.
+  122.873 INFO  Auto-routing pass #1: 37 of 88 items after 31 s (routed 30, failed 6, ripped 28).
+  146.176 INFO  Auto-routing pass #1 was completed in 54.19 seconds with score 480.00 (39 unrouted and 0 violations) (routed 65, failed 15, ripped 65).
+  146.176 INFO  checkpoint: best board so far (39 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-fastroute-pair-hold/pass-8/board.ses'
+  160.222 WARN  --max-time (160 s) reached: finishing with the best result so far
+  160.365 INFO  Auto-routing pass #2 was completed in 14.19 seconds with score 586.67 (31 unrouted and 0 violations) (routed 18, failed 8, ripped 12).
+  160.387 INFO  checkpoint: best board so far (31 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-fastroute-pair-hold/pass-8/board.ses'
+  160.572 INFO  Auto-routing stage completed: started with 85 unrouted nets, completed in 68.58 seconds, final score: 586.67 (31 unrouted and 0 violations).
+  160.572 INFO  4 item(s) cannot be routed even on the board as loaded (blocked by pins, keepouts or fixed wiring); they were skipped after their second failure.
+  160.591 INFO  routing finished in 76.29 s
+  160.696 INFO  saved '/workspace/cloud-pcb-studio/.run/dec11-fastroute-pair-hold/pass-8/board.ses' (41573 bytes)
+  160.906 INFO  report written to '/workspace/cloud-pcb-studio/.run/dec11-fastroute-pair-hold/pass-8/report.json'

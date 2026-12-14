@@ -1,0 +1,555 @@
+{
+  "inputs": {
+    "board": {
+      "path": "/workspace/cloud-pcb-studio/artifacts/optimization/diagnostics/20261127-case5-track-width-and-fill/width-corrected/reconstructed-whole-case5.kicad_pcb",
+      "sha256": "af5ba6f5c6c5246667015c0650d6a981978805497155b7d2ecfd3f08ede29718"
+    },
+    "closed": {
+      "path": "/workspace/cloud-pcb-studio/artifacts/optimization/diagnostics/20261127-case5-track-width-and-fill/width-corrected/independent-audit.json",
+      "sha256": "4114a97106f6bd69a6a6c329938a49ae016786ee6fe48f87e8b22997a8139f96"
+    },
+    "necessary": {
+      "path": "/workspace/cloud-pcb-studio/artifacts/optimization/diagnostics/20261127-case5-track-width-and-fill/single-via-screen.json",
+      "sha256": "47850858286ff42a4178d72a8002f83d426b8d8e94e466125a326a4caf7e0aef"
+    },
+    "dsn": {
+      "path": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/dense_escape_candidate/micro_escape/board.dsn",
+      "sha256": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce"
+    },
+    "routing": {
+      "path": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/blind_run_report.json",
+      "sha256": "33b8ae86f45fd695928db844c03ef7c1fc13a499d515d94cdae444a2488638a0"
+    },
+    "spec": {
+      "path": "/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/case5/effective_spec.json",
+      "sha256": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078"
+    }
+  },
+  "design_scope": "Physical In1 clearance cutout union, new drill/land and two same-net branches only",
+  "protected_net_count_including_target": 39,
+  "screened_editable_vias_by_net": {
+    "/V12": 7,
+    "Net-(U3-VDD5)": 2,
+    "+3V3": 7,
+    "/LED0": 2
+  },
+  "historical_removal_control": {
+    "source": "artifacts/optimization/diagnostics/20261127-case5-local-neighborhood/fixed-neighbors/reconstructed-whole-case5.kicad_pcb",
+    "measured_necessary_count": 59,
+    "via_location_matches_only": 44,
+    "necessity_checked_on_exact_source_for_each_grid_searched_via": true
+  },
+  "counts": {
+    "protected_vias": 98,
+    "unsupported_local_topology": 7,
+    "other_same_net_source_contacts": 10,
+    "grid_sites_measured": 440,
+    "positive_area_sites": 173,
+    "positive_sites_blocked_at_via": 173
+  },
+  "editable_via_topology_exclusions": [
+    {
+      "net": "/V12",
+      "xy": [
+        38.8133,
+        12.7499
+      ],
+      "incident_branch_count": 3,
+      "layers": [
+        "In2.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ],
+      "reason": "unsupported_layer_degree_or_branch_extent"
+    },
+    {
+      "net": "/V12",
+      "xy": [
+        39.9914,
+        9.7881
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "/V12",
+      "xy": [
+        30.2356,
+        10.9296
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "/V12",
+      "xy": [
+        28.152,
+        13.0327
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "/V12",
+      "xy": [
+        23.3229,
+        4.4237
+      ],
+      "incident_branch_count": 3,
+      "layers": [
+        "In2.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ],
+      "reason": "unsupported_layer_degree_or_branch_extent"
+    },
+    {
+      "net": "/V12",
+      "xy": [
+        16.8028,
+        7.7613
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "Net-(U3-VDD5)",
+      "xy": [
+        30.5223,
+        10.3681
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "Net-(U3-VDD5)",
+      "xy": [
+        34.1425,
+        14.6318
+      ],
+      "incident_branch_count": 3,
+      "layers": [
+        "In2.Cu",
+        "F.Cu",
+        "B.Cu"
+      ],
+      "reason": "unsupported_layer_degree_or_branch_extent"
+    },
+    {
+      "net": "+3V3",
+      "xy": [
+        31.5434,
+        6.9215
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "+3V3",
+      "xy": [
+        19.7298,
+        10.3019
+      ],
+      "incident_branch_count": 3,
+      "layers": [
+        "B.Cu",
+        "F.Cu",
+        "In2.Cu"
+      ],
+      "reason": "unsupported_layer_degree_or_branch_extent"
+    },
+    {
+      "net": "+3V3",
+      "xy": [
+        28.8808,
+        11.4488
+      ],
+      "incident_branch_count": 3,
+      "layers": [
+        "B.Cu",
+        "In2.Cu",
+        "F.Cu"
+      ],
+      "reason": "unsupported_layer_degree_or_branch_extent"
+    },
+    {
+      "net": "+3V3",
+      "xy": [
+        33.6505,
+        8.8816
+      ],
+      "incident_branch_count": 4,
+      "layers": [
+        "F.Cu",
+        "B.Cu",
+        "In2.Cu",
+        "F.Cu"
+      ],
+      "reason": "unsupported_layer_degree_or_branch_extent"
+    },
+    {
+      "net": "+3V3",
+      "xy": [
+        21.634,
+        5.0851
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "+3V3",
+      "xy": [
+        31.278,
+        4.5336
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "+3V3",
+      "xy": [
+        44.8234,
+        12.0706
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "/LED0",
+      "xy": [
+        30.4372,
+        9.151
+      ],
+      "reason": "contact_or_clearance_outside_expected_anchors",
+      "other_via_contacts": true,
+      "other_branch_contacts_or_edge": false
+    },
+    {
+      "net": "/LED0",
+      "xy": [
+        18.0625,
+        5.2706
+      ],
+      "incident_branch_count": 2,
+      "layers": [
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "reason": "unsupported_layer_degree_or_branch_extent"
+    }
+  ],
+  "grid_search_centers": [
+    {
+      "net": "/V12",
+      "xy": [
+        26.1643,
+        3.2044
+      ],
+      "incident_layers": [
+        "F.Cu",
+        "In2.Cu"
+      ],
+      "recoverable_old_antipad_mm2": 0.3982616,
+      "local_lvs_removal_control": [
+        {
+          "net": "/V12",
+          "components": 2,
+          "pad_count": 19,
+          "pad_groups": {
+            "1": [
+              "C16-2",
+              "C17-1",
+              "C18-2",
+              "C19-2",
+              "C20-2",
+              "C21-2",
+              "C24-2",
+              "C25-2",
+              "C26-2",
+              "L1-2",
+              "R15-1",
+              "U3-4",
+              "U3-9",
+              "U3-13",
+              "U3-20",
+              "U3-24",
+              "U3-31",
+              "U3-46"
+            ],
+            "3": [
+              "U3-42"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "positive_blocked_site_counts_by_kind": {
+    "pad_or_fill": 107,
+    "via_land": 138,
+    "routed_copper": 164,
+    "via_drill": 88,
+    "fixed_keepout": 16
+  },
+  "positive_blocked_site_counts_by_net": {
+    "Net-(U3-XTALDET)": 173,
+    "<unassigned>": 104,
+    "/V12": 31,
+    "Net-(U2-DI)": 1
+  },
+  "largest_predicted_gain_with_disallowed_via_placement": {
+    "net": "/V12",
+    "original_xy": [
+      26.1643,
+      3.2044
+    ],
+    "candidate_xy": [
+      25.7643,
+      3.6044
+    ],
+    "predicted_in1_gain_mm2": 0.3556654,
+    "blockers": [
+      {
+        "layer": "F.Cu",
+        "kind": "pad_or_fill",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": 0.0894,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.231,
+          2.805,
+          25.781,
+          3.305
+        ]
+      },
+      {
+        "layer": "F.Cu",
+        "kind": "routed_copper",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.0155694,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.506,
+          3.055,
+          25.506,
+          3.5117
+        ]
+      },
+      {
+        "layer": "F.Cu",
+        "kind": "routed_copper",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.0929353,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.506,
+          3.5117,
+          25.5904,
+          3.5117
+        ]
+      },
+      {
+        "layer": "F.Cu",
+        "kind": "routed_copper",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.2325829,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.5904,
+          3.5117,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "F.Cu",
+        "kind": "via_drill",
+        "net": null,
+        "gap_mm": -0.2523577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "F.Cu",
+        "kind": "via_land",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.3623577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "In1.Cu",
+        "kind": "via_land",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.3623577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "In1.Cu",
+        "kind": "via_drill",
+        "net": null,
+        "gap_mm": -0.2523577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "In2.Cu",
+        "kind": "routed_copper",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.2459,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6485,
+          28.6411,
+          3.6485
+        ]
+      },
+      {
+        "layer": "In2.Cu",
+        "kind": "routed_copper",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.2324343,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6485,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "In2.Cu",
+        "kind": "via_drill",
+        "net": null,
+        "gap_mm": -0.2523577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "In2.Cu",
+        "kind": "via_land",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.3623577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "In2.Cu",
+        "kind": "routed_copper",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.2323577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7729,
+          3.6942
+        ]
+      },
+      {
+        "layer": "In2.Cu",
+        "kind": "routed_copper",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.1997891,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7729,
+          3.6942,
+          25.7729,
+          3.6943
+        ]
+      },
+      {
+        "layer": "In2.Cu",
+        "kind": "routed_copper",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.1996896,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7729,
+          3.6943,
+          27.4912,
+          3.6943
+        ]
+      },
+      {
+        "layer": "B.Cu",
+        "kind": "via_land",
+        "net": "Net-(U3-XTALDET)",
+        "gap_mm": -0.3623577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7273,
+          3.6486
+        ]
+      },
+      {
+        "layer": "B.Cu",
+        "kind": "via_drill",
+        "net": null,
+        "gap_mm": -0.2523577,
+        "required_mm": 0.127,
+        "bounds_mm": [
+          25.7273,
+          3.6486,
+          25.7273,
+          3.6486
+        ]
+      }
+    ]
+  },
+  "parameters": {
+    "dsn_clearance_mm": 0.125,
+    "geometry_margin_mm": 0.002,
+    "inner_antipad_mm": 0.16,
+    "max_move_mm": 0.6,
+    "grid_mm": 0.05,
+    "max_replaced_branch_length_mm": 2.25
+  },
+  "ranked_one_move_per_via": [],
+  "independent_acceptance": "Candidate geometry was not materialized or audited. No candidate DRC, CAM, pour rebuild or continuity audit.",
+  "elapsed_cpu_s_after_imports": 0.723
+}

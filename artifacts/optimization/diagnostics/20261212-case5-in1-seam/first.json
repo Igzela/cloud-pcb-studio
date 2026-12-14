@@ -1,0 +1,147 @@
+{
+  "status": "MEASURED",
+  "net": "GND",
+  "layers": {
+    "B.Cu": {
+      "status": "MEASURED",
+      "baseline_area_mm2": 598.817985,
+      "candidate_area_mm2": 597.623372,
+      "change_mm2": -1.194613,
+      "added_area_mm2": 0.0,
+      "removed_area_mm2": 1.194613,
+      "fill_topology": {
+        "baseline_regions": 4,
+        "candidate_regions": 4,
+        "merged_regions": 0,
+        "splits": []
+      },
+      "largest_added_regions": [],
+      "largest_removed_regions": [
+        {
+          "area_mm2": 1.194613,
+          "bounds_xyxy_mm": [
+            39.2574,
+            9.4477,
+            42.051,
+            11.5707
+          ]
+        }
+      ]
+    },
+    "F.Cu": {
+      "status": "MEASURED",
+      "baseline_area_mm2": 478.460769,
+      "candidate_area_mm2": 477.947435,
+      "change_mm2": -0.513334,
+      "added_area_mm2": 1e-06,
+      "removed_area_mm2": 0.513335,
+      "fill_topology": {
+        "baseline_regions": 9,
+        "candidate_regions": 11,
+        "merged_regions": 0,
+        "splits": [
+          {
+            "baseline_bounds_xyxy_mm": [
+              25.6175,
+              0.5,
+              51.0,
+              18.5
+            ],
+            "candidate_regions": 3,
+            "smallest_region_bounds_xyxy_mm": [
+              42.0316,
+              10.869,
+              42.2175,
+              10.9736
+            ],
+            "smallest_region_area_mm2": 0.01458009
+          }
+        ]
+      },
+      "largest_added_regions": [
+        {
+          "area_mm2": 1e-06,
+          "bounds_xyxy_mm": [
+            41.5906,
+            11.4508,
+            41.6027,
+            11.4709
+          ]
+        },
+        {
+          "area_mm2": 0.0,
+          "bounds_xyxy_mm": [
+            41.7074,
+            11.4348,
+            41.7192,
+            11.4507
+          ]
+        }
+      ],
+      "largest_removed_regions": [
+        {
+          "area_mm2": 0.513335,
+          "bounds_xyxy_mm": [
+            40.4805,
+            10.869,
+            42.0525,
+            11.451
+          ]
+        }
+      ]
+    },
+    "In1.Cu": {
+      "status": "MEASURED",
+      "baseline_area_mm2": 772.775474,
+      "candidate_area_mm2": 771.543908,
+      "change_mm2": -1.231567,
+      "added_area_mm2": 0.0,
+      "removed_area_mm2": 1.231567,
+      "fill_topology": {
+        "baseline_regions": 1,
+        "candidate_regions": 1,
+        "merged_regions": 0,
+        "splits": []
+      },
+      "largest_added_regions": [],
+      "largest_removed_regions": [
+        {
+          "area_mm2": 1.231567,
+          "bounds_xyxy_mm": [
+            40.449,
+            10.249,
+            42.051,
+            11.451
+          ]
+        }
+      ]
+    },
+    "In2.Cu": {
+      "status": "MEASURED",
+      "baseline_area_mm2": 620.843403,
+      "candidate_area_mm2": 619.701011,
+      "change_mm2": -1.142392,
+      "added_area_mm2": 0.0,
+      "removed_area_mm2": 1.142392,
+      "fill_topology": {
+        "baseline_regions": 25,
+        "candidate_regions": 25,
+        "merged_regions": 0,
+        "splits": []
+      },
+      "largest_added_regions": [],
+      "largest_removed_regions": [
+        {
+          "area_mm2": 1.142392,
+          "bounds_xyxy_mm": [
+            40.449,
+            10.427,
+            42.051,
+            11.451
+          ]
+        }
+      ]
+    }
+  },
+  "issues": []
+}

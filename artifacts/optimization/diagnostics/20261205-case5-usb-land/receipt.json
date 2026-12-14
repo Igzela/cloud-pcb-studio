@@ -1,0 +1,245 @@
+{
+  "status": "REVIEWED_DIAGNOSTIC",
+  "source_revision": "ead5089ac3a12a135fd909fe06d3a0c36de83100",
+  "source_receipt_sha256": "0a30d37ab34ff8ee69366bdd50880244e541b88377bc27ccb20545bd32cbb0bc",
+  "verified_source_artifacts": 89,
+  "evidence_scope": "Frozen Case 5 original pose. Two USB1 plated land lengths and matching mask width only.",
+  "unchanged_source_failures": [
+    "mechanical_zero_with_verified_envelopes"
+  ],
+  "not_validated": [
+    "manufacturer connector footprint tolerance",
+    "assembled connector fit",
+    "electrical certification"
+  ],
+  "target_local_land_dims_before": [
+    1.6,
+    4.0
+  ],
+  "target_local_land_dims_after": [
+    1.6,
+    3.56
+  ],
+  "target_slot_centers_cam_mm": [
+    [
+      49.2,
+      3.65
+    ],
+    [
+      49.2,
+      15.35
+    ]
+  ],
+  "changed_artwork": {
+    "F_Cu.gbr": {
+      "removed_mm2": 1.408,
+      "introduced_mm2": 0.0,
+      "removed_outside_target_lands_mm2": 0.0,
+      "original_edge_mm": 0.3,
+      "candidate_edge_mm": 0.5,
+      "target_slot_annular_mm": [
+        0.3,
+        0.3
+      ]
+    },
+    "In1_Cu.gbr": {
+      "removed_mm2": 1.408,
+      "introduced_mm2": 0.0,
+      "removed_outside_target_lands_mm2": 0.0,
+      "original_edge_mm": 0.3,
+      "candidate_edge_mm": 0.5,
+      "target_slot_annular_mm": [
+        0.3,
+        0.3
+      ]
+    },
+    "In2_Cu.gbr": {
+      "removed_mm2": 1.408,
+      "introduced_mm2": 0.0,
+      "removed_outside_target_lands_mm2": 0.0,
+      "original_edge_mm": 0.3,
+      "candidate_edge_mm": 0.5,
+      "target_slot_annular_mm": [
+        0.3,
+        0.3
+      ]
+    },
+    "B_Cu.gbr": {
+      "removed_mm2": 1.3728,
+      "introduced_mm2": 0.0,
+      "removed_outside_target_lands_mm2": 0.0,
+      "original_edge_mm": 0.3,
+      "candidate_edge_mm": 0.5,
+      "target_slot_annular_mm": [
+        0.3,
+        0.3
+      ]
+    },
+    "F_Mask.gbr": {
+      "removed_mm2": 1.496,
+      "introduced_mm2": 0.0,
+      "removed_outside_target_lands_mm2": 0.0
+    },
+    "B_Mask.gbr": {
+      "removed_mm2": 1.496,
+      "introduced_mm2": 0.0,
+      "removed_outside_target_lands_mm2": 0.0
+    }
+  },
+  "untouched_native_file_sha256": {
+    "B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+    "B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+    "Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+    "F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+    "F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+    "NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+    "PTH.drl": "e47ca23cadb8fd7a5e4d665ea1374c2aa05ba09cf07b796b0121843de4922229"
+  },
+  "lvs": {
+    "lvs_opens": 0,
+    "lvs_shorts": 0,
+    "via_in_pad_violations": 0
+  },
+  "unverified_mechanical_envelopes": 52,
+  "differential": {
+    "/M0_P//M0_N": "PASS",
+    "/M1_P//M1_N": "PASS",
+    "/M2_P//M2_N": "PASS",
+    "/M3_P//M3_N": "PASS",
+    "/U2D_P//U2D_N": "FAIL",
+    "/U2_P//U2_N": "FAIL",
+    "/U3SRX_P//U3SRX_N": "PASS",
+    "/U3STX_P//U3STX_N": "PASS",
+    "/U3TX_P//U3TX_N": "PASS"
+  },
+  "reference_pours": {
+    "status": "MEASURED",
+    "net": "GND",
+    "layers": {
+      "B.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 598.817985,
+        "candidate_area_mm2": 598.817985,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "F.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 478.460769,
+        "candidate_area_mm2": 478.460769,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "In1.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 772.775474,
+        "candidate_area_mm2": 772.775474,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      },
+      "In2.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 620.843403,
+        "candidate_area_mm2": 620.843403,
+        "change_mm2": 0.0,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.0,
+        "largest_added_regions": [],
+        "largest_removed_regions": []
+      }
+    },
+    "issues": []
+  },
+  "drills": {
+    "passed": true,
+    "groups": {
+      "PTH": {
+        "expected_count": 135,
+        "observed_count": 135,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 4,
+        "observed_count": 4,
+        "missing": [],
+        "unexpected": []
+      }
+    },
+    "issues": []
+  },
+  "lands": {
+    "status": "PASS",
+    "passed": true,
+    "pcb": "/dev/shm/case5-connector-proof.ve4Cw2/trial-02/routed.kicad_pcb",
+    "gerbers": "/dev/shm/case5-connector-proof.ve4Cw2/trial-02/gerbers",
+    "y_flip_mm": 19.0,
+    "sha256": {
+      "/dev/shm/case5-connector-proof.ve4Cw2/trial-02/routed.kicad_pcb": "7dbcccba116477cb304ee97510e61b5d9ac5dd0012fba64162f040a9c8f458ff",
+      "/dev/shm/case5-connector-proof.ve4Cw2/trial-02/gerbers/F_Cu.gbr": "1f132f5e4acf4eff27e8b4df0c82f1b3b13c1ceefb3daa06cb3ac6cb69a0c715",
+      "/dev/shm/case5-connector-proof.ve4Cw2/trial-02/gerbers/In1_Cu.gbr": "cc5af5f55f506f0c5300b3db4ffd158c1febb31e080f72a93eab227d8b029972",
+      "/dev/shm/case5-connector-proof.ve4Cw2/trial-02/gerbers/In2_Cu.gbr": "56f81e31d84310ed102b08ae99136e3cc5d3bb2e30cbdf62fc68a15d62fe0cd7",
+      "/dev/shm/case5-connector-proof.ve4Cw2/trial-02/gerbers/B_Cu.gbr": "26c7e7e5b879a9ad40d24a934bcef08a538c4e36b3aa5d699a561a42a81d71ee"
+    },
+    "layers": {
+      "F.Cu": {
+        "expected_count": 135,
+        "matched_count": 135,
+        "findings": []
+      },
+      "In1.Cu": {
+        "expected_count": 135,
+        "matched_count": 135,
+        "findings": []
+      },
+      "In2.Cu": {
+        "expected_count": 135,
+        "matched_count": 135,
+        "findings": []
+      },
+      "B.Cu": {
+        "expected_count": 135,
+        "matched_count": 135,
+        "findings": []
+      }
+    },
+    "issues": []
+  },
+  "minimum_board_annular_ring_mm": 0.109747,
+  "minimum_width_status": "PASS",
+  "silk_mask_overlap_mm2": {
+    "F": [
+      0.0,
+      0.0
+    ],
+    "B": [
+      0.0,
+      0.0
+    ]
+  },
+  "output_sha256": {
+    "gerbers/B_Cu.gbr": "26c7e7e5b879a9ad40d24a934bcef08a538c4e36b3aa5d699a561a42a81d71ee",
+    "gerbers/B_Mask.gbr": "2e625d2c76575e051d3f1f64da81a06ab5255913bc94592408329c3486a0731a",
+    "gerbers/B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+    "gerbers/B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+    "gerbers/Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+    "gerbers/F_Cu.gbr": "1f132f5e4acf4eff27e8b4df0c82f1b3b13c1ceefb3daa06cb3ac6cb69a0c715",
+    "gerbers/F_Mask.gbr": "3086c8adde84a7504db955fad29a5cf23bf13020354eb451448cefc024239e18",
+    "gerbers/F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+    "gerbers/F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+    "gerbers/In1_Cu.gbr": "cc5af5f55f506f0c5300b3db4ffd158c1febb31e080f72a93eab227d8b029972",
+    "gerbers/In2_Cu.gbr": "56f81e31d84310ed102b08ae99136e3cc5d3bb2e30cbdf62fc68a15d62fe0cd7",
+    "gerbers/NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+    "gerbers/PTH.drl": "e47ca23cadb8fd7a5e4d665ea1374c2aa05ba09cf07b796b0121843de4922229",
+    "routed.kicad_pcb": "7dbcccba116477cb304ee97510e61b5d9ac5dd0012fba64162f040a9c8f458ff"
+  }
+}

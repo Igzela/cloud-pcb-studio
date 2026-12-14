@@ -1,0 +1,1128 @@
+{
+  "around": {
+    "drc": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "connected": true,
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 0.0,
+      "In2": 0.0,
+      "B": 0.0
+    },
+    "lost": [],
+    "added": []
+  },
+  "around-guard": {
+    "drc": [
+      {
+        "opens": 1,
+        "violations": {
+          "warning:via_dangling": 2,
+          "warning:isolated_copper": 1
+        }
+      },
+      {
+        "opens": 1,
+        "violations": {
+          "warning:via_dangling": 2,
+          "warning:isolated_copper": 1
+        }
+      }
+    ],
+    "connected": false,
+    "guard_net": "guard",
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 7.54403113,
+      "In2": 0.0,
+      "B": 1.41402406
+    },
+    "lost": [
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            5,
+            3
+          ],
+          [
+            15,
+            3
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15,
+            3
+          ],
+          [
+            17,
+            5
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "via",
+          3,
+          5,
+          0.8,
+          0.4,
+          [
+            "B.Cu",
+            "F.Cu"
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "via",
+          17,
+          5,
+          0.8,
+          0.4,
+          [
+            "B.Cu",
+            "F.Cu"
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      }
+    ],
+    "added": [
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            5,
+            3
+          ],
+          [
+            15,
+            3
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15,
+            3
+          ],
+          [
+            17,
+            5
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "via",
+          3,
+          5,
+          0.8,
+          0.4,
+          [
+            "B.Cu",
+            "F.Cu"
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "via",
+          17,
+          5,
+          0.8,
+          0.4,
+          [
+            "B.Cu",
+            "F.Cu"
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      }
+    ]
+  },
+  "automatic": {
+    "drc": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "connected": true,
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 0.0,
+      "In2": 0.0,
+      "B": 0.0
+    },
+    "lost": [],
+    "added": []
+  },
+  "automatic-guard": {
+    "drc": [
+      {
+        "opens": 1,
+        "violations": {
+          "warning:via_dangling": 2,
+          "warning:isolated_copper": 1
+        }
+      },
+      {
+        "opens": 1,
+        "violations": {
+          "warning:via_dangling": 2,
+          "warning:isolated_copper": 1
+        }
+      }
+    ],
+    "connected": false,
+    "guard_net": "guard",
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 6.92921198,
+      "In2": 0.0,
+      "B": 1.41402406
+    },
+    "lost": [
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            3,
+            5
+          ],
+          [
+            4.2,
+            5
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            4.2,
+            5
+          ],
+          [
+            4.6,
+            4.6
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            4.6,
+            4.6
+          ],
+          [
+            6,
+            4.6
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            6,
+            4.6
+          ],
+          [
+            6.2,
+            4.4
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            6.2,
+            4.4
+          ],
+          [
+            8.4,
+            4.4
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            8.4,
+            4.4
+          ],
+          [
+            9,
+            3.8
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            9,
+            3.8
+          ],
+          [
+            14.4,
+            3.8
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            14.4,
+            3.8
+          ],
+          [
+            14.6,
+            4
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            14.6,
+            4
+          ],
+          [
+            15,
+            4
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15,
+            4
+          ],
+          [
+            15.2,
+            4.2
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15.2,
+            4.2
+          ],
+          [
+            15.4,
+            4.2
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15.4,
+            4.2
+          ],
+          [
+            15.6,
+            4.4
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15.6,
+            4.4
+          ],
+          [
+            15.8,
+            4.4
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15.8,
+            4.4
+          ],
+          [
+            16,
+            4.6
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            16,
+            4.6
+          ],
+          [
+            16.2,
+            4.6
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            16.2,
+            4.6
+          ],
+          [
+            16.4,
+            4.8
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            16.4,
+            4.8
+          ],
+          [
+            16.8,
+            4.8
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            16.8,
+            4.8
+          ],
+          [
+            17,
+            5
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "via",
+          3,
+          5,
+          0.8,
+          0.4,
+          [
+            "B.Cu",
+            "F.Cu"
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "via",
+          17,
+          5,
+          0.8,
+          0.4,
+          [
+            "B.Cu",
+            "F.Cu"
+          ]
+        ],
+        "net": "GND",
+        "count": 1
+      }
+    ],
+    "added": [
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            3,
+            5
+          ],
+          [
+            4.2,
+            5
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            4.2,
+            5
+          ],
+          [
+            4.6,
+            4.6
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            4.6,
+            4.6
+          ],
+          [
+            6,
+            4.6
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            6,
+            4.6
+          ],
+          [
+            6.2,
+            4.4
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            6.2,
+            4.4
+          ],
+          [
+            8.4,
+            4.4
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            8.4,
+            4.4
+          ],
+          [
+            9,
+            3.8
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            9,
+            3.8
+          ],
+          [
+            14.4,
+            3.8
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            14.4,
+            3.8
+          ],
+          [
+            14.6,
+            4
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            14.6,
+            4
+          ],
+          [
+            15,
+            4
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15,
+            4
+          ],
+          [
+            15.2,
+            4.2
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15.2,
+            4.2
+          ],
+          [
+            15.4,
+            4.2
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15.4,
+            4.2
+          ],
+          [
+            15.6,
+            4.4
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15.6,
+            4.4
+          ],
+          [
+            15.8,
+            4.4
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            15.8,
+            4.4
+          ],
+          [
+            16,
+            4.6
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            16,
+            4.6
+          ],
+          [
+            16.2,
+            4.6
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            16.2,
+            4.6
+          ],
+          [
+            16.4,
+            4.8
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            16.4,
+            4.8
+          ],
+          [
+            16.8,
+            4.8
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "segment",
+          "In1.Cu",
+          0.2,
+          [
+            16.8,
+            4.8
+          ],
+          [
+            17,
+            5
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "via",
+          3,
+          5,
+          0.8,
+          0.4,
+          [
+            "B.Cu",
+            "F.Cu"
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      },
+      {
+        "geometry": [
+          "via",
+          17,
+          5,
+          0.8,
+          0.4,
+          [
+            "B.Cu",
+            "F.Cu"
+          ]
+        ],
+        "net": "guard",
+        "count": 1
+      }
+    ]
+  },
+  "plain": {
+    "drc": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "connected": true,
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 0.0,
+      "In2": 0.0,
+      "B": 0.0
+    },
+    "lost": [],
+    "added": []
+  },
+  "plain-guard": {
+    "drc": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "connected": true,
+    "guard_net": "guard",
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 0.0,
+      "In2": 0.0,
+      "B": 0.0
+    },
+    "lost": [],
+    "added": []
+  },
+  "replanned-guard": {
+    "drc": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "connected": true,
+    "guard_net": "guard",
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 0.0,
+      "In2": 0.0,
+      "B": 0.0
+    },
+    "path": [
+      [
+        3,
+        5
+      ],
+      [
+        4.2,
+        5.0
+      ],
+      [
+        4.6,
+        5.4
+      ],
+      [
+        6.0,
+        5.4
+      ],
+      [
+        6.2,
+        5.6
+      ],
+      [
+        8.4,
+        5.6
+      ],
+      [
+        9.0,
+        6.2
+      ],
+      [
+        14.4,
+        6.2
+      ],
+      [
+        14.6,
+        6.0
+      ],
+      [
+        15.0,
+        6.0
+      ],
+      [
+        15.2,
+        5.8
+      ],
+      [
+        15.4,
+        5.8
+      ],
+      [
+        15.6,
+        5.6
+      ],
+      [
+        15.8,
+        5.6
+      ],
+      [
+        16.0,
+        5.4
+      ],
+      [
+        16.2,
+        5.4
+      ],
+      [
+        16.4,
+        5.2
+      ],
+      [
+        16.6,
+        5.2
+      ],
+      [
+        16.8,
+        5.0
+      ],
+      [
+        17,
+        5
+      ]
+    ],
+    "lost": [],
+    "added": []
+  },
+  "straight": {
+    "drc": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "connected": true,
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 0.4,
+      "In2": 0.0,
+      "B": 0.0
+    },
+    "lost": [],
+    "added": []
+  },
+  "straight-guard": {
+    "drc": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "connected": true,
+    "guard_net": "guard",
+    "delta_mm2": {
+      "F": 0.0,
+      "In1": 0.4,
+      "In2": 0.0,
+      "B": 0.0
+    },
+    "lost": [],
+    "added": []
+  }
+}

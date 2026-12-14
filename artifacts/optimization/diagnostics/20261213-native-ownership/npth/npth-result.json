@@ -1,0 +1,121 @@
+{
+  "public": {
+    "1": {
+      "sha256": "35b0a778be5799106f383b49df64685c3b7a4ad8e1584d565dd7b2cdcd74bbd2",
+      "holes": 4,
+      "segments": 515,
+      "issues": [],
+      "min_mm": 2.755,
+      "overlaps": 0,
+      "below_025": 0,
+      "below_050": 0,
+      "status_050": "PASS"
+    },
+    "2": {
+      "sha256": "212b07c54088375faa9927d3f6f4d284ee06f65021ac523fd8e77cff7f4d1ee6",
+      "holes": 5,
+      "segments": 628,
+      "issues": [],
+      "min_mm": 0.153645585322,
+      "overlaps": 0,
+      "below_025": 4,
+      "below_050": 6,
+      "status_050": "FAIL"
+    },
+    "3": {
+      "sha256": "5ff7006b90cf2c48bc42fc60308e1eb1566672e0757b4603d994455f02f19382",
+      "holes": 0,
+      "segments": 945,
+      "issues": [
+        "No measurable NPTH and straight segment pairs"
+      ],
+      "min_mm": null,
+      "overlaps": 0,
+      "below_025": 0,
+      "below_050": 0,
+      "status_050": "UNKNOWN"
+    },
+    "4": {
+      "sha256": "44b5ecd296be056606c4ba7fefe4be4dffa2e84cae3bde4f9d928af2ccc301e8",
+      "holes": 6,
+      "segments": 1419,
+      "issues": [],
+      "min_mm": 0.251407224975,
+      "overlaps": 0,
+      "below_025": 0,
+      "below_050": 7,
+      "status_050": "FAIL"
+    },
+    "5": {
+      "sha256": "f4d871d0b12fc0bb23af9362f783f9c6ea98c7da3bf203af881646822edf1cfb",
+      "holes": 4,
+      "segments": 783,
+      "issues": [],
+      "min_mm": -0.7682,
+      "overlaps": 8,
+      "below_025": 8,
+      "below_050": 9,
+      "status_050": "FAIL"
+    },
+    "10": {
+      "sha256": "687acf8fbb8d0dd313c1e500b675e00f7dbacfc6df0ffc50a563c1c53c2250c8",
+      "holes": 0,
+      "segments": 903,
+      "issues": [
+        "No measurable NPTH and straight segment pairs"
+      ],
+      "min_mm": null,
+      "overlaps": 0,
+      "below_025": 0,
+      "below_050": 0,
+      "status_050": "UNKNOWN"
+    },
+    "11": {
+      "sha256": "3060bcabf6bd3cc770f3611bec2ef7c973ab5b766fd7e812927ffe056ae47861",
+      "holes": 2,
+      "segments": 827,
+      "issues": [],
+      "min_mm": -1.4191,
+      "overlaps": 2,
+      "below_025": 2,
+      "below_050": 2,
+      "status_050": "FAIL"
+    }
+  },
+  "replay": {
+    "16": {
+      "control": {
+        "board": "ae615f5ce79f426c9f73b86dbbe9380929d2d9b25e970741a7f80b95be6dcc9f",
+        "drc": "bd2eeeb0aa8b8c9145d7ca1c2548bd0ce0af79d3575ae930bf910e59c4a9f68c",
+        "agreed_pairs": 8
+      },
+      "In2.Cu": {
+        "board": "f0f20d88c3bc5c24299b49fe43a9e601cc3b2fc325cd6a35fa5bad20863c8e8a",
+        "drc": "5b77c842a62838b018abe0081a501dbddcdb780da3331a7a3600c799142ff356",
+        "agreed_pairs": 8
+      },
+      "B.Cu": {
+        "board": "4bbbc74f2dcd61bb3fe7201bffbafb9cb5d84739a26837b7619384607b37a89e",
+        "drc": "f7ce1b0005e541da060867e128f01d667c04b9a561a0249acf487de38dcd5cf7",
+        "agreed_pairs": 8
+      }
+    },
+    "64": {
+      "control": {
+        "board": "cfd4e93a15743c1be7580636ee6f3f8d18d1eb3781029b576717321af0dd7971",
+        "drc": "9ddcb2e11339419835f18622ab577004fdd60bf4fe437383740689629c807760",
+        "agreed_pairs": 8
+      },
+      "In2.Cu": {
+        "board": "1fad98e46fb4065847ec9e99937b4d56356610ce498bcaab3f47060354c4ee21",
+        "drc": "2c84aa9995b1adc7a4a9c0589d995493e03e8d3244a10c81a13fcad88bf770bc",
+        "agreed_pairs": 8
+      },
+      "B.Cu": {
+        "board": "851ca30ae75b6f9ce74dcca9de006407932e214f4eeff6f1a5414a629a807be9",
+        "drc": "9c7f1c8a5a2616e2ed3523dcaa53696ab89bc54e2fe59bbf7597f55c44a0e358",
+        "agreed_pairs": 8
+      }
+    }
+  }
+}

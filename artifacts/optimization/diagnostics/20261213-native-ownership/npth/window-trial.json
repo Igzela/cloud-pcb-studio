@@ -1,0 +1,144 @@
+{
+  "input": "4cd7200cc8ef88bc74826ee31ebce25ddaefa2ae69d66f7e005ec215f1ebb6a3",
+  "gap": 0.2,
+  "edits": [
+    {
+      "net": "+3V3",
+      "old": [
+        [
+          3.802,
+          16.231
+        ],
+        [
+          9.7282,
+          10.3048
+        ]
+      ],
+      "start_free": true,
+      "end_free": true,
+      "new": [
+        [
+          3.802,
+          16.231
+        ],
+        [
+          4.708572,
+          10.891705
+        ],
+        [
+          9.7282,
+          10.3048
+        ]
+      ]
+    },
+    {
+      "net": "/LED0",
+      "old": [
+        [
+          3.802,
+          2.769
+        ],
+        [
+          7.4846,
+          2.769
+        ],
+        [
+          12.0813,
+          7.3657
+        ]
+      ],
+      "start_free": true,
+      "end_free": true,
+      "new": [
+        [
+          3.802,
+          2.769
+        ],
+        [
+          4.389751,
+          7.286634
+        ],
+        [
+          12.0813,
+          7.3657
+        ]
+      ]
+    },
+    {
+      "net": "Net-(LAN1-Pad14)",
+      "old": [
+        [
+          13.4669,
+          16.1768
+        ],
+        [
+          5.3713,
+          16.1768
+        ],
+        [
+          4.6895,
+          16.8586
+        ]
+      ],
+      "start_free": true,
+      "end_free": false
+    }
+  ],
+  "npth": {
+    "status": "FAIL",
+    "required_mm": 0.5,
+    "measured_min_mm": -0.7682,
+    "holes": 4,
+    "segments": 796,
+    "violations": [
+      {
+        "footprint_index": 31,
+        "pad_index": 1,
+        "drill_axis_mm": [
+          [
+            6.3415000000000035,
+            15.215
+          ]
+        ],
+        "diameter_mm": 3.3,
+        "segment_index": 567,
+        "layer": "In2.Cu",
+        "width_mm": 0.16,
+        "start_mm": [
+          13.4669,
+          16.1768
+        ],
+        "end_mm": [
+          5.3713,
+          16.1768
+        ],
+        "clearance_mm": -0.7682
+      },
+      {
+        "footprint_index": 31,
+        "pad_index": 1,
+        "drill_axis_mm": [
+          [
+            6.3415000000000035,
+            15.215
+          ]
+        ],
+        "diameter_mm": 3.3,
+        "segment_index": 568,
+        "layer": "In2.Cu",
+        "width_mm": 0.16,
+        "start_mm": [
+          5.3713,
+          16.1768
+        ],
+        "end_mm": [
+          4.6895,
+          16.8586
+        ],
+        "clearance_mm": -0.363856786424
+      }
+    ],
+    "issues": [],
+    "board_sha256": "167574edc27ecb3f78815ba932d2d1e47171ffccd105a49ac56142ea4e73ca6b"
+  }
+}

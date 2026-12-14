@@ -1,0 +1,83 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.046 INFO  parsed 'board.dsn' in 46.0 ms: 4 layers, 74 components, 57 nets, 44 wires
+    1.591 INFO  built board in 1545.1 ms: 316 items (230 pins, 40 vias, 44 traces)
+    1.592 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    1.592 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+    1.592 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+    2.633 INFO  Fanout pass #1 completed in 1.00 seconds with 74 SMD pins fanouted, 79 not routed, 0 insert errors, +4 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+    3.171 INFO  Fanout pass #2 completed in 0.54 seconds with 3 SMD pins fanouted, 116 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+    3.762 INFO  Fanout pass #3 completed in 0.59 seconds with 6 SMD pins fanouted, 114 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+    4.337 INFO  Fanout pass #4 completed in 0.57 seconds with 4 SMD pins fanouted, 114 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+    4.881 INFO  Fanout pass #5 completed in 0.54 seconds with 1 SMD pin fanouted, 117 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+    5.409 INFO  Fanout pass #6 completed in 0.53 seconds with 0 SMD pins fanouted, 118 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+    5.410 INFO  Fanout stage completed: 6 passes, completed in 3.78 seconds.
+    5.703 INFO  checkpoint: best board so far (63 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+    5.703 INFO  Auto-routing stage started with baseline score 508.77 for 63 unrouted items.
+   14.349 INFO  Auto-routing pass #1 was completed in 8.65 seconds with score 867.45 (17 unrouted and 0 violations) (routed 78, failed 5, ripped 35).
+   14.351 INFO  checkpoint: best board so far (17 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+   17.255 INFO  Auto-routing pass #2 was completed in 2.90 seconds with score 929.82 (9 unrouted and 0 violations) (routed 17, failed 1, ripped 11).
+   17.258 INFO  checkpoint: best board so far (9 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+   18.590 INFO  Auto-routing pass #3 was completed in 1.33 seconds with score 914.23 (11 unrouted and 0 violations) (routed 11, failed 0, ripped 14).
+   19.704 INFO  Auto-routing pass #4 was completed in 1.11 seconds with score 937.62 (8 unrouted and 0 violations) (routed 13, failed 0, ripped 11).
+   19.706 INFO  checkpoint: best board so far (8 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+   22.776 INFO  Auto-routing pass #5 was completed in 3.07 seconds with score 968.81 (4 unrouted and 0 violations) (routed 7, failed 2, ripped 6).
+   22.779 INFO  checkpoint: best board so far (4 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+   23.906 INFO  Auto-routing pass #6 was completed in 1.13 seconds with score 976.61 (3 unrouted and 0 violations) (routed 4, failed 0, ripped 4).
+   23.909 INFO  checkpoint: best board so far (3 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+   24.407 INFO  Auto-routing pass #7 was completed in 0.50 seconds with score 976.61 (3 unrouted and 0 violations) (routed 3, failed 0, ripped 4).
+   24.851 INFO  Auto-routing pass #8 was completed in 0.44 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 0, ripped 2).
+   24.853 INFO  checkpoint: best board so far (2 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+   25.305 INFO  Auto-routing pass #9 was completed in 0.45 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 0, ripped 6).
+   26.990 INFO  Auto-routing pass #10 was completed in 1.69 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 1, ripped 2).
+   27.630 INFO  Auto-routing pass #11 was completed in 0.64 seconds with score 984.41 (2 unrouted and 0 violations) (routed 2, failed 0, ripped 2).
+   28.530 INFO  Auto-routing pass #12 was completed in 0.60 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 0, ripped 3).
+   30.960 INFO  Auto-routing pass #13 was completed in 2.43 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 0, ripped 3).
+   31.621 INFO  Auto-routing pass #14 was completed in 0.66 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 0, ripped 5).
+   32.381 INFO  Auto-routing pass #15 was completed in 0.76 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 0, ripped 2).
+   33.032 INFO  Auto-routing pass #16 was completed in 0.65 seconds with score 984.41 (2 unrouted and 0 violations) (routed 2, failed 0, ripped 2).
+   33.548 INFO  Auto-routing pass #17 was completed in 0.52 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 0, ripped 4).
+   38.612 INFO  Auto-routing pass #18 was completed in 5.06 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 1, ripped 1).
+   38.612 INFO  The router's best score (984.41) has not improved by more than 0.5 points since pass #8. Stopping the auto-router after 18 passes (2 items still unconnected).
+   39.291 INFO  Auto-routing stage completed: started with 127 unrouted nets, completed in 33.59 seconds, final score: 984.41 (2 unrouted and 0 violations).
+   39.964 INFO  Pipeline thread limits: autorouter.max_threads=2, optimizer.max_threads=1.
+   42.176 INFO  Fanout pass #1 completed in 2.15 seconds with 74 SMD pins fanouted, 79 not routed, 0 insert errors, +4 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+   43.409 INFO  Fanout pass #2 completed in 1.23 seconds with 3 SMD pins fanouted, 116 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+   44.516 INFO  Fanout pass #3 completed in 1.11 seconds with 6 SMD pins fanouted, 114 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+   45.267 INFO  Fanout pass #4 completed in 0.75 seconds with 4 SMD pins fanouted, 114 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+   46.013 INFO  Fanout pass #5 completed in 0.75 seconds with 1 SMD pin fanouted, 117 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+   46.868 INFO  Fanout pass #6 completed in 0.85 seconds with 0 SMD pins fanouted, 118 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+   46.868 INFO  Fanout stage completed: 6 passes, completed in 6.84 seconds.
+   47.710 INFO  Auto-routing stage started with baseline score 508.77 for 63 unrouted items.
+   62.049 INFO  Auto-routing pass #1 was completed in 14.34 seconds with score 851.85 (19 unrouted and 0 violations) (routed 80, failed 3, ripped 41).
+   65.489 INFO  Auto-routing pass #2 was completed in 3.44 seconds with score 937.62 (8 unrouted and 0 violations) (routed 18, failed 2, ripped 11).
+   68.212 INFO  Auto-routing pass #3 was completed in 2.72 seconds with score 953.22 (6 unrouted and 0 violations) (routed 7, failed 2, ripped 6).
+   70.656 INFO  Auto-routing pass #4 was completed in 2.44 seconds with score 968.81 (4 unrouted and 0 violations) (routed 5, failed 2, ripped 4).
+   73.092 INFO  Auto-routing pass #5 was completed in 2.44 seconds with score 976.61 (3 unrouted and 0 violations) (routed 3, failed 2, ripped 2).
+   75.808 INFO  Auto-routing pass #6 was completed in 2.72 seconds with score 976.61 (3 unrouted and 0 violations) (routed 2, failed 2, ripped 4).
+   76.920 INFO  Auto-routing pass #7 was completed in 1.11 seconds with score 976.61 (3 unrouted and 0 violations) (routed 3, failed 1, ripped 3).
+   77.327 INFO  Auto-routing pass #8 was completed in 0.41 seconds with score 976.61 (3 unrouted and 0 violations) (routed 3, failed 0, ripped 5).
+   78.825 INFO  Auto-routing pass #9 was completed in 1.50 seconds with score 984.41 (2 unrouted and 0 violations) (routed 3, failed 0, ripped 3).
+   79.198 INFO  Auto-routing pass #10 was completed in 0.37 seconds with score 984.41 (2 unrouted and 0 violations) (routed 2, failed 0, ripped 3).
+   79.641 INFO  Auto-routing pass #11 was completed in 0.44 seconds with score 992.20 (1 unrouted and 0 violations) (routed 2, failed 0, ripped 1).
+   79.643 INFO  checkpoint: best board so far (1 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+   79.991 INFO  Auto-routing pass #12 was completed in 0.35 seconds with score 992.20 (1 unrouted and 0 violations) (routed 1, failed 0, ripped 2).
+   80.350 INFO  Auto-routing pass #13 was completed in 0.36 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 1, failed 0, ripped 0).
+   80.352 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+   80.354 INFO  Auto-routing pass #14 was completed in 0.00 seconds with score 1000.00 (0 unrouted and 0 violations) (routed 0, failed 0, ripped 0).
+   80.355 INFO  Auto-routing stage completed: started with 127 unrouted nets, completed in 32.64 seconds, final score: 1000.00 (0 unrouted and 0 violations).
+   80.636 INFO  Multi-start variant 1: 0 unrouted, 0 violations, router score 1000.00.
+   80.636 INFO  Multi-start: variant 1 is better (0 unrouted, 0 violations; first run 2 unrouted, 0 violations).
+   80.919 INFO  Optimization stage started. Baseline router score: 1000.00, optimizer score: 431.88, incomplete connections: 0, clearance violations: 0.
+   80.919 INFO  Optimizer time budget: 79 s (as long as routing took; set router.optimizer.timeout to change).
+  111.594 WARN  --max-time (110 s) reached: finishing with the best result so far
+  111.597 INFO  Optimizer pass #1: 74 of 217 candidates after 31 s (27 improving so far).
+  111.598 INFO  Optimizer pass #1: stopped early, applying the best candidate found so far.
+  111.893 INFO  Optimizer pass #1 was completed in 30.97 seconds (80 of 217 candidates) with the score of 435.51 (0 unrouted and 0 violations).
+  111.898 INFO  checkpoint: best board so far (0 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses'
+  111.898 INFO  Optimizer pass #1: optimizer score 431.88 -> 435.51 (IMPROVED, 0.8389%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+  111.898 INFO  Stopping optimizer because the improvement in this pass (0.8389%) is below the threshold (2.50%).
+  111.898 INFO  Optimization stage interrupted: Baseline router score: 1000.00, baseline optimizer score: 431.88, final router score: 1000.00, final optimizer score: 435.51, completed in 30.98 seconds.
+  111.901 INFO  routing finished in 110.31 s
+  112.168 INFO  saved '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/board_fastroute_individual.ses' (76253 bytes)
+  112.745 INFO  report written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261201T142710770436Z-integrated-cam-lands-regression/case3/dense_escape_candidate/fastroute_individual_report.json'

@@ -1,0 +1,22 @@
+    0.000 INFO  fastroute 0.1.14
+    0.001 INFO  parsed 'board.dsn' in 1.1 ms: 4 layers, 52 components, 43 nets, 36 wires
+    0.378 INFO  built board in 376.3 ms: 255 items (186 pins, 31 vias, 36 traces)
+    0.378 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.378 INFO  optimizer mode: JavaCompat, board time limits: Count { factor: 10 }, stage wall clock limits: disabled
+    0.378 INFO  Pipeline thread limits: autorouter.max_threads=1, optimizer.max_threads=1.
+    1.080 INFO  Fanout pass #1 completed in 0.68 seconds with 45 SMD pins fanouted, 77 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+    1.403 INFO  Fanout pass #2 completed in 0.32 seconds with 6 SMD pins fanouted, 101 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+    1.727 INFO  Fanout pass #3 completed in 0.32 seconds with 3 SMD pins fanouted, 103 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+    1.727 INFO  Fanout stopped after 3 passes: the last pass only re-fanned 3 pins of the previous pass.
+    1.727 INFO  Fanout stage completed: 3 passes, completed in 1.33 seconds.
+    1.844 INFO  checkpoint: best board so far (55 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-fastroute-work-budget/first/board.ses'
+    1.844 INFO  Auto-routing stage started with baseline score 460.78 for 55 unrouted items.
+    6.897 INFO  Auto-routing pass #1 was completed in 5.05 seconds with score 774.51 (23 unrouted and 0 violations) (routed 70, failed 8, ripped 47).
+    6.899 INFO  checkpoint: best board so far (23 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-fastroute-work-budget/first/board.ses'
+    9.770 INFO  Auto-routing pass #2 was completed in 2.87 seconds with score 843.14 (16 unrouted and 0 violations) (routed 19, failed 10, ripped 21).
+    9.771 INFO  checkpoint: best board so far (16 unrouted, 0 violations) written to '/workspace/cloud-pcb-studio/.run/dec11-fastroute-work-budget/first/board.ses'
+   11.091 INFO  Auto-routing pass #3 was completed in 1.32 seconds with score 696.08 (31 unrouted and 0 violations) (routed 15, failed 7, ripped 21).
+   11.347 INFO  Auto-routing stage completed: started with 98 unrouted nets, completed in 9.50 seconds, final score: 843.14 (16 unrouted and 0 violations).
+   11.350 INFO  routing finished in 10.97 s
+   11.453 INFO  saved '/workspace/cloud-pcb-studio/.run/dec11-fastroute-work-budget/first/board.ses' (46305 bytes)
+   11.679 INFO  report written to '/workspace/cloud-pcb-studio/.run/dec11-fastroute-work-budget/first/report.json'

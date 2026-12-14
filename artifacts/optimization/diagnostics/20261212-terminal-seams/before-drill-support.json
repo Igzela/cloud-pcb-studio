@@ -1,0 +1,212 @@
+{
+  "whole": {
+    "native": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "strict_xnc": "UNKNOWN",
+    "delta_mm2": {
+      "F": 0.0,
+      "B": 0.0
+    },
+    "cam_connected": true,
+    "lvs_opens": [],
+    "drills": {
+      "PTH": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 0,
+        "observed_count": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    }
+  },
+  "edge": {
+    "native": [
+      {
+        "opens": 1,
+        "violations": {}
+      },
+      {
+        "opens": 1,
+        "violations": {}
+      }
+    ],
+    "strict_xnc": "UNKNOWN",
+    "delta_mm2": {
+      "F": 0.0,
+      "B": 0.0
+    },
+    "cam_connected": true,
+    "lvs_opens": [],
+    "drills": {
+      "PTH": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 0,
+        "observed_count": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    }
+  },
+  "overlap": {
+    "native": [
+      {
+        "opens": 1,
+        "violations": {}
+      },
+      {
+        "opens": 1,
+        "violations": {}
+      }
+    ],
+    "strict_xnc": "UNKNOWN",
+    "delta_mm2": {
+      "F": 0.0,
+      "B": 0.0
+    },
+    "cam_connected": true,
+    "lvs_opens": [],
+    "drills": {
+      "PTH": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 0,
+        "observed_count": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    }
+  },
+  "strap": {
+    "native": [
+      {
+        "opens": 0,
+        "violations": {}
+      },
+      {
+        "opens": 0,
+        "violations": {}
+      }
+    ],
+    "strict_xnc": "UNKNOWN",
+    "delta_mm2": {
+      "F": 0.0,
+      "B": 0.0
+    },
+    "cam_connected": true,
+    "lvs_opens": [],
+    "drills": {
+      "PTH": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 0,
+        "observed_count": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    }
+  },
+  "gap": {
+    "native": [
+      {
+        "opens": 1,
+        "violations": {}
+      },
+      {
+        "opens": 1,
+        "violations": {}
+      }
+    ],
+    "strict_xnc": "UNKNOWN",
+    "delta_mm2": {
+      "F": 8.0,
+      "B": 0.0
+    },
+    "cam_connected": false,
+    "lvs_opens": [
+      {
+        "net": "GND",
+        "pad_count": 2,
+        "components": 2
+      }
+    ],
+    "drills": {
+      "PTH": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 0,
+        "observed_count": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    }
+  },
+  "microgap": {
+    "native": [
+      {
+        "opens": 1,
+        "violations": {}
+      },
+      {
+        "opens": 1,
+        "violations": {}
+      }
+    ],
+    "strict_xnc": "UNKNOWN",
+    "delta_mm2": {
+      "F": 0.04,
+      "B": 0.0
+    },
+    "cam_connected": false,
+    "lvs_opens": [
+      {
+        "net": "GND",
+        "pad_count": 2,
+        "components": 2
+      }
+    ],
+    "drills": {
+      "PTH": {
+        "expected_count": 2,
+        "observed_count": 2,
+        "missing": [],
+        "unexpected": []
+      },
+      "NPTH": {
+        "expected_count": 0,
+        "observed_count": 0,
+        "missing": [],
+        "unexpected": []
+      }
+    }
+  }
+}

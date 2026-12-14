@@ -1,0 +1,370 @@
+{
+  "test1": {
+    "input": {
+      "runs": [
+        {
+          "status": "NOT_TESTED"
+        },
+        {
+          "status": "NOT_TESTED"
+        }
+      ],
+      "skew": {
+        "UNKNOWN": 1
+      }
+    },
+    "refilled": {
+      "runs": [
+        {
+          "violations": {
+            "error": 91,
+            "warning": 107
+          },
+          "opens": []
+        },
+        {
+          "violations": {
+            "error": 91,
+            "warning": 107
+          },
+          "opens": []
+        }
+      ],
+      "skew": {
+        "UNKNOWN": 1
+      }
+    }
+  },
+  "test2": {
+    "input": {
+      "runs": [
+        {
+          "status": "NOT_TESTED"
+        },
+        {
+          "status": "NOT_TESTED"
+        }
+      ],
+      "skew": {
+        "UNKNOWN": 2
+      }
+    },
+    "refilled": {
+      "runs": [
+        {
+          "violations": {
+            "error": 149,
+            "warning": 142
+          },
+          "opens": []
+        },
+        {
+          "violations": {
+            "error": 149,
+            "warning": 142
+          },
+          "opens": []
+        }
+      ],
+      "skew": {
+        "UNKNOWN": 2
+      }
+    }
+  },
+  "test3": {
+    "input": {
+      "runs": [
+        {
+          "violations": {
+            "warning": 269,
+            "error": 623
+          },
+          "opens": [
+            [
+              "Zone [GND] on F.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on In1.Cu",
+              "Zone [GND] on F.Cu"
+            ]
+          ]
+        },
+        {
+          "violations": {
+            "warning": 269,
+            "error": 623
+          },
+          "opens": [
+            [
+              "Zone [GND] on F.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on In1.Cu",
+              "Zone [GND] on F.Cu"
+            ]
+          ]
+        }
+      ],
+      "skew": {}
+    },
+    "refilled": {
+      "runs": [
+        {
+          "violations": {
+            "error": 622,
+            "warning": 172
+          },
+          "opens": []
+        },
+        {
+          "violations": {
+            "error": 622,
+            "warning": 172
+          },
+          "opens": []
+        }
+      ],
+      "skew": {}
+    }
+  },
+  "test4": {
+    "input": {
+      "runs": [
+        {
+          "violations": {
+            "warning": 476,
+            "error": 486
+          },
+          "opens": [
+            [
+              "Zone [GND] on In1.Cu",
+              "Zone [GND] on In1.Cu"
+            ],
+            [
+              "Zone [GND] on In1.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on In1.Cu",
+              "Zone [GND] on In1.Cu"
+            ],
+            [
+              "Zone [GND] on B.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on F.Cu",
+              "Zone [GND] on In1.Cu"
+            ]
+          ]
+        },
+        {
+          "violations": {
+            "warning": 476,
+            "error": 486
+          },
+          "opens": [
+            [
+              "Zone [GND] on In1.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on In1.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on In1.Cu",
+              "Zone [GND] on In1.Cu"
+            ],
+            [
+              "Zone [GND] on In2.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on F.Cu",
+              "Zone [GND] on In1.Cu"
+            ]
+          ]
+        }
+      ],
+      "skew": {
+        "PASS": 1
+      }
+    },
+    "refilled": {
+      "runs": [
+        {
+          "violations": {
+            "error": 486,
+            "warning": 271
+          },
+          "opens": []
+        },
+        {
+          "violations": {
+            "error": 486,
+            "warning": 271
+          },
+          "opens": []
+        }
+      ],
+      "skew": {
+        "PASS": 1
+      }
+    }
+  },
+  "test5": {
+    "input": {
+      "runs": [
+        {
+          "violations": {
+            "warning": 241,
+            "error": 836
+          },
+          "opens": [
+            [
+              "Zone [GND] on B.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on In2.Cu",
+              "Zone [GND] on B.Cu"
+            ],
+            [
+              "Pad 27 [Net-(U3-DVDD10_UPS)] of U3 on F.Cu",
+              "Pad 1 [Net-(U3-DVDD10_UPS)] of C22 on F.Cu"
+            ]
+          ]
+        },
+        {
+          "violations": {
+            "warning": 241,
+            "error": 835
+          },
+          "opens": [
+            [
+              "Zone [GND] on B.Cu",
+              "Zone [GND] on F.Cu"
+            ],
+            [
+              "Zone [GND] on In2.Cu",
+              "Zone [GND] on B.Cu"
+            ],
+            [
+              "Pad 27 [Net-(U3-DVDD10_UPS)] of U3 on F.Cu",
+              "Pad 1 [Net-(U3-DVDD10_UPS)] of C22 on F.Cu"
+            ]
+          ]
+        }
+      ],
+      "skew": {
+        "FAIL": 9
+      }
+    },
+    "refilled": {
+      "runs": [
+        {
+          "violations": {
+            "error": 835,
+            "warning": 136
+          },
+          "opens": [
+            [
+              "Pad 27 [Net-(U3-DVDD10_UPS)] of U3 on F.Cu",
+              "Pad 1 [Net-(U3-DVDD10_UPS)] of C22 on F.Cu"
+            ]
+          ]
+        },
+        {
+          "violations": {
+            "error": 835,
+            "warning": 136
+          },
+          "opens": [
+            [
+              "Pad 27 [Net-(U3-DVDD10_UPS)] of U3 on F.Cu",
+              "Pad 1 [Net-(U3-DVDD10_UPS)] of C22 on F.Cu"
+            ]
+          ]
+        }
+      ],
+      "skew": {
+        "FAIL": 9
+      }
+    }
+  },
+  "test10": {
+    "input": {
+      "runs": [
+        {
+          "status": "NOT_TESTED"
+        },
+        {
+          "status": "NOT_TESTED"
+        }
+      ],
+      "skew": {
+        "UNKNOWN": 1
+      }
+    },
+    "refilled": {
+      "runs": [
+        {
+          "violations": {
+            "error": 392,
+            "warning": 228
+          },
+          "opens": []
+        },
+        {
+          "violations": {
+            "error": 392,
+            "warning": 228
+          },
+          "opens": []
+        }
+      ],
+      "skew": {
+        "UNKNOWN": 1
+      }
+    }
+  },
+  "test11": {
+    "input": {
+      "runs": [
+        {
+          "status": "NOT_TESTED"
+        },
+        {
+          "status": "NOT_TESTED"
+        }
+      ],
+      "skew": {
+        "UNKNOWN": 2
+      }
+    },
+    "refilled": {
+      "runs": [
+        {
+          "violations": {
+            "warning": 161,
+            "error": 441
+          },
+          "opens": []
+        },
+        {
+          "violations": {
+            "warning": 161,
+            "error": 441
+          },
+          "opens": []
+        }
+      ],
+      "skew": {
+        "UNKNOWN": 2
+      }
+    }
+  }
+}

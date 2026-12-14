@@ -1,0 +1,103 @@
+{
+  "test11": {
+    "drc_sha256": "c341daafcbf65ec343e6e8053440d1ed432736a556809ee2b227a3ec138b2db7",
+    "opens": 0,
+    "violations": {
+      "warning:track_dangling": 1,
+      "warning:isolated_copper": 1,
+      "error:clearance": 299,
+      "error:hole_clearance": 2,
+      "error:drill_out_of_range": 140,
+      "warning:lib_footprint_issues": 71,
+      "warning:text_height": 71,
+      "warning:silk_over_copper": 13,
+      "warning:silk_overlap": 4
+    },
+    "hits": [
+      {
+        "net": "GND",
+        "pour": "+3.3V",
+        "kind": "Flash",
+        "area": 4.900857016478027,
+        "bounds": [
+          14.565,
+          -63.77,
+          17.064999999999998,
+          -61.27
+        ]
+      },
+      {
+        "net": "GND",
+        "pour": "+3.3V",
+        "kind": "Flash",
+        "area": 4.900857016478023,
+        "bounds": [
+          30.055,
+          -63.77,
+          32.555,
+          -61.27
+        ]
+      }
+    ]
+  },
+  "separate-priority1": {
+    "drc_sha256": "e721f2b32ce6c6daadfb9b907c3843f14d480264a549f115dc90e2348462cc21",
+    "opens": 0,
+    "violations": {
+      "warning:track_dangling": 1,
+      "error:clearance": 299,
+      "error:hole_clearance": 2,
+      "error:drill_out_of_range": 140,
+      "warning:lib_footprint_issues": 71,
+      "warning:text_height": 71,
+      "warning:silk_over_copper": 13,
+      "warning:silk_overlap": 4
+    },
+    "hits": []
+  },
+  "separate-priority2": {
+    "drc_sha256": "b41db1631cae177f9598a01ef9557c87d255e3ed6bbcfe1b4adc1f44f6bd7bd5",
+    "opens": 0,
+    "violations": {
+      "warning:track_dangling": 1,
+      "error:clearance": 299,
+      "error:hole_clearance": 2,
+      "error:drill_out_of_range": 140,
+      "warning:lib_footprint_issues": 71,
+      "warning:text_height": 71,
+      "warning:silk_over_copper": 13,
+      "warning:silk_overlap": 4
+    },
+    "hits": []
+  },
+  "holes-priority1": {
+    "drc_sha256": "1dffaf91baacdabfeecd575894d123af32e44c0691d1de1b46466a409700e352",
+    "opens": 0,
+    "violations": {
+      "warning:track_dangling": 1,
+      "error:clearance": 299,
+      "error:hole_clearance": 2,
+      "error:drill_out_of_range": 140,
+      "warning:lib_footprint_issues": 71,
+      "warning:text_height": 71,
+      "warning:silk_over_copper": 13,
+      "warning:silk_overlap": 4
+    },
+    "hits": []
+  },
+  "holes-priority2": {
+    "drc_sha256": "074709020593889e8fb401dceb9e0925603583ff2cc75dd3b088bd68d63ddc09",
+    "opens": 0,
+    "violations": {
+      "warning:track_dangling": 1,
+      "error:clearance": 299,
+      "error:hole_clearance": 2,
+      "error:drill_out_of_range": 140,
+      "warning:lib_footprint_issues": 71,
+      "warning:text_height": 71,
+      "warning:silk_over_copper": 13,
+      "warning:silk_overlap": 4
+    },
+    "hits": []
+  }
+}

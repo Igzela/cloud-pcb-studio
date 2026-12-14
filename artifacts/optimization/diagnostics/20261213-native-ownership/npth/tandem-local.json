@@ -1,0 +1,2253 @@
+{
+  "control": {
+    "native_raw": {
+      "board": "da4a0f940925bbdb8b7ff22cf3f33072a44e91a2d647d2755185b8524e1615c1",
+      "report": "328b74b99a76e77ac2e1ed437966c7ee2042c1e31bbd19a4a455f798736de9f6",
+      "version": "9.0.2",
+      "counts": {
+        "via_dangling": 33,
+        "clearance": 499,
+        "hole_clearance": 110,
+        "copper_edge_clearance": 2,
+        "drill_out_of_range": 112,
+        "lib_footprint_issues": 52,
+        "text_height": 52,
+        "via_diameter": 112,
+        "silk_over_copper": 16,
+        "silk_overlap": 8,
+        "nonmirrored_text_on_back_layer": 8
+      },
+      "unconnected": 35,
+      "npth_track": 8
+    },
+    "nominal": {
+      "input": "da4a0f940925bbdb8b7ff22cf3f33072a44e91a2d647d2755185b8524e1615c1",
+      "board": "054d1756d3a50a1d5a5cdced6e1ecb43f61faf0a6599c6647ea51f78ae7f13ab",
+      "fill_ratio": 0.7602,
+      "ground_delta_mm2": {
+        "B.Cu": 0.0,
+        "F.Cu": 0.0,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 186,
+        "observed": 186,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "npth": {
+        "status": "FAIL",
+        "required_mm": 0.5,
+        "measured_min_mm": -0.7682,
+        "holes": 4,
+        "segments": 783,
+        "violations": [
+          {
+            "footprint_index": 31,
+            "pad_index": 0,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                3.785
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 165,
+            "layer": "In2.Cu",
+            "width_mm": 0.1,
+            "start_mm": [
+              3.802,
+              2.769
+            ],
+            "end_mm": [
+              7.4846,
+              2.769
+            ],
+            "clearance_mm": -0.684
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 0,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                3.785
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 166,
+            "layer": "In2.Cu",
+            "width_mm": 0.1,
+            "start_mm": [
+              7.4846,
+              2.769
+            ],
+            "end_mm": [
+              12.0813,
+              7.3657
+            ],
+            "clearance_mm": -0.170642746118
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 0,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                3.785
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 535,
+            "layer": "In2.Cu",
+            "width_mm": 0.16,
+            "start_mm": [
+              7.9353,
+              1.6
+            ],
+            "end_mm": [
+              0.7398,
+              1.6
+            ],
+            "clearance_mm": 0.455
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 0,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                3.785
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 559,
+            "layer": "F.Cu",
+            "width_mm": 0.16,
+            "start_mm": [
+              3.955,
+              4.954
+            ],
+            "end_mm": [
+              13.0889,
+              4.954
+            ],
+            "clearance_mm": -0.561
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 1,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                15.215
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 123,
+            "layer": "In2.Cu",
+            "width_mm": 0.3,
+            "start_mm": [
+              3.802,
+              16.231
+            ],
+            "end_mm": [
+              9.7282,
+              10.3048
+            ],
+            "clearance_mm": -0.722722818862
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 1,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                15.215
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 573,
+            "layer": "In2.Cu",
+            "width_mm": 0.16,
+            "start_mm": [
+              13.4669,
+              16.1768
+            ],
+            "end_mm": [
+              5.3713,
+              16.1768
+            ],
+            "clearance_mm": -0.7682
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 1,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                15.215
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 574,
+            "layer": "In2.Cu",
+            "width_mm": 0.16,
+            "start_mm": [
+              5.3713,
+              16.1768
+            ],
+            "end_mm": [
+              4.6895,
+              16.8586
+            ],
+            "clearance_mm": -0.363856786424
+          },
+          {
+            "footprint_index": 50,
+            "pad_index": 0,
+            "drill_axis_mm": [
+              [
+                49.199999999999996,
+                7.25
+              ]
+            ],
+            "diameter_mm": 1.0,
+            "segment_index": 526,
+            "layer": "In2.Cu",
+            "width_mm": 0.16,
+            "start_mm": [
+              49.2,
+              3.65
+            ],
+            "end_mm": [
+              49.2,
+              15.35
+            ],
+            "clearance_mm": -0.58
+          },
+          {
+            "footprint_index": 50,
+            "pad_index": 1,
+            "drill_axis_mm": [
+              [
+                49.199999999999996,
+                11.75
+              ]
+            ],
+            "diameter_mm": 1.0,
+            "segment_index": 526,
+            "layer": "In2.Cu",
+            "width_mm": 0.16,
+            "start_mm": [
+              49.2,
+              3.65
+            ],
+            "end_mm": [
+              49.2,
+              15.35
+            ],
+            "clearance_mm": -0.58
+          }
+        ],
+        "issues": [],
+        "board_sha256": "054d1756d3a50a1d5a5cdced6e1ecb43f61faf0a6599c6647ea51f78ae7f13ab"
+      },
+      "opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "C22-1"
+            ],
+            "0": [
+              "U3-27"
+            ]
+          }
+        }
+      ],
+      "shorts": [],
+      "via_in_pad": [],
+      "pairs": [
+        {
+          "pos_net": "/M0_P",
+          "neg_net": "/M0_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 3.1322786499210835,
+          "skew_interval_mm": [
+            3.1302786499210935,
+            3.1342786499210735
+          ]
+        },
+        {
+          "pos_net": "/M1_P",
+          "neg_net": "/M1_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 4.127942972440152,
+          "skew_interval_mm": [
+            4.125942972440155,
+            4.1299429724401495
+          ]
+        },
+        {
+          "pos_net": "/M2_P",
+          "neg_net": "/M2_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.2316594241694663,
+          "skew_interval_mm": [
+            2.229659424169469,
+            2.2336594241694634
+          ]
+        },
+        {
+          "pos_net": "/M3_P",
+          "neg_net": "/M3_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.7549390334559014,
+          "skew_interval_mm": [
+            1.7529390334559043,
+            1.7569390334558985
+          ]
+        },
+        {
+          "pos_net": "/U2D_P",
+          "neg_net": "/U2D_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.1353039241165757,
+          "skew_interval_mm": [
+            1.1353039241165614,
+            1.1353039241165899
+          ]
+        },
+        {
+          "pos_net": "/U2_P",
+          "neg_net": "/U2_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.0197750985530796,
+          "skew_interval_mm": [
+            1.0187750985530766,
+            1.0207750985530826
+          ]
+        },
+        {
+          "pos_net": "/U3SRX_P",
+          "neg_net": "/U3SRX_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.6173322322998978,
+          "skew_interval_mm": [
+            2.6163322322998823,
+            2.618332232299913
+          ]
+        },
+        {
+          "pos_net": "/U3STX_P",
+          "neg_net": "/U3STX_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 4.141990481741518,
+          "skew_interval_mm": [
+            4.141990481741496,
+            4.141990481741539
+          ]
+        },
+        {
+          "pos_net": "/U3TX_P",
+          "neg_net": "/U3TX_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.9859388057766196,
+          "skew_interval_mm": [
+            2.9849388057766113,
+            2.986938805776628
+          ]
+        }
+      ]
+    },
+    "drilled": {
+      "board_sha256": "054d1756d3a50a1d5a5cdced6e1ecb43f61faf0a6599c6647ea51f78ae7f13ab",
+      "spec_sha256": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+      "terminals": "PASS",
+      "independent": [
+        {
+          "net": "+3V3",
+          "pad_count": 19,
+          "components": 2
+        },
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "pad_count": 2,
+          "components": 2
+        },
+        {
+          "net": "Net-(C5-Pad1)",
+          "pad_count": 4,
+          "components": 2
+        },
+        {
+          "net": "/LED0",
+          "pad_count": 2,
+          "components": 2
+        },
+        {
+          "net": "Net-(LAN1-Pad12)",
+          "pad_count": 2,
+          "components": 2
+        },
+        {
+          "net": "Net-(LAN1-Pad14)",
+          "pad_count": 2,
+          "components": 2
+        }
+      ],
+      "status": "FAIL",
+      "mismatches": [],
+      "lvs_opens": [
+        {
+          "net": "+3V3",
+          "components": 2,
+          "pad_count": 19,
+          "pad_groups": {
+            "4": [
+              "C10-2",
+              "C11-2",
+              "C14-2",
+              "C15-2",
+              "C27-1",
+              "C6-2",
+              "R11-2",
+              "R13-1",
+              "R9-1",
+              "U2-8",
+              "U3-1",
+              "U3-12",
+              "U3-25",
+              "U3-28",
+              "U3-34",
+              "U3-35",
+              "U3-43",
+              "U3-48"
+            ],
+            "2": [
+              "LAN1-13",
+              "LAN1-13",
+              "LAN1-13",
+              "LAN1-13"
+            ]
+          }
+        },
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "C22-1"
+            ],
+            "0": [
+              "U3-27"
+            ]
+          }
+        },
+        {
+          "net": "Net-(C5-Pad1)",
+          "components": 2,
+          "pad_count": 4,
+          "pad_groups": {
+            "0": [
+              "C5-1",
+              "R4-1",
+              "USB1-0",
+              "USB1-0",
+              "USB1-0",
+              "USB1-0"
+            ],
+            "1": [
+              "USB1-0",
+              "USB1-0",
+              "USB1-0",
+              "USB1-0"
+            ]
+          }
+        },
+        {
+          "net": "/LED0",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "0": [
+              "LAN1-11",
+              "LAN1-11",
+              "LAN1-11",
+              "LAN1-11"
+            ],
+            "2": [
+              "U3-30"
+            ]
+          }
+        },
+        {
+          "net": "Net-(LAN1-Pad12)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "0": [
+              "LAN1-12",
+              "LAN1-12",
+              "LAN1-12",
+              "LAN1-12"
+            ],
+            "1": [
+              "R7-1"
+            ]
+          }
+        },
+        {
+          "net": "Net-(LAN1-Pad14)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "LAN1-14",
+              "LAN1-14",
+              "LAN1-14",
+              "LAN1-14"
+            ],
+            "0": [
+              "R1-1"
+            ]
+          }
+        }
+      ],
+      "lvs_shorts": [],
+      "via_in_pad_violations": [],
+      "lvs_open_locations": [
+        {
+          "net": "+3V3",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "4",
+                "2"
+              ],
+              "distance_mm": 15.948794032132556,
+              "start_mm": [
+                19.40998529817263,
+                10.088463520796669
+              ],
+              "end_mm": [
+                4.5637006143218155,
+                15.915286168298802
+              ],
+              "intersected_nets": [
+                "/V12",
+                "GND",
+                "Net-(LAN1-P6)"
+              ]
+            },
+            {
+              "layer": "In1.Cu",
+              "groups": [
+                "4",
+                "2"
+              ],
+              "distance_mm": 15.948794032132556,
+              "start_mm": [
+                19.40998529817263,
+                10.088463520796669
+              ],
+              "end_mm": [
+                4.5637006143218155,
+                15.915286168298802
+              ],
+              "intersected_nets": [
+                "GND"
+              ]
+            },
+            {
+              "layer": "In2.Cu",
+              "groups": [
+                "4",
+                "2"
+              ],
+              "distance_mm": 2.205496246280864,
+              "start_mm": [
+                6.253444658635357,
+                13.567423307008678
+              ],
+              "end_mm": [
+                4.693923307008682,
+                15.126944658635352
+              ],
+              "intersected_nets": []
+            },
+            {
+              "layer": "B.Cu",
+              "groups": [
+                "4",
+                "2"
+              ],
+              "distance_mm": 15.948794032132556,
+              "start_mm": [
+                19.40998529817263,
+                10.088463520796669
+              ],
+              "end_mm": [
+                4.5637006143218155,
+                15.915286168298802
+              ],
+              "intersected_nets": [
+                "/M2_N",
+                "GND"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "4": {
+              "pads": [
+                "C10-2",
+                "C11-2",
+                "C14-2",
+                "C15-2",
+                "C27-1",
+                "C6-2",
+                "R11-2",
+                "R13-1",
+                "R9-1",
+                "U2-8",
+                "U3-1",
+                "U3-12",
+                "U3-25",
+                "U3-28",
+                "U3-34",
+                "U3-35",
+                "U3-43",
+                "U3-48"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            },
+            "2": {
+              "pads": [
+                "LAN1-13"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            }
+          }
+        },
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 2.9535964517855122,
+              "start_mm": [
+                30.731,
+                12.574
+              ],
+              "end_mm": [
+                29.197,
+                10.050000000000008
+              ],
+              "intersected_nets": [
+                "+3V3",
+                "/U2_P",
+                "/V12",
+                "GND",
+                "Net-(U3-VDD5)"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "1": {
+              "pads": [
+                "C22-1"
+              ],
+              "layers": [
+                "F.Cu"
+              ]
+            },
+            "0": {
+              "pads": [
+                "U3-27"
+              ],
+              "layers": [
+                "F.Cu"
+              ]
+            }
+          }
+        },
+        {
+          "net": "Net-(C5-Pad1)",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "0",
+                "1"
+              ],
+              "distance_mm": 10.100000000000009,
+              "start_mm": [
+                47.99999999999999,
+                4.449999999999996
+              ],
+              "end_mm": [
+                48.0,
+                14.550000000000004
+              ],
+              "intersected_nets": [
+                "GND"
+              ]
+            },
+            {
+              "layer": "In1.Cu",
+              "groups": [
+                "0",
+                "1"
+              ],
+              "distance_mm": 10.100000000000009,
+              "start_mm": [
+                47.99999999999999,
+                4.449999999999996
+              ],
+              "end_mm": [
+                48.0,
+                14.550000000000004
+              ],
+              "intersected_nets": [
+                "GND"
+              ]
+            },
+            {
+              "layer": "In2.Cu",
+              "groups": [
+                "0",
+                "1"
+              ],
+              "distance_mm": 5.487041425225535,
+              "start_mm": [
+                49.28,
+                6.756479287387232
+              ],
+              "end_mm": [
+                49.28,
+                12.243520712612767
+              ],
+              "intersected_nets": []
+            },
+            {
+              "layer": "B.Cu",
+              "groups": [
+                "0",
+                "1"
+              ],
+              "distance_mm": 10.100000000000009,
+              "start_mm": [
+                47.99999999999999,
+                4.449999999999996
+              ],
+              "end_mm": [
+                48.0,
+                14.550000000000004
+              ],
+              "intersected_nets": [
+                "GND"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "0": {
+              "pads": [
+                "C5-1",
+                "R4-1",
+                "USB1-0"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            },
+            "1": {
+              "pads": [
+                "USB1-0"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            }
+          }
+        },
+        {
+          "net": "/LED0",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "0",
+                "2"
+              ],
+              "distance_mm": 8.435350124685426,
+              "start_mm": [
+                4.529085043087395,
+                3.1579023078814483
+              ],
+              "end_mm": [
+                11.896096534486846,
+                7.2667066852665405
+              ],
+              "intersected_nets": [
+                "GND",
+                "Net-(LAN1-Pad12)"
+              ]
+            },
+            {
+              "layer": "In1.Cu",
+              "groups": [
+                "0",
+                "2"
+              ],
+              "distance_mm": 8.435350124685426,
+              "start_mm": [
+                4.529085043087395,
+                3.1579023078814483
+              ],
+              "end_mm": [
+                11.896096534486846,
+                7.2667066852665405
+              ],
+              "intersected_nets": [
+                "GND"
+              ]
+            },
+            {
+              "layer": "In2.Cu",
+              "groups": [
+                "0",
+                "2"
+              ],
+              "distance_mm": 2.7337890409021544,
+              "start_mm": [
+                5.08223110990938,
+                2.7190000000000003
+              ],
+              "end_mm": [
+                7.800081821946909,
+                3.0137711438282544
+              ],
+              "intersected_nets": []
+            },
+            {
+              "layer": "B.Cu",
+              "groups": [
+                "0",
+                "2"
+              ],
+              "distance_mm": 8.435350124685426,
+              "start_mm": [
+                4.529085043087395,
+                3.1579023078814483
+              ],
+              "end_mm": [
+                11.896096534486846,
+                7.2667066852665405
+              ],
+              "intersected_nets": [
+                "GND",
+                "Net-(C9-Pad1)"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "0": {
+              "pads": [
+                "LAN1-11"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            },
+            "2": {
+              "pads": [
+                "U3-30"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            }
+          }
+        },
+        {
+          "net": "Net-(LAN1-Pad12)",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "0",
+                "1"
+              ],
+              "distance_mm": 2.15636289302474,
+              "start_mm": [
+                5.263318553487634,
+                5.034
+              ],
+              "end_mm": [
+                7.419681446512374,
+                5.034
+              ],
+              "intersected_nets": []
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "0": {
+              "pads": [
+                "LAN1-12"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            },
+            "1": {
+              "pads": [
+                "R7-1"
+              ],
+              "layers": [
+                "F.Cu"
+              ]
+            }
+          }
+        },
+        {
+          "net": "Net-(LAN1-Pad14)",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 41.54083005204234,
+              "start_mm": [
+                2.5905273995045657,
+                16.150135859228115
+              ],
+              "end_mm": [
+                43.754999999999995,
+                10.570999999999998
+              ],
+              "intersected_nets": [
+                "+3V3",
+                "/M3_N",
+                "/U2D_N",
+                "/U2_P",
+                "/U3SRX_N",
+                "/U3STX_P",
+                "/U3TX_P",
+                "/V12",
+                "GND"
+              ]
+            },
+            {
+              "layer": "In1.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 41.54099383823058,
+              "start_mm": [
+                2.5905273995045657,
+                16.150135859228115
+              ],
+              "end_mm": [
+                43.82101120739884,
+                11.080483599469208
+              ],
+              "intersected_nets": [
+                "+3V3",
+                "/M3_N",
+                "/U2_N",
+                "/U3SRX_N",
+                "/U3TX_P",
+                "/V12",
+                "GND"
+              ]
+            },
+            {
+              "layer": "In2.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 2.3990298446120586,
+              "start_mm": [
+                5.22836798535229,
+                16.432869099637557
+              ],
+              "end_mm": [
+                7.6209280927460785,
+                16.2568
+              ],
+              "intersected_nets": []
+            },
+            {
+              "layer": "B.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 41.54099383823058,
+              "start_mm": [
+                2.5905273995045657,
+                16.150135859228115
+              ],
+              "end_mm": [
+                43.82101120739884,
+                11.080483599469208
+              ],
+              "intersected_nets": [
+                "+3V3",
+                "/M3_N",
+                "/U2_N",
+                "/U3SRX_N",
+                "/U3SRX_P",
+                "/U3TX_N",
+                "/U3TX_P",
+                "/V12",
+                "GND"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "1": {
+              "pads": [
+                "LAN1-14"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            },
+            "0": {
+              "pads": [
+                "R1-1"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            }
+          }
+        }
+      ],
+      "nominal_lvs_opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "C22-1"
+            ],
+            "0": [
+              "U3-27"
+            ]
+          }
+        }
+      ]
+    },
+    "routes": {
+      "status": "MATCH",
+      "count": 897,
+      "lost": [],
+      "added": []
+    }
+  },
+  "local": {
+    "native_raw": {
+      "board": "4cd7200cc8ef88bc74826ee31ebce25ddaefa2ae69d66f7e005ec215f1ebb6a3",
+      "report": "46b2d3b3e34564351ec7178e4d12ecf6ca2fc8f75a8e27938e87088c5df64ed9",
+      "version": "9.0.2",
+      "counts": {
+        "via_dangling": 33,
+        "clearance": 501,
+        "hole_clearance": 107,
+        "copper_edge_clearance": 2,
+        "drill_out_of_range": 112,
+        "lib_footprint_issues": 52,
+        "text_height": 52,
+        "via_diameter": 112,
+        "silk_over_copper": 16,
+        "silk_overlap": 8,
+        "nonmirrored_text_on_back_layer": 8
+      },
+      "unconnected": 35,
+      "npth_track": 5
+    },
+    "nominal": {
+      "input": "4cd7200cc8ef88bc74826ee31ebce25ddaefa2ae69d66f7e005ec215f1ebb6a3",
+      "board": "2a68a55000f56014e823318ed8aa74fe69d3d6cab18331e8113fc2f6ed3b4836",
+      "fill_ratio": 0.7602,
+      "ground_delta_mm2": {
+        "B.Cu": 0.0,
+        "F.Cu": -1.894346,
+        "In1.Cu": 0.0,
+        "In2.Cu": -2.36609
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 186,
+        "observed": 186,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "npth": {
+        "status": "FAIL",
+        "required_mm": 0.5,
+        "measured_min_mm": -0.7682,
+        "holes": 4,
+        "segments": 795,
+        "violations": [
+          {
+            "footprint_index": 31,
+            "pad_index": 0,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                3.785
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 165,
+            "layer": "In2.Cu",
+            "width_mm": 0.1,
+            "start_mm": [
+              3.802,
+              2.769
+            ],
+            "end_mm": [
+              7.4846,
+              2.769
+            ],
+            "clearance_mm": -0.684
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 0,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                3.785
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 166,
+            "layer": "In2.Cu",
+            "width_mm": 0.1,
+            "start_mm": [
+              7.4846,
+              2.769
+            ],
+            "end_mm": [
+              12.0813,
+              7.3657
+            ],
+            "clearance_mm": -0.170642746118
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 1,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                15.215
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 123,
+            "layer": "In2.Cu",
+            "width_mm": 0.3,
+            "start_mm": [
+              3.802,
+              16.231
+            ],
+            "end_mm": [
+              9.7282,
+              10.3048
+            ],
+            "clearance_mm": -0.722722818862
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 1,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                15.215
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 570,
+            "layer": "In2.Cu",
+            "width_mm": 0.16,
+            "start_mm": [
+              13.4669,
+              16.1768
+            ],
+            "end_mm": [
+              5.3713,
+              16.1768
+            ],
+            "clearance_mm": -0.7682
+          },
+          {
+            "footprint_index": 31,
+            "pad_index": 1,
+            "drill_axis_mm": [
+              [
+                6.3415000000000035,
+                15.215
+              ]
+            ],
+            "diameter_mm": 3.3,
+            "segment_index": 571,
+            "layer": "In2.Cu",
+            "width_mm": 0.16,
+            "start_mm": [
+              5.3713,
+              16.1768
+            ],
+            "end_mm": [
+              4.6895,
+              16.8586
+            ],
+            "clearance_mm": -0.363856786424
+          }
+        ],
+        "issues": [],
+        "board_sha256": "2a68a55000f56014e823318ed8aa74fe69d3d6cab18331e8113fc2f6ed3b4836"
+      },
+      "opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "C22-1"
+            ],
+            "0": [
+              "U3-27"
+            ]
+          }
+        }
+      ],
+      "shorts": [],
+      "via_in_pad": [],
+      "pairs": [
+        {
+          "pos_net": "/M0_P",
+          "neg_net": "/M0_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 3.1322786499210835,
+          "skew_interval_mm": [
+            3.1302786499210935,
+            3.1342786499210735
+          ]
+        },
+        {
+          "pos_net": "/M1_P",
+          "neg_net": "/M1_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 4.127942972440152,
+          "skew_interval_mm": [
+            4.125942972440155,
+            4.1299429724401495
+          ]
+        },
+        {
+          "pos_net": "/M2_P",
+          "neg_net": "/M2_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.2316594241694663,
+          "skew_interval_mm": [
+            2.229659424169469,
+            2.2336594241694634
+          ]
+        },
+        {
+          "pos_net": "/M3_P",
+          "neg_net": "/M3_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.7549390334559014,
+          "skew_interval_mm": [
+            1.7529390334559043,
+            1.7569390334558985
+          ]
+        },
+        {
+          "pos_net": "/U2D_P",
+          "neg_net": "/U2D_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.1353039241165757,
+          "skew_interval_mm": [
+            1.1353039241165614,
+            1.1353039241165899
+          ]
+        },
+        {
+          "pos_net": "/U2_P",
+          "neg_net": "/U2_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 1.0197750985530796,
+          "skew_interval_mm": [
+            1.0187750985530766,
+            1.0207750985530826
+          ]
+        },
+        {
+          "pos_net": "/U3SRX_P",
+          "neg_net": "/U3SRX_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.6173322322998978,
+          "skew_interval_mm": [
+            2.6163322322998823,
+            2.618332232299913
+          ]
+        },
+        {
+          "pos_net": "/U3STX_P",
+          "neg_net": "/U3STX_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 4.141990481741518,
+          "skew_interval_mm": [
+            4.141990481741496,
+            4.141990481741539
+          ]
+        },
+        {
+          "pos_net": "/U3TX_P",
+          "neg_net": "/U3TX_N",
+          "max_skew_mm": 0.2,
+          "status": "FAIL",
+          "skew_mm": 2.9859388057766196,
+          "skew_interval_mm": [
+            2.9849388057766113,
+            2.986938805776628
+          ]
+        }
+      ]
+    },
+    "drilled": {
+      "board_sha256": "2a68a55000f56014e823318ed8aa74fe69d3d6cab18331e8113fc2f6ed3b4836",
+      "spec_sha256": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+      "terminals": "PASS",
+      "independent": [
+        {
+          "net": "+3V3",
+          "pad_count": 19,
+          "components": 2
+        },
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "pad_count": 2,
+          "components": 2
+        },
+        {
+          "net": "/LED0",
+          "pad_count": 2,
+          "components": 2
+        },
+        {
+          "net": "Net-(LAN1-Pad14)",
+          "pad_count": 2,
+          "components": 2
+        }
+      ],
+      "status": "FAIL",
+      "mismatches": [],
+      "lvs_opens": [
+        {
+          "net": "+3V3",
+          "components": 2,
+          "pad_count": 19,
+          "pad_groups": {
+            "4": [
+              "C10-2",
+              "C11-2",
+              "C14-2",
+              "C15-2",
+              "C27-1",
+              "C6-2",
+              "R11-2",
+              "R13-1",
+              "R9-1",
+              "U2-8",
+              "U3-1",
+              "U3-12",
+              "U3-25",
+              "U3-28",
+              "U3-34",
+              "U3-35",
+              "U3-43",
+              "U3-48"
+            ],
+            "2": [
+              "LAN1-13",
+              "LAN1-13",
+              "LAN1-13",
+              "LAN1-13"
+            ]
+          }
+        },
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "C22-1"
+            ],
+            "0": [
+              "U3-27"
+            ]
+          }
+        },
+        {
+          "net": "/LED0",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "0": [
+              "LAN1-11",
+              "LAN1-11",
+              "LAN1-11",
+              "LAN1-11"
+            ],
+            "2": [
+              "U3-30"
+            ]
+          }
+        },
+        {
+          "net": "Net-(LAN1-Pad14)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "LAN1-14",
+              "LAN1-14",
+              "LAN1-14",
+              "LAN1-14"
+            ],
+            "0": [
+              "R1-1"
+            ]
+          }
+        }
+      ],
+      "lvs_shorts": [],
+      "via_in_pad_violations": [],
+      "lvs_open_locations": [
+        {
+          "net": "+3V3",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "4",
+                "2"
+              ],
+              "distance_mm": 15.948794032132556,
+              "start_mm": [
+                19.40998529817263,
+                10.088463520796669
+              ],
+              "end_mm": [
+                4.5637006143218155,
+                15.915286168298802
+              ],
+              "intersected_nets": [
+                "/V12",
+                "GND",
+                "Net-(LAN1-P6)"
+              ]
+            },
+            {
+              "layer": "In1.Cu",
+              "groups": [
+                "4",
+                "2"
+              ],
+              "distance_mm": 15.948794032132556,
+              "start_mm": [
+                19.40998529817263,
+                10.088463520796669
+              ],
+              "end_mm": [
+                4.5637006143218155,
+                15.915286168298802
+              ],
+              "intersected_nets": [
+                "GND"
+              ]
+            },
+            {
+              "layer": "In2.Cu",
+              "groups": [
+                "4",
+                "2"
+              ],
+              "distance_mm": 2.205496246280864,
+              "start_mm": [
+                6.253444658635357,
+                13.567423307008678
+              ],
+              "end_mm": [
+                4.693923307008682,
+                15.126944658635352
+              ],
+              "intersected_nets": []
+            },
+            {
+              "layer": "B.Cu",
+              "groups": [
+                "4",
+                "2"
+              ],
+              "distance_mm": 15.948794032132556,
+              "start_mm": [
+                19.40998529817263,
+                10.088463520796669
+              ],
+              "end_mm": [
+                4.5637006143218155,
+                15.915286168298802
+              ],
+              "intersected_nets": [
+                "/M2_N",
+                "GND"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "4": {
+              "pads": [
+                "C10-2",
+                "C11-2",
+                "C14-2",
+                "C15-2",
+                "C27-1",
+                "C6-2",
+                "R11-2",
+                "R13-1",
+                "R9-1",
+                "U2-8",
+                "U3-1",
+                "U3-12",
+                "U3-25",
+                "U3-28",
+                "U3-34",
+                "U3-35",
+                "U3-43",
+                "U3-48"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            },
+            "2": {
+              "pads": [
+                "LAN1-13"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            }
+          }
+        },
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 2.9535964517855122,
+              "start_mm": [
+                30.731,
+                12.574
+              ],
+              "end_mm": [
+                29.197,
+                10.050000000000008
+              ],
+              "intersected_nets": [
+                "+3V3",
+                "/U2_P",
+                "/V12",
+                "GND",
+                "Net-(U3-VDD5)"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "1": {
+              "pads": [
+                "C22-1"
+              ],
+              "layers": [
+                "F.Cu"
+              ]
+            },
+            "0": {
+              "pads": [
+                "U3-27"
+              ],
+              "layers": [
+                "F.Cu"
+              ]
+            }
+          }
+        },
+        {
+          "net": "/LED0",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "0",
+                "2"
+              ],
+              "distance_mm": 8.435350124685426,
+              "start_mm": [
+                4.529085043087395,
+                3.1579023078814483
+              ],
+              "end_mm": [
+                11.896096534486846,
+                7.2667066852665405
+              ],
+              "intersected_nets": [
+                "GND",
+                "Net-(LAN1-Pad12)"
+              ]
+            },
+            {
+              "layer": "In1.Cu",
+              "groups": [
+                "0",
+                "2"
+              ],
+              "distance_mm": 8.435350124685426,
+              "start_mm": [
+                4.529085043087395,
+                3.1579023078814483
+              ],
+              "end_mm": [
+                11.896096534486846,
+                7.2667066852665405
+              ],
+              "intersected_nets": [
+                "GND"
+              ]
+            },
+            {
+              "layer": "In2.Cu",
+              "groups": [
+                "0",
+                "2"
+              ],
+              "distance_mm": 2.7337890409021544,
+              "start_mm": [
+                5.08223110990938,
+                2.7190000000000003
+              ],
+              "end_mm": [
+                7.800081821946909,
+                3.0137711438282544
+              ],
+              "intersected_nets": []
+            },
+            {
+              "layer": "B.Cu",
+              "groups": [
+                "0",
+                "2"
+              ],
+              "distance_mm": 8.435350124685426,
+              "start_mm": [
+                4.529085043087395,
+                3.1579023078814483
+              ],
+              "end_mm": [
+                11.896096534486846,
+                7.2667066852665405
+              ],
+              "intersected_nets": [
+                "GND",
+                "Net-(C9-Pad1)"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "0": {
+              "pads": [
+                "LAN1-11"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            },
+            "2": {
+              "pads": [
+                "U3-30"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            }
+          }
+        },
+        {
+          "net": "Net-(LAN1-Pad14)",
+          "unlocated_pads": [],
+          "closest_per_layer": [
+            {
+              "layer": "F.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 41.54083005204234,
+              "start_mm": [
+                2.5905273995045657,
+                16.150135859228115
+              ],
+              "end_mm": [
+                43.754999999999995,
+                10.570999999999998
+              ],
+              "intersected_nets": [
+                "+3V3",
+                "/M3_N",
+                "/U2D_N",
+                "/U2_P",
+                "/U3SRX_N",
+                "/U3STX_P",
+                "/U3TX_P",
+                "/V12",
+                "GND"
+              ]
+            },
+            {
+              "layer": "In1.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 41.54099383823058,
+              "start_mm": [
+                2.5905273995045657,
+                16.150135859228115
+              ],
+              "end_mm": [
+                43.82101120739884,
+                11.080483599469208
+              ],
+              "intersected_nets": [
+                "+3V3",
+                "/M3_N",
+                "/U2_N",
+                "/U3SRX_N",
+                "/U3TX_P",
+                "/V12",
+                "GND"
+              ]
+            },
+            {
+              "layer": "In2.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 2.3990298446120586,
+              "start_mm": [
+                5.22836798535229,
+                16.432869099637557
+              ],
+              "end_mm": [
+                7.6209280927460785,
+                16.2568
+              ],
+              "intersected_nets": []
+            },
+            {
+              "layer": "B.Cu",
+              "groups": [
+                "1",
+                "0"
+              ],
+              "distance_mm": 41.54099383823058,
+              "start_mm": [
+                2.5905273995045657,
+                16.150135859228115
+              ],
+              "end_mm": [
+                43.82101120739884,
+                11.080483599469208
+              ],
+              "intersected_nets": [
+                "+3V3",
+                "/M3_N",
+                "/U2_N",
+                "/U3SRX_N",
+                "/U3SRX_P",
+                "/U3TX_N",
+                "/U3TX_P",
+                "/V12",
+                "GND"
+              ]
+            }
+          ],
+          "status": "NOMINAL",
+          "groups": {
+            "1": {
+              "pads": [
+                "LAN1-14"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            },
+            "0": {
+              "pads": [
+                "R1-1"
+              ],
+              "layers": [
+                "F.Cu",
+                "In1.Cu",
+                "In2.Cu",
+                "B.Cu"
+              ]
+            }
+          }
+        }
+      ],
+      "nominal_lvs_opens": [
+        {
+          "net": "Net-(U3-DVDD10_UPS)",
+          "components": 2,
+          "pad_count": 2,
+          "pad_groups": {
+            "1": [
+              "C22-1"
+            ],
+            "0": [
+              "U3-27"
+            ]
+          }
+        }
+      ]
+    },
+    "routes": {
+      "status": "UNKNOWN",
+      "count": 909,
+      "lost": [
+        {
+          "geometry": [
+            "segment",
+            "F.Cu",
+            160000,
+            [
+              3955000,
+              4954000
+            ],
+            [
+              13088900,
+              4954000
+            ]
+          ],
+          "net": "Net-(LAN1-Pad12)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              739800,
+              1600000
+            ],
+            [
+              7935300,
+              1600000
+            ]
+          ],
+          "net": "Net-(C9-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              49200000,
+              3650000
+            ],
+            [
+              49200000,
+              15350000
+            ]
+          ],
+          "net": "Net-(C5-Pad1)",
+          "count": 1
+        }
+      ],
+      "added": [
+        {
+          "geometry": [
+            "segment",
+            "F.Cu",
+            160000,
+            [
+              3955000,
+              4954000
+            ],
+            [
+              4349730,
+              4954000
+            ]
+          ],
+          "net": "Net-(LAN1-Pad12)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "F.Cu",
+            160000,
+            [
+              4349730,
+              4954000
+            ],
+            [
+              5415730,
+              6020000
+            ]
+          ],
+          "net": "Net-(LAN1-Pad12)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "F.Cu",
+            160000,
+            [
+              5415730,
+              6020000
+            ],
+            [
+              7267270,
+              6020000
+            ]
+          ],
+          "net": "Net-(LAN1-Pad12)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "F.Cu",
+            160000,
+            [
+              7267270,
+              6020000
+            ],
+            [
+              8333270,
+              4954000
+            ]
+          ],
+          "net": "Net-(LAN1-Pad12)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "F.Cu",
+            160000,
+            [
+              8333270,
+              4954000
+            ],
+            [
+              13088900,
+              4954000
+            ]
+          ],
+          "net": "Net-(LAN1-Pad12)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              739800,
+              1600000
+            ],
+            [
+              5365730,
+              1600000
+            ]
+          ],
+          "net": "Net-(C9-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              5365730,
+              1600000
+            ],
+            [
+              5415730,
+              1550000
+            ]
+          ],
+          "net": "Net-(C9-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              5415730,
+              1550000
+            ],
+            [
+              7267270,
+              1550000
+            ]
+          ],
+          "net": "Net-(C9-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              7267270,
+              1550000
+            ],
+            [
+              7317270,
+              1600000
+            ]
+          ],
+          "net": "Net-(C9-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              7317270,
+              1600000
+            ],
+            [
+              7935300,
+              1600000
+            ]
+          ],
+          "net": "Net-(C9-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              49200000,
+              3650000
+            ],
+            [
+              49200000,
+              5715578
+            ]
+          ],
+          "net": "Net-(C5-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              49200000,
+              5715578
+            ],
+            [
+              50285000,
+              6800578
+            ]
+          ],
+          "net": "Net-(C5-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              49200000,
+              13284422
+            ],
+            [
+              49200000,
+              15350000
+            ]
+          ],
+          "net": "Net-(C5-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              49200000,
+              13284422
+            ],
+            [
+              50285000,
+              12199422
+            ]
+          ],
+          "net": "Net-(C5-Pad1)",
+          "count": 1
+        },
+        {
+          "geometry": [
+            "segment",
+            "In2.Cu",
+            160000,
+            [
+              50285000,
+              6800578
+            ],
+            [
+              50285000,
+              12199422
+            ]
+          ],
+          "net": "Net-(C5-Pad1)",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

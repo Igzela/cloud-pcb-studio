@@ -1,0 +1,1213 @@
+{
+  "arm_order": [
+    "control",
+    "plated-lands"
+  ],
+  "summary": {
+    "coupled": {
+      "same_normalized_command": true,
+      "recorded_pass_count": [
+        25,
+        13
+      ],
+      "fully_matching_logged_work_prefix": 12,
+      "deadline_warning_during_last_reported_pass": [
+        true,
+        true
+      ],
+      "achieved_unrouted_connections": [
+        12,
+        14
+      ],
+      "elapsed_to_last_matching_pass_s": [
+        80.778,
+        108.279
+      ]
+    },
+    "individual": {
+      "same_normalized_command": true,
+      "recorded_pass_count": [
+        17,
+        11
+      ],
+      "fully_matching_logged_work_prefix": 10,
+      "deadline_warning_during_last_reported_pass": [
+        true,
+        true
+      ],
+      "achieved_unrouted_connections": [
+        13,
+        14
+      ],
+      "elapsed_to_last_matching_pass_s": [
+        79.672,
+        105.583
+      ]
+    }
+  },
+  "same_saved_input_hashes": true,
+  "same_toolchain_digests": true,
+  "first_primary_dsn_bytes": "UNAVAILABLE_OVERWRITTEN_BY_SELECTED_DENSE_DSN",
+  "arms": {
+    "control": {
+      "primary": {
+        "coupled": {
+          "command": [
+            "fastroute",
+            "-de",
+            "/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/board.dsn",
+            "-do",
+            "/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/board_fastroute.ses",
+            "--report=/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/fastroute_report.json",
+            "--max-time=110",
+            "--multi-start=2",
+            "--router.autorouter.max_threads=2",
+            "--router.neck_width_um=160",
+            "--router.min_trace_width_um=125",
+            "--layer-heights=0.035,0.245,1.328,1.591",
+            "--router.copper_to_edge_clearance_um=500",
+            "--no-neckdown-classes=DIFF_PAIR_004,DIFF_PAIR_007",
+            "--pairs=/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/diff_pairs.txt"
+          ],
+          "returncode": 0,
+          "wrapper_timed_out": false,
+          "router_version": "0.1.14",
+          "time_report_s": {
+            "load": 11.155,
+            "route": 98.9047,
+            "total": 110.0702,
+            "diagnose": null
+          },
+          "deadline_s": 110,
+          "deadline_warning_elapsed_s": 110.018,
+          "pair_setup_s": 11.14,
+          "pair_setup_fixed_items": 74,
+          "fanout_passes": 3,
+          "fanout_s": 1.2,
+          "passes": [
+            {
+              "number": 1,
+              "elapsed_s": 24.933,
+              "duration_s": 12.57,
+              "work": {
+                "score": 613.33,
+                "unrouted": 29,
+                "violations": 0,
+                "routed": 50,
+                "failed": 21,
+                "ripped": 28
+              }
+            },
+            {
+              "number": 2,
+              "elapsed_s": 33.793,
+              "duration_s": 8.86,
+              "work": {
+                "score": 326.67,
+                "unrouted": 51,
+                "violations": 0,
+                "routed": 20,
+                "failed": 22,
+                "ripped": 16
+              }
+            },
+            {
+              "number": 3,
+              "elapsed_s": 39.793,
+              "duration_s": 5.98,
+              "work": {
+                "score": 680.0,
+                "unrouted": 24,
+                "violations": 0,
+                "routed": 16,
+                "failed": 10,
+                "ripped": 23
+              }
+            },
+            {
+              "number": 4,
+              "elapsed_s": 44.752,
+              "duration_s": 4.96,
+              "work": {
+                "score": 706.62,
+                "unrouted": 22,
+                "violations": 1,
+                "routed": 11,
+                "failed": 7,
+                "ripped": 11
+              }
+            },
+            {
+              "number": 5,
+              "elapsed_s": 49.144,
+              "duration_s": 4.39,
+              "work": {
+                "score": 746.62,
+                "unrouted": 19,
+                "violations": 1,
+                "routed": 11,
+                "failed": 5,
+                "ripped": 15
+              }
+            },
+            {
+              "number": 6,
+              "elapsed_s": 54.35,
+              "duration_s": 5.2,
+              "work": {
+                "score": 733.29,
+                "unrouted": 20,
+                "violations": 1,
+                "routed": 7,
+                "failed": 5,
+                "ripped": 13
+              }
+            },
+            {
+              "number": 7,
+              "elapsed_s": 59.3,
+              "duration_s": 4.95,
+              "work": {
+                "score": 733.29,
+                "unrouted": 20,
+                "violations": 1,
+                "routed": 8,
+                "failed": 8,
+                "ripped": 12
+              }
+            },
+            {
+              "number": 8,
+              "elapsed_s": 64.8,
+              "duration_s": 5.5,
+              "work": {
+                "score": 719.95,
+                "unrouted": 21,
+                "violations": 1,
+                "routed": 8,
+                "failed": 6,
+                "ripped": 8
+              }
+            },
+            {
+              "number": 9,
+              "elapsed_s": 70.167,
+              "duration_s": 5.37,
+              "work": {
+                "score": 786.62,
+                "unrouted": 16,
+                "violations": 1,
+                "routed": 10,
+                "failed": 4,
+                "ripped": 6
+              }
+            },
+            {
+              "number": 10,
+              "elapsed_s": 73.61,
+              "duration_s": 3.44,
+              "work": {
+                "score": 759.95,
+                "unrouted": 18,
+                "violations": 1,
+                "routed": 5,
+                "failed": 3,
+                "ripped": 9
+              }
+            },
+            {
+              "number": 11,
+              "elapsed_s": 77.955,
+              "duration_s": 4.35,
+              "work": {
+                "score": 773.29,
+                "unrouted": 17,
+                "violations": 1,
+                "routed": 7,
+                "failed": 4,
+                "ripped": 7
+              }
+            },
+            {
+              "number": 12,
+              "elapsed_s": 80.778,
+              "duration_s": 2.82,
+              "work": {
+                "score": 813.29,
+                "unrouted": 14,
+                "violations": 1,
+                "routed": 6,
+                "failed": 3,
+                "ripped": 3
+              }
+            },
+            {
+              "number": 13,
+              "elapsed_s": 83.626,
+              "duration_s": 2.85,
+              "work": {
+                "score": 813.29,
+                "unrouted": 14,
+                "violations": 1,
+                "routed": 2,
+                "failed": 5,
+                "ripped": 5
+              }
+            },
+            {
+              "number": 14,
+              "elapsed_s": 86.385,
+              "duration_s": 2.76,
+              "work": {
+                "score": 813.29,
+                "unrouted": 14,
+                "violations": 1,
+                "routed": 1,
+                "failed": 6,
+                "ripped": 4
+              }
+            },
+            {
+              "number": 15,
+              "elapsed_s": 89.467,
+              "duration_s": 3.08,
+              "work": {
+                "score": 813.29,
+                "unrouted": 14,
+                "violations": 1,
+                "routed": 3,
+                "failed": 5,
+                "ripped": 6
+              }
+            },
+            {
+              "number": 16,
+              "elapsed_s": 94.286,
+              "duration_s": 4.8,
+              "work": {
+                "score": 799.95,
+                "unrouted": 15,
+                "violations": 1,
+                "routed": 2,
+                "failed": 5,
+                "ripped": 8
+              }
+            },
+            {
+              "number": 17,
+              "elapsed_s": 96.802,
+              "duration_s": 2.52,
+              "work": {
+                "score": 786.62,
+                "unrouted": 16,
+                "violations": 1,
+                "routed": 3,
+                "failed": 4,
+                "ripped": 3
+              }
+            },
+            {
+              "number": 18,
+              "elapsed_s": 98.481,
+              "duration_s": 1.68,
+              "work": {
+                "score": 839.95,
+                "unrouted": 12,
+                "violations": 1,
+                "routed": 4,
+                "failed": 4,
+                "ripped": 1
+              }
+            },
+            {
+              "number": 19,
+              "elapsed_s": 101.334,
+              "duration_s": 2.85,
+              "work": {
+                "score": 839.95,
+                "unrouted": 12,
+                "violations": 1,
+                "routed": 0,
+                "failed": 4,
+                "ripped": 2
+              }
+            },
+            {
+              "number": 20,
+              "elapsed_s": 102.303,
+              "duration_s": 0.97,
+              "work": {
+                "score": 839.95,
+                "unrouted": 12,
+                "violations": 1,
+                "routed": 0,
+                "failed": 4,
+                "ripped": 2
+              }
+            },
+            {
+              "number": 21,
+              "elapsed_s": 103.655,
+              "duration_s": 1.35,
+              "work": {
+                "score": 839.95,
+                "unrouted": 12,
+                "violations": 1,
+                "routed": 0,
+                "failed": 4,
+                "ripped": 2
+              }
+            },
+            {
+              "number": 22,
+              "elapsed_s": 106.004,
+              "duration_s": 2.35,
+              "work": {
+                "score": 839.95,
+                "unrouted": 12,
+                "violations": 1,
+                "routed": 0,
+                "failed": 4,
+                "ripped": 2
+              }
+            },
+            {
+              "number": 23,
+              "elapsed_s": 108.366,
+              "duration_s": 2.36,
+              "work": {
+                "score": 839.95,
+                "unrouted": 12,
+                "violations": 1,
+                "routed": 0,
+                "failed": 4,
+                "ripped": 2
+              }
+            },
+            {
+              "number": 24,
+              "elapsed_s": 109.428,
+              "duration_s": 1.06,
+              "work": {
+                "score": 839.95,
+                "unrouted": 12,
+                "violations": 1,
+                "routed": 0,
+                "failed": 4,
+                "ripped": 2
+              }
+            },
+            {
+              "number": 25,
+              "elapsed_s": 110.022,
+              "duration_s": 0.59,
+              "work": {
+                "score": 839.95,
+                "unrouted": 12,
+                "violations": 1,
+                "routed": 0,
+                "failed": 1,
+                "ripped": 0
+              }
+            }
+          ],
+          "report_stats": {
+            "layers": 4,
+            "components": 52,
+            "nets": 43,
+            "pins": 186,
+            "connections": 100,
+            "unrouted": 12,
+            "unrouted_ignored_classes": 0,
+            "violations": 1,
+            "violations_unfixable": 0,
+            "vias": 75,
+            "vias_blind": 0,
+            "vias_buried": 0,
+            "traces": 381,
+            "trace_length_mm": 956.8684,
+            "bends_90": 6,
+            "bends_45": 449,
+            "bends_other": 0,
+            "router_score": 839.9521,
+            "optimizer_score": 283.6541
+          },
+          "artifacts_sha256": {
+            "fastroute_primary.log": "302510fbf6125323ecfdd9f2a7f2cf47d1b471d5434a8bd29523dd167b07894a",
+            "fastroute_coupled_report.json": "800cc22992cd8d4a29e59000f4e20e404aed551e73c6c0dda535216f267ea5f9",
+            "board_fastroute_coupled.ses": "b75c9af11a1b79c162791acf5eb2a12c87a81a76b142f91620161855fdc1cfc2"
+          }
+        },
+        "individual": {
+          "command": [
+            "fastroute",
+            "-de",
+            "/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/board.dsn",
+            "-do",
+            "/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/board_fastroute_individual.ses",
+            "--max-time=110",
+            "--multi-start=2",
+            "--router.autorouter.max_threads=2",
+            "--router.neck_width_um=125",
+            "--router.min_trace_width_um=125",
+            "--layer-heights=0.035,0.245,1.328,1.591",
+            "--router.copper_to_edge_clearance_um=500",
+            "--no-neckdown-classes=DIFF_PAIR_004,DIFF_PAIR_007",
+            "--report=/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/fastroute_individual_report.json",
+            "--tune=/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/pair_tuning.txt"
+          ],
+          "returncode": 0,
+          "wrapper_timed_out": false,
+          "router_version": "0.1.14",
+          "time_report_s": {
+            "load": 0.0219,
+            "route": 110.0582,
+            "total": 110.0909,
+            "diagnose": null
+          },
+          "deadline_s": 110,
+          "deadline_warning_elapsed_s": 110.041,
+          "pair_setup_s": null,
+          "pair_setup_fixed_items": null,
+          "fanout_passes": 3,
+          "fanout_s": 1.4,
+          "passes": [
+            {
+              "number": 1,
+              "elapsed_s": 18.0,
+              "duration_s": 16.57,
+              "work": {
+                "score": 506.67,
+                "unrouted": 37,
+                "violations": 0,
+                "routed": 67,
+                "failed": 9,
+                "ripped": 59
+              }
+            },
+            {
+              "number": 2,
+              "elapsed_s": 27.127,
+              "duration_s": 9.12,
+              "work": {
+                "score": 746.61,
+                "unrouted": 19,
+                "violations": 1,
+                "routed": 35,
+                "failed": 9,
+                "ripped": 20
+              }
+            },
+            {
+              "number": 3,
+              "elapsed_s": 31.351,
+              "duration_s": 4.22,
+              "work": {
+                "score": 599.94,
+                "unrouted": 30,
+                "violations": 1,
+                "routed": 15,
+                "failed": 10,
+                "ripped": 38
+              }
+            },
+            {
+              "number": 4,
+              "elapsed_s": 36.018,
+              "duration_s": 4.67,
+              "work": {
+                "score": 706.61,
+                "unrouted": 22,
+                "violations": 1,
+                "routed": 29,
+                "failed": 5,
+                "ripped": 22
+              }
+            },
+            {
+              "number": 5,
+              "elapsed_s": 42.176,
+              "duration_s": 6.16,
+              "work": {
+                "score": 560.0,
+                "unrouted": 33,
+                "violations": 0,
+                "routed": 16,
+                "failed": 8,
+                "ripped": 18
+              }
+            },
+            {
+              "number": 6,
+              "elapsed_s": 50.373,
+              "duration_s": 8.2,
+              "work": {
+                "score": 773.33,
+                "unrouted": 17,
+                "violations": 0,
+                "routed": 26,
+                "failed": 8,
+                "ripped": 14
+              }
+            },
+            {
+              "number": 7,
+              "elapsed_s": 58.896,
+              "duration_s": 8.52,
+              "work": {
+                "score": 773.33,
+                "unrouted": 17,
+                "violations": 0,
+                "routed": 11,
+                "failed": 8,
+                "ripped": 16
+              }
+            },
+            {
+              "number": 8,
+              "elapsed_s": 65.188,
+              "duration_s": 6.29,
+              "work": {
+                "score": 786.67,
+                "unrouted": 16,
+                "violations": 0,
+                "routed": 10,
+                "failed": 6,
+                "ripped": 16
+              }
+            },
+            {
+              "number": 9,
+              "elapsed_s": 73.843,
+              "duration_s": 8.65,
+              "work": {
+                "score": 786.67,
+                "unrouted": 16,
+                "violations": 0,
+                "routed": 10,
+                "failed": 5,
+                "ripped": 18
+              }
+            },
+            {
+              "number": 10,
+              "elapsed_s": 79.672,
+              "duration_s": 5.83,
+              "work": {
+                "score": 813.33,
+                "unrouted": 14,
+                "violations": 0,
+                "routed": 8,
+                "failed": 8,
+                "ripped": 13
+              }
+            },
+            {
+              "number": 11,
+              "elapsed_s": 87.389,
+              "duration_s": 7.71,
+              "work": {
+                "score": 613.33,
+                "unrouted": 29,
+                "violations": 0,
+                "routed": 6,
+                "failed": 8,
+                "ripped": 13
+              }
+            },
+            {
+              "number": 12,
+              "elapsed_s": 92.904,
+              "duration_s": 5.51,
+              "work": {
+                "score": 813.33,
+                "unrouted": 14,
+                "violations": 0,
+                "routed": 23,
+                "failed": 6,
+                "ripped": 15
+              }
+            },
+            {
+              "number": 13,
+              "elapsed_s": 97.258,
+              "duration_s": 4.35,
+              "work": {
+                "score": 826.67,
+                "unrouted": 13,
+                "violations": 0,
+                "routed": 8,
+                "failed": 5,
+                "ripped": 18
+              }
+            },
+            {
+              "number": 14,
+              "elapsed_s": 99.222,
+              "duration_s": 1.96,
+              "work": {
+                "score": 813.33,
+                "unrouted": 14,
+                "violations": 0,
+                "routed": 7,
+                "failed": 6,
+                "ripped": 20
+              }
+            },
+            {
+              "number": 15,
+              "elapsed_s": 101.929,
+              "duration_s": 2.71,
+              "work": {
+                "score": 800.0,
+                "unrouted": 15,
+                "violations": 0,
+                "routed": 7,
+                "failed": 6,
+                "ripped": 20
+              }
+            },
+            {
+              "number": 16,
+              "elapsed_s": 107.134,
+              "duration_s": 5.2,
+              "work": {
+                "score": 813.33,
+                "unrouted": 14,
+                "violations": 0,
+                "routed": 10,
+                "failed": 7,
+                "ripped": 18
+              }
+            },
+            {
+              "number": 17,
+              "elapsed_s": 110.061,
+              "duration_s": 2.92,
+              "work": {
+                "score": 826.67,
+                "unrouted": 13,
+                "violations": 0,
+                "routed": 8,
+                "failed": 6,
+                "ripped": 11
+              }
+            }
+          ],
+          "report_stats": {
+            "layers": 4,
+            "components": 52,
+            "nets": 43,
+            "pins": 186,
+            "connections": 100,
+            "unrouted": 13,
+            "unrouted_ignored_classes": 0,
+            "violations": 0,
+            "violations_unfixable": 0,
+            "vias": 66,
+            "vias_blind": 0,
+            "vias_buried": 0,
+            "traces": 324,
+            "trace_length_mm": 820.8104,
+            "bends_90": 1,
+            "bends_45": 347,
+            "bends_other": 0,
+            "router_score": 826.6667,
+            "optimizer_score": 535.8423
+          },
+          "artifacts_sha256": {
+            "fastroute_individual.log": "94a86b440660e0204f4931c3266b3cd05cd00754c235def0af185306d7d12904",
+            "fastroute_individual_report.json": "d8fba5af3d978b2106d8dba84951087f15eebdd38cc859b3beaad46e2226c715",
+            "board_fastroute_individual.ses": "c35bf22ce9033e71c87763a31e5333c3bce6b68311ae230e06951a5d6e7d5ad7"
+          }
+        }
+      },
+      "freerouting": {
+        "returncode": null,
+        "wrapper_timed_out": true,
+        "log_sha256": "80819e4a25cbf87e839ed779146e52dd4d429ac313b1989e0a4f9e7e108cd6fd"
+      },
+      "entire_solver_exit": "NOT_CAPTURED",
+      "frozen_toolchain_and_spec_digests": [
+        "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+        "1cf75b007af551818ff2e15d6bef3cdefe1119decb2cb29527589c797af186f1",
+        "50fa2e29c3db2b25307320bd7caa2108d22a708b245c373a2a051daa2d45f150",
+        "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41"
+      ],
+      "shared_input_artifact_sha256": {
+        "effective_spec.json": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+        "diff_pairs.txt": "d682d966894f5d261cbba48a3a21051c3c2c48d3a57171e7556f05b1c5c6874b",
+        "pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "board_freerouting.dsn": "5c2a245ea384dda2d26a64d0b4447b5b9fac5c8815407a1c3fae8150fc1fb11f",
+        "board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "dense_escape_candidate/micro_escape/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce"
+      },
+      "selected_dense_result": "accepted",
+      "process_log_sha256": "804c9df34f9d6b3f52bf47572a203db4648551111299a8e0f01975729c47b47a"
+    },
+    "plated-lands": {
+      "primary": {
+        "coupled": {
+          "command": [
+            "fastroute",
+            "-de",
+            "/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/board.dsn",
+            "-do",
+            "/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/board_fastroute.ses",
+            "--report=/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/fastroute_report.json",
+            "--max-time=110",
+            "--multi-start=2",
+            "--router.autorouter.max_threads=2",
+            "--router.neck_width_um=160",
+            "--router.min_trace_width_um=125",
+            "--layer-heights=0.035,0.245,1.328,1.591",
+            "--router.copper_to_edge_clearance_um=500",
+            "--no-neckdown-classes=DIFF_PAIR_004,DIFF_PAIR_007",
+            "--pairs=/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/diff_pairs.txt"
+          ],
+          "returncode": 0,
+          "wrapper_timed_out": false,
+          "router_version": "0.1.14",
+          "time_report_s": {
+            "load": 22.4208,
+            "route": 88.0622,
+            "total": 110.5798,
+            "diagnose": null
+          },
+          "deadline_s": 110,
+          "deadline_warning_elapsed_s": 110.038,
+          "pair_setup_s": 22.41,
+          "pair_setup_fixed_items": 74,
+          "fanout_passes": 3,
+          "fanout_s": 1.36,
+          "passes": [
+            {
+              "number": 1,
+              "elapsed_s": 32.399,
+              "duration_s": 8.61,
+              "work": {
+                "score": 613.33,
+                "unrouted": 29,
+                "violations": 0,
+                "routed": 50,
+                "failed": 21,
+                "ripped": 28
+              }
+            },
+            {
+              "number": 2,
+              "elapsed_s": 42.487,
+              "duration_s": 10.09,
+              "work": {
+                "score": 326.67,
+                "unrouted": 51,
+                "violations": 0,
+                "routed": 20,
+                "failed": 22,
+                "ripped": 16
+              }
+            },
+            {
+              "number": 3,
+              "elapsed_s": 52.311,
+              "duration_s": 9.77,
+              "work": {
+                "score": 680.0,
+                "unrouted": 24,
+                "violations": 0,
+                "routed": 16,
+                "failed": 10,
+                "ripped": 23
+              }
+            },
+            {
+              "number": 4,
+              "elapsed_s": 64.629,
+              "duration_s": 12.32,
+              "work": {
+                "score": 706.62,
+                "unrouted": 22,
+                "violations": 1,
+                "routed": 11,
+                "failed": 7,
+                "ripped": 11
+              }
+            },
+            {
+              "number": 5,
+              "elapsed_s": 67.735,
+              "duration_s": 3.1,
+              "work": {
+                "score": 746.62,
+                "unrouted": 19,
+                "violations": 1,
+                "routed": 11,
+                "failed": 5,
+                "ripped": 15
+              }
+            },
+            {
+              "number": 6,
+              "elapsed_s": 74.876,
+              "duration_s": 7.14,
+              "work": {
+                "score": 733.29,
+                "unrouted": 20,
+                "violations": 1,
+                "routed": 7,
+                "failed": 5,
+                "ripped": 13
+              }
+            },
+            {
+              "number": 7,
+              "elapsed_s": 81.399,
+              "duration_s": 6.52,
+              "work": {
+                "score": 733.29,
+                "unrouted": 20,
+                "violations": 1,
+                "routed": 8,
+                "failed": 8,
+                "ripped": 12
+              }
+            },
+            {
+              "number": 8,
+              "elapsed_s": 86.16,
+              "duration_s": 4.76,
+              "work": {
+                "score": 719.95,
+                "unrouted": 21,
+                "violations": 1,
+                "routed": 8,
+                "failed": 6,
+                "ripped": 8
+              }
+            },
+            {
+              "number": 9,
+              "elapsed_s": 93.313,
+              "duration_s": 7.15,
+              "work": {
+                "score": 786.62,
+                "unrouted": 16,
+                "violations": 1,
+                "routed": 10,
+                "failed": 4,
+                "ripped": 6
+              }
+            },
+            {
+              "number": 10,
+              "elapsed_s": 97.604,
+              "duration_s": 4.27,
+              "work": {
+                "score": 759.95,
+                "unrouted": 18,
+                "violations": 1,
+                "routed": 5,
+                "failed": 3,
+                "ripped": 9
+              }
+            },
+            {
+              "number": 11,
+              "elapsed_s": 103.957,
+              "duration_s": 6.35,
+              "work": {
+                "score": 773.29,
+                "unrouted": 17,
+                "violations": 1,
+                "routed": 7,
+                "failed": 4,
+                "ripped": 7
+              }
+            },
+            {
+              "number": 12,
+              "elapsed_s": 108.279,
+              "duration_s": 4.32,
+              "work": {
+                "score": 813.29,
+                "unrouted": 14,
+                "violations": 1,
+                "routed": 6,
+                "failed": 3,
+                "ripped": 3
+              }
+            },
+            {
+              "number": 13,
+              "elapsed_s": 110.343,
+              "duration_s": 2.06,
+              "work": {
+                "score": 813.29,
+                "unrouted": 14,
+                "violations": 1,
+                "routed": 1,
+                "failed": 3,
+                "ripped": 2
+              }
+            }
+          ],
+          "report_stats": {
+            "layers": 4,
+            "components": 52,
+            "nets": 43,
+            "pins": 186,
+            "connections": 100,
+            "unrouted": 14,
+            "unrouted_ignored_classes": 0,
+            "violations": 1,
+            "violations_unfixable": 0,
+            "vias": 72,
+            "vias_blind": 0,
+            "vias_buried": 0,
+            "traces": 369,
+            "trace_length_mm": 883.7455,
+            "bends_90": 6,
+            "bends_45": 401,
+            "bends_other": 0,
+            "router_score": 813.2855,
+            "optimizer_score": 423.3165
+          },
+          "artifacts_sha256": {
+            "fastroute_primary.log": "ec26e82d0e71e0f8071bfca43678a8fabd185a9e8df4e77d4c504e3d392aced4",
+            "fastroute_coupled_report.json": "10a289aa6c7b6c01df639049c8f2b2ca056c963cc80ec048f0e22c747c7a70fe",
+            "board_fastroute_coupled.ses": "abe3656625fa174ecddde8eda032ee8c65fc12c316a39bc34eaad66a594b2c8b"
+          }
+        },
+        "individual": {
+          "command": [
+            "fastroute",
+            "-de",
+            "/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/board.dsn",
+            "-do",
+            "/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/board_fastroute_individual.ses",
+            "--max-time=110",
+            "--multi-start=2",
+            "--router.autorouter.max_threads=2",
+            "--router.neck_width_um=125",
+            "--router.min_trace_width_um=125",
+            "--layer-heights=0.035,0.245,1.328,1.591",
+            "--router.copper_to_edge_clearance_um=500",
+            "--no-neckdown-classes=DIFF_PAIR_004,DIFF_PAIR_007",
+            "--report=/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/fastroute_individual_report.json",
+            "--tune=/workspace/cloud-pcb-studio/.run/main-land-route-comparison/{arm}/pair_tuning.txt"
+          ],
+          "returncode": 0,
+          "wrapper_timed_out": false,
+          "router_version": "0.1.14",
+          "time_report_s": {
+            "load": 0.0664,
+            "route": 110.1322,
+            "total": 110.2096,
+            "diagnose": null
+          },
+          "deadline_s": 110,
+          "deadline_warning_elapsed_s": 110.068,
+          "pair_setup_s": null,
+          "pair_setup_fixed_items": null,
+          "fanout_passes": 3,
+          "fanout_s": 3.51,
+          "passes": [
+            {
+              "number": 1,
+              "elapsed_s": 22.968,
+              "duration_s": 19.38,
+              "work": {
+                "score": 506.67,
+                "unrouted": 37,
+                "violations": 0,
+                "routed": 67,
+                "failed": 9,
+                "ripped": 59
+              }
+            },
+            {
+              "number": 2,
+              "elapsed_s": 45.523,
+              "duration_s": 22.55,
+              "work": {
+                "score": 746.61,
+                "unrouted": 19,
+                "violations": 1,
+                "routed": 35,
+                "failed": 9,
+                "ripped": 20
+              }
+            },
+            {
+              "number": 3,
+              "elapsed_s": 54.6,
+              "duration_s": 9.05,
+              "work": {
+                "score": 599.94,
+                "unrouted": 30,
+                "violations": 1,
+                "routed": 15,
+                "failed": 10,
+                "ripped": 38
+              }
+            },
+            {
+              "number": 4,
+              "elapsed_s": 62.971,
+              "duration_s": 8.37,
+              "work": {
+                "score": 706.61,
+                "unrouted": 22,
+                "violations": 1,
+                "routed": 29,
+                "failed": 5,
+                "ripped": 22
+              }
+            },
+            {
+              "number": 5,
+              "elapsed_s": 69.954,
+              "duration_s": 6.98,
+              "work": {
+                "score": 560.0,
+                "unrouted": 33,
+                "violations": 0,
+                "routed": 16,
+                "failed": 8,
+                "ripped": 18
+              }
+            },
+            {
+              "number": 6,
+              "elapsed_s": 76.691,
+              "duration_s": 6.74,
+              "work": {
+                "score": 773.33,
+                "unrouted": 17,
+                "violations": 0,
+                "routed": 26,
+                "failed": 8,
+                "ripped": 14
+              }
+            },
+            {
+              "number": 7,
+              "elapsed_s": 86.643,
+              "duration_s": 9.95,
+              "work": {
+                "score": 773.33,
+                "unrouted": 17,
+                "violations": 0,
+                "routed": 11,
+                "failed": 8,
+                "ripped": 16
+              }
+            },
+            {
+              "number": 8,
+              "elapsed_s": 93.469,
+              "duration_s": 6.83,
+              "work": {
+                "score": 786.67,
+                "unrouted": 16,
+                "violations": 0,
+                "routed": 10,
+                "failed": 6,
+                "ripped": 16
+              }
+            },
+            {
+              "number": 9,
+              "elapsed_s": 99.25,
+              "duration_s": 5.78,
+              "work": {
+                "score": 786.67,
+                "unrouted": 16,
+                "violations": 0,
+                "routed": 10,
+                "failed": 5,
+                "ripped": 18
+              }
+            },
+            {
+              "number": 10,
+              "elapsed_s": 105.583,
+              "duration_s": 6.33,
+              "work": {
+                "score": 813.33,
+                "unrouted": 14,
+                "violations": 0,
+                "routed": 8,
+                "failed": 8,
+                "ripped": 13
+              }
+            },
+            {
+              "number": 11,
+              "elapsed_s": 110.164,
+              "duration_s": 4.58,
+              "work": {
+                "score": 813.33,
+                "unrouted": 14,
+                "violations": 0,
+                "routed": 4,
+                "failed": 8,
+                "ripped": 12
+              }
+            }
+          ],
+          "report_stats": {
+            "layers": 4,
+            "components": 52,
+            "nets": 43,
+            "pins": 186,
+            "connections": 100,
+            "unrouted": 14,
+            "unrouted_ignored_classes": 0,
+            "violations": 0,
+            "violations_unfixable": 0,
+            "vias": 54,
+            "vias_blind": 0,
+            "vias_buried": 0,
+            "traces": 311,
+            "trace_length_mm": 767.0317,
+            "bends_90": 7,
+            "bends_45": 331,
+            "bends_other": 0,
+            "router_score": 813.3333,
+            "optimizer_score": 587.8136
+          },
+          "artifacts_sha256": {
+            "fastroute_individual.log": "cfdc7e1e07cc6f48482ed167c8483af12c8b08ef1813afc92ec0b266cd611df2",
+            "fastroute_individual_report.json": "93568bcee0499dd41f366fa60dd916f598b88f46eb64d938ac9e606d595f2a61",
+            "board_fastroute_individual.ses": "698953a858dbed05d1b22bee59120da928bcd9a962a10771e790a146cb8d9484"
+          }
+        }
+      },
+      "freerouting": {
+        "returncode": null,
+        "wrapper_timed_out": true,
+        "log_sha256": "afd4c700b3bfe7825bd96945a2ef1643dfc12d1139ee63371c3badeeb88e68d6"
+      },
+      "entire_solver_exit": "0",
+      "frozen_toolchain_and_spec_digests": [
+        "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+        "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+        "1cf75b007af551818ff2e15d6bef3cdefe1119decb2cb29527589c797af186f1",
+        "50fa2e29c3db2b25307320bd7caa2108d22a708b245c373a2a051daa2d45f150",
+        "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41"
+      ],
+      "shared_input_artifact_sha256": {
+        "effective_spec.json": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+        "diff_pairs.txt": "d682d966894f5d261cbba48a3a21051c3c2c48d3a57171e7556f05b1c5c6874b",
+        "pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "board_freerouting.dsn": "5c2a245ea384dda2d26a64d0b4447b5b9fac5c8815407a1c3fae8150fc1fb11f",
+        "board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "dense_escape_candidate/micro_escape/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce"
+      },
+      "selected_dense_result": "accepted",
+      "process_log_sha256": "5920f5c38e8e2fecd36455b01a7597926a5a4092a4a6bde5fa377b8d1edef29a"
+    }
+  }
+}

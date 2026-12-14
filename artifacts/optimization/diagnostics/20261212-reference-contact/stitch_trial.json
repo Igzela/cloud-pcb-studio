@@ -1,0 +1,132 @@
+{
+  "case10": {
+    "drc": {
+      "error": "Command '['kicad-cli', 'pcb', 'drc', '--all-track-errors', '--format', 'json', '-o', '/dev/shm/contact-stitch-3/case10/source.native.json', '/dev/shm/contact-stitch-3/case10/source.native.kicad_pcb']' timed out after 119.999976264 seconds",
+      "status": "UNKNOWN"
+    },
+    "inventory": "PASS",
+    "pairs_unchanged": true,
+    "points": [
+      [
+        27.7,
+        14.1
+      ],
+      [
+        45.2,
+        15.4
+      ],
+      [
+        72.4,
+        6.4
+      ]
+    ],
+    "regions": {
+      "B.Cu": [
+        0,
+        0
+      ],
+      "F.Cu": [
+        0,
+        0
+      ],
+      "In1.Cu": [
+        0,
+        0
+      ],
+      "In2.Cu": [
+        23,
+        20
+      ]
+    },
+    "unchanged": {
+      "lvs_opens": true,
+      "lvs_shorts": true,
+      "rf_keepout": true,
+      "via_in_pad_violations": true
+    }
+  },
+  "case2": {
+    "drc": {
+      "error": "Previous original-board DRC exceeded 120 s",
+      "status": "UNKNOWN"
+    },
+    "inventory": "PASS",
+    "pairs_unchanged": true,
+    "points": [
+      [
+        35.4,
+        20.9
+      ]
+    ],
+    "regions": {
+      "B.Cu": [
+        0,
+        0
+      ],
+      "F.Cu": [
+        0,
+        0
+      ],
+      "In1.Cu": [
+        0,
+        0
+      ],
+      "In2.Cu": [
+        10,
+        9
+      ]
+    },
+    "unchanged": {
+      "lvs_opens": true,
+      "lvs_shorts": true,
+      "rf_keepout": true,
+      "via_in_pad_violations": true
+    }
+  },
+  "case5": {
+    "drc": {
+      "error": "Command '['kicad-cli', 'pcb', 'drc', '--all-track-errors', '--format', 'json', '-o', '/dev/shm/contact-stitch-3/case5/source.native.json', '/dev/shm/contact-stitch-3/case5/source.native.kicad_pcb']' timed out after 119.99997045499913 seconds",
+      "status": "UNKNOWN"
+    },
+    "inventory": "PASS",
+    "pairs_unchanged": true,
+    "points": [
+      [
+        50.0,
+        5.2
+      ],
+      [
+        11.6,
+        17.0
+      ],
+      [
+        35.2,
+        7.2
+      ]
+    ],
+    "regions": {
+      "B.Cu": [
+        0,
+        0
+      ],
+      "F.Cu": [
+        0,
+        0
+      ],
+      "In1.Cu": [
+        0,
+        0
+      ],
+      "In2.Cu": [
+        20,
+        17
+      ]
+    },
+    "unchanged": {
+      "lvs_opens": true,
+      "lvs_shorts": true,
+      "rf_keepout": true,
+      "via_in_pad_violations": true
+    }
+  }
+}

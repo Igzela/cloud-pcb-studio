@@ -1,0 +1,545 @@
+{
+  "source_sha256": "7dbcccba116477cb304ee97510e61b5d9ac5dd0012fba64162f040a9c8f458ff",
+  "prior_coverage_sha256": "a627fe9af8691718c2a5ec4b22d24a425acb992aa7c3ebbcc617f8191b0e2bab",
+  "reference_code_sha256": "8e566a0203819819a3cac9ed0db2695f9d4923bd8e4206ee0ba121c245e19805",
+  "prior_differential_sha256": "24496c15edf74560d2f6149ab23fd125a3bffa168ce08c07a670505be72c3521",
+  "clearance_mm": 0.18,
+  "additional_calculation_margin_mm": 0.001,
+  "reference_projection_radius_mm": 0.1,
+  "baseline_skew_mm": 3.469499330335541,
+  "skew_limit_mm": 0.2,
+  "source_pair_coverage": {
+    "/U2_P": {
+      "total_mm": 10.410346622780128,
+      "uncovered_mm": 4.555406666278434,
+      "covered_mm": 5.854939956501695,
+      "uncovered_segments_xy_mm": [
+        [
+          [
+            37.0287,
+            8.8026
+          ],
+          [
+            36.55875459633247,
+            8.8026
+          ]
+        ],
+        [
+          [
+            34.07516067811568,
+            8.918939321884322
+          ],
+          [
+            33.50807467174633,
+            9.486025328253668
+          ]
+        ],
+        [
+          [
+            31.158248024809946,
+            11.835851975190053
+          ],
+          [
+            29.9472,
+            13.0469
+          ],
+          [
+            28.3764,
+            13.0469
+          ]
+        ]
+      ]
+    },
+    "/U2_N": {
+      "total_mm": 14.598409104514394,
+      "uncovered_mm": 11.533478238966877,
+      "covered_mm": 3.0649308655475167,
+      "uncovered_segments_xy_mm": [
+        [
+          [
+            39.939,
+            11.3643
+          ],
+          [
+            34.38684022574281,
+            11.3643
+          ]
+        ],
+        [
+          [
+            32.989,
+            11.9621
+          ],
+          [
+            31.900299999999998,
+            13.050799999999999
+          ]
+        ],
+        [
+          [
+            31.1516,
+            13.7995
+          ],
+          [
+            30.691,
+            14.2601
+          ],
+          [
+            28.6225,
+            14.2601
+          ],
+          [
+            27.737299999999998,
+            13.3749
+          ]
+        ],
+        [
+          [
+            27.482280469948154,
+            13.119880469948155
+          ],
+          [
+            27.15,
+            12.7876
+          ]
+        ]
+      ]
+    }
+  },
+  "pos_screen": {
+    "enumerated_by_shape": {
+      "trapezoid": 16102,
+      "chamfered_u": 54768
+    },
+    "passes_geometry_without_partner": 95,
+    "passes_locally_continuous_reference": 90,
+    "localized_lobes": 26,
+    "maximum_sampled_single_gain_mm": 0.16571898320465284
+  },
+  "neg_screen": {
+    "strictly_shorter": 160,
+    "clears_fixed_copper_without_partner": 4,
+    "max_shortening_from_micrometre_route": 0.0,
+    "max_geometry_shortening_if_straight_mm": 1.7304526276685053,
+    "passes_locally_continuous_reference": 0
+  },
+  "pos_subset_count": 75,
+  "negative_coverage_rejections": [
+    {
+      "shape": "direct",
+      "span": [
+        [
+          29.6567,
+          14.2601
+        ],
+        [
+          28.2544,
+          13.892
+        ]
+      ],
+      "replacement": [
+        [
+          29.6567,
+          14.2601
+        ],
+        [
+          28.2544,
+          13.892
+        ]
+      ],
+      "hypothetical_shortening_mm": 0.10496412848492476,
+      "newly_uncovered_mm": 1.4498019626642924,
+      "newly_uncovered_xy_mm": [
+        [
+          [
+            29.656696190437383,
+            14.260099
+          ],
+          [
+            28.254401917570757,
+            13.892000503357195
+          ]
+        ]
+      ]
+    },
+    {
+      "shape": "direct",
+      "span": [
+        [
+          29.6567,
+          14.2601
+        ],
+        [
+          27.8862,
+          13.5238
+        ]
+      ],
+      "replacement": [
+        [
+          29.6567,
+          14.2601
+        ],
+        [
+          27.8862,
+          13.5238
+        ]
+      ],
+      "hypothetical_shortening_mm": 0.15798500529739457,
+      "newly_uncovered_mm": 1.9174952143599242,
+      "newly_uncovered_xy_mm": [
+        [
+          [
+            29.656697595409483,
+            14.260099
+          ],
+          [
+            27.8862024210647,
+            13.523801006851137
+          ]
+        ]
+      ]
+    },
+    {
+      "shape": "direct",
+      "span": [
+        [
+          29.1396,
+          14.2601
+        ],
+        [
+          28.2544,
+          13.892
+        ]
+      ],
+      "replacement": [
+        [
+          29.1396,
+          14.2601
+        ],
+        [
+          28.2544,
+          13.892
+        ]
+      ],
+      "hypothetical_shortening_mm": 0.07898715793871713,
+      "newly_uncovered_mm": 0.9586796280554338,
+      "newly_uncovered_xy_mm": [
+        [
+          [
+            29.139597595218692,
+            14.260099
+          ],
+          [
+            28.254402420927953,
+            13.892001006714391
+          ]
+        ]
+      ]
+    },
+    {
+      "shape": "direct",
+      "span": [
+        [
+          29.1396,
+          14.2601
+        ],
+        [
+          27.8862,
+          13.5238
+        ]
+      ],
+      "replacement": [
+        [
+          29.1396,
+          14.2601
+        ],
+        [
+          27.8862,
+          13.5238
+        ]
+      ],
+      "hypothetical_shortening_mm": 0.10471792896875631,
+      "newly_uncovered_mm": 1.4536615670933386,
+      "newly_uncovered_xy_mm": [
+        [
+          [
+            29.139598297704744,
+            14.260099
+          ],
+          [
+            27.886203427915838,
+            13.523802013702275
+          ]
+        ]
+      ]
+    }
+  ],
+  "negative_choices_including_control": 1,
+  "positives_after_fixed_cap": 26,
+  "eligible_combinations": 74,
+  "candidate_ranking_scope": {
+    "max_positive_lobes": 3,
+    "pos_cap": 40,
+    "neg_cap": 24,
+    "geometry": "quarter-span anchors, straight or axis/45-degree local shortcut; one to three local lobes"
+  },
+  "best_peak_candidate": {
+    "new_skew_mm": 3.138094922181649,
+    "shorter_leg_added_mm": 0.33140440815389205,
+    "longer_leg_shortened_mm": 0.0,
+    "new_positive_xy_mm": [
+      [
+        37.0287,
+        8.8026
+      ],
+      [
+        36.5087,
+        8.8026
+      ],
+      [
+        36.3087,
+        8.6026
+      ],
+      [
+        35.6887,
+        8.6026
+      ],
+      [
+        35.4887,
+        8.8026
+      ],
+      [
+        34.1915,
+        8.8026
+      ],
+      [
+        33.145,
+        9.8491
+      ],
+      [
+        32.8621,
+        9.8491
+      ],
+      [
+        32.4237,
+        10.2875
+      ],
+      [
+        32.4237,
+        10.5704
+      ],
+      [
+        29.9472,
+        13.0469
+      ],
+      [
+        28.3764,
+        13.0469
+      ]
+    ],
+    "new_negative_xy_mm": [
+      [
+        39.939,
+        11.3643
+      ],
+      [
+        33.5868,
+        11.3643
+      ],
+      [
+        30.691,
+        14.2601
+      ],
+      [
+        28.6225,
+        14.2601
+      ],
+      [
+        27.15,
+        12.7876
+      ]
+    ],
+    "negative_shape": "unchanged",
+    "negative_move": {
+      "changed_span": [],
+      "sampled_vertex_range": [],
+      "replacement": []
+    },
+    "positive_lobes": [
+      {
+        "net": "/U2_P",
+        "layer": "B.Cu",
+        "width_mm": 0.28,
+        "old_segment": [
+          [
+            34.1915,
+            8.8026
+          ],
+          [
+            29.9472,
+            13.0469
+          ]
+        ],
+        "points": [
+          [
+            33.145,
+            9.8491
+          ],
+          [
+            32.8621,
+            9.8491
+          ],
+          [
+            32.4237,
+            10.2875
+          ],
+          [
+            32.4237,
+            10.5704
+          ]
+        ],
+        "type": "trapezoid",
+        "advance_mm": 1.02,
+        "height_mm": 0.2,
+        "gain_mm": 0.16571898320465284
+      },
+      {
+        "net": "/U2_P",
+        "layer": "B.Cu",
+        "width_mm": 0.28,
+        "old_segment": [
+          [
+            37.0287,
+            8.8026
+          ],
+          [
+            34.1915,
+            8.8026
+          ]
+        ],
+        "points": [
+          [
+            36.5087,
+            8.8026
+          ],
+          [
+            36.3087,
+            8.6026
+          ],
+          [
+            35.6887,
+            8.6026
+          ],
+          [
+            35.4887,
+            8.8026
+          ]
+        ],
+        "type": "trapezoid",
+        "advance_mm": 1.02,
+        "height_mm": 0.2,
+        "gain_mm": 0.16568542494923966
+      }
+    ],
+    "per_leg_reference": {
+      "/U2_P": {
+        "total_mm": 10.74175103093402,
+        "uncovered_mm": 4.555406666278429,
+        "covered_mm": 6.186344364655591,
+        "uncovered_segments_xy_mm": [
+          [
+            [
+              37.0287,
+              8.8026
+            ],
+            [
+              36.55875459633247,
+              8.8026
+            ]
+          ],
+          [
+            [
+              34.07516067811568,
+              8.918939321884322
+            ],
+            [
+              33.508074671746336,
+              9.48602532825367
+            ]
+          ],
+          [
+            [
+              31.158248024809946,
+              11.835851975190053
+            ],
+            [
+              29.9472,
+              13.0469
+            ],
+            [
+              28.3764,
+              13.0469
+            ]
+          ]
+        ]
+      },
+      "/U2_N": {
+        "total_mm": 14.598409104514394,
+        "uncovered_mm": 11.533478238966877,
+        "covered_mm": 3.0649308655475167,
+        "uncovered_segments_xy_mm": [
+          [
+            [
+              39.939,
+              11.3643
+            ],
+            [
+              34.38684022574281,
+              11.3643
+            ]
+          ],
+          [
+            [
+              32.989,
+              11.9621
+            ],
+            [
+              31.900299999999998,
+              13.050799999999999
+            ]
+          ],
+          [
+            [
+              31.1516,
+              13.7995
+            ],
+            [
+              30.691,
+              14.2601
+            ],
+            [
+              28.6225,
+              14.2601
+            ],
+            [
+              27.737299999999998,
+              13.3749
+            ]
+          ],
+          [
+            [
+              27.482280469948154,
+              13.119880469948155
+            ],
+            [
+              27.15,
+              12.7876
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "best_multi_net_candidate": null,
+  "ideal_required_pos_gain_mm": 1.5390467026670356
+}

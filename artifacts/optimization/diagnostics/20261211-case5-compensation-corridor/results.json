@@ -1,0 +1,366 @@
+{
+  "board_sha256": "5acb14e3494330346c1dcb4b5612bda4b1b086e11e59e433f8acb5783a316ab6",
+  "spec_sha256": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+  "router_report_sha256": "da5c2ccfcd187f20b17b5f553b3732b7d555b5decb7446ed0992b9aa24c4dc32",
+  "configuration": {
+    "added_trace_width_mm": 0.28,
+    "fixed_copper_keepout_mm": 0.18,
+    "manufacturing_edge_mm": 0.5,
+    "new_reference_projection_inset_mm": 0.1,
+    "centerline_extra_mm": 0.001,
+    "fresh_via_diameter_mm": 0.42
+  },
+  "path_lengths_mm": {
+    "positive_centerline": 11.516303894381215,
+    "negative_centerline": 7.6743935628832745,
+    "allowed_skew": 0.2,
+    "two_barrels": [
+      1.5558,
+      1.5558
+    ],
+    "via_free_positive_euclidean_lower_bound": 7.94574766777803,
+    "unavoidable_skew_lower_bound_if_negative_fixed": 0.27135410489475564,
+    "minimum_negative_extension_even_with_ideal_positive_mm": 0.07135410489475563,
+    "required_N_planar_extension_with_two_new_vias_if_P_fixed_mm": [
+      0.5303103314979405,
+      0.9303103314979404
+    ]
+  },
+  "via_removal_route_anchors_mm": {
+    "left_landing": [
+      [
+        38.755,
+        8.609
+      ],
+      [
+        39.2717,
+        8.609
+      ],
+      [
+        39.2717,
+        8.681
+      ],
+      [
+        39.5909,
+        9.0002
+      ]
+    ],
+    "right_landing": [
+      [
+        41.5683,
+        8.6595
+      ],
+      [
+        41.6266,
+        8.7178
+      ],
+      [
+        46.4822,
+        8.7178
+      ],
+      [
+        46.7,
+        8.5
+      ]
+    ]
+  },
+  "front_corridor": {
+    "wide_connector_corridor": {
+      "unrestricted_reference": {
+        "number_components": 2,
+        "route_exists_in_model": false,
+        "launch_components": [
+          {
+            "left_mm": 0.0,
+            "right_mm": 3.991227186458227,
+            "area_mm2": 0.39553072254183935,
+            "bounds_mm": [
+              41.429573863188516,
+              8.400722393530458,
+              45.659,
+              8.81790122729073
+            ]
+          },
+          {
+            "left_mm": 0.5491759895548318,
+            "right_mm": 0.0,
+            "area_mm2": 0.10185858189162733,
+            "bounds_mm": [
+              39.146,
+              8.533270489777326,
+              39.824608700134114,
+              9.211879189911437
+            ]
+          }
+        ]
+      },
+      "continuous_reference": {
+        "number_components": 2,
+        "route_exists_in_model": false,
+        "launch_components": [
+          {
+            "left_mm": 0.0,
+            "right_mm": 3.500782616653801,
+            "area_mm2": 0.3021166702629177,
+            "bounds_mm": [
+              42.028052691793754,
+              8.400722393530458,
+              45.659,
+              8.81790122729073
+            ]
+          },
+          {
+            "left_mm": 0.07572951022267205,
+            "right_mm": 0.0,
+            "area_mm2": 0.015885673624924594,
+            "bounds_mm": [
+              39.146,
+              8.533270489777326,
+              39.269895924774396,
+              8.765426902037511
+            ]
+          }
+        ]
+      },
+      "conditional_front_ground_refill": {
+        "unrestricted_reference": {
+          "number_components": 15,
+          "route_exists_in_model": false,
+          "launch_components": [
+            {
+              "left_mm": 0.0,
+              "right_mm": 3.991227186458227,
+              "area_mm2": 4.32321613644143,
+              "bounds_mm": [
+                39.784782261704656,
+                7.549078663955396,
+                45.659556177808625,
+                10.40476111358896
+              ]
+            },
+            {
+              "left_mm": 0.5491759895548318,
+              "right_mm": 0.0,
+              "area_mm2": 0.8256353040521872,
+              "bounds_mm": [
+                37.862267198102586,
+                7.869820810088562,
+                39.824608700134114,
+                9.943379877662231
+              ]
+            }
+          ]
+        },
+        "existing_adjacent_reference": {
+          "number_components": 17,
+          "route_exists_in_model": false,
+          "launch_components": [
+            {
+              "left_mm": 0.0,
+              "right_mm": 3.500782616653801,
+              "area_mm2": 3.1143694150511,
+              "bounds_mm": [
+                41.86772373621082,
+                7.549078663955396,
+                45.659556177808625,
+                10.40476111358896
+              ]
+            },
+            {
+              "left_mm": 0.07572951022267205,
+              "right_mm": 0.0,
+              "area_mm2": 0.01740648648689775,
+              "bounds_mm": [
+                39.146,
+                8.533270489777326,
+                39.269895924774396,
+                8.848767905176278
+              ]
+            }
+          ]
+        }
+      },
+      "straight_landing_blockers": [
+        {
+          "net": "/V12",
+          "blocked_length_mm": 0.9820531767342685
+        },
+        {
+          "net": "GND",
+          "blocked_length_mm": 1.3835866382436754
+        }
+      ]
+    },
+    "entire_board": {
+      "unrestricted_reference": {
+        "number_components": 23,
+        "route_exists_in_model": false,
+        "launch_components": [
+          {
+            "left_mm": 0.0,
+            "right_mm": 3.991227186458227,
+            "area_mm2": 0.39553072254183935,
+            "bounds_mm": [
+              41.429573863188516,
+              8.400722393530458,
+              45.659,
+              8.81790122729073
+            ]
+          },
+          {
+            "left_mm": 0.5491759895548318,
+            "right_mm": 0.0,
+            "area_mm2": 0.10185858189162733,
+            "bounds_mm": [
+              39.146,
+              8.533270489777326,
+              39.824608700134114,
+              9.211879189911437
+            ]
+          }
+        ]
+      },
+      "continuous_reference": {
+        "number_components": 23,
+        "route_exists_in_model": false,
+        "launch_components": [
+          {
+            "left_mm": 0.0,
+            "right_mm": 3.500782616653801,
+            "area_mm2": 0.3021166702629177,
+            "bounds_mm": [
+              42.028052691793754,
+              8.400722393530458,
+              45.659,
+              8.81790122729073
+            ]
+          },
+          {
+            "left_mm": 0.07572951022267205,
+            "right_mm": 0.0,
+            "area_mm2": 0.015885673624924594,
+            "bounds_mm": [
+              39.146,
+              8.533270489777326,
+              39.269895924774396,
+              8.765426902037511
+            ]
+          }
+        ]
+      },
+      "conditional_front_ground_refill": {
+        "unrestricted_reference": {
+          "number_components": 63,
+          "route_exists_in_model": false,
+          "launch_components": [
+            {
+              "left_mm": 0.0,
+              "right_mm": 3.991227186458227,
+              "area_mm2": 4.32321613644143,
+              "bounds_mm": [
+                39.784782261704656,
+                7.549078663955396,
+                45.659556177808625,
+                10.40476111358896
+              ]
+            },
+            {
+              "left_mm": 0.5491759895548318,
+              "right_mm": 0.0,
+              "area_mm2": 0.8256353040521872,
+              "bounds_mm": [
+                37.862267198102586,
+                7.869820810088562,
+                39.824608700134114,
+                9.943379877662231
+              ]
+            }
+          ]
+        },
+        "existing_adjacent_reference": {
+          "number_components": 67,
+          "route_exists_in_model": false,
+          "launch_components": [
+            {
+              "left_mm": 0.0,
+              "right_mm": 3.500782616653801,
+              "area_mm2": 3.1143694150511,
+              "bounds_mm": [
+                41.86772373621082,
+                7.549078663955396,
+                45.659556177808625,
+                10.40476111358896
+              ]
+            },
+            {
+              "left_mm": 0.07572951022267205,
+              "right_mm": 0.0,
+              "area_mm2": 0.01740648648689775,
+              "bounds_mm": [
+                39.146,
+                8.533270489777326,
+                39.269895924774396,
+                8.848767905176278
+              ]
+            }
+          ]
+        }
+      },
+      "straight_landing_blockers": [
+        {
+          "net": "/V12",
+          "blocked_length_mm": 0.9820531767342685
+        },
+        {
+          "net": "GND",
+          "blocked_length_mm": 1.3835866382436754
+        }
+      ]
+    }
+  },
+  "new_negative_through_vias": {
+    "scope_mm": [
+      37.75,
+      6.5,
+      47.0,
+      13.8
+    ],
+    "clip_mm2": 67.525,
+    "fixed_GND_blocked_area_mm2": {
+      "F.Cu": 58.797676297110264,
+      "In1.Cu": 67.525,
+      "In2.Cu": 65.50472662145566,
+      "B.Cu": 66.72566250465057
+    },
+    "raw_via_legal_area_mm2": 0.0,
+    "reachable_from_existing_F_track_with_B_access_mm2": 0.0,
+    "strict_same_point_via_and_In2_projection_mm2": 0.0,
+    "conditional_without_saved_GND_fills": {
+      "raw_via_legal_area_mm2": 2.4377978998318834,
+      "reachable_from_existing_F_track_with_B_access_mm2": 1.374956629958778,
+      "eligible_existing_track_length_for_direct_via_landing_mm": 0.5875887337856335,
+      "explicit_via_keepout_count": 36,
+      "minimum_pair_center_distance_mm": 0.601,
+      "direct_landing_spans_by_bottom_component": [
+        {
+          "direct_landing_span_mm": 0.5692128066099057,
+          "outermost_xy_mm": [
+            [
+              45.15297200868668,
+              10.8659
+            ],
+            [
+              45.589,
+              10.5
+            ]
+          ],
+          "direct_landing_length_mm": 0.5875887337856335,
+          "bottom_component_area_mm2": 13.785262523699139,
+          "arc_substitution_length_mm": 0.5875887337856334
+        }
+      ],
+      "reachable_pair_span_with_top_branches_mm": 6.936276479542806
+    },
+    "reachable_components": []
+  }
+}

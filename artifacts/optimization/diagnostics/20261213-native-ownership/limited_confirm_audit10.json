@@ -1,0 +1,756 @@
+{
+  "score": "02588b36151c7f74e03a647efa7a3621f5b6271d9316ba29c5397f6764ac315f",
+  "same": {
+    "pairs": true,
+    "terminals": true,
+    "opens": true,
+    "shorts": true,
+    "vip": true
+  },
+  "results": {
+    "control": {
+      "board": "e61e3f9ce9523c923f8367d20b1ae7f647e6c3377b213504c45693ca6b1f0534",
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/D+",
+            "neg_net": "/D-",
+            "paths": {
+              "/D+": {
+                "length_mm": null,
+                "terminal_count": 4,
+                "reason": "multiple terminals require explicit path correspondence",
+                "centerline_components": [
+                  {
+                    "vertices": 41,
+                    "independent_cycles": 3
+                  },
+                  {
+                    "vertices": 12,
+                    "independent_cycles": 0
+                  }
+                ],
+                "terminal_paths": [
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "2"
+                      ],
+                      [
+                        "J2",
+                        "A6"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "reason": "the connected route contains multiple centerline paths"
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "2"
+                      ],
+                      [
+                        "J2",
+                        "B6"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "pad": "J2-B6",
+                    "reason": "J2-B6 has 2 possible route vertices at the pad center",
+                    "candidate_vertices": [
+                      [
+                        "B.Cu",
+                        4.707,
+                        15.973
+                      ],
+                      [
+                        "F.Cu",
+                        4.707,
+                        15.973
+                      ]
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "2"
+                      ],
+                      [
+                        "R16",
+                        "2"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "reason": "terminal vertices do not have a distinct connected path"
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "A6"
+                      ],
+                      [
+                        "J2",
+                        "B6"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "pad": "J2-B6",
+                    "reason": "J2-B6 has 2 possible route vertices at the pad center",
+                    "candidate_vertices": [
+                      [
+                        "B.Cu",
+                        4.707,
+                        15.973
+                      ],
+                      [
+                        "F.Cu",
+                        4.707,
+                        15.973
+                      ]
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "A6"
+                      ],
+                      [
+                        "R16",
+                        "2"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "reason": "terminal vertices do not have a distinct connected path"
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "B6"
+                      ],
+                      [
+                        "R16",
+                        "2"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "pad": "J2-B6",
+                    "reason": "J2-B6 has 2 possible route vertices at the pad center",
+                    "candidate_vertices": [
+                      [
+                        "B.Cu",
+                        4.707,
+                        15.973
+                      ],
+                      [
+                        "F.Cu",
+                        4.707,
+                        15.973
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "/D-": {
+                "length_mm": null,
+                "terminal_count": 4,
+                "reason": "multiple terminals require explicit path correspondence",
+                "centerline_components": [
+                  {
+                    "vertices": 43,
+                    "independent_cycles": 0
+                  }
+                ],
+                "terminal_paths": [
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "3"
+                      ],
+                      [
+                        "J2",
+                        "A7"
+                      ]
+                    ],
+                    "length_mm": 75.93668610488797,
+                    "pad_alignment_bound_mm": 0.0005000000000006111,
+                    "terminals": [
+                      {
+                        "pad": "IC1-3",
+                        "route_vertex": [
+                          "F.Cu",
+                          42.076,
+                          12.353
+                        ]
+                      },
+                      {
+                        "pad": "J2-A7",
+                        "route_vertex": [
+                          "F.Cu",
+                          6.057,
+                          15.973
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "3"
+                      ],
+                      [
+                        "J2",
+                        "B7"
+                      ]
+                    ],
+                    "length_mm": 74.23460457687084,
+                    "pad_alignment_bound_mm": 0.0005000000000025971,
+                    "terminals": [
+                      {
+                        "pad": "IC1-3",
+                        "route_vertex": [
+                          "F.Cu",
+                          42.076,
+                          12.353
+                        ]
+                      },
+                      {
+                        "pad": "J2-B7",
+                        "route_vertex": [
+                          "F.Cu",
+                          4.707,
+                          15.123
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "3"
+                      ],
+                      [
+                        "R4",
+                        "1"
+                      ]
+                    ],
+                    "length_mm": 49.81859982359051,
+                    "pad_alignment_bound_mm": 0.0010000000000012221,
+                    "terminals": [
+                      {
+                        "pad": "IC1-3",
+                        "route_vertex": [
+                          "F.Cu",
+                          42.076,
+                          12.353
+                        ]
+                      },
+                      {
+                        "pad": "R4-1",
+                        "route_vertex": [
+                          "F.Cu",
+                          15.918,
+                          19.563
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "A7"
+                      ],
+                      [
+                        "J2",
+                        "B7"
+                      ]
+                    ],
+                    "length_mm": 1.7020815280171324,
+                    "pad_alignment_bound_mm": 1.9860273225978185e-15,
+                    "terminals": [
+                      {
+                        "pad": "J2-A7",
+                        "route_vertex": [
+                          "F.Cu",
+                          6.057,
+                          15.973
+                        ]
+                      },
+                      {
+                        "pad": "J2-B7",
+                        "route_vertex": [
+                          "F.Cu",
+                          4.707,
+                          15.123
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "A7"
+                      ],
+                      [
+                        "R4",
+                        "1"
+                      ]
+                    ],
+                    "length_mm": 26.118086281297458,
+                    "pad_alignment_bound_mm": 0.0005000000000006111,
+                    "terminals": [
+                      {
+                        "pad": "J2-A7",
+                        "route_vertex": [
+                          "F.Cu",
+                          6.057,
+                          15.973
+                        ]
+                      },
+                      {
+                        "pad": "R4-1",
+                        "route_vertex": [
+                          "F.Cu",
+                          15.918,
+                          19.563
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "B7"
+                      ],
+                      [
+                        "R4",
+                        "1"
+                      ]
+                    ],
+                    "length_mm": 24.416004753280323,
+                    "pad_alignment_bound_mm": 0.0005000000000025971,
+                    "terminals": [
+                      {
+                        "pad": "J2-B7",
+                        "route_vertex": [
+                          "F.Cu",
+                          4.707,
+                          15.123
+                        ]
+                      },
+                      {
+                        "pad": "R4-1",
+                        "route_vertex": [
+                          "F.Cu",
+                          15.918,
+                          19.563
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 274,
+        "observed": 274,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    },
+    "trial": {
+      "board": "ad2d0ba3ec7c54bbe036024e9cbd12576e84f37132867adfe569bac500a2b66a",
+      "pairs": {
+        "passed": false,
+        "pairs": [
+          {
+            "pos_net": "/D+",
+            "neg_net": "/D-",
+            "paths": {
+              "/D+": {
+                "length_mm": null,
+                "terminal_count": 4,
+                "reason": "multiple terminals require explicit path correspondence",
+                "centerline_components": [
+                  {
+                    "vertices": 41,
+                    "independent_cycles": 3
+                  },
+                  {
+                    "vertices": 12,
+                    "independent_cycles": 0
+                  }
+                ],
+                "terminal_paths": [
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "2"
+                      ],
+                      [
+                        "J2",
+                        "A6"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "reason": "the connected route contains multiple centerline paths"
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "2"
+                      ],
+                      [
+                        "J2",
+                        "B6"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "pad": "J2-B6",
+                    "reason": "J2-B6 has 2 possible route vertices at the pad center",
+                    "candidate_vertices": [
+                      [
+                        "B.Cu",
+                        4.707,
+                        15.973
+                      ],
+                      [
+                        "F.Cu",
+                        4.707,
+                        15.973
+                      ]
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "2"
+                      ],
+                      [
+                        "R16",
+                        "2"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "reason": "terminal vertices do not have a distinct connected path"
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "A6"
+                      ],
+                      [
+                        "J2",
+                        "B6"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "pad": "J2-B6",
+                    "reason": "J2-B6 has 2 possible route vertices at the pad center",
+                    "candidate_vertices": [
+                      [
+                        "B.Cu",
+                        4.707,
+                        15.973
+                      ],
+                      [
+                        "F.Cu",
+                        4.707,
+                        15.973
+                      ]
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "A6"
+                      ],
+                      [
+                        "R16",
+                        "2"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "reason": "terminal vertices do not have a distinct connected path"
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "B6"
+                      ],
+                      [
+                        "R16",
+                        "2"
+                      ]
+                    ],
+                    "length_mm": null,
+                    "pad": "J2-B6",
+                    "reason": "J2-B6 has 2 possible route vertices at the pad center",
+                    "candidate_vertices": [
+                      [
+                        "B.Cu",
+                        4.707,
+                        15.973
+                      ],
+                      [
+                        "F.Cu",
+                        4.707,
+                        15.973
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "/D-": {
+                "length_mm": null,
+                "terminal_count": 4,
+                "reason": "multiple terminals require explicit path correspondence",
+                "centerline_components": [
+                  {
+                    "vertices": 43,
+                    "independent_cycles": 0
+                  }
+                ],
+                "terminal_paths": [
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "3"
+                      ],
+                      [
+                        "J2",
+                        "A7"
+                      ]
+                    ],
+                    "length_mm": 75.93668610488797,
+                    "pad_alignment_bound_mm": 0.0005000000000006111,
+                    "terminals": [
+                      {
+                        "pad": "IC1-3",
+                        "route_vertex": [
+                          "F.Cu",
+                          42.076,
+                          12.353
+                        ]
+                      },
+                      {
+                        "pad": "J2-A7",
+                        "route_vertex": [
+                          "F.Cu",
+                          6.057,
+                          15.973
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "3"
+                      ],
+                      [
+                        "J2",
+                        "B7"
+                      ]
+                    ],
+                    "length_mm": 74.23460457687084,
+                    "pad_alignment_bound_mm": 0.0005000000000025971,
+                    "terminals": [
+                      {
+                        "pad": "IC1-3",
+                        "route_vertex": [
+                          "F.Cu",
+                          42.076,
+                          12.353
+                        ]
+                      },
+                      {
+                        "pad": "J2-B7",
+                        "route_vertex": [
+                          "F.Cu",
+                          4.707,
+                          15.123
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "IC1",
+                        "3"
+                      ],
+                      [
+                        "R4",
+                        "1"
+                      ]
+                    ],
+                    "length_mm": 49.81859982359051,
+                    "pad_alignment_bound_mm": 0.0010000000000012221,
+                    "terminals": [
+                      {
+                        "pad": "IC1-3",
+                        "route_vertex": [
+                          "F.Cu",
+                          42.076,
+                          12.353
+                        ]
+                      },
+                      {
+                        "pad": "R4-1",
+                        "route_vertex": [
+                          "F.Cu",
+                          15.918,
+                          19.563
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "A7"
+                      ],
+                      [
+                        "J2",
+                        "B7"
+                      ]
+                    ],
+                    "length_mm": 1.7020815280171324,
+                    "pad_alignment_bound_mm": 1.9860273225978185e-15,
+                    "terminals": [
+                      {
+                        "pad": "J2-A7",
+                        "route_vertex": [
+                          "F.Cu",
+                          6.057,
+                          15.973
+                        ]
+                      },
+                      {
+                        "pad": "J2-B7",
+                        "route_vertex": [
+                          "F.Cu",
+                          4.707,
+                          15.123
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "A7"
+                      ],
+                      [
+                        "R4",
+                        "1"
+                      ]
+                    ],
+                    "length_mm": 26.118086281297458,
+                    "pad_alignment_bound_mm": 0.0005000000000006111,
+                    "terminals": [
+                      {
+                        "pad": "J2-A7",
+                        "route_vertex": [
+                          "F.Cu",
+                          6.057,
+                          15.973
+                        ]
+                      },
+                      {
+                        "pad": "R4-1",
+                        "route_vertex": [
+                          "F.Cu",
+                          15.918,
+                          19.563
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "endpoints": [
+                      [
+                        "J2",
+                        "B7"
+                      ],
+                      [
+                        "R4",
+                        "1"
+                      ]
+                    ],
+                    "length_mm": 24.416004753280323,
+                    "pad_alignment_bound_mm": 0.0005000000000025971,
+                    "terminals": [
+                      {
+                        "pad": "J2-B7",
+                        "route_vertex": [
+                          "F.Cu",
+                          4.707,
+                          15.123
+                        ]
+                      },
+                      {
+                        "pad": "R4-1",
+                        "route_vertex": [
+                          "F.Cu",
+                          15.918,
+                          19.563
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "max_skew_mm": 0.2,
+            "status": "UNKNOWN"
+          }
+        ]
+      },
+      "terminals": {
+        "status": "PASS",
+        "passed": true,
+        "declared": 274,
+        "observed": 274,
+        "differences": [],
+        "net_conflicts": []
+      },
+      "opens": [],
+      "shorts": [],
+      "vip": []
+    }
+  }
+}

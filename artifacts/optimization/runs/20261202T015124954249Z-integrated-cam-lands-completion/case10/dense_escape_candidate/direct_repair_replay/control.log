@@ -1,0 +1,17 @@
+
+    0.000 INFO  fastroute 0.1.14
+    0.002 INFO  parsed 'board.dsn' in 1.9 ms: 4 layers, 84 components, 50 nets, 38 wires
+    0.514 INFO  initial session '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case10/dense_escape_candidate/board_fastroute.ses': 460 wires and 80 vias imported (0 errors)
+    0.783 WARN  Board has 4 pre-existing clearance violation(s) in the loaded design (4 unfixable).
+    0.786 INFO  65 trace ends inside a pad but off its center joined to the center
+    0.786 INFO  built board in 783.8 ms: 954 items (274 pins, 115 vias, 563 traces)
+    0.786 INFO  threads: autorouting passes run on router.autorouter.max_threads threads (1 = sequential); the optimizer uses router.optimizer.max_threads
+    0.786 INFO  optimizer mode: JavaCompat, board time limits: WallClock, stage wall clock limits: enabled
+    0.787 INFO  routing finished in 0.00 s
+    1.051 WARN  4 clearance violation(s) in the result:
+    1.051 WARN    F.Cu at (5.843, 10.736) mm: clearance 0.130 mm, actual 0.073 mm (pre-existing, unfixable): pin J3 [VPSU] / pin J2 [PGND]
+    1.051 WARN    In1.Cu at (5.843, 10.736) mm: clearance 0.130 mm, actual 0.073 mm (pre-existing, unfixable): pin J3 [VPSU] / pin J2 [PGND]
+    1.051 WARN    In2.Cu at (5.843, 10.736) mm: clearance 0.130 mm, actual 0.073 mm (pre-existing, unfixable): pin J3 [VPSU] / pin J2 [PGND]
+    1.051 WARN    B.Cu at (5.843, 10.736) mm: clearance 0.130 mm, actual 0.073 mm (pre-existing, unfixable): pin J3 [VPSU] / pin J2 [PGND]
+    1.054 INFO  saved '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case10/dense_escape_candidate/direct_repair_replay/control.ses' (83329 bytes)
+    1.642 INFO  report written to '/workspace/cloud-pcb-studio/artifacts/optimization/runs/20261202T015124954249Z-integrated-cam-lands-completion/case10/dense_escape_candidate/direct_repair_replay/control.json'

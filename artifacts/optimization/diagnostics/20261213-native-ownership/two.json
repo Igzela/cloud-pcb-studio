@@ -1,0 +1,101 @@
+{
+  "manifest": {
+    "source": "de1fe901ce6df170a26851c893fafc69bf525f992ee4b15e466ffac4b36f2ea4",
+    "source_ids": {
+      "GND": "4383dfdb-b75a-456d-b0a0-91f6b7e93a29",
+      "+5V": "4b170346-04eb-496e-9389-1b7cfb18377c"
+    },
+    "variants": {
+      "tied-0": {
+        "input": "de1fe901ce6df170a26851c893fafc69bf525f992ee4b15e466ffac4b36f2ea4",
+        "ids": {
+          "GND": "4383dfdb-b75a-456d-b0a0-91f6b7e93a29",
+          "+5V": "4b170346-04eb-496e-9389-1b7cfb18377c"
+        }
+      },
+      "power-0": {
+        "input": "e32b2ef672ea6e1ea4af41bd3b8f66fa064bd151bc69179b2c2c9689fcfa0ee3",
+        "ids": {
+          "GND": "4383dfdb-b75a-456d-b0a0-91f6b7e93a29",
+          "+5V": "4b170346-04eb-496e-9389-1b7cfb18377c"
+        }
+      },
+      "tied-1": {
+        "input": "e8bf4e78cd3a01055ab301f1e71acbc167ca1df6ffc98bb1e644afa1d861907e",
+        "ids": {
+          "GND": "4b170346-04eb-496e-9389-1b7cfb18377c",
+          "+5V": "4383dfdb-b75a-456d-b0a0-91f6b7e93a29"
+        }
+      },
+      "power-1": {
+        "input": "fe0d0c64a36a969684deacf0e950612bf490130343825cea63967d1e1653d3e5",
+        "ids": {
+          "GND": "4b170346-04eb-496e-9389-1b7cfb18377c",
+          "+5V": "4383dfdb-b75a-456d-b0a0-91f6b7e93a29"
+        }
+      }
+    }
+  },
+  "results": {
+    "tied-0": {
+      "cam": "fc2950e3cdb43f9cbb278f7bdd5e89332c870d147647956547856f98721ced83",
+      "saved": "3e6310729b22a721c1ab325f47598cd1e25d31c0cdab5711134da28d574b7795",
+      "areas": {
+        "GND": 1562.3986356665946,
+        "+5V": 347.11997544435377
+      },
+      "full_delta_mm2": {
+        "GND": 0.0,
+        "+5V": 0.0
+      },
+      "overlap": {
+        "+5V / GND": 0.0
+      }
+    },
+    "tied-1": {
+      "cam": "719d263f207fe7aa09533ff14cc811f357d03b894a62f9ddaa5bec68ce5a9342",
+      "saved": "bee799583abf1e2f7e0a5d0966e4505c4365b46b7aa44c6cba6ab35a4e727b6b",
+      "areas": {
+        "+5V": 24.226575130466074,
+        "GND": 1889.2187742242434
+      },
+      "full_delta_mm2": {
+        "+5V": 320.1777838641283,
+        "GND": 326.76507133796895
+      },
+      "overlap": {
+        "+5V / GND": 0.0
+      }
+    },
+    "power-0": {
+      "cam": "87a88b21f7034201e2ba4b2532ddc77eb929381fcbc6e261ef091bac06bc45d6",
+      "saved": "0bad2781760a9d534487f29242e3c9d4a81eb0f58df7f368486ca8e5b74f2d75",
+      "areas": {
+        "GND": 1562.3986356665946,
+        "+5V": 347.11997544435377
+      },
+      "full_delta_mm2": {
+        "GND": 0.0,
+        "+5V": 0.0
+      },
+      "overlap": {
+        "+5V / GND": 0.0
+      }
+    },
+    "power-1": {
+      "cam": "4b3f24080bf524c65901ae6ab5c6a07b0a5c461447113984f9f17a9104a397de",
+      "saved": "98565335195457f735e8b4e95ea1b4263c59bbfaf5bbaa08ed655a924a11cc05",
+      "areas": {
+        "+5V": 347.11997544435377,
+        "GND": 1562.3986356665946
+      },
+      "full_delta_mm2": {
+        "+5V": 0.0,
+        "GND": 0.0
+      },
+      "overlap": {
+        "+5V / GND": 0.0
+      }
+    }
+  }
+}

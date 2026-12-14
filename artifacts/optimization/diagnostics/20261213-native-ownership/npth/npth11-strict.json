@@ -1,0 +1,141 @@
+{
+  "control": {
+    "input": "9892899e470ca473a3da5d9d891a416b28cb4f9c03bb09d7553ed1d2fe6ef4ba",
+    "board": "3bef875937f7c19f35f2712e0e01ba7ef4f0a4a23920d3e1b15c8e47505c02d4",
+    "fill_ratio": 0.8996,
+    "ground_delta_mm2": {
+      "B.Cu": 0.0,
+      "F.Cu": 0.0,
+      "In1.Cu": 0.0,
+      "In2.Cu": 0.0
+    },
+    "terminals": {
+      "status": "PASS",
+      "passed": true,
+      "declared": 270,
+      "observed": 270,
+      "differences": [],
+      "net_conflicts": []
+    },
+    "npth": {
+      "status": "FAIL",
+      "required_mm": 0.5,
+      "measured_min_mm": -1.4191,
+      "holes": 2,
+      "segments": 842,
+      "violations": [
+        {
+          "footprint_index": 31,
+          "pad_index": 0,
+          "drill_axis_mm": [
+            [
+              17.845000000000002,
+              65.57000000000001
+            ]
+          ],
+          "diameter_mm": 3.25,
+          "segment_index": 612,
+          "layer": "F.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            18.1633,
+            58.3744
+          ],
+          "end_mm": [
+            18.1633,
+            69.1583
+          ],
+          "clearance_mm": -1.3867
+        },
+        {
+          "footprint_index": 31,
+          "pad_index": 1,
+          "drill_axis_mm": [
+            [
+              29.275,
+              65.57000000000001
+            ]
+          ],
+          "diameter_mm": 3.25,
+          "segment_index": 616,
+          "layer": "F.Cu",
+          "width_mm": 0.16,
+          "start_mm": [
+            28.9891,
+            53.8618
+          ],
+          "end_mm": [
+            28.9891,
+            69.1259
+          ],
+          "clearance_mm": -1.4191
+        }
+      ],
+      "issues": [],
+      "board_sha256": "3bef875937f7c19f35f2712e0e01ba7ef4f0a4a23920d3e1b15c8e47505c02d4"
+    },
+    "opens": [],
+    "shorts": [],
+    "via_in_pad": [],
+    "pairs": [
+      {
+        "pos_net": "/Ethernet/PHY_RD+",
+        "neg_net": "/Ethernet/PHY_RD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      },
+      {
+        "pos_net": "/Ethernet/PHY_TD+",
+        "neg_net": "/Ethernet/PHY_TD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      }
+    ]
+  },
+  "strict": {
+    "input": "bb8a811b00ac7e916d0ff6416459d4617451e9c307a49de6672395bd8b5bec2d",
+    "board": "e14525f4770fd2df8d8da9c4c291a987aef731f73698f41264fcd811e8e70609",
+    "fill_ratio": 0.8996,
+    "ground_delta_mm2": {
+      "B.Cu": 0.0,
+      "F.Cu": -5.725278,
+      "In1.Cu": 0.0,
+      "In2.Cu": 0.0
+    },
+    "terminals": {
+      "status": "PASS",
+      "passed": true,
+      "declared": 270,
+      "observed": 270,
+      "differences": [],
+      "net_conflicts": []
+    },
+    "npth": {
+      "status": "PASS",
+      "required_mm": 0.5,
+      "measured_min_mm": 0.504998604988,
+      "holes": 2,
+      "segments": 856,
+      "violations": [],
+      "issues": [],
+      "board_sha256": "e14525f4770fd2df8d8da9c4c291a987aef731f73698f41264fcd811e8e70609"
+    },
+    "opens": [],
+    "shorts": [],
+    "via_in_pad": [],
+    "pairs": [
+      {
+        "pos_net": "/Ethernet/PHY_RD+",
+        "neg_net": "/Ethernet/PHY_RD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      },
+      {
+        "pos_net": "/Ethernet/PHY_TD+",
+        "neg_net": "/Ethernet/PHY_TD-",
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN"
+      }
+    ]
+  }
+}

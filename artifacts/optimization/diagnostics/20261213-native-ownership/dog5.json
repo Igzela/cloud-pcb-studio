@@ -1,0 +1,875 @@
+{
+  "edit": {
+    "input": "d86ad0eea3294be0444df3febfa466638d0d6f724b66bf5058d284c41f7f4b72",
+    "output": "aad167a0f4c95f3bf43883d306fb0ce2ed46166b9f12b152ad86cc5e8b7f9604",
+    "nearby": "a20e3f8ff6b0c2b98a65df04a895c8d7dc133fe6dac5678f3709b47d3c627c4a",
+    "control": "ce004307dc91781ea89f9231419e825484a061b64bd65d341b297e55cbbaba9d",
+    "net": "Net-(U3-CKXTAL1)",
+    "points": [
+      [
+        28.5636,
+        13.2103
+      ],
+      [
+        28.758200000000002,
+        13.2103
+      ],
+      [
+        28.840200000000003,
+        13.1283
+      ],
+      [
+        29.6402,
+        13.1283
+      ],
+      [
+        29.7222,
+        13.2103
+      ],
+      [
+        40.3459,
+        13.2103
+      ]
+    ]
+  },
+  "added_length_mm": 0.06793102422918906,
+  "files": {
+    "input": {
+      "input-In2_Cu.g2": "e98f017663fee29e48a6d4a840f0e2b699fa5b0d97b6036fae8dd1b9cfb58bd2",
+      "input-PTH.drl": "6cb722bca65fc8fa720695d87351bc1267be543c97ef35760615adb5c4d9ab8f",
+      "input-NPTH.drl": "15e3de7c23a323f5b58f56e150716fc72c3bcc647721210f3faf0ccf86ba58a2"
+    },
+    "control": {
+      "filled-In2_Cu.g2": "5ed19b38b1e22651845a968e44870c46bcbdd3e8f5e263df061586d9417e1951",
+      "filled-PTH.drl": "495c543644a1312d7a3be2bb0e916052741de4dbf827cc6cebfc8e77b405200d",
+      "filled-NPTH.drl": "1b6eea871be02f8c239e98b36885088e0413ade1d8b70469da8537a5baba452f"
+    },
+    "filled": {
+      "filled-In2_Cu.g2": "2bb634798d20481d3370a022b424c97ae74d82e41688675f41c71dee75cd7d69",
+      "filled-PTH.drl": "e275e8955f0287e57a3e881fcd7298e2f5f6db952c7d6d27b35cec9479ef3d6e",
+      "filled-NPTH.drl": "142b6fd243b734bf7598ecced2725c7494a57c1b5c4243226bc6df1446ac4871"
+    }
+  },
+  "before": {
+    "sha256": "70f2dfd90c64ca374fa0d57bfa1a055ea91c567645e5af561f757f63d40b48e8",
+    "unconnected": 1,
+    "counts": {
+      "error:clearance": 499,
+      "error:hole_clearance": 110,
+      "error:copper_edge_clearance": 2,
+      "error:drill_out_of_range": 112,
+      "warning:lib_footprint_issues": 52,
+      "warning:text_height": 52,
+      "error:via_diameter": 112,
+      "warning:silk_over_copper": 16,
+      "warning:silk_overlap": 8,
+      "warning:nonmirrored_text_on_back_layer": 8
+    }
+  },
+  "after": {
+    "sha256": "6169a67ebd00d77d00766b8a1cbec6d642819ad52f811f807595dc40808c22d1",
+    "unconnected": 1,
+    "counts": {
+      "error:clearance": 499,
+      "error:hole_clearance": 110,
+      "error:copper_edge_clearance": 2,
+      "error:drill_out_of_range": 112,
+      "warning:lib_footprint_issues": 52,
+      "warning:text_height": 52,
+      "error:via_diameter": 112,
+      "warning:silk_over_copper": 16,
+      "warning:silk_overlap": 8,
+      "warning:nonmirrored_text_on_back_layer": 8
+    }
+  },
+  "new_entries": [
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1987 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-CKXTAL1)] on In2.Cu, length 10.6237 mm",
+          "pos": {
+            "x": 29.7222,
+            "y": 13.2103
+          },
+          "uuid": "91e8c864-fbe9-5af5-90f1-a01f7c5316e3"
+        },
+        {
+          "description": "Via [GND] on F.Cu - B.Cu",
+          "pos": {
+            "x": 31.997,
+            "y": 13.699
+          },
+          "uuid": "a22cd2bf-f780-4cb8-9cb5-0c677e693279"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1583 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-CKXTAL1)] on In2.Cu, length 0.1946 mm",
+          "pos": {
+            "x": 28.5636,
+            "y": 13.2103
+          },
+          "uuid": "427ee86e-ea29-5070-bc1f-d89c85dfd832"
+        },
+        {
+          "description": "Via [/V12] on F.Cu - B.Cu",
+          "pos": {
+            "x": 28.152,
+            "y": 13.0327
+          },
+          "uuid": "f174ce03-8582-4a24-a1ba-f78ce2928836"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+      "items": [
+        {
+          "description": "Track [/LED2] on In2.Cu, length 1.7816 mm",
+          "pos": {
+            "x": 34.1409,
+            "y": 13.497
+          },
+          "uuid": "65cf753b-f624-4e50-8395-a7318af684a0"
+        },
+        {
+          "description": "Track [Net-(U3-CKXTAL1)] on In2.Cu, length 10.6237 mm",
+          "pos": {
+            "x": 29.7222,
+            "y": 13.2103
+          },
+          "uuid": "91e8c864-fbe9-5af5-90f1-a01f7c5316e3"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+      "items": [
+        {
+          "description": "Track [/LED2] on In2.Cu, length 5.7354 mm",
+          "pos": {
+            "x": 39.8763,
+            "y": 13.497
+          },
+          "uuid": "8b0e6d29-f7b0-45a8-afd3-6089074951fe"
+        },
+        {
+          "description": "Track [Net-(U3-CKXTAL1)] on In2.Cu, length 10.6237 mm",
+          "pos": {
+            "x": 29.7222,
+            "y": 13.2103
+          },
+          "uuid": "91e8c864-fbe9-5af5-90f1-a01f7c5316e3"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1704 mm)",
+      "items": [
+        {
+          "description": "Via [/V12] on F.Cu - B.Cu",
+          "pos": {
+            "x": 38.8133,
+            "y": 12.7499
+          },
+          "uuid": "173325d8-f92b-4d87-80db-c69f40f3e78a"
+        },
+        {
+          "description": "Track [Net-(U3-CKXTAL1)] on In2.Cu, length 10.6237 mm",
+          "pos": {
+            "x": 29.7222,
+            "y": 13.2103
+          },
+          "uuid": "91e8c864-fbe9-5af5-90f1-a01f7c5316e3"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+      "items": [
+        {
+          "description": "Via [Net-(U3-XTALDET)] on F.Cu - B.Cu",
+          "pos": {
+            "x": 40.0861,
+            "y": 12.7936
+          },
+          "uuid": "30a3a126-43a4-4236-9f38-544f79c9c17c"
+        },
+        {
+          "description": "Track [Net-(U3-CKXTAL1)] on In2.Cu, length 10.6237 mm",
+          "pos": {
+            "x": 29.7222,
+            "y": 13.2103
+          },
+          "uuid": "91e8c864-fbe9-5af5-90f1-a01f7c5316e3"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2367 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-CKXTAL1)] on In2.Cu, length 10.6237 mm",
+          "pos": {
+            "x": 29.7222,
+            "y": 13.2103
+          },
+          "uuid": "91e8c864-fbe9-5af5-90f1-a01f7c5316e3"
+        },
+        {
+          "description": "Via [Net-(U3-XTALDET)] on F.Cu - B.Cu",
+          "pos": {
+            "x": 40.0861,
+            "y": 12.7936
+          },
+          "uuid": "30a3a126-43a4-4236-9f38-544f79c9c17c"
+        }
+      ],
+      "severity": "error",
+      "type": "hole_clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-CKXTAL1)] on In2.Cu, length 10.6237 mm",
+          "pos": {
+            "x": 29.7222,
+            "y": 13.2103
+          },
+          "uuid": "91e8c864-fbe9-5af5-90f1-a01f7c5316e3"
+        },
+        {
+          "description": "Track [/LED2] on In2.Cu, length 0.5723 mm",
+          "pos": {
+            "x": 40.281,
+            "y": 13.9017
+          },
+          "uuid": "f9297ac2-0e73-4301-9a79-ca420d9c2117"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1400 mm)",
+      "items": [
+        {
+          "description": "Track [/V12] on F.Cu, length 1.3071 mm",
+          "pos": {
+            "x": 28.734,
+            "y": 8.35
+          },
+          "uuid": "2a46267d-eb7b-4dd1-90c5-4b10be88f8b7"
+        },
+        {
+          "description": "Via [/LED1] on F.Cu - B.Cu",
+          "pos": {
+            "x": 29.5723,
+            "y": 7.95
+          },
+          "uuid": "47f594ca-a625-4755-a414-8146e52adff2"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1268 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 0.4627 mm",
+          "pos": {
+            "x": 31.3153,
+            "y": 2.0956
+          },
+          "uuid": "00481fd1-fb49-4985-9200-5cb0112e9038"
+        },
+        {
+          "description": "Via [/LED1] on F.Cu - B.Cu",
+          "pos": {
+            "x": 30.8985,
+            "y": 2.2798
+          },
+          "uuid": "ae156ec2-62c8-4986-9479-f1ae0c8bd20f"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1350 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 0.4172 mm",
+          "pos": {
+            "x": 31.0203,
+            "y": 1.8006
+          },
+          "uuid": "0d142892-cd83-413f-a0ed-77b2735d6a44"
+        },
+        {
+          "description": "Via [/LED1] on F.Cu - B.Cu",
+          "pos": {
+            "x": 30.8985,
+            "y": 2.2798
+          },
+          "uuid": "ae156ec2-62c8-4986-9479-f1ae0c8bd20f"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1892 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 0.5313 mm",
+          "pos": {
+            "x": 30.489,
+            "y": 1.8006
+          },
+          "uuid": "4a0a963e-e1f0-4929-ad3e-c6e4c236ca1c"
+        },
+        {
+          "description": "Via [/LED1] on F.Cu - B.Cu",
+          "pos": {
+            "x": 30.8985,
+            "y": 2.2798
+          },
+          "uuid": "ae156ec2-62c8-4986-9479-f1ae0c8bd20f"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 2.6133 mm",
+          "pos": {
+            "x": 28.6411,
+            "y": 3.6485
+          },
+          "uuid": "2de23fbb-a328-45d4-945a-4fdcbcbff306"
+        },
+        {
+          "description": "Track [/LED1] on In2.Cu, length 4.1603 mm",
+          "pos": {
+            "x": 29.2388,
+            "y": 3.4562
+          },
+          "uuid": "9df5c405-75e2-4e37-8f30-4eac37a50b15"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 2.6133 mm",
+          "pos": {
+            "x": 28.6411,
+            "y": 3.6485
+          },
+          "uuid": "2de23fbb-a328-45d4-945a-4fdcbcbff306"
+        },
+        {
+          "description": "Track [/LED1] on In2.Cu, length 1.6637 mm",
+          "pos": {
+            "x": 30.4152,
+            "y": 2.2798
+          },
+          "uuid": "a92fc05d-0962-4de0-8a68-5535e42de1cb"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)",
+      "items": [
+        {
+          "description": "Track [Net-(U3-XTALDET)] on In2.Cu, length 2.6133 mm",
+          "pos": {
+            "x": 28.6411,
+            "y": 3.6485
+          },
+          "uuid": "2de23fbb-a328-45d4-945a-4fdcbcbff306"
+        },
+        {
+          "description": "Track [/LED1] on In2.Cu, length 0.4833 mm",
+          "pos": {
+            "x": 30.8985,
+            "y": 2.2798
+          },
+          "uuid": "ca697509-0600-461c-9453-f2bd41aaf35f"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1669 mm)",
+      "items": [
+        {
+          "description": "Via [/LED2] on F.Cu - B.Cu",
+          "pos": {
+            "x": 26.4069,
+            "y": 4.643
+          },
+          "uuid": "4c6e147a-819d-44b6-98d5-8cd169ca134e"
+        },
+        {
+          "description": "Track [/V12] on F.Cu, length 1.4915 mm",
+          "pos": {
+            "x": 25.95,
+            "y": 5.566
+          },
+          "uuid": "dc989975-4056-43c9-a795-420f56c0f018"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1460 mm)",
+      "items": [
+        {
+          "description": "Track [/M1_N] on F.Cu, length 1.0602 mm",
+          "pos": {
+            "x": 19.991,
+            "y": 7.9408
+          },
+          "uuid": "02131ec5-2e8d-4715-965c-3c842be68579"
+        },
+        {
+          "description": "Track [/V12] on F.Cu, length 0.3216 mm",
+          "pos": {
+            "x": 19.7893,
+            "y": 8.1294
+          },
+          "uuid": "07aefc11-0f27-4613-a87d-c6c7c712cd7c"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1461 mm)",
+      "items": [
+        {
+          "description": "Track [/V12] on F.Cu, length 0.3216 mm",
+          "pos": {
+            "x": 19.7893,
+            "y": 8.1294
+          },
+          "uuid": "07aefc11-0f27-4613-a87d-c6c7c712cd7c"
+        },
+        {
+          "description": "Track [/M1_N] on F.Cu, length 0.7369 mm",
+          "pos": {
+            "x": 20.7279,
+            "y": 7.9408
+          },
+          "uuid": "3efaf88a-7a2f-4d69-9cc1-5c5ecdb835d6"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1780 mm)",
+      "items": [
+        {
+          "description": "Track [/V12] on F.Cu, length 0.7469 mm",
+          "pos": {
+            "x": 17.1068,
+            "y": 8.149
+          },
+          "uuid": "0e0902f9-846a-4873-817a-11c5ba27e3ff"
+        },
+        {
+          "description": "Pad 1 [Net-(U2-DI)] of R6 on F.Cu",
+          "pos": {
+            "x": 17.499,
+            "y": 7.641
+          },
+          "uuid": "5b6470ff-3e32-4e06-ac6c-42dc4c15d2f0"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1780 mm)",
+      "items": [
+        {
+          "description": "Track [/V12] on F.Cu, length 0.7469 mm",
+          "pos": {
+            "x": 17.1068,
+            "y": 8.149
+          },
+          "uuid": "0e0902f9-846a-4873-817a-11c5ba27e3ff"
+        },
+        {
+          "description": "Pad 2 [GND] of R6 on F.Cu",
+          "pos": {
+            "x": 17.499,
+            "y": 8.657
+          },
+          "uuid": "9b26a039-d845-46d8-a4a9-34812942f558"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1405 mm)",
+      "items": [
+        {
+          "description": "Track [/V12] on F.Cu, length 0.1126 mm",
+          "pos": {
+            "x": 22.4254,
+            "y": 7.55
+          },
+          "uuid": "1364b6ca-160f-44d8-a519-210645073f43"
+        },
+        {
+          "description": "Track [/M0_N] on F.Cu, length 0.6896 mm",
+          "pos": {
+            "x": 22.767,
+            "y": 7.15
+          },
+          "uuid": "bb08ae86-2acc-433b-8f49-35b68f649be6"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1404 mm)",
+      "items": [
+        {
+          "description": "Track [/V12] on F.Cu, length 0.1126 mm",
+          "pos": {
+            "x": 22.4254,
+            "y": 7.55
+          },
+          "uuid": "1364b6ca-160f-44d8-a519-210645073f43"
+        },
+        {
+          "description": "Pad 3 [/M0_N] of U3 on F.Cu",
+          "pos": {
+            "x": 22.7665,
+            "y": 7.15
+          },
+          "uuid": "c61240ae-d31c-4190-a24e-8945684f810d"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    },
+    {
+      "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1821 mm)",
+      "items": [
+        {
+          "description": "Track [/V12] on F.Cu, length 0.2328 mm",
+          "pos": {
+            "x": 19.8813,
+            "y": 6.1854
+          },
+          "uuid": "2ab4a221-0a61-4dc6-baad-aee6c557ac3c"
+        },
+        {
+          "description": "Pad 1 [GND] of C10 on F.Cu",
+          "pos": {
+            "x": 20.367,
+            "y": 6.858
+          },
+          "uuid": "7b966e28-122e-4672-825e-6304a9bab7fb"
+        }
+      ],
+      "severity": "error",
+      "type": "clearance"
+    }
+  ],
+  "removed_count": 23,
+  "added_descriptions": [
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1267 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1268 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1461 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1892 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1400 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1350 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1669 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1460 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1405 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1404 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1821 mm)"
+    ]
+  ],
+  "removed_descriptions": [
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1336 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1470 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1755 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1542 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1885 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1649 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1372 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1425 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1299 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1985 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1882 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1686 mm)"
+    ],
+    [
+      "error",
+      "clearance",
+      "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1906 mm)"
+    ]
+  ],
+  "projection": {
+    "area": 41.93657827200187,
+    "before": 20.381436071642383,
+    "after": 20.453501775750095,
+    "lost": 5.7284292053662886e-05,
+    "gained": 0.07212298839976677
+  },
+  "original_loss_recovered": 0.06632589143208018,
+  "entire_plane_lost": 0.0893612256923496,
+  "entire_plane_gained": 1.192201948253347,
+  "per_net": {
+    "/M0_P": {
+      "area": 2.8773729186323234,
+      "before": 2.1201655970696116,
+      "after": 2.1201655970696116,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/M0_N": {
+      "area": 2.097816285769678,
+      "before": 0.9884772283506087,
+      "after": 0.9884772283506087,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/M1_P": {
+      "area": 2.701756591097551,
+      "before": 0.7761763402015623,
+      "after": 0.7761763402015623,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/M2_P": {
+      "area": 2.0026416338774897,
+      "before": 0.5074503700988154,
+      "after": 0.5074503700988154,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/M2_N": {
+      "area": 2.36935982911984,
+      "before": 0.34410653298998994,
+      "after": 0.34410653298998994,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/M3_P": {
+      "area": 2.9570245349227355,
+      "before": 2.327251731512624,
+      "after": 2.327251731512624,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/M3_N": {
+      "area": 2.460265295667349,
+      "before": 1.864531015200595,
+      "after": 1.864531015200595,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/U2D_P": {
+      "area": 1.464280485558027,
+      "before": 0.7443194132713888,
+      "after": 0.7443194132713888,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/U2D_N": {
+      "area": 0.7704311686384079,
+      "before": 0.44703827799054113,
+      "after": 0.44703827799054113,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/U2_P": {
+      "area": 1.954935127212975,
+      "before": 1.0628023471162977,
+      "after": 1.0628023471162977,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/U2_N": {
+      "area": 3.4567214122637324,
+      "before": 0.793382879190852,
+      "after": 0.7933828871039059,
+      "lost": 0.0,
+      "gained": 7.913053846408537e-09
+    },
+    "/U3SRX_P": {
+      "area": 7.465584684377998,
+      "before": 3.655776265720063,
+      "after": 3.655776265720063,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/U3SRX_N": {
+      "area": 2.580275198841369,
+      "before": 1.8346540258195696,
+      "after": 1.9067767435089906,
+      "lost": 0.0,
+      "gained": 0.07212271768942133
+    },
+    "/U3STX_P": {
+      "area": 0.959707916442066,
+      "before": 0.6433274999341095,
+      "after": 0.6433274999341095,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/U3TX_P": {
+      "area": 0.15138660117188055,
+      "before": 0.061435749757878494,
+      "after": 0.061435749757878494,
+      "lost": 0.0,
+      "gained": 0.0
+    },
+    "/U3TX_N": {
+      "area": 5.667018588408484,
+      "before": 2.2105407974178757,
+      "after": 2.2104837759231137,
+      "lost": 5.7284292053662886e-05,
+      "gained": 2.6279729159472964e-07
+    }
+  }
+}

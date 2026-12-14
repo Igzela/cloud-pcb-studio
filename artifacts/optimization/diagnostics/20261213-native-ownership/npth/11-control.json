@@ -1,0 +1,86 @@
+{
+  "protected": false,
+  "returncode": 0,
+  "dsn": "bfa17298744adec5ed51c4a739946d79281e9ae7123fe3b891b42f161e238f1c",
+  "source": "bfa17298744adec5ed51c4a739946d79281e9ae7123fe3b891b42f161e238f1c",
+  "tool": "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+  "stats": {
+    "layers": 4,
+    "components": 71,
+    "nets": 49,
+    "pins": 270,
+    "connections": 201,
+    "unrouted": 0,
+    "unrouted_ignored_classes": 0,
+    "violations": 0,
+    "violations_unfixable": 0,
+    "vias": 121,
+    "vias_blind": 0,
+    "vias_buried": 0,
+    "traces": 453,
+    "trace_length_mm": 1662.5513,
+    "bends_90": 6,
+    "bends_45": 394,
+    "bends_other": 0,
+    "router_score": 1000,
+    "optimizer_score": 552.4691
+  },
+  "ses": "77ebdd9be258b81ef7ac727d14adf678cdb768f2f6c0876d82d136884b437b66",
+  "npth": {
+    "status": "FAIL",
+    "required_mm": 0.5,
+    "measured_min_mm": -1.4191,
+    "holes": 2,
+    "segments": 842,
+    "violations": [
+      {
+        "footprint_index": 31,
+        "pad_index": 0,
+        "drill_axis_mm": [
+          [
+            17.845000000000002,
+            65.57000000000001
+          ]
+        ],
+        "diameter_mm": 3.25,
+        "segment_index": 612,
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "start_mm": [
+          18.1633,
+          58.3744
+        ],
+        "end_mm": [
+          18.1633,
+          69.1583
+        ],
+        "clearance_mm": -1.3867
+      },
+      {
+        "footprint_index": 31,
+        "pad_index": 1,
+        "drill_axis_mm": [
+          [
+            29.275,
+            65.57000000000001
+          ]
+        ],
+        "diameter_mm": 3.25,
+        "segment_index": 616,
+        "layer": "F.Cu",
+        "width_mm": 0.16,
+        "start_mm": [
+          28.9891,
+          53.8618
+        ],
+        "end_mm": [
+          28.9891,
+          69.1259
+        ],
+        "clearance_mm": -1.4191
+      }
+    ],
+    "issues": [],
+    "board_sha256": "9892899e470ca473a3da5d9d891a416b28cb4f9c03bb09d7553ed1d2fe6ef4ba"
+  }
+}

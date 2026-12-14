@@ -1,0 +1,657 @@
+{
+  "lvs": {
+    "lvs_opens": [],
+    "lvs_shorts": [],
+    "via_in_pad_violations": []
+  },
+  "reference": {
+    "status": "MEASURED",
+    "net": "GND",
+    "layers": {
+      "B.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 598.817985,
+        "candidate_area_mm2": 597.623372,
+        "change_mm2": -1.194613,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 1.194613,
+        "largest_added_regions": [],
+        "largest_removed_regions": [
+          {
+            "area_mm2": 1.194613,
+            "bounds_xyxy_mm": [
+              39.2574,
+              9.4477,
+              42.051,
+              11.5707
+            ]
+          }
+        ]
+      },
+      "F.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 478.460769,
+        "candidate_area_mm2": 477.914165,
+        "change_mm2": -0.546603,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 0.546603,
+        "largest_added_regions": [],
+        "largest_removed_regions": [
+          {
+            "area_mm2": 0.546603,
+            "bounds_xyxy_mm": [
+              40.4805,
+              10.869,
+              42.2175,
+              11.8759
+            ]
+          }
+        ]
+      },
+      "In1.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 772.775474,
+        "candidate_area_mm2": 771.543908,
+        "change_mm2": -1.231567,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 1.231567,
+        "largest_added_regions": [],
+        "largest_removed_regions": [
+          {
+            "area_mm2": 1.231567,
+            "bounds_xyxy_mm": [
+              40.449,
+              10.249,
+              42.051,
+              11.451
+            ]
+          }
+        ]
+      },
+      "In2.Cu": {
+        "status": "MEASURED",
+        "baseline_area_mm2": 620.843403,
+        "candidate_area_mm2": 619.701011,
+        "change_mm2": -1.142392,
+        "added_area_mm2": 0.0,
+        "removed_area_mm2": 1.142392,
+        "largest_added_regions": [],
+        "largest_removed_regions": [
+          {
+            "area_mm2": 1.142392,
+            "bounds_xyxy_mm": [
+              40.449,
+              10.427,
+              42.051,
+              11.451
+            ]
+          }
+        ]
+      }
+    },
+    "issues": []
+  },
+  "differential": {
+    "passed": false,
+    "pairs": [
+      {
+        "pos_net": "/M0_P",
+        "neg_net": "/M0_N",
+        "paths": {
+          "/M0_P": {
+            "length_mm": 13.525014432532375,
+            "pad_alignment_bound_mm": 0.0009999999999941167,
+            "terminals": [
+              {
+                "pad": "U3-2",
+                "route_vertex": [
+                  "F.Cu",
+                  22.767,
+                  6.75
+                ]
+              },
+              {
+                "pad": "LAN1-1",
+                "route_vertex": [
+                  "B.Cu",
+                  12.692,
+                  3.785
+                ]
+              }
+            ]
+          },
+          "/M0_N": {
+            "length_mm": 13.425352328210801,
+            "pad_alignment_bound_mm": 0.0009999999999941167,
+            "terminals": [
+              {
+                "pad": "U3-3",
+                "route_vertex": [
+                  "F.Cu",
+                  22.767,
+                  7.15
+                ]
+              },
+              {
+                "pad": "LAN1-2",
+                "route_vertex": [
+                  "F.Cu",
+                  15.232,
+                  5.055
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 0.09966210432157396,
+        "skew_interval_mm": [
+          0.09766210432158573,
+          0.1016621043215622
+        ]
+      },
+      {
+        "pos_net": "/M1_P",
+        "neg_net": "/M1_N",
+        "paths": {
+          "/M1_P": {
+            "length_mm": 11.02529272351596,
+            "pad_alignment_bound_mm": 0.0009999999999976694,
+            "terminals": [
+              {
+                "pad": "U3-5",
+                "route_vertex": [
+                  "F.Cu",
+                  22.766,
+                  7.95
+                ]
+              },
+              {
+                "pad": "LAN1-3",
+                "route_vertex": [
+                  "F.Cu",
+                  12.692,
+                  6.325
+                ]
+              }
+            ]
+          },
+          "/M1_N": {
+            "length_mm": 10.92507356084256,
+            "pad_alignment_bound_mm": 0.0009999999999976694,
+            "terminals": [
+              {
+                "pad": "U3-6",
+                "route_vertex": [
+                  "F.Cu",
+                  22.766,
+                  8.35
+                ]
+              },
+              {
+                "pad": "LAN1-4",
+                "route_vertex": [
+                  "B.Cu",
+                  15.232,
+                  7.595
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 0.10021916267340103,
+        "skew_interval_mm": [
+          0.09821916267340569,
+          0.10221916267339637
+        ]
+      },
+      {
+        "pos_net": "/M2_P",
+        "neg_net": "/M2_N",
+        "paths": {
+          "/M2_P": {
+            "length_mm": 12.909527967721003,
+            "pad_alignment_bound_mm": 0.0009999999999994458,
+            "terminals": [
+              {
+                "pad": "U3-7",
+                "route_vertex": [
+                  "F.Cu",
+                  22.766,
+                  8.75
+                ]
+              },
+              {
+                "pad": "LAN1-7",
+                "route_vertex": [
+                  "B.Cu",
+                  12.692,
+                  11.405
+                ]
+              }
+            ]
+          },
+          "/M2_N": {
+            "length_mm": 12.809380827123034,
+            "pad_alignment_bound_mm": 0.0009999999999976694,
+            "terminals": [
+              {
+                "pad": "U3-8",
+                "route_vertex": [
+                  "F.Cu",
+                  22.766,
+                  9.15
+                ]
+              },
+              {
+                "pad": "LAN1-8",
+                "route_vertex": [
+                  "B.Cu",
+                  15.232,
+                  12.675
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 0.10014714059796859,
+        "skew_interval_mm": [
+          0.09814714059797147,
+          0.1021471405979657
+        ]
+      },
+      {
+        "pos_net": "/M3_P",
+        "neg_net": "/M3_N",
+        "paths": {
+          "/M3_P": {
+            "length_mm": 13.397912012345792,
+            "pad_alignment_bound_mm": 0.0010000000000012221,
+            "terminals": [
+              {
+                "pad": "U3-10",
+                "route_vertex": [
+                  "F.Cu",
+                  22.766,
+                  9.95
+                ]
+              },
+              {
+                "pad": "LAN1-9",
+                "route_vertex": [
+                  "B.Cu",
+                  12.692,
+                  13.945
+                ]
+              }
+            ]
+          },
+          "/M3_N": {
+            "length_mm": 13.297664751749785,
+            "pad_alignment_bound_mm": 0.0009999999999994458,
+            "terminals": [
+              {
+                "pad": "U3-11",
+                "route_vertex": [
+                  "F.Cu",
+                  22.766,
+                  10.35
+                ]
+              },
+              {
+                "pad": "LAN1-10",
+                "route_vertex": [
+                  "F.Cu",
+                  15.232,
+                  15.215
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 0.10024726059600653,
+        "skew_interval_mm": [
+          0.09824726059600586,
+          0.1022472605960072
+        ]
+      },
+      {
+        "pos_net": "/U2D_P",
+        "neg_net": "/U2D_N",
+        "paths": {
+          "/U2D_P": {
+            "length_mm": 11.516303894381215,
+            "pad_alignment_bound_mm": 7.105427357601002e-15,
+            "terminals": [
+              {
+                "pad": "R2-2",
+                "route_vertex": [
+                  "F.Cu",
+                  38.755,
+                  8.609
+                ]
+              },
+              {
+                "pad": "USB1-3",
+                "route_vertex": [
+                  "F.Cu",
+                  46.7,
+                  8.5
+                ]
+              }
+            ],
+            "terminal_shortcuts": [
+              {
+                "pad": "USB1-3",
+                "layer": "F.Cu",
+                "point_xy_mm": [
+                  45.8,
+                  8.7178
+                ],
+                "route_prefix_mm": 0.990215713884865,
+                "direct_inside_pad_mm": 0.9259788550501628
+              }
+            ],
+            "alternate_length_mm": 11.452067035546513
+          },
+          "/U2D_N": {
+            "length_mm": 11.51630350673163,
+            "pad_alignment_bound_mm": 7.32410687763558e-15,
+            "terminals": [
+              {
+                "pad": "R3-2",
+                "route_vertex": [
+                  "F.Cu",
+                  39.325,
+                  10.509
+                ]
+              },
+              {
+                "pad": "USB1-2",
+                "route_vertex": [
+                  "F.Cu",
+                  46.7,
+                  10.5
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 3.876495853205597e-07,
+        "skew_interval_mm": [
+          3.876495708910255e-07,
+          3.876495997500939e-07
+        ]
+      },
+      {
+        "pos_net": "/U2_P",
+        "neg_net": "/U2_N",
+        "paths": {
+          "/U2_P": {
+            "length_mm": 16.226457414738423,
+            "pad_alignment_bound_mm": 0.0005000000000006111,
+            "terminals": [
+              {
+                "pad": "R2-1",
+                "route_vertex": [
+                  "F.Cu",
+                  37.739,
+                  8.609
+                ]
+              },
+              {
+                "pad": "U3-23",
+                "route_vertex": [
+                  "F.Cu",
+                  27.55,
+                  11.534
+                ]
+              }
+            ]
+          },
+          "/U2_N": {
+            "length_mm": 19.695956745073964,
+            "pad_alignment_bound_mm": 0.0005000000000023874,
+            "terminals": [
+              {
+                "pad": "R3-1",
+                "route_vertex": [
+                  "F.Cu",
+                  39.325,
+                  11.525
+                ]
+              },
+              {
+                "pad": "U3-22",
+                "route_vertex": [
+                  "F.Cu",
+                  27.15,
+                  11.534
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "FAIL",
+        "skew_mm": 3.469499330335541,
+        "skew_interval_mm": [
+          3.468499330335538,
+          3.470499330335544
+        ]
+      },
+      {
+        "pos_net": "/U3SRX_P",
+        "neg_net": "/U3SRX_N",
+        "paths": {
+          "/U3SRX_P": {
+            "length_mm": 34.965322661785706,
+            "pad_alignment_bound_mm": 0.0005000000000077165,
+            "terminals": [
+              {
+                "pad": "U3-14",
+                "route_vertex": [
+                  "F.Cu",
+                  23.95,
+                  11.533
+                ]
+              },
+              {
+                "pad": "USB1-9",
+                "route_vertex": [
+                  "F.Cu",
+                  46.7,
+                  13.5
+                ]
+              }
+            ],
+            "terminal_shortcuts": [
+              {
+                "pad": "USB1-9",
+                "layer": "F.Cu",
+                "point_xy_mm": [
+                  46.289300000000004,
+                  13.850000000000001
+                ],
+                "route_prefix_mm": 3.1369823350982027,
+                "direct_inside_pad_mm": 0.5396058654240147
+              }
+            ],
+            "alternate_length_mm": 32.36794619211152
+          },
+          "/U3SRX_N": {
+            "length_mm": 35.065349423986895,
+            "pad_alignment_bound_mm": 0.0005000000000077165,
+            "terminals": [
+              {
+                "pad": "U3-15",
+                "route_vertex": [
+                  "F.Cu",
+                  24.35,
+                  11.533
+                ]
+              },
+              {
+                "pad": "USB1-8",
+                "route_vertex": [
+                  "F.Cu",
+                  46.7,
+                  11.5
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN",
+        "skew_mm": 0.100026762201189,
+        "skew_interval_mm": [
+          0.09902676220117357,
+          0.10102676220120443
+        ],
+        "reason_code": "terminal_pad_bypass",
+        "reason": "A continuous terminal pad provides an alternate path exceeding the skew limit",
+        "alternate_skew_mm": 2.697403231875377
+      },
+      {
+        "pos_net": "/U3STX_P",
+        "neg_net": "/U3STX_N",
+        "paths": {
+          "/U3STX_P": {
+            "length_mm": 10.650533538285963,
+            "pad_alignment_bound_mm": 1.4266150703699897e-14,
+            "terminals": [
+              {
+                "pad": "C1-2",
+                "route_vertex": [
+                  "F.Cu",
+                  42.157,
+                  11.859
+                ]
+              },
+              {
+                "pad": "USB1-6",
+                "route_vertex": [
+                  "F.Cu",
+                  46.7,
+                  7.5
+                ]
+              }
+            ]
+          },
+          "/U3STX_N": {
+            "length_mm": 10.550875631857544,
+            "pad_alignment_bound_mm": 7.160723346098895e-15,
+            "terminals": [
+              {
+                "pad": "C2-2",
+                "route_vertex": [
+                  "F.Cu",
+                  41.564,
+                  7.706
+                ]
+              },
+              {
+                "pad": "USB1-5",
+                "route_vertex": [
+                  "F.Cu",
+                  46.7,
+                  5.5
+                ]
+              }
+            ],
+            "terminal_shortcuts": [
+              {
+                "pad": "USB1-5",
+                "layer": "F.Cu",
+                "point_xy_mm": [
+                  46.1795,
+                  5.149999999999999
+                ],
+                "route_prefix_mm": 0.8705000000000069,
+                "direct_inside_pad_mm": 0.6272322137773273
+              }
+            ],
+            "alternate_length_mm": 10.307607845634864
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "UNKNOWN",
+        "skew_mm": 0.0996579064284191,
+        "skew_interval_mm": [
+          0.09965790642839767,
+          0.09965790642844052
+        ],
+        "reason_code": "terminal_pad_bypass",
+        "reason": "A continuous terminal pad provides an alternate path exceeding the skew limit",
+        "alternate_skew_mm": 0.3429256926510984
+      },
+      {
+        "pos_net": "/U3TX_P",
+        "neg_net": "/U3TX_N",
+        "paths": {
+          "/U3TX_P": {
+            "length_mm": 29.51093769113842,
+            "pad_alignment_bound_mm": 0.0005000000000006111,
+            "terminals": [
+              {
+                "pad": "U3-18",
+                "route_vertex": [
+                  "F.Cu",
+                  25.55,
+                  11.534
+                ]
+              },
+              {
+                "pad": "C1-1",
+                "route_vertex": [
+                  "F.Cu",
+                  41.141,
+                  11.859
+                ]
+              }
+            ]
+          },
+          "/U3TX_N": {
+            "length_mm": 29.410971781641702,
+            "pad_alignment_bound_mm": 0.0005000000000077165,
+            "terminals": [
+              {
+                "pad": "C2-1",
+                "route_vertex": [
+                  "F.Cu",
+                  40.548,
+                  7.706
+                ]
+              },
+              {
+                "pad": "U3-19",
+                "route_vertex": [
+                  "F.Cu",
+                  25.95,
+                  11.534
+                ]
+              }
+            ]
+          }
+        },
+        "max_skew_mm": 0.2,
+        "status": "PASS",
+        "skew_mm": 0.09996590949671713,
+        "skew_interval_mm": [
+          0.0989659094967088,
+          0.10096590949672546
+        ]
+      }
+    ]
+  }
+}
