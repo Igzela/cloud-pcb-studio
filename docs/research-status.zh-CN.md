@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。七块公开回归板中六块完整布通，Case 5 尚有一处独立 LVS 开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · 孔铜间距交叉检查
+
+[背面障碍、孔铜距离与临界值](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md) 已完成。24 个合成组合中拦截 11 个，仅看铜会漏 4 个。六份重铺板独立复现全部原生过孔与异网直线间距错误，并各多检出同一处 0.2498 mm 间距。保留 0.25 mm 临时工程门槛。下一步核实盲输入和板厂规则是否显式提供孔铜要求，缺失时保留未知。优先检查真实通孔焊盘、非金属孔与异网走线，区分临时工程默认值和交付规则。短路比较器 #66 经 CI 通过已合入主线 827122b。公开基线仍为 6/7。
+
 ## 2026 年 12 月 14 日 · 双路联合选孔对照
 
 [合成对照与原生复测](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md) 已完成。16 组中 4 组在两种贪心顺序下都失败，联合搜索能找到同时满足铜间距的孔位。KiCad 9.0.2 对 19 组孔位组合的异网铜判断与几何计算一致，其他违规仍保留。没有更改求解器或公开板成绩。下一步加入背面障碍与孔到异网孔的限制，检验顶层可行解有多少会在换层后失效，再决定是否做盲输入实验变体。

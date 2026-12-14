@@ -11,7 +11,7 @@ def point(x, y):
     return pcb.VECTOR2I_MM(10 + x, 10 + y)
 
 
-def trial(path, pair):
+def trial(path, pair, obstacle=None):
     board = pcb.BOARD()
     for i, (y, width, end) in enumerate(zip((-.45, .45), (.30, .16), pair, strict=True)):
         net = pcb.NETINFO_ITEM(board, 'rail' if not i else 'data')
@@ -42,6 +42,25 @@ def trial(path, pair):
         board.Add(via)
         for item in (pad, track, via):
             item.SetNet(net)
+    if obstacle:
+        kind, x = obstacle
+        net = pcb.NETINFO_ITEM(board, "other")
+        board.Add(net)
+        if kind == "rear":
+            item = pcb.PCB_TRACK(board)
+            item.SetLayer(pcb.B_Cu)
+            item.SetStart(point(x, -1))
+            item.SetEnd(point(x, 1))
+            item.SetWidth(pcb.FromMM(.16))
+        elif kind == "hole":
+            item = pcb.PCB_VIA(board)
+            item.SetPosition(point(x, .45))
+            item.SetWidth(pcb.F_Cu, pcb.FromMM(.42))
+            item.SetDrill(pcb.FromMM(.2))
+        else:
+            raise ValueError(kind)
+        board.Add(item)
+        item.SetNet(net)
     pcb.SaveBoard(str(path), board)
     project = dict(meta=dict(version=1, filename=path.with_suffix(".kicad_pro").name), net_settings=dict(meta=dict(version=3), classes=[dict(name='Default', clearance=.125)]),
                    board=dict(design_settings=dict(meta=dict(version=2), rules=dict(min_clearance=.125))))
@@ -57,12 +76,13 @@ def trial(path, pair):
                 unconnected=len(drc['unconnected_items']))
 
 
-root = Path(sys.argv[1])
-root.mkdir()
-results = []
-for x in (None, .9, 1.2):
-    sites = [(.7, 0)] + ([(x, -.45), (x, .45)] if x else [])
-    for a in sites:
-        for b in sites:
-            results.append(trial(root / f'{len(results)}.kicad_pcb', (a, b)))
-print(json.dumps(results, indent=2))
+if __name__ == "__main__":
+    root = Path(sys.argv[1])
+    root.mkdir()
+    results = []
+    for x in (None, .9, 1.2):
+        sites = [(.7, 0)] + ([(x, -.45), (x, .45)] if x else [])
+        for a in sites:
+            for b in sites:
+                results.append(trial(root / f'{len(results)}.kicad_pcb', (a, b)))
+    print(json.dumps(results, indent=2))

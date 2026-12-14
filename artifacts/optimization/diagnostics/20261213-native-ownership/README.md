@@ -654,3 +654,24 @@ source scripts/env.sh
 source scripts/env.sh
 python "$d/joint_check.py" "$t/native.json"
 ```
+
+### 12 月 14 日 · 背面冲突和孔到走线间距
+
+对前三种场景的三个局部可行组合逐一叠加五种背面线位置、三种异网孔位置。24 组中 11 组被异网铜、孔铜或孔孔间距拦截，另 13 组仅在这些局部条件下未触发违规。仅看铜会漏掉 4 组。独立几何判断与 KiCad 的组合拦截结果一致。重叠孔可能只报告孔孔违规，未要求具体违规类型一一对应。新增障碍支持后原始 19 组复测结果仍一致。
+
+对 open_feed 的六份重铺板按文件哈希绑定输入，直接解析保存后的过孔、走线及网络编号，用孔心到有限线段的最短距离扣除钻孔半径和半线宽。两种分辨率下，按过孔和走线 UUID 配对，原生报告的对照 90、In2.Cu 100、B.Cu 99 对全部复现。严格按临时工程孔铜间距 0.25 mm 检查，分别检出 91、101、100 对。每份多出相同一对，底层线宽 0.28 mm，孔径 0.20 mm，实距 0.2498 mm。该对象在对照中已有，候选净增分别为 10、9 对。这里只统计通孔型过孔与异网直线，未覆盖焊盘、槽、弧线或覆铜。
+
+额外八份独立测试板使用 0.16 mm 背面线，保存后核对坐标。KiCad 9.0.2 在本实验的 249499 nm 仍报 hole_clearance，在 249500、249501、249800 nm 不报。保留与字面规则的差异，不根据原生行为下调门槛。该临时工程参数不代表板厂要求。
+
+```bash
+source scripts/env.sh
+/usr/bin/python3 "$d/joint_rear.py" "$t/rear" > "$t/rear.json"
+source scripts/env.sh
+python "$d/joint_rear_check.py" "$t/rear.json"
+source scripts/env.sh
+/usr/bin/python3 "$d/joint_boundary.py" "$t/boundary" > "$t/boundary.json"
+for q in 16 64; do
+  source scripts/env.sh
+  python "$d/feed_drills.py" "$t/partial$q" "$t/feedAudit$q.json"
+done
+```
