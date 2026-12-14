@@ -64,7 +64,7 @@ def run(root,folder,q):
         fixed_ends = unary_union([p.buffer((route['width']+width)/2+gap,quad_segs=q)
                                   for p in points[source[0]]])
         free = regions(source[2][source[0]],{'branch',*keys}).difference(fixed_ends)
-        def evaluate(areas,required):
+        def evaluate(areas,required,middle=None):
             a,c,b = [g.difference(avoid) for g in areas]
             entry = dict(areas=[g.area for g in (a,c,b)])
             if min(entry['areas'])>0:

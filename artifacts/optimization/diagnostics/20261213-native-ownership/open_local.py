@@ -13,7 +13,7 @@ from stitch_anchor import require
 from ownership import digest
 
 
-def centers(areas, required):
+def centers(areas, required, middle=None):
     """Fixed order, smallest area first. Never classify greedy failure as infeasible."""
     selected = {}
     for i in sorted(range(len(areas)),key=lambda j:areas[j].area):
@@ -60,7 +60,7 @@ def reconnect(source, alt, start, adjacent, omit, branch, old, required, selecto
                     continue
                 fits = [packing(x,y,required) for x,y in combinations([near,distant,available],2)]
                 options.setdefault(middle,[]).append(dict(areas=[near.area,distant.area,available.area],
-                    witness=selector([near,distant,available],required),
+                    witness=selector([near,distant,available],required,middle),
                     upper_mm=[p['maximum_mm'] for p in fits],
                     pairwise_possible=all(p['status']=='UNRESOLVED' for p in fits)))
     return dict(anchor=list(anchor.coords)[0],layer=return_layer,options=options)

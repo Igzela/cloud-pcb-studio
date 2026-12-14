@@ -31,7 +31,7 @@ def policy(text,q):
         r = width/2+gap+route['size']/2
         avoid = unary_union([p.buffer(r+.001,quad_segs=q)
                              for _,ends in cuts(keys,objects) for p in ends])
-        def choose(areas,required):
+        def choose(areas,required,middle=None):
             reduced = [g.difference(avoid) for g in areas]
             return dict(areas=[g.area for g in reduced],
                         trial=centers(reduced,required) if min(g.area for g in reduced)>0 else None)

@@ -75,7 +75,7 @@ def run(root,folder,q):
         track = (route["size"]+route["width"])/2+gap
         opts = []
         results.append(dict(gap=gap,keys=keys,options=opts))
-        def evaluate(areas,required):
+        def evaluate(areas,required,middle=None):
             a,c,b = [g.difference(avoid) for g in areas]
             require(all(abs(x-y)<1e-9 for x,y in zip((a.area,c.area,b.area),
                     case['options'][len(opts)]['areas'],strict=True)), 'region drift')
