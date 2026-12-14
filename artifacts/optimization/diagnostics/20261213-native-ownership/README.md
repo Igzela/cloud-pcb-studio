@@ -863,3 +863,43 @@ python "$d/npth_new_copper.py" "$base/case5" "$r/control/routed.kicad_pcb" "$r/j
 source scripts/env.sh
 python "$d/npth_new_copper.py" "$base/case5" "$r/joint/routed.kicad_pcb" "$r/control/routed.kicad_pcb"
 ```
+
+### 联合绕孔后的 45° 路径与逐层地铜投影
+
+沿用上文同一份 control、joint 及其铺铜结果，分别从 joint 开始。仅重算新增的非水平、垂直或 45° 直线组，保护差分网络。以端点和旧拐点的四向直线交点建图，按整数纳米筛点，逐边验障，按长度加转弯代价搜索。内部转向最多 45°，未对两端外接走线作全局转角承诺。有限图无路不能推断物理无解。[五组完整证据](npth/grid/) 均保留。
+
+| 取点方式 | 新增非标准方向段 | In2 地铜相对 control 面积变化 mm² | 未铺铜原生 clearance 计数 |
+|---|---:|---:|---:|
+| 原联合绕孔 joint | 9 | -11.677337 | 500 |
+| 仅拐点 bend | 5 | -12.395789 | 499 |
+| 半线宽偏移 offset45 | 5 | -12.233659 | 499 |
+| 四分之一线宽偏移 quarter45 | 5 | -12.193126 | 499 |
+| 每段八等分 split8 | 0 | -10.728382 | 499 |
+| 每段十六等分 split16 | 0 | -10.341019 | 500 |
+
+前三级未找到 LAN1-14 通路。split8 引入 0.015149 mm 短段，split16 在接头处有 0.092 mm 左右的共线段。五组从 joint 和 control 分别筛查新增铜均无新增越限，扣孔双算法均剩 U3-27 到 C22-1 开路，零短路，NPTH 最小 0.505 mm。九对差分失败，F.Cu 地铜仍减少 1.894346 mm²。原生报告计数多，无法凭总数判定具体违规消失。几何清单有预期变化，routes 保留 UNKNOWN，整板 FAIL。
+
+stack 文件按同网同层分别测量删去和新增的整段投影，扣除非金属孔外包络，保留端帽。逐一对照相邻层 GND 填充，不跨层拼接。In2 到 B.Cu 介质厚 0.2104 mm，到 In1 为 1.065 mm。LAN1-14 新段在 B.Cu 缺失投影面积从 joint 的 0.219064 增到 split8 的 0.219818 和 split16 的 0.230401 mm²。两版 /LED0 仍有 3.7827 mm 中心线无 B.Cu 地填充覆盖。此指标未扣除重叠保留段，未证明接地连通、实际回流或信号完整性。
+
+在独立临时目录按上文准备 joint 后复跑，目录需无同名新臂。
+
+```bash
+source scripts/env.sh
+python "$d/npth_grid_controls.py"
+source scripts/env.sh
+python "$d/npth_octilinear.py" "$base/case5" "$r"
+for arm in bend offset45 quarter45 split8 split16; do
+  source scripts/env.sh
+  python "$d/npth_pour.py" "$base/case5" "$r" "$arm" > "$r/$arm-fill.json"
+  source scripts/env.sh
+  python "$d/npth_tandem_check.py" "$base/case5" "$r" "$arm" > "$r/$arm-check.json"
+  for prior in control joint; do
+    source scripts/env.sh
+    python "$d/npth_new_copper.py" "$base/case5" "$r/$prior/routed.kicad_pcb" "$r/$arm/routed.kicad_pcb"
+  done
+done
+for arm in joint bend offset45 quarter45 split8 split16; do
+  source scripts/env.sh
+  python "$d/npth_stack_reference.py" "$r/control/poured-$arm.kicad_pcb" "$r/$arm/poured-$arm.kicad_pcb"
+done
+```

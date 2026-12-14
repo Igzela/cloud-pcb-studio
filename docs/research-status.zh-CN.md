@@ -2,6 +2,12 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。冻结时按钻孔前口径为 6/7，主线扣孔复测为 5/7 无开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · Case 5 绕孔路径方向与逐层参考铜
+
+[五组搜索与验收证据](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#联合绕孔后的-45-路径与逐层地铜投影) 已保留。三档拐点偏移均剩 5 段，八和十六等分取点均把新增非 45° 段从 9 降到 0。后两组 In2 地铜损失分别降至 10.728 和 10.341 mm²，但 LAN1-14 在 B.Cu 的未覆盖面积都有增加，八等分还出现 15 µm 短段。投影仅作诊断。
+
+五组均剩同一处开路、零短路、九对差分失败，原生间距问题未清。未晋级或改动生成器。下一步先核实 U3-27 到 C22-1 的焊盘逃逸与既有铜阻挡，再对等分搜索增加最短拐段和逐层参考铜退步检查。
+
 ## 2026 年 12 月 14 日 · Case 5 联合绕孔
 
 [研究脚本、逐项证据和复跑入口](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md) 已保存。Case 5 公开冻结板复制到临时目录，逐步进行多孔绕行、单孔绕行、折线搜索和邻线调整。扣孔后开路网络数 6 → 5 → 4 → 2 → 1，短路保持 0，非金属孔与直线冲突 8 → 0，最小间距 0.505 mm。未重新运行全局路由，未改默认求解器。Case 11 增强同一支路的多接点保护后，四档及引入段实验重放结果一致。

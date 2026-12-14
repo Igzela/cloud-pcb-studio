@@ -20,7 +20,7 @@ from open_paths import path
 from ownership import digest
 
 
-def window(board, group, outline, keepouts, names, gap):
+def window(board, group, outline, keepouts, names, gap, *, search=None):
     old = LineString([axis(group[0]).coords[0]]+[axis(t).coords[-1] for t in group])
     start,end = Point(old.coords[0]),Point(old.coords[-1])
     target = group[0]
@@ -51,9 +51,9 @@ def window(board, group, outline, keepouts, names, gap):
     evidence = dict(net=net,old=list(old.coords),start_free=free.contains(start),end_free=free.contains(end))
     if not evidence['start_free'] or not evidence['end_free']:
         return evidence,None
-    route = path(free,start,end)
+    route = path(free,start,end) if search is None else search(free, old, target.width)
     if route is None:
-        return dict(evidence,reason='disconnected window'),None
+        return dict(evidence,reason='disconnected window' if search is None else 'no grid route'),None
     route = LineString([(round(x,6),round(y,6)) for x,y in route.coords])
     # Check serialized grid points and exact unbuffered distances independently.
     if not route.is_simple or not free.covers(route):
