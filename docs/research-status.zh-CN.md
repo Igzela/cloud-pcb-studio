@@ -2,6 +2,10 @@
 
 活动基线为 `20261122T134458373666Z-exact-geometry-and-micro-escape`。冻结时按钻孔前口径为 6/7，主线扣孔复测为 5/7 无开路。研发证据按主题归档，较早的综合验证源码和未完成轮次保留在 `work/pcb-verification-integrity`。[活动基线清单](../artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json) · [项目路线图](https://github.com/Igzela/cloud-pcb-studio/blob/work/pcb-local-output-preroute/docs/project-roadmap.zh-CN.md)
 
+## 2026 年 12 月 14 日 · 双孔联合移动
+
+[双孔区域与逐对象拆分](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#双孔连续区域与相邻网拆分) 在两种分辨率下均排除当前电源分叉方案和 12 种单对象释放。整组 LED0 的粗筛 UNKNOWN 经细分排除，整组 GPIO 仍有四个未知子区。下一步需保留 GPIO 两端并验证新过孔、表层引线、背面回接及两条既有信号路径。未生成新板，未晋级。
+
 ## 2026 年 12 月 14 日 · 延伸电源分支
 
 [孔位边界、断端轨迹与负例](../artifacts/optimization/diagnostics/20261213-native-ownership/README.md#移动电源接点到下一分叉) 已保存。延伸到下一分叉后，U3-26 孔沿负 Y 的避障余量增至 0.276 mm，但该方向所测点均阻断 U3-27。八方向各组合计 70 点，16 和 64 段近似下分别有 26 和 25 点可让两条引线各自到达，均未恢复 U3-28。未改板。下一轮联合移动两个孔，保持电源重接及其他支路约束，优先核实负 Y 方向的信号通道。

@@ -953,3 +953,27 @@ done
 source scripts/env.sh
 python "$d/open_via_controls.py"
 ```
+
+### 双孔连续区域与相邻网拆分
+
+沿用电源断端延伸到下一分叉的副本。两个信号孔各在原孔心的一个孔盘直径内搜索，用多边形可达区替代八方向采点。分别从两个焊盘中心出发，保留电源起终点，扣除对方孔区的公共禁区和孔间距，再用两条引线的必经截面与两个孔盘共同检查电源出口。未要求两条信号线能同时布通，未验证内层回接、钻孔净距或铺铜。矩形外包、有限截面和圆弧离散均有局限。UNKNOWN 仅表示本筛查无法排除。
+
+[16 段](open_dual16.json) 和 [64 段](open_dual64.json) 每组各有一个孔区组合。电源线可达中心区到其他电源铜至少 1.012 mm，到可选孔心区至少 0.704 mm，超过 0.15 和 0.36 mm 的接触距离。扩大搜索后仍未恢复供电。两个中间层共用表层条件。
+
+[分组释放](open_dual_release64.json) 每次只移除距电源起点四个孔盘直径内一个可移动网络的对象，并记录需接回的全部对象。GND、LED1、V12 均未恢复电源入口。LED0 七段或 GPIO 四段加一个孔使粗筛转为 UNKNOWN。完整对照不包含这些额外删除。
+
+[逐对象细分](open_dual_refine64.json) 按最长边最多二分四层，分别移除上述 12 个对象之一，再比较整组。两档分辨率一致。所有单对象和整组 LED0 都被排除。整组 GPIO 仍有四个 UNKNOWN 子区，另两个子区分别被表层和电源条件排除。索引从零开始，对应同分辨率 release 的 reconnect 数组。未知区域不能视为可布通，尤其 GPIO 的焊盘和保留端还需接回。
+
+合成对照含 0.60 mm 共享窄口反例和 0.70 mm 正例、对方过孔封路、孔距不足和可分离孔位。初始正例把第二个起点放在第一个孔上，正确被拒，移开起点后通过。两档粗筛与分组释放重放逐字节相同。既有电源、孔区、移动对照均通过。
+
+```bash
+for q in 16 64; do
+  for name in open_dual open_dual_release open_dual_refine; do
+    source scripts/env.sh
+    python "$d/$name.py" "$base/case5" "$d" "$q" > "$t/$name$q.json"
+    cmp "$t/$name$q.json" "$d/$name$q.json"
+  done
+done
+source scripts/env.sh
+python "$d/open_dual_controls.py"
+```
