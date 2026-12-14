@@ -50,7 +50,7 @@ def bound(free, start, targets, barrels, track_gap, via_gap, q, depth=5):
     return counts
 
 
-def factory(power,keys,objects,gap,route,source,start):
+def factory(power,keys,objects,gap,route,source,start,**kwargs):
     free = regions(source[2][source[0]],{'branch',*keys})
     rg = (route['size']+route['width'])/2+gap
     def evaluate(areas,required):

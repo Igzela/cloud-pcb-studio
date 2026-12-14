@@ -66,7 +66,7 @@ def reconnect(source, alt, start, adjacent, omit, branch, old, required, selecto
     return dict(anchor=list(anchor.coords)[0],layer=return_layer,options=options)
 
 
-def screen(root, layers, joint, policy=None, sizes=range(4)):
+def screen(root, layers, joint, policy=None, sizes=range(4), subset=None):
     saved = json.loads(layers.read_text())
     report = json.loads(joint.read_text())
     require(report['source']==digest(layers),'wrong packing source')
@@ -134,10 +134,12 @@ def screen(root, layers, joint, policy=None, sizes=range(4)):
             hits = []
             count = 0
             for keys in combinations(pool,size):
+                if subset is not None and (gap_mm,keys) not in subset:
+                    continue
                 row = trial(keys)
                 count += 1
                 if row['packing']['status']=='UNRESOLVED' and row['escape']=='TWO_VIA_REGION':
-                    selector = centers if policy is None else policy(second,keys,objects,gap_mm,rule,source,start)
+                    selector = centers if policy is None else policy(second,keys,objects,gap_mm,rule,source,start,alt=alt,adjacent=adjacent)
                     row["return_check"] = reconnect(source,alt,start,adjacent,{"branch",*keys},
                                                     objects["branch"],old,rule["size"]+gap_mm,selector)
                     hits.append(row)

@@ -36,7 +36,7 @@ def run(root,folder,q):
     _,_,fixed,mobile = collect(pcb,layers['net'],set(layers['protected']),layers['rule']['layers'],True)
     dsn = (root/'board.dsn').read_text()
     trials = []
-    def factory(power,keys,objects,gap,route,source,start):
+    def factory(power,keys,objects,gap,route,source,start,**kwargs):
         trial = report['results'][str(gap)]
         if list(keys) not in trial['tests']['4']['unresolved']:
             return lambda *_:None
