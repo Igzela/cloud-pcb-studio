@@ -728,3 +728,24 @@ python "$d/npth_detour.py" "$base/case11" "$t/raw/11/control/routed.kicad_pcb" "
 source scripts/env.sh
 python "$d/npth_pour.py" "$base/case11" "$t/raw/11" strict
 ```
+
+### 12 月 14 日 · 钻孔后的端子连通性
+
+[逐网证据](npth/connectivity.json) 记录保存板摘要、原报告摘要、端子组、开路位置及两条检查路径的结果。使用主线改进 #68。对每层实际铜形状扣除非金属孔，比较内接和外接孔形的端子分组，不扩大为制造净距。两条检查路径共享孔形和几何库，分别按原始对象和分层铜并集构图，因此一致性只能证明这两个实现给出了相同的开路网络和分量数。
+
+| 保存板 | 原开路网络数 | 扣孔后开路网络数 |
+| --- | --- | --- |
+| 公开 1、2、3、4、10 | 各 0 | 各 0 |
+| 公开 5 | 1 | 6 |
+| 公开 11 | 0 | 2 |
+| 局部实验 11 对照 | 0 | 2 |
+| 局部实验 11 严格绕孔 | 0 | 0 |
+
+九份板端子清点通过，原报告均符合扣孔前测量。Case 5 原有 Net-(U3-DVDD10_UPS) 开路，新增 +3V3、Net-(C5-Pad1)、/LED0、Net-(LAN1-Pad12)、Net-(LAN1-Pad14)。Case 11 两个新增开路为 Net-(J5-Pad10)、Net-(J5-Pad11)。这些结果限于导电图形的名义连通性，未测实物。旧基线不重写。
+
+复跑时沿用上节的 base、d 和 t，在恢复的 SES 上完成严格绕孔和铺铜后执行以下命令。新 UUID 会改变副本文件摘要，比较时应核对网络、端子和测量数据。
+
+```bash
+source scripts/env.sh
+python "$d/npth_connectivity.py" "$base" "$t/raw/11" "$d"
+```
