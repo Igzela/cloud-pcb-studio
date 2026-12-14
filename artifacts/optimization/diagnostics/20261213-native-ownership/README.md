@@ -630,3 +630,27 @@ for q in 16 64; do
   python "$d/open_feed_compare.py" "$t/partial$q" "$t/edit$q.json" "$t/feedAudit$q.json"
 done
 ```
+
+### 12 月 14 日 · 双路联合选孔的合成对照
+
+在两个直径 0.40 mm 的圆焊盘上比较两种顺序的最短直线贪心与离散孔位穷举。分别保留 0.30 和 0.16 mm 线宽、直径 0.42 mm 的孔盘和 0.125 mm 异网间距。每组还交换线宽并旋转 90°。判据仅为本层两条线、焊盘与孔盘的异网铜间距，另用多边形缓冲复核。
+
+| 合成场景 | 两种贪心顺序 | 联合搜索可用组合数 |
+| --- | --- | --- |
+| 只有共享孔位 | 均失败 | 0 |
+| 共享孔位与两侧近孔 | 均失败 | 1 |
+| 共享孔位与两侧远孔 | 仅宽线优先成功 | 2 |
+| 只有两侧近孔 | 均成功 | 1 |
+
+最初预计远孔场景两个顺序都能成功。实测窄线先占用共享孔后，孔心与宽线相距 0.45 mm，小于所需的 0.485 mm。交换优先级仍不能解决近孔组。16 组合成对照中有 4 组只能通过联合选孔找到解。
+
+在原始方向和线宽下，前三种场景分别导出 1、9、9 份 KiCad 测试板，含同孔、交叉和间距不足的反例。初版工程缺少版本信息，原生检查实际采用 0.20 mm，已排除该次数据。补齐后两次独立运行均有 19/19 组异网铜判断相符，其中 16 组冲突。这里只比对 clearance、tracks_crossing、shorting_items。临时板没有完整外形或另一层接线，默认孔径规则也不同。保留其他违规计数，不能作为完整 DRC、制造或布通证据。
+
+```bash
+source scripts/env.sh
+python "$d/joint_escape_controls.py"
+source scripts/env.sh
+/usr/bin/python3 "$d/joint_native.py" "$t/new-native" > "$t/native.json"
+source scripts/env.sh
+python "$d/joint_check.py" "$t/native.json"
+```
