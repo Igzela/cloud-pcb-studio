@@ -199,6 +199,44 @@ def _compare_differential_paths(case, before, after, regressions, improvements, 
             improvements.append(change)
 
 
+def _short_pairs(measurement):
+    from cloud_pcb.verify_gate.gerber_drc import COPPER_LAYERS
+
+    evidence = measurement.get('serialized_electrical')
+    if not isinstance(evidence, dict) or evidence.get('status') not in ('PASS', 'FAIL'):
+        return None
+    rows = evidence.get('lvs_shorts')
+    count = measurement['values'].get('shorts')
+    if type(count) is not int or not isinstance(rows, list) or len(rows) != count:
+        return None
+    if rows and evidence['status'] == 'PASS':
+        return None
+    pairs = set()
+    for row in rows:
+        if not isinstance(row, dict) or row.get('layer') not in COPPER_LAYERS:
+            return None
+        a, b, area = row.get('net_a'), row.get('net_b'), row.get('overlap_mm2')
+        if not all(isinstance(net, str) and net.strip() for net in (a, b)) or a == b:
+            return None
+        if type(area) not in (int, float) or not 0 < area < math.inf:
+            return None
+        pairs.add((row['layer'], *sorted((a, b))))
+    # The audit unions each net's copper before intersecting pairs per layer.
+    return pairs if len(pairs) == count else None
+
+
+def _compare_short_pairs(case, before, after, regressions, invalid):
+    if not any('serialized_electrical' in item for item in (before, after)):
+        return
+    old, new = _short_pairs(before), _short_pairs(after)
+    if old is None or new is None:
+        invalid.append(dict(case=case, reason='missing or inconsistent serialized short evidence'))
+        return
+    for layer, a, b in sorted(new - old):
+        regressions.append(dict(case=case, metric='new_short_pair', layer=layer,
+                                nets=[a, b], before=False, after=True))
+
+
 def _open_components(measurement):
     evidence = measurement.get('serialized_electrical')
     if not isinstance(evidence, dict) or evidence.get('status') not in ('PASS', 'FAIL'):
@@ -284,6 +322,7 @@ def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
         if case not in candidate:invalid.append(dict(case=case,reason='case not evaluated'));continue
         after=candidate[case]
         _compare_open_nets(case, before, after, regressions, invalid)
+        _compare_short_pairs(case, before, after, regressions, invalid)
         for stage,measurement in (('baseline',before),('candidate',after)):
             if measurement['evidence_errors']:invalid.append(dict(case=case,reason=stage+' evidence errors',details=measurement['evidence_errors']))
         if 'track_widths' in before and 'track_widths' not in after:

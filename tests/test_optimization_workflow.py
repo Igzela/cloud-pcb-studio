@@ -915,6 +915,7 @@ def measured_opens(**components):
     metrics = measurement(opens=len(components))
     metrics['serialized_electrical'] = dict(
         status='FAIL' if components else 'PASS',
+        lvs_shorts=[],
         lvs_opens=[dict(net=net, components=count, pad_count=4,
                         pad_groups={str(i): [str(i)] if i < count - 1 else [str(j) for j in range(i, 4)] for i in range(count)})
                    for net, count in components.items()])
@@ -985,4 +986,83 @@ def test_equal_group_union_cannot_mask_changed_multiplicity_or_missing_evidence(
 
 def test_ambiguous_repeated_terminal_merge_cannot_qualify():
     result = compare_open_groups([['A'], ['A'], ['B'], ['B']], [['A','B'], ['A','B']])
+    assert result['invalid'] and not result['eligible_for_baseline']
+
+
+def measured_shorts(tmp_path, *contacts):
+    """Build separated track crossings, then audit the serialized copper."""
+    from kiutils.board import Board
+    from kiutils.items.brditems import Segment
+    from kiutils.items.common import Net, Position
+    from cloud_pcb.verify_gate.serialized_electrical import recheck_electrical
+
+    board = Board.create_new()
+    board.nets = [Net(0, ''), Net(1, 'rail'), Net(2, 'data'), Net(3, 'clock')]
+    for index, (layer, a, b) in enumerate(contacts):
+        x = 4 * index
+        board.traceItems.extend([
+            Segment(start=Position(X=x, Y=1), end=Position(X=x+2, Y=1), layer=layer, width=.2, net=a, tstamp=None),
+            Segment(start=Position(X=x+1, Y=0), end=Position(X=x+1, Y=2), layer=layer, width=.2, net=b, tstamp=None),
+        ])
+    pcb = tmp_path / 'crossings.kicad_pcb'
+    board.to_file(str(pcb))
+    claimed = dict(lvs_opens=[], via_in_pad_violations=[], lvs_shorts=[
+        dict(layer=layer, net_a=board.nets[a].name, net_b=board.nets[b].name, overlap_mm2=.04)
+        for layer, a, b in contacts])
+    evidence = recheck_electrical(Board.from_file(str(pcb)), claimed)
+    assert evidence['mismatches'] == []
+    metrics = measured_opens()
+    metrics['serialized_electrical'] = evidence
+    metrics['values']['shorts'] = len(contacts)
+    metrics['hard_pass'] = not contacts
+    if contacts:
+        metrics['failed_gates'].append('independent_lvs_shorts_zero')
+    return metrics
+
+
+@pytest.mark.parametrize('contact', [('F.Cu', 1, 3), ('In2.Cu', 1, 2)])
+@pytest.mark.parametrize('extra', [(), (('B.Cu', 2, 3),)])
+def test_short_migration_blocks_promotion_even_if_count_falls(tmp_path, contact, extra):
+    before = measured_shorts(tmp_path, ('F.Cu', 1, 2), *extra)
+    after = measured_shorts(tmp_path, contact)
+    after['values']['cap_distance_mm'] -= 1
+    result = compare_candidate({'x': before}, {'x': after}, full_suite=True, tests_passed=True)
+    assert result['improvements'] and not result['invalid']
+    assert not result['eligible_for_baseline']
+    assert any(r['metric'] == 'new_short_pair' and r['layer'] == contact[0]
+               for r in result['regressions'])
+
+
+def test_short_order_and_removal_are_not_regressions(tmp_path):
+    before = measured_shorts(tmp_path, ('F.Cu', 1, 2), ('B.Cu', 2, 3))
+    after = measured_shorts(tmp_path, ('F.Cu', 2, 1))
+    result = compare_candidate({'x': before}, {'x': after}, full_suite=True, tests_passed=True)
+    assert result['eligible_for_baseline'] and not result['hard_gates_passed']
+
+
+@pytest.mark.parametrize('change', [
+    dict(layer='F.Mask'), dict(net_a='data'), dict(net_b=' '),
+    dict(overlap_mm2=float('nan')), dict(overlap_mm2=0), dict(overlap_mm2=True),
+])
+def test_malformed_short_cannot_be_promoted(tmp_path, change):
+    before = measured_shorts(tmp_path, ('F.Cu', 1, 2))
+    before['serialized_electrical']['lvs_shorts'][0].update(change)
+    result = compare_candidate({'x': before}, {'x': measured_opens()}, full_suite=True, tests_passed=True)
+    assert result['invalid'] and not result['eligible_for_baseline']
+
+
+@pytest.mark.parametrize('fault', ['missing', 'duplicate', 'status', 'count'])
+def test_inconsistent_short_inventory_blocks_promotion(tmp_path, fault):
+    before = measured_shorts(tmp_path, ('F.Cu', 1, 2))
+    evidence = before['serialized_electrical']
+    if fault == 'missing':
+        del evidence['lvs_shorts']
+    elif fault == 'duplicate':
+        evidence['lvs_shorts'].append(dict(evidence['lvs_shorts'][0], net_a='data', net_b='rail'))
+        before['values']['shorts'] = 2
+    elif fault == 'status':
+        evidence['status'] = 'PASS'
+    else:
+        before['values']['shorts'] = 2
+    result = compare_candidate({'x': before}, {'x': measured_opens()}, full_suite=True, tests_passed=True)
     assert result['invalid'] and not result['eligible_for_baseline']
