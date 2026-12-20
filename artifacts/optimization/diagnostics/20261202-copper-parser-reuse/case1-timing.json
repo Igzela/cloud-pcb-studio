@@ -1,0 +1,26 @@
+{
+  "case": "case1",
+  "scope": "second strict CAM check on a real four-layer packet",
+  "commit": "55c30fee168b631dd388deaeb87a011c5e6345e9",
+  "identical_geometry_report": true,
+  "land_matches": 488,
+  "inputs_sha256": {
+    "routed.kicad_pcb": "0f138fcd1a58f5e1ec74012b61f41bd7a4b6cb4ff5927b8de3e1f65dd3be91a1",
+    "F_Cu.gbr": "9eeb8511607504bdfc4cc7dbe93978da369f80b3e37a4e015a945074eed82074",
+    "In1_Cu.gbr": "2df2cb2581771c8e47f6b7a1ef2e002a5ed76d8492f1dee6ee19c2d741d2c4c7",
+    "In2_Cu.gbr": "3ed27adc767ae56ce807ab10d88221ab790ab67332b73d24a21a0e0bdc47e1d0",
+    "B_Cu.gbr": "d753d0e6b326049ecee426384d85f128e2ffd9a24c77ead3bb37e67bca50ab5e"
+  },
+  "first_strict_pass": {
+    "wall_s": 24.326884,
+    "cpu_s": 24.22888
+  },
+  "fresh_independent_audit": {
+    "wall_s": 22.308737,
+    "cpu_s": 22.209861
+  },
+  "solver_reused_audit": {
+    "wall_s": 1.098957,
+    "cpu_s": 1.098767
+  }
+}

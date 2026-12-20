@@ -66,7 +66,7 @@ from cloud_pcb.verify_gate.gerber_drc import (
     _compute_min_annular_ring,
     _gerber_layer_union,
 )
-from cloud_pcb.verify_gate.fabrication_lands import PLATED_LANDS_GATE, audit_fabrication_lands
+from cloud_pcb.verify_gate.fabrication_lands import PLATED_LANDS_GATE, StrictCopperParser, audit_fabrication_lands
 from cloud_pcb.verify_gate.trace_widths import MINIMUM_TRACK_WIDTH_MM, TRACK_WIDTH_GATE, audit_trace_width_file
 from contracts.schemas import NetClassRule, RoutingBenchmark, save_json
 from cloud_pcb.general_solver.topology import analyze_topology, macro_targets
@@ -2216,25 +2216,33 @@ def _audit_blind_output(
     pours: dict[str, Any],
     gerber_dir: Path,
     H: float,
+    *,
+    copper_parser: StrictCopperParser | None = None,
 ) -> dict[str, Any]:
     """Run strict independent PyGerber + Gerbonara + Shapely LVS/DRC + GND continuity audit."""
     pygerber_ok: dict[str, bool] = {}
     cu_unions: dict[str, Any] = {}
     flashes: dict[str, list[Any]] = {}
     circle_lands: dict[str, list[Any]] = {"F.Cu": [], "B.Cu": []}
+    if copper_parser is None:
+        copper_parser = StrictCopperParser()
     for gname in ("F_Cu.gbr", "In1_Cu.gbr", "In2_Cu.gbr", "B_Cu.gbr",
                   "F_Mask.gbr", "B_Mask.gbr", "F_Paste.gbr", "B_Paste.gbr",
                   "F_SilkS.gbr", "B_SilkS.gbr", "Edge_Cuts.gbr"):
         gp = gerber_dir / gname
+        layer = gname.removesuffix(".gbr").replace("_", ".")
         try:
-            PyGerberFile.from_file(gp).parse().get_info()
+            if layer in COPPER_LAYERS:
+                # Match the land verifier's UTF-8 input exactly, including line endings.
+                copper_parser.parse(gp.read_bytes().decode("utf-8"))
+            else:
+                PyGerberFile.from_file(gp).parse().get_info()
             pygerber_ok[gname] = True
         except Exception:
             pygerber_ok[gname] = False
         # This path just generated native absolute metric artwork, with no
         # image transform or negative image polarity. Only use strictly
         # parsed sides as candidates for analytic copper witnesses.
-        layer = gname.removesuffix(".gbr").replace("_", ".")
         lands = circle_lands.get(layer) if pygerber_ok[gname] else None
         u, fl, _ = _gerber_layer_union(gp, circle_lands=lands)
         cu_unions[gname] = u
@@ -3348,7 +3356,8 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         save_json(outdir/'router_processes.json', router_processes)
 
     gerbers = _export_blind_gerbers(routed_board, board_poly, pours, H, gerber_dir)
-    audit = _audit_blind_output(routed_board, board_poly, pours, gerber_dir, H)
+    copper_parser = StrictCopperParser(reuse=True)
+    audit = _audit_blind_output(routed_board, board_poly, pours, gerber_dir, H, copper_parser=copper_parser)
     independent = audit_general_board(routed_board, spec, placed, keepouts)
 
     dense_escape_evidence = None
@@ -3446,7 +3455,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
                     notes=f"rc=0, raw_violations={fr_stats.get('violations', 'NA')}, real_violations={spacing['real_count']}, layers={cand_ses_info.get('layers_used')}; dense_escape_repair candidate accepted",
                 )
                 gerbers = _export_blind_gerbers(routed_board, board_poly, pours, H, gerber_dir)
-                audit = _audit_blind_output(routed_board, board_poly, pours, gerber_dir, H)
+                audit = _audit_blind_output(routed_board, board_poly, pours, gerber_dir, H, copper_parser=copper_parser)
                 independent = audit_general_board(routed_board, spec, placed, keepouts)
                 dense_escape_evidence["status"] = "accepted"
             else:
@@ -3459,7 +3468,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     routed_pcb = outdir / "routed.kicad_pcb"
     routed_board.to_file(str(routed_pcb))
     audit['track_widths'] = audit_trace_width_file(routed_pcb, MINIMUM_TRACK_WIDTH_MM)
-    audit['fabrication_lands'] = audit_fabrication_lands(routed_pcb, gerber_dir, y_flip_mm=H)
+    audit['fabrication_lands'] = audit_fabrication_lands(routed_pcb, gerber_dir, y_flip_mm=H, copper_parser=copper_parser)
 
     from cloud_pcb.general_solver.assembly import export_assembly
     audit['legacy_projected_lvs_opens']=audit['lvs_opens']
