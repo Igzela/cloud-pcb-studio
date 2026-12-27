@@ -37,11 +37,11 @@ python -m scripts.optimize_pcb status
 source scripts/env.sh
 python -m scripts.optimize_pcb run \
   --label my-generic-change \
-  --variant placement-recovery \
+  --variant dense-escape-repair \
   --hypothesis '说明改动依据、预期改善指标和适用条件'
 ```
 
-当前回归产物使用 `placement-recovery`。命令省略 `--variant` 时使用原有的 `stable`。首个电源语义实验可单独复现：
+当前回归产物（`20261122T134458373666Z-exact-geometry-and-micro-escape`）使用 `dense-escape-repair`（历史记录曾使用 `placement-recovery` / `direct-repair`）。命令省略 `--variant` 时使用原有的 `stable`；添加 `--no-promote` 时仅写入本轮记录并计算 `decision.eligible_for_baseline`（记录 `promoted: false` 与 `promotion_skipped_reason: "no_promote"`），不改写 `state.json` 或 `last_run.json`。首个电源语义实验可单独复现：
 
 ```bash
 source scripts/env.sh

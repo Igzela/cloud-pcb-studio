@@ -1,4 +1,4 @@
-> **Current handoff — 2026-11-18:** The latest five-board run recorded **171 passing tests in 74.37 s**. The candidate closed the remaining Case 4 connection and became the new regression baseline. Case 3 and 5 still have open networks, and the RF, mechanical and board-edge findings remain in the reports. [Handoff guide](docs/repository-handoff.zh-CN.md) · [Measured round](docs/optimization-direct-repair.zh-CN.md)
+> **Current handoff — `main` `8742076` (`#68`):** Pre-Phase-0 suite recorded **608 passed, 1 skipped** (`tests/test_unsupported_pad_offsets.py:80`, requires native KiCad DRC). The active seven-board regression baseline in `artifacts/optimization/state.json` is `20261122T134458373666Z-exact-geometry-and-micro-escape` (`dense-escape-repair`, `300 passed` when recorded). Under `#68` post-cut LVS measurement, `case5` opens/shorts shift `1/0 → 6/0` (`unrouted=1`, nominal opens unchanged at `1`) and `case11` shifts `0/0 → 2/0` (`unrouted=0`, nominal opens empty). The `gemini-4-hydrogen` external reference workflow is excluded from the autonomous optimization loop. [Handoff guide](docs/repository-handoff.zh-CN.md) · [Optimization workflow](docs/optimization-workflow.zh-CN.md)
 
 <div align="center">
 
@@ -67,11 +67,10 @@ R/L/C endpoints, from board-level distribution. Unknown-current local domains
 have an independent routing intent; backbone and explicit current/width
 requirements retain priority. Scope and width provenance remain in the output.
 
-For the user-selected independent Gemini reference, use
-`scripts.run_gemini_reference` with model `gemini-4-hydrogen` and a runtime
-credential. It sends anonymous blind input and records API provenance; it does
-not treat a generated placement proposal as a routed or verified reference.
-See [the external-reference protocol](docs/gemini-reference.zh-CN.md).
+The historical `scripts.run_gemini_reference` (`gemini-4-hydrogen`) external
+reference workflow is **excluded from the autonomous optimization loop** and is
+not run during automated tuning or baseline promotion. See
+[the historical external-reference protocol](docs/gemini-reference.zh-CN.md).
 
 `scripts/run_blind_v3.py` is retained as the historical experiment entry point;
 it writes the fixed v3 directories. Use `scripts.optimize_pcb` for daily work

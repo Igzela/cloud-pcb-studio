@@ -17,12 +17,48 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def _exposed_regression_paths():
+    suite_path = ROOT / 'benchmark_case/optimization_suite.json'
+    if not suite_path.is_file():
+        return []
+    suite = json.loads(suite_path.read_text())
+    root = ROOT.resolve()
+    paths = []
+    for case in suite.get('cases', []):
+        if case.get('split') != 'regression':
+            continue
+        exposure_rel = case.get('exposure_manifest')
+        if exposure_rel:
+            exposure_path = (root / exposure_rel).resolve()
+            if not exposure_path.is_relative_to(root) or not exposure_path.is_file():
+                raise ValueError(f'unsafe or missing exposure manifest: {exposure_rel}')
+            exposure = json.loads(exposure_path.read_text())
+            if exposure.get('status') != 'unsealed':
+                continue
+            paths.append(exposure_path)
+        spec_rel = case.get('spec')
+        if spec_rel:
+            spec_path = (root / spec_rel).resolve()
+            if not spec_path.is_relative_to(root) or not spec_path.is_file():
+                raise ValueError(f'unsafe or missing regression spec: {spec_rel}')
+            paths.append(spec_path)
+    return paths
+
+
 def code_fingerprint():
-    paths=[]
-    for base in ('cloud_pcb','contracts','scripts','tests'):
-        paths.extend(p for p in (ROOT/base).rglob('*') if p.suffix in ('.py','.mjs','.sh') and '__pycache__' not in p.parts)
-    paths.extend(ROOT/n for n in ('requirements.txt','package.json','package-lock.json','bin/fastroute','bin/freerouting-cli','bin/chromium'))
-    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths)}
+    root = ROOT.resolve()
+    paths = []
+    for base in ('cloud_pcb', 'contracts', 'scripts', 'tests'):
+        paths.extend(p.resolve() for p in (root / base).rglob('*') if p.suffix in ('.py', '.mjs', '.sh') and '__pycache__' not in p.parts)
+    workflows = root / '.github' / 'workflows'
+    if workflows.is_dir():
+        paths.extend(p.resolve() for p in workflows.rglob('*') if p.is_file() and p.suffix in ('.yml', '.yaml'))
+    for name in ('pyproject.toml', 'requirements.txt', 'package.json', 'package-lock.json', 'bin/fastroute', 'bin/freerouting-cli', 'bin/chromium'):
+        candidate = (root / name).resolve()
+        if name != 'pyproject.toml' or candidate.is_file():
+            paths.append(candidate)
+    paths.extend(_exposed_regression_paths())
+    return {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(paths))}
 
 
 def run_all():

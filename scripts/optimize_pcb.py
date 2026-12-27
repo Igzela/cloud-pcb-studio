@@ -264,6 +264,33 @@ def write_round_record(directory, manifest, result, source_archive):
     return dict(format='optimization_round', manifest=str(path.relative_to(ROOT)), sha256=digest(path))
 
 
+def _probe_tool_runtime(executable, version_args=('--version',)):
+    if not executable:
+        return dict(present=False, path=None, version=None, sha256=None)
+    path = Path(executable)
+    version = None
+    try:
+        completed = subprocess.run(
+            [str(path), *version_args],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        output = (completed.stdout or '') + '\n' + (completed.stderr or '')
+        lines = [line.strip() for line in output.splitlines() if line.strip()]
+        version = next((line for line in lines if any(ch.isalnum() for ch in line)), None)
+    except (OSError, subprocess.SubprocessError):
+        version = None
+    sha256 = None
+    try:
+        if path.is_file():
+            sha256 = digest(path)
+    except OSError:
+        sha256 = None
+    return dict(present=True, path=str(path), version=version, sha256=sha256)
+
+
 def round_runtime():
     packages = sorted((dist.metadata.get('Name', ''), str(dist.version), dist.read_text('RECORD') or '')
                       for dist in distributions())
@@ -271,9 +298,17 @@ def round_runtime():
     for name in ('python', 'fastroute', 'freerouting-cli'):
         executable = shutil.which(name)
         tools[name] = digest(executable) if executable else None
+    chromium_path = ROOT / 'bin/chromium'
+    chromium = str(chromium_path) if chromium_path.is_file() and os.access(chromium_path, os.X_OK) else shutil.which('chromium')
+    toolchain = {
+        'node': _probe_tool_runtime(shutil.which('node')),
+        'chromium': _probe_tool_runtime(chromium),
+        'ngspice': _probe_tool_runtime(shutil.which('ngspice')),
+        'kicad-cli': _probe_tool_runtime(shutil.which('kicad-cli')),
+    }
     return dict(python=sys.version, platform=platform.platform(),
                 python_executable_sha256=digest(sys.executable), python_packages_sha256=digest_bytes(packages),
-                solver_executables_sha256=tools)
+                solver_executables_sha256=tools, toolchain=toolchain)
 
 
 def resume_file(path):
@@ -389,13 +424,17 @@ def verify_reused_artifacts(entry, donor_artifacts):
 
 
 def run_round(args):
+    case_timeout = getattr(args, 'case_timeout', None)
+    if not isinstance(case_timeout, int) or isinstance(case_timeout, bool) or case_timeout < 1:
+        raise ValueError('case timeout must be a positive integer')
+    no_promote = bool(getattr(args, 'no_promote', False))
     suite=read_suite(args.suite);pointer=active_pointer(suite)
     all_ids={c['id'] for c in suite['cases'] if c['split']=='regression'}
     selected=all_ids if args.cases=='all' else set(args.cases.split(','))
     if not selected or not selected.issubset(all_ids):raise ValueError('run accepts exposed regression IDs only; sealed holdouts cannot be optimization cases')
     if not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,47}',args.label):raise ValueError('label must be a short lowercase filename token')
     snapshot=source_snapshot(args.suite)
-    experiment = dict(code=snapshot, variant=args.variant, inputs={c['id']:c['spec_sha256'] for c in suite['cases'] if c['id'] in selected}, case_timeout_s=args.case_timeout)
+    experiment = dict(code=snapshot, variant=args.variant, inputs={c['id']:c['spec_sha256'] for c in suite['cases'] if c['id'] in selected}, case_timeout_s=case_timeout)
     jvm_runtime = None
     if args.variant in ('freerouting-jvm', 'direct-repair', 'placement-recovery', 'two-sided-recovery', 'dense-escape-repair'):
         from cloud_pcb.layout_route.freerouting_runtime import resolve_freerouting_jvm
@@ -511,6 +550,9 @@ def run_round(args):
         manifest['status']=result['status']='invalidated'
         result['decision']=manifest['decision']=dict(eligible_for_baseline=False,engineering_pass=None,reason=str(exc))
         result['failures'].append(dict(error=str(exc)))
+    if no_promote:
+        manifest['promoted'] = result['promoted'] = False
+        manifest['promotion_skipped_reason'] = result['promotion_skipped_reason'] = 'no_promote'
     new_pointer = write_round_record(directory, manifest, result, source_archive)
     promoted=False
     if result['decision'].get('eligible_for_baseline'):
@@ -523,11 +565,16 @@ def run_round(args):
             result['failures'].append(dict(error=reason))
             new_pointer = write_round_record(directory, manifest, result, source_archive)
         else:
-            state=json.loads(STATE.read_text()) if STATE.exists() else dict(history=[],active_baseline=pointer)
-            if state['active_baseline']!=pointer:raise RuntimeError('baseline changed concurrently')
-            state['history'].append(dict(at=now(),previous=pointer,new=new_pointer));state['active_baseline']=new_pointer;atomic_json(STATE,state);promoted=True
-    atomic_json(ROOT/'artifacts/optimization/last_run.json',dict(directory=str(directory.relative_to(ROOT)),manifest_sha256=new_pointer['sha256'],promoted=promoted))
-    print(json.dumps(dict(event='round_finish',status=manifest['status'],promoted=promoted,regressions=len(result['decision'].get('regressions',[])),improvements=len(result['decision'].get('improvements',[])),directory=str(directory.relative_to(ROOT)))),flush=True)
+            if not no_promote:
+                state=json.loads(STATE.read_text()) if STATE.exists() else dict(history=[],active_baseline=pointer)
+                if state['active_baseline']!=pointer:raise RuntimeError('baseline changed concurrently')
+                state['history'].append(dict(at=now(),previous=pointer,new=new_pointer));state['active_baseline']=new_pointer;atomic_json(STATE,state);promoted=True
+    if not no_promote:
+        atomic_json(ROOT/'artifacts/optimization/last_run.json',dict(directory=str(directory.relative_to(ROOT)),manifest_sha256=new_pointer['sha256'],promoted=promoted))
+    finish_event = dict(event='round_finish',status=manifest['status'],promoted=promoted,regressions=len(result['decision'].get('regressions',[])),improvements=len(result['decision'].get('improvements',[])),directory=str(directory.relative_to(ROOT)))
+    if no_promote:
+        finish_event['promotion_skipped_reason'] = 'no_promote'
+    print(json.dumps(finish_event),flush=True)
     return 0 if manifest['status']=='complete' else 1
 
 
@@ -541,6 +588,7 @@ def main():
     sub.add_parser('status');sub.add_parser('history')
     run=sub.add_parser('run');run.add_argument('--label',required=True);run.add_argument('--hypothesis',required=True);run.add_argument('--cases',default='all');run.add_argument('--case-timeout',type=int,default=900);run.add_argument('--variant',choices=('stable','supply-semantics','scoped-supply','octagonal-fanout','value-normalize','freerouting-jvm','direct-repair','placement-recovery','two-sided-recovery','dense-escape-repair'),default='stable')
     run.add_argument('--resume-from', type=Path, help='reuse verified case checkpoints from an unfinalized run directory')
+    run.add_argument('--no-promote', action='store_true', help='evaluate and write round records without updating state.json or last_run.json')
     args=parser.parse_args()
     if os.environ.get('PCB_STUDIO_ROOT')!=str(ROOT):parser.error('run source scripts/env.sh before invoking Python')
     if args.command=='history':
