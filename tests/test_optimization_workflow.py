@@ -165,7 +165,16 @@ def measurement(**kwargs):
     return metrics
 
 
-def stub_measure_drills(_report, pcb, _spec, *, verify_drills):
+def stub_measure_drills(
+    _report,
+    pcb,
+    _spec,
+    *,
+    verify_drills=False,
+    verify_lands=False,
+    require_land_report=False,
+    verify_npth_tracks=False,
+):
     assert verify_drills
     metrics = measurement()
     metrics['fabrication_drills'] = {
@@ -173,15 +182,43 @@ def stub_measure_drills(_report, pcb, _spec, *, verify_drills):
         'input_sha256': {name: digest(pcb.parent / relative)
                          for name, relative in FABRICATION_DRILL_ARTIFACTS.items()},
     }
+    if verify_lands or require_land_report:
+        copper = [pcb.parent / 'gerbers' / f'{layer}.gbr' for layer in ('F_Cu', 'In1_Cu', 'In2_Cu', 'B_Cu')]
+        metrics['fabrication_lands'] = {
+            'status': 'PASS',
+            'passed': True,
+            'y_flip_mm': 20.0,
+            'sha256': {str(path): digest(path) for path in (pcb, *copper)},
+            'layers': {},
+            'issues': [],
+        }
+    if verify_npth_tracks:
+        metrics['npth_tracks'] = {
+            'status': 'PASS',
+            'policy': 'internal_npth_mask_guard_default',
+            'not_applicable': False,
+            'required_mm': 0.25,
+            'measured_min_mm': 1.0,
+            'holes': 1,
+            'segments': 1,
+            'violations': [],
+            'issues': [],
+            'raw_overlap_count': 0,
+        }
     return metrics
 
 
 def write_stub_solver_outputs(directory, board):
+    (directory / 'solver.log').write_text('stub solver log')
+    (directory / 'assembly.html').write_text('<html></html>')
     (directory / 'blind_run_report.json').write_text(json.dumps(report()))
     (directory / 'routed.kicad_pcb').write_text(board)
-    (directory / 'gerbers').mkdir()
-    (directory / 'gerbers/PTH.drl').write_text('plated holes')
-    (directory / 'gerbers/NPTH.drl').write_text('nonplated holes')
+    gerbers = directory / 'gerbers'
+    gerbers.mkdir(exist_ok=True)
+    for name in GERBER_LAYERS:
+        (gerbers / name).write_text(f'stub {name}')
+    (gerbers / 'PTH.drl').write_text('plated holes')
+    (gerbers / 'NPTH.drl').write_text('nonplated holes')
 
 
 def test_an_aggregate_gain_cannot_hide_a_new_open_on_another_board():
@@ -486,13 +523,34 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
     monkeypatch.setattr(workflow, 'baseline_measurements', lambda *_: (
         {'board': measurement(opens=1, unrouted=1)}, {}, {'board': {'artifact_directory': 'historical'}},
     ))
-    def measure_then_mutate(report, pcb, spec, *, verify_drills):
-        metrics = stub_measure_drills(report, pcb, spec, verify_drills=verify_drills)
+    def measure_then_mutate(
+        report,
+        pcb,
+        spec,
+        *,
+        verify_drills=False,
+        verify_lands=False,
+        require_land_report=False,
+        verify_npth_tracks=False,
+    ):
+        metrics = stub_measure_drills(
+            report,
+            pcb,
+            spec,
+            verify_drills=verify_drills,
+            verify_lands=verify_lands,
+            require_land_report=require_land_report,
+            verify_npth_tracks=verify_npth_tracks,
+        )
         if mutation == 'drill_changed_in_review':
             (pcb.parent / 'gerbers/PTH.drl').write_text('changed after independent measurement')
         return metrics
 
     monkeypatch.setattr(workflow, 'report_metrics', measure_then_mutate)
+    monkeypatch.setattr(workflow, 'round_reference_pours', lambda *_: {
+        'status': 'UNKNOWN', 'net': None, 'layers': {},
+        'issues': ['Baseline missing'], 'baseline_issues': ['Baseline missing'], 'candidate_issues': [],
+    })
     audited = []
 
     def inspect_browser(directory):
@@ -554,11 +612,16 @@ def test_round_checks_copied_input_and_final_evidence_before_promotion(tmp_path,
     assert last_run['promoted'] is (error is None)
     if error:
         assert state == old_state
-        assert manifest['status'] == 'invalidated'
-        assert not manifest['decision']['eligible_for_baseline']
-        assert error in manifest['decision']['reason']
-        expected_integrity = 'verified' if mutation == 'drill_changed_in_review' else 'unverified'
-        assert workflow.latest_round_status()['integrity'] == expected_integrity
+        if mutation == 'drill_changed_in_review':
+            assert manifest['status'] == 'incomplete'
+            assert not manifest['decision']['eligible_for_baseline']
+            assert 'solver output bytes or file set changed during review' in manifest['cases'][0]['error']
+            assert workflow.latest_round_status()['integrity'] == 'verified'
+        else:
+            assert manifest['status'] == 'invalidated'
+            assert not manifest['decision']['eligible_for_baseline']
+            assert error in manifest['decision']['reason']
+            assert workflow.latest_round_status()['integrity'] == 'unverified'
     else:
         assert state['active_baseline']['sha256'] == digest(path)
         assert state['history'][0]['previous'] == old_pointer
@@ -588,6 +651,10 @@ def resume_round(tmp_path, monkeypatch):
         {case: {'artifact_directory': 'historical'} for case in selected},
     ))
     monkeypatch.setattr(workflow, 'report_metrics', stub_measure_drills)
+    monkeypatch.setattr(workflow, 'round_reference_pours', lambda *_: {
+        'status': 'UNKNOWN', 'net': None, 'layers': {},
+        'issues': ['Baseline missing'], 'baseline_issues': ['Baseline missing'], 'candidate_issues': [],
+    })
     audits = []
 
     def inspect(out):
@@ -925,8 +992,8 @@ def measured_opens(**components):
 @pytest.mark.parametrize('after', [dict(b=2, c=2), dict(c=2), dict(b=3)])
 def test_fewer_or_equal_opens_cannot_hide_a_new_or_worse_disconnect(after):
     baseline = measured_opens(a=2, b=2)
+    baseline['values']['ground_fill_deficit'] = 0.05
     candidate = measured_opens(**after)
-    candidate['values']['cap_distance_mm'] -= 1
     result = compare_candidate({'x': baseline}, {'x': candidate}, full_suite=True, tests_passed=True)
     assert not result['eligible_for_baseline']
     assert result['improvements']
@@ -956,7 +1023,7 @@ def compare_open_groups(old, new):
         row['pad_count'] = sum(map(len, groups))
         return result
     before, after = snapshot(old), snapshot(new)
-    after['values']['cap_distance_mm'] -= 1
+    before['values']['ground_fill_deficit'] = 0.05
     return compare_candidate({'x': before}, {'x': after}, full_suite=True, tests_passed=True)
 
 
@@ -1024,8 +1091,8 @@ def measured_shorts(tmp_path, *contacts):
 @pytest.mark.parametrize('extra', [(), (('B.Cu', 2, 3),)])
 def test_short_migration_blocks_promotion_even_if_count_falls(tmp_path, contact, extra):
     before = measured_shorts(tmp_path, ('F.Cu', 1, 2), *extra)
+    before['values']['ground_fill_deficit'] = 0.05
     after = measured_shorts(tmp_path, contact)
-    after['values']['cap_distance_mm'] -= 1
     result = compare_candidate({'x': before}, {'x': after}, full_suite=True, tests_passed=True)
     assert result['improvements'] and not result['invalid']
     assert not result['eligible_for_baseline']

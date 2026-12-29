@@ -7,6 +7,7 @@ import math
 import re
 import warnings
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,8 @@ from shapely.geometry import Point, Polygon
 from cloud_pcb.general_solver.semantics import local_pad_polygon
 from cloud_pcb.layout_route.dsn_ses_bridge import _rotate_kicad
 from cloud_pcb.verify_gate.gerber_drc import COPPER_LAYERS, _gerbonara_obj_to_shapely
+
+PLATED_LANDS_GATE = "plated_lands_match_gerbers"
 
 _OUTER = frozenset(("F.Cu", "B.Cu"))
 _PLATED_SHAPES = frozenset(("circle", "oval", "rect", "roundrect"))
@@ -132,7 +135,27 @@ def _read_plated_lands(text: str, y_flip_mm: float) -> tuple[tuple[str, ...], li
     return tuple(layer for layer in COPPER_LAYERS if layer in stack), lands
 
 
-def _read_artwork(text: str) -> tuple[list[tuple[int, str, Polygon]], list[tuple[int, Polygon]], GerberFile]:
+class StrictCopperParser:
+    """Optionally reuse successful PyGerber checks within one solver run."""
+
+    def __init__(self, *, reuse: bool = False) -> None:
+        self.parse = self._parse
+        if reuse:
+            self.parse = lru_cache(maxsize=len(COPPER_LAYERS))(self._parse)
+
+    @staticmethod
+    def _parse(text: str) -> None:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", SyntaxWarning)
+            warnings.simplefilter("ignore", PyparsingDeprecationWarning)
+            StrictGerber.from_str(text).parse(on_parser_error=OnParserErrorEnum.Raise).get_info()
+
+
+def _read_artwork(
+    text: str, copper_parser: StrictCopperParser | None = None,
+) -> tuple[list[tuple[int, str, Polygon]], list[tuple[int, Polygon]], GerberFile]:
+    if copper_parser is None:
+        copper_parser = StrictCopperParser()
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     if not lines or lines[-1] != "M02*" or any(lines.count(token) != 1
                                                  for token in ("M02*", "%MOMM*%", "%FSLAX45Y45*%")):
@@ -144,10 +167,10 @@ def _read_artwork(text: str) -> tuple[list[tuple[int, str, Polygon]], list[tuple
             continue
         if not (_PARAMETER.fullmatch(line) or _OPERATION.fullmatch(line)):
             raise ValueError(f"unsupported solver Gerber statement {line[:60]!r}")
+    copper_parser.parse(text)
     with warnings.catch_warnings():
         warnings.simplefilter("error", SyntaxWarning)
         warnings.simplefilter("ignore", PyparsingDeprecationWarning)
-        StrictGerber.from_str(text).parse(on_parser_error=OnParserErrorEnum.Raise).get_info()
         artwork = GerberFile.from_string(text)
     if artwork.import_settings.unit != MM or not artwork.import_settings.is_absolute:
         raise ValueError("Gerber reader did not retain the solver units or coordinate mode")
@@ -214,8 +237,12 @@ def _layer_evidence(layer: str, lands: list[_Land], candidates, clears) -> tuple
                 findings=findings), matches
 
 
-def audit_fabrication_lands(pcb: Path, gerbers: Path, *, y_flip_mm: float) -> dict[str, Any]:
+def audit_fabrication_lands(
+    pcb: Path, gerbers: Path, *, y_flip_mm: float, copper_parser: StrictCopperParser | None = None,
+) -> dict[str, Any]:
     """Read both saved inputs and report per-layer plated-land correspondence."""
+    if copper_parser is None:
+        copper_parser = StrictCopperParser()
     issues: list[dict[str, str]] = []
     reports: dict[str, Any] = {}
     inputs: dict[str, str] = {}
@@ -239,7 +266,7 @@ def audit_fabrication_lands(pcb: Path, gerbers: Path, *, y_flip_mm: float) -> di
     for layer in layers:
         path = gerbers / (layer.replace(".", "_") + ".gbr")
         try:
-            candidates, clears, _ = _read_artwork(read(path))
+            candidates, clears, _ = _read_artwork(read(path), copper_parser)
             reports[layer], _ = _layer_evidence(layer, lands, candidates, clears)
         except (OSError, ValueError, TypeError, AttributeError, KeyError, SyntaxError, SyntaxWarning, ParseBaseException, GEOSException) as exc:
             issues.append(dict(path=str(path), reason=str(exc)))
