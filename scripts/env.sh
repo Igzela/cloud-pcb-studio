@@ -14,6 +14,7 @@ mkdir -p "$PCB_STUDIO_ROOT/.run/home/.config" \
 export HOME="$PCB_STUDIO_ROOT/.run/home"
 export XDG_CONFIG_HOME="$PCB_STUDIO_ROOT/.run/home/.config"
 export XDG_CACHE_HOME="$PCB_STUDIO_ROOT/.run/cache"
+export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$PCB_STUDIO_ROOT/.run/cache/ms-playwright}"
 export XDG_DATA_HOME="$PCB_STUDIO_ROOT/.run/home/.local/share"
 export XDG_STATE_HOME="$PCB_STUDIO_ROOT/.run/home/.local/state"
 export MPLCONFIGDIR="$PCB_STUDIO_ROOT/.run/mpl"
