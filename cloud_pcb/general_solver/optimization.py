@@ -14,7 +14,18 @@ from pathlib import Path
 
 from cloud_pcb.verify_gate.differential_paths import TERMINAL_PAD_BYPASS
 from cloud_pcb.verify_gate.fabrication_drills import FABRICATION_DRILL_ARTIFACTS, FABRICATION_DRILL_GATE, audit_fabrication_drill_files
+from cloud_pcb.verify_gate.fabrication_lands import PLATED_LANDS_GATE, audit_fabrication_lands
+from cloud_pcb.verify_gate.npth_tracks import (
+    NPTH_CLEARANCE_MM,
+    NPTH_CLEARANCE_POLICY,
+    NPTH_WATCH_TIERS_MM,
+    audit_npth_tracks_with_watch,
+)
+from cloud_pcb.verify_gate.reference_pours import AREA_PRECISION
 from cloud_pcb.verify_gate.trace_widths import MINIMUM_TRACK_WIDTH_MM, TRACK_WIDTH_GATE, audit_trace_width_file
+
+NPTH_TRACKS_GATE = 'npth_tracks_clear_025'
+NPTH_NO_PAIRS_ISSUE = 'No measurable NPTH and straight segment pairs'
 
 GERBER_LAYERS = frozenset(f'{side}_{kind}.gbr' for side in ('F','B') for kind in ('Cu','Mask','Paste','SilkS')) | {'In1_Cu.gbr','In2_Cu.gbr','Edge_Cuts.gbr'}
 HARD_METRICS = ('unrouted', 'opens', 'shorts', 'spacing', 'via_in_pad', 'gerber_failures', 'annular_failures', 'silk_overlap_mm2', 'edge_deficit_mm', 'rf_failures', 'mechanical_collisions', 'unverified_envelopes')
@@ -56,7 +67,34 @@ def input_conflicts(spec, clearance_mm=.5):
     return result
 
 
-def report_metrics(report, pcb=None, spec=None, *, verify_drills=False):
+def _fabrication_land_evidence(audit):
+    """Compare by artifact name so a verified packet can be moved or resumed."""
+    inputs = audit['sha256']
+    digests = {Path(path).name: value for path, value in inputs.items()}
+    if len(digests) != len(inputs):
+        raise ValueError('duplicate fabrication land evidence filenames')
+    return audit['status'], audit['passed'], audit['y_flip_mm'], digests, audit['layers']
+
+
+def _npth_is_not_applicable(report):
+    return (
+        report.get('status') == 'UNKNOWN'
+        and report.get('holes') == 0
+        and not report.get('violations')
+        and report.get('issues') == [NPTH_NO_PAIRS_ISSUE]
+    )
+
+
+def report_metrics(
+    report,
+    pcb=None,
+    spec=None,
+    *,
+    verify_drills=False,
+    verify_lands=False,
+    require_land_report=False,
+    verify_npth_tracks=False,
+):
     """Recompute safety facts from raw audit fields; missing evidence is an error."""
     errors=[]; values={k:None for k in HARD_METRICS + QUALITY_METRICS + ('wirelength_mm',)}
     published_audit = report.get('audit', {})
@@ -127,16 +165,65 @@ def report_metrics(report, pcb=None, spec=None, *, verify_drills=False):
             measured_audit = {key: drills[key] for key in ('passed', 'groups', 'issues')}
             if gates.get(FABRICATION_DRILL_GATE) is not drills['passed'] or published_audit.get('fabrication_drills') != measured_audit:
                 errors.append('reported fabrication drill evidence contradicts the serialized PCB or drill files')
+    land_claimed = PLATED_LANDS_GATE in gates or 'fabrication_lands' in published_audit
+    if verify_lands or land_claimed or require_land_report:
+        if pcb is not None and spec is not None:
+            try:
+                height = float(spec['board_outline_mm']['height'])
+            except (KeyError, TypeError, ValueError, OverflowError):
+                height = math.nan
+            path = Path(pcb)
+            lands = audit_fabrication_lands(path, path.parent / 'gerbers', y_flip_mm=height)
+            derived['fabrication_lands'] = lands
+            if not lands['passed']:
+                failed.add(PLATED_LANDS_GATE)
+            if lands['issues']:
+                errors.append('fabrication land evidence incomplete in the saved PCB and Gerbers')
+            if land_claimed or require_land_report:
+                try:
+                    claimed = published_audit['fabrication_lands']
+                    matches = (gates.get(PLATED_LANDS_GATE) is lands['passed']
+                               and claimed['passed'] is lands['passed']
+                               and not claimed['issues']
+                               and _fabrication_land_evidence(claimed) == _fabrication_land_evidence(lands))
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    matches = False
+                if not matches:
+                    errors.append('reported fabrication land gate or audit missing or inconsistent with the saved PCB and Gerbers')
+        else:
+            failed.add(PLATED_LANDS_GATE)
+            errors.append('serialized PCB, Gerbers and specification required for fabrication land verification')
+    if verify_npth_tracks:
+        if pcb is None:
+            npth = dict(status='UNKNOWN', required_mm=NPTH_CLEARANCE_MM, measured_min_mm=None,
+                        holes=0, segments=0, violations=[], issues=['serialized PCB required'])
+        else:
+            npth = audit_npth_tracks_with_watch(Path(pcb), NPTH_CLEARANCE_MM, watch_thresholds_mm=NPTH_WATCH_TIERS_MM)
+        not_applicable = _npth_is_not_applicable(npth)
+        npth['policy'] = NPTH_CLEARANCE_POLICY
+        npth['not_applicable'] = not_applicable
+        npth['raw_overlap_count'] = sum(1 for v in npth['violations'] if v['clearance_mm'] <= 0.0)
+        derived['npth_tracks'] = npth
+        if npth['status'] == 'FAIL':
+            failed.add(NPTH_TRACKS_GATE)
+        elif npth['status'] == 'UNKNOWN' and not not_applicable:
+            failed.add(NPTH_TRACKS_GATE)
+            errors.append('NPTH-to-track clearance could not be verified: ' + '; '.join(npth['issues']))
     if pcb is None and spec is not None and ('nets' in spec or spec.get('components')):
         failed.add('terminal_inventory_matches')
         errors.append('serialized PCB required to verify declared terminals')
     if pcb is not None and spec is not None:
-        from kiutils.board import Board
         from cloud_pcb.general_solver.compare_reference import _extract_metrics
         from cloud_pcb.verify_gate.differential_paths import measure_differential_paths
-        from cloud_pcb.verify_gate.terminal_inventory import audit_terminal_inventory
-        board = Board.from_file(str(pcb))
-        if 'nets' in spec or spec.get('components'):
+        from cloud_pcb.verify_gate.terminal_inventory import audit_terminal_inventory, read_terminal_board
+        try:
+            board = read_terminal_board(pcb)
+        except (OSError, ValueError) as exc:
+            board = None
+            derived['terminal_inventory'] = dict(status='UNKNOWN', passed=False, error=str(exc))
+            failed.add('terminal_inventory_matches')
+            errors.append('serialized PCB failed strict terminal reader: ' + str(exc))
+        if board is not None and ('nets' in spec or spec.get('components')):
             inventory = audit_terminal_inventory(board, spec)
             derived['terminal_inventory'] = inventory
             if not inventory['passed']:
@@ -161,15 +248,16 @@ def report_metrics(report, pcb=None, spec=None, *, verify_drills=False):
                             failed.add(gate)
                         if field in saved['mismatches']:
                             errors.append('serialized PCB contradicts reported ' + field)
-        measured=_extract_metrics(Path(pcb),'optimization candidate',spec=spec,independent_audit=False)
-        values['cap_distance_mm']=measured['avg_decoupling_dist_mm']; values['wirelength_mm']=measured['total_wirelength_mm']
-        if spec.get('design_requirements', {}).get('differential_pairs'):
+        if board is not None:
+            measured=_extract_metrics(Path(pcb),'optimization candidate',spec=spec,independent_audit=False)
+            values['cap_distance_mm']=measured['avg_decoupling_dist_mm']; values['wirelength_mm']=measured['total_wirelength_mm']
+        if board is not None and spec.get('design_requirements', {}).get('differential_pairs'):
             derived['differential_paths'] = measure_differential_paths(board, spec)
     return dict(values=values, failed_gates=sorted(failed), hard_pass=not errors and bool(gates) and not failed,
                 evidence_errors=errors, **derived)
 
 
-def _compare_differential_paths(case, before, after, regressions, improvements, invalid):
+def _compare_differential_paths(case, before, after, regressions, improvements, invalid, differential_unknown):
     """Require retained evidence and compare excess skew only beyond measurement bounds."""
     candidates = {(pair['pos_net'], pair['neg_net']): pair for pair in after.get('differential_paths', {}).get('pairs', [])}
     bypasses = {key for key, current in candidates.items() if current.get('reason_code') == TERMINAL_PAD_BYPASS}
@@ -185,6 +273,24 @@ def _compare_differential_paths(case, before, after, regressions, improvements, 
                 invalid.append(dict(case=case, pair=list(key), reason='known terminal copper bypass remains unresolved'))
             continue
         if pair['status'] == 'UNKNOWN':
+            if current is None or current['max_skew_mm'] != pair['max_skew_mm']:
+                invalid.append(dict(case=case, pair=list(key), reason='differential path evidence unavailable or changed'))
+            elif current['status'] == 'UNKNOWN':
+                old_sig = (pair.get('reason'), pair.get('reason_code'), pair.get('max_skew_mm'))
+                new_sig = (current.get('reason'), current.get('reason_code'), current.get('max_skew_mm'))
+                if old_sig == new_sig:
+                    differential_unknown.append(dict(
+                        case=case, pair=list(key), max_skew_mm=pair.get('max_skew_mm'),
+                        reason=pair.get('reason'), reason_code=pair.get('reason_code'),
+                    ))
+                else:
+                    invalid.append(dict(case=case, pair=list(key), reason='differential path UNKNOWN reason changed'))
+            elif current['status'] == 'FAIL':
+                regressions.append(dict(case=case, pair=list(key), metric='differential_skew_status', before='UNKNOWN', after='FAIL'))
+            elif current['status'] == 'PASS':
+                improvements.append(dict(case=case, pair=list(key), metric='differential_skew_status', before='UNKNOWN', after='PASS'))
+            else:
+                invalid.append(dict(case=case, pair=list(key), reason='differential path evidence has unexpected status'))
             continue
         if current is None or current['status'] == 'UNKNOWN' or current['max_skew_mm'] != pair['max_skew_mm']:
             invalid.append(dict(case=case, pair=list(key), reason='known differential path evidence unavailable or changed'))
@@ -315,28 +421,162 @@ def _compare_open_nets(case, before, after, regressions, invalid):
             _check_pad_groups(case, net, old_rows[net], new_rows[net], regressions, invalid)
 
 
-def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
+def _refill_tie_areas(entry):
+    if not isinstance(entry, dict) or entry.get('status') != 'TIED':
+        return {}
+    totals = {}
+    for tie in entry.get('ties', []):
+        key = (tie['other_net'], tie['priority'])
+        totals[key] = totals.get(key, 0.0) + float(tie['overlap_mm2'])
+    return totals
+
+
+def _compare_reference_pours(case, comparison, regressions, invalid, unknown, preexisting_ties):
+    if comparison is None:
+        invalid.append(dict(case=case, reason='saved reference copper comparison missing'))
+        return
+    candidate_issues = comparison.get('candidate_issues', [])
+    if candidate_issues:
+        invalid.append(dict(case=case, reason='candidate saved reference copper unavailable', details=candidate_issues))
+    if comparison.get('issues'):
+        unknown.append(dict(case=case, issues=comparison['issues']))
+    for layer, row in comparison['layers'].items():
+        prio = row.get('refill_priority')
+        if isinstance(prio, dict):
+            base_p, cand_p = prio.get('baseline') or {}, prio.get('candidate') or {}
+            if cand_p.get('status') == 'UNKNOWN':
+                base_issues = base_p.get('issues', [])
+                cand_issues = cand_p.get('issues', [])
+                if base_p.get('status') == 'UNKNOWN' and base_issues and sorted(cand_issues) == sorted(base_issues):
+                    unknown.append(dict(case=case, layer=layer, refill_priority_status='UNKNOWN',
+                                        baseline_issues=base_issues, candidate_issues=cand_issues))
+                else:
+                    invalid.append(dict(case=case, layer=layer, reason='candidate refill priority unknown',
+                                        details=cand_issues))
+            elif base_p.get('status') == 'UNKNOWN':
+                unknown.append(dict(case=case, layer=layer, refill_priority_baseline_status='UNKNOWN',
+                                    issues=base_p.get('issues', [])))
+            if cand_p.get('status') == 'TIED':
+                old_ties = _refill_tie_areas(base_p)
+                for (other_net, level), area in sorted(_refill_tie_areas(cand_p).items()):
+                    if (other_net, level) not in old_ties or area > old_ties[(other_net, level)] + 1e-8:
+                        regressions.append(dict(
+                            case=case, layer=layer, metric='refill_priority_overlap_mm2',
+                            other_net=other_net, priority=level,
+                            before=old_ties.get((other_net, level), 0.0), after=area,
+                        ))
+                    else:
+                        preexisting_ties.append(dict(
+                            case=case, layer=layer, other_net=other_net, priority=level,
+                            baseline_overlap_mm2=old_ties[(other_net, level)], candidate_overlap_mm2=area,
+                        ))
+        measured = row.get('status') == 'MEASURED'
+        previous = row.get('baseline_status', 'MEASURED' if measured else None)
+        current = row.get('candidate_status', 'MEASURED' if measured else None)
+        if not measured:
+            unknown.append(dict(case=case, layer=layer, baseline_status=previous, candidate_status=current,
+                                issues=row.get('issues', [])))
+            historical_gap = (previous in ('UNKNOWN', 'MISSING') and current == 'MEASURED') or (
+                previous == current == 'MISSING')
+            if not historical_gap and not candidate_issues:
+                invalid.append(dict(case=case, layer=layer, reason='saved reference copper comparison unavailable'))
+            continue
+        old, new, delta = (row.get(name) for name in ('baseline_area_mm2', 'candidate_area_mm2', 'change_mm2'))
+        if (previous != 'MEASURED' or current != 'MEASURED'
+                or not all(type(value) in (int, float) and -math.inf < value < math.inf for value in (old, new, delta))
+                or min(old, new) < 0
+                or abs(round(new - old - delta, AREA_PRECISION)) > 10 ** -AREA_PRECISION):
+            invalid.append(dict(case=case, layer=layer, reason='invalid saved reference copper area measurement'))
+            continue
+        if round(delta, AREA_PRECISION) < 0:
+            regressions.append(dict(case=case, layer=layer, metric='reference_copper_area_mm2', before=old, after=new,
+                                    change_mm2=delta))
+
+
+def _npth_violation_map(report):
+    by_key = {}
+    for row in report.get('violations', []):
+        axis = tuple(sorted(tuple(float(v) for v in pt) for pt in row['drill_axis_mm']))
+        key = (axis, row['layer'])
+        gap = float(row['clearance_mm'])
+        if key not in by_key or gap < by_key[key]:
+            by_key[key] = gap
+    return by_key
+
+
+def _compare_npth_tracks(case, before, after, regressions, invalid):
+    if 'npth_tracks' not in before and 'npth_tracks' not in after:
+        return
+    old_rep = before.get('npth_tracks')
+    new_rep = after.get('npth_tracks')
+    if new_rep is None:
+        invalid.append(dict(case=case, reason='NPTH-to-track evidence missing from candidate'))
+        return
+    if new_rep.get('status') == 'UNKNOWN' and not _npth_is_not_applicable(new_rep):
+        invalid.append(dict(case=case, reason='candidate NPTH-to-track evidence unavailable',
+                            details=new_rep.get('issues', [])))
+        return
+    if old_rep is None:
+        return
+    if old_rep.get('status') == 'UNKNOWN' and not _npth_is_not_applicable(old_rep):
+        invalid.append(dict(case=case, reason='baseline NPTH-to-track evidence unavailable',
+                            details=old_rep.get('issues', [])))
+        return
+    old_map = _npth_violation_map(old_rep)
+    new_map = _npth_violation_map(new_rep)
+    required = new_rep.get('required_mm', NPTH_CLEARANCE_MM)
+    for (axis, layer), new_gap in sorted(new_map.items()):
+        old_gap = old_map.get((axis, layer))
+        if old_gap is None:
+            regressions.append(dict(
+                case=case, metric='npth_track_violation', layer=layer,
+                drill_axis_mm=[list(p) for p in axis], before=None, after=new_gap,
+                required_mm=required, raw_overlap=new_gap <= 0.0,
+            ))
+        elif new_gap < old_gap - 1e-9:
+            regressions.append(dict(
+                case=case, metric='npth_track_clearance_mm', layer=layer,
+                drill_axis_mm=[list(p) for p in axis], before=old_gap, after=new_gap,
+                required_mm=required, raw_overlap=new_gap <= 0.0,
+            ))
+
+
+def compare_candidate(baseline, candidate, *, full_suite, tests_passed, reference_pours=None):
     """Per-case Pareto guard; aggregate gains cannot hide a board regression."""
     regressions=[]; improvements=[]; invalid=[]
+    reference_unknown = []
+    preexisting_ties = []
+    differential_unknown = []
     for case, before in baseline.items():
         if case not in candidate:invalid.append(dict(case=case,reason='case not evaluated'));continue
         after=candidate[case]
         _compare_open_nets(case, before, after, regressions, invalid)
         _compare_short_pairs(case, before, after, regressions, invalid)
+        _compare_npth_tracks(case, before, after, regressions, invalid)
         for stage,measurement in (('baseline',before),('candidate',after)):
             if measurement['evidence_errors']:invalid.append(dict(case=case,reason=stage+' evidence errors',details=measurement['evidence_errors']))
         if 'track_widths' in before and 'track_widths' not in after:
             invalid.append(dict(case=case, reason='minimum routed track width evidence missing from candidate'))
         if ('fabrication_drills' in before or 'fabrication_drills' in after) and after.get('fabrication_drills', {}).get('status') != 'PASS':
             invalid.append(dict(case=case, reason='independent fabrication drill evidence must pass for candidate'))
+        if 'fabrication_lands' in before or 'fabrication_lands' in after:
+            if after.get('fabrication_lands', {}).get('status') != 'PASS':
+                invalid.append(dict(case=case, reason='candidate fabrication lands did not pass'))
+        if reference_pours is not None:
+            _compare_reference_pours(case, reference_pours.get(case), regressions, invalid, reference_unknown, preexisting_ties)
         for gate in set(before['failed_gates']) ^ set(after['failed_gates']):
             change=dict(case=case,metric=gate,before=gate not in before['failed_gates'],after=gate not in after['failed_gates'])
             (regressions if gate in after['failed_gates'] else improvements).append(change)
-        names=list(HARD_METRICS+QUALITY_METRICS)
-        # A shorter incomplete board is not an optimization win. Wire length is
-        # comparable only when both runs have complete independent connectivity.
-        if all(v['values']['unrouted']==0 and v['values']['opens']==0 and v['values']['shorts']==0 for v in (before,after)):names.append('wirelength_mm')
-        _compare_differential_paths(case, before, after, regressions, improvements, invalid)
+        # Shorter wire length or closer decoupling caps on an incomplete board
+        # is not an optimization win; compare both only when connectivity is complete.
+        complete_connectivity = all(
+            v['values']['unrouted'] == 0 and v['values']['opens'] == 0 and v['values']['shorts'] == 0
+            for v in (before, after)
+        )
+        names = list(HARD_METRICS) + ['ground_fill_deficit']
+        if complete_connectivity:
+            names.extend(('cap_distance_mm', 'wirelength_mm'))
+        _compare_differential_paths(case, before, after, regressions, improvements, invalid, differential_unknown)
         for name in names:
             old,new=before['values'][name],after['values'][name]
             if old is None and new is None and name=='cap_distance_mm':continue
@@ -347,7 +587,14 @@ def compare_candidate(baseline, candidate, *, full_suite, tests_passed):
             (regressions if new>old else improvements).append(change)
     if set(candidate)!=set(baseline):invalid.append(dict(reason='dataset coverage mismatch'))
     eligible=full_suite and tests_passed and not invalid and not regressions and bool(improvements)
-    return dict(eligible_for_baseline=eligible,hard_gates_passed=full_suite and tests_passed and bool(candidate) and all(c['hard_pass'] for c in candidate.values()),engineering_pass=None,engineering_acceptance='not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence',regressions=regressions,improvements=improvements,invalid=invalid,full_suite=full_suite,tests_passed=tests_passed,policy='per-case Pareto: every safety/QoR metric non-worse; incomplete wire length never rewarded; improvement is not engineering acceptance')
+    result = dict(eligible_for_baseline=eligible,hard_gates_passed=full_suite and tests_passed and bool(candidate) and all(c['hard_pass'] for c in candidate.values()),engineering_pass=None,engineering_acceptance='not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence',regressions=regressions,improvements=improvements,invalid=invalid,full_suite=full_suite,tests_passed=tests_passed,policy='per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length and cap distance never rewarded; improvement is not engineering acceptance')
+    if differential_unknown or any('differential_paths' in item for item in (*baseline.values(), *candidate.values())):
+        result['differential_unknown'] = differential_unknown
+    if reference_pours is not None:
+        result['reference_copper_unknown'] = reference_unknown
+        result['preexisting_refill_priority_ties'] = preexisting_ties
+        result['policy'] += '; measured reference copper area must be retained independently on each layer and no new refill priority ties'
+    return result
 
 
 def triage(case, report, metrics, conflicts):
@@ -365,6 +612,13 @@ def triage(case, report, metrics, conflicts):
     drills = metrics.get('fabrication_drills', {})
     if drills.get('status') == 'FAIL':
         add('fabrication_drills', 0, 'verification', '核对制板钻孔与实际板文件', drills)
+    lands = metrics.get('fabrication_lands', {})
+    if lands.get('status') == 'FAIL':
+        add('fabrication_lands', 0, 'solver', '修复制板铜图中的镀通孔和过孔铜盘', lands.get('layers', {}))
+    npth = metrics.get('npth_tracks', {})
+    if npth.get('status') == 'FAIL':
+        priority = 0 if npth.get('raw_overlap_count', 0) > 0 else 1
+        add('npth_tracks', priority, 'solver', '修复非镀通孔到走线净空（internal_npth_mask_guard_default 0.25mm）', npth)
     if values['opens'] or values['unrouted']:add('connectivity',1,'solver','按独立 LVS 断开组诊断布线拥塞',dict(unrouted=values['unrouted'],opens=independent.get('lvs_opens',[]),routing_candidates=report.get('routing_candidates',[])))
     differential_pairs = metrics.get('differential_paths', {}).get('pairs', [])
     skew_failures = [pair for pair in differential_pairs if pair['status'] == 'FAIL']

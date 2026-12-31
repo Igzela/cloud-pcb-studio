@@ -63,7 +63,14 @@ def _prepare_stub_round(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, prec
         ),
     )
     monkeypatch.setattr(workflow, "report_metrics", stub_measure_drills)
-    monkeypatch.setattr(workflow, "round_reference_pours", lambda *_: {"status": "UNKNOWN", "net": None, "layers": {}, "issues": []})
+    monkeypatch.setattr(workflow, "round_reference_pours", lambda *_: {
+        "status": "UNKNOWN",
+        "net": None,
+        "layers": {},
+        "issues": ["Baseline missing"],
+        "baseline_issues": ["Baseline missing"],
+        "candidate_issues": [],
+    })
     monkeypatch.setattr(workflow, "inspect_browser", lambda _: {"passed": True})
     monkeypatch.setattr(workflow, "round_runtime", lambda: {
         "python": "3.12-test",

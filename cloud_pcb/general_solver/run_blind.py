@@ -69,6 +69,7 @@ from cloud_pcb.verify_gate.gerber_drc import (
     _compute_min_annular_ring,
     _gerber_layer_union,
 )
+from cloud_pcb.verify_gate.fabrication_lands import PLATED_LANDS_GATE, StrictCopperParser, audit_fabrication_lands
 from cloud_pcb.verify_gate.trace_widths import MINIMUM_TRACK_WIDTH_MM, TRACK_WIDTH_GATE, audit_trace_width_file
 from contracts.schemas import NetClassRule, RoutingBenchmark, save_json
 from cloud_pcb.general_solver.topology import analyze_topology, macro_targets
@@ -2260,6 +2261,8 @@ def _audit_blind_output(
     pours: dict[str, Any],
     gerber_dir: Path,
     H: float,
+    *,
+    copper_parser: StrictCopperParser | None = None,
 ) -> dict[str, Any]:
     """Run strict independent PyGerber + Gerbonara + Shapely LVS/DRC + GND continuity audit."""
     require_centered_drill_pads(board)
@@ -2267,19 +2270,25 @@ def _audit_blind_output(
     cu_unions: dict[str, Any] = {}
     flashes: dict[str, list[Any]] = {}
     circle_lands: dict[str, list[Any]] = {"F.Cu": [], "B.Cu": []}
+    if copper_parser is None:
+        copper_parser = StrictCopperParser()
     for gname in ("F_Cu.gbr", "In1_Cu.gbr", "In2_Cu.gbr", "B_Cu.gbr",
                   "F_Mask.gbr", "B_Mask.gbr", "F_Paste.gbr", "B_Paste.gbr",
                   "F_SilkS.gbr", "B_SilkS.gbr", "Edge_Cuts.gbr"):
         gp = gerber_dir / gname
+        layer = gname.removesuffix(".gbr").replace("_", ".")
         try:
-            PyGerberFile.from_file(gp).parse().get_info()
+            if layer in COPPER_LAYERS:
+                # Match the land verifier's UTF-8 input exactly, including line endings.
+                copper_parser.parse(gp.read_bytes().decode("utf-8"))
+            else:
+                PyGerberFile.from_file(gp).parse().get_info()
             pygerber_ok[gname] = True
         except Exception:
             pygerber_ok[gname] = False
         # This path just generated native absolute metric artwork, with no
         # image transform or negative image polarity. Only use strictly
         # parsed sides as candidates for analytic copper witnesses.
-        layer = gname.removesuffix(".gbr").replace("_", ".")
         lands = circle_lands.get(layer) if pygerber_ok[gname] else None
         u, fl, _ = _gerber_layer_union(gp, circle_lands=lands)
         cu_unions[gname] = u
@@ -3361,7 +3370,8 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         save_json(outdir/'router_processes.json', router_processes)
 
     gerbers = _export_blind_gerbers(routed_board, board_poly, pours, H, gerber_dir)
-    audit = _audit_blind_output(routed_board, board_poly, pours, gerber_dir, H)
+    copper_parser = StrictCopperParser(reuse=True)
+    audit = _audit_blind_output(routed_board, board_poly, pours, gerber_dir, H, copper_parser=copper_parser)
     independent = audit_general_board(routed_board, spec, placed, keepouts)
 
     dense_escape_evidence = None
@@ -3457,7 +3467,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
                     notes=f"rc=0, raw_violations={fr_stats.get('violations', 'NA')}, real_violations={spacing['real_count']}, layers={cand_ses_info.get('layers_used')}; dense_escape_repair candidate accepted",
                 )
                 gerbers = _export_blind_gerbers(routed_board, board_poly, pours, H, gerber_dir)
-                audit = _audit_blind_output(routed_board, board_poly, pours, gerber_dir, H)
+                audit = _audit_blind_output(routed_board, board_poly, pours, gerber_dir, H, copper_parser=copper_parser)
                 independent = audit_general_board(routed_board, spec, placed, keepouts)
                 dense_escape_evidence["status"] = "accepted"
             else:
@@ -3470,11 +3480,26 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     routed_pcb = outdir / "routed.kicad_pcb"
     routed_board.to_file(str(routed_pcb))
     audit['track_widths'] = audit_trace_width_file(routed_pcb, MINIMUM_TRACK_WIDTH_MM)
+    audit['fabrication_lands'] = audit_fabrication_lands(routed_pcb, gerber_dir, y_flip_mm=H, copper_parser=copper_parser)
 
     from cloud_pcb.general_solver.assembly import export_assembly
+    # Two-step #68 prep: emit both nominal (uncut) and drilled=True (post-NPTH-cut) opens,
+    # keeping Epoch v1 nominal lvs_opens for serialized_electrical claim-vs-claim parity.
     audit['legacy_projected_lvs_opens']=audit['lvs_opens']
     audit['lvs_opens']=independent['lvs_opens']; audit['lvs_shorts']=independent['lvs_shorts']
-    audit['independent_4layer']=independent
+    independent_report = dict(independent, nominal_lvs_opens=independent['lvs_opens'])
+    try:
+        drilled_audit = audit_general_board(routed_board, spec, placed, keepouts, drilled=True)
+        independent_report['drilled_lvs_opens'] = drilled_audit['lvs_opens']
+        independent_report['drilled_lvs_open_locations'] = drilled_audit['lvs_open_locations']
+        audit['drilled_lvs_opens'] = drilled_audit['lvs_opens']
+        audit['drilled_lvs_status'] = 'MEASURED'
+    except (ValueError, KeyError) as exc:
+        independent_report['drilled_lvs_opens'] = None
+        audit['drilled_lvs_opens'] = None
+        audit['drilled_lvs_status'] = 'UNKNOWN'
+        audit['drilled_lvs_error'] = str(exc)
+    audit['independent_4layer']=independent_report
     assembly=export_assembly(routed_board,spec,placed,outdir)
     rf_unknown=rf_keepouts(spec,placed)[1]
     hard_gates={
@@ -3484,6 +3509,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         'independent_lvs_shorts_zero':not independent['lvs_shorts'],
         'nonthermal_via_in_pad_zero':not independent['via_in_pad_violations'],
         TRACK_WIDTH_GATE:audit['track_widths']['passed'],
+        PLATED_LANDS_GATE:audit['fabrication_lands']['passed'],
         'gerber_all_parsed':audit['pygerber_all_ok'],
         'annular_ring_ge_010':audit['min_annular_ring_mm'] is not None and audit['min_annular_ring_mm']>=.10 and audit['annular_ring_violations']==0,
         'silk_overlap_zero':audit['silk_to_mask_overlap_mm2']==0,

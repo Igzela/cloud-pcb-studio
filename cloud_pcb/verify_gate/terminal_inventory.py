@@ -5,7 +5,7 @@ from pathlib import Path
 from kiutils.board import Board
 from kiutils.utils.sexpr import parse_sexp
 
-_COPPER_LAYERS = ('*.Cu', 'F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')
+_COPPER_LAYERS = ('*.Cu', 'F&B.Cu', 'F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu')
 _PAD_TYPES = ('smd', 'thru_hole', 'connect')
 
 
@@ -30,7 +30,7 @@ def read_terminal_board(path):
         fields = [field for field in item[1:] if isinstance(field, list) and field]
         refs = [field[1] for field in fields if field[0] == 'property' and len(field) >= 2
                 and field[1] in ('Reference', 'reference')]
-        if len(set(refs)) != len(refs):
+        if len(refs) > 1:
             raise ValueError('repeated saved footprint reference property')
         for pad in (field for field in fields if field[0] == 'pad'):
             nets = [field for field in pad[1:] if isinstance(field, list) and field and field[0] == 'net']

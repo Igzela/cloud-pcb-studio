@@ -66,10 +66,17 @@ def _tracks(root):
                                               start_mm=a, end_mm=b)
 
 
-def audit_npth_tracks(path, minimum):
+NPTH_CLEARANCE_MM = 0.25
+NPTH_CLEARANCE_POLICY = 'internal_npth_mask_guard_default'
+NPTH_WATCH_TIERS_MM = (0.30, 0.50)
+
+
+def _audit_npth_tracks(path, minimum, watch_thresholds_mm=()):
     """No implicit fabrication limits. A failure remains visible on partial coverage."""
     report = dict(status='UNKNOWN', required_mm=None, measured_min_mm=None,
                   holes=0, segments=0, violations=[], issues=[])
+    watch = {f'{t:.2f}': dict(threshold_mm=t, violation_count=0, raw_overlap_count=0, affected_hole_layers=set())
+             for t in watch_thresholds_mm}
     try:
         _numbers([minimum], (1,))
         if minimum <= 0:
@@ -87,6 +94,7 @@ def audit_npth_tracks(path, minimum):
         if not holes or not tracks:
             report['issues'].append('No measurable NPTH and straight segment pairs')
         for axis, diameter, hole in holes:
+            hole_key = tuple(tuple(p) for p in hole['drill_axis_mm'])
             for line, width, track in tracks:
                 # Signed edge gap. Round off floating point noise below PCB coordinate precision.
                 gap = round(axis.distance(line) - (diameter + width) / 2, 12)
@@ -96,6 +104,13 @@ def audit_npth_tracks(path, minimum):
                     report['measured_min_mm'] = gap
                 if gap < minimum:
                     report['violations'].append(dict(**hole, **track, clearance_mm=gap))
+                for t in watch_thresholds_mm:
+                    if gap < t:
+                        bucket = watch[f'{t:.2f}']
+                        bucket['violation_count'] += 1
+                        if gap <= 0.0:
+                            bucket['raw_overlap_count'] += 1
+                        bucket['affected_hole_layers'].add((hole_key, track['layer']))
     except Exception as exc:
         # KiUtils also raises plain Exception on malformed S-expressions.
         report['issues'].append(str(exc) or 'Invalid board')
@@ -103,4 +118,24 @@ def audit_npth_tracks(path, minimum):
         report['status'] = 'FAIL'
     elif not report['issues']:
         report['status'] = 'PASS'
+    if watch_thresholds_mm:
+        report['watch_tiers'] = {
+            key: dict(
+                threshold_mm=bucket['threshold_mm'],
+                violation_count=bucket['violation_count'],
+                raw_overlap_count=bucket['raw_overlap_count'],
+                affected_hole_layer_count=len(bucket['affected_hole_layers']),
+            )
+            for key, bucket in watch.items()
+        }
     return report
+
+
+def audit_npth_tracks(path, minimum):
+    """No implicit fabrication limits. A failure remains visible on partial coverage."""
+    return _audit_npth_tracks(path, minimum)
+
+
+def audit_npth_tracks_with_watch(path, minimum, *, watch_thresholds_mm=NPTH_WATCH_TIERS_MM):
+    """Run audit_npth_tracks once and include non-gating watch-tier summaries."""
+    return _audit_npth_tracks(path, minimum, watch_thresholds_mm=tuple(watch_thresholds_mm))

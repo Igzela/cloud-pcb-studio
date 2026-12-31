@@ -24,13 +24,21 @@ from datetime import datetime,timezone
 from importlib.metadata import distributions
 from pathlib import Path
 
-from cloud_pcb.general_solver.optimization import atomic_json,compare_candidate,digest,input_conflicts,report_metrics,triage,write_review
+from cloud_pcb.general_solver.optimization import GERBER_LAYERS,atomic_json,compare_candidate,digest,input_conflicts,report_metrics,triage,write_review
 from cloud_pcb.verify_gate.fabrication_drills import FABRICATION_DRILL_ARTIFACTS
+from cloud_pcb.verify_gate.gerber_drc import COPPER_LAYERS
 from scripts.run_blind_v3 import code_fingerprint
 
 ROOT=Path(__file__).resolve().parents[1]
 DEFAULT_SUITE=ROOT/'benchmark_case/optimization_suite.json'
 STATE=ROOT/'artifacts/optimization/state.json'
+PENDING_REVIEW = 'solver_complete_review_pending'
+FAILURE_REPORT = 'execution_failure.json'
+SOLVER_OUTPUTS = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html'} | {
+    'gerbers/' + name for name in GERBER_LAYERS | {'PTH.drl', 'NPTH.drl'}}
+REVIEW_OUTPUTS = {'browser.log', 'assembly_oblique.png', 'assembly_top.png', 'assembly_side.png', 'assembly_black.png',
+                  'assembly_browser_report.json', 'metrics.json', 'reference_pour_comparison.json', FAILURE_REPORT}
+REVIEW_OUTPUTS.update(name + '.tmp' for name in tuple(REVIEW_OUTPUTS) if name.endswith('.json'))
 REFRESHED_CASE_ARTIFACTS = frozenset((
     'browser.log', 'assembly_browser_report.json', 'assembly_oblique.png',
     'assembly_top.png', 'assembly_side.png', 'assembly_black.png',
@@ -86,6 +94,27 @@ def verify_manifest(pointer, *, require_complete=True):
     return manifest
 
 
+def case_artifacts(directory):
+    return {name: digest(path) for name, path in resume_inventory(directory).items()}
+
+
+def solver_artifacts(directory, files):
+    review = {str((directory / name).relative_to(ROOT)) for name in REVIEW_OUTPUTS}
+    return {name: value for name, value in files.items() if name not in review}
+
+
+def verify_checkpoint_copper(directory, audit, artifacts):
+    copper = [directory / 'gerbers' / (layer.replace('.', '_') + '.gbr') for layer in COPPER_LAYERS]
+    paths = [directory / 'routed.kicad_pcb', *copper]
+    measured = audit['sha256']
+    if set(measured) != {str(path) for path in paths}:
+        raise ValueError('fabrication land audit must cover the candidate board and all four copper Gerbers')
+    for path in paths:
+        key = str(path.relative_to(ROOT))
+        if key not in artifacts or artifacts[key] != measured[str(path)]:
+            raise ValueError('candidate copper changed after the fabrication land audit: ' + key)
+
+
 def active_pointer(suite):
     return json.loads(STATE.read_text())['active_baseline'] if STATE.exists() else suite['baseline']
 
@@ -119,12 +148,16 @@ def _read_unfinalized_attempts(directory, activity):
             cases = manifest['cases']
             if not isinstance(cases, list):
                 raise ValueError('manifest cases must be a list')
-            attempts.append(dict(
+            attempt = dict(
                 directory=relative, recorded_status='running', activity=activity,
                 started_at=manifest.get('started_at'), variant=manifest.get('variant'),
                 complete_cases=[case['id'] for case in cases if case['status'] == 'complete'],
                 failed_cases=[case['id'] for case in cases if case['status'] == 'failed'],
-            ))
+            )
+            pending = [case['id'] for case in cases if case['status'] == PENDING_REVIEW]
+            if pending:
+                attempt['pending_review_cases'] = pending
+            attempts.append(attempt)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             attempts.append(dict(directory=relative, recorded_status=None, activity='unknown', error=str(exc)))
     return attempts
@@ -165,7 +198,7 @@ def baseline_measurements(suite,pointer):
         entry=entries[key]
         if entry['spec_sha256']!=case['spec_sha256']:raise ValueError('baseline input differs from suite: '+case['id'])
         directory=local_path(entry['outdir']);report=json.loads((directory/'blind_run_report.json').read_text());spec=json.loads(local_path(case['spec']).read_text())
-        result[case['id']]=report_metrics(report,directory/'routed.kicad_pcb',spec,verify_drills=True)
+        result[case['id']]=report_metrics(report,directory/'routed.kicad_pcb',spec,verify_drills=True,verify_lands=True,verify_npth_tracks=True)
         verify_measured_drill_artifacts(entry,result[case['id']])
         reports[case['id']]=report
         details[case['id']]=dict(ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],artifact_directory=str(directory.relative_to(ROOT)))
@@ -177,18 +210,23 @@ def round_reference_pours(baseline_board, candidate_board):
     from cloud_pcb.general_solver.run_blind import _plane_ground_net
     from cloud_pcb.verify_gate.reference_pours import compare_reference_pours
 
-    try:
-        before = Board.from_file(str(baseline_board))
-        after = Board.from_file(str(candidate_board))
-    except Exception as exc:
-        # KiUtils raises bare Exception for some malformed saved boards.
-        return {'status': 'UNKNOWN', 'net': None, 'layers': {},
-                'issues': [str(exc) or 'Could not read the board']}
-    net = _plane_ground_net(before)
+    def read_board(path):
+        try:
+            return Board.from_file(str(path)), []
+        except Exception as exc:
+            # KiUtils raises bare Exception for some malformed saved boards.
+            return None, [str(exc) or 'Could not read the board']
+
+    before, baseline_issues = read_board(baseline_board)
+    after, candidate_issues = read_board(candidate_board)
+    net = _plane_ground_net(before) if before is not None else None
     if net is None:
-        return {'status': 'UNKNOWN', 'net': None, 'layers': {},
-                'issues': ['No reference ground net in the baseline board']}
-    return compare_reference_pours(before, after, net.name)
+        if not baseline_issues:
+            baseline_issues = ['No saved reference ground net']
+        # Check the candidate's own geometry even if the historical board is unreadable.
+        net = _plane_ground_net(after) if after is not None else None
+    return compare_reference_pours(before, after, net.name if net else None,
+                                   baseline_issues=baseline_issues, candidate_issues=candidate_issues)
 
 
 def source_snapshot(suite_path):
@@ -291,6 +329,25 @@ def _probe_tool_runtime(executable, version_args=('--version',)):
     return dict(present=True, path=str(path), version=version, sha256=sha256)
 
 
+def _resolve_chromium_binary():
+    """Mirror bin/chromium search order so toolchain hashes the real browser binary."""
+    search_roots = []
+    explicit = os.environ.get('PLAYWRIGHT_BROWSERS_PATH')
+    if explicit:
+        search_roots.append(Path(explicit))
+    search_roots.append(ROOT / '.run/cache/ms-playwright')
+    for base in search_roots:
+        for candidate in sorted(base.glob('chromium_headless_shell-*/chrome-linux/headless_shell')):
+            if candidate.is_file() and os.access(candidate, os.X_OK):
+                return str(candidate)
+    if Path('/usr/bin/chromium').is_file() and os.access('/usr/bin/chromium', os.X_OK):
+        return '/usr/bin/chromium'
+    wrapper = ROOT / 'bin/chromium'
+    if wrapper.is_file() and os.access(wrapper, os.X_OK):
+        return str(wrapper)
+    return shutil.which('chromium')
+
+
 def round_runtime():
     packages = sorted((dist.metadata.get('Name', ''), str(dist.version), dist.read_text('RECORD') or '')
                       for dist in distributions())
@@ -298,11 +355,9 @@ def round_runtime():
     for name in ('python', 'fastroute', 'freerouting-cli'):
         executable = shutil.which(name)
         tools[name] = digest(executable) if executable else None
-    chromium_path = ROOT / 'bin/chromium'
-    chromium = str(chromium_path) if chromium_path.is_file() and os.access(chromium_path, os.X_OK) else shutil.which('chromium')
     toolchain = {
         'node': _probe_tool_runtime(shutil.which('node')),
-        'chromium': _probe_tool_runtime(chromium),
+        'chromium': _probe_tool_runtime(_resolve_chromium_binary()),
         'ngspice': _probe_tool_runtime(shutil.which('ngspice')),
         'kicad-cli': _probe_tool_runtime(shutil.which('kicad-cli')),
     }
@@ -329,6 +384,18 @@ def resume_inventory(directory):
     return files
 
 
+def donor_case_files(directory, entry):
+    files = resume_inventory(directory)
+    if entry['status'] == PENDING_REVIEW:
+        files = solver_artifacts(directory, files)
+    if set(files) != set(entry['artifacts']):
+        raise ValueError('resume donor case artifact file set changed: ' + entry['id'])
+    if (entry['status'] == 'failed'
+            and entry['solver_artifacts'] != solver_artifacts(directory, entry['artifacts'])):
+        raise ValueError('resume donor raw solver checkpoint differs from the failed case archive: ' + entry['id'])
+    return files
+
+
 def read_resume_donor(name, runs, experiment, pointer, runtime):
     donor = ROOT / name
     if donor.parent != runs or donor.resolve() != donor:
@@ -350,7 +417,7 @@ def read_resume_donor(name, runs, experiment, pointer, runtime):
         raise ValueError('resume donor runtime does not match the current toolchain')
     if digest(resume_file(donor / 'source.tar.gz')) != manifest['source_archive_sha256']:
         raise ValueError('resume donor source archive hash changed')
-    tests = manifest['tests']
+    tests = manifest.get('tests', {})
     if tests.get('passed') is not True or tests.get('returncode') != 0:
         raise ValueError('resume donor lacks a successful pytest checkpoint')
     if digest(resume_file(donor / 'pytest.log')) != tests['sha256']:
@@ -363,9 +430,10 @@ def read_resume_donor(name, runs, experiment, pointer, runtime):
         if case_id not in experiment['inputs'] or case_id in seen:
             raise ValueError('resume donor has an unexpected or duplicate case: ' + case_id)
         seen.add(case_id)
-        if entry['status'] == 'failed':
+        status = entry['status']
+        if status == 'failed' and 'solver_artifacts' not in entry:
             continue
-        if entry['status'] != 'complete':
+        if status not in ('complete', PENDING_REVIEW, 'failed'):
             raise ValueError('resume donor has an invalid case checkpoint: ' + case_id)
         directory = donor / case_id
         expected_sha = experiment['inputs'][case_id]
@@ -374,37 +442,51 @@ def read_resume_donor(name, runs, experiment, pointer, runtime):
                 or manifest['inputs'].get(str(copied.relative_to(ROOT))) != expected_sha):
             raise ValueError('resume donor case input does not match the suite: ' + case_id)
         read_copied_input(copied, expected_sha)
-        files = resume_inventory(directory)
-        expected_files = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html',
-                          'assembly_browser_report.json', 'metrics.json'}
+        files = donor_case_files(directory, entry)
+        if status != 'complete' or 'solver_returncode' in entry:
+            if type(entry.get('solver_returncode')) is not int or entry['solver_returncode'] != 0:
+                raise ValueError('resume donor lacks successful solver exit: ' + case_id)
+        if status == 'failed':
+            expected_files = SOLVER_OUTPUTS | {FAILURE_REPORT}
+        elif status == PENDING_REVIEW:
+            expected_files = SOLVER_OUTPUTS
+        else:
+            expected_files = {'solver.log', 'blind_run_report.json', 'routed.kicad_pcb', 'assembly.html',
+                              'assembly_browser_report.json', 'metrics.json'}
         if (entry['outdir'] != str(directory.relative_to(ROOT))
-                or not expected_files.issubset(str(file.relative_to(directory)) for file in files.values())
-                or set(files) != set(entry['artifacts'])):
+                or not expected_files.issubset(str(file.relative_to(directory)) for file in files.values())):
             raise ValueError('resume donor case artifact file set changed: ' + case_id)
         for key, file in files.items():
             if digest(file) != entry['artifacts'][key]:
                 raise ValueError('resume donor case artifact hash changed: ' + key)
-        cases[case_id] = entry['artifacts']
-    if not cases:
-        raise ValueError('resume donor has no complete cases')
+        cases[case_id] = entry
+    if manifest['cases'] and not cases:
+        raise ValueError('resume donor has no reusable solver or complete case checkpoint')
     return dict(directory=str(donor.relative_to(ROOT)), manifest_sha256=hashlib.sha256(content).hexdigest()), cases
 
 
-def copy_resume_case(resumed_from, case_id, artifacts, out, expected_sha):
+def copy_resume_case(resumed_from, case_id, entry, out, expected_sha):
     donor = ROOT / resumed_from['directory']
     if digest(resume_file(donor / 'manifest.json')) != resumed_from['manifest_sha256']:
         raise ValueError('resume donor manifest changed during the round')
     read_copied_input(resume_file(donor / 'inputs' / (case_id + '.json')), expected_sha)
     directory = donor / case_id
-    files = resume_inventory(directory)
-    if set(files) != set(artifacts):
-        raise ValueError('resume donor case artifact file set changed: ' + case_id)
+    files = donor_case_files(directory, entry)
+    raw_files = solver_artifacts(directory, files)
+    copied = {}
     for key, source in files.items():
+        if key not in raw_files:
+            if digest(source) != entry['artifacts'][key]:
+                raise ValueError('resume donor case artifact hash changed: ' + key)
+            continue
         target = out / source.relative_to(directory)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(resume_file(source), target)
-        if digest(target) != artifacts[key]:
+        value = digest(target)
+        if value != entry['artifacts'][key]:
             raise ValueError('resume donor case artifact hash changed: ' + key)
+        copied[str(target.relative_to(ROOT))] = value
+    return copied
 
 
 def verify_reused_artifacts(entry, donor_artifacts):
@@ -479,7 +561,9 @@ def run_round(args):
             manifest.setdefault('inputs', {})[str(copied.relative_to(ROOT))] = expected_sha
             copied.write_bytes(local_path(case['spec']).read_bytes())
             t0=time.monotonic();entry=dict(id=case_id,outdir=str(out.relative_to(ROOT)),spec_sha256=case['spec_sha256'],status='running')
+            manifest['cases'].append(entry)
             print(json.dumps(dict(event='case_start',case=case_id)),flush=True)
+            solver_checkpoint = None
             try:
                 command=['python','-m','cloud_pcb.general_solver.run_blind','--spec',copied,'--outdir',out]
                 if args.variant in ('supply-semantics','scoped-supply'):command.append('--derive-power')
@@ -498,15 +582,30 @@ def run_round(args):
                     command.append('--dense-escape-repair')
                 read_copied_input(copied, expected_sha)
                 if case_id in reusable:
-                    copy_resume_case(resumed_from, case_id, reusable[case_id], out, expected_sha)
+                    raw = copy_resume_case(resumed_from, case_id, reusable[case_id], out, expected_sha)
                     entry['reused_from'] = str(Path(resumed_from['directory']) / case_id)
-                    rc = 0
+                    # Legacy complete cases have no recorded solver exit. Review them directly.
+                    rc = reusable[case_id].get('solver_returncode')
                 else:
                     rc=sourced_process(command,out/'solver.log',args.case_timeout)
+                    if type(rc) is not int or rc != 0:
+                        raise RuntimeError('solver process exit ' + str(rc))
+                    raw = case_artifacts(out)
+                if rc is not None:
+                    required = {str((out / name).relative_to(ROOT)) for name in SOLVER_OUTPUTS}
+                    if raw != solver_artifacts(out, raw) or not required.issubset(raw):
+                        raise ValueError('solver output set is incomplete or contains review files')
+                    assert_unchanged(snapshot, args.suite)
+                    if (round_runtime() != runtime or
+                            (jvm_runtime is not None and resolve_freerouting_jvm(ROOT).provenance != jvm_runtime)):
+                        raise ValueError('runtime changed during solver execution')
+                    read_copied_input(copied, expected_sha)
+                    entry.update(status=PENDING_REVIEW, solver_returncode=rc, artifacts=raw)
+                    atomic_json(directory/'manifest.json', manifest)
+                    solver_checkpoint = raw
                 spec_bytes = read_copied_input(copied, expected_sha)
-                if rc!=0:raise RuntimeError('solver process exit '+str(rc))
                 report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(spec_bytes);browser=inspect_browser(out)
-                metrics=report_metrics(report,out/'routed.kicad_pcb',spec,verify_drills=True)
+                metrics=report_metrics(report,out/'routed.kicad_pcb',spec,verify_drills=True,require_land_report=True,verify_npth_tracks=True)
                 if not browser['passed']:metrics['evidence_errors'].append('browser assembly verification failed')
                 if jvm_runtime is not None:
                     comparison = report.get('freerouting_comparison') or {}
@@ -514,24 +613,49 @@ def run_round(args):
                         metrics['evidence_errors'].append('Freerouting JVM runtime differs from the frozen provenance')
                     if comparison.get('status') != 'completed':
                         metrics['evidence_errors'].append('Freerouting comparison did not complete: '+comparison.get('error','missing comparison'))
-                conflicts=input_conflicts(spec);result['measurements'][case_id]=metrics
+                conflicts=input_conflicts(spec)
                 result['case_details'][case_id]=dict(ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],artifact_directory=str(out.relative_to(ROOT)),electrical_derivations=report.get('electrical_derivations',[]),input_conflicts=conflicts)
                 baseline_board = local_path(baseline_details[case_id]['artifact_directory']) / 'routed.kicad_pcb'
                 pour_comparison = round_reference_pours(baseline_board, out/'routed.kicad_pcb')
                 comparison_file = out/'reference_pour_comparison.json'
                 atomic_json(comparison_file, pour_comparison)
                 result['case_details'][case_id]['reference_pour_comparison'] = dict(
-                    status=pour_comparison['status'], file=str(comparison_file.relative_to(ROOT)))
+                    status=pour_comparison['status'], net=pour_comparison['net'], issues=pour_comparison['issues'],
+                    baseline_issues=pour_comparison['baseline_issues'], candidate_issues=pour_comparison['candidate_issues'],
+                    file=str(comparison_file.relative_to(ROOT)),
+                    layers={layer: {name: value for name, value in row.items() if not name.startswith('largest_')}
+                            for layer, row in pour_comparison['layers'].items()})
                 if 'reused_from' in entry:
                     result['case_details'][case_id]['reused_from'] = entry['reused_from']
-                result['tasks'].extend(triage(case_id,report,metrics,conflicts));atomic_json(out/'metrics.json',metrics)
+                atomic_json(out/'metrics.json',metrics)
+                entry['artifacts'] = case_artifacts(out)
+                verify_checkpoint_copper(out, metrics['fabrication_lands'], entry['artifacts'])
+                if rc is not None and solver_artifacts(out, entry['artifacts']) != raw:
+                    raise ValueError('solver output bytes or file set changed during review: ' + case_id)
+                result['measurements'][case_id] = metrics
+                result['tasks'].extend(triage(case_id,report,metrics,conflicts))
                 entry.update(status='complete',browser_passed=browser['passed'])
             except Exception as exc:
-                entry.update(status='failed',error=str(exc));failure=dict(case=case_id,error=str(exc),traceback=traceback.format_exc());result['failures'].append(failure);atomic_json(out/'execution_failure.json',failure)
+                entry.update(status='failed', error=str(exc))
+                failure = dict(case=case_id, error=str(exc), traceback=traceback.format_exc())
+                result['failures'].append(failure)
+                atomic_json(out / FAILURE_REPORT, failure)
+                if solver_checkpoint is not None:
+                    entry['solver_artifacts'] = solver_checkpoint
+                try:
+                    entry['artifacts'] = case_artifacts(out)
+                except (OSError, ValueError) as inventory_error:
+                    entry['artifacts'] = {}
+                    entry['artifact_error'] = str(inventory_error)
             assert_unchanged(snapshot,args.suite)
-            entry['runtime_s']=round(time.monotonic()-t0,3);entry['artifacts']={str(p.relative_to(ROOT)):digest(p) for p in sorted(out.rglob('*')) if p.is_file()};manifest['cases'].append(entry);atomic_json(directory/'manifest.json',manifest)
+            entry['runtime_s']=round(time.monotonic()-t0,3);atomic_json(directory/'manifest.json',manifest)
             print(json.dumps(dict(event='case_finish',case=case_id,status=entry['status'],runtime_s=entry['runtime_s'])),flush=True)
-        result['decision']=compare_candidate(baseline,result['measurements'],full_suite=selected==all_ids and not result['failures'],tests_passed=tests_rc==0)
+        reference_pours = {case: details['reference_pour_comparison'] for case, details in result['case_details'].items()
+                           if 'reference_pour_comparison' in details}
+        result['decision']=compare_candidate(
+            baseline, result['measurements'], full_suite=selected==all_ids and not result['failures'],
+            tests_passed=tests_rc==0, reference_pours=reference_pours,
+        )
         manifest['status']='complete' if not result['failures'] else 'incomplete'
     except Exception as exc:
         manifest['status']='invalidated';result['failures'].append(dict(error=str(exc),traceback=traceback.format_exc()));result['decision']=dict(eligible_for_baseline=False,engineering_pass=None,reason=str(exc))
@@ -545,14 +669,16 @@ def run_round(args):
             if entry['status'] == 'complete':
                 verify_measured_drill_artifacts(entry, result['measurements'][entry['id']])
                 if 'reused_from' in entry:
-                    verify_reused_artifacts(entry, reusable[entry['id']])
+                    donor_entry = reusable[entry['id']]
+                    verify_reused_artifacts(entry, donor_entry.get('solver_artifacts', donor_entry['artifacts']))
     except Exception as exc:
         manifest['status']=result['status']='invalidated'
         result['decision']=manifest['decision']=dict(eligible_for_baseline=False,engineering_pass=None,reason=str(exc))
         result['failures'].append(dict(error=str(exc)))
+    promotion_skipped_reason = 'no_promote' if no_promote else None
     if no_promote:
         manifest['promoted'] = result['promoted'] = False
-        manifest['promotion_skipped_reason'] = result['promotion_skipped_reason'] = 'no_promote'
+        manifest['promotion_skipped_reason'] = result['promotion_skipped_reason'] = promotion_skipped_reason
     new_pointer = write_round_record(directory, manifest, result, source_archive)
     promoted=False
     if result['decision'].get('eligible_for_baseline'):
@@ -563,6 +689,9 @@ def run_round(args):
             manifest['status'] = result['status'] = 'invalidated'
             result['decision'] = manifest['decision'] = dict(eligible_for_baseline=False, engineering_pass=None, reason=reason)
             result['failures'].append(dict(error=reason))
+            if no_promote:
+                promotion_skipped_reason = 'invalidated'
+                manifest['promotion_skipped_reason'] = result['promotion_skipped_reason'] = promotion_skipped_reason
             new_pointer = write_round_record(directory, manifest, result, source_archive)
         else:
             if not no_promote:
@@ -573,7 +702,7 @@ def run_round(args):
         atomic_json(ROOT/'artifacts/optimization/last_run.json',dict(directory=str(directory.relative_to(ROOT)),manifest_sha256=new_pointer['sha256'],promoted=promoted))
     finish_event = dict(event='round_finish',status=manifest['status'],promoted=promoted,regressions=len(result['decision'].get('regressions',[])),improvements=len(result['decision'].get('improvements',[])),directory=str(directory.relative_to(ROOT)))
     if no_promote:
-        finish_event['promotion_skipped_reason'] = 'no_promote'
+        finish_event['promotion_skipped_reason'] = promotion_skipped_reason
     print(json.dumps(finish_event),flush=True)
     return 0 if manifest['status']=='complete' else 1
 
