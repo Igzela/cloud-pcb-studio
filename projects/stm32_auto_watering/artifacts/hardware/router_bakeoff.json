@@ -1,0 +1,51 @@
+{
+  "board": "stm32_watering_70x50",
+  "stackup": {
+    "id": "JLC04161H-7628",
+    "layers": 4,
+    "board_thickness_mm": 1.6,
+    "outer_cu_oz": 1.0,
+    "inner_cu_oz": 0.5,
+    "prepreg_type": "7628",
+    "prepreg_thickness_mm": 0.2104,
+    "prepreg_er": 4.4,
+    "core_thickness_mm": 1.065,
+    "surface_finish": "ENIG",
+    "substrate": "FR4-MidTg",
+    "w_50ohm_mil": 12.05,
+    "w_90diff_mil": 8.31,
+    "s_90diff_mil": 5.0,
+    "min_trace_mil": 3.5,
+    "min_space_mil": 3.5,
+    "min_drill_mm": 0.3,
+    "min_annular_ring_mm": 0.125,
+    "copper_to_edge_mm": 0.5
+  },
+  "selected_winner": "fastroute_v0.1.14",
+  "benchmarks": [
+    {
+      "engine": "fastroute_v0.1.14",
+      "board_name": "stm32_watering_70x50",
+      "success": true,
+      "runtime_ms": 5825.53,
+      "total_nets": 38,
+      "routed_nets": 38,
+      "unrouted_nets": 0,
+      "via_count": 37,
+      "total_wirelength_mm": 1232.2892,
+      "notes": "violations=0, layers=['B.Cu', 'F.Cu'], no_neckdown=POWER_5V/POWER_PUMP"
+    },
+    {
+      "engine": "freerouting_cli_v2.5.0",
+      "board_name": "stm32_watering_70x50",
+      "success": false,
+      "runtime_ms": 5979.6,
+      "total_nets": 38,
+      "routed_nets": 29,
+      "unrouted_nets": 9,
+      "via_count": 29,
+      "total_wirelength_mm": 1106.923,
+      "notes": "layers=['B.Cu', 'F.Cu'], max_passes=1"
+    }
+  ]
+}

@@ -1,0 +1,1184 @@
+{
+  "generated_at": "2027-01-01T16:43:15.572303+00:00",
+  "last_pillar_run": "all",
+  "overall_passed": true,
+  "total_checks": 125,
+  "passed_checks": 125,
+  "failed_checks": 0,
+  "critical_count": 0,
+  "high_count": 0,
+  "medium_count": 0,
+  "summaries": {
+    "hardware": {
+      "board_size_mm": "70.00 x 50.00",
+      "min_copper_to_edge_mm": 0.5,
+      "silk_mask_overlap_F.SilkS_mm2": 0.0,
+      "pth_hole_count": 61,
+      "min_annular_ring_mm": 0.13,
+      "lvs_opens": 0,
+      "lvs_shorts": 0,
+      "min_clearance_mm": 0.1516,
+      "worst_clearance_pair": "B.Cu:3V3<->SOIL_ADC",
+      "via_in_pad_non_thermal": 0,
+      "segment_count": 624,
+      "footprint_count": 75,
+      "net_count": 38,
+      "via_count": 37,
+      "u1_pins_verified": "30/30",
+      "router_winner": "fastroute_v0.1.14",
+      "pcba_bom_rmb": 27.38,
+      "offboard_bom_rmb": 115.0,
+      "total_materials_rmb": 142.38,
+      "pcb_fab_rmb": 108.0
+    },
+    "firmware": {
+      "text_b": 14476,
+      "data_b": 12,
+      "bss_b": 2060,
+      "flash_b": 14488,
+      "ram_b": 2072,
+      "unit_tests": "91/91",
+      "sil_pulse_sec": 5
+    },
+    "docs": {
+      "cjk_01_开题报告.md": 5838,
+      "cjk_02_文献综述.md": 5641,
+      "cjk_03_外文翻译.md": 5057,
+      "cjk_04_毕业设计论文.md": 15643,
+      "cjk_05_BOM采购与实物调试指南.md": 1362,
+      "thesis_ref_count": 26,
+      "thesis_image_links": 14,
+      "thesis_docx_imgs": 14,
+      "thesis_docx_tables": 24,
+      "workbench_bytes": 4492178,
+      "workbench_b64_imgs": 14
+    }
+  },
+  "checks": [
+    {
+      "name": "hw_required_files_present",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "21/21",
+      "threshold": "21/21",
+      "detail": "all present"
+    },
+    {
+      "name": "hw_image_schematic.png",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "4096x2496, std=38.67, bytes=456767",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "hw_image_pcb_top.png",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "1600x1168, std=52.38, bytes=162723",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "hw_image_pcb_bottom.png",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "1600x1168, std=32.30, bytes=80733",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "hw_image_pcb_inner1_gnd.png",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "1600x1168, std=78.49, bytes=76171",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "hw_image_pcb_inner2_pwr.png",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "1600x1168, std=80.56, bytes=76405",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "hw_image_spice_power.png",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "1656x1116, std=40.88, bytes=141623",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "hw_image_spice_adc_mc.png",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "1944x828, std=57.50, bytes=166575",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "hw_image_spice_pump_flyback.png",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "1692x1152, std=44.17, bytes=174073",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerber_zip_valid",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "13 files, bad=None",
+      "threshold": ">=8 files, valid CRC",
+      "detail": "['B_Cu.gbr', 'B_Mask.gbr', 'B_Paste.gbr', 'B_SilkS.gbr', 'Edge_Cuts.gbr', 'F_Cu.gbr', 'F_Mask.gbr', 'F_Paste.gbr', 'F_SilkS.gbr', 'In1_Cu.gbr', 'In2_Cu.gbr', 'NPTH.drl', 'PTH.drl']"
+    },
+    {
+      "name": "hw_gerber_layers_present",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "found=['B.Cu', 'B.Mask', 'B.SilkS', 'Edge.Cuts', 'F.Cu', 'F.Mask', 'F.SilkS', 'In1.Cu', 'In2.Cu']",
+      "threshold": "all of ('F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu', 'F.Mask', 'B.Mask', 'F.SilkS', 'Edge.Cuts')",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_F.Cu",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (F_Cu.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_F.Cu",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=803",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_In1.Cu",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (In1_Cu.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_In1.Cu",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=62",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_In2.Cu",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (In2_Cu.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_In2.Cu",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=62",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_B.Cu",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (B_Cu.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_B.Cu",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=136",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_F.Mask",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (F_Mask.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_F.Mask",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=217",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_B.Mask",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (B_Mask.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_B.Mask",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=24",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_F.SilkS",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (F_SilkS.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_F.SilkS",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=124",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_B.SilkS",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (B_SilkS.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_B.SilkS",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=0",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_pygerber_Edge.Cuts",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ok (Edge_Cuts.gbr)",
+      "threshold": "strict RS-274X ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_gerbonara_Edge.Cuts",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "objs=4",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_board_dimensions_mm",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "70.000 x 50.000 mm",
+      "threshold": "70.0 x 50.0 mm (±0.1)",
+      "detail": ""
+    },
+    {
+      "name": "hw_copper_to_edge_F.Cu",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "2.4500 mm",
+      "threshold": ">=0.45 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_copper_to_edge_In1.Cu",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "0.5000 mm",
+      "threshold": ">=0.45 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_copper_to_edge_In2.Cu",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "0.5000 mm",
+      "threshold": ">=0.45 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_copper_to_edge_B.Cu",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "2.4500 mm",
+      "threshold": ">=0.45 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_silk_to_mask_F.SilkS",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "overlap_area=0.00000 mm2",
+      "threshold": "0 mm2 (<=1e-4 tolerance)",
+      "detail": ""
+    },
+    {
+      "name": "hw_excellon_pth_parse",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "PTH.drl: 61 holes",
+      "threshold": "parsed ok",
+      "detail": ""
+    },
+    {
+      "name": "hw_min_annular_ring_mm",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "0.1300 mm (viols<0.10: 0)",
+      "threshold": ">=0.125 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_annular_geometry_audit",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "0.1297 mm (viols: 0)",
+      "threshold": ">=0.125 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_npth_mounting_holes",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "matched=4/4, raw=[(4.0, 46.0, 3.2), (66.0, 46.0, 3.2), (4.0, 4.0, 3.2), (66.0, 4.0, 3.2)]",
+      "threshold": "4 x M3 NPTH (3.2mm) at (4,4),(66,4),(4,46),(66,46)",
+      "detail": ""
+    },
+    {
+      "name": "hw_kicad_lvs_opens",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "0",
+      "threshold": "0",
+      "detail": ""
+    },
+    {
+      "name": "hw_kicad_lvs_shorts",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "0",
+      "threshold": "0",
+      "detail": ""
+    },
+    {
+      "name": "hw_kicad_min_clearance_mm",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "0.1516 mm (B.Cu:3V3<->SOIL_ADC)",
+      "threshold": ">=0.125 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_kicad_via_in_pad",
+      "pillar": "hardware",
+      "severity": "MEDIUM",
+      "passed": true,
+      "measured": "0",
+      "threshold": "0",
+      "detail": ""
+    },
+    {
+      "name": "hw_kicad_4layer_stack",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "['B.Cu', 'F.Cu', 'In1.Cu', 'In2.Cu']",
+      "threshold": "['B.Cu', 'F.Cu', 'In1.Cu', 'In2.Cu']",
+      "detail": ""
+    },
+    {
+      "name": "hw_trace_width_5V_RAIL",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "min=0.800mm, max=0.800mm (47 segs)",
+      "threshold": ">=0.800 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_trace_width_PUMP_NEG",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "min=0.800mm, max=0.800mm (12 segs)",
+      "threshold": ">=0.800 mm",
+      "detail": ""
+    },
+    {
+      "name": "hw_kicad_sch_valid",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "bytes=42073",
+      "threshold": "valid kicad_sch referencing STM32F103C8T6",
+      "detail": ""
+    },
+    {
+      "name": "hw_netlist_u1_pin_count",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "30 pins extracted",
+      "threshold": ">=30 key pins (48 ideal)",
+      "detail": ""
+    },
+    {
+      "name": "hw_netlist_pinout_contract",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "30/30 matched",
+      "threshold": "30/30 matched",
+      "detail": ""
+    },
+    {
+      "name": "hw_router_bakeoff_winner",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "winner=fastroute_v0.1.14",
+      "threshold": "winner recorded",
+      "detail": ""
+    },
+    {
+      "name": "hw_bom_json_parse",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "pcba=27.38 RMB (summed:items(rate=7.2))",
+      "threshold": "valid BOM JSON",
+      "detail": ""
+    },
+    {
+      "name": "hw_offboard_bom_parse",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "offboard=115.00 RMB (summed:items(rate=7.2))",
+      "threshold": "valid offboard BOM JSON",
+      "detail": ""
+    },
+    {
+      "name": "hw_budget_materials_rmb",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "142.38 RMB",
+      "threshold": "<=500.00 RMB",
+      "detail": ""
+    },
+    {
+      "name": "hw_dfm_report_valid",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "keys=['stackup_and_rules', 'thermal_ams1117_3v3', 'thermal_ao3400a', 'ipc_trace_ampacity', 'capacitor_voltage_derating', 'all_checks_passed']",
+      "threshold": "thermal + ampacity report",
+      "detail": ""
+    },
+    {
+      "name": "hw_budget_pcb_fab_rmb",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "108.00 RMB",
+      "threshold": "<=200.00 RMB",
+      "detail": ""
+    },
+    {
+      "name": "hw_csv_bom_jlcpcb.csv",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "33 rows, cols=['Comment', 'Designator', 'Footprint', 'LCSC Part #']",
+      "threshold": ">=10 rows",
+      "detail": ""
+    },
+    {
+      "name": "hw_csv_cpl_jlcpcb.csv",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "72 rows, cols=['Designator', 'Val', 'Package', 'Mid X', 'Mid Y', 'Rotation', 'Layer']",
+      "threshold": ">=10 rows",
+      "detail": ""
+    },
+    {
+      "name": "hw_spice_results_valid",
+      "pillar": "hardware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "keys=['simulator', 'errors', 'power_rail_step', 'adc_rc_monte_carlo', 'pump_flyback']",
+      "threshold": "power + adc_mc + pump_flyback",
+      "detail": ""
+    },
+    {
+      "name": "hw_git_no_frozen_modifications",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "outside_projects=[]",
+      "threshold": "0 files modified outside projects/stm32_auto_watering/",
+      "detail": ""
+    },
+    {
+      "name": "fw_make_clean",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "rc=0, warnings=NO",
+      "threshold": "rc=0, 0 warnings",
+      "detail": ""
+    },
+    {
+      "name": "fw_make_arm",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "rc=0, warnings=NO",
+      "threshold": "rc=0, 0 warnings",
+      "detail": ""
+    },
+    {
+      "name": "fw_make_test_host",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "rc=0, warnings=NO",
+      "threshold": "rc=0, 0 warnings",
+      "detail": ""
+    },
+    {
+      "name": "fw_make_sim_lib",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "rc=0, warnings=NO",
+      "threshold": "rc=0, 0 warnings",
+      "detail": ""
+    },
+    {
+      "name": "fw_makefile_strict_flags",
+      "pillar": "firmware",
+      "severity": "MEDIUM",
+      "passed": true,
+      "measured": "checked",
+      "threshold": "-Wall -Wextra -Werror",
+      "detail": ""
+    },
+    {
+      "name": "fw_artifact_stm32_auto_watering.elf",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "118600",
+      "threshold": ">0 bytes",
+      "detail": ""
+    },
+    {
+      "name": "fw_artifact_stm32_auto_watering.hex",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "40818",
+      "threshold": ">0 bytes",
+      "detail": ""
+    },
+    {
+      "name": "fw_artifact_stm32_auto_watering.bin",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "14488",
+      "threshold": ">0 bytes",
+      "detail": ""
+    },
+    {
+      "name": "fw_artifact_libwatering_core.so",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "30432",
+      "threshold": ">0 bytes",
+      "detail": ""
+    },
+    {
+      "name": "fw_flash_usage",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "14488 B (22.46% of 63KB)",
+      "threshold": "<=64512 B (63 KB, page 63 reserved)",
+      "detail": ""
+    },
+    {
+      "name": "fw_ram_usage",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "2072 B (10.12% of 20KB)",
+      "threshold": "<=20480 B (20 KB)",
+      "detail": ""
+    },
+    {
+      "name": "fw_linker_reserves_page63",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "checked",
+      "threshold": "FLASH LENGTH = 63K (page 63 at 0x0800FC00 reserved)",
+      "detail": ""
+    },
+    {
+      "name": "fw_size_report_json",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "keys=['mcu', 'elf', 'hex', 'bin', 'map', 'text_bytes', 'data_bytes', 'bss_bytes', 'dec_bytes', 'flash_used_bytes', 'flash_usable_bytes', 'flash_total_bytes', 'flash_reserved_cfg_bytes', 'flash_used_pct_of_usable', 'flash_used_pct_of_total', 'ram_used_bytes', 'ram_total_bytes', 'ram_used_pct', 'sections']",
+      "threshold": "non-empty JSON",
+      "detail": ""
+    },
+    {
+      "name": "fw_unit_tests",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "91/91 passed, failed=0",
+      "threshold": ">=30 assertions, 100% pass",
+      "detail": ""
+    },
+    {
+      "name": "fw_hw_pin_crosscheck",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "14/14 matched (netlist present)",
+      "threshold": "14/14 exact match",
+      "detail": ""
+    },
+    {
+      "name": "fw_pdf1_update_period",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "present",
+      "threshold": "ADC 100ms & OLED 200ms (<=1s)",
+      "detail": ""
+    },
+    {
+      "name": "fw_pdf2_oled_ssd1306",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "present",
+      "threshold": "SSD1306 0x3C I2C driver",
+      "detail": ""
+    },
+    {
+      "name": "fw_pdf3_calibration",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "present",
+      "threshold": "Two-point dry/wet calibration",
+      "detail": ""
+    },
+    {
+      "name": "fw_pdf4_hysteresis",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "present",
+      "threshold": "Hysteresis low_th / high_th",
+      "detail": ""
+    },
+    {
+      "name": "fw_pdf5_pulse_soak",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "present",
+      "threshold": "Pulse-soak + auto max cap",
+      "detail": ""
+    },
+    {
+      "name": "fw_pdf6_manual_alarm",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "present",
+      "threshold": "Manual cap + toggleable dry alarm",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_uses_ctypes_c_core",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "ctypes+libwatering_core.so",
+      "threshold": "uses compiled C shared library",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_rerun",
+      "pillar": "firmware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "rc=0",
+      "threshold": "rc=0",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_image_sim_calibration_curve.png",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "2284x907, std=48.93, bytes=275619",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_image_sim_pulse_comparison.png",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "2158x1338, std=59.46, bytes=331009",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_image_sim_auto_cycle.png",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "2020x1306, std=47.30, bytes=226103",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_image_sim_manual_timeout.png",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "2354x927, std=59.56, bytes=180735",
+      "threshold": "valid PNG, >=200x150, std>5",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_json_sim_pulse_table.json",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "bytes=4909",
+      "threshold": "valid non-empty JSON",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_json_sil_results.json",
+      "pillar": "firmware",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "bytes=7334",
+      "threshold": "valid non-empty JSON",
+      "detail": ""
+    },
+    {
+      "name": "fw_sil_source_labeled",
+      "pillar": "firmware",
+      "severity": "MEDIUM",
+      "passed": true,
+      "measured": "SIL_simulation_with_compiled_C_core",
+      "threshold": "explicitly labeled as SIL simulation",
+      "detail": ""
+    },
+    {
+      "name": "doc_length_01_开题报告.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "5838 CJK chars (12805 total)",
+      "threshold": ">=1500 CJK chars",
+      "detail": ""
+    },
+    {
+      "name": "doc_no_placeholders_01_开题报告.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "found=[]",
+      "threshold": "0 TODO/TBD/FIXME/placeholder/[待填写]",
+      "detail": ""
+    },
+    {
+      "name": "doc_length_02_文献综述.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "5641 CJK chars (11289 total)",
+      "threshold": ">=4500 CJK chars",
+      "detail": ""
+    },
+    {
+      "name": "doc_no_placeholders_02_文献综述.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "found=[]",
+      "threshold": "0 TODO/TBD/FIXME/placeholder/[待填写]",
+      "detail": ""
+    },
+    {
+      "name": "doc_length_03_外文翻译.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "5057 CJK chars (15143 total)",
+      "threshold": ">=3500 CJK chars",
+      "detail": ""
+    },
+    {
+      "name": "doc_no_placeholders_03_外文翻译.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "found=[]",
+      "threshold": "0 TODO/TBD/FIXME/placeholder/[待填写]",
+      "detail": ""
+    },
+    {
+      "name": "doc_length_04_毕业设计论文.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "15643 CJK chars (53451 total)",
+      "threshold": ">=15000 CJK chars",
+      "detail": ""
+    },
+    {
+      "name": "doc_no_placeholders_04_毕业设计论文.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "found=[]",
+      "threshold": "0 TODO/TBD/FIXME/placeholder/[待填写]",
+      "detail": ""
+    },
+    {
+      "name": "doc_length_05_BOM采购与实物调试指南.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "1362 CJK chars (9732 total)",
+      "threshold": ">=1000 CJK chars",
+      "detail": ""
+    },
+    {
+      "name": "doc_no_placeholders_05_BOM采购与实物调试指南.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "found=[]",
+      "threshold": "0 TODO/TBD/FIXME/placeholder/[待填写]",
+      "detail": ""
+    },
+    {
+      "name": "doc_pdf7_refs_01_开题报告.md",
+      "pillar": "docs",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "7/7 present",
+      "threshold": "7/7 PDF refs",
+      "detail": "missing: []"
+    },
+    {
+      "name": "doc_ref_count_01_开题报告.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "26 refs",
+      "threshold": ">=18 GB/T 7714-2015 refs",
+      "detail": ""
+    },
+    {
+      "name": "doc_pdf7_refs_02_文献综述.md",
+      "pillar": "docs",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "7/7 present",
+      "threshold": "7/7 PDF refs",
+      "detail": "missing: []"
+    },
+    {
+      "name": "doc_ref_count_02_文献综述.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "26 refs",
+      "threshold": ">=18 GB/T 7714-2015 refs",
+      "detail": ""
+    },
+    {
+      "name": "doc_pdf7_refs_04_毕业设计论文.md",
+      "pillar": "docs",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "7/7 present",
+      "threshold": "7/7 PDF refs",
+      "detail": "missing: []"
+    },
+    {
+      "name": "doc_ref_count_04_毕业设计论文.md",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "26 refs",
+      "threshold": ">=18 GB/T 7714-2015 refs",
+      "detail": ""
+    },
+    {
+      "name": "doc_thesis_req1_period",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "covered",
+      "threshold": "Req1: update period <= 1 s",
+      "detail": ""
+    },
+    {
+      "name": "doc_thesis_req2_oled",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "covered",
+      "threshold": "Req2: OLED12864 SSD1306",
+      "detail": ""
+    },
+    {
+      "name": "doc_thesis_req3_calib",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "covered",
+      "threshold": "Req3: relative moisture ref value calibration",
+      "detail": ""
+    },
+    {
+      "name": "doc_thesis_req4_hyst",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "covered",
+      "threshold": "Req4: configurable hysteresis",
+      "detail": ""
+    },
+    {
+      "name": "doc_thesis_req5_pulse",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "covered",
+      "threshold": "Req5: intermittent pulse-soak + experimental justification",
+      "detail": ""
+    },
+    {
+      "name": "doc_thesis_req6_manual_alarm",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "covered",
+      "threshold": "Req6: timed manual + toggleable dry alarm",
+      "detail": ""
+    },
+    {
+      "name": "doc_thesis_image_links",
+      "pillar": "docs",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "14/14 valid",
+      "threshold": ">=12 valid figures in docs/figures/",
+      "detail": "broken: []"
+    },
+    {
+      "name": "doc_figures_dir_complete",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "12/12 present",
+      "threshold": "12/12 figures",
+      "detail": "missing: []"
+    },
+    {
+      "name": "doc_xcheck_fw_flash_used_bytes",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "thesis=True, wb=True (val=14488)",
+      "threshold": "exact match in thesis & workbench",
+      "detail": ""
+    },
+    {
+      "name": "doc_xcheck_fw_ram_used_bytes",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "thesis=True, wb=True (val=2072)",
+      "threshold": "exact match in thesis & workbench",
+      "detail": ""
+    },
+    {
+      "name": "doc_xcheck_unit_test_count",
+      "pillar": "docs",
+      "severity": "MEDIUM",
+      "passed": true,
+      "measured": "thesis=True, wb=True (val=91)",
+      "threshold": "present in thesis & workbench",
+      "detail": ""
+    },
+    {
+      "name": "doc_xcheck_pcba_bom_rmb",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "thesis=True, wb=True (val=27.38)",
+      "threshold": "exact total in thesis & workbench",
+      "detail": ""
+    },
+    {
+      "name": "doc_xcheck_offboard_bom_rmb",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "thesis=True, wb=True (val=115.00)",
+      "threshold": "exact total in thesis & workbench",
+      "detail": ""
+    },
+    {
+      "name": "doc_docx_01_开题报告.docx",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "bytes=56818, paras=106, tables=4, imgs=0",
+      "threshold": "valid DOCX, >=20 paras, >=1 table",
+      "detail": ""
+    },
+    {
+      "name": "doc_docx_02_文献综述.docx",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "bytes=54456, paras=85, tables=1, imgs=0",
+      "threshold": "valid DOCX, >=20 paras, >=1 table",
+      "detail": ""
+    },
+    {
+      "name": "doc_docx_03_外文翻译.docx",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "bytes=58453, paras=76, tables=3, imgs=0",
+      "threshold": "valid DOCX, >=20 paras, >=1 table",
+      "detail": ""
+    },
+    {
+      "name": "doc_docx_04_毕业设计论文.docx",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "bytes=3203045, paras=349, tables=24, imgs=14",
+      "threshold": "valid DOCX, >=20 paras, >=1 table, >=12 imgs",
+      "detail": ""
+    },
+    {
+      "name": "doc_workbench_no_cdn",
+      "pillar": "docs",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "external=[]",
+      "threshold": "0 external CDN scripts/links/imgs",
+      "detail": ""
+    },
+    {
+      "name": "doc_workbench_valid_html",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "errors=[], unclosed=[]",
+      "threshold": "0 HTML parse/tag errors",
+      "detail": ""
+    },
+    {
+      "name": "doc_workbench_base64_imgs",
+      "pillar": "docs",
+      "severity": "HIGH",
+      "passed": true,
+      "measured": "14 base64 images, bytes=4492178",
+      "threshold": ">=12 valid base64 images",
+      "detail": ""
+    }
+  ]
+}

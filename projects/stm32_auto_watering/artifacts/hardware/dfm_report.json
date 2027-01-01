@@ -1,0 +1,240 @@
+{
+  "stackup_and_rules": {
+    "stackup_id": "JLC04161H-7628",
+    "layers": 4,
+    "board_thickness_mm": 1.6,
+    "prepreg_7628_mm": 0.2104,
+    "core_mm": 1.065,
+    "outer_cu_oz": 1.0,
+    "inner_cu_oz": 0.5,
+    "min_trace_design_mm": 0.2,
+    "min_trace_jlc_limit_mm": 0.089,
+    "min_space_design_mm": 0.15,
+    "min_space_jlc_limit_mm": 0.089,
+    "min_via_drill_design_mm": 0.3,
+    "min_via_drill_jlc_limit_mm": 0.2,
+    "min_annular_ring_design_mm": 0.125,
+    "min_annular_ring_jlc_limit_mm": 0.1,
+    "copper_to_edge_design_mm": 0.5,
+    "copper_to_edge_jlc_limit_mm": 0.3,
+    "npth_mounting_holes": "4 x M3 (3.2 mm drill) at (4,4), (66,4), (4,46), (66,46)"
+  },
+  "thermal_ams1117_3v3": {
+    "package": "SOT-223",
+    "tj_max_c": 125.0,
+    "r_theta_ja_conservative_cw": 90.0,
+    "r_theta_ja_plane_assisted_cw": 60.0,
+    "cases": {
+      "typical_25C": {
+        "vin_v": 5.0,
+        "vout_v": 3.3,
+        "i_load_a": 0.07,
+        "ambient_c": 25.0,
+        "power_dissipation_w": 0.119,
+        "tj_conservative_90cw_c": 35.71,
+        "tj_plane_assisted_60cw_c": 32.14,
+        "margin_to_125c_conservative_c": 89.29,
+        "passed": true
+      },
+      "typical_40C": {
+        "vin_v": 5.0,
+        "vout_v": 3.3,
+        "i_load_a": 0.07,
+        "ambient_c": 40.0,
+        "power_dissipation_w": 0.119,
+        "tj_conservative_90cw_c": 50.71,
+        "tj_plane_assisted_60cw_c": 47.14,
+        "margin_to_125c_conservative_c": 74.29,
+        "passed": true
+      },
+      "worst_case_40C_120mA": {
+        "vin_v": 5.25,
+        "vout_v": 3.3,
+        "i_load_a": 0.12,
+        "ambient_c": 40.0,
+        "power_dissipation_w": 0.234,
+        "tj_conservative_90cw_c": 61.06,
+        "tj_plane_assisted_60cw_c": 54.04,
+        "margin_to_125c_conservative_c": 63.94,
+        "passed": true
+      },
+      "margin_40C_150mA": {
+        "vin_v": 5.25,
+        "vout_v": 3.3,
+        "i_load_a": 0.15,
+        "ambient_c": 40.0,
+        "power_dissipation_w": 0.2925,
+        "tj_conservative_90cw_c": 66.33,
+        "tj_plane_assisted_60cw_c": 57.55,
+        "margin_to_125c_conservative_c": 58.67,
+        "passed": true
+      }
+    },
+    "design_rationale": "Pump (0.5-1.0A) and buzzer (30mA) run directly from 5V_RAIL so AMS1117-3.3 supplies only <=120mA logic/OLED/sensor, keeping Tj well below 70C."
+  },
+  "thermal_ao3400a": {
+    "package": "SOT-23",
+    "tj_max_c": 150.0,
+    "rds_on_25c_2v5_ohm": 0.048,
+    "rds_on_hot_derated_ohm": 0.0648,
+    "cases": {
+      "pump_nom_0.5A_25C": {
+        "drain_current_a": 0.5,
+        "ambient_c": 25.0,
+        "rds_on_hot_ohm": 0.0648,
+        "vds_on_drop_mv": 24.0,
+        "power_dissipation_w": 0.0162,
+        "tj_c": 26.62,
+        "margin_to_150c_c": 123.38,
+        "passed": true
+      },
+      "pump_nom_0.5A_40C": {
+        "drain_current_a": 0.5,
+        "ambient_c": 40.0,
+        "rds_on_hot_ohm": 0.0648,
+        "vds_on_drop_mv": 24.0,
+        "power_dissipation_w": 0.0162,
+        "tj_c": 41.62,
+        "margin_to_150c_c": 108.38,
+        "passed": true
+      },
+      "pump_stall_1.0A_40C": {
+        "drain_current_a": 1.0,
+        "ambient_c": 40.0,
+        "rds_on_hot_ohm": 0.0648,
+        "vds_on_drop_mv": 48.0,
+        "power_dissipation_w": 0.0648,
+        "tj_c": 46.48,
+        "margin_to_150c_c": 103.52,
+        "passed": true
+      },
+      "buzzer_0.03A_40C": {
+        "drain_current_a": 0.03,
+        "ambient_c": 40.0,
+        "rds_on_hot_ohm": 0.0648,
+        "vds_on_drop_mv": 1.4,
+        "power_dissipation_w": 0.0001,
+        "tj_c": 40.01,
+        "margin_to_150c_c": 109.99,
+        "passed": true
+      }
+    }
+  },
+  "ipc_trace_ampacity": {
+    "POWER_5V (5V_RAIL)": {
+      "trace_width_mm": 0.8,
+      "trace_width_mil": 31.5,
+      "outer_cu_oz": 1.0,
+      "required_worst_case_a": 1.18,
+      "ipc2221_dt10c_a": 2.034,
+      "ipc2221_dt20c_a": 2.76,
+      "ipc2152_plane_dt10c_a": 2.746,
+      "safety_margin_vs_ipc2221_dt10c": 1.72,
+      "resistance_mohm_per_10mm": 6.16,
+      "est_vdrop_30mm_at_worst_a_mv": 21.8,
+      "passed": true
+    },
+    "POWER_PUMP (PUMP_NEG)": {
+      "trace_width_mm": 0.8,
+      "trace_width_mil": 31.5,
+      "outer_cu_oz": 1.0,
+      "required_worst_case_a": 1.0,
+      "ipc2221_dt10c_a": 2.034,
+      "ipc2221_dt20c_a": 2.76,
+      "ipc2152_plane_dt10c_a": 2.746,
+      "safety_margin_vs_ipc2221_dt10c": 2.03,
+      "resistance_mohm_per_10mm": 6.16,
+      "est_vdrop_30mm_at_worst_a_mv": 18.5,
+      "passed": true
+    },
+    "POWER_3V3 (3V3, 3V3_A)": {
+      "trace_width_mm": 0.4,
+      "trace_width_mil": 15.75,
+      "outer_cu_oz": 1.0,
+      "required_worst_case_a": 0.15,
+      "ipc2221_dt10c_a": 1.231,
+      "ipc2221_dt20c_a": 1.67,
+      "ipc2152_plane_dt10c_a": 1.662,
+      "safety_margin_vs_ipc2221_dt10c": 8.21,
+      "resistance_mohm_per_10mm": 12.31,
+      "est_vdrop_30mm_at_worst_a_mv": 5.5,
+      "passed": true
+    },
+    "DEFAULT (signal)": {
+      "trace_width_mm": 0.2,
+      "trace_width_mil": 7.87,
+      "outer_cu_oz": 1.0,
+      "required_worst_case_a": 0.05,
+      "ipc2221_dt10c_a": 0.745,
+      "ipc2221_dt20c_a": 1.01,
+      "ipc2152_plane_dt10c_a": 1.005,
+      "safety_margin_vs_ipc2221_dt10c": 14.89,
+      "resistance_mohm_per_10mm": 24.63,
+      "est_vdrop_30mm_at_worst_a_mv": 3.7,
+      "passed": true
+    }
+  },
+  "capacitor_voltage_derating": [
+    {
+      "refdes": "C_BULK1/C_BULK2",
+      "value": "22uF",
+      "rail": "5V_RAIL",
+      "v_work": 5.25,
+      "v_rated": 25.0,
+      "derating_pct": 21.0,
+      "dielectric": "X5R",
+      "passed": true
+    },
+    {
+      "refdes": "C_IN",
+      "value": "10uF",
+      "rail": "5V_RAIL",
+      "v_work": 5.25,
+      "v_rated": 25.0,
+      "derating_pct": 21.0,
+      "dielectric": "X5R",
+      "passed": true
+    },
+    {
+      "refdes": "C_OUT",
+      "value": "10uF",
+      "rail": "3V3",
+      "v_work": 3.3,
+      "v_rated": 25.0,
+      "derating_pct": 13.2,
+      "dielectric": "X5R",
+      "passed": true
+    },
+    {
+      "refdes": "C_VDDA",
+      "value": "1uF",
+      "rail": "3V3_A",
+      "v_work": 3.3,
+      "v_rated": 50.0,
+      "derating_pct": 6.6,
+      "dielectric": "X5R",
+      "passed": true
+    },
+    {
+      "refdes": "C_100nF (x14)",
+      "value": "100nF",
+      "rail": "5V/3V3/ADC",
+      "v_work": 5.25,
+      "v_rated": 50.0,
+      "derating_pct": 10.5,
+      "dielectric": "X7R",
+      "passed": true
+    },
+    {
+      "refdes": "C_HSE1/C_HSE2",
+      "value": "20pF",
+      "rail": "HSE 8MHz",
+      "v_work": 3.3,
+      "v_rated": 50.0,
+      "derating_pct": 6.6,
+      "dielectric": "C0G",
+      "passed": true
+    }
+  ],
+  "all_checks_passed": true
+}

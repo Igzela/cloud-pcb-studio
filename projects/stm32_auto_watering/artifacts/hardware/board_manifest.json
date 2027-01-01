@@ -1,0 +1,172 @@
+{
+  "project": "\u57fa\u4e8e STM32 \u7684\u76c6\u683d\u81ea\u52a8\u6d47\u6c34\u7cfb\u7edf\u8bbe\u8ba1",
+  "board_name": "stm32_watering",
+  "dimensions_mm": [
+    70.0,
+    50.0
+  ],
+  "thickness_mm": 1.6,
+  "stackup": {
+    "id": "JLC04161H-7628",
+    "layers": 4,
+    "board_thickness_mm": 1.6,
+    "outer_cu_oz": 1.0,
+    "inner_cu_oz": 0.5,
+    "prepreg_type": "7628",
+    "prepreg_thickness_mm": 0.2104,
+    "prepreg_er": 4.4,
+    "core_thickness_mm": 1.065,
+    "surface_finish": "ENIG",
+    "substrate": "FR4-MidTg",
+    "w_50ohm_mil": 12.05,
+    "w_90diff_mil": 8.31,
+    "s_90diff_mil": 5.0,
+    "min_trace_mil": 3.5,
+    "min_space_mil": 3.5,
+    "min_drill_mm": 0.3,
+    "min_annular_ring_mm": 0.125,
+    "copper_to_edge_mm": 0.5
+  },
+  "layer_assignment": {
+    "L1_F_Cu": "Signal & high-current power traces (1 oz Cu)",
+    "L2_In1_Cu": "Solid GND reference plane (0.5 oz Cu)",
+    "L3_In2_Cu": "Solid 3V3 power plane (0.5 oz Cu)",
+    "L4_B_Cu": "Signal & return traces (1 oz Cu)"
+  },
+  "mounting_holes_npth_m3": {
+    "count": 4,
+    "drill_mm": 3.2,
+    "coords_mm": [
+      [
+        4.0,
+        4.0
+      ],
+      [
+        66.0,
+        4.0
+      ],
+      [
+        4.0,
+        46.0
+      ],
+      [
+        66.0,
+        46.0
+      ]
+    ]
+  },
+  "component_count_electrical": 71,
+  "component_count_total_footprints": 75,
+  "net_count": 38,
+  "router_winner": "fastroute_v0.1.14",
+  "merged_ses_stats": {
+    "routed_nets": 38,
+    "via_count": 37,
+    "total_wirelength_mm": 1232.289,
+    "layers_used": [
+      "B.Cu",
+      "F.Cu"
+    ]
+  },
+  "plane_pours": {
+    "In1_Cu_GND": {
+      "net": "GND",
+      "pour_area_mm2": 3234.645,
+      "board_area_mm2": 3500.0,
+      "fill_ratio": 0.9242,
+      "antipad_cutouts": 54,
+      "edge_pullback_mm": 0.5,
+      "is_empty": false
+    },
+    "In2_Cu_3V3": {
+      "net": "3V3",
+      "pour_area_mm2": 3215.372,
+      "board_area_mm2": 3500.0,
+      "fill_ratio": 0.9187,
+      "antipad_cutouts": 59,
+      "edge_pullback_mm": 0.5,
+      "is_empty": false
+    }
+  },
+  "self_check": {
+    "total_nets_with_pads": 38,
+    "open_nets": [],
+    "lvs_opens": 0,
+    "short_violations": 0,
+    "min_inter_net_clearance_mm": 0.1516,
+    "clearance_violations_lt_0p125mm": [],
+    "clearance_violation_count": 0,
+    "min_annular_ring_mm": 0.13,
+    "min_copper_to_edge_mm": 2.8515,
+    "trace_width_5v_rail_min_max_mm": [
+      0.8,
+      0.8
+    ],
+    "trace_width_pump_neg_min_max_mm": [
+      0.8,
+      0.8
+    ],
+    "trace_width_3v3_min_max_mm": [
+      0.4,
+      0.4
+    ],
+    "segment_count": 624,
+    "via_count": 37
+  },
+  "gerber_files": [
+    "B_Cu.gbr",
+    "B_Mask.gbr",
+    "B_Paste.gbr",
+    "B_SilkS.gbr",
+    "Edge_Cuts.gbr",
+    "F_Cu.gbr",
+    "F_Mask.gbr",
+    "F_Paste.gbr",
+    "F_SilkS.gbr",
+    "In1_Cu.gbr",
+    "In2_Cu.gbr",
+    "NPTH.drl",
+    "PTH.drl"
+  ],
+  "gerber_zip": "stm32_watering_gerbers.zip",
+  "schematics": [
+    "schematic.svg",
+    "schematic.png",
+    "stm32_watering.kicad_sch"
+  ],
+  "renders": {
+    "pcb_top": {
+      "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/pcb_top.png",
+      "width_px": 1600,
+      "height_px": 1168,
+      "bytes": 162723,
+      "pixel_std": 52.38,
+      "non_blank": true
+    },
+    "pcb_bottom": {
+      "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/pcb_bottom.png",
+      "width_px": 1600,
+      "height_px": 1168,
+      "bytes": 80733,
+      "pixel_std": 32.3,
+      "non_blank": true
+    },
+    "pcb_inner1_gnd": {
+      "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/pcb_inner1_gnd.png",
+      "width_px": 1600,
+      "height_px": 1168,
+      "bytes": 76171,
+      "pixel_std": 78.49,
+      "non_blank": true
+    },
+    "pcb_inner2_pwr": {
+      "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/pcb_inner2_pwr.png",
+      "width_px": 1600,
+      "height_px": 1168,
+      "bytes": 76405,
+      "pixel_std": 80.56,
+      "non_blank": true
+    }
+  },
+  "cpl_rows": 71
+}

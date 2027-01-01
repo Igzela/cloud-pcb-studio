@@ -1,0 +1,553 @@
+Archive member included to satisfy reference by file (symbol)
+
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+                              build/oled_ssd1306.o (memset)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+                              build/soil_sensor.o (memcpy)
+/usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+                              build/flash_storage.o (memcmp)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/main.o
+ .data          0x00000000        0x0 build/main.o
+ .bss           0x00000000        0x0 build/main.o
+ .text          0x00000000        0x0 build/stm32f103_hw.o
+ .data          0x00000000        0x0 build/stm32f103_hw.o
+ .bss           0x00000000        0x0 build/stm32f103_hw.o
+ .text.hw_iwdg_init
+                0x00000000       0x28 build/stm32f103_hw.o
+ .text.hw_delay_ms
+                0x00000000       0x2c build/stm32f103_hw.o
+ .text.hw_set_led_run
+                0x00000000       0x14 build/stm32f103_hw.o
+ .text.hw_uart_write_i32
+                0x00000000       0x30 build/stm32f103_hw.o
+ .text          0x00000000        0x0 build/soil_sensor.o
+ .data          0x00000000        0x0 build/soil_sensor.o
+ .bss           0x00000000        0x0 build/soil_sensor.o
+ .text          0x00000000        0x0 build/flash_storage.o
+ .data          0x00000000        0x0 build/flash_storage.o
+ .bss           0x00000000        0x0 build/flash_storage.o
+ .text.flash_storage_set_backend
+                0x00000000        0xc build/flash_storage.o
+ .text.flash_crc16_ccitt
+                0x00000000       0x40 build/flash_storage.o
+ .text          0x00000000        0x0 build/key_driver.o
+ .data          0x00000000        0x0 build/key_driver.o
+ .bss           0x00000000        0x0 build/key_driver.o
+ .text          0x00000000        0x0 build/watering_fsm.o
+ .data          0x00000000        0x0 build/watering_fsm.o
+ .bss           0x00000000        0x0 build/watering_fsm.o
+ .text          0x00000000        0x0 build/oled_ssd1306.o
+ .data          0x00000000        0x0 build/oled_ssd1306.o
+ .bss           0x00000000        0x0 build/oled_ssd1306.o
+ .text.oled_clear
+                0x00000000       0x10 build/oled_ssd1306.o
+ .text.oled_set_pixel
+                0x00000000       0x3c build/oled_ssd1306.o
+ .text.oled_draw_hline
+                0x00000000       0x80 build/oled_ssd1306.o
+ .text.oled_draw_vline
+                0x00000000       0x7c build/oled_ssd1306.o
+ .text.oled_fill_rect
+                0x00000000       0xb8 build/oled_ssd1306.o
+ .text.oled_draw_str
+                0x00000000       0x48 build/oled_ssd1306.o
+ .text.oled_draw_progress_bar
+                0x00000000       0x28 build/oled_ssd1306.o
+ .text.oled_get_framebuffer
+                0x00000000        0x8 build/oled_ssd1306.o
+ .text          0x00000000       0x14 build/startup_stm32f103c8.o
+ .data          0x00000000        0x0 build/startup_stm32f103c8.o
+ .bss           0x00000000        0x0 build/startup_stm32f103c8.o
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .ARM.extab     0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .eh_frame      0x00000000       0x2c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x0000fc00         xr
+FLASH_CFG        0x0800fc00         0x00000400         r
+RAM              0x20000000         0x00005000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/main.o
+LOAD build/stm32f103_hw.o
+LOAD build/soil_sensor.o
+LOAD build/flash_storage.o
+LOAD build/key_driver.o
+LOAD build/watering_fsm.o
+LOAD build/oled_ssd1306.o
+LOAD build/startup_stm32f103c8.o
+START GROUP
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a
+END GROUP
+START GROUP
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libnosys.a
+END GROUP
+START GROUP
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v7-m/nofp/libgcc.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a
+LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libnosys.a
+END GROUP
+                0x20005000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+                0x00000000                        _Min_Heap_Size = 0x0
+                0x00000400                        _Min_Stack_Size = 0x400
+                0x0800fc00                        __config_page_start__ = ORIGIN (FLASH_CFG)
+                0x00000400                        __config_page_size__ = LENGTH (FLASH_CFG)
+
+.isr_vector     0x08000000       0xec
+                0x08000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x08000000       0xec build/startup_stm32f103c8.o
+                0x08000000                g_pfnVectors
+                0x080000ec                        . = ALIGN (0x4)
+
+.text           0x080000ec     0x3268
+                0x080000ec                        . = ALIGN (0x4)
+ *(.text)
+ .text          0x080000ec       0xa0 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+                0x080000ec                memset
+ .text          0x0800018c       0xec /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+                0x0800018c                memcpy
+ .text          0x08000278       0x5c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+                0x08000278                memcmp
+ *(.text*)
+ .text.startup.main
+                0x080002d4      0x30c build/main.o
+                0x080002d4                main
+ .text.i2c1_init
+                0x080005e0       0x90 build/stm32f103_hw.o
+ .text.SysTick_Handler
+                0x08000670       0x10 build/stm32f103_hw.o
+                0x08000670                SysTick_Handler
+ .text.hw_iwdg_feed
+                0x08000680       0x10 build/stm32f103_hw.o
+                0x08000680                hw_iwdg_feed
+ .text.hw_init  0x08000690      0x278 build/stm32f103_hw.o
+                0x08000690                hw_init
+ .text.hw_millis
+                0x08000908        0xc build/stm32f103_hw.o
+                0x08000908                hw_millis
+ .text.hw_set_pump
+                0x08000914       0x14 build/stm32f103_hw.o
+                0x08000914                hw_set_pump
+ .text.hw_set_buzzer
+                0x08000928       0x14 build/stm32f103_hw.o
+                0x08000928                hw_set_buzzer
+ .text.hw_set_led_dry
+                0x0800093c       0x14 build/stm32f103_hw.o
+                0x0800093c                hw_set_led_dry
+ .text.hw_set_led_auto
+                0x08000950       0x14 build/stm32f103_hw.o
+                0x08000950                hw_set_led_auto
+ .text.hw_toggle_led_run
+                0x08000964       0x10 build/stm32f103_hw.o
+                0x08000964                hw_toggle_led_run
+ .text.hw_read_keys_raw
+                0x08000974       0x2c build/stm32f103_hw.o
+                0x08000974                hw_read_keys_raw
+ .text.hw_adc_read_soil
+                0x080009a0       0x38 build/stm32f103_hw.o
+                0x080009a0                hw_adc_read_soil
+ .text.hw_i2c_recover
+                0x080009d8        0x4 build/stm32f103_hw.o
+                0x080009d8                hw_i2c_recover
+ .text.hw_i2c_write
+                0x080009dc       0xe8 build/stm32f103_hw.o
+                0x080009dc                hw_i2c_write
+ .text.hw_uart_putc
+                0x08000ac4       0x1c build/stm32f103_hw.o
+                0x08000ac4                hw_uart_putc
+ .text.hw_uart_puts
+                0x08000ae0       0x2c build/stm32f103_hw.o
+                0x08000ae0                hw_uart_puts
+ .text.hw_uart_write_u32
+                0x08000b0c       0x68 build/stm32f103_hw.o
+                0x08000b0c                hw_uart_write_u32
+ .text.hw_flash_read
+                0x08000b74       0x34 build/stm32f103_hw.o
+                0x08000b74                hw_flash_read
+ .text.hw_flash_erase_page
+                0x08000ba8       0x9c build/stm32f103_hw.o
+                0x08000ba8                hw_flash_erase_page
+ .text.hw_flash_write_halfwords
+                0x08000c44       0xd0 build/stm32f103_hw.o
+                0x08000c44                hw_flash_write_halfwords
+ .text.soil_sensor_reset
+                0x08000d14       0x20 build/soil_sensor.o
+                0x08000d14                soil_sensor_reset
+ .text.soil_sensor_cal_valid
+                0x08000d34       0x24 build/soil_sensor.o
+                0x08000d34                soil_sensor_cal_valid
+ .text.soil_sensor_map_adc
+                0x08000d58       0x7c build/soil_sensor.o
+                0x08000d58                soil_sensor_map_adc
+ .text.soil_sensor_update
+                0x08000dd4      0x1c8 build/soil_sensor.o
+                0x08000dd4                soil_sensor_update
+ .text.default_flash_write_halfwords
+                0x08000f9c        0x4 build/flash_storage.o
+ .text.default_flash_erase_page
+                0x08000fa0        0x4 build/flash_storage.o
+ .text.default_flash_read
+                0x08000fa4        0x4 build/flash_storage.o
+ .text.config_update_crc
+                0x08000fa8       0x54 build/flash_storage.o
+                0x08000fa8                config_update_crc
+ .text.config_set_defaults
+                0x08000ffc       0x48 build/flash_storage.o
+                0x08000ffc                config_set_defaults
+ .text.config_validate
+                0x08001044       0xbc build/flash_storage.o
+                0x08001044                config_validate
+ .text.config_sanitize
+                0x08001100      0x104 build/flash_storage.o
+                0x08001100                config_sanitize
+ .text.flash_storage_load
+                0x08001204       0x9c build/flash_storage.o
+                0x08001204                flash_storage_load
+ .text.flash_storage_save
+                0x080012a0       0x60 build/flash_storage.o
+                0x080012a0                flash_storage_save
+ .text.key_driver_init
+                0x08001300       0x18 build/key_driver.o
+                0x08001300                key_driver_init
+ .text.key_driver_update
+                0x08001318       0xa4 build/key_driver.o
+                0x08001318                key_driver_update
+ .text.watering_fsm_init
+                0x080013bc       0x58 build/watering_fsm.o
+                0x080013bc                watering_fsm_init
+ .text.watering_fsm_ack_save
+                0x08001414        0xc build/watering_fsm.o
+                0x08001414                watering_fsm_ack_save
+ .text.watering_fsm_step
+                0x08001420      0x974 build/watering_fsm.o
+                0x08001420                watering_fsm_step
+ .text.watering_state_name
+                0x08001d94       0x18 build/watering_fsm.o
+                0x08001d94                watering_state_name
+ .text.watering_stop_reason_name
+                0x08001dac       0x18 build/watering_fsm.o
+                0x08001dac                watering_stop_reason_name
+ .text.append_u32.constprop.0
+                0x08001dc4       0x98 build/oled_ssd1306.o
+ .text.oled_flush
+                0x08001e5c       0xb0 build/oled_ssd1306.o
+                0x08001e5c                oled_flush
+ .text.oled_init
+                0x08001f0c       0x60 build/oled_ssd1306.o
+                0x08001f0c                oled_init
+ .text.oled_is_online
+                0x08001f6c        0xc build/oled_ssd1306.o
+                0x08001f6c                oled_is_online
+ .text.oled_draw_rect
+                0x08001f78      0x1e0 build/oled_ssd1306.o
+                0x08001f78                oled_draw_rect
+ .text.oled_draw_progress_bar.part.0
+                0x08002158      0x1a4 build/oled_ssd1306.o
+ .text.oled_draw_char
+                0x080022fc      0x1a4 build/oled_ssd1306.o
+                0x080022fc                oled_draw_char
+ .text.oled_render_ui
+                0x080024a0      0xe68 build/oled_ssd1306.o
+                0x080024a0                oled_render_ui
+ .text.Reset_Handler
+                0x08003308       0x48 build/startup_stm32f103c8.o
+                0x08003308                Reset_Handler
+ .text.Default_Handler
+                0x08003350        0x2 build/startup_stm32f103c8.o
+                0x08003350                DebugMon_Handler
+                0x08003350                HardFault_Handler
+                0x08003350                PendSV_Handler
+                0x08003350                NMI_Handler
+                0x08003350                UsageFault_Handler
+                0x08003350                Default_Handler
+                0x08003350                MemManage_Handler
+                0x08003350                SVC_Handler
+                0x08003350                BusFault_Handler
+ *(.glue_7)
+ .glue_7        0x08003352        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x08003352        0x0 linker stubs
+ *(.eh_frame)
+ *(.init)
+ *(.fini)
+                0x08003354                        . = ALIGN (0x4)
+ *fill*         0x08003352        0x2 
+                0x08003354                        _etext = .
+
+.vfp11_veneer   0x08003354        0x0
+ .vfp11_veneer  0x08003354        0x0 linker stubs
+
+.v4_bx          0x08003354        0x0
+ .v4_bx         0x08003354        0x0 linker stubs
+
+.iplt           0x08003354        0x0
+ .iplt          0x08003354        0x0 build/main.o
+
+.rodata         0x08003354      0x530
+                0x08003354                        . = ALIGN (0x4)
+ *(.rodata)
+ *(.rodata*)
+ .rodata.main.str1.4
+                0x08003354      0x2f6 build/main.o
+                                 0xd3 (size before relaxing)
+ *fill*         0x0800364a        0x2 
+ .rodata.g_default_backend
+                0x0800364c        0xc build/flash_storage.o
+ .rodata.watering_state_name.str1.4
+                0x08003658        0x4 build/watering_fsm.o
+ .rodata.str1.4
+                0x08003658       0x76 build/watering_fsm.o
+ .rodata.CSWTCH.27
+                0x08003658       0x20 build/watering_fsm.o
+ .rodata.CSWTCH.25
+                0x08003678       0x14 build/watering_fsm.o
+ .rodata.oled_render_ui.str1.4
+                0x0800368c      0x1a6 build/oled_ssd1306.o
+ .rodata.init_seq.0
+                0x0800368c       0x1a build/oled_ssd1306.o
+ *fill*         0x080036a6        0x2 
+ .rodata.FONT5X7
+                0x080036a8      0x1db build/oled_ssd1306.o
+                0x08003884                        . = ALIGN (0x4)
+ *fill*         0x08003883        0x1 
+
+.ARM.extab
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+
+.ARM            0x08003884        0x8
+                0x08003884                        __exidx_start = .
+ *(.ARM.exidx*)
+ .ARM.exidx     0x08003884        0x8 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+                0x0800388c                        __exidx_end = .
+                0x0800388c                        _sidata = LOADADDR (.data)
+
+.rel.dyn        0x0800388c        0x0
+ .rel.iplt      0x0800388c        0x0 build/main.o
+
+.data           0x20000000        0xc load address 0x0800388c
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data)
+ *(.data*)
+ .data.g_apb2_hz
+                0x20000000        0x4 build/stm32f103_hw.o
+                0x20000000                g_apb2_hz
+ .data.g_apb1_hz
+                0x20000004        0x4 build/stm32f103_hw.o
+                0x20000004                g_apb1_hz
+ .data.g_sysclk_hz
+                0x20000008        0x4 build/stm32f103_hw.o
+                0x20000008                g_sysclk_hz
+                0x2000000c                        . = ALIGN (0x4)
+                0x2000000c                        _edata = .
+
+.igot.plt       0x2000000c        0x0 load address 0x08003898
+ .igot.plt      0x2000000c        0x0 build/main.o
+                0x2000000c                        . = ALIGN (0x4)
+
+.bss            0x2000000c      0x40c load address 0x08003898
+                0x2000000c                        _sbss = .
+                0x2000000c                        __bss_start__ = _sbss
+ *(.bss)
+ *(.bss*)
+ .bss.g_ms_ticks
+                0x2000000c        0x4 build/stm32f103_hw.o
+ .bss.g_custom_backend
+                0x20000010        0x4 build/flash_storage.o
+ .bss.g_online  0x20000014        0x1 build/oled_ssd1306.o
+ *fill*         0x20000015        0x3 
+ .bss.g_fb      0x20000018      0x400 build/oled_ssd1306.o
+ *(COMMON)
+                0x20000418                        . = ALIGN (0x4)
+                0x20000418                        _ebss = .
+                0x20000418                        __bss_end__ = _ebss
+
+._user_heap_stack
+                0x20000418      0x400 load address 0x08003898
+                0x20000418                        . = ALIGN (0x8)
+                [!provide]                        PROVIDE (end = .)
+                [!provide]                        PROVIDE (_end = .)
+                0x20000418                        . = (. + _Min_Heap_Size)
+                0x20000818                        . = (. + _Min_Stack_Size)
+ *fill*         0x20000418      0x400 
+                0x20000818                        . = ALIGN (0x8)
+OUTPUT(build/stm32_auto_watering.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000     0x716f
+ .debug_info    0x00000000      0xe09 build/main.o
+ .debug_info    0x00000e09     0x144b build/stm32f103_hw.o
+ .debug_info    0x00002254      0x5cc build/soil_sensor.o
+ .debug_info    0x00002820      0x86c build/flash_storage.o
+ .debug_info    0x0000308c      0x225 build/key_driver.o
+ .debug_info    0x000032b1      0xbfc build/watering_fsm.o
+ .debug_info    0x00003ead     0x302f build/oled_ssd1306.o
+ .debug_info    0x00006edc      0x135 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .debug_info    0x00007011       0x33 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .debug_info    0x00007044      0x12b /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.debug_abbrev   0x00000000     0x169f
+ .debug_abbrev  0x00000000      0x21f build/main.o
+ .debug_abbrev  0x0000021f      0x4b8 build/stm32f103_hw.o
+ .debug_abbrev  0x000006d7      0x272 build/soil_sensor.o
+ .debug_abbrev  0x00000949      0x341 build/flash_storage.o
+ .debug_abbrev  0x00000c8a      0x133 build/key_driver.o
+ .debug_abbrev  0x00000dbd      0x2bd build/watering_fsm.o
+ .debug_abbrev  0x0000107a      0x4b6 build/oled_ssd1306.o
+ .debug_abbrev  0x00001530       0xb7 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .debug_abbrev  0x000015e7       0x28 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .debug_abbrev  0x0000160f       0x90 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.debug_loclists
+                0x00000000     0x5aae
+ .debug_loclists
+                0x00000000      0x22a build/main.o
+ .debug_loclists
+                0x0000022a      0xc77 build/stm32f103_hw.o
+ .debug_loclists
+                0x00000ea1      0x672 build/soil_sensor.o
+ .debug_loclists
+                0x00001513      0x357 build/flash_storage.o
+ .debug_loclists
+                0x0000186a      0x1ff build/key_driver.o
+ .debug_loclists
+                0x00001a69      0xe96 build/watering_fsm.o
+ .debug_loclists
+                0x000028ff     0x2f02 build/oled_ssd1306.o
+ .debug_loclists
+                0x00005801      0x1d7 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .debug_loclists
+                0x000059d8       0xd6 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.debug_aranges  0x00000000      0x300
+ .debug_aranges
+                0x00000000       0x20 build/main.o
+ .debug_aranges
+                0x00000020       0xd8 build/stm32f103_hw.o
+ .debug_aranges
+                0x000000f8       0x38 build/soil_sensor.o
+ .debug_aranges
+                0x00000130       0x70 build/flash_storage.o
+ .debug_aranges
+                0x000001a0       0x28 build/key_driver.o
+ .debug_aranges
+                0x000001c8       0x40 build/watering_fsm.o
+ .debug_aranges
+                0x00000208       0x98 build/oled_ssd1306.o
+ .debug_aranges
+                0x000002a0       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .debug_aranges
+                0x000002c0       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .debug_aranges
+                0x000002e0       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.debug_rnglists
+                0x00000000      0xc54
+ .debug_rnglists
+                0x00000000       0x67 build/main.o
+ .debug_rnglists
+                0x00000067      0x1c4 build/stm32f103_hw.o
+ .debug_rnglists
+                0x0000022b       0x8d build/soil_sensor.o
+ .debug_rnglists
+                0x000002b8       0x6d build/flash_storage.o
+ .debug_rnglists
+                0x00000325       0x3c build/key_driver.o
+ .debug_rnglists
+                0x00000361       0xc2 build/watering_fsm.o
+ .debug_rnglists
+                0x00000423      0x831 build/oled_ssd1306.o
+
+.debug_line     0x00000000     0x5826
+ .debug_line    0x00000000      0x439 build/main.o
+ .debug_line    0x00000439     0x109e build/stm32f103_hw.o
+ .debug_line    0x000014d7      0x566 build/soil_sensor.o
+ .debug_line    0x00001a3d      0x72c build/flash_storage.o
+ .debug_line    0x00002169      0x230 build/key_driver.o
+ .debug_line    0x00002399      0xea6 build/watering_fsm.o
+ .debug_line    0x0000323f     0x21ff build/oled_ssd1306.o
+ .debug_line    0x0000543e      0x1b1 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .debug_line    0x000055ef       0xbd /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .debug_line    0x000056ac      0x17a /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.debug_str      0x00000000     0x11db
+ .debug_str     0x00000000     0x11db build/main.o
+                                0x789 (size before relaxing)
+ .debug_str     0x000011db      0x526 build/stm32f103_hw.o
+ .debug_str     0x000011db      0x35d build/soil_sensor.o
+ .debug_str     0x000011db      0x423 build/flash_storage.o
+ .debug_str     0x000011db      0x249 build/key_driver.o
+ .debug_str     0x000011db      0x791 build/watering_fsm.o
+ .debug_str     0x000011db      0x67d build/oled_ssd1306.o
+ .debug_str     0x000011db      0x1a5 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .debug_str     0x000011db       0xa8 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .debug_str     0x000011db      0x191 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 build/main.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026       0x27 build/stm32f103_hw.o
+ .comment       0x00000026       0x27 build/soil_sensor.o
+ .comment       0x00000026       0x27 build/flash_storage.o
+ .comment       0x00000026       0x27 build/key_driver.o
+ .comment       0x00000026       0x27 build/watering_fsm.o
+ .comment       0x00000026       0x27 build/oled_ssd1306.o
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.ARM.attributes
+                0x00000000       0x2b
+ .ARM.attributes
+                0x00000000       0x2d build/main.o
+ .ARM.attributes
+                0x0000002d       0x2d build/stm32f103_hw.o
+ .ARM.attributes
+                0x0000005a       0x2d build/soil_sensor.o
+ .ARM.attributes
+                0x00000087       0x2d build/flash_storage.o
+ .ARM.attributes
+                0x000000b4       0x2d build/key_driver.o
+ .ARM.attributes
+                0x000000e1       0x2d build/watering_fsm.o
+ .ARM.attributes
+                0x0000010e       0x2d build/oled_ssd1306.o
+ .ARM.attributes
+                0x0000013b       0x21 build/startup_stm32f103c8.o
+ .ARM.attributes
+                0x0000015c       0x2d /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .ARM.attributes
+                0x00000189       0x1b /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .ARM.attributes
+                0x000001a4       0x2d /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.debug_frame    0x00000000      0x7f4
+ .debug_frame   0x00000000       0x3c build/main.o
+ .debug_frame   0x0000003c      0x20c build/stm32f103_hw.o
+ .debug_frame   0x00000248       0x8c build/soil_sensor.o
+ .debug_frame   0x000002d4      0x14c build/flash_storage.o
+ .debug_frame   0x00000420       0x48 build/key_driver.o
+ .debug_frame   0x00000468       0x94 build/watering_fsm.o
+ .debug_frame   0x000004fc      0x298 build/oled_ssd1306.o
+ .debug_frame   0x00000794       0x2c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .debug_frame   0x000007c0       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+
+.debug_line_str
+                0x00000000       0x95
+ .debug_line_str
+                0x00000000       0x95 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
