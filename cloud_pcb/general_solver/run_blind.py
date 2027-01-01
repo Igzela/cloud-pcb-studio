@@ -1020,7 +1020,7 @@ def _build_blind_kicad_board(
         board.footprints.append(fp)
 
         kr = drill / 2.0 + 0.55
-        keepouts.append({"x_min": mx - kr, "y_min": my - kr, "x_max": mx + kr, "y_max": my + kr, "layers": ["F.Cu", "B.Cu"]})
+        keepouts.append({"x_min": mx - kr, "y_min": my - kr, "x_max": mx + kr, "y_max": my + kr, "layers": list(COPPER_LAYERS)})
 
     # Net classes & impedance calibration
     net_to_class: dict[str, str] = {}
