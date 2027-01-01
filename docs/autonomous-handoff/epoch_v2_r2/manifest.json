@@ -1,0 +1,1271 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "started_at": "2026-12-31T09:26:27.435262+00:00",
+  "hypothesis": "Honest post-#69-#72 Epoch v2 7-board baseline verification with stdout redirected to log file to avoid harness BrokenPipeError",
+  "variant": "dense-escape-repair",
+  "experiment_key": "a1f19d34d6a465248929676ac8ad62d02f206cb8ae6e45b5e5fe88e459b8e3e4",
+  "code": {
+    ".github/workflows/pcb-regression.yml": "ab4ccfb7693ce6edf9c6756ee50fd3393219ffc913afca1d8ce253e92a241f5c",
+    "benchmark_case/blind_spec.json": "e88bf39640276f4e78bec2519af73ed4f3ea5368afd581b467e6b7a20cfe8e67",
+    "benchmark_case/blind_spec_case10.json": "1eb7577a45172208c0b2365ba109639d2da8e536fad991820d589b5eebe39ca6",
+    "benchmark_case/blind_spec_case11.json": "41d05f6fa5be628a97ba70e1222d2da5dc42ce17cf384cf3db1f0450a64b29d3",
+    "benchmark_case/blind_spec_case2.json": "9789bbf385bed355f8f362b074ea566b9265d4ea93f28afa0e04d85e281ce3e9",
+    "benchmark_case/blind_spec_case3.json": "91047a8de2b1dbe8da879d1c75142d3cf729a0e581273b8d0305826ce5d30a04",
+    "benchmark_case/blind_spec_case4.json": "48f5c2332f5985b816cf70ca8dabcdfac9d805d08fef916c668dc4e541363604",
+    "benchmark_case/blind_spec_case5.json": "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41",
+    "benchmark_case/holdouts/exposed-power-and-industrial-02.json": "f3e57200fb942f4346f8290dcfbf0b4aff63fcbba1b161c1c54dcd2f82dff256",
+    "benchmark_case/sealed_case4/manifest.json": "d5322b8957eb0fb2bd65f5e458bd9cd695191eb53d1f3699a22190712917c82d",
+    "benchmark_case/sealed_case5/manifest.json": "7e679810b54346588205b189ba019ab4add886b73d7ba14c385da203eb039902",
+    "bin/chromium": "6f2cb6d676af1be26f9e888f2476a2153b05556a534cfc12378786fa1c5a2902",
+    "bin/fastroute": "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+    "bin/freerouting-cli": "1cf75b007af551818ff2e15d6bef3cdefe1119decb2cb29527589c797af186f1",
+    "cloud_pcb/__init__.py": "369290d37fca45e8407d53dd085c5a00c0c44271344b5e3e35dbc24f23a18a12",
+    "cloud_pcb/general_solver/__init__.py": "0e0af34e3ebb945a3b9e6d4bb465a37784d6a6eb44173720987c11e62e09ca4f",
+    "cloud_pcb/general_solver/assembly.py": "507a610743961424dc183be6bfbaefeb1c535fc915aa9bcc3db283dd95dd7a77",
+    "cloud_pcb/general_solver/assembly_viewer.mjs": "5ef25d2a79d453ce7b76c5ad1a45ecf58d7c524ed027b80db9a35280d8c00a6c",
+    "cloud_pcb/general_solver/compare_reference.py": "e84fa3d80ffd2f8e847ad3c1b44fe372c0baa0bec370f285a8a9cdf7e9b92bb1",
+    "cloud_pcb/general_solver/direct_repair.py": "d82bac131bd223aed96e504e5ea765811347a046ac81f2e5de0140906cda4105",
+    "cloud_pcb/general_solver/direct_repair_replay.py": "1288e3882c522767488c2a508650d7c7973d8bb35a8617c427d4cfeabe3b42e9",
+    "cloud_pcb/general_solver/electrical.py": "5f84620cb063fcef5b8a921f750cd46401552ef4196b70f411abe030f2f7d5a4",
+    "cloud_pcb/general_solver/exact_geometry_replay.py": "dd0d1e3f1fd4f85fb739e5eb578097437d7287f99d7a879167b4f21d90b41602",
+    "cloud_pcb/general_solver/freerouting_comparison.py": "8f7d651c3dde5220d7f1e9b16253ba5f7a9d6e3b6120ca8565c67c3b376fabb2",
+    "cloud_pcb/general_solver/gemini_reference.py": "482aa07100ff78ec4d647525fde596ec846b39d2bfaf40af8d46c9f1dd8aa1a4",
+    "cloud_pcb/general_solver/geometry.py": "c756e7e89000e695790f2e758d5cf7165dec68107ee66b8a87de38ade8721ef1",
+    "cloud_pcb/general_solver/optimization.py": "3b99cd7f305a6d664f91ddafe68225e900216cacd585a5ea0d8817409aafc565",
+    "cloud_pcb/general_solver/placement_input.py": "00d77309410405e94cb77f7f5fab782b7fd8db7c5f4ea58ef79b7fe34933ce7e",
+    "cloud_pcb/general_solver/placement_recovery.py": "71d3cc5165ae0f654ca436473e4d19ca3fd0472540221f6c28eac151684aefd4",
+    "cloud_pcb/general_solver/power.py": "cfac6027fc8f1572b5259d25c7e2f3b3eb4f07ac4156cf172a2e6fee7705c70f",
+    "cloud_pcb/general_solver/router_logs.py": "5f53686d594c39c4c80bde8adce0c488aa81ac8690978a17f4c1be610201e9ad",
+    "cloud_pcb/general_solver/routing_guards.py": "206f9c69a47e92c691ca71eaf060db6d525d47d840d3cfea699a60c27f557660",
+    "cloud_pcb/general_solver/run_blind.py": "dca58d41dd772802b6351d6f78bc015f110b0b04b6a9ec9ae950aef211252381",
+    "cloud_pcb/general_solver/semantics.py": "8a00188c3ca9917aeee9dfc493b83ef7be6a4bd31c1005b5727aeb7391e6a907",
+    "cloud_pcb/general_solver/topology.py": "18950aa32904d1aa00515ec1f997111d9d07c5b82cef201575b570ef4055a38e",
+    "cloud_pcb/general_solver/two_side_packing.py": "b6efea974c87af8dcd5b989aea2f1547757bfc61b809d313efaef5f6631fdca0",
+    "cloud_pcb/layout_route/__init__.py": "b56f2c9ca88935eda6aa364de67e9414f40651818eebd45e9d68bdce0d17857e",
+    "cloud_pcb/layout_route/board1.mjs": "d110f1d692778efc5c84395837d142187af938be98ae6b88b40645a674eb882d",
+    "cloud_pcb/layout_route/board1_kicad_fastroute.py": "2325c199d033a1df60a1545e8d661f05a8eadbb06a47c529b07d5b0da4c1bf88",
+    "cloud_pcb/layout_route/board1_tscircuit.py": "037cba72a31e891cda95e2cd83603f1a36f6ca228bfa71c05b951c4d201a37e8",
+    "cloud_pcb/layout_route/dsn_ses_bridge.py": "7b1fff6ec7280b1bb5ed1d92938b6a03faf28c083e80d507598b0474ce715ad3",
+    "cloud_pcb/layout_route/freerouting_runtime.py": "52be0edb83069a9de518502d3ad8c2197830ac4180d2af9cfd6b61a579728689",
+    "cloud_pcb/layout_route/run_board1_tscircuit.mjs": "4a32e95e064366c8fb580fa3c8612e241e28a7297cd3ee464bb2ab93876353af",
+    "cloud_pcb/parts_dfm/__init__.py": "d1056ccd0d4a1cc571613d8e1d8f2c18e5a536848e44e557473867b43a5c70e5",
+    "cloud_pcb/parts_dfm/__main__.py": "69715c799276273832b0619f33bdfad79a3513234c277600ab69e525b86340b7",
+    "cloud_pcb/parts_dfm/catalog.py": "1aadc0351d96a22f846b29d65efcfff29ba5b6909aa58f8e1e1ad31bfe010bec",
+    "cloud_pcb/parts_dfm/cli.py": "60bc5abb7a804bc01d1b3c7322cbcf872c38fb86bd075c2a6553d16e5aa1e04a",
+    "cloud_pcb/parts_dfm/dfm_physics.py": "da1194c8d426f91e9de5b1660efb93abf3d14506aee89fc85184264949114f29",
+    "cloud_pcb/parts_dfm/spice_sim.py": "549b265ae3ab6a617d09d8120b9af2b2a804d2b7c3800cc18957111a312c277f",
+    "cloud_pcb/special_ip/__init__.py": "c4affcf20b3dcefaa9690184abb913ceec08452c69644946ec7e7a73cecf12ac",
+    "cloud_pcb/special_ip/captouch.py": "0e1aa1599866efb8f587ef32d6cf3453fe4d038e3711bede42425cff9508f5f6",
+    "cloud_pcb/special_ip/curved_routing.py": "deaa013de21e5521426c139742b6625a0ca22a13165948c2639c3b8a9de728b2",
+    "cloud_pcb/special_ip/export_special_board.py": "0240d1704b1875fb96d8905c9a53bc7eaced42b2f957a3e77d951b1ceb7c083f",
+    "cloud_pcb/special_ip/planar_coil.py": "b2dc4dc574d7debd3be7fbeda687109cc175bd10384d86fedc71cda68648ce1d",
+    "cloud_pcb/verify_gate/__init__.py": "7e2a700b6ec1ca51dfd8af52a8d6cd6f66b5bc3617951d7d886f5a8bcd3f104a",
+    "cloud_pcb/verify_gate/__main__.py": "248615dab32f91ce37e36d6dcc16c375637b57f9fa3da9cbb07339889f786dfe",
+    "cloud_pcb/verify_gate/complete_fabrication_lands.py": "adc9a2d23d71550f1c161e221101ea2d5949a84e390eaecd6babe92ea94b8727",
+    "cloud_pcb/verify_gate/differential_paths.py": "dc19faecddbc9f49517fdf5fa940a6990c68b4aaa749eecc24938ad9a77031b7",
+    "cloud_pcb/verify_gate/fabrication_drills.py": "077c5c9bbd023daeda37ce330ac614b87908aaee333ea21131a08d3a2ceddac9",
+    "cloud_pcb/verify_gate/fabrication_lands.py": "a46a69c8b1c7afbaff50edcf7a2fb78eb59237c486986b4c44bb5473c5787328",
+    "cloud_pcb/verify_gate/gatekeeper.py": "451da78ab6d3ec984a841f9f425297dd2f5ac32c222f344b76ccc009c9342e14",
+    "cloud_pcb/verify_gate/gerber_drc.py": "f6c84a81aff9d36cce73910743f09b91a2d8720d3904c52d468004d376b265bf",
+    "cloud_pcb/verify_gate/npth_tracks.py": "5600a2c7edbcab7c965ef24810500c02b3423e34c8c74b111f0b0ef1305adef6",
+    "cloud_pcb/verify_gate/reference_pours.py": "1f41580738fe84ebca0c818b217a58b8c0a6293f0800e8216e1daabcd4e8aa0c",
+    "cloud_pcb/verify_gate/serialized_electrical.py": "9f491b37c1a6d8e7e64be869692af8260ffe4c902c398a73fe04778a9da492bf",
+    "cloud_pcb/verify_gate/terminal_inventory.py": "a2938f779919c14d0c634628ef5f5e5c4b9c4ecd35d891a51de165a0ab3db623",
+    "cloud_pcb/verify_gate/trace_widths.py": "807a7fed9b56436ea29b6c824712f25a469c9a223ec907abef85ca37d405aeb0",
+    "cloud_pcb/verify_gate/visual_inspect.py": "2cdec2a2a26f1d9879388e4767aa33c88e76d49998bc459ebe102aa2f69ee0ed",
+    "cloud_pcb/workbench_ui/__init__.py": "231c5b2b111d0fb9622e4567fc34b6d1e40a964e13e64452a629ca73202d77cc",
+    "cloud_pcb/workbench_ui/generate_workbench.py": "fe7245e18a1644d16fb2fb8cc8e8d5efec68ef91c648ca304cee789490a86285",
+    "contracts/schemas.py": "6c43d6500a81b770ac1d65add115e5def32c4fa6eb5ab3c6932f29dff196e95d",
+    "package-lock.json": "07559074d3f18a8c37e7623de42598d68126b000a31abcb67d7fa2dca2cf46c0",
+    "package.json": "505ee8758d7a4e2d81d12ea2f69454fcd8a8e5303e7e8eb366a6b769a7a1d2ca",
+    "pyproject.toml": "20a89df10fa6c4468b403310aeabe86e999b1714ae4a1b1703f5c7eac096bfe1",
+    "requirements.txt": "233d64eafa50e27436f296cb8a8e61edb4050350fb696a2fe8935a6a782c6b56",
+    "scripts/compare_reference_pours.py": "10f10b0af1961e5be7ae6912bb6158bd413ca4e7b72a0bb552135e92810d753b",
+    "scripts/complete_fabrication_lands.py": "ff8c64ab1d7f0d407989d9dbe243391a83e79996fc1f66f7b3748acdebc72991",
+    "scripts/env.sh": "eb8c50e782d56afedb980231217abc90510e2d8669b9f25028a140ffbc2d3336",
+    "scripts/inspect_assembly.mjs": "07aaad78b0f284e9275cc38380656e2076dfe9d3cf3b4609db0d3e8e798d37b3",
+    "scripts/install_freerouting_jvm.py": "6554b1dd535614ad32f40b64387ca36bc1d5927df077d24a0f29b3f53a1805d6",
+    "scripts/intake_holdout.py": "6e0d0f4824f2a96fd29979443889b9c5c9d117f9c6c19b510c71bb69c718a098",
+    "scripts/kicad_reference_compat.py": "dd253d22f808298f4ee73a364f01b1c65f5f63f4c7424a8b5a66012a2fb40406",
+    "scripts/optimize_pcb.py": "f150ac4f51ef0de51bacb5257f20755a6135dc650ecccc71873aeb4c7065870d",
+    "scripts/prepare_protected_seed.py": "df04f693c8283d77f95fc485d987c150a8b618ba30734d46ead03c2717577ae0",
+    "scripts/route_gemini_reference.py": "75bbaa557b343cb8c57211bbad6260a407678d5892f0d7c9e1129f99532bafb8",
+    "scripts/run_blind_v3.py": "63e91bdf1c8d992b78cb612ea531457f3cf43581eeae85313be4d2b94f71dde7",
+    "scripts/run_gemini_reference.py": "d48a7527e062466289df631f8ee1705e1f9d2ea09e72a23eb543bada180fff87",
+    "scripts/run_holdout.py": "5f7605e3b70f5ef821f07824af31dd62c18d8498596abbbfe3e7058720c32c03",
+    "scripts/seal_holdout.py": "fa451623183ae5584ee3875b97c12ab222636aa5a4e5af73e714f41f5c6e4b7b",
+    "scripts/setup_cloud_eda.sh": "ac3ddd0bcfc83c78a6655c47bdae8b1e02ef45c3dfee7d21ed8eedddedcbd2dd",
+    "scripts/verify_completed_fabrication_lands.py": "2319b6fd305950993b49c75bd952152c1a9395bdccd9a4a3130c866b4b6917a0",
+    "scripts/verify_differential_paths.py": "ae5dab2fefa9c4ee70cd95b0aedb8b77aba908f7fbadfb6fb21bd751d801ceda",
+    "scripts/verify_fabrication_drills.py": "d4ac861d964c4d08f7531e78ee1f4e22cb48349afc3904d91e6dc56b19ed207d",
+    "scripts/verify_fabrication_lands.py": "1da6a888931897a19f56126e2d957194464a3c197811ebba11867ac0755cb56e",
+    "scripts/verify_npth_tracks.py": "e6d1de07d3ed5cff069de0185c68ef86a1fef6bb5a589a1c0a1713a7adbc7569",
+    "scripts/verify_protected_routing.py": "eca767594feb56b8c6494c84ebc7cf87f42639b79b28419bf47bfccd78d3d530",
+    "scripts/verify_trace_widths.py": "5e4b3ff129df0b8783464f19847f7ad62c351dbf86603d31b98613cc7c25a408",
+    "tests/test_annular_circle_witness.py": "e3ef1764a429b6b6bc570e3ba882a6834db291ed006ac6c347981ebbbcb3e46d",
+    "tests/test_assembly_camera.py": "5d53468df0a269329f866a3b5dccb49670da7e400e0893860bf1fd6c86b7edc9",
+    "tests/test_comparison_mcad_projection.py": "e17088cf928801a4a325b719c1bfce1d9c4c052400b8110c60a40f095e217d2c",
+    "tests/test_dense_escape_repair.py": "7eb593b265ad7b022d25976c51593bad8a064b19a066233917be57c393c1d6b1",
+    "tests/test_differential_paths.py": "02f90df61a301248c94ecdae85a0d86ae006017dccf59a8780b7467eb5380524",
+    "tests/test_direct_repair.py": "a33b8752d6b2af6fd295bfb746cab1cbf26bb01d2dbec737e806081c562c2c85",
+    "tests/test_direct_repair_replay.py": "55ef8a1f1210a8243358083b1fc020d71bad8c20880970bb2e955cd554f8a0c4",
+    "tests/test_dsn_pin_and_rules.py": "ab9e03f2a156f4163e75594471332c3e4a5e314ef4ab5c01949946a8f05ea160",
+    "tests/test_exact_geometry_replay.py": "0da5254cd539da2cb2320bea507f19510cab8aa0c36bc71c998ad9bbb482fe1e",
+    "tests/test_external_placement.py": "017ee7e9d1ce3157cc4d07a304bd51bfccc0eb89e41ace758d67f24833b3d0bd",
+    "tests/test_fabrication_drills.py": "5c62e69514cc7537505026a0390b6f1f45bfa39d69b25087df54712c09290bd5",
+    "tests/test_fabrication_lands.py": "4238fcf1dba93630c8c64ebbd9b89dcc6e2fe51c76c1e86ae82ca01cdd0738b2",
+    "tests/test_freerouting_comparison.py": "ac00c1531832d47e3f799d32c9d9342e768b7bd4bb881597312dfa21b80b3755",
+    "tests/test_freerouting_dsn.py": "520798e9c30839cff65bb606f7188d6642454fb5b294c089a639a0b0eedddc41",
+    "tests/test_freerouting_runtime.py": "ac720d622ddb14fac5ebc4ea0f7c77976e2280a21138d721577e9007b348b498",
+    "tests/test_gemini_reference.py": "0e06b4724e6919c9c17f4f352d656f237802d91c8f9e63c8741aae6f4ecf2016",
+    "tests/test_general_gerber_plated_lands.py": "c950d294ff99e0661e38fe4dadc721766a1fc929e08f18c844619774c3c5b55a",
+    "tests/test_general_v3.py": "c8bc10ab1b1642e37eaf07cab0686d6c3a058d8d74fdb5f385780b36f4d6ed55",
+    "tests/test_holdout_protocol.py": "aa09210264f1713cdccba57cf4988daa9d39f5bb3af8a2c6e28888180f9615f9",
+    "tests/test_hollow_aperture.py": "01cd01d5de0436cd6f78f3d30c6a4d02d159e8b0b77238273178352f34ef85ad",
+    "tests/test_kicad_excellon.py": "9e49d6b34c3effccdc3d99d86bcef1fd9a2fdd4147e8e7a52f5d08e1821dd7c9",
+    "tests/test_kicad_reference_compat.py": "7858fd878d58403d8f9b628500f78a9f22a3282f3e52f1d452dbf615c1e16749",
+    "tests/test_layout_route.py": "35a45e0a04235cff90a92d849633613e425d43d5e8f4cbdfc8a36c59df016338",
+    "tests/test_legacy_pose_compatibility.py": "1c24ebd70af3d597a2f2128c91c96399212ea4ec4a76e50e8c3374c19efc9cf9",
+    "tests/test_legacy_projected_lvs.py": "62ed9364c4f3138840f8cb4b86a9fbd6049d67b99830db170465e2575f5b8f25",
+    "tests/test_mcad_z_alignment.py": "3e0fecc25487b83a593c7c2c5a73fd90d9d5bc9f9cb93a4c9e8459c61c27b7de",
+    "tests/test_optimization_workflow.py": "f757de4fc4ad4c7c172df00884b172d35947a324eba4fcebadf1fa24b7fcdc0e",
+    "tests/test_parts_dfm.py": "e8b59229f88d1f1fff6bb541a844a709a97c0099fc5761f3b99aae2b8ff1c5d8",
+    "tests/test_phase0_hardening.py": "8363f882e1cecc89f2da3b9c4736463cf0f15f6a71246b470a5397f1148fa608",
+    "tests/test_phase1c_gates.py": "2d8d48eeb99c73e5274188c280824f3872a42bd9e61b3e5f574300fa905c3052",
+    "tests/test_physical_ground_plane_dsn.py": "12440fb264b525b562536acae1143f11a8ff0dab843f7e58b78c80d115fdfab0",
+    "tests/test_placement_recovery.py": "f1c343932d2257f6d475835288198ff7b00e6792a98a732281e7c981c85b4485",
+    "tests/test_prepare_protected_seed.py": "9aa51c1b6fd75d369141b387d9e53e9b46fa77ab9ccf79765e2f424150989cd5",
+    "tests/test_protected_routing.py": "9a64f09aebf26bdfd806b457c39c62ed0a75f7d0cbcf83aec818c3048786feb8",
+    "tests/test_reference_pours.py": "c3b8aba1234801bd4c81e5e73508678bcd014fb1efc9ea3bfbee64c13cafd5c4",
+    "tests/test_return_domain_fanout.py": "407349f964d6b44b15164b1b0b9952affa196a9b27cd020862e8b32e09790a74",
+    "tests/test_routing_guards.py": "900dfb7f61628a1e935ed3f46fc3b1a8efd94f8e0974d8f96d5deb57e5f7c64c",
+    "tests/test_saved_lvs_connectivity.py": "aa8a16c1281c1703c98e122f0b37a66ff67ae969c97a628b4e8ffd247697e6ee",
+    "tests/test_special_ip.py": "98782d385f566172e361e31ed03fe1751aa04a713b1d191aa68575b0dbe1ae06",
+    "tests/test_supply_scope.py": "6cc4513111cb42c54eb47cc81fa482ae57e2e91e7bd8aa409dabdc86865ce27b",
+    "tests/test_terminal_inventory_gaps.py": "2fd43fd8d9f8d3f82fdd371880239fa45f36887411892fb27867f51e4dbd32eb",
+    "tests/test_two_side_packing.py": "40f3efc5b63ce68d5d87982fb357c4f6977ddee42a87a7cef9716a332287b4d5",
+    "tests/test_unsupported_pad_offsets.py": "ec3662f6f2e10c25e1d1b0256b1ac80ece641b80f0e598712fcda599994b5fbb",
+    "tests/test_verify_gate.py": "7ca55c6c75c56c2dcc2a8a6bb777b06d83a4aeb8eeac1eee3a17e81487f50ad6",
+    "tests/test_verify_npth_tracks.py": "5aa68eff01b539b430cfc1f4c60307e7d617ddfa6048471e3324dbba824b538c",
+    "tests/test_verify_trace_widths.py": "cbaab51d4ebb5e559f9e298c7464ab82317dc1644520255015f6e7963a2e6eea",
+    "benchmark_case/optimization_suite.json": "1100962387f233a4f4ad5e6c79a141b7061e58cd7c0b4e507bdce346ec6deb45"
+  },
+  "source_archive_sha256": "d762cefe89b8a9f0118b120fc0731f585d7d64e4369ee291e7130167a3bc3dd7",
+  "baseline": {
+    "format": "optimization_round",
+    "manifest": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape/manifest.json",
+    "sha256": "7309e96543ef15e2d5c2fa1afe3e53f37665e7d9bbe80f76fa3940542f46c418"
+  },
+  "cases": [
+    {
+      "id": "case1",
+      "outdir": "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1",
+      "spec_sha256": "e88bf39640276f4e78bec2519af73ed4f3ea5368afd581b467e6b7a20cfe8e67",
+      "status": "complete",
+      "solver_returncode": 0,
+      "artifacts": {
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/solver.log": "9dcd3500c7002719b06bb15f2461111e919b18ed084e119f750f34e0b9ed2902",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/reference_pour_comparison.json": "e13d0d712ad0fbb6dbdad8863107e1d08242b952c771a04d2ae50cfef04edb8d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/assembly_browser_report.json": "1b319bf41c90cc37fc3a696b6048e95434b1cbfd48bd3b377ed1def6b0571137",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/assembly_top.png": "8e7fdfe6b1db9f229ef5d325fe913638aeb69634057bf7fd73ee1548a7af2996",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/board_freerouting.dsn": "fee3d4df0b00875efaa1443a0f7593f903e53782b1774d166ca75420e47284cd",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/assembly_scene.json": "ca6b1d57a97490a5772dba6052bb0d1415a31f9fa71da5dbd3e8984351ff0bdf",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/blind_run_report.json": "10b4e2b21b2a36b4fefd719391f38520bcc74f74e22a2c7299b3c9425ae57951",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/board_freerouting.ses": "a7deeac42890b887761ed57bd7081049e836a470a3608f9c0b73341faeef3160",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/router_processes.json": "4c0436cfe3dcb3e2c2b0f52d77ab644028b4bca364a4656883e326d3affa954f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/freerouting.log": "cd17138f4715a5845906ed5d2f2ad4d42914ad5576a9d4dcac9d226c1276ddea",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/browser.log": "f1dcf400a024528512b1e9a6e1bd4c7797bb5afda910ac8186728cbd25510abc",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/freerouting_comparison.json": "fbe7dce147fcab1222e18d7f28f825b9ea1e0311a4bc2ee0d4e608bf74f25e9f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/board.dsn": "7ede60ca7f9518cfff9133d93bd4448160fd19d987008214a490c0c75dd5bcff",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/assembly_side.png": "870d47b488f76593565b32b005f54b4292934e903ef060270023901cca7fbdec",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/assembly_oblique.png": "941a83bb4bbf4e7b37e3eec1fc7d56b1191327b4bb9d373438e7ef704b526dc8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/board_fastroute.ses": "415b06351462df220ced86bdf1bb7362ca7536a19ae88428f7c13bff75de93da",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/fastroute_initial_input.json": "cb0d894e5816567c609c1134e36beaa0f58cc91030a88aaada5831d6b615938c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/fastroute_report.json": "0199dc2a9831cefe4811a6a77b15ea1c81404d22fe3a03255bff30cb3e3c9f2b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/fastroute_primary.log": "f596e65930b60691e949a271e6a2e8ddf568451acc897baf140826de4f48789e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/diff_pairs.txt": "7cd84f4f69f3475bc7d1975283b79d8d773c29df25e737a2320c9951f9a2d352",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/board_unrouted.kicad_pcb": "4414c460d0873dd6dc6f7a768d65bbb98a35bf6ab6df31d0b4c249b1b0536167",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/direct_repair.json": "2b7b398af96524594152145b76ef3b48a56faf0dd32a36726760a89beb745390",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/routed.kicad_pcb": "b0d5dceb1e7922f8c1018429da459c9b7e16446fd1187bd9cb18de04f7e7d537",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/metrics.json": "e40a9a55d2151179665c5a508118a97f0bcee2e149c2a655e075bdedb64fb4b7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/board_fastroute_initial.dsn": "7ede60ca7f9518cfff9133d93bd4448160fd19d987008214a490c0c75dd5bcff",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/assembly.html": "b46c1405ad11472273133608008775c712f91b653e1206a497b6e4fc0dd7c93a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/assembly_black.png": "654c0b627084134b72142da16e7de017cfac89fceba35c25ede8cb00b2ed19fe",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/effective_spec.json": "88ccaebe71ef73b1556e3d05e6b417dc4c765106a4a0253fb1b4918509ddf455",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/NPTH.drl": "67a1ba4840e0307378c5ccbd029cd1e06964caa00796df0608275f6cc1f3c967",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/B_Cu.gbr": "d753d0e6b326049ecee426384d85f128e2ffd9a24c77ead3bb37e67bca50ab5e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/F_Mask.gbr": "56fc11a8566d5c1f324e230663f9e765cfdf8ba46f077dc994e726aea12e24b7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/Edge_Cuts.gbr": "458da1e30eafbf57c8ae85839d42067ff06800578268176c11efecf313d97738",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/B_Mask.gbr": "64920941d97539f9b81ac1625b6fd936e8ed1d76b0db33b48b701ca3b63ee8f9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/F_Paste.gbr": "0f52597e882043e619fbea8c5fc94184c1d314e5833a30fa3a7345672695c3ea",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/In1_Cu.gbr": "2df2cb2581771c8e47f6b7a1ef2e002a5ed76d8492f1dee6ee19c2d741d2c4c7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/F_SilkS.gbr": "82f1105e1394e9ba2b56c2eddd7c5167abd65250b275e3ad22101f5e031e00fc",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/F_Cu.gbr": "9eeb8511607504bdfc4cc7dbe93978da369f80b3e37a4e015a945074eed82074",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/PTH.drl": "611f858aad8513d9f9c971aedcd0effd7ade0dcc6fa8e6e991919c24857d5cb4",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case1/gerbers/In2_Cu.gbr": "3ed27adc767ae56ce807ab10d88221ab790ab67332b73d24a21a0e0bdc47e1d0"
+      },
+      "browser_passed": true,
+      "runtime_s": 164.822
+    },
+    {
+      "id": "case2",
+      "outdir": "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2",
+      "spec_sha256": "9789bbf385bed355f8f362b074ea566b9265d4ea93f28afa0e04d85e281ce3e9",
+      "status": "complete",
+      "solver_returncode": 0,
+      "artifacts": {
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/solver.log": "211c4e1d662144fbacc83bb01994a01a32463eaad4f72d02d8b2df3f5dbebd10",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/reference_pour_comparison.json": "83f10145148f45732cf17e69f4ec54041efcdcbdae7799ac7b9a0777a5c43eb3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/assembly_browser_report.json": "523623a71639352f5b09a7e919d12ad97eb8fa2c7ac3e979a90f5f7df6347911",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/assembly_top.png": "a4b26f3d4676e5149a8a956c9e1e4d289e0171cf3cd29e17e04fc82e1a735f99",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/board_freerouting.dsn": "00563913148d6dd538be88414b4fa3ce8b16a934ba50316e092d4f95e4ca363b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/assembly_scene.json": "6f0142169af3cc974c00535b0b46d9e9628d47b21a9ae191d4385acfb765655f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/blind_run_report.json": "d602859a1bf6e7b3f1bd5c87e737cde1f64dd4d579c14b4d450cff6093592c9e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/board_freerouting.ses": "f14870dfb4fc7e5c22a993da4bcada53e99799198f7c4242a8fbcf0a09f1639c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/router_processes.json": "c98fb74f36fb3f3052e8fd9234ea84984ee266e3456ffd553fe6eed215958ca9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/freerouting.log": "cd418fccfc74c7f8eb46c94d09670d84559170492e58570ec4800426f3de5be4",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/browser.log": "2e899e5a840549e7663fc98f345e79df3e50191ab08419ba0d0c9a89c026f78d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/freerouting_comparison.json": "136bca774fa282ac8d0a78e02f25f0d8afc96fc40d22e41e7105df6ae5af7026",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/board.dsn": "764755a86e194fb1ba24b286a04e9578420721ae4d3bcd37236a18abc5568985",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/assembly_side.png": "009501d040cb37ef78ad967510f101c6ed894f3c7d5ee5cfb3ed25379d09f3d1",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/assembly_oblique.png": "a08dc4d71ec883f125314f9ae5444bdb554768e8b7b0b30ca68a5372566b4ff5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/board_fastroute.ses": "c9f879c37a02a73e6ef10ece8fc561cc3f99ef8d67fdf2766c2342c175138fee",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/fastroute_initial_input.json": "59745e827a73b0346811f4743cc6357aefb17850e840be14cb70e5e773484600",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/fastroute_report.json": "5449402ea0fc1b0ed050c5640b0f95f23019e6e52c1366cbfbc887d2d24b4f9b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/fastroute_primary.log": "ac96d9f2666f9a8e83d6ed0a2b4d3951203b19d8733bd50788e513e5e6f7407b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/diff_pairs.txt": "593e5817589d053f1333b894a5c85d0c1c7e3a277c018c7e3360f705da26fcda",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/board_unrouted.kicad_pcb": "67cc937607a03dd1a5d36ac4108b9a5192660deffe8113711fc787408173ffef",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/direct_repair.json": "2b7b398af96524594152145b76ef3b48a56faf0dd32a36726760a89beb745390",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/routed.kicad_pcb": "a7fb25dfb039298a49f0648b7f6b192b6815e3fbe08c6b8fc9b2c7c20689730e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/metrics.json": "beb9d97c2911979007fff81f3737a53133085f96e7406feedc10012a1567a26f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/board_fastroute_initial.dsn": "764755a86e194fb1ba24b286a04e9578420721ae4d3bcd37236a18abc5568985",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/assembly.html": "80f5eb5f279b06d8ae596f0a893102c7fe828b80fa874e9533d2683649149851",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/assembly_black.png": "817b73f051f8ace916bc064d7dcf3d5044f490021f8cc9e6a010c69338c21775",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/effective_spec.json": "fffafb6d1ef9c19fa6e4adf6d7d1c6fdcd7bf3561b941cedb0c919db41538ced",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/NPTH.drl": "3effd2da232ad8238eef9b745f789eb8057412b4b8a96d9f6622f5900033b9a8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/B_Cu.gbr": "a25ef0c20dec65b5b7b65eb67e517477b0fe973e0b417cb28aa9284efa9d5fee",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/F_Mask.gbr": "6ec9c599b5ca026bc3b4f340df671cece157a31da8f94ccfd1797629c966e79a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/Edge_Cuts.gbr": "4dc63cd6088a224d46131964cebe144fef778f3ff260932bf1b0ebeff81ba790",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/B_Mask.gbr": "876ae7b0cd11df376341c0e079af355142dffe8ce172b36bba51505df9e506ab",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/F_Paste.gbr": "556f129de3097d1063bb389363a70c329d61341f5a51fe4fdc7fe9b593688562",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/In1_Cu.gbr": "bf148012dab73681b637fb829d599d2c5f7dab41536ddeaae2db85c28bf61c24",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/F_SilkS.gbr": "5f5e0d989a447670da4132133723951949597f941b58fe4ff27b87dd90f00e1b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/F_Cu.gbr": "b9d6e440b8167c9307c7806710f0738f196f7f5cd0f0e7f1a0bd341acd2e11f6",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/PTH.drl": "45b48741503288edeaf66c7669b30a1bdbd8b98f528c5192983461df9f036705",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case2/gerbers/In2_Cu.gbr": "979c4a2412f156da87a734ac2b6eb953eeedd7270f29d9024b2ffd8235c13cfe"
+      },
+      "browser_passed": true,
+      "runtime_s": 247.144
+    },
+    {
+      "id": "case3",
+      "outdir": "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3",
+      "spec_sha256": "91047a8de2b1dbe8da879d1c75142d3cf729a0e581273b8d0305826ce5d30a04",
+      "status": "complete",
+      "solver_returncode": 0,
+      "artifacts": {
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/solver.log": "99750d235d85ae5a7a96be35f69ed6c1ea618f03f25e0b5bdcf10d8babf37cac",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/reference_pour_comparison.json": "850547b8463ff894fa032424b58600aaa55b86b9e4149c9641a9d9de1347a2eb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/assembly_browser_report.json": "a26b14a500db4e65fe86f99ac2e4e134fac05c0ad8e6ebf47f38077421f8b43e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/assembly_top.png": "c7b15e26b5310a30179dfea6a6a3fc591ae947fe38ddfeed10ced0ba1ebcc547",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/board_freerouting.dsn": "fb18947844a4d1757c6cec5ea84e878b3407332d2ba95cfccc2d5055a2c237c3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/assembly_scene.json": "fc3943877c233f7694b857f7e985aeba0c9b45dbc5dc3747aba5331a6feb8b3c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/blind_run_report.json": "03324f0be061054da2f067fde2d67e153567897835573654b805ead9b40deacb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/board_freerouting.ses": "18ed80eadadc497c4bf852f24df869263e8ecccedd3bc1d02e5aa203fa8512df",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/router_processes.json": "7dd48a09d59930e6f090c5b9617711b7d75c87006b1388c44d6fa641146eb5ef",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/freerouting.log": "d8d339e832da28ac836f5f438adf49388b7b6cc94d0b64b4ffb4d3e98dec18fa",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/browser.log": "44328fddf8bd98ffb58891460cf82823dcbb932e5d077a966c62ff958aaee5d0",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/freerouting_comparison.json": "2950c1683da1bd9ead6a9dcd0a238267abfc67ac69a5375077c721605754ebf7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/board.dsn": "339b2a2105ecf0099ebae6ed3d150c9a5b809d74216c571ceb9379e83c2e18a3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/assembly_side.png": "33d2bdde0128dfbb5e5f99bd3d8689f00a7df4cfdb6790bcd174384024a96e12",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/assembly_oblique.png": "d3989f8bd517fa402b0d1e32f44f52a422183e57a216df5c7344fde90a915d89",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/board_fastroute.ses": "3c7a0e4e3065fcdfafff206727918dd89e88933a16c781e7334051f46f3e6480",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/fastroute_initial_input.json": "7967561f0f2649dac4ff191945b4686a12fbbbd831c409d57865e8abb4230892",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/fastroute_report.json": "b3af54fd0c5f17cfa460486d8a5f254adba2113cf707633409bf8198c6da283a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/fastroute_primary.log": "230e2e1b83a1a308a4fd28b98ac35bbf0734f717677728751c66609e2f5945ad",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/diff_pairs.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/board_unrouted.kicad_pcb": "eb4a766449a7a48cf07d125684554f5c919b9cfded6228668a3594ad0e138f94",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/direct_repair.json": "2b7b398af96524594152145b76ef3b48a56faf0dd32a36726760a89beb745390",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/routed.kicad_pcb": "5d1ce03ebdf5b215b3673f654f9c0107618574fde07c46e9c2fc1b86d28678ff",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/metrics.json": "9a7890615adab5f4342e478c297ee31f86f8440064e74e973194edaa960bab82",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/board_fastroute_initial.dsn": "bdce95b2fabd4eabe7af90d28f505e4143f64daf31df9bd62dfd88aeb3b71f85",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/assembly.html": "5872647b5bff0dc6a47d26b97f6071be02215e16797e803cb51ec4fa7651bb44",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/assembly_black.png": "3e0fa2cfa9ef03e7057419a229d27e7b2a3234cfe273422ae1a6ad77bf426b9b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape.json": "c0fcb32902eb4082e0cfb18f3b4c5a0e69b58cf5efd2d11e19f2917f13fe4a6a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/effective_spec.json": "4ea9f3bbc5b47363365784287d528c78c232fda8c78cdb71e3d7ff6b758a7281",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/fastroute_individual.log": "2ba104a6aab1d48520bd00fa6fb62f709415fe76af93a1ca653a51ca8853eb5e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/board.dsn": "339b2a2105ecf0099ebae6ed3d150c9a5b809d74216c571ceb9379e83c2e18a3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/fastroute_coupled_report.json": "40b02073f0b7940eae5ede83ae74c2169eb6f2c1253b0fe4ac33e11bfc889b48",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/board_fastroute.ses": "3c7a0e4e3065fcdfafff206727918dd89e88933a16c781e7334051f46f3e6480",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/board_fastroute_individual.ses": "3c7a0e4e3065fcdfafff206727918dd89e88933a16c781e7334051f46f3e6480",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/fastroute_report.json": "b3af54fd0c5f17cfa460486d8a5f254adba2113cf707633409bf8198c6da283a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/fastroute_primary.log": "cd7a2dac758fa08b2add605215c35063547ecb3715f49a2645263e3e64d72d0a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/board_unrouted.kicad_pcb": "eb4a766449a7a48cf07d125684554f5c919b9cfded6228668a3594ad0e138f94",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/fastroute_individual_report.json": "b3af54fd0c5f17cfa460486d8a5f254adba2113cf707633409bf8198c6da283a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/board_fastroute_coupled.ses": "6b08b3ab341923e0cf2fca299c0e65e9df71ce2c8c8088c9bcceb47102589c17",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/NPTH.drl": "e3bf0cc8dc9f210bd30bc8612b81f3a4d209cef00bdd3b3d50b16c42787485a9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/B_Cu.gbr": "46d1c686a2d86c34c1da7ce17b4433e77cbef68257e4793a0588fc914848c727",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/F_Mask.gbr": "a49dbfc006d00638dde53f3366cf63a1159078c995df396fe8d9c0d5beea0bb9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/Edge_Cuts.gbr": "a9870792883178df94eac0ff7197dffbfee772ae3a8968e4f56534837c1148a7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/B_Mask.gbr": "8fe611a94451fca235a4211afadec25c3a7792adf34b7d1b11e0e95b0a84eb80",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/F_Paste.gbr": "70d93f7295b60ebcd10d6bb6b341e30adcfbbf5bd78f37e3ab0cccff7a0e1a1a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/In1_Cu.gbr": "ed82b67bee514440c263c68870a947a38fcc129f1135fd0e3bc0eecd1c504c65",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/F_SilkS.gbr": "dbae8705a6f2ff91e60e9d1310ce6ffc43bd4ab3eca0a8f98b2a80707acf577b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/F_Cu.gbr": "9f04105ba3f47517a82c356e70765ababf2c52fa3ddf790b33fc2ec59f259498",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/PTH.drl": "b9771cc930b064a0df38ed35a263821d59bfbc90da3f61733a1e412ccc0ab7e2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/gerbers/In2_Cu.gbr": "ce919975830fe74c92b10a4b2356244bba53b2509acd398487feba855cbd7dc5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/NPTH.drl": "e3bf0cc8dc9f210bd30bc8612b81f3a4d209cef00bdd3b3d50b16c42787485a9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/B_Cu.gbr": "46d1c686a2d86c34c1da7ce17b4433e77cbef68257e4793a0588fc914848c727",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/F_Mask.gbr": "a49dbfc006d00638dde53f3366cf63a1159078c995df396fe8d9c0d5beea0bb9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/Edge_Cuts.gbr": "a9870792883178df94eac0ff7197dffbfee772ae3a8968e4f56534837c1148a7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/B_Mask.gbr": "8fe611a94451fca235a4211afadec25c3a7792adf34b7d1b11e0e95b0a84eb80",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/F_Paste.gbr": "70d93f7295b60ebcd10d6bb6b341e30adcfbbf5bd78f37e3ab0cccff7a0e1a1a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/In1_Cu.gbr": "ed82b67bee514440c263c68870a947a38fcc129f1135fd0e3bc0eecd1c504c65",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/F_SilkS.gbr": "dbae8705a6f2ff91e60e9d1310ce6ffc43bd4ab3eca0a8f98b2a80707acf577b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/F_Cu.gbr": "9f04105ba3f47517a82c356e70765ababf2c52fa3ddf790b33fc2ec59f259498",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/PTH.drl": "b9771cc930b064a0df38ed35a263821d59bfbc90da3f61733a1e412ccc0ab7e2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case3/dense_escape_candidate/gerbers/In2_Cu.gbr": "ce919975830fe74c92b10a4b2356244bba53b2509acd398487feba855cbd7dc5"
+      },
+      "browser_passed": true,
+      "runtime_s": 748.827
+    },
+    {
+      "id": "case4",
+      "outdir": "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4",
+      "spec_sha256": "48f5c2332f5985b816cf70ca8dabcdfac9d805d08fef916c668dc4e541363604",
+      "status": "complete",
+      "solver_returncode": 0,
+      "artifacts": {
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/solver.log": "91d6107dea37686bc81344dbdabd9fab7484bef5835320c7d5000b101cb468c5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/reference_pour_comparison.json": "ad57d9e7d2ea4aa466d17c9f3bb831f2ee769e369381fdbcbb0979a3157cf288",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/assembly_browser_report.json": "3bc3c03c849f1475bc4b58a7fea6846993a7c83763e5b2d31af486f108f6494c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/assembly_top.png": "d91c7e670966ee80406a1dc03d56fcb8fe8acd87d0f364060191b192160bbc7b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/board_freerouting.dsn": "ad31e9af721c3b5174dae6d8efeb7050287ea119013186f04c86a6bb2fe9e131",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/assembly_scene.json": "6519526cb2e17702434a2803ac5ef6431eff4d181ef2b4092dd5e8b882412451",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/blind_run_report.json": "4c68e461136f48f589249e7912c8c4acc83b9a354c5c348454c7bf1eb2acfeaf",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/fastroute_individual.log": "d2fb43a030db715a5f5f10b4191bb66865c7ccaad469576f0eb6e53e6be19880",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/router_processes.json": "878850de52d8be49d8e36c9d026c9caccd2aa79ec7c2fd6ac786a803b6fa0a32",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/freerouting.log": "4455741a6e8193aff415ec4b66f67fada8d79c5c326faa6d065db113211ce96f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/browser.log": "d7b72431ca7b7070b28fc3811cf0e213499537233e3bd9f771722459c68910db",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/freerouting_comparison.json": "92b8d962df90315b082d8b88f8509bd79914f35607d17a2b7e6e94b14ebdfef5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/fastroute_before_direct_repair_report.json": "83319a33fed8cd95235140f8963803f59360ed51ef3eaf715a879d952ea54c2c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/board.dsn": "0df22ceffc1a0b1f250b79ae23381ccb815741303cde4f069b0e64563267a69e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/assembly_side.png": "997dc2257bb34f5f5d6d24097f3445d7b263a625353c243b3786d98b706a7121",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/assembly_oblique.png": "a31c711e719fcfcc7301ee23ff8ecf35180ca72712c252503c57d387a93fa40d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/pair_tuning.txt": "0225f4eed7dc2903393b629ec7685bc6a37a7af86b69d3a998051fc44f31a2b3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/board_fastroute.ses": "ea28b41caf2000900199f72f85db47881ef420afeab7d0a4ba61fe12baa716bf",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/board_fastroute_individual.ses": "f46e56c10833d1105436114a4e82de6af7878e9a675aaf12fea166752306fe23",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/fastroute_initial_input.json": "06eba22b6de55e3ad979f7f59e3090d6e2368beeaa490252760ae41db79f4b7c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/fastroute_report.json": "c0f03b8879b108ed9c6b43e2512a2b9ba2c420b3fdb5822184568a5f328649c2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/fastroute_primary.log": "4db1e190f3621bcc5645e7e1a90eb1d468f87ed85627645f0cf8ec7f77510fae",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/diff_pairs.txt": "693e4555fe43dd33d6c0a2df88b17627f2e3d4da97871345f7c0d05535bc9f11",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/board_unrouted.kicad_pcb": "5570e715c9c2ac19a6353d03220a911f4d95bca3958115d75dbcba360bfd1f69",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/direct_repair.json": "600c13aee6a7b4e4078d8d8304c648e5050252d8d5bcbe9c27e9d1c7940e95d7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/routed.kicad_pcb": "d5091fd73769f39105f275cb26b076bba09fefb055e587dd0bf308f22de640e4",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/metrics.json": "aabdbcdbee49cedf391cea8e1810143dc078f3d72e26f7ad67ba1085ec9b9801",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/board_fastroute_initial.dsn": "0df22ceffc1a0b1f250b79ae23381ccb815741303cde4f069b0e64563267a69e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/fastroute_individual_report.json": "286d8d2b559ccb28074412a521f8079528217abb11c44180f32fe1edbc89ef3f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/assembly.html": "acfeb68a3f469d6184af7d351580c6cfca888ff435b7ffdd657aa78799564550",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/assembly_black.png": "2cdcb938d58da54696753266327c84df10f5231ad095d4788218b8dce862f9a7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/effective_spec.json": "481d3b427c5f11aa2832d76cbe6271684c6d069e9c491145b11f08db2eaaa9dc",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/direct_repair_replay/control.log": "6b64c266caa3e2194b270666815b04d4a711dff4df9a8f7933c025c7d45dda65",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/direct_repair_replay/fixed.json": "c0f03b8879b108ed9c6b43e2512a2b9ba2c420b3fdb5822184568a5f328649c2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/direct_repair_replay/fixed.log": "b5c6ba8041ae278c8e87afe77556ce4fbf92879c82114fa34e8c19de38fa90a7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/direct_repair_replay/fixed.dsn": "4ff1a3e07689d4c384dad341888a3e37f3d64f5596d75ecf332942c044230234",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/direct_repair_replay/control.json": "fc7ba527fe9598e77a5e89316d7cb51d11e876803cfa6b9e8bd4755fc09f221d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/direct_repair_replay/fixed.ses": "6a46dff6ab5ab39eda7b0a3d9df969c03213f330cbd8968ef441a4cccf6d5196",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/direct_repair_replay/control.ses": "8bcfc4c68c4f93e034120ff662c776be9645c6fce214acc9aa799bd81d4bd53e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/NPTH.drl": "aac7df53d4427879efd26e3fee45567bdcf8fd5916dff79fbf0a9d765f21e40b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/B_Cu.gbr": "bee5d0390d3c03d79f8c6dd727f50d054fe108df908d377c98b8e5d277b375e5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/F_Mask.gbr": "8878a8a58f1b8e0f774bd352b448daa3cafe6480c5de9a358cdc687df125a9e0",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/Edge_Cuts.gbr": "d2dc4b7eadc752dff82502ba3bf39a7d3aa0e8db3d90d7c34fa88297f27dbfdd",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/B_Mask.gbr": "95607b16574a35ac91131369446da74cbd95f7a26e529f2422a16ab57848972f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/F_Paste.gbr": "92f838da1df5cd5e493e4e4862628fa51b626353b8f424f145162b2aff50cc47",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/In1_Cu.gbr": "9c53119dd5d79cc10444ab4ec2f78314a017b994271ff6e9b9e97e874f52308f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/F_SilkS.gbr": "f9c9334ae7d32bef0a4ce2c17e3dae14192b15137e3466e955a0fec0c6e4a241",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/F_Cu.gbr": "442cdf28a5c34714ad5561941c75adcab505833f230c24fd3c6a4a3336ac3f42",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/PTH.drl": "218670d2974d1f9caeca0628581c78464e809a218407a20b25d2ee90129c437c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case4/gerbers/In2_Cu.gbr": "bc54bf5d7b825e4dc9acb5b032e0922bf8c0b348acca5ea7334c47dab648ce9c"
+      },
+      "browser_passed": true,
+      "runtime_s": 572.25
+    },
+    {
+      "id": "case5",
+      "outdir": "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5",
+      "spec_sha256": "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41",
+      "status": "complete",
+      "solver_returncode": 0,
+      "artifacts": {
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/solver.log": "423afdfb57e5ee53a5691cd640414274738fcf3f3cbf9ae87c83d95cae008379",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/reference_pour_comparison.json": "1193fb682ca24c80c32056e0abc97e2457cd854932f0e6b911c15bb0d620ef5d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/assembly_browser_report.json": "d5f61c06ddd4fdcbb026ee597e96e5af602e54b736acfcef9e2fdb660555d966",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/assembly_top.png": "3c65c46a0c158d01fbb88155005bb16c1208c5eb9fc012e501985e1c00040d6d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/board_freerouting.dsn": "f7e72a599badbceffbd04cff1d4b88e42915eb67405d26f87fb46353bd1f7a72",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/assembly_scene.json": "8fd06f9cffd8b79cfe2b3d809575a14071d55ea1fa2e590101c9ae49356c2931",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/blind_run_report.json": "9e69e34cf2c163a2407805f57371858929ab24618d334f3c1227f574e0ebe17b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/fastroute_individual.log": "83c96bae6f084c5dc19fe656996752a91c2ab21ba1db09846a4dc0b07495078e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/board_freerouting.ses": "437f5a053d9d669ecb849e27f7ffa0b4783cf82c721b188691ca9c2a5c841174",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/router_processes.json": "3b8a9a5c76f42d2659173a66571f353aba620cd6ed0749f896c183f4c2c8e511",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/freerouting.log": "74b7ff7d5df30a6945f4139112448071f315e21933a48d6b45348220baf8b483",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/browser.log": "9c2ed2a4f735ace1be0a191dff23a616bb6d93f80ec75c6e2c0e7b631cc2c87c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/freerouting_comparison.json": "84dc06f90883d4291041902f48bcd7b58c06ddf498c30dc983baf1acf77d1d8e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/fastroute_coupled_report.json": "a2098b53a7c221a828d617444431d49d3ba683613966845f86c5371770a1b48c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/assembly_side.png": "efa5f9bcfb0c0f2a37e1657d40271baf61109c34366abccf65c81899fb541c0c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/assembly_oblique.png": "030dc94bb54ce9524c2113bbeb321e1c52debee6c4065d090f3e2502a2781467",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/board_fastroute.ses": "d3f7ce2c991e59e5e9f2301b1a0d8d71c4d5a80c8cc612ab1742432136a3bba7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/board_fastroute_individual.ses": "22d8223747f2dde68bc1b52cf75c3a7ef42ba681c9274dca806288ccd11b3e4a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/fastroute_initial_input.json": "ca174d3df3df06d4596d223b612e353ae9921e99ef33d602a969ec1ab2a3aec5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/fastroute_report.json": "7bcaedd1f149457b467f2a3e1ca7f9ce777a0071e69ff91621389b7da14edf60",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/fastroute_primary.log": "ebb6f84d425155c25557b1294deea7438e01ec8e1226afb4b2171567d190e372",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/diff_pairs.txt": "d682d966894f5d261cbba48a3a21051c3c2c48d3a57171e7556f05b1c5c6874b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/board_unrouted.kicad_pcb": "0b913a518b96dbf90e729eb9eb65145e26d02366c572032efb9e3443fe8ac03d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/direct_repair.json": "2b7b398af96524594152145b76ef3b48a56faf0dd32a36726760a89beb745390",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/routed.kicad_pcb": "0da3f52bb354bc2fbab517e418a150ff6ff6ae3073396b53c52ab1483bff8f4c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/metrics.json": "9ad5b0f8c388cc0b5938b9ed949ce67dda220c1c8e8766535f46a68018508d11",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/board_fastroute_initial.dsn": "84382ca4b7fda70a5656f9f1ee2fa9e24f0380698ba9b428416a212194a49534",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/fastroute_individual_report.json": "ba1c9f9238538f3dbaaa529692095f1bdc2ce1fc4c29f7fda527281ae6e55ca4",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/assembly.html": "b18d769b5547818736002928bcfa9626c610f75da2a0371954ae6f860554eb4c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/board_fastroute_coupled.ses": "b75c9af11a1b79c162791acf5eb2a12c87a81a76b142f91620161855fdc1cfc2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/assembly_black.png": "3ae1124a83cf6ea8e337f3aa31c59f77ac29cba404fafd54350fad70d0e23a95",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape.json": "2e4d3c5509a4fe0fa11f048c9b9b62abe480fead3168bc310ebc19a8a0c65348",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/effective_spec.json": "a063037c183e30022de603dbf52ee054ea3c72ced1ae79e95b19666c79a2c078",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/fastroute_individual.log": "f5680d525c52d1e58887cdc6da5c85807c865238e6d34e2aac3cc3417ed074b2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/board.dsn": "c065fe8b91a75a94ee3c79c5fa46fb15cc764705d4196036fd7437890c9590a9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/fastroute_coupled_report.json": "f275861d01a8fe186136bf9bd89044b63cc02d00d7d5ed154ad2f67e6343b91b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/board_fastroute.ses": "003b4e6eec7b808aca37fb35bf014bfb2176728b2396e89c392fa71fa2293811",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/board_fastroute_individual.ses": "003b4e6eec7b808aca37fb35bf014bfb2176728b2396e89c392fa71fa2293811",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/fastroute_report.json": "5e3c5ba9474eb9c79a329ca007656dd79733b3eb57b79f6cdcbfd75a8485ca01",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/fastroute_primary.log": "22323726149893fcd4c77b96aadf8140539cca4e159ba9cc312ac1f7ed844a59",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/board_unrouted.kicad_pcb": "a8a42b13ca4a28c48af3607dfca255c5bce12e9b3385f977755e955c6a3a17e7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/fastroute_individual_report.json": "5e3c5ba9474eb9c79a329ca007656dd79733b3eb57b79f6cdcbfd75a8485ca01",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/board_fastroute_coupled.ses": "4c6c77bdbd2618f55bdef89c2e9f431860e0c05f48fdd47462ec0a1e07bc3e12",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/B_Cu.gbr": "bcc7ae86b59bc6484cc4d968a8b7e0ceab79fab5a9adb509fd3561d0d183ef6b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/F_Mask.gbr": "ee24cda292d8f18f256b9b8479ab87e00f6d78b52db42c46cf0759b4784bf73a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/B_Mask.gbr": "e5aebe6bbce35af18856713c24f63f678f10ef9487a83d437362664c94401d15",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/In1_Cu.gbr": "ad3d180d32694f6fa4de2d2ec9d60947973a252d0e3bc16f4f5c49ceca15a5fa",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/F_Cu.gbr": "3708cb2a8a676423b56ee85a6bcb6d6b6c434d2276c16c11225284060441b940",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/PTH.drl": "1e1c9d901d557467441d8e9d00c84cf0c35010184054bde6a3eda88c478cb7c5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/gerbers/In2_Cu.gbr": "b53ae9b66819a2649f380f0f9ad7ea2bc1df1dadfb6ffab09b0a977e4a63b6b0",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/board.dsn": "2e481ff64d748c83d8db5396b1b00b1f2e2f186dee8123161d92b225e30e40ce",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/pair_tuning.txt": "f5e03883b9613c02f0e762c8750eca47aa0f3e98062f1c50b442842c6c204d69",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/board_fastroute.ses": "d3f7ce2c991e59e5e9f2301b1a0d8d71c4d5a80c8cc612ab1742432136a3bba7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/fastroute_report.json": "7bcaedd1f149457b467f2a3e1ca7f9ce777a0071e69ff91621389b7da14edf60",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/fastroute_primary.log": "7d1bb3f907b73ef38a753ec2dd8f1ffccd2eee38a1de509ab8fa473b204f8ea6",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/board_unrouted.kicad_pcb": "0b913a518b96dbf90e729eb9eb65145e26d02366c572032efb9e3443fe8ac03d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/B_Cu.gbr": "6b021d8af00c74e3f78b4db388f675e74272714f0f936da4d95f21e6f14450e9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/F_Mask.gbr": "ee24cda292d8f18f256b9b8479ab87e00f6d78b52db42c46cf0759b4784bf73a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/B_Mask.gbr": "e5aebe6bbce35af18856713c24f63f678f10ef9487a83d437362664c94401d15",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/In1_Cu.gbr": "b7a6fda0b717ccd04348a8eeae46da3d160287afba3b9048c1c30afc590d4678",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/F_Cu.gbr": "613c85f1345d079281fa60e1d129afd7a921d9b95eafd28949d82542f110aa16",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/PTH.drl": "d153052db4e1a95c8b6ddfc147927138f828fa7f85dd6331688a18e4be26bc3e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/gerbers/In2_Cu.gbr": "ce5bc2b92c4c175e4320d3604241d1f576ace93e571c09170923f44f75c162a6",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/NPTH.drl": "07ebaf7acfcb9341250fac214b57c1df4c529b71fdf9fdd99aea8d98b57be39d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/B_Paste.gbr": "e4ee361a38e1ed2c67eb0df557786e7d1bc7a40a6002501155cf7e6102fa77b3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/B_Cu.gbr": "bcc7ae86b59bc6484cc4d968a8b7e0ceab79fab5a9adb509fd3561d0d183ef6b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/F_Mask.gbr": "ee24cda292d8f18f256b9b8479ab87e00f6d78b52db42c46cf0759b4784bf73a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/Edge_Cuts.gbr": "602da2e38e69559477070905223dc9f73d87f2c4148b47dfa7246a1a3c72ceb8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/B_Mask.gbr": "e5aebe6bbce35af18856713c24f63f678f10ef9487a83d437362664c94401d15",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/F_Paste.gbr": "367ece0bd97f5fe5da8b0733be254fe4a4782a5e041f56ea9258a44afb4af924",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/B_SilkS.gbr": "3c54e1c3fb96e6f6ce8b2ee4cbd116e235f991cc9f3e19b813e01c2666dd0791",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/In1_Cu.gbr": "ad3d180d32694f6fa4de2d2ec9d60947973a252d0e3bc16f4f5c49ceca15a5fa",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/F_SilkS.gbr": "331342876eba4cf11f49fd409092455500dc1feb9de7b11dbc85a44c5083ba87",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/F_Cu.gbr": "3708cb2a8a676423b56ee85a6bcb6d6b6c434d2276c16c11225284060441b940",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/PTH.drl": "1e1c9d901d557467441d8e9d00c84cf0c35010184054bde6a3eda88c478cb7c5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case5/dense_escape_candidate/micro_escape/gerbers/In2_Cu.gbr": "b53ae9b66819a2649f380f0f9ad7ea2bc1df1dadfb6ffab09b0a977e4a63b6b0"
+      },
+      "browser_passed": true,
+      "runtime_s": 875.002
+    },
+    {
+      "id": "case10",
+      "outdir": "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10",
+      "spec_sha256": "1eb7577a45172208c0b2365ba109639d2da8e536fad991820d589b5eebe39ca6",
+      "status": "complete",
+      "solver_returncode": 0,
+      "artifacts": {
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/solver.log": "a0fa36f6dbc896d0eb27a8796f596877772c28d54109a36e04182070dc5178a5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/reference_pour_comparison.json": "c87754231317e273a2bb239d2c5725bd64cfaab9bbd09cd37ae8a4fb226c7c3f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/fastroute_45deg_report.json": "803198122b6c9f19975a52f3e5e1da3fa2eed35d4472cd8b39471dea00fe3d2a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/assembly_browser_report.json": "6f341e0089c38f4d1e6f812ffe5ae4ea2eba2471fa6a7f52b2e8670193f46a93",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/assembly_top.png": "dfaf9076620aa4e02e212dc6d65aaeec6ce86e352fd6d0136b1d2a4d0cf9151b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/board_freerouting.dsn": "a5926e822461ecf3756dd0fb2f9c97de47c215a789a3a6e508736b787794c13e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/assembly_scene.json": "edbbd423ec3daf15d9f9e55c11b6b0b13124eddbd8f62975bf890c7bd91d24c6",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/blind_run_report.json": "959c73499fb19008f73d33ee226d17f52b3a8651c73d577035a3fccaf024c82b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/fastroute_individual.log": "a421c6a09bfc6ba05918889ebbf951732b6e4a722797b3328a995f7667bf8cd8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/board_freerouting.ses": "68b7bb94f234a509db0c4e645dd66bac46312821dac2337995e5154d7e747332",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/router_processes.json": "756c14cba818b0b43fad0617ea0c581e6e1f0a434d9131214bb4da2c463522cd",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/freerouting.log": "73ed831b63339c826e6ede3f849987f6683d5fc1cdd1507333c2d824afb4ce02",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/browser.log": "59995e8794f39efebb0c5cf90e27c1dc0a81851afb656fb993731fc2469d0127",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/freerouting_comparison.json": "325d827cd7355a09f7ccbb36f08ca95d6ed000212f383a241f02db2068dc52af",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/fastroute_before_direct_repair_report.json": "79e0a4529530b1f1e9d1fbd62aa628e5cdb656aa4260d846818eeb73eb613b7a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/board.dsn": "31623d631d4f95db05d94fc7e3543db3f11be876d05136ac6f6ad6867b0e1aa8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/fastroute_coupled_report.json": "50813a067ca3d4566c7e06ae1604a9b9d8ac70de092657a9eddf2837d857f9d1",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/assembly_side.png": "cae6ab7f7fda1642f99dd0e77c77e78f7844038a22bc784129c1b8081323878d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/assembly_oblique.png": "942f0586e8e8a6be4029b707ebcc6d30ceaa9c16baf428b7fdb5978a62375313",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/pair_tuning.txt": "76e57cc06efd15a3fc5bb8c4846b1e405aab6d73b82fb9e21d8e5023cdbf66ce",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/board_fastroute.ses": "6e043b351e2c0959b8db5e4a354184bce6eca3017d11211b031812d7d3dca70c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/board_fastroute_individual.ses": "660d1dcfbb578a904ac643b831b25ffc1a3afbf3466c8fef600bfd0516035e5c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/fastroute_initial_input.json": "639c7e286f3d09d173ef59507772a73105bbbff7768f2beff0558903cc8f88f6",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/fastroute_report.json": "ff3cb92fc4bcc00cb63fc281ee3de9264f99d21d37006f92df84845c1a8c272f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/fastroute_primary.log": "9cae06406af3d64524db575d3455b90f2176962954a7997bcd9668603bffcb6c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/diff_pairs.txt": "90590a0ec13bd9da920d6eb9c514f3f65ea449db5fa7dedb29b03c19ef9e62be",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/board_unrouted.kicad_pcb": "291382ffb0a8e490bb797a88899fee0abd18b5d179d04b67182c2c5b31047d36",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/direct_repair.json": "0c533d3608464ddc2fd5644030beb23fcb7e3a8747ce85235f4570f547ad61e5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/routed.kicad_pcb": "7a8671b23178d6dd7ed14dee88cd9319a69b97a01d80516d5fafc7446d86c1c7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/metrics.json": "dbfd364bdc0e5bb2240429b8bb43598c2f21a1a3cec6bdcbcfe0acd55866f0c2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/board_fastroute_initial.dsn": "ef0bea90d64ca6354f461377dd19303a0fdf547d17ad88391fc5aac68b0587ef",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/fastroute_individual_report.json": "79e0a4529530b1f1e9d1fbd62aa628e5cdb656aa4260d846818eeb73eb613b7a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/assembly.html": "5f367d42ba790fa72796c9d1f1e3776826857016424892187727ff68aa6c84dc",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/board_fastroute_coupled.ses": "90dba811a4ad5c3e1f64f8bb2fcbed162b3689bf762f99df05018a3634af5c07",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/assembly_black.png": "9a7f60f05ef9a94321dacdea76d182af7b9e83157dd3fa053151721f249dc113",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape.json": "3977407441df0840949325d2fa0c44d3b148b6038e63a2de19b43994d8f93f0b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/effective_spec.json": "9582e7478360ad636123a43ca5d1607f09885c4977f6163de17ac1a2ba7885f0",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/direct_repair_replay/control.log": "abeceec7a27eba7c64571e67221e3a29bdaa2fd39474821bbfde6dd8abf33dcf",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/direct_repair_replay/fixed.json": "23f77f9ca24147df5406640b6309c96afea498c145e3d2abee878e4b5646edab",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/direct_repair_replay/fixed.log": "ad086635d9ea7482c07533f0f7f1a48bb83f96c8175830de022d5e289265e88c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/direct_repair_replay/fixed.dsn": "2d9472006dc3e86088368307068d8594345c6e40dae90815a67d54e661d1f448",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/direct_repair_replay/control.json": "1ae851c5af1e30eb532e8cf5c2aa4216f278e2b71302e6a5f70922bc144b0703",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/direct_repair_replay/fixed.ses": "a24bd1936dfafa5c37b628bbd712bdea35ef15b0e79d592415b39aca45c17912",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/direct_repair_replay/control.ses": "a609bcf5bfcbde9022f897602c653965fe02713453525d826fa9be891ad28bca",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/fastroute_45deg_report.json": "803198122b6c9f19975a52f3e5e1da3fa2eed35d4472cd8b39471dea00fe3d2a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/fastroute_individual.log": "af13266e2f6f6de7dff2159f044c858f3349ac4a2847996a13be41a81650df85",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/fastroute_before_direct_repair_report.json": "598e66943c88831ca1064d09b179b3d22dcbbf171639ccc770d7fcd59b73c5f9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/board.dsn": "31623d631d4f95db05d94fc7e3543db3f11be876d05136ac6f6ad6867b0e1aa8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/fastroute_coupled_report.json": "7731460783f4ea6c9f9ed36e218c17611e34ebc8ad26afff35bcec6c0cd9e331",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/pair_tuning.txt": "76e57cc06efd15a3fc5bb8c4846b1e405aab6d73b82fb9e21d8e5023cdbf66ce",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/board_fastroute.ses": "6e043b351e2c0959b8db5e4a354184bce6eca3017d11211b031812d7d3dca70c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/board_fastroute_individual.ses": "6e043b351e2c0959b8db5e4a354184bce6eca3017d11211b031812d7d3dca70c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/fastroute_report.json": "ff3cb92fc4bcc00cb63fc281ee3de9264f99d21d37006f92df84845c1a8c272f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/fastroute_primary.log": "d0df3c9552f68c0907c7d045ead97596aabf294aad9ca59a9d7f45a76fef56a1",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/board_unrouted.kicad_pcb": "291382ffb0a8e490bb797a88899fee0abd18b5d179d04b67182c2c5b31047d36",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/fastroute_individual_report.json": "598e66943c88831ca1064d09b179b3d22dcbbf171639ccc770d7fcd59b73c5f9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/board_fastroute_coupled.ses": "8ed48fe9bb5463ac7c4551280b2b1ab243ff0d6f6c9315c36d34362335bc6572",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/NPTH.drl": "e3bf0cc8dc9f210bd30bc8612b81f3a4d209cef00bdd3b3d50b16c42787485a9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/B_Paste.gbr": "cf11d9d82ad16e840fa30f7b99d4afcc73ac8fd49c4741ce34026c432587f3cb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/B_Cu.gbr": "340eaca019523610da9949eaaf932fd2dea46b7cd01c78e5e0188f6207208548",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/F_Mask.gbr": "f5399efc8cf4ab660c46fac619ac68101f4d6924b76793b343d7722759ec4bde",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/Edge_Cuts.gbr": "f16f664692ba5044568c7b845e891aa45f45f6b792e5f90c45f6934e04bb9c10",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/B_Mask.gbr": "cc3dfeec5212206a8387c14312f578a488948579762094b2201cf8ccc9b3f07e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/F_Paste.gbr": "fa2d4d6e0f4862ba5a7b525f0a3bdf2bb076444fff34189f730c0ab9244206df",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/B_SilkS.gbr": "a5fc7d21e664aab70052e08963b3b31f87372ad7935472e61ec54a73a59b7fcd",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/In1_Cu.gbr": "aaca05c67e8c2e0f8cf262d08ac6e45c6436b01c071ff925c178e10da51a0e29",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/F_SilkS.gbr": "ad66752228d426457cc6aec8be072542ce867eb454549bd0e5b9e407b19e1f20",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/F_Cu.gbr": "f291ab38015ecb757541cf76da4ab827b915243d87922688ffddb4d2eedf0a19",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/PTH.drl": "2f52303e1624a1128d0e62048c6506fb6dfd899ff5f3b524c4155e1ea51f00a2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/gerbers/In2_Cu.gbr": "5f9d977f5771ea0651794a1947644ae874e2171ba474c925f3ba863c9ef76046",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/exact_geometry_replay/control.log": "f92d1b9bc52e1ec3c71ad3e7755288406aa3801ea1d2af30d296303a3cabc060",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/exact_geometry_replay/exact.ses": "cc96aed122526fb93c1c98f0f7cfa43e660252e4d78d09d3381e780eeb83454c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/exact_geometry_replay/control.json": "63dc33e8577439e188c2e6d98953b3fa46673668819e763e34ce7b9c6397a602",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/exact_geometry_replay/exact.dsn": "9f16d28221b7f5c34d05d1e12be04eedd44f2aa92454a748287032b7f7e387f4",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/exact_geometry_replay/exact.json": "ff3cb92fc4bcc00cb63fc281ee3de9264f99d21d37006f92df84845c1a8c272f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/exact_geometry_replay/control.ses": "1e29b2b9a30b2d6bea372c407dc32cb9add26f543553b58ea1b112c2a1c6963b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/exact_geometry_replay/exact.log": "79137e454f8e414dfc3a091c251cde46b86544ec054d64e94f70828ea707cf2d",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/direct_repair_replay/control.log": "8c9152de843cf66bace9ebc626e024a3e5828d7c5990a54d4631fa287518e2fc",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/direct_repair_replay/fixed.json": "803198122b6c9f19975a52f3e5e1da3fa2eed35d4472cd8b39471dea00fe3d2a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/direct_repair_replay/fixed.log": "a65998c355b7f3fc2d044ccb155ee0bf5587dcc4e9cf103d93e2d8ea59202566",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/direct_repair_replay/fixed.dsn": "2082f050ead348905f1127f657814cebe0e6f629964686cde9404f56548a83d9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/direct_repair_replay/control.json": "b62b936bfbbedaf43e4cf1b2fd9b5b7da031271e097566a9204a3050b972e4e3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/direct_repair_replay/fixed.ses": "1e29b2b9a30b2d6bea372c407dc32cb9add26f543553b58ea1b112c2a1c6963b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/direct_repair_replay/control.ses": "80312f9bb5a04a63aebafede6685ff51f49eb994624b4332097097892fb4afd5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/NPTH.drl": "e3bf0cc8dc9f210bd30bc8612b81f3a4d209cef00bdd3b3d50b16c42787485a9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/B_Paste.gbr": "cf11d9d82ad16e840fa30f7b99d4afcc73ac8fd49c4741ce34026c432587f3cb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/B_Cu.gbr": "340eaca019523610da9949eaaf932fd2dea46b7cd01c78e5e0188f6207208548",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/F_Mask.gbr": "f5399efc8cf4ab660c46fac619ac68101f4d6924b76793b343d7722759ec4bde",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/Edge_Cuts.gbr": "f16f664692ba5044568c7b845e891aa45f45f6b792e5f90c45f6934e04bb9c10",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/B_Mask.gbr": "cc3dfeec5212206a8387c14312f578a488948579762094b2201cf8ccc9b3f07e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/F_Paste.gbr": "fa2d4d6e0f4862ba5a7b525f0a3bdf2bb076444fff34189f730c0ab9244206df",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/B_SilkS.gbr": "a5fc7d21e664aab70052e08963b3b31f87372ad7935472e61ec54a73a59b7fcd",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/In1_Cu.gbr": "aaca05c67e8c2e0f8cf262d08ac6e45c6436b01c071ff925c178e10da51a0e29",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/F_SilkS.gbr": "ad66752228d426457cc6aec8be072542ce867eb454549bd0e5b9e407b19e1f20",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/F_Cu.gbr": "f291ab38015ecb757541cf76da4ab827b915243d87922688ffddb4d2eedf0a19",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/PTH.drl": "2f52303e1624a1128d0e62048c6506fb6dfd899ff5f3b524c4155e1ea51f00a2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case10/dense_escape_candidate/gerbers/In2_Cu.gbr": "5f9d977f5771ea0651794a1947644ae874e2171ba474c925f3ba863c9ef76046"
+      },
+      "browser_passed": true,
+      "runtime_s": 980.066
+    },
+    {
+      "id": "case11",
+      "outdir": "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11",
+      "spec_sha256": "41d05f6fa5be628a97ba70e1222d2da5dc42ce17cf384cf3db1f0450a64b29d3",
+      "status": "complete",
+      "solver_returncode": 0,
+      "artifacts": {
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/solver.log": "a658d9281addabf510b8cb74777712dd299c684053cc202ed5849f02ae332af9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/reference_pour_comparison.json": "9b91e8c5e9b3bf9453bb9d1b75e3f565076647df2dc3f42ddba78876967f0ab7",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/assembly_browser_report.json": "f433df870be09b26ed65152819e3d19c4dfcfea7baab928809336e45b4390ffe",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/assembly_top.png": "f4f1d403e6b12b2531bc2f1c0e0fa674148ad97c009d645ff4beb671f45566cb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/board_freerouting.dsn": "6f0d7c139095048adb5762f39ff0335987899ec09563e0872ec2062110121971",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/assembly_scene.json": "5c7bbcd62e07b316d006560ec834512dff65c3a1d8e676a79291019528bad608",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/blind_run_report.json": "78c69bfb952b18049847c38ef2a952d8b1c867f1d4348725094330dfa07b9434",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/fastroute_individual.log": "07c7bfc363510887f6cbb22e99c1d723d4f66635f749b83bf448960aef1b8919",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/board_freerouting.ses": "bbb04a3322a85c70c5e56d6cc9c18494bf81a43cdc83f04dfee825c737cc3835",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/router_processes.json": "74e0e4e3c35fe1804f010ccd19d2346e74821f88fdfde529ab41520bcb3ec9aa",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/freerouting.log": "b3e8494c94282a808be955d3567bd9533dfe80ea75ab431e33e35496f0c72b2c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/browser.log": "ba342382f2f8cf8a2baed3c7fc85e5e6727b71b5bf4329b8166cb60d7ebfb9c5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/freerouting_comparison.json": "6dcb4f87509f69bef8b1938ce33cfbdb2253ee6103b8a79f8f97efefef075f7a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/board.dsn": "bfa17298744adec5ed51c4a739946d79281e9ae7123fe3b891b42f161e238f1c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/fastroute_coupled_report.json": "e9995826d88b43f14f05eecb1e7999478db03615ad712615e3678112e34eef28",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/assembly_side.png": "aa9953d9dc0b3dfd0fa859bcec2813f6cd4386abf8758623761692dd6b54d905",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/assembly_oblique.png": "00930cfc17398c3de6c57329ccf6004842df63f5f7e98f1e4404d98b39382422",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/pair_tuning.txt": "a3f0dd3df91343a5acabdfe3e090c7ac3b07601ae28d2b7e8e213d0b2f59b1fc",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/board_fastroute.ses": "e8e4e0800f9054b66be991ae86ef220e667caf7e88de323b57cf64c8272b9f03",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/board_fastroute_individual.ses": "259350d1e4079a2f315653d4e7c5a6b43997b73f4ffb07a90deb144d0da58dd0",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/fastroute_initial_input.json": "67ec342cf8793e43248e13430bbba8446e6bc8f158587be799fdf503f1a202dd",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/fastroute_report.json": "927e214deeed8e318f130559d8248f76a5c9392b517dd593b40f4b60a028a909",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/fastroute_primary.log": "859f91733336046084e0681a1609ed0e6ff43dab51ee2a5cea9e1c970fcd8d20",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/diff_pairs.txt": "b559b18049ec2ab6542b2fe61eea20bfedac83145b583652c83f975c5456c150",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/board_unrouted.kicad_pcb": "31120407a9f46929966b678940b6fc89ca84ee55978b1b3d21cff72f1322fdfb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/direct_repair.json": "2b7b398af96524594152145b76ef3b48a56faf0dd32a36726760a89beb745390",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/routed.kicad_pcb": "8a1d4e133b85cd9c4485f67b20b77b937f54d9079534a5bd21c2840613effcaa",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/metrics.json": "a44a1ea3dc6a5a2bc7b7082ee8550a67a5d7a6ba6b4883cbca79dcaa3f573822",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/board_fastroute_initial.dsn": "62f935d324c941bed8d9b10070d0792a49ec386f741a0d3e23230a0a099597f8",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/fastroute_individual_report.json": "31561916aa845281ed24b5f60b7134bf663132a51579a344a23748996948f178",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/assembly.html": "1bb5dba153ba846d4c648d6f9f1baf30b63c665b4d2d1732b6262a83fbd06a48",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/board_fastroute_coupled.ses": "d58b0c7b3007569ad1eeb43c504e82828e7ee26b321d46580fc8f0cdf717d301",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/assembly_black.png": "bbe16feaf0f1186339e02fdf34050bae085d877f9a0165443279a222327a4ae5",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape.json": "3978260d463e3673ae7bdee3f2aebd35b3fb61f4d39a2e72c79b8d620a31d62b",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/effective_spec.json": "3d49d186a6deba14fa60a02d90e9a44d5e5b1eeec3fba85f7eef3c6da17dd01a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/board.dsn": "bfa17298744adec5ed51c4a739946d79281e9ae7123fe3b891b42f161e238f1c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/board_fastroute.ses": "e8e4e0800f9054b66be991ae86ef220e667caf7e88de323b57cf64c8272b9f03",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/fastroute_report.json": "927e214deeed8e318f130559d8248f76a5c9392b517dd593b40f4b60a028a909",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/fastroute_primary.log": "5d6b07e3a1e09d87e576ddbc39732e2ce1a3d253ebfd4b451434583a54d10b8a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/board_unrouted.kicad_pcb": "31120407a9f46929966b678940b6fc89ca84ee55978b1b3d21cff72f1322fdfb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/NPTH.drl": "3dcc04f1bbead400d3a7bcbc3ea8890ac8c6539c258ce3c1aa921aac519f3ff2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/B_Cu.gbr": "58fb8663e5e3a0b29837bfa60ab21f5870c673de9da8aa73ac129735e01753cd",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/F_Mask.gbr": "b308b4dbb8531e676b306ff800b665aa55dae0cb480a017896eacfc7ee15ffdb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/Edge_Cuts.gbr": "2301adec219b6feb75d9782cbd0310398f17920ace6e14c8bb688373723e29d4",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/B_Mask.gbr": "bd92bd78f415e9684709af2fd9cec47c5e42315fd74a077d92da92b679b926ea",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/F_Paste.gbr": "5615cc3de6950826810113506c5ab149123773126cf11567a3e33cbadbf6eed9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/In1_Cu.gbr": "23b0135ea391541ae197118a68bcbceae0471097c8fec9d18aebb25a965d3e3f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/F_SilkS.gbr": "28b99340654d5306e41086ea2907b9f3ea393bf1297c3fd19cc046a2f109808e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/F_Cu.gbr": "07471b2f35e261a3221b453a757bcae32f006a5576239543586207c132b937d6",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/PTH.drl": "6e78fd803fba6a109b7cf088d2af164d768fe471e59cd89d97212c5178059a9c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/gerbers/In2_Cu.gbr": "fcdad89d5c2709b029dc135cf8f28391372c08adc27933eac092092d4aecbc6a",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/NPTH.drl": "3dcc04f1bbead400d3a7bcbc3ea8890ac8c6539c258ce3c1aa921aac519f3ff2",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/B_Paste.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/B_Cu.gbr": "58fb8663e5e3a0b29837bfa60ab21f5870c673de9da8aa73ac129735e01753cd",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/F_Mask.gbr": "b308b4dbb8531e676b306ff800b665aa55dae0cb480a017896eacfc7ee15ffdb",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/Edge_Cuts.gbr": "2301adec219b6feb75d9782cbd0310398f17920ace6e14c8bb688373723e29d4",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/B_Mask.gbr": "bd92bd78f415e9684709af2fd9cec47c5e42315fd74a077d92da92b679b926ea",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/F_Paste.gbr": "5615cc3de6950826810113506c5ab149123773126cf11567a3e33cbadbf6eed9",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/B_SilkS.gbr": "97a46d88285f81632b5157ec220fb5f729eb55d632574c39bad3fc0385f9b9f3",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/In1_Cu.gbr": "23b0135ea391541ae197118a68bcbceae0471097c8fec9d18aebb25a965d3e3f",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/F_SilkS.gbr": "28b99340654d5306e41086ea2907b9f3ea393bf1297c3fd19cc046a2f109808e",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/F_Cu.gbr": "07471b2f35e261a3221b453a757bcae32f006a5576239543586207c132b937d6",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/PTH.drl": "6e78fd803fba6a109b7cf088d2af164d768fe471e59cd89d97212c5178059a9c",
+        "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/case11/dense_escape_candidate/gerbers/In2_Cu.gbr": "fcdad89d5c2709b029dc135cf8f28391372c08adc27933eac092092d4aecbc6a"
+      },
+      "browser_passed": true,
+      "runtime_s": 662.641
+    }
+  ],
+  "case_timeout_s": 900,
+  "selected_inputs": {
+    "case1": "e88bf39640276f4e78bec2519af73ed4f3ea5368afd581b467e6b7a20cfe8e67",
+    "case2": "9789bbf385bed355f8f362b074ea566b9265d4ea93f28afa0e04d85e281ce3e9",
+    "case3": "91047a8de2b1dbe8da879d1c75142d3cf729a0e581273b8d0305826ce5d30a04",
+    "case4": "48f5c2332f5985b816cf70ca8dabcdfac9d805d08fef916c668dc4e541363604",
+    "case5": "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41",
+    "case10": "1eb7577a45172208c0b2365ba109639d2da8e536fad991820d589b5eebe39ca6",
+    "case11": "41d05f6fa5be628a97ba70e1222d2da5dc42ce17cf384cf3db1f0450a64b29d3"
+  },
+  "python": "3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "python_executable_sha256": "dceb795738e22547681e032dcd630e5d73c7210a1b29509e38ab57ac2900b813",
+  "python_packages_sha256": "969fc1a4269022e052ff2543a19c60d9cf37e19d6d3091e4b2279f31f34e6e07",
+  "solver_executables_sha256": {
+    "python": "dceb795738e22547681e032dcd630e5d73c7210a1b29509e38ab57ac2900b813",
+    "fastroute": "a4efebd6bfbb6614c9bac0535441dd65983d1a8e2cb3e00ebcf3ce90f2757d9f",
+    "freerouting-cli": "1cf75b007af551818ff2e15d6bef3cdefe1119decb2cb29527589c797af186f1"
+  },
+  "toolchain": {
+    "node": {
+      "present": true,
+      "path": "/opt/nvm/current/bin/node",
+      "version": "v22.23.5",
+      "sha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd"
+    },
+    "chromium": {
+      "present": true,
+      "path": "/opt/ms-playwright/chromium_headless_shell-1194/chrome-linux/headless_shell",
+      "version": "Chromium 141.0.7390.37",
+      "sha256": "6c82af1bb96955970f0ff50884bcbd75f200222414dc136076ada667bf4628d1"
+    },
+    "ngspice": {
+      "present": true,
+      "path": "/usr/bin/ngspice",
+      "version": "** ngspice-42 : Circuit level simulation program",
+      "sha256": "820658317b0b54035208da41936fd6871ce924036e5ea4113a4168b821b7fc45"
+    },
+    "kicad-cli": {
+      "present": false,
+      "path": null,
+      "version": null,
+      "sha256": null
+    }
+  },
+  "freerouting_runtime": {
+    "engine": "freerouting_jvm",
+    "version": "2.5.0",
+    "jar_url": "https://github.com/freerouting/freerouting/releases/download/v2.5.0/freerouting-2.5.0.jar",
+    "jar_sha256": "f6f51bb02245e8e717f9359bd260cc9c5c0b1bc0acc8b7cb2cd5b8ffeb5de3c7",
+    "java_executable": "/home/antigravity/cloud-pcb-studio/.run/tools/freerouting/jdk-25.0.5+8-jre/bin/java",
+    "java_version": [
+      "openjdk version \"25.0.5\" 2026-10-20 LTS",
+      "OpenJDK Runtime Environment Temurin-25.0.5+8 (build 25.0.5+8-LTS)",
+      "OpenJDK 64-Bit Server VM Temurin-25.0.5+8 (build 25.0.5+8-LTS, mixed mode, sharing)"
+    ],
+    "java_files_sha256": {
+      "bin/java": "2c6758fcd55b51cd3b8012ebe712504f722a8a0bbb6209b0fccff25960cd41e9",
+      "release": "fcb8d304ab7efdb8d0d051f996884b58c4009677ef78278011774daf6b62b38d",
+      "lib/modules": "a1ab6761272ffbdce7d83e941a1721d082934a6f9230b1544b8893adb8e8d02d",
+      "lib/server/libjvm.so": "24946c6c30cc5490c441f9a78e0222925de297b50cba306607f1a6bead24fcb3",
+      "lib/libjava.so": "55a5f14cc3d85ba84de3cca3b3eba732fc8229c23d5cfcbe391361282da41119",
+      "lib/libjli.so": "cb175105fb31ca6f9a5e5f338ca297d36b63fd2982e504d67596f0156d877dca",
+      "conf/security/java.security": "d8583f3389218221f85f4ef2fd440ccb17aa44f0b3f189d08bbba8bf31983cfd"
+    }
+  },
+  "tests": {
+    "returncode": 0,
+    "passed": true,
+    "summary": "========== 658 passed, 2 skipped, 5522 warnings in 343.03s (0:05:43) ===========",
+    "sha256": "65ae1301fc1416c9b22b7526b550455ed60451d555df8cd9cabf003aa722f346"
+  },
+  "inputs": {
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/inputs/case1.json": "e88bf39640276f4e78bec2519af73ed4f3ea5368afd581b467e6b7a20cfe8e67",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/inputs/case2.json": "9789bbf385bed355f8f362b074ea566b9265d4ea93f28afa0e04d85e281ce3e9",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/inputs/case3.json": "91047a8de2b1dbe8da879d1c75142d3cf729a0e581273b8d0305826ce5d30a04",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/inputs/case4.json": "48f5c2332f5985b816cf70ca8dabcdfac9d805d08fef916c668dc4e541363604",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/inputs/case5.json": "109598de944bbc3e65940e82828f4684f977d2dff2fd0c68274899e2a91a6a41",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/inputs/case10.json": "1eb7577a45172208c0b2365ba109639d2da8e536fad991820d589b5eebe39ca6",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/inputs/case11.json": "41d05f6fa5be628a97ba70e1222d2da5dc42ce17cf384cf3db1f0450a64b29d3"
+  },
+  "finished_at": "2027-01-01T01:12:43.985200+00:00",
+  "runtime_s": 4597.702,
+  "decision": {
+    "eligible_for_baseline": false,
+    "hard_gates_passed": false,
+    "engineering_pass": null,
+    "engineering_acceptance": "not_certified: endpoint SI, verified current/thermal limits and human wirelength comparison require separate evidence",
+    "regressions": [
+      {
+        "case": "case2",
+        "layer": "F.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 2606.062491,
+        "after": 2590.640912,
+        "change_mm2": -15.421578
+      },
+      {
+        "case": "case2",
+        "layer": "In1.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 3308.411934,
+        "after": 3306.669151,
+        "change_mm2": -1.742782
+      },
+      {
+        "case": "case2",
+        "layer": "In2.Cu",
+        "metric": "refill_priority_overlap_mm2",
+        "other_net": "+3.3V",
+        "priority": 0,
+        "before": 36.65541262615775,
+        "after": 39.92188002485676
+      },
+      {
+        "case": "case3",
+        "layer": "B.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 2117.951959,
+        "after": 2117.748554,
+        "change_mm2": -0.203404
+      },
+      {
+        "case": "case3",
+        "layer": "In1.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 2245.63065,
+        "after": 2244.930537,
+        "change_mm2": -0.700112
+      },
+      {
+        "case": "case3",
+        "layer": "In2.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 2084.694351,
+        "after": 2084.336864,
+        "change_mm2": -0.357487
+      },
+      {
+        "case": "case4",
+        "layer": "F.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 7717.926932,
+        "after": 7710.636061,
+        "change_mm2": -7.290871
+      },
+      {
+        "case": "case4",
+        "layer": "In1.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 9446.369609,
+        "after": 9445.507694,
+        "change_mm2": -0.861915
+      },
+      {
+        "case": "case4",
+        "layer": "In2.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 8919.367349,
+        "after": 8903.0227,
+        "change_mm2": -16.344649
+      },
+      {
+        "case": "case4",
+        "metric": "wirelength_mm",
+        "before": 3226.585,
+        "after": 3230.733
+      },
+      {
+        "case": "case5",
+        "metric": "open_net_components",
+        "net": "/M3_N",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "case": "case5",
+        "metric": "npth_track_clearance_mm",
+        "layer": "In2.Cu",
+        "drill_axis_mm": [
+          [
+            6.3415000000000035,
+            15.215
+          ]
+        ],
+        "before": -0.7682,
+        "after": -1.1549,
+        "required_mm": 0.25,
+        "raw_overlap": true
+      },
+      {
+        "case": "case5",
+        "layer": "F.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 512.320165,
+        "after": 511.508046,
+        "change_mm2": -0.812118
+      },
+      {
+        "case": "case5",
+        "layer": "In1.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 771.660769,
+        "after": 770.827061,
+        "change_mm2": -0.833707
+      },
+      {
+        "case": "case5",
+        "layer": "In2.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 597.986826,
+        "after": 596.53488,
+        "change_mm2": -1.451946
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/U2_P",
+          "/U2_N"
+        ],
+        "metric": "differential_skew_excess_mm",
+        "before": [
+          0.8187750985530766,
+          0.8207750985530826
+        ],
+        "after": [
+          2.3457027073365824,
+          2.3477027073365884
+        ]
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/U3TX_P",
+          "/U3TX_N"
+        ],
+        "metric": "differential_skew_excess_mm",
+        "before": [
+          2.784938805776611,
+          2.786938805776628
+        ],
+        "after": [
+          6.047508762995451,
+          6.049508762995468
+        ]
+      },
+      {
+        "case": "case5",
+        "metric": "unrouted",
+        "before": 1,
+        "after": 2
+      },
+      {
+        "case": "case5",
+        "metric": "ground_fill_deficit",
+        "before": 0.06140000000000001,
+        "after": 0.06220000000000003
+      },
+      {
+        "case": "case10",
+        "layer": "B.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 1724.370773,
+        "after": 1672.281791,
+        "change_mm2": -52.088982
+      },
+      {
+        "case": "case10",
+        "layer": "In1.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 1910.7001,
+        "after": 1908.032119,
+        "change_mm2": -2.667982
+      },
+      {
+        "case": "case10",
+        "layer": "In2.Cu",
+        "metric": "reference_copper_area_mm2",
+        "before": 1521.28915,
+        "after": 1507.523622,
+        "change_mm2": -13.765527
+      }
+    ],
+    "improvements": [
+      {
+        "case": "case1",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case2",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case2",
+        "metric": "wirelength_mm",
+        "before": 1248.608,
+        "after": 1240.953
+      },
+      {
+        "case": "case3",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case3",
+        "metric": "wirelength_mm",
+        "before": 1123.486,
+        "after": 1113.652
+      },
+      {
+        "case": "case4",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case5",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/M0_P",
+          "/M0_N"
+        ],
+        "metric": "differential_skew_excess_mm",
+        "before": [
+          2.9302786499210933,
+          2.9342786499210733
+        ],
+        "after": [
+          0.37500792872993854,
+          0.37900792872991856
+        ]
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/M1_P",
+          "/M1_N"
+        ],
+        "metric": "differential_skew_excess_mm",
+        "before": [
+          3.925942972440155,
+          3.9299429724401493
+        ],
+        "after": [
+          1.2920538659213066,
+          1.2960538659213008
+        ]
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/M2_P",
+          "/M2_N"
+        ],
+        "metric": "differential_skew_excess_mm",
+        "before": [
+          2.029659424169469,
+          2.033659424169463
+        ],
+        "after": [
+          1.310500543508032,
+          1.3145005435080261
+        ]
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/U2D_P",
+          "/U2D_N"
+        ],
+        "metric": "differential_skew_excess_mm",
+        "before": [
+          0.9353039241165615,
+          0.9353039241165899
+        ],
+        "after": [
+          0.25494115523229083,
+          0.25494115523231925
+        ]
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/U3SRX_P",
+          "/U3SRX_N"
+        ],
+        "metric": "differential_skew_excess_mm",
+        "before": [
+          2.416332232299882,
+          2.418332232299913
+        ],
+        "after": [
+          0.23796665349956853,
+          0.2399666534995994
+        ]
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/U3STX_P",
+          "/U3STX_N"
+        ],
+        "metric": "differential_skew_excess_mm",
+        "before": [
+          3.941990481741496,
+          3.9419904817415388
+        ],
+        "after": [
+          3.889679752861414,
+          3.889679752861457
+        ]
+      },
+      {
+        "case": "case5",
+        "metric": "opens",
+        "before": 6,
+        "after": 5
+      },
+      {
+        "case": "case10",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      },
+      {
+        "case": "case10",
+        "metric": "wirelength_mm",
+        "before": 1618.22,
+        "after": 1600.534
+      },
+      {
+        "case": "case11",
+        "metric": "plated_lands_match_gerbers",
+        "before": false,
+        "after": true
+      }
+    ],
+    "invalid": [
+      {
+        "case": "case4",
+        "reason": "candidate evidence errors",
+        "details": [
+          "Freerouting comparison did not complete: Freerouting process did not finish successfully (rc=-1)"
+        ]
+      },
+      {
+        "case": "case5",
+        "pair": [
+          "/M3_P",
+          "/M3_N"
+        ],
+        "reason": "known differential path evidence unavailable or changed"
+      }
+    ],
+    "full_suite": true,
+    "tests_passed": true,
+    "policy": "per-case Pareto with a mandatory candidate fabrication land pass; incomplete wire length and cap distance never rewarded; improvement is not engineering acceptance; measured reference copper area must be retained independently on each layer and no new refill priority ties",
+    "differential_unknown": [
+      {
+        "case": "case1",
+        "pair": [
+          "CAN_H",
+          "CAN_L"
+        ],
+        "max_skew_mm": null,
+        "reason": "distinct pair nets and a finite non-negative skew limit are required",
+        "reason_code": null
+      },
+      {
+        "case": "case2",
+        "pair": [
+          "/usb+",
+          "/usb-"
+        ],
+        "max_skew_mm": null,
+        "reason": "distinct pair nets and a finite non-negative skew limit are required",
+        "reason_code": null
+      },
+      {
+        "case": "case2",
+        "pair": [
+          "/usb_mcu+",
+          "/usb_mcu-"
+        ],
+        "max_skew_mm": null,
+        "reason": "distinct pair nets and a finite non-negative skew limit are required",
+        "reason_code": null
+      },
+      {
+        "case": "case10",
+        "pair": [
+          "/D+",
+          "/D-"
+        ],
+        "max_skew_mm": 0.2,
+        "reason": null,
+        "reason_code": null
+      },
+      {
+        "case": "case11",
+        "pair": [
+          "/Ethernet/PHY_RD+",
+          "/Ethernet/PHY_RD-"
+        ],
+        "max_skew_mm": 0.2,
+        "reason": null,
+        "reason_code": null
+      },
+      {
+        "case": "case11",
+        "pair": [
+          "/Ethernet/PHY_TD+",
+          "/Ethernet/PHY_TD-"
+        ],
+        "max_skew_mm": 0.2,
+        "reason": null,
+        "reason_code": null
+      }
+    ],
+    "reference_copper_unknown": [
+      {
+        "case": "case11",
+        "layer": "F.Cu",
+        "baseline_status": "UNKNOWN",
+        "candidate_status": "MEASURED",
+        "issues": [
+          "Baseline: Invalid filled polygon 20 for zone 'GND_F_Cu': Self-intersection[7.38370000000001 54.4087]"
+        ]
+      },
+      {
+        "case": "case11",
+        "layer": "In2.Cu",
+        "refill_priority_status": "UNKNOWN",
+        "baseline_issues": [
+          "POWER_island: expected one exterior with optional cutouts"
+        ],
+        "candidate_issues": [
+          "POWER_island: expected one exterior with optional cutouts"
+        ]
+      }
+    ],
+    "preexisting_refill_priority_ties": [
+      {
+        "case": "case1",
+        "layer": "In2.Cu",
+        "other_net": "+5V",
+        "priority": 0,
+        "baseline_overlap_mm2": 380.2148621737404,
+        "candidate_overlap_mm2": 380.2148621737404
+      },
+      {
+        "case": "case2",
+        "layer": "In2.Cu",
+        "other_net": "+5V",
+        "priority": 0,
+        "baseline_overlap_mm2": 169.09514635170513,
+        "candidate_overlap_mm2": 167.74859409831978
+      }
+    ]
+  },
+  "promoted": false,
+  "promotion_skipped_reason": "no_promote",
+  "evidence": {
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/result.json": "840453cc1c55f05fd46f888564f2800497631cd2fb6b471c07067b5db38eff3c",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/review.md": "79aefda818831ae6d211201dff5533a801cf50ec7bcbf589d0868b8e7b37fd98",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/review.html": "d628972cc84f7edf6be336ecc88452304b731454412e589b762abe5bdd3db745",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/pytest.log": "65ae1301fc1416c9b22b7526b550455ed60451d555df8cd9cabf003aa722f346",
+    "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2/source.tar.gz": "d762cefe89b8a9f0118b120fc0731f585d7d64e4369ee291e7130167a3bc3dd7"
+  }
+}
