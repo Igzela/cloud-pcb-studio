@@ -518,7 +518,7 @@ def run_round(args):
     snapshot=source_snapshot(args.suite)
     experiment = dict(code=snapshot, variant=args.variant, inputs={c['id']:c['spec_sha256'] for c in suite['cases'] if c['id'] in selected}, case_timeout_s=case_timeout)
     jvm_runtime = None
-    if args.variant in ('freerouting-jvm', 'direct-repair', 'placement-recovery', 'two-sided-recovery', 'dense-escape-repair'):
+    if args.variant in ('freerouting-jvm', 'direct-repair', 'placement-recovery', 'two-sided-recovery', 'dense-escape-repair', 'guard-holes'):
         from cloud_pcb.layout_route.freerouting_runtime import resolve_freerouting_jvm
         jvm_runtime = resolve_freerouting_jvm(ROOT).provenance
         experiment['freerouting_runtime'] = jvm_runtime
@@ -572,13 +572,15 @@ def run_round(args):
                 if args.variant=='value-normalize':command.append('--value-normalize')
                 if jvm_runtime is not None:
                     command.append('--freerouting-jvm')
-                if args.variant in ('direct-repair', 'placement-recovery', 'two-sided-recovery', 'dense-escape-repair'):
+                if args.variant in ('direct-repair', 'placement-recovery', 'two-sided-recovery', 'dense-escape-repair', 'guard-holes'):
                     command.append('--direct-repair')
-                if args.variant in ('placement-recovery', 'dense-escape-repair'):
+                if args.variant in ('placement-recovery', 'dense-escape-repair', 'guard-holes'):
                     command.append('--placement-recovery')
                 if args.variant == 'two-sided-recovery':
                     command.append('--two-sided-recovery')
-                if args.variant == 'dense-escape-repair':
+                if args.variant == 'guard-holes':
+                    command.append('--guard-holes')
+                if args.variant in ('dense-escape-repair', 'guard-holes'):
                     command.append('--dense-escape-repair')
                 read_copied_input(copied, expected_sha)
                 if case_id in reusable:
@@ -715,7 +717,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--suite',type=Path,default=DEFAULT_SUITE)
     sub=parser.add_subparsers(dest='command',required=True)
     sub.add_parser('status');sub.add_parser('history')
-    run=sub.add_parser('run');run.add_argument('--label',required=True);run.add_argument('--hypothesis',required=True);run.add_argument('--cases',default='all');run.add_argument('--case-timeout',type=int,default=900);run.add_argument('--variant',choices=('stable','supply-semantics','scoped-supply','octagonal-fanout','value-normalize','freerouting-jvm','direct-repair','placement-recovery','two-sided-recovery','dense-escape-repair'),default='stable')
+    run=sub.add_parser('run');run.add_argument('--label',required=True);run.add_argument('--hypothesis',required=True);run.add_argument('--cases',default='all');run.add_argument('--case-timeout',type=int,default=900);run.add_argument('--variant',choices=('stable','supply-semantics','scoped-supply','octagonal-fanout','value-normalize','freerouting-jvm','direct-repair','placement-recovery','two-sided-recovery','dense-escape-repair', 'guard-holes'),default='stable')
     run.add_argument('--resume-from', type=Path, help='reuse verified case checkpoints from an unfinalized run directory')
     run.add_argument('--no-promote', action='store_true', help='evaluate and write round records without updating state.json or last_run.json')
     args=parser.parse_args()

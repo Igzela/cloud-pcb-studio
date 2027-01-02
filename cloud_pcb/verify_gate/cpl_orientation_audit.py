@@ -17,6 +17,7 @@ import re
 from typing import Any, Mapping, Sequence
 from xml.sax.saxutils import escape
 
+from cloud_pcb.parts_dfm.mounting import mount_type
 from kiutils.board import Board
 from kiutils.items.fpitems import FpCircle, FpLine, FpPoly, FpRect, FpText
 
@@ -127,6 +128,7 @@ def _load_footprints(
                 pads.append(
                     {
                         "number": str(p.number),
+                        "type": p.type,
                         "x": wx,
                         "y": wy,
                         "net": p.net.name if p.net else "",
@@ -187,6 +189,8 @@ def _load_footprints(
             "rotation_deg": _norm_angle(_parse_mm(raw.get("rotation_deg", 0.0))),
             "layer": str(raw.get("layer", "Top")),
             "pads": list(raw.get("pads", [])),
+            "mount_type": raw.get("mount_type"),
+            "dnp": raw.get("dnp", False),
             "silk_markers": list(raw.get("silk_markers", [])),
             "has_polarity_marker": raw.get("has_polarity_marker"),
             "pad1_role": raw.get("pad1_role"),
@@ -321,8 +325,19 @@ def audit_cpl_orientation(
         if fp is None:
             _add("HIGH", "CPL_MISSING_FOOTPRINT", f"CPL row {ref!r} has no matching PCB footprint", refdes=ref)
             continue
-        checked += 1
         meta = meta_map.get(ref, {})
+        try:
+            tech = mount_type(fp)
+            declared = mount_type(meta)
+            if tech and declared and tech != declared:
+                raise ValueError("inconsistent mount metadata")
+        except ValueError as exc:
+            _add("HIGH", "CPL_MOUNT_CONFLICT", str(exc), refdes=ref)
+            continue
+        if (tech or declared) in ("THT", "NPTH", "MIXED") or fp.get("dnp") or meta.get("dnp"):
+            _add("HIGH", "CPL_NON_SMT", "Non-SMT or unpopulated item in placement data", refdes=ref)
+            continue
+        checked += 1
         category = str(meta.get("category", meta.get("role", fp.get("category", "")))).strip().lower()
         package = str(meta.get("package", meta.get("footprint", fp.get("package", ""))))
 

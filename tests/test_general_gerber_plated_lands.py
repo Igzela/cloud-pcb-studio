@@ -98,7 +98,12 @@ def test_plated_copper_matches_native_plot(controlled_board, tmp_path):
 
     custom = tmp_path / "custom"
     board = Board.from_file(str(pcb_path))
-    _export_blind_gerbers(board, box(0, 0, 10, HEIGHT), {}, HEIGHT, custom)
+    _export_blind_gerbers(board, box(0, 0, 10, HEIGHT), {}, HEIGHT, custom, native_pth=True)
+    assert audit_fabrication_lands(pcb_path, custom, y_flip_mm=HEIGHT, native_pth=True)["passed"]
+    assert audit_fabrication_lands(pcb_path, custom, y_flip_mm=HEIGHT)["status"] == "FAIL"
+    masked = tmp_path / "masked"
+    _export_blind_gerbers(board, box(0, 0, 10, HEIGHT), {}, HEIGHT, masked)
+    assert audit_fabrication_lands(pcb_path, masked, y_flip_mm=HEIGHT, native_pth=True)["status"] == "FAIL"
     for layer in COPPER_NAMES:
         assert _flash_signatures(custom / f"{layer}.gbr", HEIGHT) == _flash_signatures(
             native / f"control-{layer}.gbr", 0,
