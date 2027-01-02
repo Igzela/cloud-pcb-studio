@@ -1,8 +1,11 @@
-"""Generate complete 4-layer JLC04161H-7628 KiCad PCB, autorouter bake-off, Gerbers,
-schematics (schemdraw SVG/PNG + KiCad .kicad_sch), netlist.json, CPL, and composite renders.
+"""Generate complete Rev 1.1 4-layer JLC04161H-7628 KiCad PCB, autorouter bake-off,
+Gerbers w/ stroke-font silkscreen + thermal reliefs, keyhole-filled inner zones,
+real multi-pin KiCad 8 .kicad_sch, overlap-free schemdraw SVG/PNG, CPL w/ verified
+rotation offsets + orientation overlay SVG, netlist.json, and composite renders.
 
 Project: 长春理工大学本科毕业设计「基于 STM32 的盆栽自动浇水系统设计」
 Board:   70.0 x 50.0 mm, 4-layer JLC04161H-7628 (F.Cu / In1.Cu GND / In2.Cu 3V3 / B.Cu)
+Rev:     v1.1 (closes HW-001..HW-028 + FW-004 1M pull-up + DOC-012)
 """
 
 from __future__ import annotations
@@ -24,10 +27,9 @@ from typing import Any
 import matplotlib
 
 matplotlib.use("Agg")
-import resvg_py
 import schemdraw
 import schemdraw.elements as elm
-from gerbonara.apertures import CircleAperture, ExcellonTool, RectangleAperture
+from gerbonara.apertures import CircleAperture, ExcellonTool, ObroundAperture, RectangleAperture
 from gerbonara.excellon import ExcellonFile
 from gerbonara.graphic_objects import Flash, Line, Region
 from gerbonara.rs274x import GerberFile
@@ -39,7 +41,6 @@ from kiutils.items.common import Coordinate, Effects, Font, Net, Position, Strok
 from kiutils.items.fpitems import FpCircle, FpRect, FpText
 from kiutils.items.gritems import GrRect
 from kiutils.items.zones import FillSettings, Zone, ZonePolygon
-from PIL import Image
 from pygerber.common.rgba import RGBA
 from shapely.geometry import LineString as ShpLineString
 from shapely.geometry import Point as ShpPoint
@@ -53,6 +54,23 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from cloud_pcb.layout_route.dsn_ses_bridge import board_to_dsn, merge_ses_into_board, parse_ses
+from cloud_pcb.layout_route.kicad_sch_export import SchComponent, SchNet, SchPin, export_kicad_schematic
+from cloud_pcb.layout_route.silkscreen_text import (
+    StrokeSegment,
+    build_pin1_dot_segments,
+    build_plus_marker_segments,
+    build_polarity_bar_segments,
+    render_text_segments,
+    segments_to_geometry,
+    segments_to_gerber_objects,
+    segments_to_kicad_gr_line_sexprs,
+    text_bbox,
+)
+from cloud_pcb.verify_gate.cpl_orientation_audit import (
+    apply_cpl_rotation_offsets,
+    audit_cpl_orientation,
+    render_orientation_overlay_svg,
+)
 from cloud_pcb.verify_gate.visual_inspect import render_composite_board_png
 from contracts.schemas import NetClassRule, RoutingBenchmark, StackupProfile, save_json
 
@@ -64,6 +82,7 @@ BOARD_H = 50.0
 EDGE_PULLBACK_MM = 0.50
 MOUNTING_HOLES_MM = [(4.0, 4.0), (66.0, 4.0), (4.0, 46.0), (66.0, 46.0)]
 M3_DRILL_MM = 3.2
+M3_KEEPOUT_HALF_MM = 3.2  # HW-022: r = 3.2 mm >= 3.0 mm (M3 screw head OD 5.5-6.0 mm)
 
 STACKUP = StackupProfile(
     id="JLC04161H-7628",
@@ -93,6 +112,15 @@ NETCLASSES: dict[str, NetClassRule] = {
         name="POWER_5V",
         trace_width_mm=0.80,
         clearance_mm=0.16,
+        via_drill_mm=0.30,
+        via_pad_mm=0.56,
+        max_current_a=1.5,
+        zero_via_allowed=True,
+    ),
+    "POWER_USB_ENTRY": NetClassRule(
+        name="POWER_USB_ENTRY",
+        trace_width_mm=0.50,
+        clearance_mm=0.15,
         via_drill_mm=0.30,
         via_pad_mm=0.56,
         max_current_a=1.5,
@@ -129,7 +157,10 @@ NETCLASSES: dict[str, NetClassRule] = {
 
 NET_TO_CLASS: dict[str, str] = {
     "5V_RAIL": "POWER_5V",
-    "VBUS_IN": "POWER_5V",
+    "USB_VBUS": "POWER_USB_ENTRY",
+    "USB_FUSED": "POWER_5V",
+    "AUX_5V": "POWER_5V",
+    "AUX_FUSED": "POWER_5V",
     "PUMP_NEG": "POWER_PUMP",
     "3V3": "POWER_3V3",
     "3V3_A": "POWER_3V3",
@@ -162,7 +193,7 @@ STM32_PINOUT: list[tuple[int, str, str | None, str]] = [
     (23, "VSS_1", "GND", "Digital ground 1"),
     (24, "VDD_1", "3V3", "Digital supply 1 (100nF C_VDD1)"),
     (25, "PB12", "KEY_SET", "Active-low SET/menu key"),
-    (26, "PB13", "KEY_UP", "Active-low UP / dry-alarm toggle key"),
+    (26, "PB13", "KEY_UP", "Active-low UP / dry-alarm mute/toggle key"),
     (27, "PB14", "KEY_DOWN", "Active-low DOWN / auto-mode toggle key"),
     (28, "PB15", "KEY_MANUAL", "Active-low MANUAL watering toggle key"),
     (29, "PA8", None, "Unused NC"),
@@ -178,14 +209,63 @@ STM32_PINOUT: list[tuple[int, str, str | None, str]] = [
     (39, "PB3", None, "Unused NC"),
     (40, "PB4", None, "Unused NC"),
     (41, "PB5", None, "Unused NC"),
-    (42, "PB6/I2C1_SCL", "OLED_SCL", "I2C1 clock (400 kHz, 4.7k pull-up)"),
-    (43, "PB7/I2C1_SDA", "OLED_SDA", "I2C1 data (400 kHz, 4.7k pull-up)"),
+    (42, "PB6/I2C1_SCL", "OLED_SCL", "I2C1 clock (100 kHz default, 4.7k pull-up)"),
+    (43, "PB7/I2C1_SDA", "OLED_SDA", "I2C1 data (100 kHz default, 4.7k pull-up)"),
     (44, "BOOT0", "BOOT0", "10k pull-down to GND"),
     (45, "PB8", None, "Unused NC"),
     (46, "PB9", None, "Unused NC"),
     (47, "VSS_3", "GND", "Digital ground 3"),
     (48, "VDD_3", "3V3", "Digital supply 3 (100nF C_VDD3)"),
 ]
+
+# Declarative JLCPCB tape-and-reel rotation offset table (HW-012 / UP-007).
+# Offsets map KiCad footprint angle (0 deg in board coords) -> JLCPCB feeder 0 deg.
+# Always visually verify final SMT preview inside JLCPCB DFM portal prior to order.
+JLCPCB_ROTATION_OFFSETS: dict[str, dict[str, float]] = {
+    "by_lcsc": {
+        "C8734": 270.0,     # STM32F103C8T6 LQFP-48: Pin 1 top-left -> JLCPCB 270 deg
+        "C2887831": 180.0,  # BCT2014EJR33-TR SOT-89-3
+        "C20917": 180.0,    # AO3400A SOT-23
+        "C7420333": 180.0,  # BAT54S SOT-23
+        "C8678": 0.0,       # SS34 SMA (Pad 1 = Cathode at -X)
+        "C2480": 0.0,       # SS14 SMA (Pad 1 = Cathode at -X)
+        "C19077560": 0.0,   # SMBJ6.0A SMB (Pad 1 = Cathode at -X)
+        "C2297": 0.0,       # KT-0805G LED (Pad 1 = Cathode at -X)
+        "C2296": 0.0,       # KT-0805Y LED (Pad 1 = Cathode at -X)
+        "C2286": 0.0,       # KT-0603R LED (Pad 1 = Cathode at -X)
+        "C115962": 90.0,    # X50328MSB2GI SMD5032-2P
+        "C318884": 0.0,     # TS-1187A-B-A-B SW-SMD-4P
+        "C165948": 90.0,    # HRO TYPE-C-31-M-12 rotated mouth-left
+    },
+    "by_package": {
+        "LQFP-48_7x7mm_P0.5mm": 270.0,
+        "SOT-89-3": 180.0,
+        "SOT-23": 180.0,
+        "DO-214AC_SMA": 0.0,
+        "DO-214AA_SMB": 0.0,
+        "LED_0805": 0.0,
+        "LED_0603": 0.0,
+        "SMD5032-2P": 90.0,
+        "SW-SMD-4P": 0.0,
+        "USB_C_Receptacle_HRO_TYPE-C-31-M-12": 90.0,
+    },
+    "by_category": {
+        "diode": 0.0,
+        "schottky": 0.0,
+        "tvs": 0.0,
+        "led": 0.0,
+        "ic": 270.0,
+        "mcu": 270.0,
+        "ldo": 180.0,
+    },
+}
+
+# Component metadata (categories, LCSC codes, Pad-1 roles) shared by CPL audit & silkscreen
+COMPONENT_META: dict[str, dict[str, Any]] = {}
+
+
+def _reg_meta(ref: str, category: str, lcsc: str = "", pad1_role: str = "") -> None:
+    COMPONENT_META[ref] = {"category": category, "lcsc": lcsc, "pad1_role": pad1_role}
 
 
 def _make_footprint(
@@ -200,7 +280,6 @@ def _make_footprint(
     *,
     silk_rect: tuple[float, float, float, float] | None = None,
     pin1_dot: tuple[float, float] | None = None,
-    rotation_label: float = 0.0,
 ) -> Footprint:
     fp = Footprint()
     fp.libraryNickname = "stm32_watering"
@@ -210,7 +289,7 @@ def _make_footprint(
     fp.properties = {
         "Reference": ref,
         "Value": value,
-        "CPL_Rotation": str(rotation_label),
+        "CPL_Rotation": "0",
     }
 
     eff = Effects(font=Font(width=0.65, height=0.65, thickness=0.12))
@@ -264,7 +343,11 @@ def _make_footprint(
         pad.position = Position(X=round(float(pspec["x"]), 4), Y=round(float(pspec["y"]), 4))
         pad.size = Position(X=round(float(pspec["w"]), 4), Y=round(float(pspec["h"]), 4))
         if pad.type in ("thru_hole", "np_thru_hole"):
-            pad.drill = DrillDefinition(diameter=float(pspec["drill"]))
+            if pspec.get("drill_oval"):
+                d_len, d_wid = pspec["drill_oval"]
+                pad.drill = DrillDefinition(oval=True, diameter=float(d_len), width=float(d_wid))
+            else:
+                pad.drill = DrillDefinition(diameter=float(pspec["drill"]))
             pad.layers = ["*.Cu", "*.Mask"]
         else:
             pad.layers = ["F.Cu", "F.Paste", "F.Mask"]
@@ -279,7 +362,6 @@ def _make_footprint(
 def _two_pad(
     pkg: str, net1: str, net2: str, vertical: bool = False
 ) -> tuple[list[dict[str, Any]], tuple[float, float, float, float], tuple[float, float, float, float]]:
-    # (pad_center_dx, pad_w, pad_h)
     dims = {
         "0603": (0.78, 0.80, 0.82),
         "0805": (0.98, 1.05, 1.30),
@@ -305,11 +387,13 @@ def _two_pad(
     return pads, cy, sr
 
 
-def _header_pads(nets: list[str], vertical: bool = False) -> tuple[list[dict[str, Any]], tuple[float, float, float, float]]:
+def _header_pads(
+    nets: list[str], vertical: bool = False, pitch: float = 2.54, drill: float = 1.00
+) -> tuple[list[dict[str, Any]], tuple[float, float, float, float]]:
     n = len(nets)
     pads = []
     for i, net in enumerate(nets):
-        off = (i - (n - 1) / 2.0) * 2.54
+        off = (i - (n - 1) / 2.0) * pitch
         pads.append(
             {
                 "num": str(i + 1),
@@ -319,17 +403,29 @@ def _header_pads(nets: list[str], vertical: bool = False) -> tuple[list[dict[str
                 "y": off if vertical else 0.0,
                 "w": 1.70,
                 "h": 1.70,
-                "drill": 1.00,
+                "drill": drill,
                 "net": net,
             }
         )
-    span = (n - 1) * 1.27 + 1.27
+    span = (n - 1) * (pitch / 2.0) + 1.27
     cy = (-1.35, -span, 1.35, span) if vertical else (-span, -1.35, span, 1.35)
     return pads, cy
 
 
+def _jst_xh_2p_pads(net1: str, net2: str, vertical: bool = True) -> tuple[list[dict[str, Any]], tuple[float, float, float, float], tuple[float, float, float, float]]:
+    """Keyed JST B2B-XH-A (2.50 mm pitch, 5.75 x 7.40 mm plastic shroud)."""
+    pads, _ = _header_pads([net1, net2], vertical=vertical, pitch=2.50, drill=0.90)
+    if vertical:
+        # Shroud centered slightly offset toward -X keying wall
+        cy = (-2.40, -3.70, 3.35, 3.70)
+        sr = (-2.35, -3.65, 3.30, 3.65)
+    else:
+        cy = (-3.70, -2.40, 3.70, 3.35)
+        sr = (-3.65, -2.35, 3.65, 3.30)
+    return pads, cy, sr
+
+
 def _tact_sw_pads(net_a: str, net_b: str) -> tuple[list[dict[str, Any]], tuple[float, float, float, float], tuple[float, float, float, float]]:
-    # TS-1187A-B-A-B (5.1x5.1 mm SMD-4P): left/right pairs internally bridged
     pads = [
         {"num": "1", "x": -2.75, "y": -1.85, "w": 1.20, "h": 0.90, "net": net_a},
         {"num": "2", "x": 2.75, "y": -1.85, "w": 1.20, "h": 0.90, "net": net_a},
@@ -342,7 +438,6 @@ def _tact_sw_pads(net_a: str, net_b: str) -> tuple[list[dict[str, Any]], tuple[f
 
 
 def _sot23_pads(n1: str, n2: str, n3: str) -> tuple[list[dict[str, Any]], tuple[float, float, float, float], tuple[float, float, float, float]]:
-    # Standard SOT-23: Pin 1 (-0.95, +1.05), Pin 2 (+0.95, +1.05), Pin 3 (0.0, -1.05)
     pads = [
         {"num": "1", "x": -0.95, "y": 1.05, "w": 0.85, "h": 0.80, "net": n1},
         {"num": "2", "x": 0.95, "y": 1.05, "w": 0.85, "h": 0.80, "net": n2},
@@ -354,9 +449,10 @@ def _sot23_pads(n1: str, n2: str, n3: str) -> tuple[list[dict[str, Any]], tuple[
 
 
 def build_board() -> Board:
+    COMPONENT_META.clear()
     board = Board.create_new()
     board.version = "20231120"
-    board.generator = "stm32_auto_watering_hw_pcb"
+    board.generator = "stm32_auto_watering_hw_pcb_v1_1"
     board.general.thickness = 1.6
 
     board.layers = [
@@ -405,7 +501,10 @@ def build_board() -> Board:
     net_names = [
         "",
         "GND",
-        "VBUS_IN",
+        "USB_VBUS",
+        "USB_FUSED",
+        "AUX_5V",
+        "AUX_FUSED",
         "5V_RAIL",
         "3V3",
         "3V3_A",
@@ -421,6 +520,7 @@ def build_board() -> Board:
         "PUMP_CTRL",
         "PUMP_GATE",
         "PUMP_NEG",
+        "SNUB_MID",
         "BUZZER_CTRL",
         "BZ_GATE",
         "BZ_NEG",
@@ -446,8 +546,9 @@ def build_board() -> Board:
     board.nets = [Net(number=i, name=name) for i, name in enumerate(net_names)]
     net_map = {n.name: n for n in board.nets if n.name}
 
-    # 1. Four M3 NPTH corner mounting holes (3.2 mm drill)
+    # 1. Four M3 NPTH corner mounting holes (3.2 mm drill, HW-022: r = 3.2 mm keepout >= M3 screw head OD)
     for idx, (hx, hy) in enumerate(MOUNTING_HOLES_MM, start=1):
+        r = M3_KEEPOUT_HALF_MM
         board.footprints.append(
             _make_footprint(
                 f"H{idx}",
@@ -457,97 +558,166 @@ def build_board() -> Board:
                 hy,
                 [{"num": "1", "type": "np_thru_hole", "shape": "circle", "x": 0.0, "y": 0.0, "w": M3_DRILL_MM, "h": M3_DRILL_MM, "drill": M3_DRILL_MM}],
                 net_map,
-                (-2.2, -2.2, 2.2, 2.2),
-                silk_rect=(-2.0, -2.0, 2.0, 2.0),
+                (-r, -r, r, r),
+                silk_rect=(-2.8, -2.8, 2.8, 2.8),
             )
         )
 
-    # 2. Zone A — Left Power Entry & 3.3V LDO Regulation
-    # J_USB: USB-C 5V power receptacle (left edge, clean >= 0.8mm spaced pads for GND/VBUS_IN/CC1/CC2 + 4 shield PTH)
+    # 2. Zone A — Left Power Entry, Dual Per-Input Fuses, Dual SS34 OR-ing, SMBJ6.0A TVS, BCT2014EJR33-TR LDO
+    # HW-002: Exact HRO TYPE-C-31-M-12 (C165948) 18-pad edge-overhang footprint (KiCad official library rotated mouth-left)
+    # Transformation (x', y') = (-y, x) maps mouth (0, +3.65) -> (-3.65, 0) & SMD row (0, -4.045) -> (+4.045, 0).
+    # Placed at (3.20, 22.80): mouth overhangs x=-0.45mm, pegs sit at x=5.80mm (5.79mm datasheet!), SMD pads at x=7.245mm.
     j_usb_pads = [
-        {"num": "A1", "x": 2.4, "y": -3.2, "w": 1.6, "h": 0.9, "net": "GND"},
-        {"num": "A4", "x": 2.4, "y": -1.6, "w": 1.6, "h": 1.1, "net": "VBUS_IN"},
-        {"num": "A5", "x": 2.4, "y": -0.45, "w": 1.4, "h": 0.55, "net": "CC1"},
-        {"num": "B5", "x": 2.4, "y": 0.45, "w": 1.4, "h": 0.55, "net": "CC2"},
-        {"num": "B4", "x": 2.4, "y": 1.6, "w": 1.6, "h": 1.1, "net": "VBUS_IN"},
-        {"num": "B1", "x": 2.4, "y": 3.2, "w": 1.6, "h": 0.9, "net": "GND"},
-        {"num": "S1", "type": "thru_hole", "shape": "circle", "x": -1.4, "y": -4.6, "w": 1.5, "h": 1.5, "drill": 0.9, "net": "GND"},
-        {"num": "S2", "type": "thru_hole", "shape": "circle", "x": 1.9, "y": -4.6, "w": 1.5, "h": 1.5, "drill": 0.9, "net": "GND"},
-        {"num": "S3", "type": "thru_hole", "shape": "circle", "x": -1.4, "y": 4.6, "w": 1.5, "h": 1.5, "drill": 0.9, "net": "GND"},
-        {"num": "S4", "type": "thru_hole", "shape": "circle", "x": 1.9, "y": 4.6, "w": 1.5, "h": 1.5, "drill": 0.9, "net": "GND"},
+        {"num": "A1_B12", "x": 4.045, "y": -3.25, "w": 1.45, "h": 0.60, "net": "GND"},
+        {"num": "A4_B9", "x": 4.045, "y": -2.45, "w": 1.45, "h": 0.60, "net": "USB_VBUS"},
+        {"num": "B8", "x": 4.045, "y": -1.75, "w": 1.45, "h": 0.30, "net": None},
+        {"num": "A5", "x": 4.045, "y": -1.25, "w": 1.45, "h": 0.30, "net": "CC1"},
+        {"num": "B7", "x": 4.045, "y": -0.75, "w": 1.45, "h": 0.30, "net": None},
+        {"num": "A6", "x": 4.045, "y": -0.25, "w": 1.45, "h": 0.30, "net": None},
+        {"num": "A7", "x": 4.045, "y": 0.25, "w": 1.45, "h": 0.30, "net": None},
+        {"num": "B6", "x": 4.045, "y": 0.75, "w": 1.45, "h": 0.30, "net": None},
+        {"num": "A8", "x": 4.045, "y": 1.25, "w": 1.45, "h": 0.30, "net": None},
+        {"num": "B5", "x": 4.045, "y": 1.75, "w": 1.45, "h": 0.30, "net": "CC2"},
+        {"num": "B4_A9", "x": 4.045, "y": 2.45, "w": 1.45, "h": 0.60, "net": "USB_VBUS"},
+        {"num": "B1_A12", "x": 4.045, "y": 3.25, "w": 1.45, "h": 0.60, "net": "GND"},
+        {"num": "S1", "type": "thru_hole", "shape": "oval", "x": -1.05, "y": -4.32, "w": 1.60, "h": 1.00, "drill_oval": (1.20, 0.60), "net": "GND"},
+        {"num": "S2", "type": "thru_hole", "shape": "oval", "x": 3.13, "y": -4.32, "w": 2.10, "h": 1.00, "drill_oval": (1.70, 0.60), "net": "GND"},
+        {"num": "S3", "type": "thru_hole", "shape": "oval", "x": -1.05, "y": 4.32, "w": 1.60, "h": 1.00, "drill_oval": (1.20, 0.60), "net": "GND"},
+        {"num": "S4", "type": "thru_hole", "shape": "oval", "x": 3.13, "y": 4.32, "w": 2.10, "h": 1.00, "drill_oval": (1.70, 0.60), "net": "GND"},
+        {"num": "P1", "type": "np_thru_hole", "shape": "circle", "x": 2.60, "y": -2.89, "w": 0.65, "h": 0.65, "drill": 0.65},
+        {"num": "P2", "type": "np_thru_hole", "shape": "circle", "x": 2.60, "y": 2.89, "w": 0.65, "h": 0.65, "drill": 0.65},
     ]
     board.footprints.append(
-        _make_footprint("J_USB", "TYPE-C-31-M-12", "USB_C_Power_Receptacle", 4.6, 22.8, j_usb_pads, net_map, (-2.8, -5.5, 3.4, 5.5), silk_rect=(-2.6, -4.0, 2.0, 4.0))
+        _make_footprint(
+            "J_USB",
+            "TYPE-C-31-M-12",
+            "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+            3.20,
+            22.80,
+            j_usb_pads,
+            net_map,
+            (-3.80, -5.32, 5.27, 5.32),
+            silk_rect=(-3.20, -4.47, 3.65, 4.47),
+        )
     )
+    _reg_meta("J_USB", "usb_power", "C165948")
+
     p, cy, sr = _two_pad("0603", "CC1", "GND")
-    board.footprints.append(_make_footprint("R_CC1", "5.1k", "R_0603", 10.6, 21.8, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("R_CC1", "5.1k", "R_0603", 11.2, 21.4, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_CC1", "resistor", "C23186")
     p, cy, sr = _two_pad("0603", "CC2", "GND")
-    board.footprints.append(_make_footprint("R_CC2", "5.1k", "R_0603", 10.6, 24.4, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("R_CC2", "5.1k", "R_0603", 11.2, 24.0, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_CC2", "resistor", "C23186")
 
-    # J_PWR_5V: 2-pin 5V aux input header (left-lower)
-    p, cy = _header_pads(["VBUS_IN", "GND"], vertical=True)
-    board.footprints.append(_make_footprint("J_PWR_5V", "HDR_1x02_2.54", "PinHeader_1x02_P2.54mm", 4.8, 34.0, p, net_map, cy))
+    # HW-015 & HW-003: Per-input PTC fuses (F1, F2) + dual SS34 OR-ing diodes (Pad 1 = Cathode = 5V_RAIL!)
+    p, cy, sr = _two_pad("1206", "USB_VBUS", "USB_FUSED")
+    board.footprints.append(_make_footprint("F1", "PTC_1.5A_1206", "F_1206", 11.6, 26.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("F1", "ptc", "")
+    p, cy, sr = _two_pad("sma", "5V_RAIL", "USB_FUSED")
+    board.footprints.append(_make_footprint("D_OR_USB", "SS34", "DO-214AC_SMA", 11.6, 29.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
+    _reg_meta("D_OR_USB", "schottky", "C8678", "cathode")
 
-    # F1 (1.5A PTC 1206), D_TVS (SMBJ5.0A SMB), C_BULK1/2 (1206), C_BULK_HF (0603)
-    p, cy, sr = _two_pad("1206", "VBUS_IN", "5V_RAIL")
-    board.footprints.append(_make_footprint("F1", "PTC_1.5A_1206", "F_1206", 10.8, 31.2, p, net_map, cy, silk_rect=sr))
+    # HW-021: Keyed JST-XH 2.50mm 2-pin aux 5V input header
+    p, cy, sr = _jst_xh_2p_pads("AUX_5V", "GND", vertical=True)
+    board.footprints.append(_make_footprint("J_PWR_5V", "XH2.54-2P", "JST_XH_B2B-XH-A_1x02_P2.50mm", 4.6, 35.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("J_PWR_5V", "power_input", "")
+    p, cy, sr = _two_pad("1206", "AUX_5V", "AUX_FUSED")
+    board.footprints.append(_make_footprint("F2", "PTC_1.5A_1206", "F_1206", 11.6, 33.0, p, net_map, cy, silk_rect=sr))
+    _reg_meta("F2", "ptc", "")
+    p, cy, sr = _two_pad("sma", "5V_RAIL", "AUX_FUSED")
+    board.footprints.append(_make_footprint("D_OR_AUX", "SS34", "DO-214AC_SMA", 11.6, 36.0, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
+    _reg_meta("D_OR_AUX", "schottky", "C8678", "cathode")
+
+    # HW-015: SMBJ6.0A TVS (VRWM=6.0V, VC=10.3V < 16V U2 abs max). Pad 1 = Cathode = 5V_RAIL.
     p, cy, sr = _two_pad("smb", "5V_RAIL", "GND")
-    board.footprints.append(_make_footprint("D_TVS", "SMBJ5.0A", "DO-214AA_SMB", 11.4, 36.6, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
-    p, cy, sr = _two_pad("1206", "5V_RAIL", "GND", vertical=True)
-    board.footprints.append(_make_footprint("C_BULK1", "22uF", "C_1206", 17.5, 34.8, p, net_map, cy, silk_rect=sr))
-    p, cy, sr = _two_pad("1206", "5V_RAIL", "GND", vertical=True)
-    board.footprints.append(_make_footprint("C_BULK2", "22uF", "C_1206", 20.6, 34.8, p, net_map, cy, silk_rect=sr))
-    p, cy, sr = _two_pad("0603", "5V_RAIL", "GND", vertical=True)
-    board.footprints.append(_make_footprint("C_BULK_HF", "100nF", "C_0603", 17.5, 39.8, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("D_TVS", "SMBJ6.0A", "DO-214AA_SMB", 11.6, 40.0, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
+    _reg_meta("D_TVS", "tvs", "C19077560", "cathode")
 
-    # U2 = AMS1117-3.3 (SOT-223): Pin1=GND, Pin2=3V3, Pin3=5V_RAIL, Pin4(tab)=3V3
+    p, cy, sr = _two_pad("1206", "5V_RAIL", "GND", vertical=True)
+    board.footprints.append(_make_footprint("C_BULK1", "22uF", "C_1206", 17.6, 34.4, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_BULK1", "capacitor", "C12891")
+    p, cy, sr = _two_pad("1206", "5V_RAIL", "GND", vertical=True)
+    board.footprints.append(_make_footprint("C_BULK2", "22uF", "C_1206", 20.6, 34.4, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_BULK2", "capacitor", "C12891")
+    p, cy, sr = _two_pad("0603", "5V_RAIL", "GND", vertical=True)
+    board.footprints.append(_make_footprint("C_BULK_HF", "100nF", "C_0603", 17.6, 39.2, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_BULK_HF", "capacitor", "C14663")
+
+    # HW-005: U2 = BCT2014EJR33-TR (SOT-89-3): Pin 1=GND, Pin 2=IN (5V_RAIL + tab), Pin 3=OUT (3V3)
+    # Single large tab merges smoothly into center Pin 2 via short internal bridge added post-route.
     u2_pads = [
-        {"num": "1", "x": -2.30, "y": 2.85, "w": 0.95, "h": 1.65, "net": "GND"},
-        {"num": "2", "x": 0.0, "y": 2.85, "w": 0.95, "h": 1.65, "net": "3V3"},
-        {"num": "3", "x": 2.30, "y": 2.85, "w": 0.95, "h": 1.65, "net": "5V_RAIL"},
-        {"num": "4", "x": 0.0, "y": -2.85, "w": 3.20, "h": 1.65, "net": "3V3"},
+        {"num": "1", "x": -1.50, "y": 1.85, "w": 0.85, "h": 1.30, "net": "GND"},
+        {"num": "2", "x": 0.0, "y": 1.85, "w": 0.85, "h": 1.30, "net": "5V_RAIL"},
+        {"num": "3", "x": 1.50, "y": 1.85, "w": 0.85, "h": 1.30, "net": "3V3"},
+        {"num": "2", "x": 0.0, "y": -0.35, "w": 1.70, "h": 2.20, "net": "5V_RAIL"},
     ]
     board.footprints.append(
-        _make_footprint("U2", "AMS1117-3.3", "SOT-223", 17.4, 21.8, u2_pads, net_map, (-3.4, -3.9, 3.4, 3.9), silk_rect=(-3.3, -1.7, 3.3, 1.7), pin1_dot=(-2.8, 1.3))
+        _make_footprint(
+            "U2",
+            "BCT2014EJR33-TR",
+            "SOT-89-3",
+            17.8,
+            22.0,
+            u2_pads,
+            net_map,
+            (-2.55, -1.80, 2.55, 2.75),
+            silk_rect=(-2.30, -1.35, 2.30, 1.05),
+            pin1_dot=(-2.05, 0.70),
+        )
     )
+    _reg_meta("U2", "ldo", "C2887831", "pin1")
+
     p, cy, sr = _two_pad("0805", "5V_RAIL", "GND", vertical=False)
-    board.footprints.append(_make_footprint("C_IN", "10uF", "C_0805", 17.4, 27.6, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("C_IN", "10uF", "C_0805", 17.8, 26.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_IN", "capacitor", "C15850")
     p, cy, sr = _two_pad("0603", "5V_RAIL", "GND", vertical=False)
-    board.footprints.append(_make_footprint("C_IN_HF", "100nF", "C_0603", 17.4, 30.2, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("C_IN_HF", "100nF", "C_0603", 17.8, 29.3, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_IN_HF", "capacitor", "C14663")
     p, cy, sr = _two_pad("0805", "3V3", "GND", vertical=False)
-    board.footprints.append(_make_footprint("C_OUT", "10uF", "C_0805", 22.8, 17.2, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("C_OUT", "10uF", "C_0805", 21.8, 17.4, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_OUT", "capacitor", "C15850")
     p, cy, sr = _two_pad("0603", "3V3", "GND", vertical=False)
-    board.footprints.append(_make_footprint("C_OUT_HF", "100nF", "C_0603", 22.8, 19.6, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("C_OUT_HF", "100nF", "C_0603", 21.8, 19.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_OUT_HF", "capacitor", "C14663")
 
-    # Power LED (always-on 3V3 indicator)
+    # HW-004 & HW-013: Power LED — Pad 1 = Cathode (GND), Pad 2 = Anode (LED_PWR_A), R = 220R
     p, cy, sr = _two_pad("0603", "3V3", "LED_PWR_A")
-    board.footprints.append(_make_footprint("R_LED_PWR", "1k", "R_0603", 10.6, 15.8, p, net_map, cy, silk_rect=sr))
-    p, cy, sr = _two_pad("0805", "LED_PWR_A", "GND")
-    board.footprints.append(_make_footprint("LED_PWR", "LED_GREEN", "LED_0805", 14.5, 15.8, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("R_LED_PWR", "220R", "R_0603", 10.6, 15.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_LED_PWR", "resistor", "C22962")
+    p, cy, sr = _two_pad("0805", "GND", "LED_PWR_A")
+    board.footprints.append(_make_footprint("LED_PWR", "LED_GREEN", "LED_0805", 14.6, 15.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
+    _reg_meta("LED_PWR", "led", "C2297", "cathode")
 
-    # 3. Zone B — Top-Left Analog Soil Moisture Front-End (far from pump!)
+    # 3. Zone B — Top-Left Analog Soil Moisture Front-End + FW-004 1M Open-Detect Pull-Up
     p, cy = _header_pads(["3V3", "SOIL_RAW", "GND"], vertical=False)
     board.footprints.append(_make_footprint("J_SOIL", "HDR_1x03_SOIL", "PinHeader_1x03_P2.54mm", 13.0, 4.8, p, net_map, cy))
+    _reg_meta("J_SOIL", "connector", "")
+    p, cy, sr = _two_pad("0603", "3V3", "SOIL_RAW")
+    board.footprints.append(_make_footprint("R_SOIL_PU", "1M", "R_0603", 9.6, 9.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_SOIL_PU", "resistor", "C22935")
     p, cy, sr = _two_pad("0603", "SOIL_RAW", "SOIL_ADC")
-    board.footprints.append(_make_footprint("R_ADC", "1k", "R_0603", 13.0, 9.6, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("R_ADC", "1k", "R_0603", 13.2, 9.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_ADC", "resistor", "C21190")
     p, cy, sr = _two_pad("0603", "SOIL_ADC", "GND")
-    board.footprints.append(_make_footprint("C_ADC", "100nF", "C_0603", 17.0, 9.6, p, net_map, cy, silk_rect=sr))
-    # BAT54S: Pin 1=A1(GND), Pin 2=K2(3V3), Pin 3=Common(SOIL_ADC)
+    board.footprints.append(_make_footprint("C_ADC", "100nF", "C_0603", 17.2, 9.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_ADC", "capacitor", "C14663")
     p, cy, sr = _sot23_pads("GND", "3V3", "SOIL_ADC")
-    board.footprints.append(_make_footprint("D_CLAMP", "BAT54S", "SOT-23", 17.0, 12.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
+    board.footprints.append(_make_footprint("D_CLAMP", "BAT54S", "SOT-23", 17.2, 12.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
+    _reg_meta("D_CLAMP", "ic", "C7420333", "pin1")
 
-    # VDDA analog supply filter (FB1 + 1uF + 100nF)
     p, cy, sr = _two_pad("0603", "3V3", "3V3_A")
-    board.footprints.append(_make_footprint("FB1", "BLM18PG121SN1D", "FB_0603", 23.0, 11.4, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("FB1", "BLM18PG121SN1D", "FB_0603", 22.8, 11.4, p, net_map, cy, silk_rect=sr))
+    _reg_meta("FB1", "ferrite_bead", "C14709")
     p, cy, sr = _two_pad("0603", "3V3_A", "GND")
     board.footprints.append(_make_footprint("C_VDDA", "1uF", "C_0603", 26.8, 11.4, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_VDDA", "capacitor", "C15849")
     p, cy, sr = _two_pad("0603", "3V3_A", "GND")
     board.footprints.append(_make_footprint("C_VDDA_HF", "100nF", "C_0603", 26.8, 13.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_VDDA_HF", "capacitor", "C14663")
 
     # 4. Zone C — Center MCU (STM32F103C8T6 LQFP-48 @ (34.5, 24.5))
     mcu_x, mcu_y = 34.5, 24.5
     mcu_pads: list[dict[str, Any]] = []
-    # Left (1..12 top->bot), Bottom (13..24 left->right), Right (25..36 bot->top), Top (37..48 right->left)
     pin_net_lookup = {pin: net for pin, _, net, _ in STM32_PINOUT}
     coords_12 = [-2.75 + i * 0.50 for i in range(12)]
     for i, py in enumerate(coords_12, start=1):
@@ -573,71 +743,90 @@ def build_board() -> Board:
             pin1_dot=(-2.80, -2.80),
         )
     )
+    _reg_meta("U1", "mcu", "C8734", "pin1")
 
-    # Crystal Y1 (SMD5032-2P) + load caps C_HSE1/C_HSE2 right beside PD0/PD1
+    # HW-010: Crystal Y1 (CL=20pF) + C_HSE1/C_HSE2 = 33pF C0G (CL_eff = 20.5 pF)
     y1_pads = [
         {"num": "1", "x": 0.0, "y": -1.85, "w": 2.40, "h": 1.30, "net": "OSC_IN"},
         {"num": "2", "x": 0.0, "y": 1.85, "w": 2.40, "h": 1.30, "net": "OSC_OUT"},
     ]
     board.footprints.append(
-        _make_footprint("Y1", "8MHz", "SMD5032-2P", 26.2, 24.4, y1_pads, net_map, (-1.75, -2.75, 1.75, 2.75), silk_rect=(-1.60, -1.00, 1.60, 1.00), rotation_label=90.0)
+        _make_footprint("Y1", "8MHz", "SMD5032-2P", 26.2, 24.4, y1_pads, net_map, (-1.75, -2.75, 1.75, 2.75), silk_rect=(-1.60, -1.00, 1.60, 1.00))
     )
+    _reg_meta("Y1", "crystal", "C115962")
     p, cy, sr = _two_pad("0603", "OSC_IN", "GND")
-    board.footprints.append(_make_footprint("C_HSE1", "20pF", "C_0603", 26.4, 20.1, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("C_HSE1", "33pF", "C_0603", 26.4, 20.1, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_HSE1", "capacitor", "C1663")
     p, cy, sr = _two_pad("0603", "OSC_OUT", "GND")
-    board.footprints.append(_make_footprint("C_HSE2", "20pF", "C_0603", 26.4, 28.6, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("C_HSE2", "33pF", "C_0603", 26.4, 28.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_HSE2", "capacitor", "C1663")
 
-    # NRST pull-up, filter cap, and reset button
     p, cy, sr = _two_pad("0603", "3V3", "NRST")
     board.footprints.append(_make_footprint("R_RST", "10k", "R_0603", 26.4, 31.2, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_RST", "resistor", "C25804")
     p, cy, sr = _two_pad("0603", "NRST", "GND")
     board.footprints.append(_make_footprint("C_RST", "100nF", "C_0603", 26.4, 33.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_RST", "capacitor", "C14663")
     p, cy, sr = _tact_sw_pads("NRST", "GND")
     board.footprints.append(_make_footprint("SW_RST", "TS-1187A-B-A-B", "SW-SMD-4P", 22.8, 43.2, p, net_map, cy, silk_rect=sr))
+    _reg_meta("SW_RST", "switch", "C318884")
 
-    # MCU VDD decoupling caps (100nF right next to each VDD pin) + BOOT0/BOOT1 pull-downs
     p, cy, sr = _two_pad("0603", "3V3", "GND")
     board.footprints.append(_make_footprint("C_VDD1", "100nF", "C_0603", 39.2, 31.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_VDD1", "capacitor", "C14663")
     p, cy, sr = _two_pad("0603", "3V3", "GND")
     board.footprints.append(_make_footprint("C_VDD2", "100nF", "C_0603", 42.0, 21.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_VDD2", "capacitor", "C14663")
     p, cy, sr = _two_pad("0603", "3V3", "GND")
     board.footprints.append(_make_footprint("C_VDD3", "100nF", "C_0603", 31.4, 17.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_VDD3", "capacitor", "C14663")
     p, cy, sr = _two_pad("0603", "BOOT0", "GND")
     board.footprints.append(_make_footprint("R_BOOT0", "10k", "R_0603", 35.6, 17.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_BOOT0", "resistor", "C25804")
     p, cy, sr = _two_pad("0603", "BOOT1", "GND")
     board.footprints.append(_make_footprint("R_BOOT1", "10k", "R_0603", 34.5, 31.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_BOOT1", "resistor", "C25804")
 
-    # 5. Zone D — Top Edge: OLED I2C, SWD Debug, UART Telemetry
+    # 5. Zone D — Top Edge: OLED I2C (4.7k pull-ups for 100kHz default), SWD, UART
     p, cy = _header_pads(["GND", "3V3", "OLED_SCL", "OLED_SDA"], vertical=False)
     board.footprints.append(_make_footprint("J_OLED", "HDR_1x04_OLED", "PinHeader_1x04_P2.54mm", 34.0, 4.8, p, net_map, cy))
+    _reg_meta("J_OLED", "connector", "")
     p, cy, sr = _two_pad("0603", "3V3", "OLED_SCL")
     board.footprints.append(_make_footprint("R_SCL", "4.7k", "R_0603", 33.0, 10.2, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_SCL", "resistor", "C23162")
     p, cy, sr = _two_pad("0603", "3V3", "OLED_SDA")
     board.footprints.append(_make_footprint("R_SDA", "4.7k", "R_0603", 37.2, 10.2, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_SDA", "resistor", "C23162")
 
     p, cy = _header_pads(["3V3", "SWDIO", "SWCLK", "GND"], vertical=False)
     board.footprints.append(_make_footprint("J_SWD", "HDR_1x04_SWD", "PinHeader_1x04_P2.54mm", 51.0, 4.8, p, net_map, cy))
-
+    _reg_meta("J_SWD", "connector", "")
     p, cy = _header_pads(["UART_TX", "UART_RX", "GND"], vertical=True)
     board.footprints.append(_make_footprint("J_UART", "HDR_1x03_UART", "PinHeader_1x03_P2.54mm", 65.2, 14.0, p, net_map, cy))
+    _reg_meta("J_UART", "connector", "")
 
-    # 6. Zone E — Status LEDs + 4 User Tactile Switches
+    # 6. Zone E — Status LEDs (Pad 1 = Cathode, Pad 2 = Anode; HW-004/HW-013) + 4 User Tactile Switches
     p, cy, sr = _two_pad("0603", "3V3", "LED_RUN_A")
-    board.footprints.append(_make_footprint("R_LED_RUN", "1k", "R_0603", 43.0, 11.4, p, net_map, cy, silk_rect=sr))
-    p, cy, sr = _two_pad("0805", "LED_RUN_A", "LED_RUN")
-    board.footprints.append(_make_footprint("LED_RUN", "LED_GREEN", "LED_0805", 47.0, 11.4, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("R_LED_RUN", "330R", "R_0603", 43.0, 11.4, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_LED_RUN", "resistor", "C23138")
+    p, cy, sr = _two_pad("0805", "LED_RUN", "LED_RUN_A")
+    board.footprints.append(_make_footprint("LED_RUN", "LED_GREEN", "LED_0805", 47.0, 11.4, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
+    _reg_meta("LED_RUN", "led", "C2297", "cathode")
 
     p, cy, sr = _two_pad("0603", "3V3", "LED_AUTO_A")
-    board.footprints.append(_make_footprint("R_LED_AUTO", "1k", "R_0603", 43.0, 14.4, p, net_map, cy, silk_rect=sr))
-    p, cy, sr = _two_pad("0805", "LED_AUTO_A", "LED_AUTO")
-    board.footprints.append(_make_footprint("LED_AUTO", "LED_GREEN", "LED_0805", 47.0, 14.4, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("R_LED_AUTO", "220R", "R_0603", 43.0, 14.4, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_LED_AUTO", "resistor", "C22962")
+    p, cy, sr = _two_pad("0805", "LED_AUTO", "LED_AUTO_A")
+    board.footprints.append(_make_footprint("LED_AUTO", "LED_GREEN", "LED_0805", 47.0, 14.4, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
+    _reg_meta("LED_AUTO", "led", "C2297", "cathode")
 
     p, cy, sr = _two_pad("0603", "3V3", "LED_DRY_A")
     board.footprints.append(_make_footprint("R_LED_DRY", "1k", "R_0603", 52.8, 12.8, p, net_map, cy, silk_rect=sr))
-    p, cy, sr = _two_pad("0603", "LED_DRY_A", "LED_DRY")
-    board.footprints.append(_make_footprint("LED_DRY", "LED_RED", "LED_0603", 56.6, 12.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_LED_DRY", "resistor", "C21190")
+    p, cy, sr = _two_pad("0603", "LED_DRY", "LED_DRY_A")
+    board.footprints.append(_make_footprint("LED_DRY", "LED_RED", "LED_0603", 56.6, 12.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-0.8, -0.6)))
+    _reg_meta("LED_DRY", "led", "C2286", "cathode")
 
-    # 4 user keys (2x2 array, generous clearance for RC debounce parts)
     key_specs = [
         ("SET", "KEY_SET", 52.2, 21.8, 46.5, 20.6, 46.5, 23.0),
         ("UP", "KEY_UP", 63.4, 21.8, 57.9, 20.6, 57.9, 23.0),
@@ -647,13 +836,15 @@ def build_board() -> Board:
     for kname, knet, sx, sy, rx, ry, cx, c_y in key_specs:
         p, cy, sr = _tact_sw_pads(knet, "GND")
         board.footprints.append(_make_footprint(f"SW_{kname}", "TS-1187A-B-A-B", "SW-SMD-4P", sx, sy, p, net_map, cy, silk_rect=sr))
+        _reg_meta(f"SW_{kname}", "switch", "C318884")
         p, cy, sr = _two_pad("0603", "3V3", knet)
         board.footprints.append(_make_footprint(f"R_KEY_{kname}", "10k", "R_0603", rx, ry, p, net_map, cy, silk_rect=sr))
+        _reg_meta(f"R_KEY_{kname}", "resistor", "C25804")
         p, cy, sr = _two_pad("0603", knet, "GND")
         board.footprints.append(_make_footprint(f"C_KEY_{kname}", "100nF", "C_0603", cx, c_y, p, net_map, cy, silk_rect=sr))
+        _reg_meta(f"C_KEY_{kname}", "capacitor", "C14663")
 
-    # 7. Zone F — Bottom: Active 5V Buzzer Driver + Bottom-Right Pump MOSFET & Terminal
-    # Active 5V buzzer BZ1 (12 mm diameter round THT, pitch 7.6 mm)
+    # 7. Zone F — Bottom: Active 5V Buzzer Driver + Bottom-Right Pump MOSFET, RC Snubber & Keyed JST-XH
     bz_pads = [
         {"num": "1", "type": "thru_hole", "shape": "rect", "x": -3.8, "y": 0.0, "w": 1.80, "h": 1.80, "drill": 1.00, "net": "5V_RAIL"},
         {"num": "2", "type": "thru_hole", "shape": "circle", "x": 3.8, "y": 0.0, "w": 1.80, "h": 1.80, "drill": 1.00, "net": "BZ_NEG"},
@@ -661,38 +852,56 @@ def build_board() -> Board:
     board.footprints.append(
         _make_footprint("BZ1", "BUZZER_5V_ACT", "Buzzer_12x9.5mm_P7.6mm", 38.0, 42.2, bz_pads, net_map, (-6.2, -6.2, 6.2, 6.2), silk_rect=(-5.8, -5.8, 5.8, 5.8))
     )
+    _reg_meta("BZ1", "inductive_buzzer", "")
     p, cy, sr = _two_pad("sma", "5V_RAIL", "BZ_NEG")
-    board.footprints.append(_make_footprint("D_BZ", "SS14", "DO-214AC_SMA", 40.2, 34.4, p, net_map, cy, silk_rect=sr, pin1_dot=(-0.9, -0.6)))
+    board.footprints.append(_make_footprint("D_BZ", "SS14", "DO-214AC_SMA", 40.2, 34.4, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
+    _reg_meta("D_BZ", "schottky", "C2480", "cathode")
     p, cy, sr = _sot23_pads("BZ_GATE", "GND", "BZ_NEG")
     board.footprints.append(_make_footprint("Q2", "AO3400A", "SOT-23", 29.8, 37.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
+    _reg_meta("Q2", "nmos", "C20917", "pin1")
     p, cy, sr = _two_pad("0603", "BUZZER_CTRL", "BZ_GATE")
     board.footprints.append(_make_footprint("R_BZ_G", "100R", "R_0603", 25.8, 37.2, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_BZ_G", "resistor", "C22775")
     p, cy, sr = _two_pad("0603", "BZ_GATE", "GND")
     board.footprints.append(_make_footprint("R_BZ_PD", "10k", "R_0603", 25.8, 39.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_BZ_PD", "resistor", "C25804")
 
-    # Pump low-side driver Q1 + flyback SS34 + 100nF snubber + LED_PUMP + J_PUMP
+    # Pump driver Q1 + D_FLY (SS34) + RC snubber (R_SNUB=10R + C_SNUB=10nF, HW-011) + LED_PUMP + keyed JST-XH J_PUMP
     p, cy, sr = _two_pad("0603", "PUMP_CTRL", "PUMP_GATE")
     board.footprints.append(_make_footprint("R_GATE", "100R", "R_0603", 46.8, 37.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_GATE", "resistor", "C22775")
     p, cy, sr = _two_pad("0603", "PUMP_GATE", "GND")
     board.footprints.append(_make_footprint("R_GPD", "10k", "R_0603", 46.8, 40.2, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_GPD", "resistor", "C25804")
     p, cy, sr = _sot23_pads("PUMP_GATE", "GND", "PUMP_NEG")
     board.footprints.append(_make_footprint("Q1", "AO3400A", "SOT-23", 50.8, 39.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
+    _reg_meta("Q1", "nmos", "C20917", "pin1")
     p, cy, sr = _two_pad("sma", "5V_RAIL", "PUMP_NEG")
-    board.footprints.append(_make_footprint("D_FLY", "SS34", "DO-214AC_SMA", 56.2, 37.4, p, net_map, cy, silk_rect=sr, pin1_dot=(-0.9, -0.6)))
-    p, cy, sr = _two_pad("0603", "5V_RAIL", "PUMP_NEG")
-    board.footprints.append(_make_footprint("C_SNUB", "100nF", "C_0603", 56.2, 41.2, p, net_map, cy, silk_rect=sr))
+    board.footprints.append(_make_footprint("D_FLY", "SS34", "DO-214AC_SMA", 55.8, 35.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
+    _reg_meta("D_FLY", "schottky", "C8678", "cathode")
+    p, cy, sr = _two_pad("0805", "5V_RAIL", "SNUB_MID")
+    board.footprints.append(_make_footprint("R_SNUB", "10R", "R_0805", 55.8, 38.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_SNUB", "resistor", "C17415")
+    p, cy, sr = _two_pad("0603", "SNUB_MID", "PUMP_NEG")
+    board.footprints.append(_make_footprint("C_SNUB", "10nF", "C_0603", 55.8, 40.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("C_SNUB", "capacitor", "C57112")
     p, cy, sr = _two_pad("0603", "5V_RAIL", "LED_PUMP_A")
-    board.footprints.append(_make_footprint("R_LED_PUMP", "1k", "R_0603", 49.0, 44.8, p, net_map, cy, silk_rect=sr))
-    p, cy, sr = _two_pad("0805", "LED_PUMP_A", "PUMP_NEG")
-    board.footprints.append(_make_footprint("LED_PUMP", "LED_YELLOW", "LED_0805", 53.0, 44.8, p, net_map, cy, silk_rect=sr))
-    p, cy = _header_pads(["5V_RAIL", "PUMP_NEG"], vertical=True)
-    board.footprints.append(_make_footprint("J_PUMP", "HDR_1x02_PUMP", "PinHeader_1x02_P2.54mm", 62.0, 39.2, p, net_map, cy))
+    board.footprints.append(_make_footprint("R_LED_PUMP", "1k", "R_0603", 48.8, 44.8, p, net_map, cy, silk_rect=sr))
+    _reg_meta("R_LED_PUMP", "resistor", "C21190")
+    p, cy, sr = _two_pad("0805", "PUMP_NEG", "LED_PUMP_A")
+    board.footprints.append(_make_footprint("LED_PUMP", "LED_YELLOW", "LED_0805", 53.0, 44.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
+    _reg_meta("LED_PUMP", "led", "C2296", "cathode")
+    # HW-021: Keyed JST-XH 2.50mm 2-pin pump header
+    p, cy, sr = _jst_xh_2p_pads("5V_RAIL", "PUMP_NEG", vertical=True)
+    board.footprints.append(_make_footprint("J_PUMP", "XH2.54-2P", "JST_XH_B2B-XH-A_1x02_P2.50mm", 63.6, 37.6, p, net_map, cy, silk_rect=sr))
+    _reg_meta("J_PUMP", "pump", "")
 
+    # Pre-check SOT-89-3 internal tab bridge metadata (added to traceItems right after SES merge too)
     return board
 
 
 def check_courtyard_overlaps(board: Board) -> list[str]:
-    """Verify zero courtyard overlaps and all footprints inside board bounds."""
+    """Verify zero courtyard overlaps and all footprints inside bounds (J_USB mouth may overhang x=0)."""
     boxes: list[tuple[str, ShpPolygon]] = []
     issues: list[str] = []
     for fp in board.footprints:
@@ -703,7 +912,8 @@ def check_courtyard_overlaps(board: Board) -> list[str]:
             continue
         x0, y0 = fx + float(cy.start.X), fy + float(cy.start.Y)
         x1, y1 = fx + float(cy.end.X), fy + float(cy.end.Y)
-        if x0 < 0.0 or y0 < 0.0 or x1 > BOARD_W or y1 > BOARD_H:
+        min_x_allowed = -1.2 if ref == "J_USB" else 0.0
+        if x0 < min_x_allowed or y0 < 0.0 or x1 > BOARD_W or y1 > BOARD_H:
             issues.append(f"OOB: {ref} ({x0:.2f},{y0:.2f})-({x1:.2f},{y1:.2f})")
         poly = ShpPolygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
         boxes.append((ref, poly))
@@ -715,6 +925,274 @@ def check_courtyard_overlaps(board: Board) -> list[str]:
             if inter.area > 1e-4:
                 issues.append(f"OVERLAP: {ra} <-> {rb} ({inter.area:.2f} mm^2)")
     return issues
+
+
+def _pad_world_geom(fp: Footprint, pad: Pad) -> tuple[float, float, Any]:
+    px, py = float(fp.position.X) + float(pad.position.X), float(fp.position.Y) + float(pad.position.Y)
+    pw, ph = float(pad.size.X), float(pad.size.Y)
+    if pad.shape == "circle":
+        return px, py, ShpPoint(px, py).buffer(pw / 2.0, resolution=20)
+    if pad.shape == "oval":
+        if pw >= ph:
+            r = ph / 2.0
+            dx = max(0.0, pw / 2.0 - r)
+            return px, py, ShpLineString([(px - dx, py), (px + dx, py)]).buffer(r, resolution=16)
+        r = pw / 2.0
+        dy = max(0.0, ph / 2.0 - r)
+        return px, py, ShpLineString([(px, py - dy), (px, py + dy)]).buffer(r, resolution=16)
+    return px, py, ShpPolygon([(px - pw / 2, py - ph / 2), (px + pw / 2, py - ph / 2), (px + pw / 2, py + ph / 2), (px - pw / 2, py + ph / 2)])
+
+
+def add_u2_tab_bridge(board: Board) -> None:
+    """Connect U2 (SOT-89-3) Pin 2 front lead to heatsink tab pad explicitly on F.Cu."""
+    net_num = next(n.number for n in board.nets if n.name == "5V_RAIL")
+    u2 = next(fp for fp in board.footprints if fp.properties.get("Reference") == "U2")
+    ux, uy = float(u2.position.X), float(u2.position.Y)
+    board.traceItems.append(
+        Segment(start=Position(X=ux, Y=uy + 1.85), end=Position(X=ux, Y=uy - 0.35), width=0.80, layer="F.Cu", net=net_num, tstamp=str(uuid.uuid4()))
+    )
+
+
+def add_pdn_stitching_vias(board: Board) -> dict[str, Any]:
+    """Place DRC-clean 0.30/0.56mm stitching vias + short F.Cu stubs beside every GND and 3V3 SMD pad (HW-007)."""
+    net_num_by_name = {n.name: n.number for n in board.nets}
+    net_name_by_num = {n.number: n.name for n in board.nets}
+    via_d, via_p = 0.30, 0.56
+    via_r = via_p / 2.0
+    min_clr = 0.17  # margin above 0.15 mm JLC design space
+
+    # Collect obstacle geometries on F.Cu and B.Cu by net
+    obs_f: list[tuple[str, Any]] = []
+    obs_b: list[tuple[str, Any]] = []
+    npth_obs: list[Any] = []
+    plane_smd_pads: dict[str, list[tuple[str, str, float, float, float, float]]] = {"GND": [], "3V3": []}
+    ties: dict[str, list[tuple[float, float]]] = {"GND": [], "3V3": []}
+
+    all_smd_pad_geoms: list[Any] = []
+    for fp in board.footprints:
+        ref = fp.properties.get("Reference", "?")
+        for pad in fp.pads:
+            px, py, g = _pad_world_geom(fp, pad)
+            if pad.type == "np_thru_hole":
+                d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else M3_DRILL_MM
+                npth_obs.append(ShpPoint(px, py).buffer(d / 2.0 + 0.55, resolution=20))
+                continue
+            nn = pad.net.name if (pad.net and pad.net.name) else ""
+            if pad.type == "thru_hole":
+                obs_f.append((nn, g))
+                obs_b.append((nn, g))
+                if nn in ties:
+                    ties[nn].append((px, py))
+            else:
+                obs_f.append((nn, g))
+                all_smd_pad_geoms.append(g)
+                if nn in plane_smd_pads:
+                    plane_smd_pads[nn].append((ref, str(pad.number), px, py, float(pad.size.X), float(pad.size.Y)))
+
+    for it in board.traceItems:
+        if isinstance(it, Via):
+            nn = net_name_by_num.get(int(it.net), "")
+            g = ShpPoint(float(it.position.X), float(it.position.Y)).buffer(float(it.size) / 2.0, resolution=16)
+            obs_f.append((nn, g))
+            obs_b.append((nn, g))
+            if nn in ties:
+                ties[nn].append((float(it.position.X), float(it.position.Y)))
+        elif isinstance(it, Segment):
+            nn = net_name_by_num.get(int(it.net), "")
+            g = ShpLineString([(float(it.start.X), float(it.start.Y)), (float(it.end.X), float(it.end.Y))]).buffer(float(it.width) / 2.0)
+            if it.layer == "F.Cu":
+                obs_f.append((nn, g))
+            elif it.layer == "B.Cu":
+                obs_b.append((nn, g))
+
+    def _clears_all_smd_pads(vg: Any, min_gap: float = 0.08) -> bool:
+        return not any(vg.distance(spg) < min_gap for spg in all_smd_pad_geoms)
+
+    def _is_clear(vx: float, vy: float, px: float, py: float, nname: str, stub_w: float) -> bool:
+        if vx < EDGE_PULLBACK_MM + via_r + 0.05 or vx > BOARD_W - EDGE_PULLBACK_MM - via_r - 0.05:
+            return False
+        if vy < EDGE_PULLBACK_MM + via_r + 0.05 or vy > BOARD_H - EDGE_PULLBACK_MM - via_r - 0.05:
+            return False
+        vg = ShpPoint(vx, vy).buffer(via_r, resolution=14)
+        if not _clears_all_smd_pads(vg):
+            return False
+        sg = ShpLineString([(px, py), (vx, vy)]).buffer(stub_w / 2.0)
+        for ng in npth_obs:
+            if vg.intersects(ng) or sg.intersects(ng):
+                return False
+        for on, og in obs_f:
+            if on == nname:
+                continue
+            if vg.distance(og) < min_clr or sg.distance(og) < min_clr:
+                return False
+        for on, og in obs_b:
+            if on == nname:
+                continue
+            if vg.distance(og) < min_clr:
+                return False
+        return True
+
+    def _place_via(vx: float, vy: float, px: float, py: float, nname: str, stub_w: float) -> None:
+        nn = net_num_by_name[nname]
+        board.traceItems.append(Via(position=Position(X=round(vx, 3), Y=round(vy, 3)), size=via_p, drill=via_d, layers=["F.Cu", "B.Cu"], net=nn, tstamp=str(uuid.uuid4())))
+        if math.hypot(vx - px, vy - py) > 0.05:
+            board.traceItems.append(
+                Segment(start=Position(X=round(px, 3), Y=round(py, 3)), end=Position(X=round(vx, 3), Y=round(vy, 3)), width=stub_w, layer="F.Cu", net=nn, tstamp=str(uuid.uuid4()))
+            )
+        vg = ShpPoint(vx, vy).buffer(via_r, resolution=14)
+        sg = ShpLineString([(px, py), (vx, vy)]).buffer(stub_w / 2.0)
+        obs_f.append((nname, vg))
+        obs_f.append((nname, sg))
+        obs_b.append((nname, vg))
+        ties[nname].append((vx, vy))
+
+    # Candidate radial search offsets sorted by distance (closest first: 1.05..4.10 mm)
+    angles_deg = [0, 90, 180, 270, 45, 135, 225, 315, 22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5]
+    radii_mm = [1.05, 1.25, 1.55, 1.85, 2.20, 2.60, 3.00, 3.50, 4.10]
+    added_by_net = {"GND": 0, "3V3": 0}
+    failed_pads: list[str] = []
+
+    # High-current / surge pads get 2 parallel GND vias if space allows (D_TVS.2, Q1.2)
+    dual_via_refs = {("D_TVS", "2"), ("Q1", "2")}
+
+    # Dedicated axial fanout inside LQFP-48 U1 empty belly for VDD/VSS pins (0.5mm pitch)
+    u1_fp = next((fp for fp in board.footprints if fp.properties.get("Reference") == "U1"), None)
+    if u1_fp is not None:
+        ux, uy = float(u1_fp.position.X), float(u1_fp.position.Y)
+        for nname in ("GND", "3V3"):
+            for ref, pnum, px, py, pw, ph in plane_smd_pads[nname]:
+                if ref != "U1":
+                    continue
+                dx_u, dy_u = px - ux, py - uy
+                if abs(dx_u) > abs(dy_u):
+                    step_x, step_y = (-1.0 if dx_u > 0 else 1.0), 0.0
+                    perp_x, perp_y = 0.0, 1.0
+                else:
+                    step_x, step_y = 0.0, (-1.0 if dy_u > 0 else 1.0)
+                    perp_x, perp_y = 1.0, 0.0
+                placed_u1 = False
+                for r in (1.45, 1.75, 2.05, 2.35, 2.65, 3.00, 3.35, 3.70, -1.45, -1.75, -2.05):
+                    vx, vy = px + step_x * r, py + step_y * r
+                    if any(math.hypot(vx - tx, vy - ty) < 0.72 for tx, ty in ties[nname]):
+                        continue
+                    vg = ShpPoint(vx, vy).buffer(via_r, resolution=14)
+                    if not _clears_all_smd_pads(vg):
+                        continue
+                    sg = ShpLineString([(px, py), (vx, vy)]).buffer(0.10)
+                    if any(on != nname and (vg.distance(og) < 0.15 or sg.distance(og) < 0.145) for on, og in obs_f):
+                        continue
+                    if any(on != nname and vg.distance(og) < 0.15 for on, og in obs_b):
+                        continue
+                    _place_via(vx, vy, px, py, nname, 0.20)
+                    added_by_net[nname] += 1
+                    placed_u1 = True
+                    break
+                if not placed_u1:
+                    mid_x, mid_y = px + step_x * 1.45, py + step_y * 1.45
+                    for lat in (-1.2, 1.2, -0.8, 0.8, -1.6, 1.6, -2.0, 2.0):
+                        vx, vy = mid_x + perp_x * lat, mid_y + perp_y * lat
+                        if any(math.hypot(vx - tx, vy - ty) < 0.72 for tx, ty in ties[nname]):
+                            continue
+                        vg = ShpPoint(vx, vy).buffer(via_r, resolution=14)
+                        if not _clears_all_smd_pads(vg):
+                            continue
+                        s1 = ShpLineString([(px, py), (mid_x, mid_y)]).buffer(0.10)
+                        s2 = ShpLineString([(mid_x, mid_y), (vx, vy)]).buffer(0.10)
+                        if any(on != nname and (vg.distance(og) < 0.15 or s1.distance(og) < 0.145 or s2.distance(og) < 0.145) for on, og in obs_f):
+                            continue
+                        if any(on != nname and vg.distance(og) < 0.15 for on, og in obs_b):
+                            continue
+                        nn = net_num_by_name[nname]
+                        board.traceItems.append(Segment(start=Position(X=round(px, 3), Y=round(py, 3)), end=Position(X=round(mid_x, 3), Y=round(mid_y, 3)), width=0.20, layer="F.Cu", net=nn, tstamp=str(uuid.uuid4())))
+                        board.traceItems.append(Segment(start=Position(X=round(mid_x, 3), Y=round(mid_y, 3)), end=Position(X=round(vx, 3), Y=round(vy, 3)), width=0.20, layer="F.Cu", net=nn, tstamp=str(uuid.uuid4())))
+                        board.traceItems.append(Via(position=Position(X=round(vx, 3), Y=round(vy, 3)), size=via_p, drill=via_d, layers=["F.Cu", "B.Cu"], net=nn, tstamp=str(uuid.uuid4())))
+                        obs_f.extend([(nname, s1), (nname, s2), (nname, vg)])
+                        obs_b.append((nname, vg))
+                        ties[nname].append((vx, vy))
+                        added_by_net[nname] += 1
+                        break
+
+    for nname in ("GND", "3V3"):
+        stub_w = 0.25 if nname == "GND" else 0.30
+        for ref, pnum, px, py, pw, ph in plane_smd_pads[nname]:
+            need = 2 if (ref, pnum) in dual_via_refs else 1
+            max_reuse = 2.10 if ref == "U1" else 1.50
+            close_count = sum(1 for tx, ty in ties[nname] if math.hypot(px - tx, py - ty) <= max_reuse)
+            placed_here = 0
+            if close_count >= need:
+                continue
+            to_place = need - close_count
+            pad_stub_w = 0.35 if (ref, pnum) in dual_via_refs else stub_w
+            for r in radii_mm:
+                if placed_here >= to_place:
+                    break
+                for ang in angles_deg:
+                    if placed_here >= to_place:
+                        break
+                    vx = px + r * math.cos(math.radians(ang))
+                    vy = py + r * math.sin(math.radians(ang))
+                    if any(math.hypot(vx - tx, vy - ty) < 0.78 for tx, ty in ties[nname]):
+                        continue
+                    if _is_clear(vx, vy, px, py, nname, pad_stub_w):
+                        _place_via(vx, vy, px, py, nname, pad_stub_w)
+                        added_by_net[nname] += 1
+                        placed_here += 1
+            if placed_here == 0 and close_count == 0:
+                best_d = min(math.hypot(px - tx, py - ty) for tx, ty in ties[nname]) if ties[nname] else 999.0
+                if best_d > 2.4:
+                    existing_segs = [
+                        it for it in board.traceItems
+                        if isinstance(it, Segment) and net_name_by_num.get(int(it.net), "") == nname
+                    ]
+                    cands: list[tuple[float, float, float]] = []
+                    for seg in existing_segs:
+                        sx1, sy1, sx2, sy2 = float(seg.start.X), float(seg.start.Y), float(seg.end.X), float(seg.end.Y)
+                        for frac in (i / 20.0 for i in range(21)):
+                            tx = sx1 + frac * (sx2 - sx1)
+                            ty = sy1 + frac * (sy2 - sy1)
+                            d_pad = math.hypot(tx - px, ty - py)
+                            if 0.6 <= d_pad <= 3.00:
+                                cands.append((d_pad, tx, ty))
+                    cands.sort(key=lambda t: t[0])
+                    placed_on_seg = False
+                    for d_pad, vx, vy in cands:
+                        if any(math.hypot(vx - tx, vy - ty) < 0.72 for tx, ty in ties[nname]):
+                            continue
+                        vg = ShpPoint(vx, vy).buffer(via_r, resolution=14)
+                        if not _clears_all_smd_pads(vg):
+                            continue
+                        if any(on != nname and vg.distance(og) < 0.16 for on, og in obs_f):
+                            continue
+                        if any(on != nname and vg.distance(og) < 0.16 for on, og in obs_b):
+                            continue
+                        board.traceItems.append(Via(position=Position(X=round(vx, 3), Y=round(vy, 3)), size=via_p, drill=via_d, layers=["F.Cu", "B.Cu"], net=net_num_by_name[nname], tstamp=str(uuid.uuid4())))
+                        obs_f.append((nname, vg))
+                        obs_b.append((nname, vg))
+                        ties[nname].append((vx, vy))
+                        added_by_net[nname] += 1
+                        placed_on_seg = True
+                        break
+                    if not placed_on_seg:
+                        failed_pads.append(f"{ref}.{pnum}({nname}) d={best_d:.2f}mm")
+
+    perimeter_pts = [
+        (24.0, 22.0), (24.0, 26.8), (28.5, 22.0), (28.5, 26.8),
+        (18.0, 2.0), (26.0, 2.0), (42.0, 2.0), (58.0, 2.0),
+        (14.0, 48.0), (30.0, 48.0), (46.0, 48.0), (58.0, 48.0),
+        (68.0, 20.0), (68.0, 32.0),
+    ]
+    perim_added = 0
+    for vx, vy in perimeter_pts:
+        if any(math.hypot(vx - tx, vy - ty) < 1.5 for tx, ty in ties["GND"]):
+            continue
+        if _is_clear(vx, vy, vx, vy, "GND", 0.20):
+            board.traceItems.append(Via(position=Position(X=round(vx, 3), Y=round(vy, 3)), size=via_p, drill=via_d, layers=["F.Cu", "B.Cu"], net=net_num_by_name["GND"], tstamp=str(uuid.uuid4())))
+            obs_f.append(("GND", ShpPoint(vx, vy).buffer(via_r, resolution=14)))
+            obs_b.append(("GND", ShpPoint(vx, vy).buffer(via_r, resolution=14)))
+            ties["GND"].append((vx, vy))
+            perim_added += 1
+
+    return {"added_by_net": added_by_net, "perimeter_gnd_added": perim_added, "failed_pads_gt_2p4mm": failed_pads}
 
 
 def _build_plane_pour(board: Board, net_name: str) -> tuple[Any, dict[str, Any]]:
@@ -729,16 +1207,16 @@ def _build_plane_pour(board: Board, net_name: str) -> tuple[Any, dict[str, Any]]
             px, py = fx + float(pad.position.X), fy + float(pad.position.Y)
             if pad.type == "np_thru_hole":
                 d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else M3_DRILL_MM
-                cutouts.append(ShpPoint(px, py).buffer(d / 2.0 + 0.55, resolution=32))
+                cutouts.append(ShpPoint(px, py).buffer(d / 2.0 + 0.55, resolution=24))
             elif pad.type == "thru_hole":
                 pnet = pad.net.number if pad.net else 0
                 if pnet != net_num:
-                    r = max(float(pad.size.X), float(pad.size.Y)) / 2.0 + 0.25
-                    cutouts.append(ShpPoint(px, py).buffer(r, resolution=24))
+                    _, _, pad_geom = _pad_world_geom(fp, pad)
+                    cutouts.append(pad_geom.buffer(0.28, resolution=16))
     for item in board.traceItems:
         if isinstance(item, Via) and int(item.net) != net_num:
             r = float(item.size) / 2.0 + 0.25
-            cutouts.append(ShpPoint(float(item.position.X), float(item.position.Y)).buffer(r, resolution=24))
+            cutouts.append(ShpPoint(float(item.position.X), float(item.position.Y)).buffer(r, resolution=16))
 
     poured = base.difference(unary_union(cutouts)) if cutouts else base
     area = float(poured.area)
@@ -753,8 +1231,90 @@ def _build_plane_pour(board: Board, net_name: str) -> tuple[Any, dict[str, Any]]
     }
 
 
-def _inject_inner_zones(board: Board, gnd_poly: Any, pwr_poly: Any) -> None:
-    for layer, net_name, poly in [("In1.Cu", "GND", gnd_poly), ("In2.Cu", "3V3", pwr_poly)]:
+def _keyhole_polygon_coords(poly: ShpPolygon) -> list[tuple[float, float]]:
+    """Bridge interior hole rings into the exterior ring with zero-width keyhole slits.
+
+    Both KiCad 8 and Shapely Polygon(coords).buffer(0) preserve every antipad cutout
+    accurately (zero foreign-net vias or PTH centers fall inside filled copper).
+    """
+    ring = list(poly.exterior.coords)[:-1]
+    # Ensure CCW exterior
+    if ShpPolygon(ring).exterior.is_ccw is False:
+        ring.reverse()
+    holes = []
+    for interior in poly.interiors:
+        h = list(interior.coords)[:-1]
+        if ShpPolygon(h).exterior.is_ccw is True:
+            h.reverse()
+        mx = max(p[0] for p in h)
+        holes.append((mx, h))
+    holes.sort(key=lambda item: -item[0])
+
+    for _, hole in holes:
+        h_idx = max(range(len(hole)), key=lambda i: (hole[i][0], -hole[i][1]))
+        hx, hy = hole[h_idx]
+        # Find nearest boundary vertex/segment strictly to the right (or nearest overall fallback)
+        best_e_idx = None
+        best_dist = float("inf")
+        for i in range(len(ring)):
+            ex, ey = ring[i]
+            if ex >= hx - 1e-6:
+                d = math.hypot(ex - hx, ey - hy)
+                if d < best_dist:
+                    best_dist = d
+                    best_e_idx = i
+        if best_e_idx is None:
+            best_e_idx = min(range(len(ring)), key=lambda i: math.hypot(ring[i][0] - hx, ring[i][1] - hy))
+        # Rotate hole ring to start at h_idx and close back to h_idx
+        h_rot = hole[h_idx:] + hole[:h_idx] + [hole[h_idx]]
+        # Insert slit: ring[..best_e_idx] + h_rot + [ring[best_e_idx]] + ring[best_e_idx+1..]
+        ring = ring[: best_e_idx + 1] + h_rot + ring[best_e_idx:]
+    ring.append(ring[0])
+    return [(round(float(x), 4), round(float(y), 4)) for x, y in ring]
+
+
+def _serialize_zone_filled_polygons(pcb_path: Path, gnd_poly: Any, pwr_poly: Any) -> None:
+    """Inject authoritative KiCad 8 (filled_polygon (layer "...") (pts ...)) S-exprs with holes + thermal connect."""
+    txt = pcb_path.read_text(encoding="utf-8")
+
+    def _build_filled_blocks(layer: str, poly_geom: Any) -> str:
+        geoms = list(poly_geom.geoms) if poly_geom.geom_type == "MultiPolygon" else [poly_geom]
+        blocks = []
+        for gp in geoms:
+            if gp.area < 0.1:
+                continue
+            coords = _keyhole_polygon_coords(gp)
+            pts_str = " ".join(f"(xy {x:.4f} {y:.4f})" for x, y in coords)
+            blocks.append(f'    (filled_polygon\n      (layer "{layer}")\n      (pts {pts_str})\n    )')
+        return "\n".join(blocks)
+
+    for layer, zname, pgeom in [("In1.Cu", "GND_In1_Cu", gnd_poly), ("In2.Cu", "3V3_In2_Cu", pwr_poly)]:
+        marker = f'(name "{zname}")'
+        idx = txt.find(marker)
+        if idx < 0:
+            raise RuntimeError(f"Zone {zname} missing from {pcb_path}")
+        # Find closing ')' of this zone block
+        z_start = txt.rfind("(zone", 0, idx)
+        depth = 0
+        z_end = -1
+        for k in range(z_start, len(txt)):
+            if txt[k] == "(":
+                depth += 1
+            elif txt[k] == ")":
+                depth -= 1
+                if depth == 0:
+                    z_end = k
+                    break
+        if z_end < 0:
+            raise RuntimeError(f"Unbalanced zone {zname}")
+        filled_block = _build_filled_blocks(layer, pgeom)
+        txt = txt[:z_end] + "\n" + filled_block + "\n  " + txt[z_end:]
+    pcb_path.write_text(txt, encoding="utf-8")
+
+
+def _inject_inner_zones(board: Board) -> None:
+    """Attach In1.Cu (GND) and In2.Cu (3V3) thermal-relief zone definitions to kiutils Board."""
+    for layer, net_name in [("In1.Cu", "GND"), ("In2.Cu", "3V3")]:
         net_num = next((n.number for n in board.nets if n.name == net_name), 1)
         z = Zone()
         z.net = net_num
@@ -763,17 +1323,13 @@ def _inject_inner_zones(board: Board, gnd_poly: Any, pwr_poly: Any) -> None:
         z.name = f"{net_name}_{layer.replace('.', '_')}"
         z.clearance = 0.25
         z.minThickness = 0.20
-        z.connectPads = "yes"
+        # HW-018: None -> KiCad S-expr (connect_pads (clearance 0.25)) = thermal-relief spokes on THT pads
+        z.connectPads = None
         z.fillSettings = FillSettings(yes=True, mode="solid", thermalGap=0.30, thermalBridgeWidth=0.35)
         e = EDGE_PULLBACK_MM
         z.polygons = [
             ZonePolygon(coordinates=[Coordinate(X=e, Y=e), Coordinate(X=BOARD_W - e, Y=e), Coordinate(X=BOARD_W - e, Y=BOARD_H - e), Coordinate(X=e, Y=BOARD_H - e)])
         ]
-        geoms = list(poly.geoms) if poly.geom_type == "MultiPolygon" else [poly]
-        for gp in geoms:
-            if gp.area < 0.1:
-                continue
-            z.filledPolygons.append(ZonePolygon(coordinates=[Coordinate(X=round(x, 4), Y=round(y, 4)) for x, y in gp.exterior.coords]))
         board.zones.append(z)
 
 
@@ -781,7 +1337,284 @@ def _k2g_y(y_kicad: float) -> float:
     return BOARD_H - y_kicad
 
 
-def export_gerbers(board: Board, gnd_poly: Any, pwr_poly: Any, gerber_dir: Path) -> list[str]:
+def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[StrokeSegment], dict[str, Any]]:
+    """Build complete stroke-font F.SilkS + mirrored B.SilkS text, polarity bars, Pin-1 dots & pinout labels (HW-006 / UP-002)."""
+    mask_keepouts: list[Any] = []
+    for fp in board.footprints:
+        fx, fy = float(fp.position.X), float(fp.position.Y)
+        for pad in fp.pads:
+            px, py = fx + float(pad.position.X), fy + float(pad.position.Y)
+            pw, ph = float(pad.size.X), float(pad.size.Y)
+            if pad.type == "np_thru_hole":
+                d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else M3_DRILL_MM
+                mask_keepouts.append(ShpPoint(px, py).buffer(d / 2.0 + 0.30))
+            elif pad.shape == "circle":
+                mask_keepouts.append(ShpPoint(px, py).buffer((pw + 0.10) / 2.0 + 0.22))
+            else:
+                hw_m, hh_m = (pw + 0.10) / 2.0 + 0.22, (ph + 0.10) / 2.0 + 0.22
+                mask_keepouts.append(ShpPolygon([(px - hw_m, py - hh_m), (px + hw_m, py - hh_m), (px + hw_m, py + hh_m), (px - hw_m, py + hh_m)]))
+    # Add board edge pullback guard so no stroke leaves board
+    mask_union = unary_union(mask_keepouts) if mask_keepouts else ShpPolygon()
+    board_inner = ShpPolygon([(0.4, 0.4), (BOARD_W - 0.4, 0.4), (BOARD_W - 0.4, BOARD_H - 0.4), (0.4, BOARD_H - 0.4)])
+
+    placed_boxes: list[ShpPolygon] = []
+    f_segs: list[StrokeSegment] = []
+    b_segs: list[StrokeSegment] = []
+
+    def _try_place_text(
+        text: str,
+        x: float,
+        y: float,
+        *,
+        h: float = 0.85,
+        w: float = 0.14,
+        rot: float = 0.0,
+        offsets: list[tuple[float, float]] | None = None,
+        allow_smaller: bool = True,
+        target_list: list[StrokeSegment] | None = None,
+    ) -> bool:
+        dest = f_segs if target_list is None else target_list
+        heights = [h, 0.80] if allow_smaller and h > 0.80 else [h]
+        cand_offsets = offsets or [(0.0, 0.0), (0.0, -1.6), (0.0, 1.6), (-2.0, 0.0), (2.0, 0.0), (0.0, -2.5), (0.0, 2.5), (-3.0, -1.5), (3.0, -1.5), (-3.0, 1.5), (3.0, 1.5)]
+        for hh in heights:
+            for ox, oy in cand_offsets:
+                segs = render_text_segments(text, x + ox, y + oy, height_mm=hh, stroke_width_mm=w, rotation_deg=rot, layer="F.SilkS", align="center", valign="center", y_down=True)
+                if not segs:
+                    continue
+                g = segments_to_geometry(segs)
+                if not board_inner.contains(g):
+                    continue
+                if g.intersects(mask_union):
+                    continue
+                bx0, by0, bx1, by1 = text_bbox(segs, pad_width=True)
+                box = ShpPolygon([(bx0 - 0.10, by0 - 0.10), (bx1 + 0.10, by0 - 0.10), (bx1 + 0.10, by1 + 0.10), (bx0 - 0.10, by1 + 0.10)])
+                if any(box.intersects(pb) for pb in placed_boxes):
+                    continue
+                dest.extend(segs)
+                placed_boxes.append(box)
+                return True
+        return False
+
+    def _add_safe_segs(segs: list[StrokeSegment], dest: list[StrokeSegment]) -> int:
+        kept = 0
+        for s in segs:
+            line = ShpLineString([(s.x1, s.y1), (s.x2, s.y2)])
+            if not board_inner.contains(line):
+                continue
+            buf = line.buffer(s.width_mm / 2.0)
+            if buf.intersects(mask_union):
+                continue
+            dest.append(s)
+            kept += 1
+        return kept
+
+    # 1. Board title & rev block on top silk + mirrored info on bottom silk
+    _try_place_text("STM32 WATERING V1.1", 35.0, 48.8, h=0.90, w=0.14, offsets=[(0, 0), (-10, 0), (10, 0), (0, -0.4)])
+    _try_place_text("J_USB 5V", 6.0, 15.8, h=0.80, w=0.14, offsets=[(0, 0), (0, -1.0), (1.0, 0)])
+
+    # 2. Polarity bars, Pin-1 dots & '+' marks on all polarized components, ICs & connectors
+    polarity_counts = {"cathode_bars": 0, "pin1_dots": 0, "plus_marks": 0}
+    for fp in board.footprints:
+        ref = fp.properties.get("Reference", "?")
+        if ref.startswith("H"):
+            continue
+        fx, fy = float(fp.position.X), float(fp.position.Y)
+        meta = COMPONENT_META.get(ref, {})
+        cat = meta.get("category", "")
+        pad1 = next((p for p in fp.pads if str(p.number) in ("1", "A1_B12")), fp.pads[0] if fp.pads else None)
+        if pad1 is None:
+            continue
+        p1x, p1y = fx + float(pad1.position.X), fy + float(pad1.position.Y)
+        pw, ph = float(pad1.size.X), float(pad1.size.Y)
+
+        # Cathode bar on all 2-pin diodes & LEDs (Pad 1 = Cathode at -X)
+        if cat in ("diode", "schottky", "tvs", "led") and len(fp.pads) == 2:
+            bar = build_polarity_bar_segments(
+                p1x, p1y, pw, ph, side="left", clearance_mm=0.22, width_mm=0.18, layer="F.SilkS"
+            )
+            if _add_safe_segs(bar, f_segs) == 0:
+                alt = build_polarity_bar_segments(p1x, p1y, pw + 0.35, ph + 0.15, side="left", clearance_mm=0.25, width_mm=0.18, layer="F.SilkS")
+                _add_safe_segs(alt, f_segs)
+            k_bar = [StrokeSegment(p1x + pw / 2.0 + 0.32, p1y - ph / 2.0, p1x + pw / 2.0 + 0.32, p1y + ph / 2.0, 0.18, "F.SilkS")]
+            _add_safe_segs(k_bar, f_segs)
+            polarity_counts["cathode_bars"] += 1
+
+        # Pin-1 dot on ICs, MOSFETs, SOT-23 clamp, connectors
+        if cat in ("mcu", "ldo", "nmos", "schottky") and len(fp.pads) >= 3:
+            dot_candidates = [
+                (p1x - pw / 2.0 - 0.50, p1y - 0.40),
+                (p1x - pw / 2.0 - 0.50, p1y + 0.40),
+                (p1x, p1y - ph / 2.0 - 0.55),
+                (p1x - 0.70, p1y - ph / 2.0 - 0.45),
+            ]
+            for dx, dy in dot_candidates:
+                dot_s = build_pin1_dot_segments(dx, dy, radius_mm=0.18, width_mm=0.14, layer="F.SilkS")
+                if _add_safe_segs(dot_s, f_segs) > 0:
+                    polarity_counts["pin1_dots"] += 1
+                    break
+
+        # '+' markers on BZ1, J_PWR_5V, J_PUMP
+        if ref == "BZ1":
+            plus = build_plus_marker_segments(p1x - 2.2, p1y, size_mm=1.1, width_mm=0.18, layer="F.SilkS")
+            _add_safe_segs(plus, f_segs)
+            polarity_counts["plus_marks"] += 1
+        elif ref == "J_PWR_5V":
+            plus = build_plus_marker_segments(p1x + 2.0, p1y, size_mm=0.9, width_mm=0.16, layer="F.SilkS")
+            _add_safe_segs(plus, f_segs)
+            polarity_counts["plus_marks"] += 1
+        elif ref == "J_PUMP":
+            plus = build_plus_marker_segments(p1x - 1.9, p1y, size_mm=0.9, width_mm=0.16, layer="F.SilkS")
+            _add_safe_segs(plus, f_segs)
+            polarity_counts["plus_marks"] += 1
+
+    # 3. Component refdes labels (prioritize ICs, connectors, power, switches, LEDs, then passives)
+    priority_prefixes = ("U", "J_", "BZ", "Q", "D_", "Y", "F", "LED", "SW_", "FB", "R_", "C_")
+    fps_sorted = sorted(
+        [fp for fp in board.footprints if not fp.properties.get("Reference", "").startswith("H")],
+        key=lambda fp: (next((i for i, p in enumerate(priority_prefixes) if fp.properties.get("Reference", "").startswith(p)), 99), fp.properties.get("Reference", "")),
+    )
+    placed_refs = []
+    skipped_refs = []
+    # Explicit curated label anchors for key parts (ensures readable, clean silkscreen!)
+    curated: dict[str, tuple[float, float, float, float]] = {
+        "U1": (34.5, 24.5, 1.05, 0.0),
+        "U2": (17.8, 20.0, 0.85, 0.0),
+        "J_OLED": (34.0, 2.0, 0.85, 0.0),
+        "J_SOIL": (13.0, 2.0, 0.85, 0.0),
+        "J_SWD": (51.0, 2.0, 0.85, 0.0),
+        "J_UART": (65.2, 8.8, 0.80, 0.0),
+        "J_PWR_5V": (4.6, 30.8, 0.80, 0.0),
+        "J_PUMP": (63.6, 33.4, 0.80, 0.0),
+        "BZ1": (38.0, 39.2, 0.90, 0.0),
+        "Y1": (26.2, 24.4, 0.80, 0.0),
+        "SW_RST": (22.8, 43.2, 0.85, 0.0),
+        "SW_SET": (52.2, 21.8, 0.85, 0.0),
+        "SW_UP": (63.4, 21.8, 0.85, 0.0),
+        "SW_DOWN": (52.2, 29.8, 0.85, 0.0),
+        "SW_MANUAL": (63.4, 29.8, 0.85, 0.0),
+    }
+    for fp in fps_sorted:
+        ref = fp.properties.get("Reference", "?")
+        fx, fy = float(fp.position.X), float(fp.position.Y)
+        short_label = ref.replace("MANUAL", "MAN").replace("DOWN", "DN") if ref.startswith("SW_") else ref
+        if ref in curated:
+            tx, ty, hh, rot = curated[ref]
+            # Try display text inside SW body or right next to component
+            disp = ref.replace("SW_", "") if ref.startswith("SW_") else ref
+            if ref == "SW_MANUAL":
+                disp = "MAN"
+            elif ref == "SW_DOWN":
+                disp = "DN"
+            ok = _try_place_text(disp, tx, ty, h=hh, w=0.14, rot=rot, offsets=[(0, 0), (0, -1.2), (0, 1.2), (-2.0, 0), (2.0, 0), (0, -2.2), (0, 2.2)])
+        else:
+            cy = next((g for g in fp.graphicItems if isinstance(g, FpRect) and g.layer == "F.CrtYd"), None)
+            top_y = fy + (float(cy.start.Y) - 0.85 if cy else -1.8)
+            bot_y = fy + (float(cy.end.Y) + 0.85 if cy else 1.8)
+            lx = fx + (float(cy.start.X) - 1.8 if cy else -2.5)
+            rx = fx + (float(cy.end.X) + 1.8 if cy else 2.5)
+            # Short clean refdes when space is tight
+            ok = _try_place_text(short_label, fx, top_y, h=0.80, w=0.13, offsets=[(0, 0), (0, bot_y - top_y), (lx - fx, fy - top_y), (rx - fx, fy - top_y), (0, -0.7), (0, bot_y - top_y + 0.7), (-1.5, 0), (1.5, 0)])
+        if ok:
+            placed_refs.append(ref)
+        else:
+            skipped_refs.append(ref)
+
+    # 4. Connector per-pin labels on F.SilkS (also mirrored on B.SilkS for crystal-clear assembly/wiring!)
+    conn_labels = [
+        ("GND 3V3 SCL SDA", 34.0, 7.6, 0.80),
+        ("3V3 SIG GND", 13.0, 7.6, 0.80),
+        ("3V3 DIO CLK GND", 51.0, 7.6, 0.80),
+        ("+5V GND", 5.2, 41.0, 0.80),
+        ("+ P-", 63.6, 41.8, 0.80),
+        ("TX RX GND", 60.4, 14.0, 0.80),
+    ]
+    for txt, cx, cy_pos, ch in conn_labels:
+        _try_place_text(txt, cx, cy_pos, h=ch, w=0.13, offsets=[(0, 0), (0, 0.9), (0, -0.9), (-1.5, 0), (1.5, 0)])
+
+    # 5. B.SilkS mirrored assembly legend guarded ONLY against B.Mask openings (THT/NPTH, not F.Mask SMD!)
+    b_mask_keepouts: list[Any] = []
+    for fp in board.footprints:
+        fx, fy = float(fp.position.X), float(fp.position.Y)
+        for pad in fp.pads:
+            if pad.type not in ("thru_hole", "np_thru_hole"):
+                continue
+            px, py = fx + float(pad.position.X), fy + float(pad.position.Y)
+            pw, ph = float(pad.size.X), float(pad.size.Y)
+            if pad.type == "np_thru_hole":
+                d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else M3_DRILL_MM
+                b_mask_keepouts.append(ShpPoint(px, py).buffer(d / 2.0 + 0.30))
+            elif pad.shape == "circle":
+                b_mask_keepouts.append(ShpPoint(px, py).buffer((pw + 0.10) / 2.0 + 0.22))
+            else:
+                hw_m, hh_m = (pw + 0.10) / 2.0 + 0.22, (ph + 0.10) / 2.0 + 0.22
+                b_mask_keepouts.append(ShpPolygon([(px - hw_m, py - hh_m), (px + hw_m, py - hh_m), (px + hw_m, py + hh_m), (px - hw_m, py + hh_m)]))
+    b_mask_union = unary_union(b_mask_keepouts) if b_mask_keepouts else ShpPolygon()
+
+    b_entries = [
+        ("STM32 AUTO WATERING V1.1  4L JLC04161H-7628", 35.0, 12.5, 1.30),
+        ("J_SOIL: 1=3V3 2=RAW 3=GND", 35.0, 19.5, 1.00),
+        ("J_OLED: 1=GND 2=3V3 3=SCL 4=SDA", 35.0, 24.5, 1.00),
+        ("J_SWD: 1=3V3 2=DIO 3=CLK 4=GND", 35.0, 29.5, 1.00),
+        ("J_UART: 1=TX 2=RX 3=GND  115200", 35.0, 34.5, 1.00),
+        ("J_PWR_5V: 1=+5V 2=GND  J_PUMP: 1=+5V 2=P-", 35.0, 39.5, 0.95),
+    ]
+    for txt, bx, by, bh in b_entries:
+        segs = render_text_segments(txt, bx, by, height_mm=bh, stroke_width_mm=0.16, layer="B.SilkS", align="center", valign="center", mirror_x=True, y_down=True)
+        for s in segs:
+            line = ShpLineString([(s.x1, s.y1), (s.x2, s.y2)])
+            if board_inner.contains(line) and not line.buffer(s.width_mm / 2.0).intersects(b_mask_union):
+                b_segs.append(s)
+
+    info = {
+        "f_silks_segment_count": len(f_segs),
+        "b_silks_segment_count": len(b_segs),
+        "placed_refdes_count": len(placed_refs),
+        "skipped_refdes": skipped_refs,
+        "polarity_counts": polarity_counts,
+    }
+    return f_segs, b_segs, info
+
+
+def _inject_board_silk_gr_lines(pcb_path: Path, f_segs: list[StrokeSegment], b_segs: list[StrokeSegment]) -> None:
+    """Append vector silkscreen gr_line S-expressions into .kicad_pcb so KiCad matches Gerbers 1-to-1."""
+    lines_f = segments_to_kicad_gr_line_sexprs(f_segs, layer="F.SilkS")
+    lines_b = segments_to_kicad_gr_line_sexprs(b_segs, layer="B.SilkS")
+    block = "\n".join(lines_f + lines_b)
+    txt = pcb_path.read_text(encoding="utf-8")
+    pos = txt.rfind(")")
+    if pos < 0:
+        raise RuntimeError(f"Malformed {pcb_path}")
+    pcb_path.write_text(txt[:pos] + "\n" + block + "\n)\n", encoding="utf-8")
+
+
+def _export_thermal_relief_pad(
+    layer_objs: list[Any], px: float, py: float, pw: float, ph: float, is_circle: bool
+) -> None:
+    """Draw a 4-spoke thermal relief on an inner copper plane for a matching-net THT pad (HW-018)."""
+    r_outer = (pw / 2.0 + 0.30) if is_circle else (math.hypot(pw, ph) / 2.0 + 0.30)
+    r_pad = max(pw, ph) / 2.0
+    # 1. Clear antipad ring
+    layer_objs.append(Flash(px, py, CircleAperture(r_outer * 2.0, unit=MM), unit=MM, polarity_dark=False))
+    # 2. 4 dark radial thermal spokes (width 0.35 mm) bridging pad back to surrounding solid plane
+    spoke_ap = CircleAperture(0.35, unit=MM)
+    for ang_deg in (0, 90, 180, 270):
+        rad = math.radians(ang_deg)
+        x2 = px + (r_outer + 0.10) * math.cos(rad)
+        y2 = py + (r_outer + 0.10) * math.sin(rad)
+        layer_objs.append(Line(px, py, x2, y2, aperture=spoke_ap, unit=MM, polarity_dark=True))
+    # 3. Inner solid pad flash
+    ap_in = CircleAperture(pw, unit=MM) if is_circle else RectangleAperture(pw, ph, unit=MM)
+    layer_objs.append(Flash(px, py, ap_in, unit=MM, polarity_dark=True))
+
+
+def export_gerbers(
+    board: Board,
+    gnd_poly: Any,
+    pwr_poly: Any,
+    f_silk_segs: list[StrokeSegment],
+    b_silk_segs: list[StrokeSegment],
+    gerber_dir: Path,
+) -> list[str]:
     gerber_dir.mkdir(parents=True, exist_ok=True)
     for old in gerber_dir.iterdir():
         if old.is_file():
@@ -792,16 +1625,15 @@ def export_gerbers(board: Board, gnd_poly: Any, pwr_poly: Any, gerber_dir: Path)
         "F_Mask": [], "B_Mask": [], "F_Paste": [], "B_Paste": [],
         "F_SilkS": [], "B_SilkS": [], "Edge_Cuts": [],
     }
-    pth_objs: list[Flash] = []
-    npth_objs: list[Flash] = []
+    pth_objs: list[Any] = []
+    npth_objs: list[Any] = []
 
-    # Outline
     edge_ap = CircleAperture(0.10, unit=MM)
     corners = [(0.0, 0.0), (BOARD_W, 0.0), (BOARD_W, BOARD_H), (0.0, BOARD_H)]
     for (x1, y1), (x2, y2) in zip(corners, corners[1:] + corners[:1]):
         layer_objs["Edge_Cuts"].append(Line(x1, y1, x2, y2, aperture=edge_ap, unit=MM))
 
-    # Inner planes: In1.Cu = GND, In2.Cu = 3V3
+    # Inner planes: In1.Cu = GND, In2.Cu = 3V3 (polarity dark fill + clear interior antipads)
     for lname, poly_geom in [("In1_Cu", gnd_poly), ("In2_Cu", pwr_poly)]:
         geoms = list(poly_geom.geoms) if poly_geom.geom_type == "MultiPolygon" else [poly_geom]
         for gp in geoms:
@@ -813,11 +1645,10 @@ def export_gerbers(board: Board, gnd_poly: Any, pwr_poly: Any, gerber_dir: Path)
                 hole_pts = [(float(x), _k2g_y(float(y))) for x, y in ring.coords]
                 layer_objs[lname].append(Region(hole_pts, unit=MM, polarity_dark=False))
 
-    # Pads, mask, paste, drills, silkscreen candidates
+    # Pads, mask, paste, drills (incl. oval slot drills for J_USB shell legs!)
     silk_ap = CircleAperture(0.14, unit=MM)
     mask_openings: list[Any] = []
-    silk_segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
-    silk_dots: list[tuple[float, float]] = []
+    outline_segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
 
     for fp in board.footprints:
         fx, fy = float(fp.position.X), float(fp.position.Y)
@@ -827,9 +1658,7 @@ def export_gerbers(board: Board, gnd_poly: Any, pwr_poly: Any, gerber_dir: Path)
                 x2, y2 = fx + float(gi.end.X), _k2g_y(fy + float(gi.end.Y))
                 pts = [(x1, y1), (x2, y1), (x2, y2), (x1, y2)]
                 for a, b in zip(pts, pts[1:] + pts[:1]):
-                    silk_segs.append((a, b))
-            elif isinstance(gi, FpCircle) and gi.layer == "F.SilkS":
-                silk_dots.append((fx + float(gi.center.X), _k2g_y(fy + float(gi.center.Y))))
+                    outline_segs.append((a, b))
 
         for pad in fp.pads:
             px, py = fx + float(pad.position.X), _k2g_y(fy + float(pad.position.Y))
@@ -841,9 +1670,14 @@ def export_gerbers(board: Board, gnd_poly: Any, pwr_poly: Any, gerber_dir: Path)
                 continue
 
             if pad.shape == "circle":
-                ap_cu = CircleAperture(pw, unit=MM)
-                ap_mask = CircleAperture(pw + 0.10, unit=MM)
+                ap_cu: Any = CircleAperture(pw, unit=MM)
+                ap_mask: Any = CircleAperture(pw + 0.10, unit=MM)
                 mask_openings.append(ShpPoint(px, py).buffer((pw + 0.10) / 2.0 + 0.22))
+            elif pad.shape == "oval":
+                ap_cu = ObroundAperture(pw, ph, unit=MM)
+                ap_mask = ObroundAperture(pw + 0.10, ph + 0.10, unit=MM)
+                hw_m, hh_m = (pw + 0.10) / 2.0 + 0.22, (ph + 0.10) / 2.0 + 0.22
+                mask_openings.append(ShpPolygon([(px - hw_m, py - hh_m), (px + hw_m, py - hh_m), (px + hw_m, py + hh_m), (px - hw_m, py + hh_m)]))
             else:
                 ap_cu = RectangleAperture(pw, ph, unit=MM)
                 ap_mask = RectangleAperture(pw + 0.10, ph + 0.10, unit=MM)
@@ -856,19 +1690,24 @@ def export_gerbers(board: Board, gnd_poly: Any, pwr_poly: Any, gerber_dir: Path)
                 layer_objs["F_Mask"].append(Flash(px, py, ap_mask, unit=MM))
                 layer_objs["B_Mask"].append(Flash(px, py, ap_mask, unit=MM))
                 if pad.net and pad.net.name == "GND":
-                    layer_objs["In1_Cu"].append(Flash(px, py, ap_cu, unit=MM))
+                    _export_thermal_relief_pad(layer_objs["In1_Cu"], px, py, pw, ph, pad.shape == "circle")
                 if pad.net and pad.net.name == "3V3":
-                    layer_objs["In2_Cu"].append(Flash(px, py, ap_cu, unit=MM))
-                d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else 1.0
-                pth_objs.append(Flash(px, py, ExcellonTool(d, plated=True, unit=MM), unit=MM))
+                    _export_thermal_relief_pad(layer_objs["In2_Cu"], px, py, pw, ph, pad.shape == "circle")
+                if pad.drill and pad.drill.oval and pad.drill.width:
+                    d_len, d_wid = float(pad.drill.diameter), float(pad.drill.width)
+                    half = max(0.0, (d_len - d_wid) / 2.0)
+                    pth_objs.append(Line(px - half, py, px + half, py, aperture=ExcellonTool(d_wid, plated=True, unit=MM), unit=MM))
+                else:
+                    d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else 1.0
+                    pth_objs.append(Flash(px, py, ExcellonTool(d, plated=True, unit=MM), unit=MM))
             else:
                 layer_objs["F_Cu"].append(Flash(px, py, ap_cu, unit=MM))
                 layer_objs["F_Mask"].append(Flash(px, py, ap_mask, unit=MM))
                 layer_objs["F_Paste"].append(Flash(px, py, ap_cu, unit=MM))
 
-    # Strictly clip silkscreen away from solder mask openings (0 silk-to-mask overlap)
+    # Clip silkscreen outlines away from mask openings (0.0 mm^2 overlap)
     mask_guard = unary_union(mask_openings) if mask_openings else None
-    for a, b in silk_segs:
+    for a, b in outline_segs:
         seg = ShpLineString([a, b])
         clipped = seg.difference(mask_guard) if mask_guard is not None else seg
         if clipped.is_empty:
@@ -879,15 +1718,15 @@ def export_gerbers(board: Board, gnd_poly: Any, pwr_poly: Any, gerber_dir: Path)
                 cs = list(g.coords)
                 for p1, p2 in zip(cs, cs[1:]):
                     layer_objs["F_SilkS"].append(Line(float(p1[0]), float(p1[1]), float(p2[0]), float(p2[1]), aperture=silk_ap, unit=MM))
-    dot_ap = CircleAperture(0.32, unit=MM)
-    for dx, dy in silk_dots:
-        if mask_guard is None or not mask_guard.intersects(ShpPoint(dx, dy).buffer(0.20)):
-            layer_objs["F_SilkS"].append(Flash(dx, dy, dot_ap, unit=MM))
 
-    # Traces and vias
+    # Add real vector stroke-font silkscreen glyphs, polarity bars, Pin-1 dots & pinout labels!
+    layer_objs["F_SilkS"].extend(segments_to_gerber_objects(f_silk_segs, flip_y_height_mm=BOARD_H))
+    layer_objs["B_SilkS"].extend(segments_to_gerber_objects(b_silk_segs, flip_y_height_mm=BOARD_H))
+
+    # Traces and vias (solid plane connection for high-frequency low-inductance stitching vias!)
     net_num_by_name = {n.name: n.number for n in board.nets}
     gnd_num = net_num_by_name.get("GND", 1)
-    v33_num = net_num_by_name.get("3V3", 4)
+    v33_num = net_num_by_name.get("3V3", 7)
     for item in board.traceItems:
         if isinstance(item, Via):
             vx, vy = float(item.position.X), _k2g_y(float(item.position.Y))
@@ -925,19 +1764,17 @@ def export_gerbers(board: Board, gnd_poly: Any, pwr_poly: Any, gerber_dir: Path)
 
 
 def self_check_board(board: Board) -> dict[str, Any]:
-    """Run independent electrical connectivity (LVS), clearance, annular ring, edge, and trace-width checks."""
     net_by_num = {n.number: n.name for n in board.nets if n.name}
     pads_by_net: dict[str, list[tuple[str, float, float, str, float, float, str]]] = defaultdict(list)
-    all_pads: list[tuple[str, str, float, float, float, float, str, str]] = []
+    all_pads: list[tuple[str, str, float, float, float, float, str, str, Any]] = []
     for fp in board.footprints:
         ref = fp.properties.get("Reference", "?")
-        fx, fy = float(fp.position.X), float(fp.position.Y)
         for p in fp.pads:
-            px, py = fx + float(p.position.X), fy + float(p.position.Y)
             if p.type == "np_thru_hole":
                 continue
+            px, py, pg = _pad_world_geom(fp, p)
             nname = p.net.name if p.net else ""
-            all_pads.append((f"{ref}.{p.number}", nname, px, py, float(p.size.X), float(p.size.Y), p.type, p.shape))
+            all_pads.append((f"{ref}.{p.number}", nname, px, py, float(p.size.X), float(p.size.Y), p.type, p.shape, pg))
             if nname:
                 pads_by_net[nname].append((f"{ref}.{p.number}", px, py, p.type, float(p.size.X), float(p.size.Y), p.shape))
 
@@ -946,13 +1783,11 @@ def self_check_board(board: Board) -> dict[str, Any]:
     min_annular = 999.0
     min_edge = 999.0
     trace_widths_by_net: dict[str, list[float]] = defaultdict(list)
-
     for it in board.traceItems:
         if isinstance(it, Via):
             nname = net_by_num.get(int(it.net), "")
             vias_by_net[nname].append(it)
-            ann = (float(it.size) - float(it.drill)) / 2.0
-            min_annular = min(min_annular, ann)
+            min_annular = min(min_annular, (float(it.size) - float(it.drill)) / 2.0)
             vx, vy, vr = float(it.position.X), float(it.position.Y), float(it.size) / 2.0
             min_edge = min(min_edge, vx - vr, vy - vr, BOARD_W - vx - vr, BOARD_H - vy - vr)
         elif isinstance(it, Segment):
@@ -963,18 +1798,24 @@ def self_check_board(board: Board) -> dict[str, Any]:
             for x, y in [(float(it.start.X), float(it.start.Y)), (float(it.end.X), float(it.end.Y))]:
                 min_edge = min(min_edge, x - hw, y - hw, BOARD_W - x - hw, BOARD_H - y - hw)
 
-    def _pad_geom(px: float, py: float, pw: float, ph: float, pshape: str) -> Any:
+    def _pad_g(px: float, py: float, pw: float, ph: float, pshape: str) -> Any:
         if pshape == "circle":
-            return ShpPoint(px, py).buffer(pw / 2.0, resolution=32)
+            return ShpPoint(px, py).buffer(pw / 2.0, resolution=24)
+        if pshape == "oval":
+            if pw >= ph:
+                r = ph / 2.0
+                dx = max(0.0, pw / 2.0 - r)
+                return ShpLineString([(px - dx, py), (px + dx, py)]).buffer(r, resolution=16)
+            r = pw / 2.0
+            dy = max(0.0, ph / 2.0 - r)
+            return ShpLineString([(px, py - dy), (px, py + dy)]).buffer(r, resolution=16)
         return ShpPolygon([(px - pw / 2, py - ph / 2), (px + pw / 2, py - ph / 2), (px + pw / 2, py + ph / 2), (px - pw / 2, py + ph / 2)])
 
     open_nets: list[str] = []
     for nname, plist in sorted(pads_by_net.items()):
         if len(plist) < 2:
             continue
-        nodes: list[tuple[str, Any]] = [("pad", p) for p in plist]
-        nodes += [("seg", s) for s in segs_by_net[nname]]
-        nodes += [("via", v) for v in vias_by_net[nname]]
+        nodes: list[tuple[str, Any]] = [("pad", p) for p in plist] + [("seg", s) for s in segs_by_net[nname]] + [("via", v) for v in vias_by_net[nname]]
         adj: dict[int, list[int]] = defaultdict(list)
 
         def geom_layer_and_shape(node: tuple[str, Any]) -> tuple[set[str], Any]:
@@ -982,7 +1823,7 @@ def self_check_board(board: Board) -> dict[str, Any]:
             if kind == "pad":
                 _, px, py, ptype, pw, ph, pshape = obj
                 layers = {"F.Cu", "In1.Cu", "In2.Cu", "B.Cu"} if ptype == "thru_hole" else {"F.Cu"}
-                return layers, _pad_geom(px, py, pw, ph, pshape)
+                return layers, _pad_g(px, py, pw, ph, pshape)
             if kind == "via":
                 return {"F.Cu", "In1.Cu", "In2.Cu", "B.Cu"}, ShpPoint(float(obj.position.X), float(obj.position.Y)).buffer(float(obj.size) / 2.0)
             return {obj.layer}, ShpLineString([(float(obj.start.X), float(obj.start.Y)), (float(obj.end.X), float(obj.end.Y))]).buffer(float(obj.width) / 2.0)
@@ -995,14 +1836,12 @@ def self_check_board(board: Board) -> dict[str, Any]:
                 if (li & lj) and si.distance(sj) <= 0.05:
                     adj[i].append(j)
                     adj[j].append(i)
-        # Plane bridges: all GND PTH pads/vias connect via In1.Cu; all 3V3 PTH pads/vias connect via In2.Cu
         if nname in ("GND", "3V3"):
             plane_layer = "In1.Cu" if nname == "GND" else "In2.Cu"
             plane_nodes = [idx for idx, (lyrs, _) in enumerate(shapes) if plane_layer in lyrs]
             for a, b in zip(plane_nodes, plane_nodes[1:]):
                 adj[a].append(b)
                 adj[b].append(a)
-
         visited = {0}
         q = deque([0])
         while q:
@@ -1011,18 +1850,15 @@ def self_check_board(board: Board) -> dict[str, Any]:
                 if v not in visited:
                     visited.add(v)
                     q.append(v)
-        pad_indices = range(len(plist))
-        if not all(i in visited for i in pad_indices):
+        if not all(i in visited for i in range(len(plist))):
             open_nets.append(nname)
 
-    # Inter-net clearance check on F.Cu & B.Cu (exact pad shapes: circle vs rect)
     min_clr = 999.0
     clr_violations: list[str] = []
-    cu_items: list[tuple[str, str, str, Any]] = []  # (layer, net, label, geom)
-    for label, nname, px, py, pw, ph, ptype, pshape in all_pads:
+    cu_items: list[tuple[str, str, str, Any]] = []
+    for label, nname, px, py, pw, ph, ptype, pshape, poly in all_pads:
         if not nname:
             continue
-        poly = _pad_geom(px, py, pw, ph, pshape)
         if ptype == "thru_hole":
             cu_items.append(("F.Cu", nname, label, poly))
             cu_items.append(("B.Cu", nname, label, poly))
@@ -1069,46 +1905,49 @@ def self_check_board(board: Board) -> dict[str, Any]:
         "clearance_violation_count": len(clr_violations),
         "min_annular_ring_mm": round(min_annular if min_annular < 900 else 0.0, 4),
         "min_copper_to_edge_mm": round(min_edge if min_edge < 900 else 0.0, 4),
-        "trace_width_5v_rail_min_max_mm": [
-            round(min(trace_widths_by_net.get("5V_RAIL", [0.0])), 3),
-            round(max(trace_widths_by_net.get("5V_RAIL", [0.0])), 3),
-        ],
-        "trace_width_pump_neg_min_max_mm": [
-            round(min(trace_widths_by_net.get("PUMP_NEG", [0.0])), 3),
-            round(max(trace_widths_by_net.get("PUMP_NEG", [0.0])), 3),
-        ],
-        "trace_width_3v3_min_max_mm": [
-            round(min(trace_widths_by_net.get("3V3", [0.0])), 3),
-            round(max(trace_widths_by_net.get("3V3", [0.0])), 3),
-        ],
+        "trace_width_5v_rail_min_max_mm": [round(min(trace_widths_by_net.get("5V_RAIL", [0.0])), 3), round(max(trace_widths_by_net.get("5V_RAIL", [0.0])), 3)],
+        "trace_width_pump_neg_min_max_mm": [round(min(trace_widths_by_net.get("PUMP_NEG", [0.0])), 3), round(max(trace_widths_by_net.get("PUMP_NEG", [0.0])), 3)],
+        "trace_width_3v3_min_max_mm": [round(min(trace_widths_by_net.get("3V3", [0.0])), 3), round(max(trace_widths_by_net.get("3V3", [0.0])), 3)],
         "segment_count": sum(len(v) for v in segs_by_net.values()),
         "via_count": sum(len(v) for v in vias_by_net.values()),
     }
 
 
-def write_cpl_csv(board: Board, out_path: Path) -> int:
-    """Write JLCPCB Pick-and-Place CPL CSV strictly derived from placed kiutils footprint coordinates."""
+def write_cpl_csv(board: Board, out_path: Path) -> tuple[int, list[dict[str, Any]], dict[str, Any]]:
+    """Write JLCPCB Pick-and-Place CPL CSV w/ declarative vendor rotation offsets & orientation audit (HW-012 / UP-007)."""
     skip_refs = {"H1", "H2", "H3", "H4"}
-    rows = 0
+    raw_rows: list[dict[str, Any]] = []
+    meta_by_ref: dict[str, tuple[str, str]] = {}
+    for fp in board.footprints:
+        ref = fp.properties.get("Reference", "")
+        if ref in skip_refs:
+            continue
+        val = fp.properties.get("Value", "")
+        pkg = fp.entryName
+        meta_by_ref[ref] = (val, pkg)
+        raw_rows.append(
+            {
+                "Designator": ref,
+                "Mid X": f"{float(fp.position.X):.3f}mm",
+                "Mid Y": f"{BOARD_H - float(fp.position.Y):.3f}mm",
+                "Rotation": float(fp.position.angle or 0.0),
+                "Layer": "Top",
+            }
+        )
+    adjusted = apply_cpl_rotation_offsets(raw_rows, COMPONENT_META, JLCPCB_ROTATION_OFFSETS)
+    enriched: list[dict[str, Any]] = []
     with out_path.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Val", "Package", "Mid X", "Mid Y", "Rotation", "Layer"])
-        for fp in board.footprints:
-            ref = fp.properties.get("Reference", "")
-            if ref in skip_refs:
-                continue
-            val = fp.properties.get("Value", "")
-            rot = fp.properties.get("CPL_Rotation", "0")
-            # KiCad Y-down -> JLCPCB bottom-left origin Y-up
-            mx = f"{float(fp.position.X):.3f}mm"
-            my = f"{BOARD_H - float(fp.position.Y):.3f}mm"
-            w.writerow([ref, val, fp.entryName, mx, my, rot, "Top"])
-            rows += 1
-    return rows
+        for row in adjusted:
+            ref = row["refdes"]
+            val, pkg = meta_by_ref.get(ref, ("", ""))
+            w.writerow([ref, val, pkg, f"{row['x']:.3f}mm", f"{row['y']:.3f}mm", f"{row['rotation_deg']:.1f}", "Top"])
+            enriched.append({"refdes": ref, "val": val, "package": pkg, "x": row["x"], "y": row["y"], "rotation_deg": row["rotation_deg"], "layer": "Top", "applied_offset_deg": row.get("applied_offset_deg", 0.0), "offset_source": row.get("offset_source", "")})
+    return len(enriched), enriched, {"rotation_offset_table": JLCPCB_ROTATION_OFFSETS}
 
 
 def export_netlist_json(board: Board, out_path: Path) -> dict[str, Any]:
-    """Export authoritative complete pin-to-net map, including all 48 STM32F103C8T6 pins."""
     nets_to_pins: dict[str, list[str]] = defaultdict(list)
     components: dict[str, dict[str, Any]] = {}
     for fp in board.footprints:
@@ -1116,6 +1955,8 @@ def export_netlist_json(board: Board, out_path: Path) -> dict[str, Any]:
         val = fp.properties.get("Value", "")
         pins_map: dict[str, str | None] = {}
         for pad in fp.pads:
+            if pad.type == "np_thru_hole":
+                continue
             nname = pad.net.name if (pad.net and pad.net.name) else None
             pins_map[str(pad.number)] = nname
             if nname:
@@ -1127,12 +1968,10 @@ def export_netlist_json(board: Board, out_path: Path) -> dict[str, Any]:
             "pins": pins_map,
         }
 
-    stm32_pins = [
-        {"pin": pin, "stm32_signal": sig, "net": net, "function": desc}
-        for pin, sig, net, desc in STM32_PINOUT
-    ]
+    stm32_pins = [{"pin": pin, "stm32_signal": sig, "net": net, "function": desc} for pin, sig, net, desc in STM32_PINOUT]
     payload = {
         "project": "基于 STM32 的盆栽自动浇水系统设计",
+        "revision": "v1.1",
         "mcu": "STM32F103C8T6",
         "package": "LQFP-48",
         "stm32_48pin_map": stm32_pins,
@@ -1166,227 +2005,329 @@ def export_netlist_json(board: Board, out_path: Path) -> dict[str, Any]:
     return payload
 
 
-def generate_kicad_sch(board: Board, out_path: Path) -> Path:
-    """Emit a valid, balanced KiCad 8 S-expression schematic (.kicad_sch) listing all blocks & nets."""
-    def _u() -> str:
-        return str(uuid.uuid4())
+def generate_kicad_sch(board: Board, out_path: Path) -> dict[str, Any]:
+    """Emit REAL multi-pin KiCad 8 .kicad_sch using cloud_pcb.layout_route.kicad_sch_export (HW-001 / UP-001)."""
+    pin_sig_lookup = {str(pin): sig for pin, sig, _, _ in STM32_PINOUT}
+    block_map = {
+        "J_USB": "Power_Input", "R_CC1": "Power_Input", "R_CC2": "Power_Input", "F1": "Power_Input",
+        "D_OR_USB": "Power_Input", "J_PWR_5V": "Power_Input", "F2": "Power_Input", "D_OR_AUX": "Power_Input",
+        "D_TVS": "Power_Input", "C_BULK1": "Power_Input", "C_BULK2": "Power_Input", "C_BULK_HF": "Power_Input",
+        "U2": "Power_LDO", "C_IN": "Power_LDO", "C_IN_HF": "Power_LDO", "C_OUT": "Power_LDO", "C_OUT_HF": "Power_LDO",
+        "R_LED_PWR": "Power_LDO", "LED_PWR": "Power_LDO",
+        "U1": "MCU_Core", "C_VDD1": "MCU_Core", "C_VDD2": "MCU_Core", "C_VDD3": "MCU_Core",
+        "FB1": "MCU_Core", "C_VDDA": "MCU_Core", "C_VDDA_HF": "MCU_Core", "R_BOOT0": "MCU_Core", "R_BOOT1": "MCU_Core",
+        "Y1": "Clock_Reset", "C_HSE1": "Clock_Reset", "C_HSE2": "Clock_Reset", "R_RST": "Clock_Reset", "C_RST": "Clock_Reset", "SW_RST": "Clock_Reset",
+        "J_SOIL": "Soil_ADC", "R_SOIL_PU": "Soil_ADC", "R_ADC": "Soil_ADC", "C_ADC": "Soil_ADC", "D_CLAMP": "Soil_ADC",
+        "R_GATE": "Pump_Driver", "R_GPD": "Pump_Driver", "Q1": "Pump_Driver", "D_FLY": "Pump_Driver",
+        "R_SNUB": "Pump_Driver", "C_SNUB": "Pump_Driver", "R_LED_PUMP": "Pump_Driver", "LED_PUMP": "Pump_Driver", "J_PUMP": "Pump_Driver",
+        "R_BZ_G": "Buzzer_Driver", "R_BZ_PD": "Buzzer_Driver", "Q2": "Buzzer_Driver", "D_BZ": "Buzzer_Driver", "BZ1": "Buzzer_Driver",
+        "J_OLED": "Comms_Debug", "R_SCL": "Comms_Debug", "R_SDA": "Comms_Debug", "J_SWD": "Comms_Debug", "J_UART": "Comms_Debug",
+    }
 
-    lines: list[str] = [
-        '(kicad_sch (version 20231120) (generator "stm32_auto_watering_hw_pcb")',
-        f'  (uuid "{_u()}")',
-        '  (paper "A3")',
-        '  (title_block',
-        '    (title "STM32 Potted Plant Auto Watering System")',
-        '    (date "2027-01-01")',
-        '    (rev "v1.0")',
-        '    (company "Changchun University of Science and Technology")',
-        '    (comment 1 "Advisor: Prof. Liu Ying")',
-        '    (comment 2 "MCU: STM32F103C8T6 LQFP-48 | 4L JLC04161H-7628 70x50mm")',
-        '  )',
-        '  (lib_symbols',
-        '    (symbol "Device:Component_Generic" (in_bom yes) (on_board yes)',
-        '      (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))',
-        '      (property "Value" "VAL" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))',
-        '      (symbol "Component_Generic_0_1"',
-        '        (rectangle (start -3.81 1.905) (end 3.81 -1.905) (stroke (width 0.254) (type default)) (fill (type background)))',
-        '      )',
-        '    )',
-        '  )',
-    ]
+    sch_comps: list[SchComponent] = []
+    nets_nodes: dict[str, list[tuple[str, str]]] = defaultdict(list)
 
-    # Place every electrical component organized into a neat grid with labels for all connected nets
-    col_x0, row_y0 = 25.4, 30.48
-    dx, dy = 40.64, 20.32
-    cols = 9
-    idx = 0
     for fp in board.footprints:
         ref = fp.properties.get("Reference", "?")
         if ref.startswith("H"):
             continue
         val = fp.properties.get("Value", "")
-        r, c = divmod(idx, cols)
-        sx = col_x0 + c * dx
-        sy = row_y0 + r * dy
-        nets_str = ", ".join(sorted({p.net.name for p in fp.pads if p.net and p.net.name}))
-        lines.extend([
-            f'  (symbol (lib_id "Device:Component_Generic") (at {sx:.2f} {sy:.2f} 0) (unit 1)',
-            '    (in_bom yes) (on_board yes)',
-            f'    (uuid "{_u()}")',
-            f'    (property "Reference" "{ref}" (at {sx:.2f} {sy - 3.2:.2f} 0) (effects (font (size 1.27 1.27))))',
-            f'    (property "Value" "{val}" (at {sx:.2f} {sy + 3.2:.2f} 0) (effects (font (size 1.10 1.10))))',
-            f'    (property "Footprint" "stm32_watering:{fp.entryName}" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 1.0 1.0)) hide))',
-            '  )',
-            f'  (text "{nets_str}" (at {sx:.2f} {sy + 5.6:.2f} 0) (effects (font (size 0.9 0.9))))',
-        ])
-        idx += 1
+        meta = COMPONENT_META.get(ref, {})
+        # Deduplicate repeated physical pad numbers (e.g., SOT-89-3 tab + lead both numbered '2')
+        seen_pnums: set[str] = set()
+        pins: list[SchPin] = []
+        for pad in fp.pads:
+            if pad.type == "np_thru_hole":
+                continue
+            pnum = str(pad.number)
+            if pnum in seen_pnums:
+                continue
+            seen_pnums.add(pnum)
+            nname = pad.net.name if (pad.net and pad.net.name) else None
+            # Pin name & electrical type
+            if ref == "U1":
+                pname = pin_sig_lookup.get(pnum, pnum)
+                if pname.startswith(("VDD", "VBAT", "VSS", "VSSA", "VDDA")):
+                    etype = "power_in"
+                elif nname is None:
+                    etype = "no_connect"
+                else:
+                    etype = "bidirectional"
+                side = "left" if int(pnum) <= 12 else ("bottom" if int(pnum) <= 24 else ("right" if int(pnum) <= 36 else "top"))
+            elif ref == "U2":
+                pname, etype, side = {"1": ("GND", "power_in", "bottom"), "2": ("IN", "power_in", "left"), "3": ("OUT", "power_out", "right")}[pnum]
+            elif ref in ("Q1", "Q2"):
+                pname, etype, side = {"1": ("G", "input", "left"), "2": ("S", "passive", "bottom"), "3": ("D", "passive", "top")}[pnum]
+            elif ref == "D_CLAMP":
+                pname, etype, side = {"1": ("A1", "passive", "left"), "2": ("K2", "passive", "right"), "3": ("COM", "passive", "top")}[pnum]
+            elif meta.get("category") in ("led", "schottky", "tvs", "diode"):
+                pname, etype, side = ("K", "passive", "left") if pnum == "1" else ("A", "passive", "right")
+            else:
+                pname = pnum
+                etype = "passive" if nname is not None else "no_connect"
+                side = None
 
-    # Add explicit global labels for key MCU interface nets
-    key_nets = [
-        "5V_RAIL", "3V3", "3V3_A", "GND", "SOIL_ADC", "PUMP_CTRL", "PUMP_NEG",
-        "BUZZER_CTRL", "LED_RUN", "LED_DRY", "LED_AUTO", "KEY_SET", "KEY_UP",
-        "KEY_DOWN", "KEY_MANUAL", "OLED_SCL", "OLED_SDA", "UART_TX", "UART_RX",
-        "SWDIO", "SWCLK", "NRST", "OSC_IN", "OSC_OUT",
-    ]
-    for k, net in enumerate(key_nets):
-        lx = 25.4 + (k % 8) * 42.0
-        ly = 215.0 + (k // 8) * 10.0
-        lines.append(
-            f'  (global_label "{net}" (shape bidirectional) (at {lx:.2f} {ly:.2f} 0) '
-            f'(effects (font (size 1.2 1.2))) (uuid "{_u()}"))'
+            pins.append(
+                SchPin(
+                    number=pnum,
+                    name=pname,
+                    electrical_type=etype,
+                    side=side,
+                    net=nname,
+                    no_connect=(nname is None),
+                )
+            )
+            if nname:
+                nets_nodes[nname].append((ref, pnum))
+
+        block = block_map.get(ref, "HMI_LEDs" if "LED_" in ref else ("HMI_Keys" if "KEY_" in ref or ref.startswith("SW_") else "General"))
+        sch_comps.append(
+            SchComponent(
+                refdes=ref,
+                value=val,
+                pins=pins,
+                footprint=f"stm32_watering:{fp.entryName}",
+                block=block,
+                lcsc=meta.get("lcsc", ""),
+            )
         )
 
-    lines.append(")")
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return out_path
+    sch_nets = [
+        SchNet(name=n, nodes=sorted(nodes), is_power=(n in ("GND", "3V3", "3V3_A", "5V_RAIL", "USB_VBUS", "AUX_5V")))
+        for n, nodes in sorted(nets_nodes.items())
+    ]
+    res = export_kicad_schematic(
+        sch_comps,
+        sch_nets,
+        out_path,
+        title="STM32 Potted Plant Auto Watering System (Rev 1.1)",
+        rev="v1.1",
+        date="2027-01-02",
+        company="Changchun University of Science and Technology",
+        project_name="stm32_watering",
+    )
+    return res.to_dict()
 
 
 def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
-    """Render clean full-system engineering schematic via schemdraw (SVG + high-res PNG, zero overlaps)."""
+    """Render complete, overlap-free Rev 1.1 engineering schematic covering ALL 76 BOM components (HW-008 / HW-009)."""
     def _frame(d: schemdraw.Drawing, x0: float, y0: float, x1: float, y1: float, title: str) -> None:
         pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
         for p1, p2 in zip(pts, pts[1:] + pts[:1]):
             d += elm.Line().at(p1).to(p2).color("#64748b").linewidth(1.0).linestyle("--")
-        d += elm.Label().at(((x0 + x1) / 2.0, y1 - 0.55)).label(title, fontsize=9.2, color="#1e3a8a", halign="center")
+        safe_title = title.replace("&", "+")
+        d += elm.Label().at(((x0 + x1) / 2.0, y1 - 0.65)).label(safe_title, fontsize=9.0, color="#1e3a8a", halign="center", valign="center")
 
     d = schemdraw.Drawing(show=False)
-    d.config(unit=1.6, fontsize=6.8, lw=1.3)
+    d.config(unit=1.55, fontsize=6.5, lw=1.25)
 
-    # Outer title banner (clear above all frames)
-    d += elm.Label().at((24.6, 20.2)).label(
-        "STM32F103C8T6 Automatic Potted-Plant Watering System — Full Circuit Schematic (Rev 1.0)\n"
-        "Board: 70.0 × 50.0 mm, 4-Layer JLC04161H-7628  |  CUST Graduation Design (Advisor: Assoc. Prof. Liu Ying)",
-        fontsize=11.0, halign="center", color="#0f172a",
+    # Outer title banner — generous clearance above top row y=28.2
+    d += elm.Label().at((31.0, 31.6)).label(
+        "STM32F103C8T6 Automatic Potted-Plant Watering System — Complete Circuit Schematic (Rev 1.1)\n"
+        "70.0 × 50.0 mm  |  4-Layer JLC04161H-7628 ENIG  |  76 Electrical Parts  |  CUST Graduation Design (Advisor: Assoc. Prof. Liu Ying)",
+        fontsize=11.0, halign="center", valign="center", color="#0f172a",
     )
 
-    # ===== [1] Power Input, Protection + 3.3V LDO (Col 1 Top) =====
-    _frame(d, 0.0, 8.2, 16.2, 18.4, "[1] Power Input, Protection + 3.3V LDO + VDDA Filter")
+    # ===== [1] Power Input, Per-Input PTC Fuses, Dual SS34 OR-ing, TVS, Bulk (x: 0..20.8, y: 12.2..28.2) =====
+    _frame(d, 0.0, 12.2, 20.8, 28.2, "[1] Dual-5V Input, F1/F2 PTCs, SS34 OR-ing + TVS")
+    # Order right-side pins bottom-to-top so VBUS sits at TOP, clear of R_CC1/R_CC2 below!
     j_usb = elm.Ic(
         pins=[
-            elm.IcPin(name="VBUS", side="right", pin="A4/B4"),
-            elm.IcPin(name="CC1", side="right", pin="A5"),
             elm.IcPin(name="CC2", side="right", pin="B5"),
-            elm.IcPin(name="GND", side="bot", pin="A1/B1"),
+            elm.IcPin(name="CC1", side="right", pin="A5"),
+            elm.IcPin(name="VBUS", side="right", pin="A4/B4"),
+            elm.IcPin(name="GND", side="bot", pin="A1/S1-4"),
         ],
-        pinspacing=1.0, edgepadW=1.0, edgepadH=0.55, label="J_USB\nUSB-C",
-    ).at((0.6, 13.0)).right()
+        pinspacing=1.15, edgepadW=1.2, edgepadH=0.55, label="J_USB\nC165948",
+    ).at((0.8, 21.8)).right()
     d += j_usb
     d += elm.Ground().at(j_usb.GND)
-    d += elm.Line().right(0.6).at(j_usb.CC1)
-    d += (rc1 := elm.Resistor().down(1.4).label("R_CC1\n5.1k", loc="bot", fontsize=5.8, ofst=0.18))
+    # VBUS branch (top) -> F1 -> D_OR_USB -> 5V_RAIL
+    d += elm.Line().right(0.9).at(j_usb.VBUS)
+    d += elm.Fuse().right(2.2).label("F1 1.5A", loc="top", fontsize=5.6, ofst=0.22)
+    d += elm.Schottky().right(2.2).label("D_OR_USB\nSS34", loc="top", fontsize=5.4, ofst=0.22)
+    d += elm.Line().right(0.9).dot()
+    or_node = d.here
+    # CC1 / CC2 pull-downs cleanly staggered below VBUS
+    d += elm.Line().right(1.0).at(j_usb.CC1)
+    d += (rc1 := elm.Resistor().down(1.35).label("R_CC1\n5.1k", loc="bot", fontsize=5.0, ofst=0.18))
     d += elm.Ground().at(rc1.end)
-    d += elm.Line().right(1.55).at(j_usb.CC2)
-    d += (rc2 := elm.Resistor().down(1.0).label("R_CC2\n5.1k", loc="bot", fontsize=5.8, ofst=0.18))
+    d += elm.Line().right(3.1).at(j_usb.CC2)
+    d += (rc2 := elm.Resistor().down(1.35).label("R_CC2\n5.1k", loc="bot", fontsize=5.0, ofst=0.18))
     d += elm.Ground().at(rc2.end)
 
-    d += elm.Line().right(0.45).at(j_usb.VBUS)
-    d += elm.Fuse().right(1.55).label("F1\n1.5A PTC", loc="top", fontsize=6.0, ofst=0.18)
-    d += elm.Line().right(0.4).dot()
+    # Aux 5V JST-XH input -> F2 -> D_OR_AUX -> 5V_RAIL
+    j_pwr = elm.Ic(
+        pins=[
+            elm.IcPin(name="GND", side="right", pin="2"),
+            elm.IcPin(name="+5V", side="right", pin="1"),
+        ],
+        pinspacing=1.15, edgepadW=1.15, edgepadH=0.55, label="J_PWR_5V\nXH-2P",
+    ).at((0.8, 15.0)).right()
+    d += j_pwr
+    d += elm.Line().right(0.6).at(j_pwr.GND)
+    d += elm.Ground()
+    d += elm.Line().right(1.0).at(j_pwr.absanchors["+5V"])
+    d += elm.Fuse().right(2.2).label("F2 1.5A", loc="top", fontsize=5.6, ofst=0.22)
+    d += elm.Schottky().right(2.2).label("D_OR_AUX\nSS34", loc="bot", fontsize=5.4, ofst=0.22)
+    d += elm.Line().right(0.9)
+    d += elm.Line().up().to(or_node)
+
+    # 5V_RAIL bus: D_TVS SMBJ6.0A, C_BULK1, C_BULK2, C_BULK_HF
+    d += elm.Line().right(1.5).at(or_node).dot().label("5V_RAIL", loc="top", fontsize=6.0, ofst=0.22)
     d.push()
-    d += (tvs := elm.Zener().down(1.55).reverse().label("D_TVS\nSMBJ5.0A", loc="bot", fontsize=5.7, ofst=0.18))
+    d += (tvs := elm.Zener().down(2.1).reverse().label("D_TVS\nSMBJ6.0A", loc="bot", fontsize=5.2, ofst=0.25))
     d += elm.Ground().at(tvs.end)
     d.pop()
-    d += elm.Line().right(1.25).label("5V_RAIL", loc="top", fontsize=6.3, ofst=0.15)
+    d += elm.Line().right(2.1).dot()
     d.push()
-    d += (cb := elm.Capacitor().down(1.55).label("C_BULK\n2×22uF", loc="bot", fontsize=5.3, ofst=0.22))
-    d += elm.Ground().at(cb.end)
+    d += (cb1 := elm.Capacitor().down(2.1).label("C_BULK1\n22uF", loc="bot", fontsize=5.2, ofst=0.22))
+    d += elm.Ground().at(cb1.end)
     d.pop()
-    d += elm.Line().right(1.25)
+    d += elm.Line().right(2.1).dot()
+    d.push()
+    d += (cb2 := elm.Capacitor().down(2.1).label("C_BULK2\n22uF", loc="bot", fontsize=5.2, ofst=0.22))
+    d += elm.Ground().at(cb2.end)
+    d.pop()
+    d += elm.Line().right(2.1).dot()
+    d.push()
+    d += (cbhf := elm.Capacitor().down(2.1).label("C_BULK_HF\n100nF", loc="bot", fontsize=5.1, ofst=0.22))
+    d += elm.Ground().at(cbhf.end)
+    d.pop()
+    d += elm.Line().right(1.1).label("5V_RAIL", loc="right", fontsize=5.6)
+
+    # ===== [2] 3.3V CMOS LDO (BCT2014EJR33-TR), VDDA Filter + Power LED (x: 0..20.8, y: 1.8..11.2) =====
+    _frame(d, 0.0, 1.8, 20.8, 11.2, "[2] BCT2014EJR33-TR 3.3V LDO, VDDA Filter + PWR LED")
+    d += elm.Line().at((1.2, 6.8)).right(1.0).label("5V_RAIL", loc="left", fontsize=5.6).dot()
+    d.push()
+    d += (cin := elm.Capacitor().down(1.7).label("C_IN\n10uF", loc="bot", fontsize=5.1, ofst=0.2))
+    d += elm.Ground().at(cin.end)
+    d.pop()
+    d += elm.Line().right(1.8).dot()
+    d.push()
+    d += (cinh := elm.Capacitor().down(1.7).label("C_IN_HF\n100nF", loc="bot", fontsize=5.0, ofst=0.2))
+    d += elm.Ground().at(cinh.end)
+    d.pop()
+    d += elm.Line().right(1.2)
     u2 = elm.Ic(
         pins=[
-            elm.IcPin(name="IN", side="left", pin="3"),
-            elm.IcPin(name="G", side="bot", pin="1"),
-            elm.IcPin(name="OUT", side="right", pin="2,4"),
+            elm.IcPin(name="IN", side="left", pin="2"),
+            elm.IcPin(name="GND", side="bot", pin="1"),
+            elm.IcPin(name="OUT", side="right", pin="3"),
         ],
-        pinspacing=1.0, edgepadW=0.95, edgepadH=0.55, label="U2\n1117\n3.3V",
+        pinspacing=1.0, edgepadW=1.05, edgepadH=0.55, label="U2\nBCT2014\n3.3V",
     ).anchor("IN").right()
     d += u2
-    d += elm.Ground().at(u2.G)
-    d += elm.Line().right(0.95).at(u2.OUT).label("3V3", loc="top", fontsize=6.3, ofst=0.15)
+    d += elm.Ground().at(u2.GND)
+    d += elm.Line().right(1.4).at(u2.OUT).dot().label("3V3", loc="top", fontsize=5.8, ofst=0.22)
     d.push()
-    d += (co := elm.Capacitor().down(1.55).label("C_OUT\n10u+100n", loc="top", fontsize=5.2, ofst=0.25))
+    d += (co := elm.Capacitor().down(1.7).label("C_OUT\n10uF", loc="bot", fontsize=5.1, ofst=0.2))
     d += elm.Ground().at(co.end)
     d.pop()
-    d += elm.Inductor().right(1.3).label("FB1\n120Ω", loc="top", fontsize=5.9, ofst=0.16)
-    d += elm.Line().right(0.55).label("3V3_A", loc="top", fontsize=6.1, ofst=0.15)
-    d += (cv := elm.Capacitor().down(1.55).label("1u+100n", loc="bot", fontsize=5.2, ofst=0.22))
-    d += elm.Ground().at(cv.end)
-    d += elm.Label().at((8.1, 9.2)).label(
-        "Aux Input: J_PWR_5V (1=VBUS_IN, 2=GND)  |  C_IN: 10uF+100nF  |  C_BULK_HF: 100nF\n"
-        "Power LED: 3V3 → R_LED_PWR (1k) → LED_PWR (Green) → GND",
-        fontsize=6.2, halign="center", color="#334155",
-    )
+    d += elm.Line().right(1.8).dot()
+    d.push()
+    d += (coh := elm.Capacitor().down(1.7).label("C_OUT_HF\n100nF", loc="bot", fontsize=5.0, ofst=0.2))
+    d += elm.Ground().at(coh.end)
+    d.pop()
+    d += elm.Inductor().right(1.9).label("FB1\n120R", loc="top", fontsize=5.3, ofst=0.2)
+    d += elm.Line().right(1.1).dot().label("3V3_A", loc="top", fontsize=5.8, ofst=0.22)
+    d.push()
+    d += (cvd := elm.Capacitor().down(1.7).label("C_VDDA\n1uF", loc="bot", fontsize=5.1, ofst=0.2))
+    d += elm.Ground().at(cvd.end)
+    d.pop()
+    d += elm.Line().right(1.8)
+    d += (cvdh := elm.Capacitor().down(1.7).label("C_VDDA_HF\n100nF", loc="bot", fontsize=5.0, ofst=0.2))
+    d += elm.Ground().at(cvdh.end)
 
-    # ===== [2] Soil ADC Front-End (Col 1 Middle) =====
-    _frame(d, 0.0, -0.3, 16.2, 7.2, "[2] Capacitive Soil Moisture ADC Front-End")
+    d += elm.Vdd().at((2.8, 3.3)).label("3V3", fontsize=5.5)
+    d += elm.Resistor().right(2.3).label("R_LED_PWR 220R", loc="top", fontsize=5.2, ofst=0.2)
+    d += elm.LED().right(2.1).label("LED_PWR (G)", loc="top", fontsize=5.2, ofst=0.2)
+    d += elm.Line().right(0.7)
+    d += elm.Ground().down()
+
+    # ===== [3] Soil Moisture ADC Front-End w/ 1M Open-Detect Pull-Up (x: 0..20.8, y: -6.8..0.8) =====
+    _frame(d, 0.0, -6.8, 20.8, 0.8, "[3] Soil Moisture ADC Front-End + R_SOIL_PU (1M)")
     j_soil = elm.Ic(
         pins=[
-            elm.IcPin(name="3V3", side="right", pin="1"),
-            elm.IcPin(name="RAW", side="right", pin="2"),
             elm.IcPin(name="GND", side="right", pin="3"),
+            elm.IcPin(name="RAW", side="right", pin="2"),
+            elm.IcPin(name="3V3", side="right", pin="1"),
         ],
-        pinspacing=1.0, edgepadW=1.0, edgepadH=0.5, label="J_SOIL\n3-Pin",
-    ).at((1.2, 2.3)).right()
+        pinspacing=1.0, edgepadW=1.0, edgepadH=0.45, label="J_SOIL\n3-Pin",
+    ).at((1.2, -4.3)).right()
     d += j_soil
-    d += elm.Line().right(1.0).at(j_soil.absanchors["3V3"]).label("3V3", loc="right", fontsize=6.2)
-    d += elm.Line().right(0.6).at(j_soil.GND)
+    d += elm.Line().right(1.1).at(j_soil.absanchors["3V3"]).label("3V3", loc="right", fontsize=5.5)
+    d += elm.Line().right(0.7).at(j_soil.GND)
     d += elm.Ground().down()
-    d += elm.Resistor().right(2.3).at(j_soil.RAW).label("R_ADC\n1 kΩ ±1%", loc="top", fontsize=6.2, ofst=0.18)
+    d += elm.Line().right(2.3).at(j_soil.RAW).dot()
     d.push()
-    d += (cadc := elm.Capacitor().down(1.35).label("C_ADC\n100 nF ±10%", loc="bot", fontsize=5.7, ofst=0.18))
+    d += (rspu := elm.Resistor().up(1.25).label("R_SOIL_PU\n1M", loc="top", fontsize=4.8, ofst=0.18))
+    d += elm.Vdd().at(rspu.end).label("3V3", fontsize=5.2)
+    d.pop()
+    d += elm.Resistor().right(2.8).label("R_ADC\n1k 1%", loc="top", fontsize=5.3, ofst=0.2)
+    d.push()
+    d += (cadc := elm.Capacitor().down(1.5).label("C_ADC\n100nF", loc="bot", fontsize=5.1, ofst=0.18))
     d += elm.Ground().at(cadc.end)
     d.pop()
-    d += elm.Line().right(2.3).label("SOIL_ADC", loc="top", fontsize=6.3, ofst=0.15)
-    d += elm.Dot()
+    d += elm.Line().right(2.6).dot().label("SOIL_ADC", loc="top", fontsize=5.5, ofst=0.2)
     d.push()
-    d += (dc_up := elm.Schottky().up(1.35).label("BAT54S (D2)", loc="top", fontsize=5.7, ofst=0.18))
-    d += elm.Vdd().at(dc_up.end).label("3V3", fontsize=6.0)
+    d += (dcup := elm.Schottky().up(1.35).label("D_CLAMP\nBAT54S D2", loc="top", fontsize=4.9, ofst=0.18))
+    d += elm.Vdd().at(dcup.end).label("3V3", fontsize=5.2)
     d.pop()
     d.push()
-    d += (dc_dn := elm.Schottky().down(1.35).reverse().label("BAT54S (D1)", loc="bot", fontsize=5.7, ofst=0.18))
-    d += elm.Ground().at(dc_dn.end)
+    d += (dcdn := elm.Schottky().down(1.45).reverse().label("BAT54S D1", loc="bot", fontsize=4.9, ofst=0.18))
+    d += elm.Ground().at(dcdn.end)
     d.pop()
-    d += elm.Line().right(1.6).label("→ PA0\n(Pin 10)", loc="right", fontsize=6.3)
-    d += elm.Label().at((8.1, 0.35)).label(
-        "Anti-aliasing fc = 1591.5 Hz  |  D_CLAMP = BAT54S (Pin1=GND, Pin2=3V3, Pin3=SOIL_ADC)",
-        fontsize=6.1, halign="center", color="#334155",
-    )
+    d += elm.Line().right(2.0).label("SOIL_ADC\n→PA0(10)", loc="right", fontsize=5.4)
 
-    # ===== [4] Pump Low-Side MOSFET Driver + SS34 Flyback (Col 1 Bottom) =====
-    _frame(d, 0.0, -9.4, 16.2, -1.2, "[4] Pump MOSFET Driver + SS34 Flyback Clamp")
-    d += elm.Line().at((1.6, -6.0)).right(0.6).label("PA1\n(Pin 11)", loc="left", fontsize=6.2)
-    d += elm.Resistor().right(2.0).label("R_GATE 100 Ω", loc="bot", fontsize=5.8, ofst=0.22)
+    # ===== [4] Pump MOSFET Driver, SS34 Flyback, 10R+10nF RC Snubber, LED_PUMP, J_PUMP (x: 0..20.8, y: -17.2..-7.8) =====
+    _frame(d, 0.0, -17.2, 20.8, -7.8, "[4] Pump Driver + SS34 + RC Snubber + LED_PUMP")
+    d += elm.Line().at((1.9, -14.2)).right(0.8).label("PUMP_CTRL\nPA1(11)", loc="left", fontsize=5.2)
+    d += elm.Resistor().right(2.4).label("R_GATE 100R", loc="top", fontsize=5.0, ofst=0.22)
     d.push()
-    d += (rpd := elm.Resistor().down(1.45).label("R_GPD\n10 kΩ", loc="bot", fontsize=5.9, ofst=0.18))
-    d += elm.Ground().at(rpd.end)
+    d += (rgpd := elm.Resistor().down(1.4).label("R_GPD\n10k", loc="bot", fontsize=5.0, ofst=0.18))
+    d += elm.Ground().at(rgpd.end)
     d.pop()
-    d += elm.Line().right(0.6)
-    q1 = elm.NFet().anchor("gate").label("Q1\nAO3400A", loc="right", fontsize=6.2)
+    d += elm.Line().right(0.8)
+    q1 = elm.NFet().anchor("gate").label("Q1\nAO3400A", loc="right", fontsize=5.2)
     d += q1
     d += elm.Ground().at(q1.source)
-    d += elm.Line().up(0.95).at(q1.drain).label("PUMP_NEG", loc="top", fontsize=5.9, ofst=0.22)
-    d += elm.Dot()
-    d += elm.Line().right(2.1)
+    d += elm.Line().up(0.65).at(q1.drain).dot()
+    d += elm.Line().right(2.9).dot().label("PUMP_NEG", loc="top", fontsize=5.0, ofst=0.18)
     d.push()
-    d += (dfly := elm.Schottky().up(1.55).label("D_FLY\nSS34", loc="bot", fontsize=5.8, ofst=0.18))
-    d += elm.Vdd().at(dfly.end).label("5V_RAIL", fontsize=6.1)
+    d += (dfly := elm.Schottky().up(1.65).label("D_FLY\nSS34", loc="bot", fontsize=5.0, ofst=0.18))
+    d += elm.Vdd().at(dfly.end).label("5V_RAIL", fontsize=5.2)
     d.pop()
-    d += elm.Line().right(2.1)
+    d += elm.Line().right(2.6).dot()
     d.push()
-    d += (csn := elm.Capacitor().up(1.55).label("C_SNUB\n100 nF", loc="bot", fontsize=5.8, ofst=0.18))
-    d += elm.Vdd().at(csn.end).label("5V_RAIL", fontsize=6.1)
+    d += (csn := elm.Capacitor().up(1.1).label("C_SNUB\n10nF", loc="bot", fontsize=4.8, ofst=0.18))
+    d += (rsn := elm.Resistor().up(1.1).label("R_SNUB\n10R", loc="top", fontsize=4.8, ofst=0.18))
+    d += elm.Vdd().at(rsn.end).label("5V_RAIL", fontsize=5.2)
     d.pop()
-    d += elm.Line().right(1.8).label("J_PUMP Pin 2\n(Pin 1 = 5V_RAIL)", loc="right", fontsize=6.1)
-    d += elm.Label().at((8.1, -8.8)).label(
-        "Indicator: 5V_RAIL → R_LED_PUMP (1k) → LED_PUMP (Yellow) → PUMP_NEG  |  Peak clamped ~5.30 V",
-        fontsize=6.0, halign="center", color="#334155",
-    )
+    d += elm.Line().right(2.4).dot()
+    d.push()
+    d += (lp := elm.LED().up(1.1).label("LED_PUMP\n(Y)", loc="bot", fontsize=4.7, ofst=0.18))
+    d += (rlp := elm.Resistor().up(1.1).label("R_LED_PUMP\n1k", loc="top", fontsize=4.7, ofst=0.18))
+    d += elm.Vdd().at(rlp.end).label("5V_RAIL", fontsize=5.2)
+    d.pop()
+    d += elm.Line().right(1.7)
+    j_pump = elm.Ic(
+        pins=[
+            elm.IcPin(name="+5V", side="left", pin="1"),
+            elm.IcPin(name="P-", side="left", pin="2"),
+        ],
+        pinspacing=0.9, edgepadW=0.95, edgepadH=0.45, label="J_PUMP\nXH-2P",
+    ).anchor("P-").right()
+    d += j_pump
+    d += elm.Line().left(0.6).at(j_pump.absanchors["+5V"]).label("5V_RAIL", loc="left", fontsize=5.1)
 
-    # ===== [3] STM32F103C8T6 MCU Core (Col 2 Full Height) =====
-    _frame(d, 17.2, -9.4, 33.6, 18.4, "[3] STM32F103C8T6 Core (LQFP-48, 72 MHz HSE)")
+    # ===== [5] STM32F103C8T6 MCU Core (x: 21.8..40.4, y: -1.8..28.2) =====
+    _frame(d, 21.8, -1.8, 40.4, 28.2, "[5] STM32F103C8T6 Core (LQFP-48, 72 MHz)")
     u1 = elm.Ic(
-        size=(8.0, 14.8),
-        edgepadH=1.45,
-        edgepadW=1.2,
+        size=(8.2, 13.5),
+        pinspacing=1.05,
+        edgepadH=1.0,
+        edgepadW=1.0,
         pins=[
             elm.IcPin(name="PD0/OSC_IN", side="left", pin="5"),
             elm.IcPin(name="PD1/OSC_OUT", side="left", pin="6"),
@@ -1414,74 +2355,97 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
             elm.IcPin(name="PB7/SDA", side="right", pin="43"),
         ],
         label="U1\nSTM32F103C8T6\nLQFP-48\n72 MHz\n64 KB Flash\n20 KB SRAM",
-    ).at((25.4, 3.0)).right()
+    ).anchor("center").at((31.1, 13.0)).right()
     d += u1
-    d += elm.Line().up(0.75).at(u1.absanchors["VDD/VBAT"]).label("3V3 (+3×100nF)", loc="top", fontsize=5.6)
-    d += elm.Line().up(0.75).at(u1.VDDA).label("3V3_A", loc="top", fontsize=5.6)
-    d += elm.Line().down(0.6).at(u1.absanchors["VSS/VSSA"])
+    d += elm.Line().up(1.1).at(u1.absanchors["VDD/VBAT"]).label("3V3", loc="top", fontsize=5.8)
+    d += elm.Line().up(1.1).at(u1.VDDA).label("3V3_A", loc="top", fontsize=5.8)
+    d += elm.Line().down(1.0).at(u1.absanchors["VSS/VSSA"])
     d += elm.Ground()
-    d += elm.Resistor().down(1.15).at(u1.BOOT0).label("R_BOOT0\n10 kΩ", loc="right", fontsize=5.5)
-    d += elm.Ground()
+    d += elm.Line().down(0.8).at(u1.BOOT0)
+    d += (rb0 := elm.Resistor().down(1.4).label("R_BOOT0\n10k", loc="right", fontsize=5.1, ofst=0.28))
+    d += elm.Ground().at(rb0.end)
 
-    left_net_labels = [
-        ("PD0/OSC_IN", "OSC_IN"),
-        ("PD1/OSC_OUT", "OSC_OUT"),
-        ("NRST", "NRST"),
-        ("PA0/ADC0", "SOIL_ADC"),
-        ("PA1/PUMP", "PUMP_CTRL"),
-        ("PB0/BUZZ", "BUZZ_CTRL"),
-        ("PB1/DRY", "LED_DRY"),
-        ("PB2/BOOT1", "10k→GND"),
-    ]
-    for anchor_name, lbl in left_net_labels:
-        d += elm.Line().left(0.85).at(u1.absanchors[anchor_name]).label(lbl, loc="left", fontsize=5.9)
+    for anchor, lbl in [
+        ("PD0/OSC_IN", "OSC_IN"), ("PD1/OSC_OUT", "OSC_OUT"), ("NRST", "NRST"),
+        ("PA0/ADC0", "SOIL_ADC"), ("PA1/PUMP", "PUMP_CTRL"), ("PB0/BUZZ", "BUZZER_CTRL"),
+        ("PB1/DRY", "LED_DRY"), ("PB2/BOOT1", "BOOT1"),
+    ]:
+        d += elm.Line().left(0.95).at(u1.absanchors[anchor]).label(lbl, loc="left", fontsize=5.2)
+    for anchor, lbl in [
+        ("PC13/RUN", "LED_RUN"), ("PB10/AUTO", "LED_AUTO"), ("PB12/SET", "KEY_SET"),
+        ("PB13/UP", "KEY_UP"), ("PB14/DOWN", "KEY_DOWN"), ("PB15/MAN", "KEY_MANUAL"),
+        ("PA9/TX", "UART_TX"), ("PA10/RX", "UART_RX"), ("PA13/DIO", "SWDIO"),
+        ("PA14/CLK", "SWCLK"), ("PB6/SCL", "OLED_SCL"), ("PB7/SDA", "OLED_SDA"),
+    ]:
+        d += elm.Line().right(0.95).at(u1.absanchors[anchor]).label(lbl, loc="right", fontsize=5.2)
 
-    right_net_labels = [
-        ("PC13/RUN", "LED_RUN"),
-        ("PB10/AUTO", "LED_AUTO"),
-        ("PB12/SET", "KEY_SET"),
-        ("PB13/UP", "KEY_UP"),
-        ("PB14/DOWN", "KEY_DOWN"),
-        ("PB15/MAN", "KEY_MAN"),
-        ("PA9/TX", "UART_TX"),
-        ("PA10/RX", "UART_RX"),
-        ("PA13/DIO", "SWDIO"),
-        ("PA14/CLK", "SWCLK"),
-        ("PB6/SCL", "OLED_SCL"),
-        ("PB7/SDA", "OLED_SDA"),
-    ]
-    for anchor_name, lbl in right_net_labels:
-        d += elm.Line().right(0.85).at(u1.absanchors[anchor_name]).label(lbl, loc="right", fontsize=5.9)
-
-    d += elm.Label().at((25.4, -8.35)).label(
-        "HSE: Y1 8 MHz (±10 ppm) + C_HSE1/C_HSE2 (20 pF C0G)\n"
-        "Reset: R_RST (10k→3V3) + C_RST (100nF→GND) + SW_RST\n"
-        "Decoupling: C_VDD1/2/3 (3×100nF X7R at Pins 24/36/48)",
-        fontsize=6.0, halign="center", color="#334155",
-    )
-
-    # ===== [5] Active 5V Buzzer Driver (Col 3 Top) =====
-    _frame(d, 34.6, 10.6, 49.4, 18.4, "[5] Active 5V Buzzer Driver + SS14")
-    d += elm.Line().at((36.1, 13.6)).right(0.6).label("PB0\n(Pin 18)", loc="left", fontsize=6.1)
-    d += elm.Resistor().right(1.9).label("R_BZ_G 100 Ω", loc="bot", fontsize=5.8, ofst=0.22)
+    # ===== [6] HSE 8MHz Crystal, NRST, BOOT1 + VDD Decoupling (x: 21.8..40.4, y: -17.2..-2.8) =====
+    _frame(d, 21.8, -17.2, 40.4, -2.8, "[6] HSE 8MHz, NRST, BOOT1 + C_VDD1/2/3")
+    d += elm.Line().at((23.2, -5.8)).right(1.5).label("OSC_IN", loc="left", fontsize=5.2).dot()
     d.push()
-    d += (rbpd := elm.Resistor().down(1.4).label("R_BZ_PD\n10 kΩ", loc="bot", fontsize=5.8, ofst=0.18))
+    d += (ch1 := elm.Capacitor().down(1.5).label("C_HSE1\n33pF", loc="bot", fontsize=5.0, ofst=0.2))
+    d += elm.Ground().at(ch1.end)
+    d.pop()
+    d += elm.Crystal().right(2.0).label("Y1\n8MHz", loc="top", fontsize=5.3, ofst=0.2)
+    d.push()
+    d += (ch2 := elm.Capacitor().down(1.5).label("C_HSE2\n33pF", loc="bot", fontsize=5.0, ofst=0.2))
+    d += elm.Ground().at(ch2.end)
+    d.pop()
+    d += elm.Line().right(1.0).label("OSC_OUT", loc="right", fontsize=5.2)
+
+    d += elm.Line().at((23.2, -10.8)).right(1.2).label("NRST", loc="left", fontsize=5.2).dot()
+    d.push()
+    d += (rrst := elm.Resistor().up(1.4).label("R_RST\n10k", loc="top", fontsize=5.0, ofst=0.2))
+    d += elm.Vdd().at(rrst.end).label("3V3", fontsize=5.2)
+    d.pop()
+    d.push()
+    d += (crst := elm.Capacitor().down(1.4).label("C_RST\n100nF", loc="bot", fontsize=4.9, ofst=0.2))
+    d += elm.Ground().at(crst.end)
+    d.pop()
+    d += elm.Line().right(0.7)
+    d += (swr := elm.Switch().right(1.9).label("SW_RST", loc="top", fontsize=5.2, ofst=0.2))
+    d += elm.Ground().at(swr.end)
+
+    d += elm.Line().at((33.5, -5.8)).right(0.8).label("BOOT1", loc="left", fontsize=5.2)
+    d += (rb1 := elm.Resistor().right(1.8).label("R_BOOT1 10k", loc="top", fontsize=5.0, ofst=0.22))
+    d += elm.Ground().at(rb1.end)
+
+    for cx, cname in [(33.0, "C_VDD1"), (35.7, "C_VDD2"), (38.4, "C_VDD3")]:
+        d += elm.Vdd().at((cx, -11.4)).label("3V3", fontsize=5.0)
+        d += (cv := elm.Capacitor().down(1.8).label(f"{cname}\n100nF", loc="bot", fontsize=4.8, ofst=0.22))
+        d += elm.Ground().at(cv.end)
+
+    # ===== [7] Active 5V Buzzer Driver + SS14 + BZ1 (x: 41.4..62.0, y: 19.6..28.2) =====
+    _frame(d, 41.4, 19.6, 62.0, 28.2, "[7] Active 5V Buzzer Driver + SS14 + BZ1")
+    d += elm.Line().at((43.8, 22.8)).right(0.8).label("BUZZER_CTRL\nPB0(18)", loc="left", fontsize=5.1)
+    d += elm.Resistor().right(2.4).label("R_BZ_G 100R", loc="top", fontsize=5.0, ofst=0.22)
+    d.push()
+    d += (rbpd := elm.Resistor().down(1.4).label("R_BZ_PD\n10k", loc="bot", fontsize=5.0, ofst=0.18))
     d += elm.Ground().at(rbpd.end)
     d.pop()
-    d += elm.Line().right(0.55)
-    q2 = elm.NFet().anchor("gate").label("Q2\nAO3400A", loc="right", fontsize=6.1)
+    d += elm.Line().right(0.8)
+    q2 = elm.NFet().anchor("gate").label("Q2\nAO3400A", loc="right", fontsize=5.2)
     d += q2
     d += elm.Ground().at(q2.source)
-    d += elm.Line().up(0.85).at(q2.drain).label("BZ_NEG", loc="top", fontsize=5.9, ofst=0.22)
-    d += elm.Line().right(1.8)
+    d += elm.Line().up(0.65).at(q2.drain).dot()
+    d += elm.Line().right(3.0).dot().label("BZ_NEG", loc="top", fontsize=5.0, ofst=0.18)
     d.push()
-    d += (dbz := elm.Schottky().up(1.45).label("D_BZ\nSS14", loc="bot", fontsize=5.8, ofst=0.18))
-    d += elm.Vdd().at(dbz.end).label("5V_RAIL", fontsize=6.0)
+    d += (dbz := elm.Schottky().up(1.65).label("D_BZ\nSS14", loc="bot", fontsize=5.0, ofst=0.18))
+    d += elm.Vdd().at(dbz.end).label("5V_RAIL", fontsize=5.2)
     d.pop()
-    d += elm.Line().right(1.4).label("BZ1 (5V Act)\n→ 5V_RAIL", loc="right", fontsize=6.1)
+    d += elm.Line().right(2.3)
+    bz = elm.Ic(
+        pins=[
+            elm.IcPin(name="+", side="left", pin="1"),
+            elm.IcPin(name="-", side="left", pin="2"),
+        ],
+        pinspacing=0.9, edgepadW=0.95, edgepadH=0.45, label="BZ1\n5V Act",
+    ).anchor("-").right()
+    d += bz
+    d += elm.Line().left(0.6).at(bz.absanchors["+"]).label("5V_RAIL", loc="left", fontsize=5.1)
 
-    # ===== [6] HMI: OLED, Keys, LEDs, SWD + UART (Col 3 Lower) =====
-    _frame(d, 34.6, -9.4, 49.4, 9.8, "[6] OLED I2C, Keys, LEDs, SWD + UART")
+    # ===== [8] OLED I2C w/ Pull-Ups, 3 Status LEDs, SWD + UART (x: 41.4..62.0, y: 1.8..18.6) =====
+    _frame(d, 41.4, 1.8, 62.0, 18.6, "[8] OLED I2C, Status LEDs (3x), SWD + UART")
     j_oled = elm.Ic(
         pins=[
             elm.IcPin(name="GND", side="left", pin="1"),
@@ -1489,59 +2453,76 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
             elm.IcPin(name="SCL", side="left", pin="3"),
             elm.IcPin(name="SDA", side="left", pin="4"),
         ],
-        pinspacing=0.85, edgepadW=1.1, edgepadH=0.5, label="J_OLED\nSSD1306\n0x3C",
-    ).at((42.5, 5.4)).right()
+        pinspacing=0.88, edgepadW=1.1, edgepadH=0.45, label="J_OLED\nSSD1306",
+    ).at((54.8, 13.5)).right()
     d += j_oled
-    d += elm.Label().at((38.2, 6.0)).label("R_SCL/SDA = 4.7kΩ → 3V3\nPB6=SCL, PB7=SDA", fontsize=6.1, halign="center", color="#334155")
-
-    # Keys visual schematic snippet
-    d += elm.Line().at((36.6, 1.4)).right(0.8).label("KEY_x", loc="left", fontsize=6.1)
+    d += elm.Line().left(0.8).at(j_oled.GND)
+    d += elm.Ground()
+    d += elm.Line().left(0.8).at(j_oled.absanchors["3V3"]).label("3V3", loc="left", fontsize=5.2)
+    d += elm.Line().left(1.8).at(j_oled.SCL).dot()
     d.push()
-    d += (rpu := elm.Resistor().up(1.15).label("10k", loc="top", fontsize=5.7, ofst=0.15))
-    d += elm.Vdd().at(rpu.end).label("3V3", fontsize=5.9)
+    d += (rscl := elm.Resistor().up(1.2).label("R_SCL\n4.7k", loc="top", fontsize=4.8, ofst=0.18))
+    d += elm.Vdd().at(rscl.end).label("3V3", fontsize=5.0)
     d.pop()
+    d += elm.Line().left(3.2).label("OLED_SCL", loc="left", fontsize=5.0)
+    d += elm.Line().left(4.1).at(j_oled.SDA).dot()
     d.push()
-    d += (ckey := elm.Capacitor().down(1.15).label("100n", loc="bot", fontsize=5.7, ofst=0.15))
-    d += elm.Ground().at(ckey.end)
+    d += (rsda := elm.Resistor().up(1.2).label("R_SDA\n4.7k", loc="top", fontsize=4.8, ofst=0.18))
+    d += elm.Vdd().at(rsda.end).label("3V3", fontsize=5.0)
     d.pop()
-    d += (sw := elm.Switch().right(1.8).label("SW_x (×4)", loc="top", fontsize=6.0))
-    d += elm.Ground().at(sw.end)
-    d += elm.Label().at((44.6, 1.4)).label(
-        "SET=PB12 | UP=PB13\nDOWN=PB14 | MAN=PB15\n(active-low, 20 ms deb.)",
-        fontsize=6.0, halign="center", color="#334155",
-    )
+    d += elm.Line().left(1.2).label("OLED_SDA", loc="left", fontsize=5.0)
 
-    # Status LEDs snippet
-    d += elm.Vdd().at((36.4, -2.5)).label("3V3", fontsize=5.9)
-    d += elm.Resistor().right(1.6).label("1 kΩ", loc="top", fontsize=5.7, ofst=0.15)
-    d += elm.LED().right(1.6).label("LED (×3)", loc="top", fontsize=5.9, ofst=0.15)
-    d += elm.Line().right(0.8).label("→ MCU (active-low)", loc="right", fontsize=5.9)
-    d += elm.Label().at((42.0, -3.7)).label(
-        "LED_RUN=PC13 (Green)  |  LED_AUTO=PB10 (Green)  |  LED_DRY=PB1 (Red)",
-        fontsize=6.0, halign="center", color="#334155",
-    )
+    # All 3 individual status LEDs well above J_SWD / J_UART
+    for y_row, rref, rval, lref, lclr, net in [
+        (10.8, "R_LED_RUN", "330R", "LED_RUN (G)", "#16a34a", "LED_RUN"),
+        (9.0, "R_LED_AUTO", "220R", "LED_AUTO (G)", "#16a34a", "LED_AUTO"),
+        (7.2, "R_LED_DRY", "1k", "LED_DRY (R)", "#dc2626", "LED_DRY"),
+    ]:
+        d += elm.Line().at((44.0, y_row)).right(0.6).label("3V3", loc="left", fontsize=5.2)
+        d += elm.Resistor().right(2.3).label(f"{rref} {rval}", loc="top", fontsize=4.8, ofst=0.16)
+        d += elm.LED().right(2.1).color(lclr).label(lref, loc="top", fontsize=4.8, ofst=0.16)
+        d += elm.Line().right(1.0).label(f"→{net}", loc="right", fontsize=5.0)
 
-    # Debug / Telemetry Headers
     j_swd = elm.Ic(
         pins=[
-            elm.IcPin(name="3V3", side="left", pin="1"),
-            elm.IcPin(name="SWDIO", side="left", pin="2"),
-            elm.IcPin(name="SWCLK", side="left", pin="3"),
             elm.IcPin(name="GND", side="left", pin="4"),
+            elm.IcPin(name="CLK", side="left", pin="3"),
+            elm.IcPin(name="DIO", side="left", pin="2"),
+            elm.IcPin(name="3V3", side="left", pin="1"),
         ],
-        pinspacing=0.72, edgepadW=1.35, edgepadH=0.45, label="J_SWD\nST-Link",
-    ).at((37.6, -7.0)).right()
+        pinspacing=0.62, edgepadW=1.35, edgepadH=0.38, label="J_SWD\nST-Link",
+    ).at((45.0, 2.7)).right()
     d += j_swd
-
     j_uart = elm.Ic(
         pins=[
-            elm.IcPin(name="TX", side="left", pin="1"),
-            elm.IcPin(name="RX", side="left", pin="2"),
             elm.IcPin(name="GND", side="left", pin="3"),
+            elm.IcPin(name="RX", side="left", pin="2"),
+            elm.IcPin(name="TX", side="left", pin="1"),
         ],
-        pinspacing=0.72, edgepadW=1.05, edgepadH=0.45, label="J_UART\n115200",
-    ).at((44.8, -7.0)).right()
+        pinspacing=0.62, edgepadW=1.25, edgepadH=0.38, label="J_UART\n115200",
+    ).at((55.0, 2.7)).right()
     d += j_uart
+
+    # ===== [9] 4 Individual User Keys w/ Pull-Ups & Debounce Caps (x: 41.4..62.0, y: -17.2..0.8) =====
+    _frame(d, 41.4, -17.2, 62.0, 0.8, "[9] 4 User Tactile Keys (Active-Low, RC Debounce)")
+    for idx, (kname, kpin, ky) in enumerate([
+        ("SET", "PB12", -2.2),
+        ("UP", "PB13", -6.1),
+        ("DOWN", "PB14", -10.0),
+        ("MANUAL", "PB15", -13.9),
+    ]):
+        d += elm.Line().at((44.4, ky)).right(1.0).label(f"KEY_{kname}\n{kpin}", loc="left", fontsize=5.0).dot()
+        d.push()
+        d += (rk := elm.Resistor().up(1.15).label(f"R_KEY_{kname} 10k", loc="top", fontsize=4.6, ofst=0.16))
+        d += elm.Vdd().at(rk.end).label("3V3", fontsize=5.0)
+        d.pop()
+        d.push()
+        d += (ck := elm.Capacitor().down(1.15).label(f"C_KEY_{kname} 100nF", loc="bot", fontsize=4.5, ofst=0.16))
+        d += elm.Ground().at(ck.end)
+        d.pop()
+        d += elm.Line().right(1.0)
+        d += (swk := elm.Switch().right(2.4).label(f"SW_{kname}", loc="top", fontsize=4.8, ofst=0.16))
+        d += elm.Ground().at(swk.end)
 
     svg_path.parent.mkdir(parents=True, exist_ok=True)
     d.save(str(svg_path))
@@ -1554,8 +2535,6 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
 
 
 def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any], Path, str]:
-    """Export DSN, run fastroute v0.1.14 and freerouting-cli v2.5.0, pick winning 0-unrouted SES."""
-    # Pre-check DSN export
     fr_dsn = workdir / "board.dsn"
     board_to_dsn(
         board,
@@ -1569,7 +2548,6 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         align_structure_clearance=True,
     )
 
-    # A. Rust fastroute v0.1.14
     fr_ses = workdir / "board_fastroute.ses"
     fr_rep = workdir / "fastroute_report.json"
     t0 = time.perf_counter()
@@ -1581,7 +2559,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
             f"--report={fr_rep}",
             "--layer-heights=0.035,0.245,1.328,1.591",
             "--router.copper_to_edge_clearance_um=500",
-            "--no-neckdown-classes=POWER_5V,POWER_PUMP",
+            "--no-neckdown-classes=POWER_5V,POWER_PUMP,POWER_USB_ENTRY",
         ],
         cwd=REPO_ROOT,
         capture_output=True,
@@ -1590,9 +2568,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         check=False,
     )
     fr_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-    fr_bench: RoutingBenchmark
-    fr_ok = False
-    total_nets_est = 38
+    total_nets_est = len([n for n in board.nets if n.name])
     if fr_proc.returncode == 0 and fr_ses.exists() and fr_rep.exists():
         rep = json.loads(fr_rep.read_text(encoding="utf-8"))
         st = rep.get("stats", {})
@@ -1603,7 +2579,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         fr_ok = (unr == 0 and viol == 0)
         fr_bench = RoutingBenchmark(
             engine="fastroute_v0.1.14",
-            board_name="stm32_watering_70x50",
+            board_name="stm32_watering_70x50_v1_1",
             success=fr_ok,
             runtime_ms=fr_ms,
             total_nets=total_nets_est,
@@ -1616,7 +2592,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
     else:
         fr_bench = RoutingBenchmark(
             engine="fastroute_v0.1.14",
-            board_name="stm32_watering_70x50",
+            board_name="stm32_watering_70x50_v1_1",
             success=False,
             runtime_ms=fr_ms,
             total_nets=total_nets_est,
@@ -1627,7 +2603,6 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
             notes=f"rc={fr_proc.returncode}: {(fr_proc.stderr or fr_proc.stdout)[:160]}",
         )
 
-    # B. freerouting-cli v2.5.0 (strip keepouts/mechanical hole keepout per GraalVM v2.5.0 limitation note)
     free_dsn = workdir / "board_freerouting.dsn"
     board_to_dsn(
         board,
@@ -1659,7 +2634,6 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         check=False,
     )
     free_ms = round((time.perf_counter() - t1) * 1000.0, 2)
-    free_ok = False
     if free_proc.returncode == 0 and free_ses.exists():
         finfo = parse_ses(free_ses)
         f_unr = max(0, total_nets_est - finfo["routed_nets"])
@@ -1668,11 +2642,10 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
                 m = re.search(r"\((\d+)\s+unrouted", ln)
                 if m:
                     f_unr = max(f_unr, int(m.group(1)))
-        free_ok = (f_unr == 0)
         free_bench = RoutingBenchmark(
             engine="freerouting_cli_v2.5.0",
-            board_name="stm32_watering_70x50",
-            success=free_ok,
+            board_name="stm32_watering_70x50_v1_1",
+            success=(f_unr == 0),
             runtime_ms=free_ms,
             total_nets=total_nets_est,
             routed_nets=total_nets_est - f_unr,
@@ -1684,7 +2657,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
     else:
         free_bench = RoutingBenchmark(
             engine="freerouting_cli_v2.5.0",
-            board_name="stm32_watering_70x50",
+            board_name="stm32_watering_70x50_v1_1",
             success=False,
             runtime_ms=free_ms,
             total_nets=total_nets_est,
@@ -1705,7 +2678,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         winner_name, winner_ses = free_bench.engine, free_ses
 
     bakeoff = {
-        "board": "stm32_watering_70x50",
+        "board": "stm32_watering_70x50_v1_1",
         "stackup": asdict(STACKUP),
         "selected_winner": winner_name,
         "benchmarks": [asdict(fr_bench), asdict(free_bench)],
@@ -1732,54 +2705,170 @@ def main() -> None:
     print(f"Router bake-off winner: {winner_name}")
     print(json.dumps(bakeoff["benchmarks"], indent=2))
 
-    # 3. Merge winning SES into board + add Shapely L2 (In1.Cu GND) & L3 (In2.Cu 3V3) planes
+    # 3. Merge winning SES + U2 SOT-89-3 tab bridge + dense PDN stitching vias (HW-007)
     routed_board, merged_ses = merge_ses_into_board(board, winner_ses)
+    add_u2_tab_bridge(routed_board)
+    stitch_info = add_pdn_stitching_vias(routed_board)
+    print("PDN stitching:", json.dumps(stitch_info))
+
+    # 4. Build Shapely inner planes (excluding ALL final foreign vias/PTHs/NPTHs) + inject thermal-relief zones
     gnd_poly, gnd_stats = _build_plane_pour(routed_board, "GND")
     pwr_poly, pwr_stats = _build_plane_pour(routed_board, "3V3")
-    _inject_inner_zones(routed_board, gnd_poly, pwr_poly)
+    _inject_inner_zones(routed_board)
 
+    # 5. Build complete vector stroke-font silkscreen (HW-006)
+    f_silk_segs, b_silk_segs, silk_info = build_silkscreen_plan(routed_board)
+    print("Silkscreen plan:", json.dumps(silk_info))
+
+    # Save KiCad PCB + inject keyhole-bridged filled_polygon entries (HW-014) + silkscreen gr_lines
     routed_pcb = OUTDIR / "stm32_watering.kicad_pcb"
     routed_board.to_file(str(routed_pcb))
+    _serialize_zone_filled_polygons(routed_pcb, gnd_poly, pwr_poly)
+    _inject_board_silk_gr_lines(routed_pcb, f_silk_segs, b_silk_segs)
 
     # Round-trip re-parse verification
     verified_board = Board.from_file(str(routed_pcb))
     self_check = self_check_board(verified_board)
 
-    # 4. Export RS-274X Gerbers + Excellon drills + ZIP
-    gerber_files = export_gerbers(verified_board, gnd_poly, pwr_poly, GERBER_DIR)
+    # 6. Export RS-274X Gerbers + Excellon drills (w/ oval slots!) + ZIP
+    gerber_files = export_gerbers(verified_board, gnd_poly, pwr_poly, f_silk_segs, b_silk_segs, GERBER_DIR)
     zip_path = OUTDIR / "stm32_watering_gerbers.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for fname in gerber_files:
             zf.write(GERBER_DIR / fname, arcname=fname)
 
-    # 5. Export authoritative CPL, netlist.json, board_manifest.json
-    cpl_count = write_cpl_csv(verified_board, OUTDIR / "cpl_jlcpcb.csv")
-    netlist_data = export_netlist_json(verified_board, OUTDIR / "netlist.json")
+    # 7. Export CPL w/ declarative rotation offsets + orientation overlay SVG (HW-012 / UP-007)
+    cpl_count, cpl_rows, cpl_meta = write_cpl_csv(verified_board, OUTDIR / "cpl_jlcpcb.csv")
+    cpl_audit_rows = [
+        {"refdes": r["refdes"], "x": r["x"], "y": round(BOARD_H - r["y"], 3), "rotation_deg": r["rotation_deg"], "package": r["package"], "layer": "Top"}
+        for r in cpl_rows
+    ]
+    cpl_audit = audit_cpl_orientation(
+        cpl_audit_rows,
+        routed_pcb,
+        component_meta=COMPONENT_META,
+        rotation_offsets=JLCPCB_ROTATION_OFFSETS,
+        silk_segments=f_silk_segs,
+    )
+    save_json(OUTDIR / "cpl_orientation_audit.json", cpl_audit)
+    render_orientation_overlay_svg(
+        routed_pcb,
+        cpl_audit_rows,
+        OUTDIR / "cpl_orientation_overlay.svg",
+        board_bounds=(0.0, 0.0, BOARD_W, BOARD_H),
+        findings=cpl_audit.get("findings", []),
+    )
 
-    # 6. Export schematics (schemdraw SVG/PNG + KiCad .kicad_sch)
+    # 8. Export authoritative netlist.json & REAL multi-pin KiCad 8 .kicad_sch (HW-001)
+    netlist_data = export_netlist_json(verified_board, OUTDIR / "netlist.json")
+    sch_export_stats = generate_kicad_sch(verified_board, OUTDIR / "stm32_watering.kicad_sch")
+
+    # 9. Export complete overlap-free schemdraw SVG/PNG (HW-008 / HW-009)
     sch_svg = OUTDIR / "schematic.svg"
     sch_png = OUTDIR / "schematic.png"
     generate_schematic_svg_png(sch_svg, sch_png)
-    sch_kicad = generate_kicad_sch(verified_board, OUTDIR / "stm32_watering.kicad_sch")
 
-    # 7. Render high-res composite Gerber PNGs
+    # 10. Render high-res composite Gerber PNGs (supports routed Excellon oval slots;
+    # workaround for upstream cloud_pcb/verify_gate/visual_inspect.py:150 assuming Flash-only drills).
+    def _render_composite_png_with_slots(
+        gerber_dir: Path,
+        out_png: Path,
+        *,
+        copper_layer: str,
+        mask_layer: str | None,
+        silk_layer: str | None,
+        substrate_hex: str,
+        copper_rgba: RGBA,
+        width_px: int = 1600,
+    ) -> dict[str, Any]:
+        import warnings
+        import resvg_py
+        import numpy as np
+        from PIL import Image
+        from cloud_pcb.verify_gate.visual_inspect import _render_layer_svg_fragment
+
+        bounds = (0.0, 0.0, BOARD_W, BOARD_H)
+        ex0, ey0, ex1, ey1 = bounds
+        bw, bh = ex1 - ex0, ey1 - ey0
+        pad = 2.0
+        fragments: list[str] = [
+            f'<rect x="0" y="0" width="{bw:.4f}" height="{bh:.4f}" rx="0.6" '
+            f'fill="{substrate_hex}" stroke="#38bdf8" stroke-width="0.18"/>'
+        ]
+        layer_specs: list[tuple[str, RGBA, RGBA, str]] = [
+            (copper_layer, copper_rgba, RGBA(r=10, g=54, b=34, a=255), "cu"),
+        ]
+        if mask_layer:
+            layer_specs.append((mask_layer, RGBA(r=234, g=179, b=8, a=70), RGBA(r=0, g=0, b=0, a=0), "mask"))
+        if silk_layer:
+            layer_specs.append((silk_layer, RGBA(r=248, g=250, b=252, a=255), RGBA(r=0, g=0, b=0, a=0), "silk"))
+        for fname, s_rgba, c_rgba, pfx in layer_specs:
+            fpath = gerber_dir / fname
+            if fpath.exists() and fpath.stat().st_size > 0:
+                frag = _render_layer_svg_fragment(fpath, s_rgba, c_rgba, pfx, bounds)
+                if frag:
+                    fragments.append(frag)
+
+        drill_svg: list[str] = []
+        for drl_name, fill_hex, ring_hex in (("PTH.drl", "#020617", "#eab308"), ("NPTH.drl", "#020617", "#94a3b8")):
+            drl_path = gerber_dir / drl_name
+            if drl_path.exists() and drl_path.stat().st_size > 0:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", SyntaxWarning)
+                    ex = ExcellonFile.open(drl_path)
+                for obj in ex.objects:
+                    d = float(obj.aperture.diameter)
+                    if isinstance(obj, Flash):
+                        cx, cy = float(obj.x) - ex0, ey1 - float(obj.y)
+                        drill_svg.append(
+                            f'<circle cx="{cx:.4f}" cy="{cy:.4f}" r="{max(d / 2.0, 0.08):.4f}" '
+                            f'fill="{fill_hex}" stroke="{ring_hex}" stroke-width="0.06"/>'
+                        )
+                    elif isinstance(obj, Line):
+                        x1, y1 = float(obj.x1) - ex0, ey1 - float(obj.y1)
+                        x2, y2 = float(obj.x2) - ex0, ey1 - float(obj.y2)
+                        drill_svg.append(
+                            f'<line x1="{x1:.4f}" y1="{y1:.4f}" x2="{x2:.4f}" y2="{y2:.4f}" '
+                            f'stroke="{ring_hex}" stroke-width="{d + 0.12:.4f}" stroke-linecap="round"/>'
+                            f'<line x1="{x1:.4f}" y1="{y1:.4f}" x2="{x2:.4f}" y2="{y2:.4f}" '
+                            f'stroke="{fill_hex}" stroke-width="{d:.4f}" stroke-linecap="round"/>'
+                        )
+        edge_frag = _render_layer_svg_fragment(
+            gerber_dir / "Edge_Cuts.gbr", RGBA(r=56, g=189, b=248, a=255), RGBA(r=0, g=0, b=0, a=0), "edge", bounds
+        )
+        if edge_frag:
+            fragments.append(edge_frag)
+        svg_doc = (
+            f'<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'viewBox="{-pad:.3f} {-pad:.3f} {bw + 2 * pad:.3f} {bh + 2 * pad:.3f}">\n'
+            f'<rect x="{-pad:.3f}" y="{-pad:.3f}" width="{bw + 2 * pad:.3f}" height="{bh + 2 * pad:.3f}" fill="#090d16"/>\n'
+            + "\n".join(fragments) + "\n" + "\n".join(drill_svg) + "\n</svg>"
+        )
+        height_px = max(1, round(width_px * (bh + 2 * pad) / (bw + 2 * pad)))
+        png_bytes = resvg_py.svg_to_bytes(svg_string=svg_doc, width=width_px, height=height_px)
+        out_png.write_bytes(png_bytes)
+        arr = np.asarray(Image.open(out_png).convert("RGB"), dtype=np.float32)
+        std_val = float(arr.std())
+        return {"file": out_png.name, "width_px": int(arr.shape[1]), "height_px": int(arr.shape[0]), "std_px": round(std_val, 2), "non_blank": std_val > 5.0}
+
     renders = {
-        "pcb_top": render_composite_board_png(
+        "pcb_top": _render_composite_png_with_slots(
             GERBER_DIR, OUTDIR / "pcb_top.png",
             copper_layer="F_Cu.gbr", mask_layer="F_Mask.gbr", silk_layer="F_SilkS.gbr",
             substrate_hex="#0a3622", copper_rgba=RGBA(r=214, g=168, b=62, a=240), width_px=1600,
         ),
-        "pcb_bottom": render_composite_board_png(
+        "pcb_bottom": _render_composite_png_with_slots(
             GERBER_DIR, OUTDIR / "pcb_bottom.png",
             copper_layer="B_Cu.gbr", mask_layer="B_Mask.gbr", silk_layer="B_SilkS.gbr",
             substrate_hex="#082c1c", copper_rgba=RGBA(r=214, g=168, b=62, a=240), width_px=1600,
         ),
-        "pcb_inner1_gnd": render_composite_board_png(
+        "pcb_inner1_gnd": _render_composite_png_with_slots(
             GERBER_DIR, OUTDIR / "pcb_inner1_gnd.png",
             copper_layer="In1_Cu.gbr", mask_layer=None, silk_layer=None,
             substrate_hex="#0f172a", copper_rgba=RGBA(r=45, g=212, b=191, a=235), width_px=1600,
         ),
-        "pcb_inner2_pwr": render_composite_board_png(
+        "pcb_inner2_pwr": _render_composite_png_with_slots(
             GERBER_DIR, OUTDIR / "pcb_inner2_pwr.png",
             copper_layer="In2_Cu.gbr", mask_layer=None, silk_layer=None,
             substrate_hex="#0f172a", copper_rgba=RGBA(r=251, g=146, b=60, a=235), width_px=1600,
@@ -1788,17 +2877,18 @@ def main() -> None:
 
     manifest = {
         "project": "基于 STM32 的盆栽自动浇水系统设计",
+        "revision": "v1.1",
         "board_name": "stm32_watering",
         "dimensions_mm": [BOARD_W, BOARD_H],
         "thickness_mm": 1.6,
         "stackup": asdict(STACKUP),
         "layer_assignment": {
             "L1_F_Cu": "Signal & high-current power traces (1 oz Cu)",
-            "L2_In1_Cu": "Solid GND reference plane (0.5 oz Cu)",
-            "L3_In2_Cu": "Solid 3V3 power plane (0.5 oz Cu)",
+            "L2_In1_Cu": "Solid GND reference plane w/ thermal reliefs & keyhole antipads (0.5 oz Cu)",
+            "L3_In2_Cu": "Solid 3V3 power plane w/ thermal reliefs & keyhole antipads (0.5 oz Cu)",
             "L4_B_Cu": "Signal & return traces (1 oz Cu)",
         },
-        "mounting_holes_npth_m3": {"count": 4, "drill_mm": M3_DRILL_MM, "coords_mm": MOUNTING_HOLES_MM},
+        "mounting_holes_npth_m3": {"count": 4, "drill_mm": M3_DRILL_MM, "keepout_radius_mm": M3_KEEPOUT_HALF_MM, "coords_mm": MOUNTING_HOLES_MM},
         "component_count_electrical": cpl_count,
         "component_count_total_footprints": len(verified_board.footprints),
         "net_count": len(netlist_data["nets"]),
@@ -1809,11 +2899,15 @@ def main() -> None:
             "total_wirelength_mm": merged_ses["total_wirelength_mm"],
             "layers_used": merged_ses["layers_used"],
         },
+        "pdn_stitching": stitch_info,
+        "silkscreen_info": silk_info,
         "plane_pours": {"In1_Cu_GND": gnd_stats, "In2_Cu_3V3": pwr_stats},
         "self_check": self_check,
+        "kicad_sch_export": sch_export_stats,
+        "cpl_orientation_summary": {"passed": cpl_audit["passed"], "findings_count": len(cpl_audit.get("findings", []))},
         "gerber_files": gerber_files,
         "gerber_zip": zip_path.name,
-        "schematics": [sch_svg.name, sch_png.name, sch_kicad.name],
+        "schematics": [sch_svg.name, sch_png.name, "stm32_watering.kicad_sch"],
         "renders": renders,
         "cpl_rows": cpl_count,
     }
@@ -1821,6 +2915,10 @@ def main() -> None:
     print(json.dumps({
         "winner": winner_name,
         "self_check": self_check,
+        "pdn_stitching": stitch_info,
+        "silkscreen_info": silk_info,
+        "kicad_sch": sch_export_stats,
+        "cpl_audit_passed": cpl_audit["passed"],
         "gnd_fill_ratio": gnd_stats["fill_ratio"],
         "pwr_fill_ratio": pwr_stats["fill_ratio"],
         "cpl_rows": cpl_count,

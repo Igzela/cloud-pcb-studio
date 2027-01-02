@@ -269,17 +269,94 @@ void config_sanitize(watering_config_t *cfg)
     config_update_crc(cfg);
 }
 
+typedef struct {
+    uint32_t          seq;
+    uint32_t          seq_inv;
+    watering_config_t cfg;
+} flash_slot_t;
+
+typedef char flash_slot_size_check[(sizeof(flash_slot_t) == FLASH_CFG_SLOT_SIZE) ? 1 : -1];
+typedef char flash_slot_even_check[(sizeof(flash_slot_t) % 2U == 0U) ? 1 : -1];
+
+static uint8_t slot_is_erased(const uint8_t *raw, uint16_t len)
+{
+    uint16_t i;
+    for (i = 0U; i < len; ++i) {
+        if (raw[i] != 0xFFU) {
+            return 0U;
+        }
+    }
+    return 1U;
+}
+
+static uint8_t slot_is_valid(const flash_slot_t *slot)
+{
+    if (slot->seq == 0UL || slot->seq == 0xFFFFFFFFUL) {
+        return 0U;
+    }
+    if (slot->seq_inv != ~slot->seq) {
+        return 0U;
+    }
+    return config_validate(&slot->cfg);
+}
+
+static void scan_slots(const flash_backend_t *be,
+                       uint8_t *out_has_valid,
+                       uint32_t *out_best_seq,
+                       watering_config_t *out_best_cfg,
+                       int16_t *out_last_occupied)
+{
+    flash_slot_t slot;
+    uint16_t i;
+    uint8_t has_valid = 0U;
+    uint32_t best_seq = 0UL;
+    int16_t last_occupied = -1;
+
+    for (i = 0U; i < FLASH_CFG_SLOT_COUNT; ++i) {
+        uint32_t addr = FLASH_CFG_PAGE_ADDR + (uint32_t)i * FLASH_CFG_SLOT_SIZE;
+        if (be->read(addr, &slot, (uint16_t)sizeof(slot)) != 0) {
+            last_occupied = (int16_t)i;
+            continue;
+        }
+        if (slot_is_erased((const uint8_t *)&slot, (uint16_t)sizeof(slot))) {
+            continue;
+        }
+        last_occupied = (int16_t)i;
+        if (slot_is_valid(&slot)) {
+            if (!has_valid || (int32_t)(slot.seq - best_seq) > 0) {
+                has_valid = 1U;
+                best_seq = slot.seq;
+                if (out_best_cfg != 0) {
+                    *out_best_cfg = slot.cfg;
+                }
+            }
+        }
+    }
+
+    if (out_has_valid != 0) {
+        *out_has_valid = has_valid;
+    }
+    if (out_best_seq != 0) {
+        *out_best_seq = best_seq;
+    }
+    if (out_last_occupied != 0) {
+        *out_last_occupied = last_occupied;
+    }
+}
+
 uint8_t flash_storage_load(watering_config_t *cfg)
 {
     const flash_backend_t *be = (g_custom_backend != 0) ? g_custom_backend : &g_default_backend;
-    watering_config_t tmp;
+    watering_config_t best;
+    uint8_t has_valid = 0U;
 
     if (cfg == 0) {
         return 0U;
     }
-    if (be->read(FLASH_CFG_PAGE_ADDR, &tmp, (uint16_t)sizeof(tmp)) == 0 &&
-        config_validate(&tmp)) {
-        *cfg = tmp;
+    memset(&best, 0, sizeof(best));
+    scan_slots(be, &has_valid, 0, &best, 0);
+    if (has_valid) {
+        *cfg = best;
         return 1U;
     }
     config_set_defaults(cfg);
@@ -289,20 +366,52 @@ uint8_t flash_storage_load(watering_config_t *cfg)
 uint8_t flash_storage_save(watering_config_t *cfg)
 {
     const flash_backend_t *be = (g_custom_backend != 0) ? g_custom_backend : &g_default_backend;
-    watering_config_t verify;
+    watering_config_t best;
+    flash_slot_t slot;
+    flash_slot_t verify;
+    uint8_t has_valid = 0U;
+    uint32_t best_seq = 0UL;
+    uint32_t next_seq;
+    int16_t last_occupied = -1;
+    uint16_t next_idx;
+    uint32_t target_addr;
 
     if (cfg == 0) {
         return 0U;
     }
     config_sanitize(cfg);
-    if (be->erase_page(FLASH_CFG_PAGE_ADDR) != 0) {
+
+    memset(&best, 0, sizeof(best));
+    scan_slots(be, &has_valid, &best_seq, &best, &last_occupied);
+
+    /* Skip redundant Flash writes when persisted config is identical (FW-005). */
+    if (has_valid && memcmp(&best, cfg, sizeof(*cfg)) == 0) {
+        return 1U;
+    }
+
+    next_seq = has_valid ? (best_seq + 1UL) : 1UL;
+    while (next_seq == 0UL || next_seq == 0xFFFFFFFFUL) {
+        next_seq++;
+    }
+
+    next_idx = (uint16_t)(last_occupied + 1);
+    if (next_idx >= FLASH_CFG_SLOT_COUNT) {
+        if (be->erase_page(FLASH_CFG_PAGE_ADDR) != 0) {
+            return 0U;
+        }
+        next_idx = 0U;
+    }
+
+    slot.seq = next_seq;
+    slot.seq_inv = ~next_seq;
+    slot.cfg = *cfg;
+
+    target_addr = FLASH_CFG_PAGE_ADDR + (uint32_t)next_idx * FLASH_CFG_SLOT_SIZE;
+    if (be->write_halfwords(target_addr, &slot, (uint16_t)sizeof(slot)) != 0) {
         return 0U;
     }
-    if (be->write_halfwords(FLASH_CFG_PAGE_ADDR, cfg, (uint16_t)sizeof(*cfg)) != 0) {
+    if (be->read(target_addr, &verify, (uint16_t)sizeof(verify)) != 0) {
         return 0U;
     }
-    if (be->read(FLASH_CFG_PAGE_ADDR, &verify, (uint16_t)sizeof(verify)) != 0) {
-        return 0U;
-    }
-    return (memcmp(cfg, &verify, sizeof(*cfg)) == 0) ? 1U : 0U;
+    return (memcmp(&slot, &verify, sizeof(slot)) == 0) ? 1U : 0U;
 }

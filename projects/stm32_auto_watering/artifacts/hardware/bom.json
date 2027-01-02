@@ -1,37 +1,40 @@
 {
   "project": "基于 STM32 的盆栽自动浇水系统设计",
   "board": "stm32_watering",
+  "revision": "v1.1",
   "board_size_mm": [
     70.0,
     50.0
   ],
   "stackup": "JLC04161H-7628",
+  "surface_finish": "ENIG",
   "usd_to_cny_rate": 7.2,
-  "catalog_source": "data/jlcpcb-basic-preferred.csv",
+  "catalog_source": "data/jlcpcb-basic-preferred.csv + data/jlcsearch-regulators.json",
   "summary": {
-    "unique_bom_lines": 32,
-    "total_component_count": 71,
-    "csv_verified_lines": 23,
-    "basic_lines": 20,
+    "unique_bom_lines": 37,
+    "total_component_count": 76,
+    "csv_verified_lines": 27,
+    "basic_lines": 24,
     "preferred_lines": 3,
-    "extended_lines": 2,
+    "extended_lines": 3,
     "market_tht_lines": 7,
-    "total_solder_joints_smd": 199,
-    "onboard_parts_1x_usd": 3.8,
-    "onboard_parts_1x_rmb": 27.38,
-    "onboard_parts_5x_rmb": 136.92,
-    "jlcpcb_pcba_5x_ref_usd": 36.21,
-    "jlcpcb_pcba_5x_ref_rmb": 260.7
+    "total_solder_joints_smd": 212,
+    "onboard_parts_1x_usd": 3.85,
+    "onboard_parts_1x_rmb": 27.73,
+    "onboard_parts_5x_rmb": 138.67,
+    "jlcpcb_pcba_5x_ref_usd": 39.56,
+    "jlcpcb_pcba_5x_ref_rmb": 284.84
   },
   "pcb_fabrication_estimate": {
-    "spec": "70.0 x 50.0 mm, 4-layer JLC04161H-7628, 1.6 mm FR4, 1oz/0.5oz, HASL(LF) or ENIG, qty=5 pcs",
+    "spec": "70.0 x 50.0 mm, 4-layer JLC04161H-7628, 1.6 mm FR4, 1oz/0.5oz, ENIG, qty=5 pcs",
+    "surface_finish_locked": "ENIG",
     "bare_pcb_5pcs_rmb_domestic": 68.0,
     "enig_option_surcharge_rmb": 30.0,
     "domestic_shipping_rmb": 10.0,
     "estimated_total_pcb_fab_rmb": 108.0,
     "pdf_budget_ceiling_rmb": 200.0,
     "within_budget": true,
-    "note": "Conservative estimate including ENIG finish and domestic courier; LeadFree-HASL option reduces total to ~78 RMB."
+    "note": "ENIG surface finish locked for Rev 1.1 flat pad planarity and reliable LQFP-48 / USB-C soldering (108 RMB total incl. domestic courier)."
   },
   "items": [
     {
@@ -60,21 +63,21 @@
         "U2"
       ],
       "qty": 1,
-      "role": "3.3V LDO Regulator (1A)",
-      "value": "AMS1117-3.3",
-      "package": "SOT-223",
-      "mpn": "AMS1117-3.3",
-      "lcsc_code": "C6186",
-      "jlcpcb_tier": "Basic",
-      "stock": 1139974,
-      "unit_price_usd": 0.2094,
-      "ext_price_usd": 0.2094,
-      "unit_price_rmb": 1.508,
-      "ext_price_rmb": 1.508,
-      "solder_joints_each": 4,
-      "in_basic_preferred_csv": true,
-      "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "5V_RAIL -> 3V3 linear regulator"
+      "role": "3.3V CMOS LDO (300mA, 15V, Low-Drop)",
+      "value": "BCT2014EJR33-TR",
+      "package": "SOT-89-3",
+      "mpn": "BCT2014EJR33-TR",
+      "lcsc_code": "C2887831",
+      "jlcpcb_tier": "Extended",
+      "stock": 875,
+      "unit_price_usd": 0.1154,
+      "ext_price_usd": 0.1154,
+      "unit_price_rmb": 0.831,
+      "ext_price_rmb": 0.831,
+      "solder_joints_each": 3,
+      "in_basic_preferred_csv": false,
+      "source": "data/jlcsearch-regulators.json",
+      "notes": "In data/jlcsearch-regulators.json (stock=875); Vin 2.5-15V (16V abs), 160mV@100mA drop, MLCC-stable (1-10uF)"
     },
     {
       "refdes": [
@@ -100,10 +103,12 @@
     },
     {
       "refdes": [
-        "D_FLY"
+        "D_FLY",
+        "D_OR_USB",
+        "D_OR_AUX"
       ],
-      "qty": 1,
-      "role": "Flyback Schottky Diode (40V/3A)",
+      "qty": 3,
+      "role": "Schottky Diode (40V/3A, Flyback + OR-ing)",
       "value": "SS34",
       "package": "SMA",
       "mpn": "SS34",
@@ -111,13 +116,13 @@
       "jlcpcb_tier": "Basic",
       "stock": 4004526,
       "unit_price_usd": 0.0351,
-      "ext_price_usd": 0.0351,
+      "ext_price_usd": 0.1053,
       "unit_price_rmb": 0.253,
-      "ext_price_rmb": 0.253,
+      "ext_price_rmb": 0.758,
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "Pump inductive flyback clamp"
+      "notes": "Pump flyback clamp + dual-5V backfeed/reverse-polarity OR-ing"
     },
     {
       "refdes": [
@@ -138,7 +143,7 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "Active magnetic buzzer flyback protection"
+      "notes": "Active magnetic buzzer flyback protection (SMA DO-214AC)"
     },
     {
       "refdes": [
@@ -159,28 +164,28 @@
       "solder_joints_each": 3,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "SOIL_ADC clamp to GND/3V3"
+      "notes": "SOIL_ADC clamp to GND/3V3 (0-40C indoor; 1k limits fault I_inj)"
     },
     {
       "refdes": [
         "D_TVS"
       ],
       "qty": 1,
-      "role": "5V TVS Surge Suppressor (600W)",
-      "value": "SMBJ5.0A",
+      "role": "6.0V TVS Surge Suppressor (600W)",
+      "value": "SMBJ6.0A",
       "package": "SMB",
-      "mpn": "SMBJ5.0A",
-      "lcsc_code": "C19077558",
+      "mpn": "SMBJ6.0A",
+      "lcsc_code": "C19077560",
       "jlcpcb_tier": "Preferred",
-      "stock": 100710,
-      "unit_price_usd": 0.0473,
-      "ext_price_usd": 0.0473,
-      "unit_price_rmb": 0.341,
-      "ext_price_rmb": 0.341,
+      "stock": 229011,
+      "unit_price_usd": 0.0577,
+      "ext_price_usd": 0.0577,
+      "unit_price_rmb": 0.415,
+      "ext_price_rmb": 0.415,
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "5V input transient/ESD protection"
+      "notes": "5V rail surge/ESD clamp; VRWM=6.0V, VC=10.3V < 16V U2 abs max"
     },
     {
       "refdes": [
@@ -222,7 +227,28 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "External high-speed crystal oscillator"
+      "notes": "CL=20pF, ESR<=80R; verify pad drawing against C115962 PDF pre-fab"
+    },
+    {
+      "refdes": [
+        "R_SNUB"
+      ],
+      "qty": 1,
+      "role": "Snubber Damping Resistor (1%, 125mW)",
+      "value": "10R",
+      "package": "0805",
+      "mpn": "0805W8F100JT5E",
+      "lcsc_code": "C17415",
+      "jlcpcb_tier": "Basic",
+      "stock": 6436121,
+      "unit_price_usd": 0.004,
+      "ext_price_usd": 0.004,
+      "unit_price_rmb": 0.029,
+      "ext_price_rmb": 0.029,
+      "solder_joints_each": 2,
+      "in_basic_preferred_csv": true,
+      "source": "data/jlcpcb-basic-preferred.csv",
+      "notes": "Series damping for C_SNUB=10nF across pump load (limits turn-on I_pk <=0.5A)"
     },
     {
       "refdes": [
@@ -248,14 +274,54 @@
     },
     {
       "refdes": [
-        "R_ADC",
         "R_LED_PWR",
-        "R_LED_RUN",
+        "R_LED_AUTO"
+      ],
+      "qty": 2,
+      "role": "Green LED Resistor (1%)",
+      "value": "220R",
+      "package": "0603",
+      "mpn": "0603WAF2200T5E",
+      "lcsc_code": "C22962",
+      "jlcpcb_tier": "Basic",
+      "stock": 2050208,
+      "unit_price_usd": 0.0035,
+      "ext_price_usd": 0.007,
+      "unit_price_rmb": 0.025,
+      "ext_price_rmb": 0.05,
+      "solder_joints_each": 2,
+      "in_basic_preferred_csv": true,
+      "source": "data/jlcpcb-basic-preferred.csv",
+      "notes": "0.9-3.2mA for KT-0805G (Vf=2.6-3.1V) on 3.3V"
+    },
+    {
+      "refdes": [
+        "R_LED_RUN"
+      ],
+      "qty": 1,
+      "role": "PC13 Heartbeat LED Resistor (1%)",
+      "value": "330R",
+      "package": "0603",
+      "mpn": "0603WAF3300T5E",
+      "lcsc_code": "C23138",
+      "jlcpcb_tier": "Basic",
+      "stock": 3527043,
+      "unit_price_usd": 0.0022,
+      "ext_price_usd": 0.0022,
+      "unit_price_rmb": 0.016,
+      "ext_price_rmb": 0.016,
+      "solder_joints_each": 2,
+      "in_basic_preferred_csv": true,
+      "source": "data/jlcpcb-basic-preferred.csv",
+      "notes": "0.6-2.1mA for KT-0805G; safely below STM32 PC13 3mA max sink"
+    },
+    {
+      "refdes": [
+        "R_ADC",
         "R_LED_DRY",
-        "R_LED_AUTO",
         "R_LED_PUMP"
       ],
-      "qty": 6,
+      "qty": 3,
       "role": "Resistor 1k (1%)",
       "value": "1k",
       "package": "0603",
@@ -264,13 +330,13 @@
       "jlcpcb_tier": "Basic",
       "stock": 24277749,
       "unit_price_usd": 0.002,
-      "ext_price_usd": 0.012,
+      "ext_price_usd": 0.006,
       "unit_price_rmb": 0.014,
-      "ext_price_rmb": 0.086,
+      "ext_price_rmb": 0.043,
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "ADC anti-alias R & LED current limiting"
+      "notes": "ADC anti-alias R & red/yellow LED current limiting"
     },
     {
       "refdes": [
@@ -292,7 +358,7 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "I2C1 OLED bus pull-ups to 3V3"
+      "notes": "I2C1 100kHz default (FW-010: C_bus<=251pF w/ 4.7k)"
     },
     {
       "refdes": [
@@ -347,25 +413,67 @@
     },
     {
       "refdes": [
+        "R_SOIL_PU"
+      ],
+      "qty": 1,
+      "role": "Soil Probe Open-Detect Pull-Up (1%)",
+      "value": "1M",
+      "package": "0603",
+      "mpn": "0603WAF1004T5E",
+      "lcsc_code": "C22935",
+      "jlcpcb_tier": "Basic",
+      "stock": 5647551,
+      "unit_price_usd": 0.002,
+      "ext_price_usd": 0.002,
+      "unit_price_rmb": 0.014,
+      "ext_price_rmb": 0.014,
+      "solder_joints_each": 2,
+      "in_basic_preferred_csv": true,
+      "source": "data/jlcpcb-basic-preferred.csv",
+      "notes": "FW-004 co-design: pulls open SOIL_RAW to 3V3 (4095 LSB); <0.1% offset when plugged"
+    },
+    {
+      "refdes": [
         "C_HSE1",
         "C_HSE2"
       ],
       "qty": 2,
       "role": "Crystal Load Capacitor (50V C0G)",
-      "value": "20pF",
+      "value": "33pF",
       "package": "0603",
-      "mpn": "CL10C200JB8NNNC",
-      "lcsc_code": "C1648",
+      "mpn": "CL10C330JB8NNNC",
+      "lcsc_code": "C1663",
       "jlcpcb_tier": "Basic",
-      "stock": 1861761,
-      "unit_price_usd": 0.0092,
-      "ext_price_usd": 0.0184,
-      "unit_price_rmb": 0.066,
-      "ext_price_rmb": 0.132,
+      "stock": 1190233,
+      "unit_price_usd": 0.0088,
+      "ext_price_usd": 0.0176,
+      "unit_price_rmb": 0.063,
+      "ext_price_rmb": 0.127,
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "HSE crystal load caps"
+      "notes": "Matched to Y1 CL=20pF (C_stray~4pF -> CL_eff=20.5pF)"
+    },
+    {
+      "refdes": [
+        "C_SNUB"
+      ],
+      "qty": 1,
+      "role": "RC Snubber Capacitor (50V X7R)",
+      "value": "10nF",
+      "package": "0603",
+      "mpn": "0603B103K500NT",
+      "lcsc_code": "C57112",
+      "jlcpcb_tier": "Basic",
+      "stock": 5976362,
+      "unit_price_usd": 0.0102,
+      "ext_price_usd": 0.0102,
+      "unit_price_rmb": 0.073,
+      "ext_price_rmb": 0.073,
+      "solder_joints_each": 2,
+      "in_basic_preferred_csv": true,
+      "source": "data/jlcpcb-basic-preferred.csv",
+      "notes": "Series RC snubber w/ R_SNUB=10R across pump load"
     },
     {
       "refdes": [
@@ -375,7 +483,6 @@
         "C_VDDA_HF",
         "C_RST",
         "C_ADC",
-        "C_SNUB",
         "C_VDD1",
         "C_VDD2",
         "C_VDD3",
@@ -384,7 +491,7 @@
         "C_KEY_DOWN",
         "C_KEY_MANUAL"
       ],
-      "qty": 14,
+      "qty": 13,
       "role": "Ceramic Cap 100nF (50V X7R)",
       "value": "100nF",
       "package": "0603",
@@ -393,13 +500,13 @@
       "jlcpcb_tier": "Basic",
       "stock": 50349394,
       "unit_price_usd": 0.0141,
-      "ext_price_usd": 0.1974,
+      "ext_price_usd": 0.1833,
       "unit_price_rmb": 0.102,
-      "ext_price_rmb": 1.421,
+      "ext_price_rmb": 1.32,
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "Decoupling, RC filter, snubber, key debounce"
+      "notes": "Decoupling, ADC anti-alias, reset & key debounce (13x)"
     },
     {
       "refdes": [
@@ -442,7 +549,7 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "AMS1117 input/output bulk capacitors"
+      "notes": "BCT2014EJR33-TR input/output MLCCs (natively ceramic-stable)"
     },
     {
       "refdes": [
@@ -485,7 +592,7 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "Active-low dry warning on PB1"
+      "notes": "Pad 1=K, Pad 2=A; active-low dry warning on PB1"
     },
     {
       "refdes": [
@@ -508,7 +615,7 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "PWR=3V3, RUN=PC13, AUTO=PB10 (blue/green basic substitute)"
+      "notes": "Pad 1=K, Pad 2=A; Vf=2.6-3.1V, 220R/330R driven"
     },
     {
       "refdes": [
@@ -529,7 +636,7 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "Lit when Q1 drives PUMP_NEG low"
+      "notes": "Pad 1=K (PUMP_NEG), Pad 2=A; lit when Q1 ON"
     },
     {
       "refdes": [
@@ -561,27 +668,28 @@
         "J_USB"
       ],
       "qty": 1,
-      "role": "USB-C 5V Receptacle (16P/Power)",
+      "role": "USB-C 5V Receptacle (16P, 20V/5A)",
       "value": "TYPE-C-31-M-12",
-      "package": "USB-C-SMD",
-      "mpn": "TYPE-C-31-M-12 (ref C2765186)",
-      "lcsc_code": "EXT/MKT",
+      "package": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "mpn": "TYPE-C-31-M-12",
+      "lcsc_code": "C165948",
       "jlcpcb_tier": "Extended",
       "stock": null,
-      "unit_price_usd": 0.12,
-      "ext_price_usd": 0.12,
-      "unit_price_rmb": 0.864,
-      "ext_price_rmb": 0.864,
-      "solder_joints_each": 12,
+      "unit_price_usd": 0.0975,
+      "ext_price_usd": 0.0975,
+      "unit_price_rmb": 0.702,
+      "ext_price_rmb": 0.702,
+      "solder_joints_each": 16,
       "in_basic_preferred_csv": false,
-      "source": "extended_or_market_estimate",
-      "notes": "Not in jlcpcb-basic-preferred.csv snapshot; typical JLCPCB Extended / market price"
+      "source": "verified_extended_lcsc_catalog",
+      "notes": "Korean Hroparts Elec C165948 (verified 18-pad KiCad edge-overhang footprint, 20V/5A); not in CSV snapshot"
     },
     {
       "refdes": [
-        "F1"
+        "F1",
+        "F2"
       ],
-      "qty": 1,
+      "qty": 2,
       "role": "PTC Resettable Fuse (1.5A / 6V+)",
       "value": "PTC_1.5A_1206",
       "package": "1206",
@@ -590,13 +698,13 @@
       "jlcpcb_tier": "Extended",
       "stock": null,
       "unit_price_usd": 0.08,
-      "ext_price_usd": 0.08,
+      "ext_price_usd": 0.16,
       "unit_price_rmb": 0.576,
-      "ext_price_rmb": 0.576,
+      "ext_price_rmb": 1.152,
       "solder_joints_each": 2,
       "in_basic_preferred_csv": false,
       "source": "extended_or_market_estimate",
-      "notes": "Not in jlcpcb-basic-preferred.csv snapshot; typical Extended/market price"
+      "notes": "F1 protects USB_VBUS, F2 protects AUX_5V upstream of OR-ing diodes"
     },
     {
       "refdes": [
@@ -605,7 +713,7 @@
       "qty": 1,
       "role": "5V Active Buzzer (THT 12x9.5mm)",
       "value": "BUZZER_5V_ACT",
-      "package": "BZ-THT-7.6",
+      "package": "Buzzer_12x9.5mm_P7.6mm",
       "mpn": "TMB12A05 (5V active)",
       "lcsc_code": "EXT/MKT",
       "jlcpcb_tier": "Market/THT",
@@ -617,17 +725,17 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": false,
       "source": "extended_or_market_estimate",
-      "notes": "Not in CSV snapshot; standard THT hand-soldered active buzzer"
+      "notes": "Hand-soldered THT active buzzer; 1=5V_RAIL(+), 2=BZ_NEG(-)"
     },
     {
       "refdes": [
         "J_PWR_5V"
       ],
       "qty": 1,
-      "role": "5V Aux Input Header (2P 2.54mm)",
-      "value": "HDR_1x02_2.54",
-      "package": "PinHeader_1x02",
-      "mpn": "XH2.54-2P / PHDR-1x2",
+      "role": "5V Aux Input (Keyed JST-XH 2P)",
+      "value": "XH2.54-2P",
+      "package": "JST_XH_B2B-XH-A_1x02_P2.50mm",
+      "mpn": "B2B-XH-A (2P 2.50mm keyed)",
       "lcsc_code": "EXT/MKT",
       "jlcpcb_tier": "Market/THT",
       "stock": null,
@@ -638,17 +746,17 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": false,
       "source": "extended_or_market_estimate",
-      "notes": "Not in CSV snapshot; standard THT 2.54mm connector"
+      "notes": "Keyed 2-pin aux 5V header (1=+5V, 2=GND); protected by F2 + D_OR_AUX"
     },
     {
       "refdes": [
         "J_PUMP"
       ],
       "qty": 1,
-      "role": "5V Pump Terminal (2P 2.54mm)",
-      "value": "HDR_1x02_PUMP",
-      "package": "PinHeader_1x02",
-      "mpn": "XH2.54-2P / KF2510-2P",
+      "role": "5V Pump Output (Keyed JST-XH 2P)",
+      "value": "XH2.54-2P",
+      "package": "JST_XH_B2B-XH-A_1x02_P2.50mm",
+      "mpn": "B2B-XH-A (2P 2.50mm keyed)",
       "lcsc_code": "EXT/MKT",
       "jlcpcb_tier": "Market/THT",
       "stock": null,
@@ -659,7 +767,7 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": false,
       "source": "extended_or_market_estimate",
-      "notes": "Not in CSV snapshot; keyed 2-pin pump connector"
+      "notes": "Keyed 2-pin pump header (1=+5V, 2=PUMP_NEG)"
     },
     {
       "refdes": [
@@ -668,28 +776,7 @@
       "qty": 1,
       "role": "Soil Sensor Header (3P 2.54mm)",
       "value": "HDR_1x03_SOIL",
-      "package": "PinHeader_1x03",
-      "mpn": "XH2.54-3P / PHDR-1x3",
-      "lcsc_code": "EXT/MKT",
-      "jlcpcb_tier": "Market/THT",
-      "stock": null,
-      "unit_price_usd": 0.03,
-      "ext_price_usd": 0.03,
-      "unit_price_rmb": 0.216,
-      "ext_price_rmb": 0.216,
-      "solder_joints_each": 3,
-      "in_basic_preferred_csv": false,
-      "source": "extended_or_market_estimate",
-      "notes": "Not in CSV snapshot; 1=3V3, 2=SOIL_RAW, 3=GND"
-    },
-    {
-      "refdes": [
-        "J_UART"
-      ],
-      "qty": 1,
-      "role": "UART Telemetry Header (3P 2.54mm)",
-      "value": "HDR_1x03_UART",
-      "package": "PinHeader_1x03",
+      "package": "PinHeader_1x03_P2.54mm",
       "mpn": "PHDR-1x03_P2.54mm",
       "lcsc_code": "EXT/MKT",
       "jlcpcb_tier": "Market/THT",
@@ -701,7 +788,28 @@
       "solder_joints_each": 3,
       "in_basic_preferred_csv": false,
       "source": "extended_or_market_estimate",
-      "notes": "Not in CSV snapshot; 1=TX, 2=RX, 3=GND"
+      "notes": "1=3V3, 2=SOIL_RAW, 3=GND (R_SOIL_PU=1M open-detect)"
+    },
+    {
+      "refdes": [
+        "J_UART"
+      ],
+      "qty": 1,
+      "role": "UART Telemetry Header (3P 2.54mm)",
+      "value": "HDR_1x03_UART",
+      "package": "PinHeader_1x03_P2.54mm",
+      "mpn": "PHDR-1x03_P2.54mm",
+      "lcsc_code": "EXT/MKT",
+      "jlcpcb_tier": "Market/THT",
+      "stock": null,
+      "unit_price_usd": 0.03,
+      "ext_price_usd": 0.03,
+      "unit_price_rmb": 0.216,
+      "ext_price_rmb": 0.216,
+      "solder_joints_each": 3,
+      "in_basic_preferred_csv": false,
+      "source": "extended_or_market_estimate",
+      "notes": "1=UART_TX, 2=UART_RX, 3=GND"
     },
     {
       "refdes": [
@@ -710,7 +818,7 @@
       "qty": 1,
       "role": "OLED I2C Header (4P 2.54mm)",
       "value": "HDR_1x04_OLED",
-      "package": "PinHeader_1x04",
+      "package": "PinHeader_1x04_P2.54mm",
       "mpn": "FHDR-1x04_P2.54mm",
       "lcsc_code": "EXT/MKT",
       "jlcpcb_tier": "Market/THT",
@@ -722,7 +830,7 @@
       "solder_joints_each": 4,
       "in_basic_preferred_csv": false,
       "source": "extended_or_market_estimate",
-      "notes": "Not in CSV snapshot; 1=GND, 2=3V3, 3=SCL, 4=SDA"
+      "notes": "1=GND, 2=3V3, 3=OLED_SCL, 4=OLED_SDA (check module VCC/GND pinout!)"
     },
     {
       "refdes": [
@@ -731,7 +839,7 @@
       "qty": 1,
       "role": "SWD Debug Header (4P 2.54mm)",
       "value": "HDR_1x04_SWD",
-      "package": "PinHeader_1x04",
+      "package": "PinHeader_1x04_P2.54mm",
       "mpn": "PHDR-1x04_P2.54mm",
       "lcsc_code": "EXT/MKT",
       "jlcpcb_tier": "Market/THT",
@@ -743,7 +851,7 @@
       "solder_joints_each": 4,
       "in_basic_preferred_csv": false,
       "source": "extended_or_market_estimate",
-      "notes": "Not in CSV snapshot; 1=3V3, 2=SWDIO, 3=SWCLK, 4=GND"
+      "notes": "1=3V3, 2=SWDIO, 3=SWCLK, 4=GND"
     }
   ]
 }

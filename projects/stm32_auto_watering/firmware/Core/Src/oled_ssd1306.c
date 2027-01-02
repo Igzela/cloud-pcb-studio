@@ -108,7 +108,43 @@ static const uint8_t FONT5X7[95][5] = {
 };
 
 static uint8_t g_fb[OLED_FB_SIZE];
+static uint32_t g_page_hash[OLED_PAGES];
+static uint8_t g_page_valid_mask = 0U;
+static uint8_t g_flush_next_page = OLED_PAGES;
 static uint8_t g_online = 0U;
+static uint8_t g_i2c_pkt[129]; /* Control byte + 128-byte SSD1306 page */
+
+#ifdef HOST_TEST
+static oled_i2c_spy_cb_t g_i2c_spy = 0;
+
+void oled_set_i2c_spy(oled_i2c_spy_cb_t cb)
+{
+    g_i2c_spy = cb;
+}
+#endif
+
+static int oled_i2c_send(const uint8_t *data, uint16_t len)
+{
+#ifdef HOST_TEST
+    if (g_i2c_spy != 0) {
+        g_i2c_spy(OLED_I2C_ADDR_7BIT, data, len);
+    }
+    return 0;
+#else
+    return hw_i2c_write(OLED_I2C_ADDR_7BIT, data, len);
+#endif
+}
+
+static uint32_t page_fnv1a(const uint8_t *buf, uint16_t len)
+{
+    uint32_t h = 2166136261UL;
+    uint16_t i;
+    for (i = 0U; i < len; ++i) {
+        h ^= (uint32_t)buf[i];
+        h *= 16777619UL;
+    }
+    return h;
+}
 
 static void append_str(char *dst, uint8_t *pos, uint8_t cap, const char *s)
 {
@@ -138,85 +174,133 @@ static void append_u32(char *dst, uint8_t *pos, uint8_t cap, uint32_t v, uint8_t
     dst[*pos] = '\0';
 }
 
-static int oled_write_cmd(uint8_t cmd)
+static int oled_flush_page(uint8_t page, uint8_t force)
 {
-#ifdef HOST_TEST
-    (void)cmd;
+    uint32_t hash;
+    uint8_t cmd_pkt[4];
+    const uint8_t *page_ptr;
+
+    if (!g_online || page >= OLED_PAGES) {
+        return -1;
+    }
+
+    page_ptr = &g_fb[(uint16_t)page * OLED_WIDTH];
+    hash = page_fnv1a(page_ptr, OLED_WIDTH);
+    if (!force &&
+        (g_page_valid_mask & (uint8_t)(1U << page)) != 0U &&
+        g_page_hash[page] == hash) {
+        return 0; /* Clean page skipped to minimize I2C bus time */
+    }
+
+    cmd_pkt[0] = 0x00U;                      /* Co=0, D/C#=0 (command stream) */
+    cmd_pkt[1] = (uint8_t)(0xB0U + page);    /* Set page start address */
+    cmd_pkt[2] = 0x00U;                      /* Lower column start = 0 */
+    cmd_pkt[3] = 0x10U;                      /* Higher column start = 0 */
+    if (oled_i2c_send(cmd_pkt, 4U) != 0) {
+        g_online = 0U;
+        g_page_valid_mask = 0U;
+        g_flush_next_page = OLED_PAGES;
+        return -1;
+    }
+
+    g_i2c_pkt[0] = 0x40U; /* Co=0, D/C#=1 (GDDRAM data stream) */
+    memcpy(&g_i2c_pkt[1], page_ptr, OLED_WIDTH);
+    if (oled_i2c_send(g_i2c_pkt, 129U) != 0) {
+        g_online = 0U;
+        g_page_valid_mask = 0U;
+        g_flush_next_page = OLED_PAGES;
+        return -1;
+    }
+
+    g_page_hash[page] = hash;
+    g_page_valid_mask |= (uint8_t)(1U << page);
     return 0;
-#else
-    uint8_t pkt[2];
-    pkt[0] = 0x00U; /* Co=0, D/C#=0 (command) */
-    pkt[1] = cmd;
-    return hw_i2c_write(OLED_I2C_ADDR_7BIT, pkt, 2U);
-#endif
 }
 
 int oled_init(void)
 {
-    static const uint8_t init_seq[] = {
+    static const uint8_t init_pkt[] = {
+        0x00U,       /* Co=0, D/C#=0 (command stream) */
         0xAEU,       /* Display OFF */
         0xD5U, 0x80U,/* Display clock divide */
         0xA8U, 0x3FU,/* Multiplex ratio = 64 (0x3F) */
         0xD3U, 0x00U,/* Display offset = 0 */
         0x40U,       /* Start line = 0 */
         0x8DU, 0x14U,/* Charge pump enable */
-        0x20U, 0x00U,/* Memory addressing mode: horizontal */
+        0x20U, 0x02U,/* Memory addressing mode: PAGE addressing (FW-008) */
         0xA1U,       /* Segment remap */
         0xC8U,       /* COM scan descending */
         0xDAU, 0x12U,/* COM pins hardware config */
         0x81U, 0xCFU,/* Contrast */
         0xD9U, 0xF1U,/* Pre-charge period */
-        0xDBU, 0x40U,/* VCOMH deselect level */
+        0xDBU, 0x30U,/* VCOMH deselect level: 0.83 x VCC per SSD1306 Rev 1.1 (FW-008) */
         0xA4U,       /* Resume RAM display */
         0xA6U,       /* Normal display (non-inverted) */
         0x2EU,       /* Deactivate scroll */
         0xAFU        /* Display ON */
     };
-    uint8_t i;
 
     oled_clear();
+    g_page_valid_mask = 0U;
+    g_flush_next_page = OLED_PAGES;
     g_online = 1U;
-    for (i = 0U; i < (uint8_t)sizeof(init_seq); ++i) {
-        if (oled_write_cmd(init_seq[i]) != 0) {
-            g_online = 0U;
-            return -1;
-        }
+
+    if (oled_i2c_send(init_pkt, (uint16_t)sizeof(init_pkt)) != 0) {
+        g_online = 0U;
+        return -1;
     }
     return oled_flush();
 }
 
 int oled_flush(void)
 {
-#ifdef HOST_TEST
-    g_online = 1U;
-    return 0;
-#else
     uint8_t page;
-    uint8_t chunk[17]; /* 1 control byte (0x40) + 16 data bytes */
-    uint8_t offset;
-
     if (!g_online) {
         return -1;
     }
-
+    g_flush_next_page = OLED_PAGES;
     for (page = 0U; page < OLED_PAGES; ++page) {
-        if (oled_write_cmd((uint8_t)(0xB0U + page)) != 0 ||
-            oled_write_cmd(0x00U) != 0 ||
-            oled_write_cmd(0x10U) != 0) {
-            g_online = 0U;
+        if (oled_flush_page(page, 1U) != 0) {
             return -1;
         }
-        for (offset = 0U; offset < OLED_WIDTH; offset = (uint8_t)(offset + 16U)) {
-            chunk[0] = 0x40U; /* Co=0, D/C#=1 (data) */
-            memcpy(&chunk[1], &g_fb[(uint16_t)page * OLED_WIDTH + offset], 16U);
-            if (hw_i2c_write(OLED_I2C_ADDR_7BIT, chunk, 17U) != 0) {
-                g_online = 0U;
-                return -1;
-            }
+#ifndef HOST_TEST
+        hw_iwdg_feed();
+#endif
+    }
+    return 0;
+}
+
+void oled_flush_start(void)
+{
+    if (g_online) {
+        g_flush_next_page = 0U;
+    }
+}
+
+int oled_flush_step(void)
+{
+    int rc;
+    if (!g_online) {
+        g_flush_next_page = OLED_PAGES;
+        return -1;
+    }
+    /* Advance past clean pages without stalling I2C (FW-012) */
+    while (g_flush_next_page < OLED_PAGES) {
+        uint8_t page = g_flush_next_page;
+        uint32_t hash = page_fnv1a(&g_fb[(uint16_t)page * OLED_WIDTH], OLED_WIDTH);
+        g_flush_next_page++;
+        if ((g_page_valid_mask & (uint8_t)(1U << page)) == 0U ||
+            g_page_hash[page] != hash) {
+            rc = oled_flush_page(page, 1U);
+            return rc;
         }
     }
     return 0;
-#endif
+}
+
+uint8_t oled_flush_busy(void)
+{
+    return (g_online && g_flush_next_page < OLED_PAGES) ? 1U : 0U;
 }
 
 uint8_t oled_is_online(void)
@@ -427,26 +511,41 @@ void oled_render_ui(const watering_fsm_t *fsm,
     oled_clear();
 
     if (out->menu_page == MENU_NORMAL) {
+        uint8_t sens_fault = (out->fault_flags &
+                              (FAULT_SENSOR_OPEN | FAULT_SENSOR_SHORT | FAULT_CAL_INVALID))
+                                 ? 1U
+                                 : 0U;
+        const char *alm_label = !fsm->cfg.dry_alarm_enabled
+                                    ? "ALM:OFF"
+                                    : (out->dry_alert_muted ? "ALM:MUT" : "ALM:ON ");
+
         /* Line 0: Moisture relative reference value + dry alarm badge */
         p = 0U;
         line[0] = '\0';
         append_str(line, &p, sizeof(line), "REF:");
-        if (out->fault_flags & (FAULT_SENSOR_OPEN | FAULT_SENSOR_SHORT | FAULT_CAL_INVALID)) {
+        if (sens_fault) {
             append_str(line, &p, sizeof(line), "---%");
         } else {
             append_u32(line, &p, sizeof(line), out->moisture_pct, 2U);
             append_str(line, &p, sizeof(line), "% ");
         }
         oled_draw_str(0U, 0U, line, 0U);
-        oled_draw_str(74U, 0U,
-                      fsm->cfg.dry_alarm_enabled ? "ALM:ON " : "ALM:OFF",
-                      out->dry_alert_active ? 1U : 0U);
+        oled_draw_str(74U, 0U, alm_label, out->dry_alert_active ? 1U : 0U);
 
-        /* Progress bar (y=11..19) with low/high threshold tick markers */
-        oled_draw_progress_bar(0U, 11U, 128U, 8U,
-                               out->moisture_pct,
-                               fsm->cfg.low_th,
-                               fsm->cfg.high_th);
+        /* Progress bar (y=11..19): dashed empty outline on sensor fault (FW-018) */
+        if (sens_fault) {
+            uint8_t bx;
+            oled_draw_rect(0U, 11U, 128U, 8U, 1U);
+            for (bx = 4U; bx < 124U; bx = (uint8_t)(bx + 6U)) {
+                oled_draw_hline(bx, 14U, 3U, 1U);
+                oled_draw_hline(bx, 15U, 3U, 1U);
+            }
+        } else {
+            oled_draw_progress_bar(0U, 11U, 128U, 8U,
+                                   out->moisture_pct,
+                                   fsm->cfg.low_th,
+                                   fsm->cfg.high_th);
+        }
 
         /* Line 2: Thresholds and Auto/Manual mode */
         p = 0U;
@@ -499,8 +598,13 @@ void oled_render_ui(const watering_fsm_t *fsm,
             oled_draw_str(0U, 56U, "ERR:CAL INVALID    ", 1U);
         } else if (out->fault_flags & FAULT_AUTO_TIMEOUT) {
             oled_draw_str(0U, 56U, "ERR:AUTO TMO DN:CLR", 1U);
+        } else if (out->save_error) {
+            oled_draw_str(0U, 56U, "ERR:FLASH SAVE FAIL", 1U);
         } else if (out->dry_alert_active) {
             oled_draw_str(0U, 56U, "ALERT:DRY  UP:MUTE ", 1U);
+        } else if (out->dry_alert_muted &&
+                   out->moisture_x10 < (uint16_t)((uint16_t)fsm->cfg.low_th * 10U)) {
+            oled_draw_str(0U, 56U, "DRY:MUTED  UP:UNMUT", 0U);
         } else {
             oled_draw_str(0U, 56U, "UP:ALM DN:AUT M:PMP", 0U);
         }

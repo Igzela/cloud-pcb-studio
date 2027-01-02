@@ -15,6 +15,7 @@
     .section .text.Reset_Handler
     .weak Reset_Handler
     .type Reset_Handler, %function
+    .thumb_func
 Reset_Handler:
     ldr   r0, =_estack
     mov   sp, r0
@@ -56,12 +57,15 @@ LoopForever:
     .size Reset_Handler, .-Reset_Handler
 
     .section .text.Default_Handler,"ax",%progbits
+    .type Default_Handler, %function
+    .thumb_func
 Default_Handler:
 Infinite_Loop:
     b     Infinite_Loop
     .size Default_Handler, .-Default_Handler
 
     .section .isr_vector,"a",%progbits
+    .balign 256
     .type g_pfnVectors, %object
     .size g_pfnVectors, .-g_pfnVectors
 

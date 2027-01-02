@@ -20,6 +20,9 @@ extern "C" {
  *   Stage 1: 8-sample median filter (rejects EMI/switching spike outliers)
  *   Stage 2: 4-sample moving average (smooths residual quantization jitter)
  *   Total effective group delay at 100 ms sample period: ~0.5 s (< 1 s req.)
+ * HW NOTE (FW-004): Next PCB rev should add a weak 1 MOhm pull-up from
+ *   SOIL_RAW to 3V3 so an unplugged probe deterministically rails to 4095
+ *   (SOIL_FAULT_OPEN_VDD) rather than floating in 3100..4044 LSB.
  * ============================================================================ */
 
 #define SOIL_MEDIAN_WINDOW        8U
@@ -28,7 +31,9 @@ extern "C" {
 #define SOIL_ADC_MAX              4095U
 #define SOIL_ADC_FAULT_LOW        50U     /* Short-to-GND threshold (< 0.04 V) */
 #define SOIL_ADC_FAULT_HIGH       4045U   /* Open / short-to-3V3 (> 3.26 V) */
-#define SOIL_FAULT_DEBOUNCE_CNT   5U      /* 5 x 100 ms = 500 ms debounce */
+#define SOIL_ADC_RECOVER_LOW      95U     /* Symmetric recovery hysteresis (> 95) */
+#define SOIL_ADC_RECOVER_HIGH     3995U   /* Symmetric recovery hysteresis (< 3995) */
+#define SOIL_FAULT_DEBOUNCE_CNT   5U      /* 5 x 100 ms = 500 ms assert/clear debounce */
 #define SOIL_MIN_CAL_SPAN         100U    /* Minimum |adc_dry - adc_wet| */
 
 /* Default calibration for capacitive soil moisture sensor v1.2 (inverted) */
@@ -51,6 +56,8 @@ typedef struct {
     uint8_t  ma_idx;
     uint8_t  ma_count;
 
+    uint16_t recover_buf[SOIL_FAULT_DEBOUNCE_CNT];
+
     uint16_t last_raw_adc;
     uint16_t median_adc;
     uint16_t filtered_adc;
@@ -58,11 +65,16 @@ typedef struct {
     uint8_t  moisture_pct;   /* 0..100 rounded integer relative ref value */
 
     uint8_t  fault_streak;
+    uint8_t  clear_streak;
     uint8_t  pending_fault;
     uint8_t  fault;          /* soil_fault_t */
 } soil_sensor_t;
 
 void soil_sensor_reset(soil_sensor_t *ctx);
+
+/* Returns 1 once median window is primed (8 healthy samples) with no fault
+ * or pending fault streak, gating auto-watering at boot/recovery (FW-004). */
+uint8_t soil_sensor_is_ready(const soil_sensor_t *ctx);
 
 /* Map a single ADC value to 0..1000 (0.0%..100.0%) supporting both inverted
  * (capacitive: adc_dry > adc_wet) and normal (adc_dry < adc_wet) polarity.

@@ -10,15 +10,20 @@ static void stop_to_idle(watering_fsm_t *ctx, uint8_t reason)
     ctx->last_stop_reason = reason;
 }
 
-static void handle_menu_event(watering_fsm_t *ctx,
-                              const fsm_inputs_t *in,
-                              uint8_t sensor_fault_active)
+static uint8_t handle_menu_event(watering_fsm_t *ctx,
+                                 const fsm_inputs_t *in,
+                                 uint8_t any_sensor_fault)
 {
     uint8_t evt = in->key_event;
     watering_config_t *ec = &ctx->edit_cfg;
+    uint16_t low_x10 = (uint16_t)((uint16_t)ctx->cfg.low_th * 10U);
+    uint8_t cal_adc_bad = (in->filtered_adc <= SOIL_ADC_FAULT_LOW ||
+                           in->filtered_adc >= SOIL_ADC_FAULT_HIGH)
+                              ? 1U
+                              : 0U;
 
     if (evt == FSM_EVT_NONE) {
-        return;
+        return 0U;
     }
 
     if (ctx->menu_page == MENU_NORMAL) {
@@ -28,6 +33,7 @@ static void handle_menu_event(watering_fsm_t *ctx,
             /* Enter interactive settings menu; stop pump safely */
             ctx->edit_cfg = ctx->cfg;
             ctx->cal_feedback_err = 0U;
+            ctx->menu_idle_ms = 0U;
             if (ctx->state == STATE_AUTO_WATERING ||
                 ctx->state == STATE_AUTO_SOAKING ||
                 ctx->state == STATE_MANUAL_WATERING) {
@@ -37,17 +43,38 @@ static void handle_menu_event(watering_fsm_t *ctx,
             break;
 
         case FSM_EVT_UP_SHORT:
-            /* Toggle dry alert ON/OFF anytime in Normal mode */
+            /* During an active dry alert, UP_SHORT toggles a RAM-only mute for
+             * this episode (auto-clears at low_th + 3%) without altering Flash
+             * or silencing hardware/timeout fault buzzers (FW-007).
+             * Otherwise it toggles persistent cfg.dry_alarm_enabled. */
+            if (!any_sensor_fault &&
+                in->moisture_x10 < low_x10 &&
+                ctx->cfg.dry_alarm_enabled != 0U) {
+                ctx->dry_alert_muted = (ctx->dry_alert_muted != 0U) ? 0U : 1U;
+            } else {
+                ctx->cfg.dry_alarm_enabled = (ctx->cfg.dry_alarm_enabled != 0U) ? 0U : 1U;
+                ctx->dry_alert_muted = 0U;
+                config_update_crc(&ctx->cfg);
+                ctx->save_requested = 1U;
+            }
+            break;
+
+        case FSM_EVT_UP_LONG:
+            /* Long-press UP always toggles persistent dry_alarm_enabled */
             ctx->cfg.dry_alarm_enabled = (ctx->cfg.dry_alarm_enabled != 0U) ? 0U : 1U;
+            ctx->dry_alert_muted = 0U;
             config_update_crc(&ctx->cfg);
             ctx->save_requested = 1U;
             break;
 
         case FSM_EVT_DOWN_SHORT:
-            /* If timeout fault is latched, clear it; else toggle auto mode */
+            /* If timeout fault is latched, clear it with a 2 s settle hold so
+             * the pump does not immediately restart on the same tick (FW-013). */
             if (ctx->state == STATE_FAULT_TIMEOUT) {
                 ctx->fault_flags &= (uint8_t)(~FAULT_AUTO_TIMEOUT);
                 stop_to_idle(ctx, STOP_NONE);
+                ctx->fault_clear_hold_ms = FSM_FAULT_CLEAR_HOLD_MS;
+                return 1U;
             } else {
                 ctx->cfg.auto_mode_enabled = (ctx->cfg.auto_mode_enabled != 0U) ? 0U : 1U;
                 if (!ctx->cfg.auto_mode_enabled &&
@@ -61,7 +88,9 @@ static void handle_menu_event(watering_fsm_t *ctx,
 
         case FSM_EVT_MANUAL_SHORT:
         case FSM_EVT_MANUAL_LONG:
-            /* Timed manual watering start/stop */
+            /* Timed manual override: intentionally allowed even during sensor
+             * fault or boot warm-up for emergency hand-watering; strictly
+             * bounded by cfg.manual_max_sec (default 15 s, max 60 s) (FW-018). */
             if (ctx->state == STATE_MANUAL_WATERING) {
                 stop_to_idle(ctx, STOP_MANUAL_USER);
             } else {
@@ -70,6 +99,7 @@ static void handle_menu_event(watering_fsm_t *ctx,
                 ctx->auto_total_on_ms = 0U;
                 ctx->episode_pulse_count = 0U;
                 ctx->fault_flags &= (uint8_t)(~FAULT_AUTO_TIMEOUT);
+                ctx->fault_clear_hold_ms = 0U;
                 ctx->last_stop_reason = STOP_NONE;
             }
             break;
@@ -77,10 +107,12 @@ static void handle_menu_event(watering_fsm_t *ctx,
         default:
             break;
         }
-        return;
+        return 0U;
     }
 
-    /* Inside settings menu (MENU_LOW_TH .. MENU_SAVE_EXIT) */
+    /* Inside settings menu: any key resets inactivity auto-cancel timer (FW-013) */
+    ctx->menu_idle_ms = 0U;
+
     if (evt == FSM_EVT_SET_SHORT) {
         if (ctx->menu_page == MENU_SAVE_EXIT) {
             config_sanitize(ec);
@@ -92,7 +124,7 @@ static void handle_menu_event(watering_fsm_t *ctx,
             ctx->cal_feedback_err = 0U;
             ctx->menu_page = (uint8_t)(ctx->menu_page + 1U);
         }
-        return;
+        return 0U;
     }
 
     if (evt == FSM_EVT_SET_LONG) {
@@ -102,7 +134,7 @@ static void handle_menu_event(watering_fsm_t *ctx,
         ctx->save_requested = 1U;
         ctx->cal_feedback_err = 0U;
         ctx->menu_page = MENU_NORMAL;
-        return;
+        return 0U;
     }
 
     switch (ctx->menu_page) {
@@ -183,8 +215,8 @@ static void handle_menu_event(watering_fsm_t *ctx,
 
     case MENU_CAL_DRY:
         if (evt == FSM_EVT_UP_SHORT || evt == FSM_EVT_UP_LONG) {
-            /* Capture current live filtered ADC as dry reference */
-            if (!sensor_fault_active &&
+            /* Capture current live filtered ADC as dry reference (reject fault bands, FW-018) */
+            if (!any_sensor_fault && !cal_adc_bad &&
                 soil_sensor_cal_valid(in->filtered_adc, ec->adc_wet)) {
                 ec->adc_dry = in->filtered_adc;
                 ctx->cal_feedback_err = 0U;
@@ -201,8 +233,8 @@ static void handle_menu_event(watering_fsm_t *ctx,
 
     case MENU_CAL_WET:
         if (evt == FSM_EVT_UP_SHORT || evt == FSM_EVT_UP_LONG) {
-            /* Capture current live filtered ADC as wet reference */
-            if (!sensor_fault_active &&
+            /* Capture current live filtered ADC as wet reference (reject fault bands, FW-018) */
+            if (!any_sensor_fault && !cal_adc_bad &&
                 soil_sensor_cal_valid(ec->adc_dry, in->filtered_adc)) {
                 ec->adc_wet = in->filtered_adc;
                 ctx->cal_feedback_err = 0U;
@@ -237,6 +269,7 @@ static void handle_menu_event(watering_fsm_t *ctx,
         ctx->menu_page = MENU_NORMAL;
         break;
     }
+    return 0U;
 }
 
 void watering_fsm_init(watering_fsm_t *ctx, const watering_config_t *initial_cfg)
@@ -256,9 +289,13 @@ void watering_fsm_init(watering_fsm_t *ctx, const watering_config_t *initial_cfg
     ctx->fault_flags = FAULT_NONE;
     ctx->last_stop_reason = STOP_NONE;
     ctx->save_requested = 0U;
+    ctx->save_error = 0U;
+    ctx->dry_alert_muted = 0U;
     ctx->phase_elapsed_ms = 0U;
     ctx->auto_total_on_ms = 0U;
     ctx->alert_blink_ms = 0U;
+    ctx->menu_idle_ms = 0U;
+    ctx->fault_clear_hold_ms = 0U;
     ctx->episode_pulse_count = 0U;
     ctx->cal_feedback_err = 0U;
 }
@@ -267,6 +304,13 @@ void watering_fsm_ack_save(watering_fsm_t *ctx)
 {
     if (ctx != 0) {
         ctx->save_requested = 0U;
+    }
+}
+
+void watering_fsm_set_save_error(watering_fsm_t *ctx, uint8_t err)
+{
+    if (ctx != 0) {
+        ctx->save_error = (err != 0U) ? 1U : 0U;
     }
 }
 
@@ -284,6 +328,7 @@ void watering_fsm_step(watering_fsm_t *ctx,
     uint8_t sensor_hw_fault;
     uint8_t cal_fault;
     uint8_t any_sensor_fault;
+    uint8_t skip_auto_start;
     uint8_t dry_alert = 0U;
     uint8_t pump_on = 0U;
     uint8_t buzzer_on = 0U;
@@ -312,7 +357,27 @@ void watering_fsm_step(watering_fsm_t *ctx,
     any_sensor_fault = (sensor_hw_fault || cal_fault) ? 1U : 0U;
 
     /* Process key event before state transitions */
-    handle_menu_event(ctx, in, sensor_hw_fault);
+    skip_auto_start = handle_menu_event(ctx, in, any_sensor_fault);
+
+    /* Menu inactivity auto-cancel discards unsaved edits (FW-013) */
+    if (ctx->menu_page != MENU_NORMAL && in->key_event == FSM_EVT_NONE) {
+        ctx->menu_idle_ms += dt_ms;
+        if (ctx->menu_idle_ms >= FSM_MENU_TIMEOUT_MS) {
+            ctx->edit_cfg = ctx->cfg;
+            ctx->cal_feedback_err = 0U;
+            ctx->menu_page = MENU_NORMAL;
+            ctx->menu_idle_ms = 0U;
+        }
+    }
+
+    /* Count down post-fault-clear settle hold (never on the clearing tick, FW-013) */
+    if (!skip_auto_start && ctx->fault_clear_hold_ms > 0U) {
+        if (dt_ms >= ctx->fault_clear_hold_ms) {
+            ctx->fault_clear_hold_ms = 0U;
+        } else {
+            ctx->fault_clear_hold_ms -= dt_ms;
+        }
+    }
 
     low_x10 = (uint16_t)((uint16_t)ctx->cfg.low_th * 10U);
     high_x10 = (uint16_t)((uint16_t)ctx->cfg.high_th * 10U);
@@ -320,6 +385,12 @@ void watering_fsm_step(watering_fsm_t *ctx,
     soak_limit_ms = (uint32_t)ctx->cfg.soak_sec * 1000UL;
     auto_max_ms = (uint32_t)ctx->cfg.auto_max_total_sec * 1000UL;
     manual_max_ms = (uint32_t)ctx->cfg.manual_max_sec * 1000UL;
+
+    /* Auto-clear RAM-only dry mute once soil recovers above low_th + 3% (FW-007) */
+    if (ctx->cfg.dry_alarm_enabled == 0U ||
+        (!any_sensor_fault && in->moisture_x10 >= (uint16_t)(low_x10 + FSM_DRY_MUTE_CLEAR_HYST))) {
+        ctx->dry_alert_muted = 0U;
+    }
 
     /* Sensor fault immediately aborts auto watering for safety */
     if (any_sensor_fault &&
@@ -332,6 +403,9 @@ void watering_fsm_step(watering_fsm_t *ctx,
     case STATE_IDLE:
         if (ctx->menu_page == MENU_NORMAL &&
             ctx->cfg.auto_mode_enabled != 0U &&
+            in->sensor_ready != 0U &&
+            !skip_auto_start &&
+            ctx->fault_clear_hold_ms == 0U &&
             !any_sensor_fault &&
             (ctx->fault_flags & FAULT_AUTO_TIMEOUT) == 0U &&
             in->moisture_x10 < low_x10) {
@@ -409,22 +483,23 @@ void watering_fsm_step(watering_fsm_t *ctx,
         break;
     }
 
-    /* Dry alert evaluation: moisture < low_th && dry_alarm_enabled */
+    /* Dry alert evaluation: moisture < low_th && enabled && !RAM-muted (FW-007) */
     if (!any_sensor_fault &&
         in->moisture_x10 < low_x10 &&
-        ctx->cfg.dry_alarm_enabled != 0U) {
+        ctx->cfg.dry_alarm_enabled != 0U &&
+        ctx->dry_alert_muted == 0U) {
         dry_alert = 1U;
     }
 
-    /* Drive red warning LED and active buzzer */
+    /* Drive red warning LED and active buzzer.
+     * Safety-critical timeout/sensor/cal fault alarms ALWAYS sound regardless
+     * of dry_alarm_enabled or dry_alert_muted (FW-007). */
     if (ctx->state == STATE_FAULT_TIMEOUT || sensor_hw_fault || cal_fault) {
         led_dry_on = (ctx->alert_blink_ms < 500U) ? 1U : 0U;
-        if (ctx->cfg.dry_alarm_enabled != 0U) {
-            buzzer_on = ((ctx->alert_blink_ms < 150U) ||
-                         (ctx->alert_blink_ms >= 300U && ctx->alert_blink_ms < 450U))
-                            ? 1U
-                            : 0U;
-        }
+        buzzer_on = ((ctx->alert_blink_ms < 150U) ||
+                     (ctx->alert_blink_ms >= 300U && ctx->alert_blink_ms < 450U))
+                        ? 1U
+                        : 0U;
     } else if (dry_alert) {
         led_dry_on = 1U;
         buzzer_on = (ctx->alert_blink_ms < 200U) ? 1U : 0U;
@@ -445,7 +520,9 @@ void watering_fsm_step(watering_fsm_t *ctx,
     out->led_dry_on = led_dry_on;
     out->led_auto_on = (ctx->cfg.auto_mode_enabled != 0U) ? 1U : 0U;
     out->dry_alert_active = dry_alert;
+    out->dry_alert_muted = ctx->dry_alert_muted;
     out->save_requested = ctx->save_requested;
+    out->save_error = ctx->save_error;
     out->moisture_x10 = in->moisture_x10;
     out->moisture_pct = (uint8_t)((in->moisture_x10 + 5U) / 10U);
     if (out->moisture_pct > 100U) {

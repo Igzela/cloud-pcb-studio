@@ -11,6 +11,8 @@ extern "C" {
 #define FLASH_CFG_VERSION         1U
 #define FLASH_CFG_PAGE_ADDR       0x0800FC00UL  /* STM32F103C8 Page 63 (1 KB) */
 #define FLASH_CFG_PAGE_SIZE       1024U
+#define FLASH_CFG_SLOT_SIZE       36U           /* seq(4) + ~seq(4) + cfg(28) */
+#define FLASH_CFG_SLOT_COUNT      (FLASH_CFG_PAGE_SIZE / FLASH_CFG_SLOT_SIZE) /* 28 */
 
 /* Parameter limits */
 #define CFG_LOW_TH_MIN            5U

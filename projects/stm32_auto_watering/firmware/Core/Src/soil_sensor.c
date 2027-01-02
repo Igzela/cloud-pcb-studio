@@ -36,12 +36,34 @@ static uint16_t compute_median(const uint16_t *buf, uint8_t count)
                        (uint32_t)tmp[count / 2U] + 1U) / 2U);
 }
 
-void soil_sensor_reset(soil_sensor_t *ctx)
+static void push_filter_sample(soil_sensor_t *ctx, uint16_t sample)
+{
+    uint32_t sum = 0U;
+    uint8_t i;
+
+    /* Stage 1: 8-sample median filter */
+    ctx->med_buf[ctx->med_idx] = sample;
+    ctx->med_idx = (uint8_t)((ctx->med_idx + 1U) % SOIL_MEDIAN_WINDOW);
+    if (ctx->med_count < SOIL_MEDIAN_WINDOW) {
+        ctx->med_count++;
+    }
+    ctx->median_adc = compute_median(ctx->med_buf, ctx->med_count);
+
+    /* Stage 2: 4-sample moving average of median output */
+    ctx->ma_buf[ctx->ma_idx] = ctx->median_adc;
+    ctx->ma_idx = (uint8_t)((ctx->ma_idx + 1U) % SOIL_MA_WINDOW);
+    if (ctx->ma_count < SOIL_MA_WINDOW) {
+        ctx->ma_count++;
+    }
+    for (i = 0U; i < ctx->ma_count; ++i) {
+        sum += ctx->ma_buf[i];
+    }
+    ctx->filtered_adc = (uint16_t)((sum + (ctx->ma_count / 2U)) / ctx->ma_count);
+}
+
+static void reset_filter_buffers(soil_sensor_t *ctx)
 {
     uint8_t i;
-    if (ctx == 0) {
-        return;
-    }
     for (i = 0U; i < SOIL_MEDIAN_WINDOW; ++i) {
         ctx->med_buf[i] = 0U;
     }
@@ -52,14 +74,39 @@ void soil_sensor_reset(soil_sensor_t *ctx)
     ctx->med_count = 0U;
     ctx->ma_idx = 0U;
     ctx->ma_count = 0U;
+}
+
+void soil_sensor_reset(soil_sensor_t *ctx)
+{
+    uint8_t i;
+    if (ctx == 0) {
+        return;
+    }
+    reset_filter_buffers(ctx);
+    for (i = 0U; i < SOIL_FAULT_DEBOUNCE_CNT; ++i) {
+        ctx->recover_buf[i] = 0U;
+    }
     ctx->last_raw_adc = 0U;
     ctx->median_adc = 0U;
     ctx->filtered_adc = 0U;
     ctx->moisture_x10 = 0U;
     ctx->moisture_pct = 0U;
     ctx->fault_streak = 0U;
+    ctx->clear_streak = 0U;
     ctx->pending_fault = SOIL_FAULT_NONE;
     ctx->fault = SOIL_FAULT_NONE;
+}
+
+uint8_t soil_sensor_is_ready(const soil_sensor_t *ctx)
+{
+    if (ctx == 0) {
+        return 0U;
+    }
+    return (ctx->med_count >= SOIL_MEDIAN_WINDOW &&
+            ctx->fault == SOIL_FAULT_NONE &&
+            ctx->pending_fault == SOIL_FAULT_NONE)
+               ? 1U
+               : 0U;
 }
 
 uint8_t soil_sensor_cal_valid(uint16_t adc_dry, uint16_t adc_wet)
@@ -114,8 +161,9 @@ uint8_t soil_sensor_update(soil_sensor_t *ctx,
                            uint16_t adc_wet)
 {
     uint8_t raw_fault = SOIL_FAULT_NONE;
+    uint8_t in_healthy_band;
+    uint8_t hw_fault_latched;
     uint16_t clamped_adc;
-    uint32_t sum = 0U;
     uint8_t i;
 
     if (ctx == 0) {
@@ -131,28 +179,18 @@ uint8_t soil_sensor_update(soil_sensor_t *ctx,
     } else if (raw_adc >= SOIL_ADC_FAULT_HIGH) {
         raw_fault = SOIL_FAULT_OPEN_VDD;
     }
+    in_healthy_band = (raw_adc > SOIL_ADC_RECOVER_LOW &&
+                       raw_adc < SOIL_ADC_RECOVER_HIGH)
+                          ? 1U
+                          : 0U;
+    hw_fault_latched = (ctx->fault == SOIL_FAULT_SHORT_GND ||
+                        ctx->fault == SOIL_FAULT_OPEN_VDD)
+                           ? 1U
+                           : 0U;
 
-    /* Stage 1: 8-sample median filter */
-    ctx->med_buf[ctx->med_idx] = clamped_adc;
-    ctx->med_idx = (uint8_t)((ctx->med_idx + 1U) % SOIL_MEDIAN_WINDOW);
-    if (ctx->med_count < SOIL_MEDIAN_WINDOW) {
-        ctx->med_count++;
-    }
-    ctx->median_adc = compute_median(ctx->med_buf, ctx->med_count);
-
-    /* Stage 2: 4-sample moving average of median output */
-    ctx->ma_buf[ctx->ma_idx] = ctx->median_adc;
-    ctx->ma_idx = (uint8_t)((ctx->ma_idx + 1U) % SOIL_MA_WINDOW);
-    if (ctx->ma_count < SOIL_MA_WINDOW) {
-        ctx->ma_count++;
-    }
-    for (i = 0U; i < ctx->ma_count; ++i) {
-        sum += ctx->ma_buf[i];
-    }
-    ctx->filtered_adc = (uint16_t)((sum + (ctx->ma_count / 2U)) / ctx->ma_count);
-
-    /* Debounce hardware sensor fault */
+    /* Symmetric fault debounce & filter-poisoning prevention (FW-006) */
     if (raw_fault != SOIL_FAULT_NONE) {
+        ctx->clear_streak = 0U;
         if (ctx->pending_fault == raw_fault) {
             if (ctx->fault_streak < 255U) {
                 ctx->fault_streak++;
@@ -164,13 +202,39 @@ uint8_t soil_sensor_update(soil_sensor_t *ctx,
         if (ctx->fault_streak >= SOIL_FAULT_DEBOUNCE_CNT) {
             ctx->fault = raw_fault;
         }
+        /* Do NOT push fault-rail samples into med_buf/ma_buf.
+         * If unprimed at boot, mirror clamped reading for diagnostics/cal guard. */
+        if (ctx->med_count == 0U) {
+            ctx->median_adc = clamped_adc;
+            ctx->filtered_adc = clamped_adc;
+        }
+    } else if (hw_fault_latched) {
+        ctx->pending_fault = SOIL_FAULT_NONE;
+        ctx->fault_streak = 0U;
+        if (in_healthy_band) {
+            if (ctx->clear_streak < SOIL_FAULT_DEBOUNCE_CNT) {
+                ctx->recover_buf[ctx->clear_streak] = clamped_adc;
+                ctx->clear_streak++;
+            }
+            if (ctx->clear_streak >= SOIL_FAULT_DEBOUNCE_CNT) {
+                /* Re-seed filter buffers with the 5 clean recovery samples so
+                 * stale pre-fault readings cannot cause a spurious 0% pulse. */
+                ctx->fault = SOIL_FAULT_NONE;
+                ctx->clear_streak = 0U;
+                reset_filter_buffers(ctx);
+                for (i = 0U; i < SOIL_FAULT_DEBOUNCE_CNT; ++i) {
+                    push_filter_sample(ctx, ctx->recover_buf[i]);
+                }
+            }
+        } else {
+            /* Chatter inside hysteresis deadband (51..95 or 3995..4044) */
+            ctx->clear_streak = 0U;
+        }
     } else {
         ctx->pending_fault = SOIL_FAULT_NONE;
         ctx->fault_streak = 0U;
-        if (ctx->fault == SOIL_FAULT_SHORT_GND ||
-            ctx->fault == SOIL_FAULT_OPEN_VDD) {
-            ctx->fault = SOIL_FAULT_NONE;
-        }
+        ctx->clear_streak = 0U;
+        push_filter_sample(ctx, clamped_adc);
     }
 
     /* Two-point relative calibration mapping */

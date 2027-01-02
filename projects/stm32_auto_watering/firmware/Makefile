@@ -47,7 +47,7 @@ PORTABLE_SRCS := \
 	$(SRC_DIR)/watering_fsm.c \
 	$(SRC_DIR)/oled_ssd1306.c
 
-.PHONY: all clean test-host sim-lib size
+.PHONY: all clean test-host test-asan test-hw check-elf sim-lib size
 
 all: $(BUILD_DIR)/$(PROJECT).elf $(BUILD_DIR)/$(PROJECT).hex $(BUILD_DIR)/$(PROJECT).bin size
 
@@ -58,7 +58,7 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 	$(ARM_CC) $(ARM_CFLAGS) -c $< -o $@
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.s | $(BUILD_DIR)
-	$(ARM_CC) -mcpu=cortex-m3 -mthumb -x assembler-with-cpp -c $< -o $@
+	$(ARM_CC) -mcpu=cortex-m3 -mthumb -g -x assembler-with-cpp -c $< -o $@
 
 $(BUILD_DIR)/$(PROJECT).elf: $(ARM_OBJS) $(LDSCRIPT)
 	$(ARM_CC) $(ARM_OBJS) $(ARM_LDFLAGS) -o $@
@@ -106,6 +106,26 @@ print("Wrote $(BUILD_DIR)/size_report.json")'
 test-host: | $(BUILD_DIR)
 	$(HOST_CC) $(HOST_CFLAGS) $(TEST_DIR)/test_firmware.c $(PORTABLE_SRCS) -o $(BUILD_DIR)/test_firmware
 	./$(BUILD_DIR)/test_firmware
+
+test-asan: | $(BUILD_DIR)
+	$(HOST_CC) $(HOST_CFLAGS) -fsanitize=address,undefined -fno-omit-frame-pointer $(TEST_DIR)/test_firmware.c $(PORTABLE_SRCS) -o $(BUILD_DIR)/test_firmware_asan
+	./$(BUILD_DIR)/test_firmware_asan
+
+test-hw: | $(BUILD_DIR)
+	$(HOST_CC) -std=c11 -O2 -g -Wall -Wextra -Werror -DHW_MOCK_REGS -I$(INC_DIR) $(TEST_DIR)/test_hw_mock.c $(SRC_DIR)/stm32f103_hw.c -o $(BUILD_DIR)/test_hw_mock
+	./$(BUILD_DIR)/test_hw_mock
+
+check-elf: $(BUILD_DIR)/$(PROJECT).elf
+	$(PYTHON) -c '\
+import re, struct, subprocess; \
+out = subprocess.check_output(["arm-none-eabi-objdump", "-s", "-j", ".isr_vector", "$<"], text=True); \
+raw = bytearray(); \
+[raw.extend(bytes.fromhex("".join(tok for tok in line.split()[1:5] if re.fullmatch(r"[0-9a-fA-F]{8}", tok)))) for line in out.splitlines() if re.match(r"^\s+[0-9a-fA-F]+\s+[0-9a-fA-F]{8}", line)]; \
+words = [struct.unpack_from("<I", raw, i)[0] for i in range(0, len(raw), 4)]; \
+bad = [(i, hex(v)) for i, v in enumerate(words) if i >= 1 and v != 0 and ((v & 1) == 0 or not (0x08000000 <= v < 0x0800FC00))]; \
+assert len(words) == 59, f"Expected 59 vectors, got {len(words)}"; \
+assert not bad, f"Invalid IRQ vectors: {bad}"; \
+print(f"Vector check PASS: {len(words)} entries, all {sum(1 for i,v in enumerate(words) if i>=1 and v!=0)} non-zero handlers have Thumb LSB=1 in [0x08000000, 0x0800FC00)")'
 
 sim-lib: | $(BUILD_DIR)
 	$(HOST_CC) $(SIM_CFLAGS) -shared $(PORTABLE_SRCS) $(SRC_DIR)/sim_bridge.c -o $(BUILD_DIR)/libwatering_core.so

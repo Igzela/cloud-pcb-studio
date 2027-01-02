@@ -67,12 +67,15 @@ typedef struct {
     uint8_t  dry_alert_active;
     uint8_t  dry_alarm_enabled;
     uint8_t  auto_mode_enabled;
-    uint8_t  reserved;
+    uint8_t  dry_alert_muted;
+    uint8_t  reserved[2];
     uint32_t phase_elapsed_ms;
     uint32_t auto_total_on_ms;
     uint16_t episode_pulse_count;
     uint16_t reserved2;
 } sil_step_result_t;
+
+_Static_assert(sizeof(sil_step_result_t) == 40U, "sil_step_result_t ABI size must be 40 bytes");
 
 void sil_step(uint16_t raw_adc,
               uint8_t key_event,
@@ -90,6 +93,7 @@ void sil_step(uint16_t raw_adc,
     in.moisture_x10 = g_sil.sensor.moisture_x10;
     in.filtered_adc = g_sil.sensor.filtered_adc;
     in.sensor_fault = s_fault;
+    in.sensor_ready = soil_sensor_is_ready(&g_sil.sensor);
     in.key_event    = key_event;
 
     watering_fsm_step(&g_sil.fsm, &in, dt_ms, &g_sil.last_out);
@@ -114,7 +118,9 @@ void sil_step(uint16_t raw_adc,
         res->dry_alert_active    = g_sil.last_out.dry_alert_active;
         res->dry_alarm_enabled   = g_sil.fsm.cfg.dry_alarm_enabled;
         res->auto_mode_enabled   = g_sil.fsm.cfg.auto_mode_enabled;
-        res->reserved            = 0U;
+        res->dry_alert_muted     = g_sil.last_out.dry_alert_muted;
+        res->reserved[0]         = 0U;
+        res->reserved[1]         = 0U;
         res->phase_elapsed_ms    = g_sil.last_out.phase_elapsed_ms;
         res->auto_total_on_ms    = g_sil.last_out.auto_total_on_ms;
         res->episode_pulse_count = g_sil.last_out.episode_pulse_count;

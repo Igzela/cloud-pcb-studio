@@ -64,10 +64,16 @@ typedef enum {
     FSM_EVT_MANUAL_LONG  = 8
 } fsm_key_event_t;
 
+/* Safety timing & alert hysteresis constants */
+#define FSM_MENU_TIMEOUT_MS      60000UL  /* Auto-cancel idle menu without saving (FW-013) */
+#define FSM_FAULT_CLEAR_HOLD_MS  2000UL   /* Pause before auto-start after timeout clear (FW-013) */
+#define FSM_DRY_MUTE_CLEAR_HYST  30U      /* 3.0% above low_th clears RAM dry mute (FW-007) */
+
 typedef struct {
     uint16_t moisture_x10;   /* 0..1000 relative moisture reference value */
     uint16_t filtered_adc;   /* Current filtered ADC (for two-point cal) */
     uint8_t  sensor_fault;   /* soil_fault_t from soil_sensor.h */
+    uint8_t  sensor_ready;   /* 1 once sensor filter is primed & fault-free (FW-004) */
     uint8_t  key_event;      /* fsm_key_event_t */
 } fsm_inputs_t;
 
@@ -81,8 +87,10 @@ typedef struct {
     uint8_t  buzzer_on;           /* 1 -> PB0 high (Q2 ON) */
     uint8_t  led_dry_on;          /* 1 -> PB1 low (red LED ON) */
     uint8_t  led_auto_on;         /* 1 -> PB10 low (auto LED ON) */
-    uint8_t  dry_alert_active;    /* 1 when moisture < low_th && dry_alarm_enabled */
+    uint8_t  dry_alert_active;    /* 1 when moisture < low_th && enabled && !muted */
+    uint8_t  dry_alert_muted;     /* 1 when RAM-only UP:MUTE active for this episode */
     uint8_t  save_requested;      /* 1 when caller should persist ctx->cfg to Flash */
+    uint8_t  save_error;          /* 1 if last Flash save failed (FW-005) */
 
     uint16_t moisture_x10;
     uint8_t  moisture_pct;
@@ -101,12 +109,16 @@ typedef struct {
     uint8_t  fault_flags;
     uint8_t  last_stop_reason;
     uint8_t  save_requested;
+    uint8_t  save_error;
+    uint8_t  dry_alert_muted;     /* RAM-only mute for current dry episode (FW-007) */
 
     uint32_t phase_elapsed_ms;
     uint32_t auto_total_on_ms;
     uint32_t alert_blink_ms;
+    uint32_t menu_idle_ms;        /* Menu inactivity timer (FW-013) */
+    uint32_t fault_clear_hold_ms; /* Post-clear settle hold (FW-013) */
     uint16_t episode_pulse_count;
-    uint8_t  cal_feedback_err;    /* 1 if last capture rejected (span < 100) */
+    uint8_t  cal_feedback_err;    /* 1 if last capture rejected (span < 100 or fault) */
 } watering_fsm_t;
 
 void watering_fsm_init(watering_fsm_t *ctx, const watering_config_t *initial_cfg);
@@ -119,6 +131,9 @@ void watering_fsm_step(watering_fsm_t *ctx,
 
 /* Clear pending save_requested flag after caller writes Flash. */
 void watering_fsm_ack_save(watering_fsm_t *ctx);
+
+/* Report Flash persistence status to UI banner (FW-005). */
+void watering_fsm_set_save_error(watering_fsm_t *ctx, uint8_t err);
 
 /* Helper: return human-readable short state name for OLED/UART/logs. */
 const char *watering_state_name(uint8_t state);

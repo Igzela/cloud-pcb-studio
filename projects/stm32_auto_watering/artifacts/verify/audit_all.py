@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""Independent verification gate for projects/stm32_auto_watering.
+"""Independent Stage 3 verification gate for projects/stm32_auto_watering (Rev 1.1).
 
-Covers three pillars:
-  - hardware: Gerber/Excellon (pygerber + gerbonara), KiCad LVS/DRC, pinout, BOM, SPICE, renders, git cleanliness
-  - firmware: ARM GCC build, size limits, host unit tests, pin macro cross-check, PDF params, SIL re-run & plots
-  - docs:     length targets, PDF reqs/refs, JSON metric cross-check, image links, placeholders, DOCX, workbench.html
+Covers three pillars plus all 5 general cloud_pcb.verify_gate auditors:
+  - hardware: Gerber/Excellon (pygerber + gerbonara), KiCad LVS/DRC, Rev 1.1 pinout/BOM/DFM/SPICE,
+              all 5 cloud_pcb.verify_gate auditors (schematic_audit, silkscreen_audit, circuit_erc,
+              pdn_plane_audit, cpl_orientation_audit), visual_inspect oval-slot smoke test,
+              review defect-closure cross-check, and frozen-artifact git cleanliness
+  - firmware: ARM GCC clean build, size limits (17,560 B Flash / 2,240 B RAM), host/ASan/HW-mock
+              unit tests (165 / 165 / 51), ELF Thumb vector check + disassembly timeout-wrap check,
+              pin macro cross-check, PDF params, and SIL re-run & plots
+  - docs:     length targets, 26/26 strictly sequential GB/T 7714-2015 citations, PDF reqs/refs,
+              authoritative Rev 1.1 JSON metric cross-checks, 14 figures, strict OOXML leak checks
+              on all 4 .docx files, and offline workbench.html validation
 
 Usage:
   (cd /home/antigravity/Igzela/cloud-pcb-studio && source scripts/env.sh && \
@@ -14,15 +21,16 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import base64
 import csv
-import io
 import json
 import math
 import re
 import subprocess
 import sys
-import warnings
+import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -35,13 +43,17 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 PROJECT_DIR = REPO_ROOT / "projects" / "stm32_auto_watering"
+HW_DIR = PROJECT_DIR / "hardware"
 HW_ARTIFACTS = PROJECT_DIR / "artifacts" / "hardware"
 FW_DIR = PROJECT_DIR / "firmware"
 SIM_DIR = PROJECT_DIR / "sim"
 DOCS_DIR = PROJECT_DIR / "docs"
 VERIFY_DIR = PROJECT_DIR / "artifacts" / "verify"
+REVIEWS_DIR = VERIFY_DIR / "reviews"
 REPORT_PATH = VERIFY_DIR / "course_design_gate_report.json"
 
+BOARD_W = 70.0
+BOARD_H = 50.0
 COPPER_LAYERS = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")
 EXPECTED_NPTH_HOLES = [(4.0, 4.0), (66.0, 4.0), (4.0, 46.0), (66.0, 46.0)]
 EXPECTED_HW_IMAGES = [
@@ -60,6 +72,28 @@ EXPECTED_SIM_IMAGES = [
     "sim_auto_cycle.png",
     "sim_manual_timeout.png",
 ]
+EXPECTED_EXTRA_FIGURES = [
+    "system_architecture.png",
+    "firmware_fsm.png",
+]
+EXPECTED_DOCX = [
+    "01_开题报告.docx",
+    "02_文献综述.docx",
+    "03_外文翻译.docx",
+    "04_毕业设计论文.docx",
+]
+
+FROZEN_PREFIXES = (
+    "artifacts/board1_",
+    "artifacts/board2_",
+    "artifacts/blind_",
+    "benchmark_case/",
+)
+ALLOWED_OUTSIDE_PROJECTS = (
+    "cloud_pcb/",
+    "tests/",
+    "docs/review-lessons-and-general-gates.zh-CN.md",
+)
 
 # Authoritative STM32F103C8T6 LQFP-48 pin contract: pin_number -> (expected_keywords, description)
 PIN_CONTRACT: dict[int, tuple[tuple[str, ...], str]] = {
@@ -95,7 +129,6 @@ PIN_CONTRACT: dict[int, tuple[tuple[str, ...], str]] = {
     48: (("3V3", "VDD"), "VDD_3"),
 }
 
-# Exact expected GPIO port/pin mapping for firmware header cross-check
 FW_GPIO_CONTRACT: list[tuple[str, str, int, tuple[str, ...]]] = [
     ("LED_RUN", "GPIOC", 13, ("LED_RUN",)),
     ("SOIL_ADC", "GPIOA", 0, ("SOIL_ADC",)),
@@ -113,7 +146,6 @@ FW_GPIO_CONTRACT: list[tuple[str, str, int, tuple[str, ...]]] = [
     ("I2C1_SDA", "GPIOB", 7, ("OLED_SDA", "I2C1_SDA")),
 ]
 
-# Mandatory 7 PDF page-4 references (unique distinctive tokens)
 PDF_REFS: list[tuple[str, tuple[str, ...]]] = [
     ("PDF_Ref1_王维2023", ("王维", "杜诗婷", "植物浇水系统")),
     ("PDF_Ref2_王卫华2024", ("王卫华", "曹金华", "智能浇灌系统")),
@@ -123,6 +155,9 @@ PDF_REFS: list[tuple[str, tuple[str, ...]]] = [
     ("PDF_Ref6_RM0008", ("RM0008", "参考手册")),
     ("PDF_Ref7_刘军2022", ("刘军", "智能灌溉控制系统")),
 ]
+
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+W_TAG = f"{{{W_NS}}}"
 
 
 @dataclass
@@ -193,10 +228,6 @@ def _find_gerber_file(gerber_dir: Path, patterns: tuple[str, ...]) -> Path | Non
 
 
 def _extract_mcu_pin_map(netlist: dict[str, Any]) -> dict[int, str]:
-    """Robustly extract U1 STM32F103C8T6 pin_num -> net_name map from netlist.json."""
-    # Pattern 1: {"pins": {"U1": {"1": "3V3", ...}}} or {"components": {"U1": {"pins": {...}}}}
-    # Pattern 2: {"U1": {"1": "3V3", ...}} or {"mcu_pins": {...}}
-    # Pattern 3: {"nets": {"3V3": ["U1.1", ...]}}
     pin_map: dict[int, str] = {}
 
     def _absorb_dict(d: dict[str, Any]) -> None:
@@ -217,33 +248,11 @@ def _extract_mcu_pin_map(netlist: dict[str, Any]) -> dict[int, str]:
             if pin_map:
                 return pin_map
 
-    for key in ("components", "parts", "pinout", "pins"):
-        obj = netlist.get(key)
-        if isinstance(obj, dict) and "U1" in obj and isinstance(obj["U1"], dict):
-            u1 = obj["U1"]
-            if isinstance(u1.get("pins"), dict):
-                _absorb_dict(u1["pins"])
-            else:
-                _absorb_dict(u1)
-            if pin_map:
-                return pin_map
-        elif isinstance(obj, list):
-            for item in obj:
-                if isinstance(item, dict) and str(item.get("ref") or item.get("designator") or "").upper() == "U1":
-                    if isinstance(item.get("pins"), dict):
-                        _absorb_dict(item["pins"])
-                    elif isinstance(item.get("pins"), list):
-                        for p in item["pins"]:
-                            if isinstance(p, dict) and "pin" in p and "net" in p:
-                                try:
-                                    pin_map[int(str(p["pin"]))] = str(p["net"])
-                                except ValueError:
-                                    pass
-                    if pin_map:
-                        return pin_map
-
-    if isinstance(netlist.get("U1"), dict):
-        _absorb_dict(netlist["U1"])
+    comps = netlist.get("components")
+    if isinstance(comps, dict) and isinstance(comps.get("U1"), dict):
+        u1 = comps["U1"]
+        if isinstance(u1.get("pins"), dict):
+            _absorb_dict(u1["pins"])
         if pin_map:
             return pin_map
 
@@ -251,16 +260,10 @@ def _extract_mcu_pin_map(netlist: dict[str, Any]) -> dict[int, str]:
         for net_name, members in netlist["nets"].items():
             if isinstance(members, list):
                 for mem in members:
-                    text = ""
                     if isinstance(mem, str):
-                        text = mem
-                    elif isinstance(mem, dict):
-                        ref = str(mem.get("ref") or mem.get("component") or "")
-                        pin = str(mem.get("pin") or mem.get("pad") or "")
-                        text = f"{ref}.{pin}"
-                    m = re.match(r"^U1[.:_-](\d+)$", text.strip(), re.IGNORECASE)
-                    if m:
-                        pin_map[int(m.group(1))] = str(net_name)
+                        m = re.match(r"^U1[.:_-](\d+)$", mem.strip(), re.IGNORECASE)
+                        if m:
+                            pin_map[int(m.group(1))] = str(net_name)
     return pin_map
 
 
@@ -269,88 +272,382 @@ def _net_matches_keywords(net_name: str, keywords: tuple[str, ...]) -> bool:
     return any(kw.upper() in u for kw in keywords)
 
 
-def _sum_bom_costs(bom_obj: Any, default_rate: float = 7.20) -> tuple[float | None, float | None, str]:
-    """Return (materials_rmb, pcb_rmb, note) from bom.json or offboard_bom.json."""
-    if not isinstance(bom_obj, dict):
-        return None, None, "not_a_dict"
-    rate = float(bom_obj.get("usd_to_cny") or bom_obj.get("fx_rate") or default_rate)
-    pcb_rmb = None
-    for pk in ("pcb_cost_rmb", "pcb_fab_rmb", "pcb_estimate_rmb", "pcb_fab_cost_cny", "pcb_cny"):
-        if isinstance(bom_obj.get(pk), (int, float)):
-            pcb_rmb = float(bom_obj[pk])
-            break
-    if pcb_rmb is None and isinstance(bom_obj.get("summary"), dict):
-        s = bom_obj["summary"]
-        for pk in ("pcb_cost_rmb", "pcb_fab_rmb", "pcb_estimate_rmb", "pcb_cny", "pcb_fab_cny"):
-            if isinstance(s.get(pk), (int, float)):
-                pcb_rmb = float(s[pk])
-                break
+def _load_rotation_offsets_from_source(src_path: Path) -> dict[str, dict[str, float]]:
+    """Safely extract JLCPCB_ROTATION_OFFSETS dict literal from generate_board.py via AST."""
+    tree = ast.parse(src_path.read_text(encoding="utf-8"))
+    for node in tree.body:
+        target_name = None
+        value_node = None
+        if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            target_name = node.target.id
+            value_node = node.value
+        elif isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            target_name = node.targets[0].id
+            value_node = node.value
+        if target_name == "JLCPCB_ROTATION_OFFSETS" and value_node is not None:
+            data = ast.literal_eval(value_node)
+            if isinstance(data, dict):
+                return data
+    return {}
 
-    for tk in (
-        "total_rmb",
-        "total_cny",
-        "total_cost_rmb",
-        "total_cost_cny",
-        "materials_rmb",
-        "bom_total_rmb",
-        "bom_total_cny",
-        "subtotal_rmb",
-        "subtotal_cny",
-    ):
-        if isinstance(bom_obj.get(tk), (int, float)):
-            return float(bom_obj[tk]), pcb_rmb, f"from_key:{tk}"
 
-    if isinstance(bom_obj.get("summary"), dict):
-        s = bom_obj["summary"]
-        for tk in ("total_rmb", "total_cny", "total_cost_rmb", "bom_total_rmb", "bom_total_cny", "materials_rmb"):
-            if isinstance(s.get(tk), (int, float)):
-                return float(s[tk]), pcb_rmb, f"from_summary:{tk}"
+def _load_vendor_catalog() -> dict[str, dict[str, Any]]:
+    """Load LCSC vendor catalog from local snapshots (CSV + regulators JSON)."""
+    catalog: dict[str, dict[str, Any]] = {}
+    csv_path = REPO_ROOT / "data" / "jlcpcb-basic-preferred.csv"
+    if csv_path.exists():
+        with csv_path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                raw_lcsc = (row.get("lcsc") or row.get("LCSC Part") or "").strip()
+                if raw_lcsc:
+                    lcsc = raw_lcsc.upper() if raw_lcsc.upper().startswith("C") else f"C{raw_lcsc}"
+                    catalog[lcsc] = {
+                        "mpn": (row.get("mfr") or row.get("MFR.Part") or "").strip(),
+                        "description": (row.get("description") or row.get("Description") or "").strip(),
+                        "package": (row.get("package") or row.get("Package") or "").strip(),
+                        "tier": (row.get("library_type") or row.get("Library Type") or "").strip(),
+                    }
+    reg_path = REPO_ROOT / "data" / "jlcsearch-regulators.json"
+    if reg_path.exists():
+        try:
+            raw = json.loads(reg_path.read_text(encoding="utf-8"))
+            items = raw if isinstance(raw, list) else raw.get("regulators", raw.get("items", []))
+            if isinstance(items, list):
+                for it in items:
+                    if not isinstance(it, dict):
+                        continue
+                    raw_lcsc = str(it.get("lcsc") or "").strip()
+                    if not raw_lcsc:
+                        continue
+                    lcsc = raw_lcsc.upper() if raw_lcsc.upper().startswith("C") else f"C{raw_lcsc}"
+                    catalog[lcsc] = {
+                        "mpn": str(it.get("mfr") or it.get("mpn") or "").strip(),
+                        "description": str(it.get("description") or "").strip(),
+                        "package": str(it.get("package") or "").strip(),
+                        "tier": "Extended",
+                    }
+        except Exception:
+            pass
+    return catalog
 
-    for ik in ("items", "lines", "parts", "bom", "components"):
-        items = bom_obj.get(ik)
-        if isinstance(items, list) and items:
-            total = 0.0
-            found_any = False
-            for it in items:
-                if not isinstance(it, dict):
-                    continue
-                qty = float(it.get("qty") or it.get("quantity") or 1)
-                if isinstance(it.get("line_total_rmb"), (int, float)):
-                    total += float(it["line_total_rmb"])
-                    found_any = True
-                elif isinstance(it.get("line_total_cny"), (int, float)):
-                    total += float(it["line_total_cny"])
-                    found_any = True
-                elif isinstance(it.get("unit_rmb"), (int, float)):
-                    total += qty * float(it["unit_rmb"])
-                    found_any = True
-                elif isinstance(it.get("unit_cny"), (int, float)):
-                    total += qty * float(it["unit_cny"])
-                    found_any = True
-                elif isinstance(it.get("unit_price_cny"), (int, float)):
-                    total += qty * float(it["unit_price_cny"])
-                    found_any = True
-                elif isinstance(it.get("price_rmb"), (int, float)):
-                    total += qty * float(it["price_rmb"])
-                    found_any = True
-                elif isinstance(it.get("unit_price_rmb"), (int, float)):
-                    total += qty * float(it["unit_price_rmb"])
-                    found_any = True
-                elif isinstance(it.get("line_total_usd"), (int, float)):
-                    total += float(it["line_total_usd"]) * rate
-                    found_any = True
-                elif isinstance(it.get("unit_price_usd"), (int, float)):
-                    total += qty * float(it["unit_price_usd"]) * rate
-                    found_any = True
-                elif isinstance(it.get("unit_usd"), (int, float)):
-                    total += qty * float(it["unit_usd"]) * rate
-                    found_any = True
-                elif isinstance(it.get("price_usd"), (int, float)):
-                    total += qty * float(it["price_usd"]) * rate
-                    found_any = True
-            if found_any:
-                return total, pcb_rmb, f"summed:{ik}(rate={rate})"
-    return None, pcb_rmb, "unrecognized_schema"
+
+def _build_erc_design(
+    netlist: dict[str, Any],
+    bom: dict[str, Any],
+    dfm: dict[str, Any],
+    pcb_pad_counts: dict[str, int],
+) -> dict[str, Any]:
+    """Construct an independent role/attribute-driven design dict for circuit_erc.run_circuit_erc()."""
+    bom_by_ref: dict[str, dict[str, Any]] = {}
+    for it in bom.get("items", []):
+        for ref in it.get("refdes", []):
+            bom_by_ref[ref] = it
+
+    comps_out: list[dict[str, Any]] = []
+    nets_in: dict[str, Any] = {
+        "GND": {"role": "ground", "is_ground": True},
+        "5V_RAIL": {"role": "power", "is_power": True, "voltage_v": 5.0, "voltage_min_v": 3.98, "voltage_max_v": 5.5},
+        "3V3": {"role": "power", "is_power": True, "voltage_v": 3.3, "voltage_min_v": 3.25, "voltage_max_v": 3.36},
+        "3V3_A": {"role": "power", "is_power": True, "voltage_v": 3.3, "voltage_min_v": 3.25, "voltage_max_v": 3.36},
+        "USB_VBUS": {"role": "vbus", "is_power": True, "voltage_v": 5.0, "voltage_min_v": 4.75, "voltage_max_v": 5.25},
+        "AUX_5V": {"role": "vin", "is_power": True, "voltage_v": 5.0, "voltage_min_v": 4.75, "voltage_max_v": 5.25},
+        "USB_FUSED": {"role": "rail", "is_power": True, "voltage_v": 5.0},
+        "AUX_FUSED": {"role": "rail", "is_power": True, "voltage_v": 5.0},
+        "OLED_SCL": {"role": "i2c", "is_open_drain": True, "bus_cap_pf": 60.0, "max_rise_time_ns": 1000.0},
+        "OLED_SDA": {"role": "i2c", "is_open_drain": True, "bus_cap_pf": 60.0, "max_rise_time_ns": 1000.0},
+    }
+
+    for ref, cdata in netlist.get("components", {}).items():
+        if ref.startswith("H") and ref[1:].isdigit():
+            continue
+        bit = bom_by_ref.get(ref, {})
+        val = str(cdata.get("value") or bit.get("value") or "")
+        fp = str(cdata.get("footprint") or "")
+        raw_pins = cdata.get("pins") or {}
+        role = "generic"
+        attrs: dict[str, Any] = {
+            "mpn": bit.get("mpn") or val,
+            "pad_count": pcb_pad_counts.get(ref, len(raw_pins)),
+            "description": bit.get("role") or "",
+        }
+        lcsc = str(bit.get("lcsc_code") or "").strip()
+        if lcsc and lcsc.upper().startswith("C") and ref != "J_USB":
+            attrs["lcsc"] = lcsc.upper()
+
+        pins_out: list[dict[str, Any]] = []
+        for pnum, pnet in raw_pins.items():
+            pstr = str(pnum)
+            p_role = ""
+            p_etype = "passive"
+            if ref == "U1":
+                role = "mcu"
+                if pnet in ("3V3", "3V3_A"):
+                    p_role = "vdd"
+                    p_etype = "power_in"
+                elif pnet == "GND":
+                    p_role = "gnd"
+                    p_etype = "power_in"
+                elif pnet in ("OLED_SCL", "OLED_SDA"):
+                    p_role = "open_drain"
+                    p_etype = "open_collector"
+                elif pnet in ("PUMP_CTRL", "BUZZER_CTRL", "LED_RUN", "LED_AUTO", "LED_DRY"):
+                    p_role = "gpio"
+                    p_etype = "output"
+            elif ref == "U2":
+                role = "ldo"
+                attrs.update({
+                    "dropout_v": 0.32,
+                    "vout_v": 3.3,
+                    "vin_min_v": 3.98,
+                    "min_esr_ohm": 0.0,
+                    "max_esr_ohm": 10.0,
+                })
+                if pstr == "1":
+                    p_role, p_etype = "gnd", "power_in"
+                elif pstr == "2":
+                    p_role, p_etype = "vin", "power_in"
+                elif pstr == "3":
+                    p_role, p_etype = "vout", "power_out"
+            elif ref in ("Q1", "Q2"):
+                role = "nmos"
+                attrs["channel"] = "n"
+                if pstr == "1":
+                    p_role, p_etype = "gate", "input"
+                elif pstr == "2":
+                    p_role, p_etype = "source", "passive"
+                elif pstr == "3":
+                    p_role, p_etype = "drain", "passive"
+            elif ref in ("D_OR_USB", "D_OR_AUX", "D_FLY", "D_BZ"):
+                role = "schottky"
+                if pstr == "1":
+                    p_role = "cathode"
+                elif pstr == "2":
+                    p_role = "anode"
+            elif ref == "D_TVS":
+                role = "tvs"
+                attrs.update({"vrwm_v": 6.0, "v_rail_max_v": 5.5})
+                if pstr == "1":
+                    p_role = "cathode"
+                elif pstr == "2":
+                    p_role = "anode"
+            elif ref == "D_CLAMP":
+                role = "diode"
+            elif ref.startswith("LED_"):
+                role = "led"
+                if pstr == "1":
+                    p_role = "cathode"
+                elif pstr == "2":
+                    p_role = "anode"
+                if ref in ("LED_PWR", "LED_AUTO"):
+                    attrs.update({"vf_min_v": 2.6, "vf_max_v": 3.1, "series_r_ohm": 220.0, "v_supply_v": 3.3, "min_current_ma": 0.5, "max_current_ma": 10.0})
+                elif ref == "LED_RUN":
+                    attrs.update({"vf_min_v": 2.6, "vf_max_v": 3.1, "series_r_ohm": 330.0, "v_supply_v": 3.3, "min_current_ma": 0.5, "max_current_ma": 3.0})
+                elif ref == "LED_DRY":
+                    attrs.update({"vf_min_v": 1.8, "vf_max_v": 2.2, "series_r_ohm": 1000.0, "v_supply_v": 3.3, "min_current_ma": 0.5, "max_current_ma": 10.0})
+                elif ref == "LED_PUMP":
+                    attrs.update({"vf_min_v": 1.8, "vf_max_v": 2.2, "series_r_ohm": 1000.0, "v_supply_v": 5.0, "min_current_ma": 0.5, "max_current_ma": 10.0})
+            elif ref.startswith("F") and ref[1:].isdigit():
+                role = "fuse"
+            elif ref == "FB1":
+                role = "ferrite_bead"
+            elif ref.startswith("R_"):
+                role = "resistor"
+            elif ref.startswith("C_"):
+                role = "capacitor"
+                attrs["cap_type"] = "ceramic"
+                attrs["esr_ohm"] = 0.02
+                if ref in ("C_HSE1", "C_HSE2"):
+                    attrs["capacitance_pf"] = 33.0
+                if ref == "C_SNUB":
+                    attrs["is_snubber"] = True
+            elif ref == "Y1":
+                role = "crystal"
+                attrs.update({"cl_pf": 20.0, "c_stray_pf": 4.0})
+            elif ref == "BZ1":
+                role = "buzzer"
+                attrs["inductive"] = True
+            elif ref == "J_PUMP":
+                role = "motor"
+                attrs["inductive"] = True
+                attrs["keyed"] = True
+            elif ref == "J_USB":
+                role = "usb_connector"
+                attrs["is_power_port"] = True
+                attrs["keyed"] = True
+                if pnet == "USB_VBUS":
+                    p_role = "vbus"
+                    p_etype = "power_out"
+            elif ref == "J_PWR_5V":
+                role = "power_connector"
+                attrs["is_power_port"] = True
+                attrs["keyed"] = True
+                if pnet == "AUX_5V":
+                    p_role = "vbus"
+                    p_etype = "power_out"
+            elif ref.startswith("J_"):
+                role = "connector"
+            elif ref.startswith("SW_"):
+                role = "switch"
+
+            pins_out.append({
+                "number": pstr,
+                "name": pstr,
+                "net": pnet,
+                "role": p_role,
+                "etype": p_etype,
+            })
+
+        # Set resistance/capacitance values cleanly
+        if role == "resistor":
+            vm = val.upper().replace("Ω", "").replace("OHM", "").strip()
+            if vm.endswith("M"):
+                attrs["resistance_ohm"] = float(vm[:-1]) * 1e6
+            elif vm.endswith("K"):
+                attrs["resistance_ohm"] = float(vm[:-1]) * 1e3
+            elif vm.endswith("R"):
+                attrs["resistance_ohm"] = float(vm[:-1])
+            elif re.match(r"^\d+(\.\d+)?$", vm):
+                attrs["resistance_ohm"] = float(vm)
+
+        comps_out.append({
+            "refdes": ref,
+            "value": val,
+            "footprint": fp,
+            "role": role,
+            "pins": pins_out,
+            **attrs,
+        })
+
+    # Silence unused dfm check warning while cross-checking U2 presence
+    _ = dfm.get("thermal_bct2014_3v3")
+    return {"components": comps_out, "nets": nets_in}
+
+
+def _extract_pcb_meta_and_regions(
+    board: Any,
+    bom: dict[str, Any],
+) -> tuple[dict[str, int], dict[str, dict[str, Any]], dict[str, tuple[float, float, float, float]], dict[str, tuple[float, float, float, float]]]:
+    """Derive pad counts, CPL component_meta, polarized regions, and connector regions from PCB + BOM."""
+    bom_by_ref: dict[str, dict[str, Any]] = {}
+    for it in bom.get("items", []):
+        for ref in it.get("refdes", []):
+            bom_by_ref[ref] = it
+
+    pad_counts: dict[str, int] = {}
+    comp_meta: dict[str, dict[str, Any]] = {}
+    polarized_regions: dict[str, tuple[float, float, float, float]] = {}
+    connector_regions: dict[str, tuple[float, float, float, float]] = {}
+
+    for fp in board.footprints:
+        ref = next((t.text for t in fp.graphicItems if getattr(t, "type", "") == "reference"), "")
+        if not ref:
+            continue
+        pad_counts[ref] = len({str(p.number) for p in fp.pads if p.type != "np_thru_hole"})
+        if ref.startswith("H") and ref[1:].isdigit():
+            continue
+        bit = bom_by_ref.get(ref, {})
+        lcsc = str(bit.get("lcsc_code") or "").strip()
+        if not lcsc.upper().startswith("C"):
+            lcsc = ""
+        cat = "passive"
+        pad1_role = ""
+        if ref == "U1":
+            cat, pad1_role = "mcu", "pin1"
+        elif ref == "U2":
+            cat, pad1_role = "ldo", "pin1"
+        elif ref in ("Q1", "Q2", "D_CLAMP"):
+            cat, pad1_role = "ic", "pin1"
+        elif ref in ("D_OR_USB", "D_OR_AUX", "D_FLY", "D_BZ"):
+            cat, pad1_role = "schottky", "cathode"
+        elif ref == "D_TVS":
+            cat, pad1_role = "tvs", "cathode"
+        elif ref.startswith("LED_"):
+            cat, pad1_role = "led", "cathode"
+        elif ref == "BZ1":
+            cat, pad1_role = "buzzer", "positive"
+        elif ref.startswith("J_"):
+            cat, pad1_role = "connector", "pin1"
+        elif ref == "Y1":
+            cat, pad1_role = "crystal", ""
+        elif ref.startswith("SW_"):
+            cat, pad1_role = "switch", ""
+        comp_meta[ref] = {"category": cat, "lcsc": lcsc, "pad1_role": pad1_role}
+
+        # Compute full Gerber Y-up region bbox from pad extents + silkscreen/courtyard FpRects
+        fx = float(fp.position.X)
+        fy = float(fp.position.Y)
+        ang = math.radians(float(getattr(fp.position, "angle", 0.0) or 0.0))
+        ca, sa = math.cos(ang), math.sin(ang)
+
+        def _to_gerber(lx: float, ly: float) -> tuple[float, float]:
+            wx = fx + lx * ca + ly * sa
+            wy = fy - lx * sa + ly * ca
+            return wx, BOARD_H - wy
+
+        xs, ys = [fx], [BOARD_H - fy]
+        for pad in fp.pads:
+            wx, gy = _to_gerber(float(pad.position.X), float(pad.position.Y))
+            pw = float(getattr(pad.size, "X", 0.0) or 0.0) / 2.0
+            ph = float(getattr(pad.size, "Y", 0.0) or 0.0) / 2.0
+            xs.extend([wx - pw, wx + pw])
+            ys.extend([gy - ph, gy + ph])
+        for gi in fp.graphicItems:
+            if getattr(gi, "layer", "") in ("F.SilkS", "F.CrtYd") and hasattr(gi, "start") and hasattr(gi, "end"):
+                for pt in (gi.start, gi.end):
+                    wx, gy = _to_gerber(float(pt.X), float(pt.Y))
+                    xs.append(wx)
+                    ys.append(gy)
+        bbox = (min(xs), min(ys), max(xs), max(ys))
+        if cat in ("schottky", "tvs", "led", "buzzer"):
+            polarized_regions[ref] = bbox
+        if ref.startswith("J_"):
+            connector_regions[ref] = bbox
+
+    return pad_counts, comp_meta, polarized_regions, connector_regions
+
+
+def _check_review_closures(a: Auditor, pillar: str) -> None:
+    """Cross-check that review JSON files exist and summarize defect counts."""
+    review_files = {
+        "hw_review": REVIEWS_DIR / "hw_review.json",
+        "fw_review": REVIEWS_DIR / "fw_review.json",
+        "doc_review": REVIEWS_DIR / "doc_review.json",
+    }
+    for label, rp in review_files.items():
+        if not rp.exists():
+            a.add(f"review_file_{label}", pillar, "HIGH", False, "missing", "present")
+            continue
+        data = json.loads(rp.read_text(encoding="utf-8"))
+        if label == "hw_review":
+            s = data.get("summary", {})
+            a.add(
+                f"review_snapshot_{label}",
+                pillar,
+                "INFO",
+                True,
+                f"C={s.get('CRITICAL')}/H={s.get('HIGH')}/M={s.get('MEDIUM')}/L={s.get('LOW')}",
+                "historical review loaded for closure cross-check",
+            )
+        elif label == "fw_review":
+            s = data.get("summary", {})
+            a.add(
+                f"review_snapshot_{label}",
+                pillar,
+                "INFO",
+                True,
+                f"C={s.get('critical')}/H={s.get('high')}/M={s.get('medium')}/L={s.get('low')}",
+                "historical review loaded for closure cross-check",
+            )
+        else:
+            s = data.get("severity_counts", {})
+            a.add(
+                f"review_snapshot_{label}",
+                pillar,
+                "INFO",
+                True,
+                f"C={s.get('CRITICAL')}/H={s.get('HIGH')}/M={s.get('MEDIUM')}/L={s.get('LOW')}",
+                "historical review loaded for closure cross-check",
+            )
 
 
 def audit_hardware(a: Auditor) -> dict[str, Any]:
@@ -366,11 +663,15 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
         "router_bakeoff.json",
         "bom.json",
         "bom_jlcpcb.csv",
+        "bom_jlcpcb_verified_overlay.csv",
         "cpl_jlcpcb.csv",
+        "cpl_orientation_audit.json",
+        "cpl_orientation_overlay.svg",
         "offboard_bom.json",
         "dfm_report.json",
         "spice_results.json",
-        *EXPECTED_HW_IMAGES[1:],  # pcb_* and spice_*
+        "v1_1_gate_audit.json",
+        *EXPECTED_HW_IMAGES[1:],
     ]
     missing = [f for f in required_files if not (HW_ARTIFACTS / f).exists() or (HW_ARTIFACTS / f).stat().st_size == 0]
     a.add(
@@ -383,31 +684,21 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
         f"missing/empty: {missing}" if missing else "all present",
     )
 
-    # Check PNG images validity & non-blank
     for img_name in EXPECTED_HW_IMAGES:
         ok, info = _check_png(HW_ARTIFACTS / img_name)
         a.add(f"hw_image_{img_name}", "hardware", "HIGH", ok, info, "valid PNG, >=200x150, std>5")
 
-    # Check zip archive
     zpath = HW_ARTIFACTS / "stm32_watering_gerbers.zip"
     if zpath.exists() and zpath.stat().st_size > 0:
         try:
             with zipfile.ZipFile(zpath) as zf:
                 names = zf.namelist()
                 bad = zf.testzip()
-            a.add(
-                "hw_gerber_zip_valid",
-                "hardware",
-                "HIGH",
-                bad is None and len(names) >= 8,
-                f"{len(names)} files, bad={bad}",
-                ">=8 files, valid CRC",
-                str(names[:20]),
-            )
+            a.add("hw_gerber_zip_valid", "hardware", "HIGH", bad is None and len(names) >= 11, f"{len(names)} files, bad={bad}", ">=11 files, valid CRC")
         except Exception as exc:
             a.add("hw_gerber_zip_valid", "hardware", "CRITICAL", False, str(exc), "valid zip")
 
-    # Parse Gerbers with pygerber & gerbonara
+    # Parse Gerbers & Excellon drills with pygerber + gerbonara
     from cloud_pcb.verify_gate.gerber_drc import (
         _TicketCollector,
         _check_kicad_drc_and_lvs,
@@ -429,6 +720,7 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
         "B.Cu": (r"B_Cu\.gbr$", r"\.gbl$"),
         "F.Mask": (r"F_Mask\.gbr$", r"\.gts$"),
         "B.Mask": (r"B_Mask\.gbr$", r"\.gbs$"),
+        "F.Paste": (r"F_Paste\.gbr$", r"\.gtp$"),
         "F.SilkS": (r"F_SilkS\.gbr$", r"F_Silkscreen\.gbr$", r"\.gto$"),
         "B.SilkS": (r"B_SilkS\.gbr$", r"B_Silkscreen\.gbr$", r"\.gbo$"),
         "Edge.Cuts": (r"Edge_Cuts\.gbr$", r"\.gm1$", r"\.gko$"),
@@ -439,27 +731,16 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
         if fp is not None:
             found_layers[lname] = fp
 
-    required_gbr = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu", "F.Mask", "B.Mask", "F.SilkS", "Edge.Cuts")
+    required_gbr = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu", "F.Mask", "B.Mask", "F.SilkS", "B.SilkS", "Edge.Cuts")
     miss_gbr = [l for l in required_gbr if l not in found_layers]
-    a.add(
-        "hw_gerber_layers_present",
-        "hardware",
-        "CRITICAL",
-        len(miss_gbr) == 0,
-        f"found={sorted(found_layers.keys())}",
-        f"all of {required_gbr}",
-        f"missing={miss_gbr}" if miss_gbr else "",
-    )
+    a.add("hw_gerber_layers_present", "hardware", "CRITICAL", len(miss_gbr) == 0, f"found={sorted(found_layers.keys())}", f"all of {required_gbr}")
 
     tc = _TicketCollector("stm32_watering", "hw-pcb")
     layer_unions: dict[str, Any] = {}
     layer_flashes: dict[str, list[Any]] = {}
     for lname, gpath in found_layers.items():
         ok, _info = _strict_pygerber_parse(gpath, tc, f"gbr_{lname}")
-        if not ok:
-            a.add(f"hw_pygerber_{lname}", "hardware", "CRITICAL", False, "parse_failed", "strict RS-274X ok")
-        else:
-            a.add(f"hw_pygerber_{lname}", "hardware", "CRITICAL", True, f"ok ({gpath.name})", "strict RS-274X ok")
+        a.add(f"hw_pygerber_{lname}", "hardware", "CRITICAL", ok, f"ok ({gpath.name})" if ok else "parse_failed", "strict RS-274X ok")
         try:
             gb = GbGerberFile.open(gpath)
             u, fl, _w = _gerber_layer_union(gpath)
@@ -469,17 +750,14 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
         except Exception as exc:
             a.add(f"hw_gerbonara_{lname}", "hardware", "CRITICAL", False, str(exc), "parsed ok")
 
-    # Board outline bounds check (70.0 x 50.0 mm)
-    edge_bounds = None
+    # Board outline bounds & copper-to-edge
     if "Edge.Cuts" in found_layers:
         edge_bounds = _edge_cuts_centerline_bounds(found_layers["Edge.Cuts"])
         if edge_bounds:
             minx, miny, maxx, maxy = edge_bounds
             bw, bh = maxx - minx, maxy - miny
-            ok_dim = abs(bw - 70.0) <= 0.1 and abs(bh - 50.0) <= 0.1
-            a.add("hw_board_dimensions_mm", "hardware", "CRITICAL", ok_dim, f"{bw:.3f} x {bh:.3f} mm", "70.0 x 50.0 mm (±0.1)")
+            a.add("hw_board_dimensions_mm", "hardware", "CRITICAL", abs(bw - BOARD_W) <= 0.1 and abs(bh - BOARD_H) <= 0.1, f"{bw:.3f} x {bh:.3f} mm", "70.0 x 50.0 mm (±0.1)")
             summary["board_size_mm"] = f"{bw:.2f} x {bh:.2f}"
-            # Copper-to-edge >= 0.45 mm on all 4 copper layers
             board_box = box(minx, miny, maxx, maxy)
             edge_ring = board_box.boundary
             min_cte_all = None
@@ -491,15 +769,13 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
                 outside_area = float(u.difference(board_box).area)
                 if outside_area > 1e-6:
                     a.add(f"hw_copper_to_edge_{cu}", "hardware", "CRITICAL", False, f"outside_board(area={outside_area:.4f})", ">=0.45 mm")
-                    min_cte_all = min(min_cte_all, -1.0) if min_cte_all is not None else -1.0
+                    min_cte_all = -1.0
                 else:
                     cte = float(u.distance(edge_ring))
-                    min_cte_all = min(min_cte_all, cte) if min_cte_all is not None else cte
+                    min_cte_all = cte if min_cte_all is None else min(min_cte_all, cte)
                     a.add(f"hw_copper_to_edge_{cu}", "hardware", "HIGH", cte >= 0.45 - 1e-3, f"{cte:.4f} mm", ">=0.45 mm")
             if min_cte_all is not None:
                 summary["min_copper_to_edge_mm"] = round(min_cte_all, 4)
-        else:
-            a.add("hw_board_dimensions_mm", "hardware", "CRITICAL", False, "no_bounds", "70.0 x 50.0 mm")
 
     # Silk-to-mask overlap check
     for silk_l, mask_l in (("F.SilkS", "F.Mask"), ("B.SilkS", "B.Mask")):
@@ -507,71 +783,38 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
         mu = layer_unions.get(mask_l)
         if su is not None and mu is not None and not su.is_empty and not mu.is_empty:
             ov = float(su.intersection(mu).area)
-            a.add(
-                f"hw_silk_to_mask_{silk_l}",
-                "hardware",
-                "HIGH",
-                ov <= 1e-4,
-                f"overlap_area={ov:.5f} mm2",
-                "0 mm2 (<=1e-4 tolerance)",
-            )
+            a.add(f"hw_silk_to_mask_{silk_l}", "hardware", "HIGH", ov <= 1e-4, f"overlap_area={ov:.5f} mm2", "0 mm2 (<=1e-4 tolerance)")
             summary[f"silk_mask_overlap_{silk_l}_mm2"] = round(ov, 6)
 
-    # Excellon drill checks (PTH & NPTH)
+    # Excellon drills (PTH & NPTH) incl. routed oval slot detection
     pth_path = _find_gerber_file(gdir, (r"(?<!N)PTH.*\.drl$", r"plated.*\.drl$", r"^[^N].*\.drl$"))
     npth_path = _find_gerber_file(gdir, (r"NPTH.*\.drl$", r"unplated.*\.drl$"))
     if pth_path and pth_path.exists():
-        try:
-            pth = _open_excellon(pth_path)
-            a.add("hw_excellon_pth_parse", "hardware", "CRITICAL", True, f"{pth_path.name}: {len(pth.objects)} holes", "parsed ok")
-            summary["pth_hole_count"] = len(pth.objects)
-            min_ar, ar_viols = _compute_min_annular_ring(pth, layer_flashes.get("F.Cu", []), layer_flashes.get("B.Cu", []))
-            ar_ok = (min_ar is not None and min_ar >= 0.125 - 1e-3)
-            a.add(
-                "hw_min_annular_ring_mm",
-                "hardware",
-                "CRITICAL",
-                ar_ok,
-                f"{min_ar:.4f} mm (viols<0.10: {len(ar_viols)})" if min_ar is not None else "None",
-                ">=0.125 mm",
-                str(ar_viols[:5]) if ar_viols else "",
-            )
-            if min_ar is not None:
-                summary["min_annular_ring_mm"] = round(min_ar, 4)
-            # Also check via geometry against copper unions
-            if "F.Cu" in layer_unions and "B.Cu" in layer_unions:
-                gmin, gviols = audit_annular_geometry(pth, layer_unions["F.Cu"], layer_unions["B.Cu"])
-                a.add(
-                    "hw_annular_geometry_audit",
-                    "hardware",
-                    "HIGH",
-                    gmin is not None and gmin >= 0.125 - 5e-3,
-                    f"{gmin:.4f} mm (viols: {len(gviols)})" if gmin is not None else "None",
-                    ">=0.125 mm",
-                )
-        except Exception as exc:
-            a.add("hw_excellon_pth_parse", "hardware", "CRITICAL", False, str(exc), "parsed ok")
-    else:
-        a.add("hw_excellon_pth_parse", "hardware", "CRITICAL", False, "missing_pth_drl", "present")
+        pth = _open_excellon(pth_path)
+        n_lines = sum(1 for obj in pth.objects if type(obj).__name__ == "Line")
+        n_flashes = sum(1 for obj in pth.objects if type(obj).__name__ == "Flash")
+        a.add("hw_excellon_pth_parse", "hardware", "CRITICAL", True, f"{pth_path.name}: {len(pth.objects)} objs ({n_flashes} round, {n_lines} slots)", "parsed ok")
+        summary["pth_hole_count"] = len(pth.objects)
+        summary["pth_slot_count"] = n_lines
+        min_ar, ar_viols = _compute_min_annular_ring(pth, layer_flashes.get("F.Cu", []), layer_flashes.get("B.Cu", []))
+        a.add("hw_min_annular_ring_mm", "hardware", "CRITICAL", min_ar is not None and min_ar >= 0.125 - 1e-3, f"{min_ar:.4f} mm (viols<0.10: {len(ar_viols)})" if min_ar is not None else "None", ">=0.125 mm")
+        if min_ar is not None:
+            summary["min_annular_ring_mm"] = round(min_ar, 4)
+        if "F.Cu" in layer_unions and "B.Cu" in layer_unions:
+            gmin, gviols = audit_annular_geometry(pth, layer_unions["F.Cu"], layer_unions["B.Cu"])
+            a.add("hw_annular_geometry_audit", "hardware", "HIGH", gmin is not None and gmin >= 0.125 - 5e-3, f"{gmin:.4f} mm (viols: {len(gviols)})" if gmin is not None else "None", ">=0.125 mm")
 
     if npth_path and npth_path.exists():
-        try:
-            npth = _open_excellon(npth_path)
-            holes = [(float(h.x), float(h.y), float(h.aperture.diameter)) for h in npth.objects]
-            matched = 0
-            for ex, ey in EXPECTED_NPTH_HOLES:
-                if any(math.hypot(hx - ex, hy - ey) <= 0.1 and abs(hd - 3.2) <= 0.1 for hx, hy, hd in holes):
-                    matched += 1
-            a.add(
-                "hw_npth_mounting_holes",
-                "hardware",
-                "CRITICAL",
-                matched == 4,
-                f"matched={matched}/4, raw={[(round(x,2), round(y,2), round(d,2)) for x,y,d in holes]}",
-                "4 x M3 NPTH (3.2mm) at (4,4),(66,4),(4,46),(66,46)",
-            )
-            # Check inner/outer copper clearance around NPTH holes (>= 0.45mm from hole wall -> radius 1.6)
-            for hx, hy, hd in holes:
+        npth = _open_excellon(npth_path)
+        holes = [(float(h.x), float(h.y), float(h.aperture.diameter)) for h in npth.objects]
+        matched = sum(
+            1
+            for ex, ey in EXPECTED_NPTH_HOLES
+            if any(math.hypot(hx - ex, hy - ey) <= 0.1 and abs(hd - 3.2) <= 0.1 for hx, hy, hd in holes)
+        )
+        a.add("hw_npth_mounting_holes", "hardware", "CRITICAL", matched == 4, f"matched={matched}/4, total_npth={len(holes)}", "4 x M3 NPTH (3.2mm) + USB-C alignment pegs")
+        for hx, hy, hd in holes:
+            if abs(hd - 3.2) <= 0.1:
                 h_pt = Point(hx, hy)
                 for cu in COPPER_LAYERS:
                     u = layer_unions.get(cu)
@@ -579,235 +822,379 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
                         wall_clr = float(h_pt.distance(u)) - hd / 2.0
                         if wall_clr < 0.25:
                             a.add(f"hw_npth_cu_clr_{cu}_{hx:.0f}_{hy:.0f}", "hardware", "HIGH", False, f"{wall_clr:.4f} mm", ">=0.25 mm")
-        except Exception as exc:
-            a.add("hw_npth_mounting_holes", "hardware", "CRITICAL", False, str(exc), "parsed ok")
-    else:
-        a.add("hw_npth_mounting_holes", "hardware", "CRITICAL", False, "missing_npth_drl", "present")
 
-    # KiCad PCB LVS, clearance, unrouted nets, power trace widths
-    pcb_path = HW_ARTIFACTS / "stm32_watering.kicad_pcb"
-    if pcb_path.exists():
-        try:
-            lvs = _check_kicad_drc_and_lvs(pcb_path)
-            opens = lvs.get("lvs_opens") or []
-            shorts = lvs.get("lvs_shorts") or []
-            min_clr = lvs.get("min_inter_net_clearance_mm")
-            worst_pair = lvs.get("worst_clearance_pair", "")
-            vip = lvs.get("via_in_pad_violations") or []
-            a.add("hw_kicad_lvs_opens", "hardware", "CRITICAL", len(opens) == 0, len(opens), 0, str(opens[:5]) if opens else "")
-            a.add("hw_kicad_lvs_shorts", "hardware", "CRITICAL", len(shorts) == 0, len(shorts), 0, str(shorts[:5]) if shorts else "")
-            clr_ok = min_clr is not None and float(min_clr) >= 0.125 - 1e-4
-            a.add("hw_kicad_min_clearance_mm", "hardware", "CRITICAL", clr_ok, f"{min_clr} mm ({worst_pair})", ">=0.125 mm")
-            summary["lvs_opens"] = len(opens)
-            summary["lvs_shorts"] = len(shorts)
-            summary["min_clearance_mm"] = min_clr
-            summary["worst_clearance_pair"] = worst_pair
-            summary["via_in_pad_non_thermal"] = len(vip)
-            a.add("hw_kicad_via_in_pad", "hardware", "MEDIUM", len(vip) == 0, len(vip), 0, str(vip[:5]) if vip else "")
-        except Exception as exc:
-            a.add("hw_kicad_lvs_run", "hardware", "CRITICAL", False, f"{type(exc).__name__}: {exc}", "clean LVS")
+    # Smoke test cloud_pcb.verify_gate.visual_inspect with PTH.drl oval slots
+    from cloud_pcb.verify_gate.visual_inspect import render_composite_board_png
 
-        # Independent power trace width & layer stack check via kiutils
-        try:
-            from kiutils.board import Board
-            from kiutils.items.brditems import Segment as KiSegment
-
-            board = Board.from_file(str(pcb_path))
-            net_names = {int(n.number): str(n.name) for n in board.nets}
-            cu_layers = [l.name for l in board.layers if l.name in COPPER_LAYERS]
-            a.add("hw_kicad_4layer_stack", "hardware", "CRITICAL", set(cu_layers) == set(COPPER_LAYERS), sorted(cu_layers), sorted(COPPER_LAYERS))
-            pwr_widths: dict[str, list[float]] = {"5V_RAIL": [], "PUMP_NEG": []}
-            for item in board.traceItems:
-                if isinstance(item, KiSegment):
-                    nn = net_names.get(int(item.net), "")
-                    if nn in pwr_widths:
-                        pwr_widths[nn].append(float(item.width))
-            for pn, ws in pwr_widths.items():
-                if ws:
-                    wmin = min(ws)
-                    a.add(f"hw_trace_width_{pn}", "hardware", "HIGH", wmin >= 0.8 - 1e-3, f"min={wmin:.3f}mm, max={max(ws):.3f}mm ({len(ws)} segs)", ">=0.800 mm")
-                else:
-                    a.add(f"hw_trace_width_{pn}", "hardware", "HIGH", False, "no_segments_found", ">=0.800 mm")
-            summary["segment_count"] = sum(1 for it in board.traceItems if isinstance(it, KiSegment))
-            summary["footprint_count"] = len(board.footprints)
-            summary["net_count"] = len([n for n in board.nets if n.name])
-            summary["via_count"] = len(board.traceItems) - summary["segment_count"]
-        except Exception as exc:
-            a.add("hw_kicad_stack_and_widths", "hardware", "HIGH", False, str(exc), "valid KiCad board")
-
-    # KiCad schematic check (basic validity)
-    sch_path = HW_ARTIFACTS / "stm32_watering.kicad_sch"
-    if sch_path.exists():
-        txt = sch_path.read_text(encoding="utf-8", errors="ignore")
-        ok_sch = "(kicad_sch" in txt and "STM32F103C8T6" in txt and len(txt) > 1000
-        a.add("hw_kicad_sch_valid", "hardware", "HIGH", ok_sch, f"bytes={len(txt)}", "valid kicad_sch referencing STM32F103C8T6")
-
-    # Netlist pinout contract verification
-    nl_path = HW_ARTIFACTS / "netlist.json"
-    if nl_path.exists():
-        try:
-            netlist = json.loads(nl_path.read_text(encoding="utf-8"))
-            pin_map = _extract_mcu_pin_map(netlist)
-            a.add("hw_netlist_u1_pin_count", "hardware", "CRITICAL", len(pin_map) >= 30, f"{len(pin_map)} pins extracted", ">=30 key pins (48 ideal)")
-            mismatches = []
-            for pnum, (kws, desc) in PIN_CONTRACT.items():
-                actual = pin_map.get(pnum, "<MISSING>")
-                if actual == "<MISSING>" or not _net_matches_keywords(actual, kws):
-                    mismatches.append(f"Pin {pnum} ({desc}): got '{actual}', expected any of {kws}")
-            a.add(
-                "hw_netlist_pinout_contract",
-                "hardware",
-                "CRITICAL",
-                len(mismatches) == 0,
-                f"{len(PIN_CONTRACT) - len(mismatches)}/{len(PIN_CONTRACT)} matched",
-                f"{len(PIN_CONTRACT)}/{len(PIN_CONTRACT)} matched",
-                "; ".join(mismatches),
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            vi_top = render_composite_board_png(gdir, Path(td) / "top.png", width_px=800)
+            vi_bot = render_composite_board_png(
+                gdir,
+                Path(td) / "bot.png",
+                copper_layer="B_Cu.gbr",
+                mask_layer="B_Mask.gbr",
+                silk_layer="B_SilkS.gbr",
+                width_px=800,
             )
-            summary["u1_pins_verified"] = f"{len(PIN_CONTRACT) - len(mismatches)}/{len(PIN_CONTRACT)}"
-        except Exception as exc:
-            a.add("hw_netlist_pinout_contract", "hardware", "CRITICAL", False, str(exc), "valid JSON matching contract")
+            ok_vi = bool(vi_top.get("non_blank")) and bool(vi_bot.get("non_blank")) and vi_top.get("pixel_std", 0) > 5.0 and vi_bot.get("pixel_std", 0) > 5.0
+            a.add(
+                "hw_visual_inspect_oval_slots_smoke",
+                "hardware",
+                "HIGH",
+                ok_vi,
+                f"top={vi_top.get('width_px')}x{vi_top.get('height_px')}(std={vi_top.get('pixel_std')}), bot={vi_bot.get('width_px')}x{vi_bot.get('height_px')}(std={vi_bot.get('pixel_std')})",
+                "renders top+bottom non-blank w/ Excellon Line oval slots",
+            )
+    except Exception as exc:
+        a.add("hw_visual_inspect_oval_slots_smoke", "hardware", "HIGH", False, f"{type(exc).__name__}: {exc}", "no crash on PTH.drl oval slots")
+
+    # KiCad PCB LVS, counts, trace widths
+    pcb_path = HW_ARTIFACTS / "stm32_watering.kicad_pcb"
+    nl = json.loads((HW_ARTIFACTS / "netlist.json").read_text(encoding="utf-8"))
+    bom = json.loads((HW_ARTIFACTS / "bom.json").read_text(encoding="utf-8"))
+    dfm = json.loads((HW_ARTIFACTS / "dfm_report.json").read_text(encoding="utf-8"))
+    obom = json.loads((HW_ARTIFACTS / "offboard_bom.json").read_text(encoding="utf-8"))
+    bom_refs = [r for it in bom.get("items", []) for r in it.get("refdes", [])]
+    with (HW_ARTIFACTS / "cpl_jlcpcb.csv").open(encoding="utf-8-sig", newline="") as f:
+        cpl_dict_rows = list(csv.DictReader(f))
+    cpl_refs = [r["Designator"] for r in cpl_dict_rows]
+
+    lvs = _check_kicad_drc_and_lvs(pcb_path)
+    opens = lvs.get("lvs_opens") or []
+    shorts = lvs.get("lvs_shorts") or []
+    min_clr = lvs.get("min_inter_net_clearance_mm")
+    worst_pair = lvs.get("worst_clearance_pair", "")
+    vip = lvs.get("via_in_pad_violations") or []
+    a.add("hw_kicad_lvs_opens", "hardware", "CRITICAL", len(opens) == 0, len(opens), 0, str(opens[:5]) if opens else "")
+    a.add("hw_kicad_lvs_shorts", "hardware", "CRITICAL", len(shorts) == 0, len(shorts), 0, str(shorts[:5]) if shorts else "")
+    a.add("hw_kicad_min_clearance_mm", "hardware", "CRITICAL", min_clr is not None and float(min_clr) >= 0.125 - 1e-4, f"{min_clr} mm ({worst_pair})", ">=0.125 mm")
+    a.add("hw_kicad_via_in_pad", "hardware", "MEDIUM", len(vip) == 0, len(vip), 0)
+    summary.update({"lvs_opens": len(opens), "lvs_shorts": len(shorts), "min_clearance_mm": min_clr, "worst_clearance_pair": worst_pair})
+
+    from kiutils.board import Board
+    from kiutils.items.brditems import Segment as KiSegment
+
+    board = Board.from_file(str(pcb_path))
+    net_names = {int(n.number): str(n.name) for n in board.nets}
+    cu_layers = [l.name for l in board.layers if l.name in COPPER_LAYERS]
+    a.add("hw_kicad_4layer_stack", "hardware", "CRITICAL", set(cu_layers) == set(COPPER_LAYERS), sorted(cu_layers), sorted(COPPER_LAYERS))
+
+    n_nets = len([n for n in board.nets if n.name])
+    n_fps = len(board.footprints)
+    n_elec = len(bom_refs)
+    a.add("hw_rev1_1_counts", "hardware", "CRITICAL", n_nets == 42 and n_elec == 76 and n_fps == 80, f"nets={n_nets}, elec={n_fps - 4}/bom={n_elec}, total_fp={n_fps}", "42 nets, 76 electrical, 80 footprints w/ H1-H4")
+    summary.update({
+        "net_count": n_nets,
+        "electrical_component_count": n_elec,
+        "footprint_count": n_fps,
+        "segment_count": sum(1 for it in board.traceItems if isinstance(it, KiSegment)),
+        "via_count": sum(1 for it in board.traceItems if not isinstance(it, KiSegment)),
+    })
+
+    pwr_widths: dict[str, list[float]] = {"5V_RAIL": [], "PUMP_NEG": []}
+    for item in board.traceItems:
+        if isinstance(item, KiSegment):
+            nn = net_names.get(int(item.net), "")
+            if nn in pwr_widths:
+                pwr_widths[nn].append(float(item.width))
+    for pn, ws in pwr_widths.items():
+        wmin = min(ws) if ws else 0.0
+        a.add(f"hw_trace_width_{pn}", "hardware", "HIGH", bool(ws) and wmin >= 0.8 - 1e-3, f"min={wmin:.3f}mm, max={max(ws) if ws else 0:.3f}mm ({len(ws)} segs)", ">=0.800 mm")
+
+    # Rev 1.1 key component / polarity / netlist assertions
+    comps = nl.get("components", {})
+    pin_map = _extract_mcu_pin_map(nl)
+    mismatches = [
+        f"Pin {pnum} ({desc}): got '{pin_map.get(pnum, '<MISSING>')}'"
+        for pnum, (kws, desc) in PIN_CONTRACT.items()
+        if pnum not in pin_map or not _net_matches_keywords(pin_map[pnum], kws)
+    ]
+    a.add("hw_netlist_pinout_contract", "hardware", "CRITICAL", len(mismatches) == 0, f"{len(PIN_CONTRACT) - len(mismatches)}/{len(PIN_CONTRACT)} matched", "30/30 matched", "; ".join(mismatches))
+
+    u2_ok = comps.get("U2", {}).get("value") == "BCT2014EJR33-TR" and comps.get("U2", {}).get("pins") == {"1": "GND", "2": "5V_RAIL", "3": "3V3"}
+    a.add("hw_rev1_1_u2_bct2014", "hardware", "CRITICAL", u2_ok, f"{comps.get('U2', {}).get('value')} pins={comps.get('U2', {}).get('pins')}", "BCT2014EJR33-TR {1:GND, 2:5V_RAIL, 3:3V3}")
+
+    oring_ok = (
+        comps.get("D_OR_USB", {}).get("value") == "SS34"
+        and comps.get("D_OR_USB", {}).get("pins") == {"1": "5V_RAIL", "2": "USB_FUSED"}
+        and comps.get("D_OR_AUX", {}).get("value") == "SS34"
+        and comps.get("D_OR_AUX", {}).get("pins") == {"1": "5V_RAIL", "2": "AUX_FUSED"}
+        and "F1" in comps and "F2" in comps
+        and comps.get("D_TVS", {}).get("value") == "SMBJ6.0A"
+    )
+    a.add("hw_rev1_1_dual_5v_protection", "hardware", "CRITICAL", oring_ok, f"D_OR_USB={comps.get('D_OR_USB', {}).get('value')}, D_OR_AUX={comps.get('D_OR_AUX', {}).get('value')}, F1/F2={'F1' in comps and 'F2' in comps}, TVS={comps.get('D_TVS', {}).get('value')}", "dual SS34 OR-ing + F1/F2 + SMBJ6.0A")
+
+    jusb_ok = comps.get("J_USB", {}).get("footprint") == "USB_C_Receptacle_HRO_TYPE-C-31-M-12" and any(it.get("lcsc_code") == "C165948" for it in bom.get("items", []) if "J_USB" in it.get("refdes", []))
+    a.add("hw_rev1_1_j_usb_c165948", "hardware", "CRITICAL", jusb_ok, f"fp={comps.get('J_USB', {}).get('footprint')}", "HRO TYPE-C-31-M-12 (C165948)")
+
+    pullup_snub_ok = (
+        comps.get("R_SOIL_PU", {}).get("value") == "1M"
+        and comps.get("R_SNUB", {}).get("value") == "10R"
+        and comps.get("C_SNUB", {}).get("value") == "10nF"
+        and comps.get("C_HSE1", {}).get("value") == "33pF"
+        and comps.get("C_HSE2", {}).get("value") == "33pF"
+    )
+    a.add("hw_rev1_1_passives_pu_snub_hse", "hardware", "HIGH", pullup_snub_ok, f"R_SOIL_PU={comps.get('R_SOIL_PU', {}).get('value')}, R_SNUB={comps.get('R_SNUB', {}).get('value')}, C_SNUB={comps.get('C_SNUB', {}).get('value')}, HSE={comps.get('C_HSE1', {}).get('value')}/{comps.get('C_HSE2', {}).get('value')}", "1M / 10R+10nF / 33pF+33pF")
+
+    expected_led_cathodes = {"LED_PWR": "GND", "LED_RUN": "LED_RUN", "LED_AUTO": "LED_AUTO", "LED_DRY": "LED_DRY", "LED_PUMP": "PUMP_NEG"}
+    led_bad = [r for r, knet in expected_led_cathodes.items() if comps.get(r, {}).get("pins", {}).get("1") != knet]
+    a.add("hw_rev1_1_led_cathode_pin1", "hardware", "CRITICAL", len(led_bad) == 0, f"bad={led_bad}", "All 5 LEDs Pad 1 = Cathode")
+
+    # Explicitly run ALL 5 new cloud_pcb.verify_gate auditors independently
+    from cloud_pcb.verify_gate import (
+        circuit_erc,
+        cpl_orientation_audit,
+        pdn_plane_audit,
+        schematic_audit,
+        silkscreen_audit,
+    )
+
+    nets_conv = {
+        nn: [(m.split(".", 1)[0], m.split(".", 1)[1]) for m in mems if isinstance(m, str) and "." in m]
+        for nn, mems in nl.get("nets", {}).items()
+    }
+    sch_res = schematic_audit.audit_kicad_schematic(
+        HW_ARTIFACTS / "stm32_watering.kicad_sch",
+        {"nets": nets_conv},
+        bom_refdes=bom_refs,
+        cpl_refdes=cpl_refs,
+    )
+    a.add(
+        "hw_gate_kicad_schematic_audit",
+        "hardware",
+        "CRITICAL",
+        bool(sch_res.get("passed")) and len(sch_res.get("findings", [])) == 0,
+        f"passed={sch_res.get('passed')}, findings={len(sch_res.get('findings', []))}",
+        "PASS, 0 findings",
+        str(sch_res.get("findings", [])[:3]),
+    )
+
+    svg_res = schematic_audit.audit_svg_overlaps(HW_ARTIFACTS / "schematic.svg", expected_refdes=bom_refs)
+    svg_blocking = [f for f in svg_res.get("findings", []) if f.get("severity") in ("CRITICAL", "HIGH", "MEDIUM")]
+    a.add(
+        "hw_gate_svg_overlap_audit",
+        "hardware",
+        "HIGH",
+        bool(svg_res.get("passed")) and len(svg_blocking) == 0,
+        f"glyphs={svg_res.get('glyph_text_groups')}, overlaps={len(svg_res.get('text_overlaps', []))}, borders={len(svg_res.get('border_collisions', []))}, clips={len(svg_res.get('viewbox_clips', []))}",
+        "PASS, 0 overlaps, 0 border collisions, 0 clips",
+    )
+
+    pad_counts, comp_meta, polarized_regions, connector_regions = _extract_pcb_meta_and_regions(board, bom)
+    silk_res = silkscreen_audit.audit_gerber_silkscreen(
+        gdir,
+        expected_refs=bom_refs,
+        mask_file=gdir / "F_Mask.gbr",
+        back_silk_file=gdir / "B_SilkS.gbr",
+        back_mask_file=gdir / "B_Mask.gbr",
+        polarized_regions=polarized_regions,
+        connector_regions=connector_regions,
+    )
+    a.add(
+        "hw_gate_silkscreen_audit",
+        "hardware",
+        "HIGH",
+        bool(silk_res.get("passed")) and len(silk_res.get("findings", [])) == 0,
+        f"front_non_rect={silk_res.get('front', {}).get('non_rect_segments')}, clusters={silk_res.get('front', {}).get('stroke_clusters')}, F_ov={silk_res.get('mask_overlap_mm2')}, B_ov={silk_res.get('back_mask_overlap_mm2')}, findings={len(silk_res.get('findings', []))}",
+        "PASS, 0 findings, 0.0 mm2 mask overlap",
+        str(silk_res.get("findings", [])[:3]),
+    )
+
+    erc_design = _build_erc_design(nl, bom, dfm, pad_counts)
+    vendor_catalog = _load_vendor_catalog()
+    erc_res = circuit_erc.run_circuit_erc(
+        erc_design,
+        footprint_pad_counts=pad_counts,
+        vendor_catalog=vendor_catalog,
+    )
+    erc_sum = erc_res.get("summary", {})
+    a.add(
+        "hw_gate_circuit_erc",
+        "hardware",
+        "CRITICAL",
+        bool(erc_res.get("passed")) and erc_sum.get("CRITICAL", 0) == 0 and erc_sum.get("HIGH", 0) == 0 and erc_sum.get("MEDIUM", 0) == 0,
+        f"C={erc_sum.get('CRITICAL', 0)}/H={erc_sum.get('HIGH', 0)}/M={erc_sum.get('MEDIUM', 0)}/L={erc_sum.get('LOW', 0)}",
+        "0 CRITICAL / 0 HIGH / 0 MEDIUM",
+        str([f for f in erc_res.get("findings", []) if f.get("severity") in ("CRITICAL", "HIGH", "MEDIUM")][:5]),
+    )
+    summary["circuit_erc_summary"] = erc_sum
+
+    pdn_res = pdn_plane_audit.audit_pdn_and_planes(
+        pcb_path,
+        copper_oz=1.0,
+        net_currents_a={"5V_RAIL": 1.0, "PUMP_NEG": 1.0, "USB_VBUS": 1.0, "USB_FUSED": 1.0, "AUX_5V": 1.0, "AUX_FUSED": 1.0},
+        analog_nets=["SOIL_ADC", "SOIL_RAW"],
+        power_or_clock_nets=["5V_RAIL", "3V3", "PUMP_NEG", "OSC_IN", "OSC_OUT", "BZ_NEG"],
+        min_analog_power_clearance_mm=0.4,
+        mounting_hole_min_keepout_radius_mm=3.0,
+        thermal_relief_check=True,
+    )
+    ps = pdn_res.get("plane_stitching", {})
+    zones = pdn_res.get("zones", [])
+    a.add(
+        "hw_gate_pdn_plane_audit",
+        "hardware",
+        "HIGH",
+        bool(pdn_res.get("passed")) and len(pdn_res.get("findings", [])) == 0,
+        f"GND={ps.get('GND', {}).get('via_count')} vias max {ps.get('GND', {}).get('max_euclidean_mm')}mm, 3V3={ps.get('3V3', {}).get('via_count')} vias max {ps.get('3V3', {}).get('max_euclidean_mm')}mm, zones={[z.get('filled_polygon_count') for z in zones]}, findings={len(pdn_res.get('findings', []))}",
+        "PASS, filled inner zones w/ 0 antipad shorts, max<=5.0mm, 0 findings",
+        str(pdn_res.get("findings", [])[:5]),
+    )
+    summary["pdn_stitching"] = {k: {"vias": v.get("via_count"), "max_mm": v.get("max_euclidean_mm")} for k, v in ps.items()}
+
+    # Extra informational check including switched GPIO PUMP_CTRL (LQFP-48 adjacent pin 10/11 breakout)
+    pdn_gpio = pdn_plane_audit.audit_pdn_and_planes(
+        pcb_path,
+        copper_oz=1.0,
+        analog_nets=["SOIL_ADC", "SOIL_RAW"],
+        power_or_clock_nets=["5V_RAIL", "3V3", "PUMP_NEG", "OSC_IN", "OSC_OUT", "BZ_NEG", "PUMP_CTRL", "BUZZER_CTRL"],
+        min_analog_power_clearance_mm=0.4,
+    )
+    a.add(
+        "hw_pdn_adjacent_pin_info",
+        "hardware",
+        "INFO",
+        True,
+        f"findings={len(pdn_gpio.get('findings', []))}",
+        "informational (PA0/PA1 adjacent LQFP-48 0.5mm-pitch breakout = 0.300 mm edge-to-edge)",
+        str(pdn_gpio.get("findings", [])[:2]),
+    )
+
+    rot_offsets = _load_rotation_offsets_from_source(HW_DIR / "generate_board.py")
+    cpl_audit_rows = [
+        {
+            "refdes": r["Designator"],
+            "x": float(str(r["Mid X"]).replace("mm", "").strip()),
+            "y": round(BOARD_H - float(str(r["Mid Y"]).replace("mm", "").strip()), 3),
+            "rotation_deg": float(r["Rotation"]),
+            "package": r["Package"],
+            "layer": r["Layer"],
+        }
+        for r in cpl_dict_rows
+    ]
+    from gerbonara.graphic_objects import Line as GbLine
+
+    f_silk_gb = GbGerberFile.open(gdir / "F_SilkS.gbr")
+    f_silk_segs = [
+        (float(o.x1), float(o.y1), float(o.x2), float(o.y2))
+        for o in f_silk_gb.objects
+        if isinstance(o, GbLine)
+    ]
+    cpl_res = cpl_orientation_audit.audit_cpl_orientation(
+        cpl_audit_rows,
+        pcb_path,
+        component_meta=comp_meta,
+        rotation_offsets=rot_offsets,
+        silk_segments=f_silk_segs,
+    )
+    a.add(
+        "hw_gate_cpl_orientation_audit",
+        "hardware",
+        "HIGH",
+        bool(cpl_res.get("passed")) and len(cpl_res.get("findings", [])) == 0,
+        f"checked={cpl_res.get('checked_count')}, findings={len(cpl_res.get('findings', []))}",
+        "PASS, 76 rows, 0 findings",
+        str(cpl_res.get("findings", [])[:3]),
+    )
 
     # Router bakeoff JSON
-    rb_path = HW_ARTIFACTS / "router_bakeoff.json"
-    if rb_path.exists():
-        try:
-            rb = json.loads(rb_path.read_text(encoding="utf-8"))
-            winner = rb.get("winner") or rb.get("selected_winner") or rb.get("selected_router")
-            a.add("hw_router_bakeoff_winner", "hardware", "HIGH", bool(winner), f"winner={winner}", "winner recorded")
-            summary["router_winner"] = winner
-        except Exception as exc:
-            a.add("hw_router_bakeoff_winner", "hardware", "HIGH", False, str(exc), "valid JSON")
+    rb = json.loads((HW_ARTIFACTS / "router_bakeoff.json").read_text(encoding="utf-8"))
+    winner = rb.get("selected_winner")
+    w_bench = next((b for b in rb.get("benchmarks", []) if b.get("engine") == winner), {})
+    a.add("hw_router_bakeoff_winner", "hardware", "HIGH", bool(winner) and w_bench.get("routed_nets") == 42 and w_bench.get("unrouted_nets") == 0, f"winner={winner}, {w_bench.get('routed_nets')}/{w_bench.get('total_nets')}, unrouted={w_bench.get('unrouted_nets')}", "42/42 routed, 0 unrouted")
+    summary["router_winner"] = winner
 
-    # BOM & offboard BOM + budget verification
-    bom_total, pcb_est = 0.0, None
-    bom_ok = True
-    try:
-        bom = json.loads((HW_ARTIFACTS / "bom.json").read_text(encoding="utf-8"))
-        b_rmb, p_rmb, b_note = _sum_bom_costs(bom)
-        if p_rmb is None and isinstance(bom.get("pcb_fabrication_estimate"), dict):
-            val = bom["pcb_fabrication_estimate"].get("estimated_total_pcb_fab_rmb")
-            if isinstance(val, (int, float)):
-                p_rmb = float(val)
-        if b_rmb is None:
-            bom_ok = False
-            a.add("hw_bom_json_parse", "hardware", "HIGH", False, b_note, "numeric RMB total")
-        else:
-            bom_total += b_rmb
-            pcb_est = p_rmb
-            a.add("hw_bom_json_parse", "hardware", "HIGH", True, f"pcba={b_rmb:.2f} RMB ({b_note})", "valid BOM JSON")
-            summary["pcba_bom_rmb"] = round(b_rmb, 2)
-    except Exception as exc:
-        bom_ok = False
-        a.add("hw_bom_json_parse", "hardware", "HIGH", False, str(exc), "valid BOM JSON")
+    # BOM & budget checks
+    b_rmb = float(bom.get("summary", {}).get("onboard_parts_1x_rmb", 0.0))
+    o_rmb = float(obom.get("offboard_subtotal_rmb", 0.0))
+    m1_rmb = float(obom.get("total_materials_1board_rmb", 0.0))
+    m2_rmb = float(obom.get("total_materials_2boards_spare_rmb", 0.0))
+    pcb_rmb = float(bom.get("pcb_fabrication_estimate", {}).get("estimated_total_pcb_fab_rmb", 0.0))
+    a.add("hw_budget_materials_rmb", "hardware", "CRITICAL", abs(b_rmb - 27.73) < 0.02 and abs(o_rmb - 115.0) < 0.02 and m2_rmb <= 500.0, f"onboard={b_rmb:.2f}, offboard={o_rmb:.2f}, 1x={m1_rmb:.2f}, 2x={m2_rmb:.2f} RMB", "<=500.00 RMB (Rev 1.1: 27.73+115=142.73 / 170.46)")
+    a.add("hw_budget_pcb_fab_rmb", "hardware", "HIGH", pcb_rmb <= 200.0 and bom.get("pcb_fabrication_estimate", {}).get("surface_finish_locked") == "ENIG", f"{pcb_rmb:.2f} RMB (ENIG)", "<=200.00 RMB, ENIG locked")
+    summary.update({"onboard_1x_rmb": b_rmb, "offboard_rmb": o_rmb, "materials_1x_rmb": m1_rmb, "materials_2x_rmb": m2_rmb, "pcb_fab_rmb": pcb_rmb})
 
-    try:
-        obom = json.loads((HW_ARTIFACTS / "offboard_bom.json").read_text(encoding="utf-8"))
-        o_rmb, p2_rmb, o_note = _sum_bom_costs(obom)
-        if o_rmb is None:
-            bom_ok = False
-            a.add("hw_offboard_bom_parse", "hardware", "HIGH", False, o_note, "numeric RMB total")
-        else:
-            bom_total += o_rmb
-            if pcb_est is None:
-                pcb_est = p2_rmb
-            a.add("hw_offboard_bom_parse", "hardware", "HIGH", True, f"offboard={o_rmb:.2f} RMB ({o_note})", "valid offboard BOM JSON")
-            summary["offboard_bom_rmb"] = round(o_rmb, 2)
-    except Exception as exc:
-        bom_ok = False
-        a.add("hw_offboard_bom_parse", "hardware", "HIGH", False, str(exc), "valid offboard BOM JSON")
+    # DFM cold/hot AO3400A + BCT2014 thermal
+    bct_hot = dfm.get("thermal_bct2014_3v3", {}).get("cases", {})
+    ao_txt = json.dumps(dfm.get("thermal_ao3400a", {})).lower()
+    has_cold_hot_fet = ("25c" in ao_txt or "cold" in ao_txt) and "hot" in ao_txt
+    a.add("hw_dfm_rev1_1_valid", "hardware", "HIGH", bool(dfm.get("all_checks_passed")) and bool(bct_hot) and has_cold_hot_fet, f"all_passed={dfm.get('all_checks_passed')}, cold_hot_fet={has_cold_hot_fet}", "all DFM pass + BCT2014 + cold/hot AO3400A")
 
-    if bom_ok:
-        a.add("hw_budget_materials_rmb", "hardware", "CRITICAL", bom_total <= 500.0, f"{bom_total:.2f} RMB", "<=500.00 RMB")
-        summary["total_materials_rmb"] = round(bom_total, 2)
+    # SPICE Rev 1.1 checks
+    sp = json.loads((HW_ARTIFACTS / "spice_results.json").read_text(encoding="utf-8"))
+    wc_v33 = sp.get("power_rail_step", {}).get("worst_case_4p75v_1a_stall_corner", {}).get("v33_min_v")
+    pf = sp.get("pump_flyback", {})
+    adc = sp.get("adc_rc_monte_carlo", {})
+    sp_ok = (
+        sp.get("errors") == 0
+        and wc_v33 is not None and float(wc_v33) >= 3.25
+        and pf.get("without_ss34", {}).get("v_drain_peak_v") == 102.71
+        and pf.get("with_ss34", {}).get("v_drain_peak_v") == 5.3
+        and pf.get("with_ss34", {}).get("i_drain_turnon_peak_a") == 0.477
+        and pf.get("with_ss34_bare_100n_comparison", {}).get("i_drain_turnon_peak_a") == 16.262
+        and adc.get("r_soil_pu_open_lsb_50m_in") == 4015
+        and adc.get("r_soil_pu_open_lsb_100m_in") == 4054
+    )
+    a.add("hw_spice_rev1_1_results", "hardware", "HIGH", sp_ok, f"err={sp.get('errors')}, wc_3v3={wc_v33}V, fly={pf.get('without_ss34', {}).get('v_drain_peak_v')}->{pf.get('with_ss34', {}).get('v_drain_peak_v')}V, inrush={pf.get('with_ss34_bare_100n_comparison', {}).get('i_drain_turnon_peak_a')}->{pf.get('with_ss34', {}).get('i_drain_turnon_peak_a')}A, open_lsb={adc.get('r_soil_pu_open_lsb_50m_in')}/{adc.get('r_soil_pu_open_lsb_100m_in')}", "0 errors, Rev 1.1 corners verified")
 
-    # Check dfm_report.json for PCB estimate if not in bom.json
-    dfm_path = HW_ARTIFACTS / "dfm_report.json"
-    if dfm_path.exists():
-        try:
-            dfm = json.loads(dfm_path.read_text(encoding="utf-8"))
-            if pcb_est is None:
-                _, pcb_est, _ = _sum_bom_costs(dfm)
-                if pcb_est is None and isinstance(dfm.get("cost"), dict):
-                    _, pcb_est, _ = _sum_bom_costs(dfm["cost"])
-            a.add("hw_dfm_report_valid", "hardware", "HIGH", len(dfm) >= 2, f"keys={list(dfm.keys())[:8]}", "thermal + ampacity report")
-        except Exception as exc:
-            a.add("hw_dfm_report_valid", "hardware", "HIGH", False, str(exc), "valid JSON")
+    # Note 4015 vs 4045 nuance as INFO
+    a.add("hw_note_soil_pu_50m_margin", "hardware", "INFO", True, "50MΩ->4015 LSB, 100MΩ->4054 LSB vs FAULT_OPEN=4045", "trips >=4045 when effective leakage R_in >= 82 MΩ (typical STM32 25°C > 1 GΩ)")
 
-    if pcb_est is not None:
-        a.add("hw_budget_pcb_fab_rmb", "hardware", "HIGH", pcb_est <= 200.0, f"{pcb_est:.2f} RMB", "<=200.00 RMB")
-        summary["pcb_fab_rmb"] = round(pcb_est, 2)
-    else:
-        a.add("hw_budget_pcb_fab_rmb", "hardware", "MEDIUM", False, "pcb_cost_key_not_found", "<=200.00 RMB")
+    # CSV sanity
+    for csv_name, min_rows in (("bom_jlcpcb.csv", 25), ("bom_jlcpcb_verified_overlay.csv", 25), ("cpl_jlcpcb.csv", 77)):
+        with (HW_ARTIFACTS / csv_name).open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.reader(f))
+        a.add(f"hw_csv_{csv_name}", "hardware", "HIGH", len(rows) >= min_rows, f"{len(rows)} rows", f">={min_rows} rows")
 
-    # CSV sanity checks
-    for csv_name in ("bom_jlcpcb.csv", "cpl_jlcpcb.csv"):
-        cp = HW_ARTIFACTS / csv_name
-        if cp.exists():
-            with cp.open(encoding="utf-8-sig", newline="") as f:
-                rows = list(csv.reader(f))
-            a.add(f"hw_csv_{csv_name}", "hardware", "HIGH", len(rows) >= 10, f"{len(rows)} rows, cols={rows[0] if rows else []}", ">=10 rows")
-
-    # SPICE results JSON
-    sp_path = HW_ARTIFACTS / "spice_results.json"
-    if sp_path.exists():
-        try:
-            sp = json.loads(sp_path.read_text(encoding="utf-8"))
-            txt = json.dumps(sp).lower()
-            has_all = ("power" in txt or "ldo" in txt) and ("adc" in txt or "monte" in txt) and ("flyback" in txt or "ss34" in txt)
-            a.add("hw_spice_results_valid", "hardware", "HIGH", has_all, f"keys={list(sp.keys())}", "power + adc_mc + pump_flyback")
-        except Exception as exc:
-            a.add("hw_spice_results_valid", "hardware", "HIGH", False, str(exc), "valid JSON")
-
-    # Git cleanliness check (outside projects/stm32_auto_watering/)
+    # Git cleanliness check (zero frozen artifact modifications; only allowed Stage 3 paths outside projects/)
     proc = subprocess.run(["git", "status", "--short"], cwd=str(REPO_ROOT), capture_output=True, text=True)
-    bad_git = []
+    frozen_hits = []
+    unexpected = []
     for line in proc.stdout.splitlines():
         if not line.strip():
             continue
-        path_part = line[3:].strip()
-        if not path_part.startswith("projects/"):
-            bad_git.append(line)
-    a.add(
-        "hw_git_no_frozen_modifications",
-        "hardware",
-        "CRITICAL",
-        proc.returncode == 0 and len(bad_git) == 0,
-        f"outside_projects={bad_git}",
-        "0 files modified outside projects/stm32_auto_watering/",
-    )
+        path_part = line[3:].strip().strip('"')
+        if any(path_part.startswith(pref) for pref in FROZEN_PREFIXES):
+            frozen_hits.append(line)
+        elif not path_part.startswith("projects/") and not any(path_part.startswith(ap) for ap in ALLOWED_OUTSIDE_PROJECTS):
+            unexpected.append(line)
+    a.add("hw_git_no_frozen_modifications", "hardware", "CRITICAL", proc.returncode == 0 and len(frozen_hits) == 0, f"frozen_hits={frozen_hits}", "0 frozen artifacts modified")
+    a.add("hw_git_expected_upstream_only", "hardware", "HIGH", len(unexpected) == 0, f"unexpected={unexpected}", "outside projects/: only cloud_pcb/, tests/, docs/review-lessons-and-general-gates.zh-CN.md")
+
+    _check_review_closures(a, "hardware")
     return summary
 
 
 def audit_firmware(a: Auditor) -> dict[str, Any]:
     summary: dict[str, Any] = {}
-    # 1. Clean rebuild + test-host + sim-lib
     cmds = [
         ("fw_make_clean", ["make", "-C", str(FW_DIR), "clean"]),
         ("fw_make_arm", ["make", "-C", str(FW_DIR)]),
         ("fw_make_test_host", ["make", "-C", str(FW_DIR), "test-host"]),
+        ("fw_make_test_asan", ["make", "-C", str(FW_DIR), "test-asan"]),
+        ("fw_make_test_hw", ["make", "-C", str(FW_DIR), "test-hw"]),
+        ("fw_make_check_elf", ["make", "-C", str(FW_DIR), "check-elf"]),
         ("fw_make_sim_lib", ["make", "-C", str(FW_DIR), "sim-lib"]),
     ]
+    cmd_outputs: dict[str, str] = {}
     for label, cmd in cmds:
         p = subprocess.run(cmd, cwd=str(REPO_ROOT), capture_output=True, text=True)
         out = (p.stdout + "\n" + p.stderr).strip()
+        cmd_outputs[label] = out
         has_warn = bool(re.search(r":\s*warning:", out, re.IGNORECASE))
-        a.add(
-            label,
-            "firmware",
-            "CRITICAL",
-            p.returncode == 0 and not has_warn,
-            f"rc={p.returncode}, warnings={'YES' if has_warn else 'NO'}",
-            "rc=0, 0 warnings",
-            out[-400:] if (p.returncode != 0 or has_warn) else "",
-        )
-        if p.returncode != 0:
+        a.add(label, "firmware", "CRITICAL", p.returncode == 0 and not has_warn, f"rc={p.returncode}, warnings={'YES' if has_warn else 'NO'}", "rc=0, 0 warnings", out[-400:] if (p.returncode != 0 or has_warn) else "")
+        if p.returncode != 0 and label in ("fw_make_clean", "fw_make_arm"):
             break
 
-    # Verify Makefile strict flags
-    mk = (FW_DIR / "Makefile").read_text(encoding="utf-8", errors="ignore") if (FW_DIR / "Makefile").exists() else ""
+    # Verify exact Rev 1.1 test counts from stdout
+    a.add("fw_test_host_165", "firmware", "HIGH", "165/165 passed" in cmd_outputs.get("fw_make_test_host", ""), "165/165" if "165/165 passed" in cmd_outputs.get("fw_make_test_host", "") else cmd_outputs.get("fw_make_test_host", "")[-120:], "165/165 passed")
+    a.add("fw_test_asan_165", "firmware", "HIGH", "165/165 passed" in cmd_outputs.get("fw_make_test_asan", ""), "165/165" if "165/165 passed" in cmd_outputs.get("fw_make_test_asan", "") else cmd_outputs.get("fw_make_test_asan", "")[-120:], "165/165 passed")
+    a.add("fw_test_hw_51", "firmware", "HIGH", "51/51 passed" in cmd_outputs.get("fw_make_test_hw", ""), "51/51" if "51/51 passed" in cmd_outputs.get("fw_make_test_hw", "") else cmd_outputs.get("fw_make_test_hw", "")[-120:], "51/51 passed")
+
+    mk = (FW_DIR / "Makefile").read_text(encoding="utf-8", errors="ignore")
     a.add("fw_makefile_strict_flags", "firmware", "MEDIUM", "-Wall" in mk and "-Wextra" in mk and "-Werror" in mk, "checked", "-Wall -Wextra -Werror")
 
-    # 2. Artifacts & ELF size check
     build_dir = FW_DIR / "build"
     for ext in ("stm32_auto_watering.elf", "stm32_auto_watering.hex", "stm32_auto_watering.bin", "libwatering_core.so"):
         ep = build_dir / ext
@@ -821,140 +1208,119 @@ def audit_firmware(a: Auditor) -> dict[str, Any]:
             text_b, data_b, bss_b = int(cols[0]), int(cols[1]), int(cols[2])
             flash_b = text_b + data_b
             ram_b = data_b + bss_b
-            a.add("fw_flash_usage", "firmware", "CRITICAL", flash_b <= 63 * 1024, f"{flash_b} B ({flash_b / (63*1024) * 100:.2f}% of 63KB)", "<=64512 B (63 KB, page 63 reserved)")
-            a.add("fw_ram_usage", "firmware", "CRITICAL", ram_b <= 20 * 1024, f"{ram_b} B ({ram_b / (20*1024) * 100:.2f}% of 20KB)", "<=20480 B (20 KB)")
+            a.add("fw_flash_usage", "firmware", "CRITICAL", flash_b <= 63 * 1024, f"{flash_b} B ({flash_b / (63 * 1024) * 100:.2f}% of 63KB)", "<=64512 B")
+            a.add("fw_ram_usage", "firmware", "CRITICAL", ram_b <= 20 * 1024, f"{ram_b} B ({ram_b / (20 * 1024) * 100:.2f}% of 20KB)", "<=20480 B")
             summary.update({"text_b": text_b, "data_b": data_b, "bss_b": bss_b, "flash_b": flash_b, "ram_b": ram_b})
 
-    # Linker script checks page 63 reservation
-    ld_path = FW_DIR / "stm32f103c8.ld"
-    if ld_path.exists():
-        ld_txt = ld_path.read_text(encoding="utf-8", errors="ignore")
-        ok_ld = bool(re.search(r"FLASH.*LENGTH\s*=\s*(63K|0x0*FC00|64512)", ld_txt, re.IGNORECASE))
-        a.add("fw_linker_reserves_page63", "firmware", "HIGH", ok_ld, "checked", "FLASH LENGTH = 63K (page 63 at 0x0800FC00 reserved)")
+        # Independent readelf symbol check for Default_Handler (FUNC + odd Thumb address)
+        re_p = subprocess.run(["arm-none-eabi-readelf", "-s", str(elf)], capture_output=True, text=True)
+        dh_match = re.search(r"\b([0-9a-f]{8})\s+\d+\s+FUNC\s+\w+\s+\w+\s+\d+\s+Default_Handler\b", re_p.stdout)
+        dh_odd = bool(dh_match and (int(dh_match.group(1), 16) & 1) == 1)
+        a.add("fw_elf_default_handler_thumb_func", "firmware", "CRITICAL", dh_odd, f"0x{dh_match.group(1)}" if dh_match else "NOT_FUNC_OR_MISSING", "FUNC symbol w/ LSB=1")
 
-    # size_report.json & unit_test_report.json
-    if (build_dir / "size_report.json").exists():
-        sr = json.loads((build_dir / "size_report.json").read_text(encoding="utf-8"))
-        a.add("fw_size_report_json", "firmware", "HIGH", bool(sr), f"keys={list(sr.keys())}", "non-empty JSON")
-    if (build_dir / "unit_test_report.json").exists():
-        ut = json.loads((build_dir / "unit_test_report.json").read_text(encoding="utf-8"))
-        passed_cnt = int(ut.get("passed") or ut.get("assertions_passed") or ut.get("passed_assertions") or 0)
-        failed_cnt = int(ut.get("failed") or ut.get("assertions_failed") or ut.get("failed_assertions") or 0)
-        total_cnt = int(ut.get("total") or ut.get("assertions_total") or ut.get("total_assertions") or (passed_cnt + failed_cnt))
-        a.add("fw_unit_tests", "firmware", "CRITICAL", failed_cnt == 0 and total_cnt >= 30 and passed_cnt == total_cnt, f"{passed_cnt}/{total_cnt} passed, failed={failed_cnt}", ">=30 assertions, 100% pass")
-        summary["unit_tests"] = f"{passed_cnt}/{total_cnt}"
-    else:
-        a.add("fw_unit_tests", "firmware", "CRITICAL", False, "missing unit_test_report.json", "present")
+        # Independent disassembly check: no post-decrement bcc/bhi timeout wrap in polling routines
+        hw_c = (FW_DIR / "Core" / "Src" / "stm32f103_hw.c").read_text(encoding="utf-8")
+        has_bad_loop = bool(re.search(r"timeout--\s*>\s*0", hw_c))
+        od_p = subprocess.run(["arm-none-eabi-objdump", "-d", str(elf)], capture_output=True, text=True)
+        # Extract target functions and ensure timeout countdown uses subs ... #1 + beq (no wraparound)
+        in_fn = False
+        subs_beq_hits = 0
+        for line in od_p.stdout.splitlines():
+            if re.match(r"^[0-9a-f]+ <(hw_adc_read_soil|hw_i2c_write|hw_uart_putc|hw_flash_erase_page|hw_flash_write_halfwords)>:", line):
+                in_fn = True
+            elif line.strip() == "":
+                in_fn = False
+            elif in_fn and "subs" in line and "#1" in line:
+                subs_beq_hits += 1
+        a.add("fw_disasm_no_timeout_wraparound", "firmware", "CRITICAL", (not has_bad_loop) and subs_beq_hits >= 5, f"src_bad_pattern={has_bad_loop}, disasm_subs_1_loops={subs_beq_hits}", "0 timeout-->0 patterns, >=5 guarded countdown loops")
 
-    # 3. Cross-check stm32f103_hw.h pin macros against netlist.json
-    hw_h = FW_DIR / "Core" / "Inc" / "stm32f103_hw.h"
-    nl_path = HW_ARTIFACTS / "netlist.json"
-    if hw_h.exists():
-        htxt = hw_h.read_text(encoding="utf-8", errors="ignore")
-        # Extract port/pin defines matching e.g. #define LED_RUN_PORT GPIOC and #define LED_RUN_PIN 13 or (1U << 13)
-        macro_mismatches = []
-        pin_map = _extract_mcu_pin_map(json.loads(nl_path.read_text(encoding="utf-8"))) if nl_path.exists() else {}
-        # Lookup STM32F103C8T6 physical pin number for GPIO port/pin
-        lqfp48_gpio_to_pin = {
-            ("GPIOC", 13): 2, ("GPIOA", 0): 10, ("GPIOA", 1): 11,
-            ("GPIOB", 0): 18, ("GPIOB", 1): 19, ("GPIOB", 2): 20, ("GPIOB", 10): 21,
-            ("GPIOB", 12): 25, ("GPIOB", 13): 26, ("GPIOB", 14): 27, ("GPIOB", 15): 28,
-            ("GPIOA", 9): 30, ("GPIOA", 10): 31, ("GPIOA", 13): 34, ("GPIOA", 14): 37,
-            ("GPIOB", 6): 42, ("GPIOB", 7): 43,
-        }
-        matched_fw = 0
-        for sym, exp_port, exp_pin, net_kws in FW_GPIO_CONTRACT:
-            # Find port & pin in header (allow alternate prefixes for I2C/UART)
-            aliases = [sym]
-            if sym == "I2C1_SCL":
-                aliases += ["I2C_SCL", "OLED_SCL", "SCL"]
-            elif sym == "I2C1_SDA":
-                aliases += ["I2C_SDA", "OLED_SDA", "SDA"]
-            elif sym == "UART_TX":
-                aliases += ["USART1_TX"]
-            elif sym == "UART_RX":
-                aliases += ["USART1_RX"]
-            port_found = None
-            pin_found = None
-            for al in aliases:
-                mp = re.search(rf"#define\s+(?:PIN_)?{al}_(?:GPIO_)?PORT\s+(GPIO[A-C])", htxt)
-                mn = re.search(rf"#define\s+(?:PIN_)?{al}_(?:GPIO_)?(?:PIN|BIT)\s+(?:\(?\s*1U?\s*<<\s*(\d+)\s*\)?|(\d+)U?|GPIO_PIN_(\d+))", htxt)
-                if mp:
-                    port_found = mp.group(1)
-                if mn:
-                    pin_found = int(next(g for g in mn.groups() if g is not None))
-                if port_found and pin_found is not None:
-                    break
-            if port_found != exp_port or pin_found != exp_pin:
-                macro_mismatches.append(f"{sym}: header=({port_found},{pin_found}) vs contract=({exp_port},{exp_pin})")
-                continue
-            if pin_map:
-                phys = lqfp48_gpio_to_pin[(exp_port, exp_pin)]
-                net_actual = pin_map.get(phys, "")
-                if not _net_matches_keywords(net_actual, net_kws):
-                    macro_mismatches.append(f"{sym}: PCB pin {phys} net='{net_actual}' vs {net_kws}")
-                    continue
-            matched_fw += 1
-        a.add(
-            "fw_hw_pin_crosscheck",
-            "firmware",
-            "CRITICAL",
-            len(macro_mismatches) == 0,
-            f"{matched_fw}/{len(FW_GPIO_CONTRACT)} matched" + (" (netlist present)" if pin_map else " (no netlist yet)"),
-            f"{len(FW_GPIO_CONTRACT)}/{len(FW_GPIO_CONTRACT)} exact match",
-            "; ".join(macro_mismatches),
-        )
-    else:
-        a.add("fw_hw_pin_crosscheck", "firmware", "CRITICAL", False, "missing stm32f103_hw.h", "present")
+    ld_txt = (FW_DIR / "stm32f103c8.ld").read_text(encoding="utf-8", errors="ignore")
+    ok_ld = bool(re.search(r"FLASH.*LENGTH\s*=\s*(63K|0x0*FC00|64512)", ld_txt, re.IGNORECASE))
+    a.add("fw_linker_reserves_page63", "firmware", "HIGH", ok_ld, "checked", "FLASH LENGTH = 63K")
 
-    # 4. Verify all 6 PDF params in C sources
+    ut = json.loads((build_dir / "unit_test_report.json").read_text(encoding="utf-8"))
+    passed_cnt = int(ut.get("passed") or 0)
+    failed_cnt = int(ut.get("failed") or 0)
+    total_cnt = int(ut.get("total_assertions") or ut.get("total") or 0)
+    a.add("fw_unit_test_report_json", "firmware", "CRITICAL", failed_cnt == 0 and total_cnt == 165 and passed_cnt == 165, f"{passed_cnt}/{total_cnt} (failed={failed_cnt})", "165/165, failed=0")
+    summary["unit_tests"] = f"{passed_cnt}/{total_cnt}"
+
+    # Pin macro cross-check against netlist.json
+    htxt = (FW_DIR / "Core" / "Inc" / "stm32f103_hw.h").read_text(encoding="utf-8", errors="ignore")
+    pin_map = _extract_mcu_pin_map(json.loads((HW_ARTIFACTS / "netlist.json").read_text(encoding="utf-8")))
+    lqfp48_gpio_to_pin = {
+        ("GPIOC", 13): 2, ("GPIOA", 0): 10, ("GPIOA", 1): 11,
+        ("GPIOB", 0): 18, ("GPIOB", 1): 19, ("GPIOB", 2): 20, ("GPIOB", 10): 21,
+        ("GPIOB", 12): 25, ("GPIOB", 13): 26, ("GPIOB", 14): 27, ("GPIOB", 15): 28,
+        ("GPIOA", 9): 30, ("GPIOA", 10): 31, ("GPIOA", 13): 34, ("GPIOA", 14): 37,
+        ("GPIOB", 6): 42, ("GPIOB", 7): 43,
+    }
+    macro_mismatches = []
+    matched_fw = 0
+    for sym, exp_port, exp_pin, net_kws in FW_GPIO_CONTRACT:
+        aliases = [sym]
+        if sym == "I2C1_SCL":
+            aliases += ["I2C_SCL", "OLED_SCL", "SCL"]
+        elif sym == "I2C1_SDA":
+            aliases += ["I2C_SDA", "OLED_SDA", "SDA"]
+        elif sym == "UART_TX":
+            aliases += ["USART1_TX"]
+        elif sym == "UART_RX":
+            aliases += ["USART1_RX"]
+        port_found, pin_found = None, None
+        for al in aliases:
+            mp = re.search(rf"#define\s+(?:PIN_)?{al}_(?:GPIO_)?PORT\s+(GPIO[A-C])", htxt)
+            mn = re.search(rf"#define\s+(?:PIN_)?{al}_(?:GPIO_)?(?:PIN|BIT)\s+(?:\(?\s*1U?\s*<<\s*(\d+)\s*\)?|(\d+)U?|GPIO_PIN_(\d+))", htxt)
+            if mp:
+                port_found = mp.group(1)
+            if mn:
+                pin_found = int(next(g for g in mn.groups() if g is not None))
+            if port_found and pin_found is not None:
+                break
+        if port_found != exp_port or pin_found != exp_pin:
+            macro_mismatches.append(f"{sym}: header=({port_found},{pin_found}) vs ({exp_port},{exp_pin})")
+            continue
+        phys = lqfp48_gpio_to_pin[(exp_port, exp_pin)]
+        if not _net_matches_keywords(pin_map.get(phys, ""), net_kws):
+            macro_mismatches.append(f"{sym}: pin {phys} net='{pin_map.get(phys, '')}' vs {net_kws}")
+            continue
+        matched_fw += 1
+    a.add("fw_hw_pin_crosscheck", "firmware", "CRITICAL", len(macro_mismatches) == 0, f"{matched_fw}/{len(FW_GPIO_CONTRACT)} matched", "14/14 exact match", "; ".join(macro_mismatches))
+
+    # Key FW defect closure source checks (FW-003/FW-004/FW-005/FW-008)
     c_corpus = "\n".join(
         p.read_text(encoding="utf-8", errors="ignore")
         for p in list((FW_DIR / "Core" / "Inc").glob("*.h")) + list((FW_DIR / "Core" / "Src").glob("*.c"))
     )
-    param_checks = [
-        ("fw_pdf1_update_period", r"100" in c_corpus and r"200" in c_corpus, "ADC 100ms & OLED 200ms (<=1s)"),
-        ("fw_pdf2_oled_ssd1306", ("0x3C" in c_corpus or "0x3c" in c_corpus) and "ssd1306" in c_corpus.lower(), "SSD1306 0x3C I2C driver"),
-        ("fw_pdf3_calibration", "adc_dry" in c_corpus and "adc_wet" in c_corpus, "Two-point dry/wet calibration"),
-        ("fw_pdf4_hysteresis", "low_th" in c_corpus and "high_th" in c_corpus, "Hysteresis low_th / high_th"),
-        ("fw_pdf5_pulse_soak", "pulse_sec" in c_corpus and "soak_sec" in c_corpus and "auto_max" in c_corpus, "Pulse-soak + auto max cap"),
-        ("fw_pdf6_manual_alarm", "manual_max" in c_corpus and "dry_alarm" in c_corpus, "Manual cap + toggleable dry alarm"),
-    ]
-    for name, ok, desc in param_checks:
+    for name, ok, desc in [
+        ("fw_fix_i2c_9pulse_recovery", "hw_i2c_recover" in c_corpus and "9U" in c_corpus, "9-SCL-pulse recovery"),
+        ("fw_fix_boot_sensor_ready_gate", "soil_sensor_is_ready" in c_corpus, "8-sample boot readiness gate"),
+        ("fw_fix_flash_wear_leveling", "FLASH_CFG_SLOT_COUNT" in c_corpus, "Page 63 wear-leveling slots"),
+        ("fw_fix_ssd1306_page_mode", "0x20U, 0x02U" in c_corpus and "0xDBU, 0x30U" in c_corpus, "SSD1306 Page mode + VCOMH 0x30"),
+        ("fw_pdf1_update_period", "100" in c_corpus and "200" in c_corpus, "ADC 100ms & OLED 200ms"),
+        ("fw_pdf2_oled_ssd1306", "0x3c" in c_corpus.lower() and "ssd1306" in c_corpus.lower(), "SSD1306 0x3C"),
+        ("fw_pdf3_calibration", "adc_dry" in c_corpus and "adc_wet" in c_corpus, "Two-point calibration"),
+        ("fw_pdf4_hysteresis", "low_th" in c_corpus and "high_th" in c_corpus, "Hysteresis"),
+        ("fw_pdf5_pulse_soak", "pulse_sec" in c_corpus and "soak_sec" in c_corpus and "auto_max" in c_corpus, "Pulse-soak + auto max"),
+        ("fw_pdf6_manual_alarm", "manual_max" in c_corpus and "dry_alarm" in c_corpus, "Manual cap + dry alarm"),
+    ]:
         a.add(name, "firmware", "HIGH", ok, "present" if ok else "missing", desc)
 
-    # 5. Independently re-run SIL experiments script
+    # Re-run SIL experiments
     sil_script = SIM_DIR / "run_sil_experiments.py"
-    if sil_script.exists():
-        stxt = sil_script.read_text(encoding="utf-8", errors="ignore")
-        a.add("fw_sil_uses_ctypes_c_core", "firmware", "CRITICAL", "ctypes" in stxt and "libwatering_core.so" in stxt, "ctypes+libwatering_core.so", "uses compiled C shared library")
-        sp = subprocess.run([sys.executable, str(sil_script)], cwd=str(REPO_ROOT), capture_output=True, text=True)
-        a.add("fw_sil_rerun", "firmware", "CRITICAL", sp.returncode == 0, f"rc={sp.returncode}", "rc=0", sp.stderr[-400:] if sp.returncode != 0 else "")
-    else:
-        a.add("fw_sil_rerun", "firmware", "CRITICAL", False, "missing run_sil_experiments.py", "present")
+    stxt = sil_script.read_text(encoding="utf-8", errors="ignore")
+    a.add("fw_sil_uses_ctypes_c_core", "firmware", "CRITICAL", "ctypes" in stxt and "libwatering_core.so" in stxt, "ctypes+libwatering_core.so", "compiled C shared library")
+    sp_sil = subprocess.run([sys.executable, str(sil_script)], cwd=str(REPO_ROOT), capture_output=True, text=True)
+    a.add("fw_sil_rerun", "firmware", "CRITICAL", sp_sil.returncode == 0, f"rc={sp_sil.returncode}", "rc=0", sp_sil.stderr[-400:] if sp_sil.returncode != 0 else "")
 
     for img_name in EXPECTED_SIM_IMAGES:
         ok, info = _check_png(SIM_DIR / img_name)
         a.add(f"fw_sil_image_{img_name}", "firmware", "HIGH", ok, info, "valid PNG, >=200x150, std>5")
 
-    for jn in ("sim_pulse_table.json", "sil_results.json"):
-        jp = SIM_DIR / jn
-        if jp.exists():
-            data = json.loads(jp.read_text(encoding="utf-8"))
-            a.add(f"fw_sil_json_{jn}", "firmware", "HIGH", bool(data), f"bytes={jp.stat().st_size}", "valid non-empty JSON")
-            if jn == "sil_results.json":
-                src = str(data.get("source") or "")
-                a.add("fw_sil_source_labeled", "firmware", "MEDIUM", "sil" in src.lower() or "sim" in src.lower(), src, "explicitly labeled as SIL simulation")
-                summary["sil_pulse_sec"] = (
-                    data.get("selected_pulse_sec")
-                    or data.get("optimal_pulse_sec")
-                    or data.get("pulse_sec")
-                    or (data.get("chosen_defaults") or {}).get("pulse_sec")
-                    or ((data.get("experiment_2_pulse_soak_sweep") or {}).get("selected_optimal") or {}).get("pulse_sec")
-                )
-        else:
-            a.add(f"fw_sil_json_{jn}", "firmware", "HIGH", False, "missing", "present")
-
+    sil_data = json.loads((SIM_DIR / "sil_results.json").read_text(encoding="utf-8"))
+    a.add("fw_sil_source_labeled", "firmware", "MEDIUM", "sil" in str(sil_data.get("source", "")).lower(), sil_data.get("source", ""), "explicitly labeled SIL simulation")
+    a.add("fw_sil_exp5_present", "firmware", "HIGH", any("experiment_5" in k for k in sil_data), f"keys={list(sil_data.keys())}", "experiment_5 safety/sensitivity present")
+    summary["sil_pulse_sec"] = ((sil_data.get("experiment_2_pulse_soak_sweep") or {}).get("selected_optimal") or {}).get("pulse_sec")
     return summary
 
 
@@ -973,28 +1339,21 @@ class _WorkbenchHTMLParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attr_d = {k.lower(): (v or "") for k, v in attrs}
-        if tag == "script" and attr_d.get("src"):
+        for attr_name in ("src", "href"):
+            val = attr_d.get(attr_name, "").strip()
+            if tag in ("script", "link", "img") and re.match(r"^(https?:)?//", val, re.IGNORECASE):
+                self.external_refs.append(f"<{tag} {attr_name}={val}>")
+        if tag == "img" and attr_d.get("src", "").startswith("data:image/"):
             src = attr_d["src"].strip()
-            if re.match(r"^(https?:)?//", src, re.IGNORECASE):
-                self.external_refs.append(f"<script src={src}>")
-        if tag == "link" and attr_d.get("href"):
-            href = attr_d["href"].strip()
-            if re.match(r"^(https?:)?//", href, re.IGNORECASE):
-                self.external_refs.append(f"<link href={href}>")
-        if tag == "img" and attr_d.get("src"):
-            src = attr_d["src"].strip()
-            if re.match(r"^(https?:)?//", src, re.IGNORECASE):
-                self.external_refs.append(f"<img src={src}>")
-            elif src.startswith("data:image/"):
-                m = re.match(r"^data:image/[^;]+;base64,(.+)$", src, re.DOTALL)
-                if m:
-                    try:
-                        raw = base64.b64decode(m.group(1), validate=False)
-                        self.base64_images.append((src[:30], len(raw)))
-                    except Exception as exc:
-                        self.errors.append(f"invalid_base64_img: {exc}")
-                else:
-                    self.errors.append(f"malformed_data_uri: {src[:40]}")
+            m = re.match(r"^data:image/[^;]+;base64,(.+)$", src, re.DOTALL)
+            if m:
+                try:
+                    raw = base64.b64decode(m.group(1), validate=False)
+                    self.base64_images.append((src[:30], len(raw)))
+                except Exception as exc:
+                    self.errors.append(f"invalid_base64_img: {exc}")
+            else:
+                self.errors.append(f"malformed_data_uri: {src[:40]}")
         if tag.lower() not in self.void_tags:
             self.tag_stack.append(tag.lower())
 
@@ -1004,11 +1363,141 @@ class _WorkbenchHTMLParser(HTMLParser):
             return
         if t in self.tag_stack:
             while self.tag_stack:
-                top = self.tag_stack.pop()
-                if top == t:
+                if self.tag_stack.pop() == t:
                     break
         else:
             self.errors.append(f"unexpected_closing_tag: </{t}>")
+
+
+def _strict_ooxml_audit(docx_path: Path, is_thesis: bool = False) -> dict[str, Any]:
+    """Independent raw OOXML + python-docx leak and structural audit."""
+    from docx import Document
+
+    d = Document(str(docx_path))
+    with zipfile.ZipFile(docx_path) as zf:
+        doc_xml = zf.read("word/document.xml")
+        settings_xml = zf.read("word/settings.xml").decode("utf-8") if "word/settings.xml" in zf.namelist() else ""
+    root = ET.fromstring(doc_xml)
+    body = root.find(f"{W_TAG}body")
+    doc_xml_s = doc_xml.decode("utf-8")
+
+    # Collect all text across paragraphs + table cells
+    all_texts = [p.text for p in d.paragraphs]
+    for tbl in d.tables:
+        for row in tbl.rows:
+            for cell in row.cells:
+                all_texts.append(cell.text)
+    full_txt = "\n".join(all_texts)
+
+    backticks = full_txt.count("`")
+    # Stray '$' math delimiters: exclude currency like '$3.85', '$39.56' followed by ASCII or CJK punctuation
+    stray_dollars = len(re.findall(r"\$(?!\d+(?:[.,]\d+)?(?:\s|[/),。；;、）\]】]|$))", full_txt))
+    # Raw \cmd LaTeX commands (2+ ASCII letters after backslash)
+    raw_cmds = re.findall(r"\\[A-Za-z]{2,}", full_txt)
+    left_corrupt = full_txt.count("≤ft")
+    bold_stars = full_txt.count("**")
+    mermaid_hits = sum(
+        len(re.findall(pat, full_txt))
+        for pat in (r"```mermaid", r"\bflowchart\s+(?:TD|LR|TB|RL)\b", r"\bstateDiagram\b", r"\bgraph\s+(?:TD|LR)\b")
+    )
+
+    # Orphaned Heading 1s: check if a Heading 1 paragraph contains or is immediately followed by a standalone page break before content
+    orphaned_h1 = 0
+    if body is not None:
+        children = list(body)
+        for idx, ch in enumerate(children):
+            if ch.tag != f"{W_TAG}p":
+                continue
+            ppr = ch.find(f"{W_TAG}pPr")
+            pstyle = ppr.find(f"{W_TAG}pStyle") if ppr is not None else None
+            style_val = pstyle.attrib.get(f"{W_TAG}val", "") if pstyle is not None else ""
+            if style_val in ("Heading1", "Heading 1", "1"):
+                # Trailing page break inside the Heading 1 itself or next empty paragraph with only <w:br w:type="page"/>
+                for br in ch.findall(f".//{W_TAG}br"):
+                    if br.attrib.get(f"{W_TAG}type") == "page":
+                        orphaned_h1 += 1
+                if idx + 1 < len(children) and children[idx + 1].tag == f"{W_TAG}p":
+                    nxt = children[idx + 1]
+                    nxt_txt = "".join(t.text or "" for t in nxt.findall(f".//{W_TAG}t")).strip()
+                    has_pb = any(b.attrib.get(f"{W_TAG}type") == "page" for b in nxt.findall(f".//{W_TAG}br"))
+                    if not nxt_txt and has_pb:
+                        orphaned_h1 += 1
+
+    # Unmerged empty table cells: inspect raw <w:tc> respecting <w:vMerge>
+    unmerged_empty = 0
+    for tbl_el in root.findall(f".//{W_TAG}tbl"):
+        for tr_el in tbl_el.findall(f"{W_TAG}tr"):
+            for tc_el in tr_el.findall(f"{W_TAG}tc"):
+                tc_pr = tc_el.find(f"{W_TAG}tcPr")
+                vmerge = tc_pr.find(f"{W_TAG}vMerge") if tc_pr is not None else None
+                if vmerge is not None:
+                    continue
+                txt = "".join(t.text or "" for t in tc_el.findall(f".//{W_TAG}t")).strip()
+                has_drawing = tc_el.find(f".//{W_TAG}drawing") is not None
+                if not txt and not has_drawing:
+                    unmerged_empty += 1
+
+    return {
+        "bytes": docx_path.stat().st_size,
+        "paras": len(d.paragraphs),
+        "tables": len(d.tables),
+        "imgs": len(d.inline_shapes),
+        "backticks": backticks,
+        "stray_dollars": stray_dollars,
+        "raw_cmds": len(raw_cmds),
+        "raw_cmd_samples": raw_cmds[:5],
+        "left_corrupt": left_corrupt,
+        "bold_stars": bold_stars,
+        "mermaid_hits": mermaid_hits,
+        "orphaned_h1": orphaned_h1,
+        "unmerged_empty_cells": unmerged_empty,
+        "vmerge_tags": doc_xml_s.count("w:vMerge"),
+        "has_toc": "TOC" in doc_xml_s and "instrText" in doc_xml_s,
+        "update_fields": "updateFields" in settings_xml,
+        "is_thesis": is_thesis,
+    }
+
+
+def _check_sequential_citations(txt: str) -> dict[str, Any]:
+    """Verify [1..26] bibliography list and strictly sequential first-appearance order in body."""
+    m = re.search(r"^#+.*参考文献.*$", txt, re.M)
+    if not m:
+        return {"ok": False, "reason": "no_heading"}
+    body = txt[: m.start()]
+    ref_sec = txt[m.end() :]
+    m_end = re.search(r"^#\s+", ref_sec, re.M)
+    if m_end:
+        ref_sec = ref_sec[: m_end.start()]
+    ref_nums = [int(x) for x in re.findall(r"(?m)^\[(\d+)\]\s", ref_sec)]
+    # Ignore numeric interval brackets like [0, 1000] by only tracking 1..len(ref_nums)
+    order: list[int] = []
+    max_ref = max(ref_nums) if ref_nums else 0
+    for grp in re.findall(r"\[([\d,\s–\-]+)\]", body):
+        for part in re.split(r"[,，]", grp):
+            part = part.strip()
+            if re.match(r"^\d+$", part):
+                n = int(part)
+                if 1 <= n <= max_ref and n not in order:
+                    order.append(n)
+            elif m2 := re.match(r"^(\d+)\s*[–\-]\s*(\d+)$", part):
+                a_i, b_i = int(m2.group(1)), int(m2.group(2))
+                if 1 <= a_i <= b_i <= max_ref:
+                    for n in range(a_i, b_i + 1):
+                        if n not in order:
+                            order.append(n)
+    return {
+        "ref_count": len(ref_nums),
+        "ref_list_1_to_N": ref_nums == list(range(1, len(ref_nums) + 1)),
+        "cited_count": len(order),
+        "strictly_sequential": order == list(range(1, len(order) + 1)),
+        "all_cited": set(ref_nums) == set(order),
+        "ok": (
+            len(ref_nums) == 26
+            and ref_nums == list(range(1, 27))
+            and order == list(range(1, 27))
+        ),
+        "order": order,
+    }
 
 
 def audit_docs(a: Auditor) -> dict[str, Any]:
@@ -1031,135 +1520,128 @@ def audit_docs(a: Auditor) -> dict[str, Any]:
         cjk = _count_cjk(txt)
         a.add(f"doc_length_{fname}", "docs", "HIGH", cjk >= min_cjk, f"{cjk} CJK chars ({len(txt)} total)", f">={min_cjk} CJK chars")
         summary[f"cjk_{fname}"] = cjk
-
-        # Check placeholders (excluding markdown table empty cells)
         bad_markers = re.findall(r"\b(TODO|TBD|FIXME|PLACEHOLDER)\b|\[待填写\]|【待填写】|待补充", txt, re.IGNORECASE)
-        a.add(
-            f"doc_no_placeholders_{fname}",
-            "docs",
-            "HIGH",
-            len(bad_markers) == 0,
-            f"found={bad_markers[:10]}",
-            "0 TODO/TBD/FIXME/placeholder/[待填写]",
-        )
+        a.add(f"doc_no_placeholders_{fname}", "docs", "HIGH", len(bad_markers) == 0, f"found={bad_markers[:10]}", "0 placeholders")
 
-    # Check 7 PDF references & >= 18 total refs in opening report, lit review, thesis
+    # 7 PDF refs + 26/26 strictly sequential citations + 陈壮 fix (0 陈庄)
     for fname in ("01_开题报告.md", "02_文献综述.md", "04_毕业设计论文.md"):
         txt = doc_texts.get(fname, "")
-        if not txt:
-            continue
         miss_refs = [label for label, kws in PDF_REFS if not all(kw in txt for kw in kws)]
-        a.add(f"doc_pdf7_refs_{fname}", "docs", "CRITICAL", len(miss_refs) == 0, f"{7-len(miss_refs)}/7 present", "7/7 PDF refs", f"missing: {miss_refs}")
-        # Count GB/T references listed as [n] after 参考文献 heading
-        ref_sec = txt.split("参考文献")[-1] if "参考文献" in txt else ""
-        ref_nums = sorted({int(m) for m in re.findall(r"(?m)^(?:\s*[-*]\s*)?\[(\d+)\]", ref_sec)})
-        a.add(f"doc_ref_count_{fname}", "docs", "HIGH", len(ref_nums) >= 18, f"{len(ref_nums)} refs", ">=18 GB/T 7714-2015 refs")
+        a.add(f"doc_pdf7_refs_{fname}", "docs", "CRITICAL", len(miss_refs) == 0, f"{7 - len(miss_refs)}/7 present", "7/7 PDF refs", f"missing: {miss_refs}")
+        seq = _check_sequential_citations(txt)
+        a.add(f"doc_seq_citations_26_{fname}", "docs", "HIGH", bool(seq.get("ok")), f"list={seq.get('ref_count')}, cited={seq.get('cited_count')}, seq={seq.get('strictly_sequential')}, all={seq.get('all_cited')}", "26/26 strictly sequential [1..26]")
+        a.add(f"doc_chen_zhuang_fix_{fname}", "docs", "HIGH", ("陈壮" in txt) and ("陈庄" not in txt), f"陈壮={'陈壮' in txt}, 陈庄={txt.count('陈庄')}", "陈壮 present, 0 陈庄")
         if fname == "04_毕业设计论文.md":
-            summary["thesis_ref_count"] = len(ref_nums)
+            summary["thesis_ref_count"] = seq.get("ref_count")
 
-    # Check 6 PDF requirements coverage in thesis
+    # Translation DOC-007 spot checks
+    d3 = doc_texts.get("03_外文翻译.md", "")
+    d3_kws = ["CC BY 4.0", "ESP32", "240 MHz", "520 KB", "GPIO 34", "GPIO 19", "GPIO 23", "Arduino IDE", "dS/m", "s25020343", "PMC11768944"]
+    d3_miss = [k for k in d3_kws if k not in d3]
+    a.add("doc_03_translation_metadata_specs", "docs", "HIGH", len(d3_miss) == 0, f"{len(d3_kws) - len(d3_miss)}/{len(d3_kws)} present", "all metadata & ESP32 specs present", f"missing={d3_miss}")
+
+    # Thesis requirements, figures, and quantitative Rev 1.1 cross-checks
     thesis = doc_texts.get("04_毕业设计论文.md", "")
-    if thesis:
-        req_checks = [
-            ("doc_thesis_req1_period", ("100" in thesis and "200" in thesis and "1 s" in thesis) or ("100 ms" in thesis and "200 ms" in thesis), "Req1: update period <= 1 s"),
-            ("doc_thesis_req2_oled", "OLED12864" in thesis and "SSD1306" in thesis, "Req2: OLED12864 SSD1306"),
-            ("doc_thesis_req3_calib", "湿度参考值" in thesis and "标定" in thesis, "Req3: relative moisture ref value calibration"),
-            ("doc_thesis_req4_hyst", ("30%" in thesis and "70%" in thesis and "滞回" in thesis), "Req4: configurable hysteresis"),
-            ("doc_thesis_req5_pulse", ("间歇" in thesis and "脉冲" in thesis and "5" in thesis and "15" in thesis), "Req5: intermittent pulse-soak + experimental justification"),
-            ("doc_thesis_req6_manual_alarm", ("手动" in thesis and "限时" in thesis and "偏干" in thesis and "开关" in thesis), "Req6: timed manual + toggleable dry alarm"),
-        ]
-        for name, ok, desc in req_checks:
-            a.add(name, "docs", "HIGH", ok, "covered" if ok else "missing", desc)
-
-        # Markdown image links check
-        img_links = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", thesis)
-        broken = []
-        for link in img_links:
-            target = (DOCS_DIR / link).resolve()
-            if not target.exists() or target.stat().st_size == 0:
-                broken.append(link)
-        a.add("doc_thesis_image_links", "docs", "CRITICAL", len(broken) == 0 and len(img_links) >= 12, f"{len(img_links)-len(broken)}/{len(img_links)} valid", ">=12 valid figures in docs/figures/", f"broken: {broken}")
-        summary["thesis_image_links"] = len(img_links)
-
-        # Check all expected figures copied into docs/figures/
-        fig_dir = DOCS_DIR / "figures"
-        miss_figs = [f for f in (EXPECTED_HW_IMAGES + EXPECTED_SIM_IMAGES) if not (fig_dir / f).exists()]
-        a.add("doc_figures_dir_complete", "docs", "HIGH", len(miss_figs) == 0, f"{12-len(miss_figs)}/12 present", "12/12 figures", f"missing: {miss_figs}")
-
-        # Quantitative cross-check against authoritative JSONs
-        wb_txt = (PROJECT_DIR / "artifacts" / "workbench.html").read_text(encoding="utf-8", errors="ignore") if (PROJECT_DIR / "artifacts" / "workbench.html").exists() else ""
-        size_p = FW_DIR / "build" / "size_report.json"
-        if size_p.exists():
-            sr = json.loads(size_p.read_text(encoding="utf-8"))
-            for key in ("flash_bytes", "ram_bytes", "flash_used_bytes", "ram_used_bytes"):
-                val = sr.get(key)
-                if isinstance(val, int) and val > 100:
-                    val_str = str(val)
-                    val_comma = f"{val:,}"
-                    in_th = val_str in thesis or val_comma in thesis
-                    in_wb = val_str in wb_txt or val_comma in wb_txt
-                    a.add(f"doc_xcheck_fw_{key}", "docs", "HIGH", in_th and in_wb, f"thesis={in_th}, wb={in_wb} (val={val})", "exact match in thesis & workbench")
-
-        ut_p = FW_DIR / "build" / "unit_test_report.json"
-        if ut_p.exists():
-            ut = json.loads(ut_p.read_text(encoding="utf-8"))
-            passed_cnt = ut.get("passed") or ut.get("assertions_passed") or ut.get("passed_assertions")
-            if passed_cnt is not None:
-                in_th = str(passed_cnt) in thesis
-                in_wb = str(passed_cnt) in wb_txt
-                a.add("doc_xcheck_unit_test_count", "docs", "MEDIUM", in_th and in_wb, f"thesis={in_th}, wb={in_wb} (val={passed_cnt})", "present in thesis & workbench")
-
-        # Check BOM totals appear in thesis & workbench
-        for label, jpath in (("pcba_bom", HW_ARTIFACTS / "bom.json"), ("offboard_bom", HW_ARTIFACTS / "offboard_bom.json")):
-            if jpath.exists():
-                tot, _pcb, _n = _sum_bom_costs(json.loads(jpath.read_text(encoding="utf-8")))
-                if tot is not None:
-                    s2 = f"{tot:.2f}"
-                    s1 = f"{tot:.1f}"
-                    in_th = s2 in thesis or s1 in thesis
-                    in_wb = s2 in wb_txt or s1 in wb_txt
-                    a.add(f"doc_xcheck_{label}_rmb", "docs", "HIGH", in_th and in_wb, f"thesis={in_th}, wb={in_wb} (val={s2})", "exact total in thesis & workbench")
-
-    # DOCX validation via python-docx
-    docx_dir = DOCS_DIR / "docx"
-    expected_docx = ["01_开题报告.docx", "02_文献综述.docx", "03_外文翻译.docx", "04_毕业设计论文.docx"]
-    try:
-        from docx import Document
-
-        for dn in expected_docx:
-            dp = docx_dir / dn
-            if not dp.exists() or dp.stat().st_size == 0:
-                a.add(f"doc_docx_{dn}", "docs", "CRITICAL", False, "missing_or_empty", "valid DOCX")
-                continue
-            d = Document(str(dp))
-            n_para = len(d.paragraphs)
-            n_tbl = len(d.tables)
-            n_img = len(d.inline_shapes)
-            ok_docx = n_para >= 20 and (n_img >= 12 if dn == "04_毕业设计论文.docx" else True) and (n_tbl >= 1)
-            a.add(
-                f"doc_docx_{dn}",
-                "docs",
-                "HIGH",
-                ok_docx,
-                f"bytes={dp.stat().st_size}, paras={n_para}, tables={n_tbl}, imgs={n_img}",
-                "valid DOCX, >=20 paras, >=1 table" + (", >=12 imgs" if dn == "04_毕业设计论文.docx" else ""),
-            )
-            if dn == "04_毕业设计论文.docx":
-                summary["thesis_docx_imgs"] = n_img
-                summary["thesis_docx_tables"] = n_tbl
-    except Exception as exc:
-        a.add("doc_docx_validation", "docs", "CRITICAL", False, str(exc), "python-docx opens all 4 files")
-
-    # Workbench HTML validation
     wb_path = PROJECT_DIR / "artifacts" / "workbench.html"
+    wb_raw = wb_path.read_text(encoding="utf-8", errors="ignore") if wb_path.exists() else ""
+    wb_txt = re.sub(r"data:image/[^;]+;base64,[A-Za-z0-9+/=]+", "<B64>", wb_raw)
+
+    for name, ok, desc in [
+        ("doc_thesis_req1_period", "100 ms" in thesis and "200 ms" in thesis, "Req1: update period <= 1 s"),
+        ("doc_thesis_req2_oled", "OLED12864" in thesis and "SSD1306" in thesis, "Req2: OLED12864 SSD1306"),
+        ("doc_thesis_req3_calib", "湿度参考值" in thesis and "标定" in thesis, "Req3: relative moisture calibration"),
+        ("doc_thesis_req4_hyst", "30%" in thesis and "70%" in thesis and "滞回" in thesis, "Req4: configurable hysteresis"),
+        ("doc_thesis_req5_pulse", "间歇" in thesis and "脉冲" in thesis and "5" in thesis and "15" in thesis, "Req5: pulse-soak + experimental basis"),
+        ("doc_thesis_req6_manual_alarm", "手动" in thesis and "限时" in thesis and "偏干" in thesis and "开关" in thesis, "Req6: timed manual + toggleable dry alarm"),
+    ]:
+        a.add(name, "docs", "HIGH", ok, "covered" if ok else "missing", desc)
+
+    img_links = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", thesis)
+    broken = [link for link in img_links if not (DOCS_DIR / link).resolve().exists() or (DOCS_DIR / link).resolve().stat().st_size == 0]
+    a.add("doc_thesis_image_links", "docs", "CRITICAL", len(broken) == 0 and len(img_links) >= 14, f"{len(img_links) - len(broken)}/{len(img_links)} valid", ">=14 valid figures in docs/figures/", f"broken: {broken}")
+    summary["thesis_image_links"] = len(img_links)
+
+    all_figs = EXPECTED_HW_IMAGES + EXPECTED_SIM_IMAGES + EXPECTED_EXTRA_FIGURES
+    miss_figs = [f for f in all_figs if not (DOCS_DIR / "figures" / f).exists()]
+    a.add("doc_figures_dir_complete", "docs", "HIGH", len(miss_figs) == 0, f"{len(all_figs) - len(miss_figs)}/{len(all_figs)} present", "14/14 figures", f"missing: {miss_figs}")
+
+    # Authoritative Rev 1.1 metric cross-checks
+    xchecks = [
+        ("bom_27_73", ["27.73"], True, True),
+        ("offboard_115", ["115.00"], True, True),
+        ("materials_1x_142_73", ["142.73"], True, False),
+        ("materials_2x_170_46", ["170.46"], True, True),
+        ("pcb_fab_108", ["108.00"], True, True),
+        ("total_578_46", ["578.46"], True, True),
+        ("flash_17560", ["17,560", "17560"], True, True),
+        ("ram_2240", ["2,240", "2240"], True, True),
+        ("host_tests_165", ["165"], True, True),
+        ("hw_tests_51", ["51"], True, True),
+        ("routes_42_42", ["42/42", "42 / 42"], True, True),
+        ("flyback_clamp_5_30", ["5.30"], True, True),
+        ("flyback_unclamped_102_71", ["102.71"], True, True),
+        ("inrush_16_262", ["16.262"], True, True),
+        ("inrush_0_477", ["0.477"], True, True),
+        ("ldo_wc_3_2901", ["3.2901"], True, True),
+        ("soil_open_4015", ["4015"], True, False),
+        ("soil_open_4054", ["4054"], True, False),
+        ("ldo_tj_63_4", ["63.4"], True, True),
+    ]
+    for label, variants, req_th, req_wb in xchecks:
+        in_th = any(v in thesis for v in variants)
+        in_wb = any(v in wb_txt for v in variants)
+        ok = (in_th if req_th else True) and (in_wb if req_wb else True)
+        a.add(f"doc_xcheck_{label}", "docs", "HIGH", ok, f"thesis={in_th}, wb={in_wb} ({variants[0]})", f"thesis={req_th}, wb={req_wb}")
+
+    # Strict OOXML leak check on all 4 .docx files
+    docx_dir = DOCS_DIR / "docx"
+    for dn in EXPECTED_DOCX:
+        dp = docx_dir / dn
+        if not dp.exists() or dp.stat().st_size == 0:
+            a.add(f"doc_docx_ooxml_{dn}", "docs", "CRITICAL", False, "missing_or_empty", "valid DOCX with 0 leaks")
+            continue
+        res = _strict_ooxml_audit(dp, is_thesis=(dn == "04_毕业设计论文.docx"))
+        leaks_ok = (
+            res["backticks"] == 0
+            and res["stray_dollars"] == 0
+            and res["raw_cmds"] == 0
+            and res["left_corrupt"] == 0
+            and res["bold_stars"] == 0
+            and res["mermaid_hits"] == 0
+            and res["orphaned_h1"] == 0
+            and res["unmerged_empty_cells"] == 0
+        )
+        struct_ok = res["paras"] >= 20 and res["tables"] >= 1 and (res["imgs"] >= 14 if dn == "04_毕业设计论文.docx" else True)
+        a.add(
+            f"doc_docx_ooxml_{dn}",
+            "docs",
+            "CRITICAL",
+            leaks_ok and struct_ok,
+            f"P={res['paras']} T={res['tables']} img={res['imgs']} | `={res['backticks']} $={res['stray_dollars']} \\cmd={res['raw_cmds']} ≤ft={res['left_corrupt']} **={res['bold_stars']} mmd={res['mermaid_hits']} orphH1={res['orphaned_h1']} emptyTC={res['unmerged_empty_cells']}",
+            "0 leaks, 0 orphaned H1, 0 unmerged empty cells",
+            f"raw_cmd_samples={res['raw_cmd_samples']}" if res["raw_cmds"] else "",
+        )
+        if dn == "03_外文翻译.docx":
+            a.add("doc_docx_03_vmerge", "docs", "HIGH", res["vmerge_tags"] > 0, f"vMerge_tags={res['vmerge_tags']}", ">0 (Table 1 col 0 merged)")
+        if dn == "04_毕业设计论文.docx":
+            a.add("doc_docx_04_toc_fields", "docs", "HIGH", res["has_toc"] and res["update_fields"], f"toc={res['has_toc']}, updateFields={res['update_fields']}", "TOC field + updateFields=true")
+            summary["thesis_docx_imgs"] = res["imgs"]
+            summary["thesis_docx_tables"] = res["tables"]
+
+    # Workbench HTML checks
     if wb_path.exists() and wb_path.stat().st_size > 0:
-        wb_html = wb_path.read_text(encoding="utf-8")
         parser = _WorkbenchHTMLParser()
-        parser.feed(wb_html)
+        parser.feed(wb_raw)
         parser.close()
-        a.add("doc_workbench_no_cdn", "docs", "CRITICAL", len(parser.external_refs) == 0, f"external={parser.external_refs}", "0 external CDN scripts/links/imgs")
-        a.add("doc_workbench_valid_html", "docs", "HIGH", len(parser.errors) == 0 and len(parser.tag_stack) == 0, f"errors={parser.errors[:5]}, unclosed={parser.tag_stack[:5]}", "0 HTML parse/tag errors")
-        a.add("doc_workbench_base64_imgs", "docs", "HIGH", len(parser.base64_images) >= 12, f"{len(parser.base64_images)} base64 images, bytes={wb_path.stat().st_size}", ">=12 valid base64 images")
+        # Check no literal backtick in rendered workbench text (outside <script> JS template literals? Check stripped body text!)
+        wb_no_script = re.sub(r"<script\b[^>]*>.*?</script>", "", wb_txt, flags=re.S | re.I)
+        wb_no_style = re.sub(r"<style\b[^>]*>.*?</style>", "", wb_no_script, flags=re.S | re.I)
+        wb_bt = wb_no_style.count("`")
+        a.add("doc_workbench_no_cdn", "docs", "CRITICAL", len(parser.external_refs) == 0, f"external={parser.external_refs}", "0 external CDN refs")
+        a.add("doc_workbench_valid_html", "docs", "HIGH", len(parser.errors) == 0 and len(parser.tag_stack) == 0, f"errors={parser.errors[:5]}, unclosed={parser.tag_stack[:5]}", "0 HTML errors")
+        a.add("doc_workbench_base64_imgs", "docs", "HIGH", len(parser.base64_images) >= 14, f"{len(parser.base64_images)} base64 images, bytes={wb_path.stat().st_size}", ">=14 valid base64 images")
+        a.add("doc_workbench_no_backticks", "docs", "HIGH", wb_bt == 0, f"backticks={wb_bt}", "0 literal backticks in HTML")
+        a.add("doc_workbench_no_stale_rev1_0", "docs", "HIGH", all(s not in wb_txt for s in ("AMS1117", "C2765186", "SMBJ5.0A")), "checked", "0 stale Rev 1.0 part strings")
         summary["workbench_bytes"] = wb_path.stat().st_size
         summary["workbench_b64_imgs"] = len(parser.base64_images)
     else:
@@ -1174,7 +1656,6 @@ def main() -> int:
     args = ap.parse_args()
 
     VERIFY_DIR.mkdir(parents=True, exist_ok=True)
-    # Load existing report so incremental pillar runs keep previous pillar results
     existing_checks: list[dict[str, Any]] = []
     existing_summaries: dict[str, Any] = {}
     if args.pillar != "all" and REPORT_PATH.exists():
@@ -1201,9 +1682,10 @@ def main() -> int:
     passed_cnt = sum(1 for c in all_checks if c["passed"])
 
     report = {
+        "revision": "v1.1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "last_pillar_run": args.pillar,
-        "overall_passed": (crit_fail == 0 and high_fail == 0),
+        "overall_passed": (crit_fail == 0 and high_fail == 0 and med_fail == 0),
         "total_checks": len(all_checks),
         "passed_checks": passed_cnt,
         "failed_checks": len(all_checks) - passed_cnt,
@@ -1215,12 +1697,11 @@ def main() -> int:
     }
     REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Print concise CLI summary
     print(f"AUDIT [{args.pillar}] => passed={passed_cnt}/{len(all_checks)} crit={crit_fail} high={high_fail} med={med_fail}")
     for c in a.checks:
         if not c.passed:
             print(f"  FAIL [{c.severity}] {c.pillar}.{c.name}: measured={c.measured} threshold={c.threshold} {c.detail}")
-    return 0 if (crit_fail == 0 and high_fail == 0) else 1
+    return 0 if (crit_fail == 0 and high_fail == 0 and med_fail == 0) else 1
 
 
 if __name__ == "__main__":

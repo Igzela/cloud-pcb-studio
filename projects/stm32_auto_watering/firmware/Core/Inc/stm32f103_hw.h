@@ -140,6 +140,32 @@ typedef struct {
     __IO uint32_t CALIB;
 } SysTick_TypeDef;
 
+#ifdef HW_MOCK_REGS
+extern RCC_TypeDef     g_mock_rcc;
+extern FLASH_TypeDef   g_mock_flash;
+extern AFIO_TypeDef    g_mock_afio;
+extern GPIO_TypeDef    g_mock_gpioa;
+extern GPIO_TypeDef    g_mock_gpiob;
+extern GPIO_TypeDef    g_mock_gpioc;
+extern ADC_TypeDef     g_mock_adc1;
+extern I2C_TypeDef     g_mock_i2c1;
+extern USART_TypeDef   g_mock_usart1;
+extern IWDG_TypeDef    g_mock_iwdg;
+extern SysTick_TypeDef g_mock_systick;
+extern uint8_t         g_mock_flash_mem[1024];
+
+#define RCC       (&g_mock_rcc)
+#define FLASH     (&g_mock_flash)
+#define AFIO      (&g_mock_afio)
+#define GPIOA     (&g_mock_gpioa)
+#define GPIOB     (&g_mock_gpiob)
+#define GPIOC     (&g_mock_gpioc)
+#define ADC1      (&g_mock_adc1)
+#define I2C1      (&g_mock_i2c1)
+#define USART1    (&g_mock_usart1)
+#define IWDG      (&g_mock_iwdg)
+#define SysTick   (&g_mock_systick)
+#else
 #define RCC       ((RCC_TypeDef *)RCC_BASE)
 #define FLASH     ((FLASH_TypeDef *)FLASH_BASE_REG)
 #define AFIO      ((AFIO_TypeDef *)AFIO_BASE)
@@ -151,6 +177,7 @@ typedef struct {
 #define USART1    ((USART_TypeDef *)USART1_BASE)
 #define IWDG      ((IWDG_TypeDef *)IWDG_BASE)
 #define SysTick   ((SysTick_TypeDef *)SYSTICK_BASE)
+#endif
 
 /* ============================================================================
  * Unified Hardware Pinout Contract (STM32F103C8T6 LQFP-48)
@@ -192,9 +219,9 @@ typedef struct {
 #define PIN_UART_RX_BIT       10U   /* PA10, Pin 31, USART1_RX */
 
 #define PIN_I2C_SCL_PORT      GPIOB
-#define PIN_I2C_SCL_BIT       6U    /* PB6, Pin 42, I2C1_SCL (400 kHz) */
+#define PIN_I2C_SCL_BIT       6U    /* PB6, Pin 42, I2C1_SCL (100 kHz default) */
 #define PIN_I2C_SDA_PORT      GPIOB
-#define PIN_I2C_SDA_BIT       7U    /* PB7, Pin 43, I2C1_SDA (400 kHz) */
+#define PIN_I2C_SDA_BIT       7U    /* PB7, Pin 43, I2C1_SDA (100 kHz default) */
 
 /* Flash config page (Page 63, top 1 KB of 64 KB Flash) */
 #define HW_FLASH_PAGE_SIZE        1024U
@@ -215,6 +242,7 @@ extern uint32_t g_apb2_hz;
 void hw_init(void);
 uint32_t hw_millis(void);
 void hw_delay_ms(uint32_t ms);
+uint8_t hw_clock_css_tripped(void);
 
 /* Digital outputs */
 void hw_set_pump(uint8_t on);
@@ -227,12 +255,15 @@ void hw_toggle_led_run(void);
 /* Inputs */
 uint8_t hw_read_keys_raw(void);
 uint16_t hw_adc_read_soil(void);
+uint8_t hw_adc_cal_failed(void);
+uint8_t hw_adc_last_timeout(void);
 
-/* I2C1 (400 kHz, 7-bit address) */
+/* I2C1 (100 kHz Standard Mode default for 4.7k pull-up margin;
+ * define I2C_FAST_MODE_400KHZ for 400 kHz Fm when C_bus <= 75 pF or Rp=2.2k) */
 int hw_i2c_write(uint8_t addr7, const uint8_t *data, uint16_t len);
 void hw_i2c_recover(void);
 
-/* USART1 (115200 8N1) */
+/* USART1 (115200 8N1, TX-only; PA10 pulled up) */
 void hw_uart_putc(char c);
 void hw_uart_puts(const char *s);
 void hw_uart_write_u32(uint32_t v);
@@ -246,5 +277,15 @@ void hw_iwdg_feed(void);
 int hw_flash_read(uint32_t addr, void *dst, uint16_t len);
 int hw_flash_erase_page(uint32_t page_addr);
 int hw_flash_write_halfwords(uint32_t addr, const void *src, uint16_t len);
+
+#ifdef HW_MOCK_REGS
+void hw_mock_reset(void);
+void hw_mock_clock_init_72mhz(void);
+void hw_mock_adc1_init(void);
+void hw_mock_i2c1_init(void);
+void hw_mock_gpio_init(void);
+void hw_mock_usart1_init(void);
+int  hw_mock_flash_wait_busy(void);
+#endif
 
 #endif /* STM32F103_HW_H */

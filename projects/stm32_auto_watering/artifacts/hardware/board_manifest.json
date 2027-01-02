@@ -1,5 +1,6 @@
 {
   "project": "\u57fa\u4e8e STM32 \u7684\u76c6\u683d\u81ea\u52a8\u6d47\u6c34\u7cfb\u7edf\u8bbe\u8ba1",
+  "revision": "v1.1",
   "board_name": "stm32_watering",
   "dimensions_mm": [
     70.0,
@@ -29,13 +30,14 @@
   },
   "layer_assignment": {
     "L1_F_Cu": "Signal & high-current power traces (1 oz Cu)",
-    "L2_In1_Cu": "Solid GND reference plane (0.5 oz Cu)",
-    "L3_In2_Cu": "Solid 3V3 power plane (0.5 oz Cu)",
+    "L2_In1_Cu": "Solid GND reference plane w/ thermal reliefs & keyhole antipads (0.5 oz Cu)",
+    "L3_In2_Cu": "Solid 3V3 power plane w/ thermal reliefs & keyhole antipads (0.5 oz Cu)",
     "L4_B_Cu": "Signal & return traces (1 oz Cu)"
   },
   "mounting_holes_npth_m3": {
     "count": 4,
     "drill_mm": 3.2,
+    "keepout_radius_mm": 3.2,
     "coords_mm": [
       [
         4.0,
@@ -55,49 +57,82 @@
       ]
     ]
   },
-  "component_count_electrical": 71,
-  "component_count_total_footprints": 75,
-  "net_count": 38,
+  "component_count_electrical": 76,
+  "component_count_total_footprints": 80,
+  "net_count": 42,
   "router_winner": "fastroute_v0.1.14",
   "merged_ses_stats": {
-    "routed_nets": 38,
-    "via_count": 37,
-    "total_wirelength_mm": 1232.289,
+    "routed_nets": 42,
+    "via_count": 32,
+    "total_wirelength_mm": 1272.931,
     "layers_used": [
       "B.Cu",
       "F.Cu"
     ]
   },
+  "pdn_stitching": {
+    "added_by_net": {
+      "GND": 45,
+      "3V3": 23
+    },
+    "perimeter_gnd_added": 11,
+    "failed_pads_gt_2p4mm": []
+  },
+  "silkscreen_info": {
+    "f_silks_segment_count": 2096,
+    "b_silks_segment_count": 865,
+    "placed_refdes_count": 63,
+    "skipped_refdes": [
+      "D_CLAMP",
+      "D_OR_USB",
+      "R_BZ_PD",
+      "R_LED_RUN",
+      "R_SNUB",
+      "C_BULK_HF",
+      "C_HSE2",
+      "C_IN_HF",
+      "C_KEY_DOWN",
+      "C_KEY_MANUAL",
+      "C_RST",
+      "C_SNUB",
+      "C_VDDA_HF"
+    ],
+    "polarity_counts": {
+      "cathode_bars": 10,
+      "pin1_dots": 4,
+      "plus_marks": 3
+    }
+  },
   "plane_pours": {
     "In1_Cu_GND": {
       "net": "GND",
-      "pour_area_mm2": 3234.645,
+      "pour_area_mm2": 3205.33,
       "board_area_mm2": 3500.0,
-      "fill_ratio": 0.9242,
-      "antipad_cutouts": 54,
+      "fill_ratio": 0.9158,
+      "antipad_cutouts": 73,
       "edge_pullback_mm": 0.5,
       "is_empty": false
     },
     "In2_Cu_3V3": {
       "net": "3V3",
-      "pour_area_mm2": 3215.372,
+      "pour_area_mm2": 3154.011,
       "board_area_mm2": 3500.0,
-      "fill_ratio": 0.9187,
-      "antipad_cutouts": 59,
+      "fill_ratio": 0.9011,
+      "antipad_cutouts": 115,
       "edge_pullback_mm": 0.5,
       "is_empty": false
     }
   },
   "self_check": {
-    "total_nets_with_pads": 38,
+    "total_nets_with_pads": 42,
     "open_nets": [],
     "lvs_opens": 0,
     "short_violations": 0,
-    "min_inter_net_clearance_mm": 0.1516,
+    "min_inter_net_clearance_mm": 0.1517,
     "clearance_violations_lt_0p125mm": [],
     "clearance_violation_count": 0,
     "min_annular_ring_mm": 0.13,
-    "min_copper_to_edge_mm": 2.8515,
+    "min_copper_to_edge_mm": 1.72,
     "trace_width_5v_rail_min_max_mm": [
       0.8,
       0.8
@@ -107,11 +142,27 @@
       0.8
     ],
     "trace_width_3v3_min_max_mm": [
-      0.4,
+      0.2,
       0.4
     ],
-    "segment_count": 624,
-    "via_count": 37
+    "segment_count": 750,
+    "via_count": 111
+  },
+  "kicad_sch_export": {
+    "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/stm32_watering.kicad_sch",
+    "version": 20231120,
+    "symbol_count": 76,
+    "lib_symbol_count": 22,
+    "pin_count": 232,
+    "wire_count": 208,
+    "label_count": 208,
+    "no_connect_count": 24,
+    "paper": "A0",
+    "warnings": []
+  },
+  "cpl_orientation_summary": {
+    "passed": true,
+    "findings_count": 0
   },
   "gerber_files": [
     "B_Cu.gbr",
@@ -136,37 +187,33 @@
   ],
   "renders": {
     "pcb_top": {
-      "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/pcb_top.png",
+      "file": "pcb_top.png",
       "width_px": 1600,
       "height_px": 1168,
-      "bytes": 162723,
-      "pixel_std": 52.38,
+      "std_px": 61.95,
       "non_blank": true
     },
     "pcb_bottom": {
-      "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/pcb_bottom.png",
+      "file": "pcb_bottom.png",
       "width_px": 1600,
       "height_px": 1168,
-      "bytes": 80733,
-      "pixel_std": 32.3,
+      "std_px": 41.3,
       "non_blank": true
     },
     "pcb_inner1_gnd": {
-      "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/pcb_inner1_gnd.png",
+      "file": "pcb_inner1_gnd.png",
       "width_px": 1600,
       "height_px": 1168,
-      "bytes": 76171,
-      "pixel_std": 78.49,
+      "std_px": 78.47,
       "non_blank": true
     },
     "pcb_inner2_pwr": {
-      "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/pcb_inner2_pwr.png",
+      "file": "pcb_inner2_pwr.png",
       "width_px": 1600,
       "height_px": 1168,
-      "bytes": 76405,
-      "pixel_std": 80.56,
+      "std_px": 80.6,
       "non_blank": true
     }
   },
-  "cpl_rows": 71
+  "cpl_rows": 76
 }

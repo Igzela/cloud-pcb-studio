@@ -1,0 +1,396 @@
+{
+  "review_meta": {
+    "reviewer": "hw-reviewer (independent senior hardware, PCB & schematic audit)",
+    "project": "projects/stm32_auto_watering",
+    "branch": "feat/stm32-auto-watering",
+    "board": "stm32_watering (70.0 x 50.0 mm, 4-layer JLC04161H-7628)",
+    "review_date": "2027-01-02",
+    "verdict": "HOLD_FOR_REVISION",
+    "rationale": "Board passes geometric Gerber/LVS checks (125/125 in existing gate) but contains 5 CRITICAL and 11 HIGH electrical, footprint, assembly-polarity, silkscreen, plane-stitching, and KiCad schematic defects that make it unsafe or un-assemblable as-is."
+  },
+  "summary": {
+    "total_defects": 28,
+    "CRITICAL": 5,
+    "HIGH": 11,
+    "MEDIUM": 8,
+    "LOW": 4,
+    "images_inspected": 8,
+    "bom_total_refdes": 71,
+    "pcb_total_footprints": 75,
+    "cpl_rows": 71,
+    "csv_verified_bom_lines": "23/23 (9 EXT/MKT lines intentionally blank in bom_jlcpcb.csv)"
+  },
+  "checked_images": [
+    {
+      "file": "artifacts/hardware/schematic.png",
+      "dimensions_px": "4096x2496",
+      "status": "DEFECTS_FOUND",
+      "notes": "Title collides with [3] box top; F1 overlaps R_CC1; D_TVS crowds diode/wire; R_BOOT0 collides with pin 44; R_GATE and R_BZ_G overlap gate wires/FETs; SWCLK overlaps J_SWD/ST-Link; 1u+100n touches [1] border; 17+ parts omitted as footnote text; PB0/PA1 net labels mismatch."
+    },
+    {
+      "file": "artifacts/hardware/pcb_top.png",
+      "dimensions_px": "1600x1168",
+      "status": "DEFECTS_FOUND",
+      "notes": "Zero silkscreen refdes/pin/polarity/title text (only white outlines + 4 dots); J_USB recessed fake 6-SMD footprint; sparse GND/3V3 vias; 0.8mm 5V_RAIL and 0.2mm BZ_NEG routed inside BZ1 body outline."
+    },
+    {
+      "file": "artifacts/hardware/pcb_bottom.png",
+      "dimensions_px": "1600x1168",
+      "status": "DEFECTS_FOUND",
+      "notes": "Empty B.SilkS (zero pin labels); SOIL_ADC runs parallel to 3V3 at 0.1516 mm worst-case clearance; only 37 total vias with only 2 GND vias and 3 3V3 vias."
+    },
+    {
+      "file": "artifacts/hardware/pcb_inner1_gnd.png",
+      "dimensions_px": "1600x1168",
+      "status": "DEFECTS_FOUND",
+      "notes": "Solid GND pour with valid LPD->LPC->LPD antipads in Gerber, but solid pad connections (no thermal reliefs) and severely under-stitched (only 2 GND vias + 9 GND PTH pads = 11 ties). Corresponding .kicad_pcb zone is unfilled (0 filled_polygon entries)."
+    },
+    {
+      "file": "artifacts/hardware/pcb_inner2_pwr.png",
+      "dimensions_px": "1600x1168",
+      "status": "DEFECTS_FOUND",
+      "notes": "Solid 3V3 pour with valid LPD->LPC->LPD antipads in Gerber, but solid pad connections (no thermal reliefs) and only 3 3V3 vias (+ 3 PTH = 6 ties). Corresponding .kicad_pcb zone is unfilled."
+    },
+    {
+      "file": "artifacts/hardware/spice_power.png",
+      "dimensions_px": "1656x1116",
+      "status": "CAVEAT",
+      "notes": "Clean plot; 5V_RAIL drops 185 mV (5.000 -> 4.815 V) at 0.50 A, 3V3 baseline 3.291 V (pk-pk 7.12 mV). Behavioral AMS1117 macro-model masks dropout (~1.1-1.3 V) and MLCC ESR instability, and omits 1.0 A stall / OR-ing diode drop."
+    },
+    {
+      "file": "artifacts/hardware/spice_adc_mc.png",
+      "dimensions_px": "1944x828",
+      "status": "PASS_WITH_NOTE",
+      "notes": "Clean Bode + 30-run MC histogram (theory 1591.55 Hz, MC mean 1594.07 Hz, std 51.17 Hz, min 1477.95, max 1675.95 Hz). Visual bin gap ~1610-1635 Hz from small n=30 / bins=9; nominal curve is analytic rather than raw run-0 ngspice trace."
+    },
+    {
+      "file": "artifacts/hardware/spice_pump_flyback.png",
+      "dimensions_px": "1692x1152",
+      "status": "CAVEAT",
+      "notes": "Clean turn-off clamp comparison (102.89 V unclamped vs 5.30 V with SS34). Zoom window (10.40-12.20 ms) hides t=0.50 ms turn-on current spike caused by bare 100 nF C_SNUB with zero series damping resistor."
+    }
+  ],
+  "defects": [
+    {
+      "id": "HW-001",
+      "severity": "CRITICAL",
+      "category": "kicad_sch",
+      "location": "artifacts/hardware/stm32_watering.kicad_sch (L12-L613); hardware/generate_board.py (L1169-L1240)",
+      "finding": "KiCad schematic is a non-functional placeholder grid, not a real electrical schematic. All 71 electrical components instantiate a single pinless symbol 'Device:Component_Generic' (rectangle only). Audit counts: (pin = 0, (wire = 0, (junction = 0, (label = 0, (power = 0, (global_label = 24 floating disconnected at y=215-235 mm, (text = 71 raw net-name strings. Cannot pass KiCad ERC, export a real netlist, or run Update PCB from Schematic.",
+      "recommended_fix": "Replace generate_kicad_sch() with a real multi-pin schematic exporter that emits library symbols with typed electrical pins, connects pins via wires/power symbols/global labels matching netlist.json 1-to-1, places NC flags on unused STM32 pins, and organizes functional blocks into clean grid-aligned sub-circuits verifiable via kicad-cli sch erc.",
+      "upstream_lesson_ref": "UP-001"
+    },
+    {
+      "id": "HW-002",
+      "severity": "CRITICAL",
+      "category": "footprint",
+      "location": "hardware/generate_board.py (L466-L481); artifacts/hardware/bom.json (L560-L579); artifacts/hardware/stm32_watering.kicad_pcb (J_USB @ 4.6, 22.8)",
+      "finding": "J_USB 'TYPE-C-31-M-12' footprint is completely fabricated and incompatible with any real USB-C receptacle: only 6 custom SMD pads (A1/A4/A5/B5/B4/B1 at invented pitches 1.60/1.15/0.90 mm) plus 4 round 0.9 mm drill PTH shell holes (10 pads total), recessed 2.0 mm inside the left PCB edge (silkscreen x0=2.0 mm, shell holes x=3.2 mm). The real Korean Hroparts TYPE-C-31-M-12 is LCSC C165948 (16P symbol / 18-pad mixed-mount edge-overhang footprint, 20 V / 5 A, 7.35 mm depth, slotted shield legs + 2 alignment pegs). In addition, bom.json L567 mis-references C2765186, which is actually SHOU HAN TYPE-C 16PIN 2MD(073) (5 V / 3 A, different part & land pattern).",
+      "recommended_fix": "Pick one exact part (recommended: HRO TYPE-C-31-M-12, LCSC C165948, or SHOU HAN TYPE-C 16PIN 2MD(073), LCSC C2765186), import its exact manufacturer datasheet 18-pad footprint (12 SMD pins + 4 slotted/THT shield pads + 2 alignment NPTH pegs), position front mouth overhanging x=0.0 mm per datasheet, tie CC1(A5)/CC2(B5) via 5.1 kOhm to GND, parallel A4/B4/A9/B9 for VBUS and A1/B1/A12/B12 for GND, and correct bom.json / bom_jlcpcb.csv LCSC #.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-003",
+      "severity": "CRITICAL",
+      "category": "power_safety",
+      "location": "artifacts/hardware/netlist.json (L588-L593); hardware/generate_board.py (L469, L472, L488, L492)",
+      "finding": "Dual 5 V input backfeed and reverse-polarity hazard. J_USB (A4/B4) and J_PWR_5V.1 are shorted directly together on VBUS_IN with zero Schottky OR-ing diodes, jumper, or ideal-diode load switch, and J_PWR_5V has no reverse-polarity protection. Connecting a 5 V bench/wall adapter to J_PWR_5V while USB-C is plugged into a PC/hub directly backfeeds the PC USB port (risking host port damage, reverse current, and ground-loop faults). Reversing J_PWR_5V applies -5 V to U2/D_TVS/downstream circuitry.",
+      "recommended_fix": "Add power-source OR-ing/isolation before F1: either (a) ideal-diode P-MOSFET / dedicated dual-input power mux (e.g., TPS2113A/LM66100) for near-zero drop (<50 mV), or (b) dual Schottky OR-ing diodes (e.g., SS34 on J_USB VBUS and J_PWR_5V+, which also protects J_PWR_5V against reverse polarity) — ONLY if paired with a lower-dropout 3.3 V LDO (see HW-005) — or (c) a 3-pin manual source-select jumper (JP_PWR) if staying on AMS1117-3.3.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-004",
+      "severity": "CRITICAL",
+      "category": "pcb_assembly",
+      "location": "hardware/generate_board.py (L525-L526, L627-L638, L686-L687); artifacts/hardware/cpl_jlcpcb.csv (L17, L43, L45, L47, L71)",
+      "finding": "All 5 LEDs (LED_PWR, LED_RUN, LED_AUTO, LED_DRY, LED_PUMP) reverse standard KiCad/JLCPCB diode pad polarity: Pad 1 (-X) is connected to Anode (LED_*_A) and Pad 2 (+X) is connected to Cathode (GND / LED_RUN / LED_AUTO / LED_DRY / PUMP_NEG), yet cpl_jlcpcb.csv sets Rotation=0.0 for all five and F_SilkS.gbr prints zero cathode markers. Standard KiCad LED_0603/LED_0805 and JLCPCB tape convention place Cathode on Pad 1 (-X) at 0 deg; SMT assembly will solder all 5 LEDs backwards.",
+      "recommended_fix": "Swap pad nets to Pad 1 = Cathode (-X), Pad 2 = Anode (+X) to match KiCad/IPC-7351 diode convention (or explicitly rotate CPL +180 deg and verify in JLCPCB SMT placement preview), and add clear cathode bar / T-mark silkscreen indicators on F.SilkS.",
+      "upstream_lesson_ref": "UP-002"
+    },
+    {
+      "id": "HW-005",
+      "severity": "CRITICAL",
+      "category": "power_stability",
+      "location": "hardware/spec_and_dfm.py (L137, L153, L563-L574); artifacts/hardware/bom.json (L59-L78, L426-L446); hardware/generate_board.py (L503-L520)",
+      "finding": "AMS1117-3.3 (U2, C6186) output-capacitor ESR instability and dropout-margin failure. Classic AMS1117 regulators require output capacitor ESR in the ~0.3-22 Ohm window (datasheet recommends 22 uF tantalum) for feedback-loop phase margin; C_OUT is a pure low-ESR 10 uF X5R MLCC (CL21A106KAYNNNE) + 100 nF X7R (~10-30 mOhm ESR), risking LDO oscillation. In addition, AMS1117 worst-case dropout is 1.1-1.3 V (requiring Vin >= 4.60 V): at 1.0 A pump stall + 0.15 A logic across 0.25 Ohm cable + 0.12 Ohm PTC, 5V_RAIL sags to ~4.57 V (marginal/dropping out even without OR-ing diodes), and adding Schottky OR-ing diodes (0.35-0.45 V drop) pulls 5V_RAIL to 4.0-4.5 V, guaranteeing 3V3 brownout.",
+      "recommended_fix": "Best fix: replace U2 with a ceramic-stable, true low-dropout 3.3 V LDO (e.g., AP2112K-3.3: 600 mA, ~250 mV typ dropout, stable with 1-10 uF MLCC, ~55 uA Iq) so Schottky OR-ing diodes + 1.0 A stall still leave >0.4 V headroom. If keeping AMS1117-3.3, replace C_OUT with a 22 uF tantalum capacitor (or add a 1.0 Ohm ESR resistor in series with 10-22 uF MLCC) and use a P-FET ideal diode or manual jumper instead of Schottky OR-ing.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-006",
+      "severity": "HIGH",
+      "category": "silkscreen",
+      "location": "hardware/generate_board.py (L822-L833); artifacts/hardware/gerbers/F_SilkS.gbr; artifacts/hardware/gerbers/B_SilkS.gbr",
+      "finding": "Zero readable silkscreen text on both sides of the PCB. export_gerbers() only processes FpRect and FpCircle on F.SilkS and silently discards all 75 FpText reference designators created in _make_footprint() (L218-L224). F_SilkS.gbr contains only 120 clipped line segments (outlines) and 4 dot flashes (0 text glyphs, no board title/rev, no J_* pinout labels, no diode/LED cathode bars, no BZ1 '+' mark). B_SilkS.gbr is completely empty (objs=0). Wiring J_OLED, J_SOIL, J_PUMP, J_PWR_5V, J_SWD, J_UART without pin labels risks destructive reverse hookup.",
+      "recommended_fix": "Implement a vector stroke-font silkscreen generator that renders all component refdes, board title/rev/date, pin-1 and per-pin connector labels (e.g., GND/3V3/SCL/SDA on J_OLED, +5V/GND on J_PWR_5V, +/P- on J_PUMP, +/- on BZ1), and diode/LED cathode bars onto F_SilkS.gbr (and B_SilkS.gbr mirror-flipped where top-side space is tight), with automatic mask-opening keepout avoidance and >=0.8 mm glyph height / 0.15 mm stroke width.",
+      "upstream_lesson_ref": "UP-002"
+    },
+    {
+      "id": "HW-007",
+      "severity": "HIGH",
+      "category": "pcb_pdn_return",
+      "location": "artifacts/hardware/stm32_watering.kicad_pcb; artifacts/hardware/gerbers/In1_Cu.gbr; artifacts/hardware/gerbers/In2_Cu.gbr",
+      "finding": "Severe 4-layer plane under-stitching and thin GND return traces. The entire board contains only 2 GND vias (at 31.61,33.60 and 30.75,39.70; 11 total ties with PTH) and only 3 3V3 vias (at 24.78,18.76; 29.87,16.93; 18.27,12.43; 6 total ties with PTH). GND has 192 surface segments (328.80 mm total) sized only 0.15-0.20 mm! Key distances to nearest plane tie: Q1.2 (1.0 A pump source) = 21.03 mm; C_VDD1.1 = 17.16 mm (3V3); C_VDD2.2 = 16.39 mm; C_OUT.2 = 13.96 mm; C_VDD3.2 = 12.95 mm; C_BULK1.2 = 12.74 mm; C_IN.2 = 11.88 mm; C_BULK2.2 = 10.70 mm; C_VDDA_HF.2 = 9.37 mm; U2.1 = 9.03 mm; D_TVS.2 (600 W surge!) = 8.95 mm. High-di/dt pump switching and TVS surge currents are forced through thin surface traces instead of dropping straight into In1.Cu.",
+      "recommended_fix": "Place dedicated GND stitching vias (<=1.5 mm fanout trace, 0.30/0.56 mm) immediately adjacent to EVERY decoupling cap GND pad (C_VDD1/2/3, C_VDDA, C_VDDA_HF, C_OUT, C_OUT_HF, C_IN, C_IN_HF, C_BULK1/2, C_BULK_HF, C_ADC, C_RST, C_HSE1/2), U1 VSS pins (8/23/35/47), U2.1, D_TVS.2 (use >=2 parallel vias), Q1.2 (>=2 parallel vias), and Q2.2. Place 3V3 stitching vias adjacent to U2.2/U2.4, C_OUT.1, and each U1 VDD pin/cap (1/24/36/48). Add GND stitching vias along the board perimeter and between analog/digital/pump zones.",
+      "upstream_lesson_ref": "UP-006"
+    },
+    {
+      "id": "HW-008",
+      "severity": "HIGH",
+      "category": "schematic_visual",
+      "location": "hardware/generate_board.py (L1313-L1317, L1379-L1382, L1456-L1461, L1481, L1495-L1522); artifacts/hardware/schematic.png",
+      "finding": "schemdraw schematic.png omits 17+ real on-board component symbols and replaces them with grey footnote text or collapsed generic blocks: missing symbols include J_PWR_5V, C_IN, C_IN_HF, C_BULK_HF, C_OUT_HF, C_VDDA_HF, R_LED_PWR, LED_PWR, Y1 (8 MHz crystal), C_HSE1, C_HSE2, R_RST, C_RST, SW_RST, C_VDD1/2/3, R_BOOT1, R_SCL/R_SDA (4.7 kOhm I2C pull-ups), R_LED_PUMP, LED_PUMP, J_PUMP, and BZ1 (active buzzer). The 4 user keys and 3 status LEDs are each collapsed into a single un-refdes'd generic symbol ('SW_x (x4)', 'LED (x3)').",
+      "recommended_fix": "Draw every BOM component individually with its exact refdes, value, pin numbers, and net labels (dedicated HSE/NRST/Decoupling sub-block, full Power Input block with J_PWR_5V/OR-ing/C_IN/LED_PWR, full Pump block with J_PUMP/LED_PUMP, full Buzzer block with BZ1 symbol, 4 individual keys SW_SET/UP/DOWN/MANUAL, 3 individual LEDs, and explicit R_SCL/R_SDA pull-ups on J_OLED).",
+      "upstream_lesson_ref": "UP-003"
+    },
+    {
+      "id": "HW-009",
+      "severity": "HIGH",
+      "category": "schematic_visual",
+      "location": "hardware/generate_board.py (L1255-L1545); artifacts/hardware/schematic.png; artifacts/hardware/schematic.svg",
+      "finding": "Severe label/symbol/wire overlaps on schematic.png / schematic.svg (3 confirmed text-box overlaps plus multiple text-over-wire/border collisions, and note SVG text is converted to glyph <path>s so naive <text> checks miss them): (1) Main title collides with [3] box top border and '3V3 (+3x100nF)' / '3V3_A' stubs; (2) 'F1 1.5A PTC' completely overlaps 'R_CC1 5.1k' in [1]; (3) 'D_TVS SMBJ5.0A' overlaps TVS diode symbol/ground wire; (4) 'C_BULK 2x22uF' crowds capacitor plate; (5) '1u+100n' touches [1] right dashed border; (6) 'R_BOOT0 10 kOhm' collides directly with U1 pin number '44' in [3]; (7) 'R_GATE 100 Ohm' overlaps gate wire/Q1 body in [4]; (8) 'R_BZ_G 100 Ohm' overlaps gate wire/Q2 body in [5]; (9) 'SWCLK' overlaps 'J_SWD ST-Link' inside [6] box and 'RX' crowds 'J_UART'; (10) 'PA1 (Pin 11)' and 'PB0 (Pin 18)' stubs omit net names PUMP_CTRL / BUZZER_CTRL.",
+      "recommended_fix": "Increase block spacing/heights, move component labels strictly clear of wires/pin numbers (use explicit label offset & bbox checking before save), enlarge J_SWD/J_UART box widths, raise outer title banner >=1.5 units above frames, and use identical net labels across all blocks.",
+      "upstream_lesson_ref": "UP-003"
+    },
+    {
+      "id": "HW-010",
+      "severity": "HIGH",
+      "category": "clock_hse",
+      "location": "artifacts/hardware/bom.json (L207-L226, L349-L369); hardware/generate_board.py (L577-L588)",
+      "finding": "HSE 8 MHz crystal load capacitance mismatch. Per data/jlcpcb-basic-preferred.csv, Y1 (X50328MSB2GI, C115962) specifies CL = 20 pF (ESR <= 80 Ohm, +-10 ppm). Using C_HSE1 = C_HSE2 = 20 pF yields CL_eff = (20*20)/(20+20) + C_stray(3-5 pF) = 13-15 pF, which is 25-35% below the crystal's specified 20 pF load capacitance, pulling oscillation frequency high beyond +-10 ppm and degrading startup margin.",
+      "recommended_fix": "Compute C1 = C2 = 2*(CL - C_stray). For CL = 20 pF and C_stray ~ 4 pF (STM32 PD0/PD1 + 7.5 mm trace), use C_HSE1 = C_HSE2 = 30 pF or 33 pF C0G 0603 (50 V +-5%) — or alternatively select a CL = 12 pF crystal if keeping ~16-18 pF caps.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-011",
+      "severity": "HIGH",
+      "category": "power_driver",
+      "location": "hardware/generate_board.py (L682-L683); artifacts/hardware/netlist.json (L555-L561); hardware/spec_and_dfm.py (L848)",
+      "finding": "Bare 100 nF snubber capacitor C_SNUB placed directly across 5V_RAIL and PUMP_NEG with zero series damping resistor. Whenever Q1 (AO3400A) switches ON (~100 ns gate edge), C_SNUB discharges from 5 V directly through Q1 drain-source and C_BULK with only parasitic ESR/inductance limiting current, generating a multi-amp inrush spike, switching stress, and EMI (note: D_FLY SS34 already clamps inductive turn-off to ~5.30 V). The existing SPICE plot hides this spike by zooming only on turn-off (10.40-12.20 ms).",
+      "recommended_fix": "Either remove C_SNUB (rely on D_FLY SS34 placed right at J_PUMP/Q1) or convert it to a proper RC snubber (e.g., 1-10 nF + 10-22 Ohm 0603/0805 series resistor) to damp high-frequency brush EMI without dumping 100 nF into Q1 on turn-on.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-012",
+      "severity": "HIGH",
+      "category": "bom_cpl",
+      "location": "artifacts/hardware/cpl_jlcpcb.csv (L2-L72); hardware/generate_board.py (L1089-L1107)",
+      "finding": "cpl_jlcpcb.csv sets Rotation=0.0 for 70 of 71 components (only Y1 = 90.0) without applying or verifying JLCPCB SMT tape-and-reel Pin-1 orientation offsets. Polarized/multi-pin devices (U1 LQFP-48, U2 SOT-223, Q1/Q2/D_CLAMP SOT-23, D_FLY/D_BZ SMA, D_TVS SMB, all 5 LEDs, Y1, SW_*) frequently differ by 90/180/270 deg between KiCad footprint 0 deg and JLCPCB feeder 0 deg. Ordering PCBA directly risks mass tombstoning/reversal.",
+      "recommended_fix": "Maintain a verified JLCPCB rotation-offset table keyed by LCSC # (or Footprint + MPN), apply offsets during CPL generation, and visually confirm every polarized part and Pin-1 dot inside JLCPCB's DFM/SMT placement preview before fab release.",
+      "upstream_lesson_ref": "UP-007"
+    },
+    {
+      "id": "HW-013",
+      "severity": "HIGH",
+      "category": "led_drive",
+      "location": "artifacts/hardware/bom.json (L249-L274, L490-L512); hardware/generate_board.py (L522-L526, L625-L633)",
+      "finding": "Green status LEDs (LED_PWR, LED_RUN, LED_AUTO = KT-0805G, C2297) have Vf = 2.6-3.1 V @ 5 mA per data/jlcpcb-basic-preferred.csv. Driven from 3.3 V through 1 kOhm resistors, forward current is only (3.3 - 3.1)/1000 = 0.2 mA to (3.3 - 2.6)/1000 = 0.7 mA (even less after STM32 V_OL ~ 0.1-0.4 V on PC13/PB10), making the LEDs very dim or barely visible in ambient light. Also note STM32F103C8T6 PC13 (LED_RUN) is restricted to 3 mA max sink (2 MHz max, correctly set to 2 MHz in stm32f103_hw.c L105).",
+      "recommended_fix": "Reduce R_LED_PWR, R_LED_AUTO to ~220-330 Ohm (gives ~1-3 mA for KT-0805G), and R_LED_RUN (PC13) to 330-390 Ohm (gives ~0.5-1.8 mA, safely below PC13's 3 mA max sink limit), OR switch to low-Vf emerald/red/yellow LEDs (Vf ~ 1.8-2.2 V) with 470-680 Ohm.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-014",
+      "severity": "HIGH",
+      "category": "kicad_pcb_zones",
+      "location": "hardware/generate_board.py (L756-L777); artifacts/hardware/stm32_watering.kicad_pcb",
+      "finding": "Inner copper zones in stm32_watering.kicad_pcb have zero serialized filled_polygon entries (kiutils dropped filledPolygons on save: filledPolys=0 for both GND_In1_Cu and 3V3_In2_Cu). Worse, _inject_inner_zones() L776 only appended gp.exterior.coords and discarded ALL gp.interiors antipad cutout rings — if filledPolygons were written, KiCad would render solid inner planes shorting every non-GND/non-3V3 PTH pin and via until manually refilled. Opening the PCB in KiCad today shows completely empty inner planes until pressing 'B'.",
+      "recommended_fix": "Emit proper KiCad 8 filled_polygon S-expressions with holes (or invoke kicad-cli / pcbnew ZoneFiller to authoritatively fill zones and verify zero DRC shorts) and run an automated round-trip check asserting inner zone filled_polygon count > 0 and zero pad/via overlaps.",
+      "upstream_lesson_ref": "UP-006"
+    },
+    {
+      "id": "HW-015",
+      "severity": "HIGH",
+      "category": "power_protection",
+      "location": "artifacts/hardware/bom.json (L165-L184); hardware/generate_board.py (L488-L495)",
+      "finding": "D_TVS = SMBJ5.0A has reverse standoff voltage VRWM = 5.0 V (0% headroom above USB 5 V +5% tolerance = 5.25 V, or 5.5 V wall adapters), causing higher standby leakage; VBR = 6.40-7.00 V, VC = 9.2 V @ 65.2 A (still safe for AMS1117 15 V abs max, though check alternative LDO max Vin if replacing U2!). Also F1 (PTC 1.5 A) sits downstream of the merged J_USB + J_PWR_5V node, providing no fault isolation if either input shorts.",
+      "recommended_fix": "Use SMBJ5.5A or SMBJ6.0A (VRWM = 5.5-6.0 V, VC ~ 9.6-10.3 V; verify >= 12-16 V abs max Vin on chosen LDO) for clean leakage margin on 5.25 V supplies. Place F1 on the input branch of each source or after OR-ing diodes (and ensure source-side short cannot backfeed).",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-016",
+      "severity": "HIGH",
+      "category": "spice_fidelity",
+      "location": "hardware/spec_and_dfm.py (L536-L601, L840-L893); artifacts/hardware/spice_results.json",
+      "finding": "SPICE simulations miss three critical hardware failure modes: (1) run_spice_power_step() models AMS1117-3.3 with an ideal behavioral B_REF + 0.12 Ohm resistor, incapable of showing dropout at Vin < 4.60 V or MLCC ESR loop oscillation, and uses ideal 5.0 V USB / 0.50 A pump load (missing 4.75 V USB min, 1.0 A stall, and OR-ing diode drop); (2) run_spice_pump_flyback() hides the t=0.50 ms turn-on inrush spike through bare C_SNUB = 100 nF; (3) no simulation checks the BZ1 buzzer driver or LSE/HSE oscillator startup margin.",
+      "recommended_fix": "Extend SPICE suite with worst-case corners (Vin=4.75 V + 1.0 A stall + OR-ing Vf), a small-signal/stability-margin model (or vendor macro-model) for the 3.3 V LDO output pole/zero vs cap ESR, and a turn-on zoom (0.49-0.52 ms) measuring peak Q1 drain current with C_SNUB.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-017",
+      "severity": "MEDIUM",
+      "category": "signal_integrity",
+      "location": "artifacts/hardware/stm32_watering.kicad_pcb; artifacts/verify/course_design_gate_report.json (L20-L21)",
+      "finding": "High-impedance analog SOIL_ADC trace (27.25 mm total, ~15 mm on B.Cu) runs parallel/adjacent to the 3V3 power trace on B.Cu at 0.1516 mm edge-to-edge clearance — the board's single tightest clearance pair ('B.Cu:3V3<->SOIL_ADC'). Invites capacitive noise coupling into soil moisture ADC readings.",
+      "recommended_fix": "Route SOIL_ADC with >= 0.50 mm clearance from digital/power traces (ideally short F.Cu run referenced over solid In1.Cu GND, surrounded by quiet GND copper/guard trace), moving the 3V3 jumper trace elsewhere.",
+      "upstream_lesson_ref": "UP-006"
+    },
+    {
+      "id": "HW-018",
+      "severity": "MEDIUM",
+      "category": "dfm_soldering",
+      "location": "hardware/generate_board.py (L766, L858-L861); artifacts/hardware/gerbers/In1_Cu.gbr; artifacts/hardware/gerbers/In2_Cu.gbr",
+      "finding": "Inner planes In1.Cu (GND) and In2.Cu (3V3) connect solidly to all matching THT pads (connectPads = 'yes' in KiCad zone, full pad flash in Gerber) with zero thermal-relief spokes. Hand-soldering THT pins (J_USB S1-S4, J_OLED.1/2, J_SOIL.1/3, J_SWD.1/4, J_UART.3, J_PWR_5V.2) will wick heat rapidly into the 0.5 oz copper planes, causing cold joints or lifted pads.",
+      "recommended_fix": "Enable 4-spoke thermal reliefs (gap ~0.30 mm, bridge ~0.35-0.40 mm) on THT pads connected to inner planes (keeping solid connection on high-current/thermal stitching vias).",
+      "upstream_lesson_ref": "UP-006"
+    },
+    {
+      "id": "HW-019",
+      "severity": "MEDIUM",
+      "category": "adc_protection",
+      "location": "hardware/generate_board.py (L531-L537); artifacts/hardware/bom.json (L144-L163)",
+      "finding": "BAT54S (D_CLAMP, C7420333) datasheet lists Vf = 400 mV @ 10 mA and reverse leakage up to 2 uA @ 30 V (exponentially higher at elevated temperature). During a 5 V sensor fault through R_ADC = 1 kOhm (~1.4 mA clamp current), Vf is ~0.30-0.33 V — marginally right at STM32 PA0 abs max VDDA + 0.3 V (protected from damage by STM32's +-5 mA injection-current rating). At high ambient (e.g., 70-85 C greenhouse), Schottky leakage across 1 kOhm can add tens of mV ADC offset error. (Note: firmware correctly sets ADC1->SMPR2 = 239.5 cycles @ 12 MHz = 19.96 us, well above R_ADC = 1 kOhm settling requirement.)",
+      "recommended_fix": "Acceptable for 0-40 C indoor desktop use; optionally raise R_ADC to 2.2-4.7 kOhm (adjusting C_ADC to 47-22 nF to keep fc ~ 1.5 kHz) to cut fault injection current further, or swap to a low-leakage silicon clamp / series resistor + TVS if operating hot.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-020",
+      "severity": "MEDIUM",
+      "category": "i2c_pullup",
+      "location": "artifacts/hardware/bom.json (L276-L296); firmware/Core/Src/stm32f103_hw.c (L162-L170)",
+      "finding": "I2C1 Fast-mode (400 kHz, TRISE max = 300 ns) with R_SCL = R_SDA = 4.7 kOhm limits total bus capacitance to C_bus <= 300 ns / (0.8473 * 4700) ~= 75 pF. With STM32 pins, PCB traces, header, DuPont jumpers, and SSD1306 module (~35-60 pF), margin is modest if the OLED breakout lacks onboard pull-ups (though most SSD1306 modules carry 4.7-10 kOhm, halving effective R to ~2.4-3.2 kOhm).",
+      "recommended_fix": "Note the dual pull-up assumption in the bring-up doc; if supporting bare OLED panels or longer cables (>15 cm) at 400 kHz, reduce R_SCL/R_SDA to 2.2-3.3 kOhm (verify OLED module onboard pull-up doesn't exceed I2C sink ~3 mA).",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-021",
+      "severity": "MEDIUM",
+      "category": "connectors_mechanical",
+      "location": "hardware/generate_board.py (L488-L489, L529-L530, L611-L622, L688-L689); artifacts/hardware/bom.json (L623-L747)",
+      "finding": "J_PUMP and J_PWR_5V use unkeyed PinHeader_1x02_P2.54mm footprints even though bom.json suggests keyed XH2.54-2P / KF2510-2P housings (larger shroud footprints and 2.50 mm pitch for XH2.54 vs 2.54 mm!). Unkeyed headers allow accidental reverse plug-in of 5 V power or pump. J_OLED pinout (1=GND, 2=3V3, 3=SCL, 4=SDA) matches common modules, but some 0.96\" SSD1306 variants swap pins 1&2 (VCC/GND) — without silkscreen labels, plugging in the wrong variant destroys the OLED.",
+      "recommended_fix": "Use real keyed JST-XH2.54 / KF2510 footprints (correct pitch & courtyard for plastic shroud) for power and pump, and print explicit pinout labels on F.SilkS next to every header.",
+      "upstream_lesson_ref": "UP-002"
+    },
+    {
+      "id": "HW-022",
+      "severity": "MEDIUM",
+      "category": "mechanical_keepout",
+      "location": "hardware/generate_board.py (L449-L463)",
+      "finding": "M3 corner mounting holes H1-H4 (3.2 mm drill at (4,4), (66,4), (4,46), (66,46)) define only a 4.4 x 4.4 mm courtyard (r = 2.2 mm). Standard M3 pan/socket screw heads or hex standoffs measure 5.5-6.0 mm OD (r = 2.75-3.0 mm). Current nearest pads are 5.66 mm (J_SOIL.1) to 9.62 mm (D_TVS.1) away — mechanically safe today — but the undersized courtyard fails to protect future layout edits.",
+      "recommended_fix": "Enlarge H1-H4 courtyard/keepout radius to >= 3.2 mm (6.4 x 6.4 mm box) so automated placement/DRC blocks copper and components under M3 fastener heads and washers.",
+      "upstream_lesson_ref": "UP-006"
+    },
+    {
+      "id": "HW-023",
+      "severity": "MEDIUM",
+      "category": "pcb_routing",
+      "location": "artifacts/hardware/fastroute_report.json (L5); artifacts/hardware/stm32_watering.kicad_pcb",
+      "finding": "Minor layout hygiene issues: (1) fastroute_report.json records 3 right-angle (90 deg) trace bends; (2) HSE traces OSC_IN (7.54 mm) / OSC_OUT (7.52 mm) neck down to 0.15 mm with no local GND guard ring or stitching vias near Y1/C_HSE1/C_HSE2; (3) high-current 5V_RAIL (0.8 mm) and switched BZ_NEG (0.2 mm) route directly across the interior footprint area of BZ1 (32.2..43.8, 36.4..48.0 mm).",
+      "recommended_fix": "Mitre the 3 90 deg bends to 45 deg; keep HSE traces short/matched at 0.20 mm surrounded by stitched GND guard copper with zero digital crossings; route 5V_RAIL/BZ_NEG outside BZ1 body if possible (or ensure soldermask integrity if routing beneath).",
+      "upstream_lesson_ref": "UP-006"
+    },
+    {
+      "id": "HW-024",
+      "severity": "MEDIUM",
+      "category": "verification_gate",
+      "location": "artifacts/verify/course_design_gate_report.json (L4-L10, L67-L84, L275-L300)",
+      "finding": "Existing verification gate reports '125/125 passed, 0 CRITICAL / 0 HIGH / 0 MEDIUM' despite all 5 CRITICAL and 11 HIGH defects above. Root cause: visual gate only checked PNG dimensions and pixel std > 5; silkscreen gate only checked silk-to-mask overlap (0 mm2 trivially satisfied when zero text exists and B_SilkS is empty!); no check audited .kicad_sch pins/wires, SVG overlaps, BOM/footprint pin-count parity, dual-supply backfeed, LDO ESR/dropout, CPL rotation offsets, LED Vf/current, or inner-plane stitching distance.",
+      "recommended_fix": "Adopt the reusable board-agnostic cloud_pcb verify_gate modules specified in upstream_lessons (UP-001 through UP-007) as mandatory pre-fab release gates.",
+      "upstream_lesson_ref": "UP-004"
+    },
+    {
+      "id": "HW-025",
+      "severity": "LOW",
+      "category": "spice_presentation",
+      "location": "hardware/spec_and_dfm.py (L574, L770, L797); artifacts/hardware/spice_adc_mc.png; artifacts/hardware/spice_power.png",
+      "finding": "Minor SPICE plotting polish items: (1) spice_adc_mc.png 30-run histogram with bins=9 leaves an empty visual gap around 1610-1635 Hz (small-sample artifact), and L770 plots analytic nom_mag_db rather than the ngspice run-0 AC trace directly; (2) spice_power.png 3V3 idle baseline reads 3.291 V because 70 mA x 0.12 Ohm output resistance subtracts 8.4 mV from the ideal 3.300 V reference.",
+      "recommended_fix": "Plot raw ngspice run-0 AC magnitude and consider n=100-200 MC runs for a smoother histogram; document behavioral macro-model assumptions explicitly in figure captions.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-026",
+      "severity": "LOW",
+      "category": "bom_metadata",
+      "location": "artifacts/hardware/bom.json (L165-L184, L207-L226); artifacts/hardware/bom_jlcpcb.csv (L25-L33)",
+      "finding": "Y1 (X50328MSB2GI, C115962) uses a generic 3.70 mm pitch SMD5032-2P pad pattern that should be verified against the exact C115962 datasheet drawing PDF; D_TVS (C19077558) has an empty description field in data/jlcpcb-basic-preferred.csv; bom_jlcpcb.csv leaves LCSC Part # blank for all 9 Extended/Market parts (honest snapshot handling, though adding verified LCSC # such as C165948 for TYPE-C-31-M-12 is required before JLCPCB SMT upload).",
+      "recommended_fix": "Cross-check C115962 and C19077558 PDFs from LCSC/datasheet URLs, populate verified Extended LCSC codes in a separate overlay CSV, and keep EXT/MKT flags honest.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-027",
+      "severity": "LOW",
+      "category": "thermal_dfm",
+      "location": "hardware/spec_and_dfm.py (L336-L338, L404-L430); artifacts/hardware/bom.json (L123-L142)",
+      "finding": "compute_dfm_report() approximates IPC-2152 as a flat 1.35x multiplier of IPC-2221 external trace ampacity (acceptable rough estimate; 0.80 mm 1 oz trace carries 2.03 A IPC-2221 dT=10C vs 1.18 A worst-case, adequate). Note: D_BZ (SS14, C2480) IS confirmed SMA(DO-214AC) in both CSV and PCB footprint (matching each other — not SOD-123). All 0603 resistors dissipate <10 mW (<10% of 100 mW rating).",
+      "recommended_fix": "Replace flat 1.35x heuristic with lookup/interpolation curves if pushing high-current traces near thermal limits; keep SMA cathode silkscreen bar requirement from HW-006.",
+      "upstream_lesson_ref": "UP-005"
+    },
+    {
+      "id": "HW-028",
+      "severity": "LOW",
+      "category": "naming_consistency",
+      "location": "hardware/generate_board.py (L78, L1432, L1445, L1465, L1356); hardware/spec_and_dfm.py (L228-L237)",
+      "finding": "Minor naming/finish inconsistencies: schematic.png uses 'BUZZ_CTRL'/'KEY_MAN' and 'PA1 (Pin 11)'/'PB0 (Pin 18)' whereas STM32_PINOUT/netlist.json use 'BUZZER_CTRL'/'KEY_MANUAL'/'PUMP_CTRL'; generate_board.py stackup specifies ENIG (108 RMB 5 pcs estimate) while spec_and_dfm.py notes HASL(LF) (~78 RMB) as an option.",
+      "recommended_fix": "Standardize net label names directly from netlist.json across all diagrams, and lock one surface finish (ENIG or LeadFree-HASL) before generating final Gerber order notes.",
+      "upstream_lesson_ref": "UP-003"
+    }
+  ],
+  "footprint_audit": [
+    {"refdes": "U1", "part": "STM32F103C8T6", "lcsc": "C8734 (Preferred)", "footprint": "LQFP-48_7x7mm_P0.5mm", "status": "PASS_WITH_CPL_WARNING", "details": "48 pads, 0.50 mm pitch, +/-4.20 mm center span (9.75 mm outer / 7.05 mm inner), 1.35x0.28 mm pads, Pin 1 top-left (-X,-Y). Verify JLCPCB LQFP-48 CPL rotation offset."},
+    {"refdes": "U2", "part": "AMS1117-3.3", "lcsc": "C6186 (Basic)", "footprint": "SOT-223", "status": "PASS_WITH_ELECTRICAL_FAIL", "details": "Pin 1=GND (-2.30,+2.85), Pin 2=3V3 (0,+2.85), Pin 3=5V_RAIL (+2.30,+2.85), Tab 4=3V3 (0,-2.85, 3.20x1.65). Pinout matches datasheet; fails MLCC ESR/dropout (HW-005); verify CPL rotation."},
+    {"refdes": "Q1, Q2", "part": "AO3400A", "lcsc": "C20917 (Basic)", "footprint": "SOT-23", "status": "PASS_WITH_CPL_WARNING", "details": "Pin 1=G (-0.95,+1.05), Pin 2=S/GND (+0.95,+1.05), Pin 3=D (0,-1.05). Matches SOT-23 AO3400A pinout; Vgs(th)<=1.45 V, Rds(on)<=48 mOhm@2.5 V fits 3.3 V drive. Verify CPL rotation."},
+    {"refdes": "D_CLAMP", "part": "BAT54S", "lcsc": "C7420333 (Preferred)", "footprint": "SOT-23", "status": "PASS_WITH_CPL_WARNING", "details": "Pin 1=A1/GND, Pin 2=K2/3V3, Pin 3=Common/SOIL_ADC. Matches BAT54S series-pair pinout. Note Vf=0.40 V@10 mA & Ir=2 uA@30 V; verify CPL rotation."},
+    {"refdes": "D_FLY", "part": "SS34", "lcsc": "C8678 (Basic)", "footprint": "DO-214AC_SMA", "status": "PASS_WITH_SILK_CPL_WARNING", "details": "Pad 1 (-2.15,0)=5V_RAIL (Cathode), Pad 2 (+2.15,0)=PUMP_NEG (Anode). 4.30 mm pitch, 1.50x1.60 mm pads OK. Missing cathode bar on F_SilkS.gbr; verify CPL rotation."},
+    {"refdes": "D_BZ", "part": "SS14", "lcsc": "C2480 (Basic)", "footprint": "DO-214AC_SMA", "status": "PASS_WITH_SILK_CPL_WARNING", "details": "CSV confirms C2480 is SMA(DO-214AC), NOT SOD-123 — matches footprint. Pad 1 (-2.15,0)=5V_RAIL (K), Pad 2 (+2.15,0)=BZ_NEG (A). Missing cathode bar; verify CPL rotation."},
+    {"refdes": "D_TVS", "part": "SMBJ5.0A", "lcsc": "C19077558 (Preferred)", "footprint": "DO-214AA_SMB", "status": "PASS_WITH_ELECTRICAL_WARNING", "details": "Pad 1 (-2.25,0)=5V_RAIL (K), Pad 2 (+2.25,0)=GND (A). 4.50 mm pitch, 1.70x2.20 mm pads OK. CSV description blank; VRWM=5.0 V lacks margin above 5.25 V USB; missing cathode bar."},
+    {"refdes": "LED_PWR, LED_RUN, LED_AUTO, LED_DRY, LED_PUMP", "part": "KT-0805G/Y, KT-0603R", "lcsc": "C2297, C2296, C2286 (Basic)", "footprint": "LED_0805 / LED_0603", "status": "FAIL_POLARITY", "details": "Pad 1 (-X) = Anode, Pad 2 (+X) = Cathode — reversed vs KiCad/JLCPCB diode convention (Pad 1=K) with Rotation=0.0 in cpl_jlcpcb.csv and zero cathode silkscreen. Also KT-0805G Vf=2.6-3.1 V dim with 1 kOhm on 3.3 V."},
+    {"refdes": "J_USB", "part": "TYPE-C-31-M-12", "lcsc": "EXT/MKT (mis-ref C2765186)", "footprint": "USB_C_Power_Receptacle", "status": "FAIL_FABRICATED", "details": "Fabricated 6-SMD + 4 round hole footprint recessed 2.0 mm inside edge. Real HRO TYPE-C-31-M-12 = C165948 (16P/18-pad mixed-mount, 20V/5A); C2765186 = SHOU HAN 16P 2MD(073) (5V/3A)."},
+    {"refdes": "Y1", "part": "X50328MSB2GI (8MHz)", "lcsc": "C115962 (Basic)", "footprint": "SMD5032-2P", "status": "PASS_WITH_CL_WARNING", "details": "2 pads at y=+-1.85 mm (3.70 mm pitch), 2.40x1.30 mm, CPL rot=90.0. Confirm exact C115962 land pattern PDF. CL=20 pF requires 30-33 pF load caps, not 20 pF (HW-010)."},
+    {"refdes": "SW_RST, SW_SET, SW_UP, SW_DOWN, SW_MANUAL", "part": "TS-1187A-B-A-B", "lcsc": "C318884 (Basic)", "footprint": "SW-SMD-4P", "status": "PASS", "details": "Row pitch 3.70 mm (+-1.85), pad center span 5.50 mm / outer 6.70 mm (fits LS6.5). Internally bridged pairs 1-2 / 3-4 match datasheet."},
+    {"refdes": "J_OLED, J_SOIL, J_SWD, J_UART", "part": "HDR 1x03/1x04 2.54mm", "lcsc": "EXT/MKT", "footprint": "PinHeader_1x0x_P2.54mm", "status": "PASS_WITH_SILK_WARNING", "details": "Standard 2.54 mm pitch, 1.70 mm pads, 1.00 mm drill. Missing pinout silkscreen labels (risk of swapped VCC/GND on OLED variants)."},
+    {"refdes": "J_PUMP, J_PWR_5V", "part": "HDR 1x02 2.54mm", "lcsc": "EXT/MKT", "footprint": "PinHeader_1x02_P2.54mm", "status": "PASS_WITH_MECHANICAL_WARNING", "details": "Unkeyed 2.54 mm header vs keyed XH2.54/KF2510 recommended in BOM notes; missing +5V/GND/P- silkscreen labels & reverse-polarity protection on J_PWR_5V."},
+    {"refdes": "BZ1", "part": "TMB12A05 (5V Active)", "lcsc": "EXT/MKT", "footprint": "Buzzer_12x9.5mm_P7.6mm", "status": "PASS_WITH_SILK_WARNING", "details": "7.6 mm pitch, 1.80 mm pads, 1.00 mm drill; 1=5V_RAIL(sq), 2=BZ_NEG(cir). Missing '+' polarity mark; traces routed under body."},
+    {"refdes": "R_*, C_*, FB1, F1", "part": "0603/0805/1206 passives", "lcsc": "Basic (except F1 EXT/MKT)", "footprint": "0603/0805/1206", "status": "PASS", "details": "0603: 1.56 mm pitch (0.80x0.82); 0805: 1.96 mm (1.05x1.30); 1206: 3.00 mm (1.15x1.65). IPC-7351 compatible. Confirm F1=MF-NSMF150-2 1206 land pattern."},
+    {"refdes": "H1-H4", "part": "MountHole_M3_3.2mm", "lcsc": "N/A (NPTH)", "footprint": "MountingHole_3.2mm_M3_NPTH", "status": "PASS_WITH_COURTYARD_WARNING", "details": "3.2 mm drill at 4 mm corner inset (2.4 mm edge-to-hole). Actual nearest pad 5.66 mm (OK), but courtyard 4.4 mm < M3 screw head OD 5.5-6.0 mm."}
+  ],
+  "upstream_lessons": [
+    {
+      "id": "UP-001",
+      "module": "cloud_pcb/layout_route/kicad_sch_export.py",
+      "scope": "board-agnostic",
+      "problem": "Projects fall back to emitting pinless placeholder rectangles with raw text captions in .kicad_sch, breaking ERC and KiCad round-trip workflows.",
+      "spec": "Expose export_kicad_schematic(netlist_spec, symbol_library, blocks, out_path) that maps every component record to a real multi-pin KiCad 8 lib_symbol (pins with electrical types, coordinates snapped to 1.27/2.54 mm grid), groups blocks automatically into sheets/zones, emits orthogonal wires, junctions, power symbols, no_connect flags for NC pins, and matching global/local labels directly from the authoritative netlist graph. Validate output via kicad-cli sch erc (0 errors) and netlist diff against PCB."
+    },
+    {
+      "id": "UP-002",
+      "module": "cloud_pcb/layout_route/silkscreen_text.py",
+      "scope": "board-agnostic",
+      "problem": "Gerber exporters drop FpText reference designators and omit pinout/polarity/title markings, leaving un-readable silkscreens containing only rectangles.",
+      "spec": "Provide a pure-Python vector stroke-font renderer (e.g., Hershey/KiCad-compatible simplex stroke glyphs) producing RS-274X line primitives for refdes, connector per-pin net labels, diode/LED cathode bars, IC pin-1 markers, polarized '+' signs, and board title/rev on both F_SilkS and mirrored B_SilkS. Accept board pads/mask openings as a Shapely keepout geometry so text placement automatically searches candidate offsets/rotations with zero mask overlap and enforces min stroke >=0.15 mm and glyph height >=0.80 mm."
+    },
+    {
+      "id": "UP-003",
+      "module": "cloud_pcb/verify_gate/schematic_audit.py",
+      "scope": "board-agnostic",
+      "problem": "Image checks measuring only PNG resolution and pixel std miss overlapping labels, missing BOM components, pinless .kicad_sch files, and SVG text rendered as glyph <path>s.",
+      "spec": "Three-part auditor: (a) parse .kicad_sch S-expressions asserting every non-mechanical BOM refdes exists with >=2 typed pins (or explicit 1-pin test/fiducial), wire/label connectivity matches PCB netlist 1-to-1, and zero orphan global labels; (b) cross-check PCB vs schematic vs BOM vs CPL refdes & pin-count parity; (c) render/inspect SVG bounding boxes (including matplotlib path-converted <g id='text_*'> glyph groups and stroke segments) flagging text-text overlaps, text-border/wire crossings, and missing refdes strings."
+    },
+    {
+      "id": "UP-004",
+      "module": "cloud_pcb/verify_gate/silkscreen_audit.py",
+      "scope": "board-agnostic",
+      "problem": "Silk-to-mask overlap == 0 mm2 passes vacuously when F_SilkS has zero text and B_SilkS is empty.",
+      "spec": "Extend Gerber audit to parse silkscreen line-segment density, bounding-box clusters, and vector text presence per component courtyard; enforce: (a) F_SilkS non-outline primitive/glyph count proportional to component count (fail if only rectangles/dots); (b) polarity marker presence near every polarized 2-pin/multi-pin device flagged by part category; (c) per-pin/pin-1 label presence adjacent to every external connector; (d) stroke width >=0.12-0.15 mm and zero silk-to-mask overlap."
+    },
+    {
+      "id": "UP-005",
+      "module": "cloud_pcb/verify_gate/circuit_erc.py",
+      "scope": "board-agnostic",
+      "problem": "Geometric DRC/LVS cannot detect fatal circuit-topology, datasheet-derating, or part-selection errors.",
+      "spec": "Topology- and attribute-driven ERC operating purely on abstract netlist graph + component metadata JSON (no hardcoded refdes or net names): (1) dual-supply backfeed check (detect >=2 external power connector pins sharing one rail without series diode/switch/jumper); (2) reverse-polarity warning on unkeyed external power connectors; (3) inductive-load flyback check (coils/motors/relays/buzzers switched by transistor/FET must have antiparallel clamp diode to load supply); (4) FET gate pull-down/series-R check; (5) IC decoupling check (every VDD/VDDA supply pin paired with nearby cap); (6) open-drain bus pull-up & RC rise-time check; (7) crystal load-cap formula CL=(C1*C2)/(C1+C2)+Cstray vs datasheet CL; (8) LDO dropout (Vin_min - Vout >= Vdropout) & ESR-window advisory (flag MLCC-only on bipolar LDOs); (9) LED resistor current check vs Vf_min/Vf_max and MCU pin sink rating; (10) TVS VRWM >= Vrail_max margin check; (11) bare capacitor-across-switch snubber warning; (12) BOM package/pin-count/LCSC-MPN consistency check against vendor CSV."
+    },
+    {
+      "id": "UP-006",
+      "module": "cloud_pcb/verify_gate/pdn_plane_audit.py",
+      "scope": "board-agnostic",
+      "problem": "Solid inner planes pass Gerber checks while decoupling caps and high-current sources sit 10-21 mm from the nearest stitching via, .kicad_pcb zones serialize unfilled or drop interior holes, THT pads lack thermal reliefs, and mounting-hole courtyards are undersized.",
+      "spec": "Audit routed PCB + Gerbers for: (a) max distance from every decoupling cap / IC power / TVS / power-switch ground pad to nearest same-net plane via/PTH (e.g., warn >2.5 mm, fail >5.0 mm); (b) high-current return trace width vs netclass on ground/power nets; (c) .kicad_pcb filled_polygon presence and interior-hole integrity (no kiutils hole loss); (d) thermal-relief policy on THT pads connected to inner planes; (e) fastener/mounting-hole keepout radius vs metric screw-head OD; (f) sensitive analog net parallel-coupling clearance to power/clock rails."
+    },
+    {
+      "id": "UP-007",
+      "module": "cloud_pcb/verify_gate/cpl_orientation_audit.py",
+      "scope": "board-agnostic",
+      "problem": "Pick-and-place CPL generators emit Rotation=0.0 verbatim from KiCad footprint angles without accounting for assembly-house tape-and-reel Pin-1 orientation offsets or reversed diode pad conventions.",
+      "spec": "Load a declarative vendor orientation-offset table (keyed by package family / LCSC code / pad-1 electrical role), verify pad-1-to-polarity mapping for diodes/LEDs/ICs (flag LED pad 1 = Anode vs cathode-first convention), apply deterministic offsets to CPL export, and emit an orientation-check SVG overlay showing expected Pin-1/cathode markers on every SMT footprint for pre-fab sign-off."
+    }
+  ]
+}
