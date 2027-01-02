@@ -1,12 +1,12 @@
-"""Generate complete Rev 2.0 Mixed-Technology High-THT 4-layer JLC04161H-7628 KiCad PCB,
-autorouter bake-off, Gerbers w/ stroke-font silkscreen + thermal reliefs, keyhole-filled inner zones,
-real multi-pin KiCad 8 .kicad_sch, overlap-free schemdraw SVG/PNG, PR #76 assembly split &
-SMT-only CPL w/ orientation overlay SVG, THT hand/wave access & lead-budget audit,
-netlist.json, and composite renders.
+"""Generate complete Rev 2.1 Mixed-Technology High-THT 4-layer JLC04161H-7628 KiCad PCB,
+autorouter bake-off, 45-degree mitered post-SES trace beautifier, Gerbers w/ stroke-font silkscreen +
+thermal reliefs, keyhole-filled inner zones, real multi-pin KiCad 8 .kicad_sch, overlap-free schemdraw
+SVG/PNG, PR #76 assembly split & SMT-only CPL w/ orientation overlay SVG, THT hand/wave access &
+lead-budget audit, netlist.json, and composite renders.
 
 Project: 长春理工大学本科毕业设计「基于 STM32 的盆栽自动浇水系统设计」
 Board:   85.0 x 60.0 mm, 4-layer JLC04161H-7628 (F.Cu / In1.Cu GND / In2.Cu 3V3 / B.Cu)
-Rev:     v2.0 (Mixed-Technology High-THT: 31 THT + 44 SMD + 1 MIXED USB-C = 76 electrical, 4 NPTH)
+Rev:     v2.1 (S8050 NPN buzzer driver, tightened analog front-end, 45-deg mitered routing, clean silkscreen)
 """
 
 from __future__ import annotations
@@ -190,7 +190,7 @@ STM32_PINOUT: list[tuple[int, str, str | None, str]] = [
     (15, "PA5", None, "Unused NC"),
     (16, "PA6", None, "Unused NC"),
     (17, "PA7", None, "Unused NC"),
-    (18, "PB0", "BUZZER_CTRL", "Active-high buzzer MOSFET Q2 gate drive"),
+    (18, "PB0", "BUZZER_CTRL", "Active-high buzzer S8050 NPN Q2 base drive"),
     (19, "PB1", "LED_DRY", "Active-low red dry-warning LED"),
     (20, "PB2/BOOT1", "BOOT1", "10k pull-down to GND"),
     (21, "PB10", "LED_AUTO", "Active-low Auto-mode indicator LED"),
@@ -520,7 +520,7 @@ def build_board() -> Board:
     BODY_SPECS.clear()
     board = Board.create_new()
     board.version = "20231120"
-    board.generator = "stm32_auto_watering_hw_pcb_v2_0"
+    board.generator = "stm32_auto_watering_hw_pcb_v2_1"
     board.general.thickness = 1.6
 
     board.layers = [
@@ -850,7 +850,7 @@ def build_board() -> Board:
     )
     _add_smd_passive("C_OUT_HF", "100nF", "C_0603", "0603", "3V3", "GND", 36.2, 54.4, "capacitor", "C14663")
 
-    # 3. Zone B — Top-Left Analog Soil Moisture Front-End + FW-004 1M Open-Detect Pull-Up
+    # 3. Zone B — Soil Header + Tightened Analog Front-End Directly Adjacent to U1 Pin 9 (VDDA) & Pin 10 (PA0)
     _add_tht(
         "J_SOIL", "HDR_1x03_SOIL", "PinHeader_1x03_P2.54mm", 14.0, 4.2,
         tht_footprint(
@@ -860,16 +860,18 @@ def build_board() -> Board:
         ),
         "connector", tht_family="pin_header_254", lead_range_mm=(2.8, 3.3),
     )
-    _add_smd_passive("R_SOIL_PU", "1M", "R_0603", "0603", "3V3", "SOIL_RAW", 10.8, 9.2, "resistor", "C22935")
-    _add_smd_passive("R_ADC", "1k", "R_0603", "0603", "SOIL_RAW", "SOIL_ADC", 15.0, 9.2, "resistor", "C21190")
-    _add_smd_passive("C_ADC", "100nF", "C_0603", "0603", "SOIL_ADC", "GND", 19.2, 9.2, "capacitor", "C14663")
+    _add_smd_passive("R_SOIL_PU", "1M", "R_0603", "0603", "3V3", "SOIL_RAW", 14.0, 7.6, "resistor", "C22935")
+    # Analog RC filter & BAT54S clamp placed right next to U1 Pin 10 (PA0 @ (36.8, 27.95))
+    _add_smd_passive("R_ADC", "1k", "R_0603", "0603", "SOIL_RAW", "SOIL_ADC", 26.0, 32.2, "resistor", "C21190")
+    _add_smd_passive("C_ADC", "100nF", "C_0603", "0603", "SOIL_ADC", "GND", 29.2, 32.2, "capacitor", "C14663")
     p, cy, sr = _sot23_pads("GND", "3V3", "SOIL_ADC")
-    board.footprints.append(_make_footprint("D_CLAMP", "BAT54S", "SOT-23", 23.6, 9.6, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
+    board.footprints.append(_make_footprint("D_CLAMP", "BAT54S", "SOT-23", 32.6, 32.2, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
     _reg_meta("D_CLAMP", "ic", "C7420333", "pin1", height_mm=1.10, body_bbox_mm=(sr[0], sr[1], sr[2], sr[3]))
 
-    _add_smd_passive("FB1", "BLM18PG121SN1D", "FB_0603", "0603", "3V3", "3V3_A", 28.0, 9.6, "ferrite_bead", "C14709")
-    _add_smd_passive("C_VDDA", "1uF", "C_0603", "0603", "3V3_A", "GND", 28.0, 12.2, "capacitor", "C15849")
-    _add_smd_passive("C_VDDA_HF", "100nF", "C_0603", "0603", "3V3_A", "GND", 28.0, 14.8, "capacitor", "C14663")
+    # VDDA ferrite bead + bulk/HF decoupling placed in a straight row right into U1 Pin 9 (VDDA @ (36.8, 27.45))
+    _add_smd_passive("FB1", "BLM18PG121SN1D", "FB_0603", "0603", "3V3", "3V3_A", 28.2, 29.0, "ferrite_bead", "C14709")
+    _add_smd_passive("C_VDDA", "1uF", "C_0603", "0603", "3V3_A", "GND", 31.2, 29.0, "capacitor", "C15849")
+    _add_smd_passive("C_VDDA_HF", "100nF", "C_0603", "0603", "3V3_A", "GND", 34.2, 29.0, "capacitor", "C14663")
 
     # 4. Zone C — Center MCU (STM32F103C8T6 LQFP-48 @ (41.0, 26.2))
     mcu_x, mcu_y = 41.0, 26.2
@@ -892,9 +894,9 @@ def build_board() -> Board:
     )
     _reg_meta("U1", "mcu", "C8734", "pin1", height_mm=1.60, body_bbox_mm=(-3.50, -3.50, 3.50, 3.50))
 
-    # Y1: HC-49S 8MHz THT crystal (vertical right next to PD0/PD1 OSC_IN/OSC_OUT)
+    # Y1: HC-49S 8MHz THT crystal (shifted up cleanly to open the analog VDDA/PA0 corridor opposite U1 pins 9-10)
     _add_tht(
-        "Y1", "8MHz", "Crystal_HC49-U_Vertical_P4.88mm", 31.2, 26.2,
+        "Y1", "8MHz", "Crystal_HC49-U_Vertical_P4.88mm", 31.0, 20.6,
         tht_footprint(
             "radial", refdes="Y1", columns=2, pitch_mm=4.88, drill_mm=0.80, land_mm=1.65,
             lead_mm=0.45, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
@@ -902,11 +904,11 @@ def build_board() -> Board:
         ),
         "crystal", vertical=True, tht_family="hc49s_crystal", lead_range_mm=(2.8, 3.8),
     )
-    _add_smd_passive("C_HSE1", "33pF", "C_0603", "0603", "OSC_IN", "GND", 31.2, 18.8, "capacitor", "C1663")
-    _add_smd_passive("C_HSE2", "33pF", "C_0603", "0603", "OSC_OUT", "GND", 31.2, 33.8, "capacitor", "C1663")
+    _add_smd_passive("C_HSE1", "33pF", "C_0603", "0603", "OSC_IN", "GND", 31.0, 13.4, "capacitor", "C1663")
+    _add_smd_passive("C_HSE2", "33pF", "C_0603", "0603", "OSC_OUT", "GND", 34.4, 23.0, "capacitor", "C1663", vertical=True)
 
-    _add_smd_passive("R_RST", "10k", "R_0603", "0603", "3V3", "NRST", 35.8, 34.4, "resistor", "C25804")
-    _add_smd_passive("C_RST", "100nF", "C_0603", "0603", "NRST", "GND", 35.8, 36.8, "capacitor", "C14663")
+    _add_smd_passive("R_RST", "10k", "R_0603", "0603", "3V3", "NRST", 36.0, 34.6, "resistor", "C25804")
+    _add_smd_passive("C_RST", "100nF", "C_0603", "0603", "NRST", "GND", 36.0, 37.0, "capacitor", "C14663")
     # SW_RST: 6x6x5mm 4-pin THT tactile switch (Pins 1+2=NRST, Pins 3+4=GND)
     _add_tht(
         "SW_RST", "SW_PUSH_6x6x5", "SW_PUSH_6mm_THT_P6.50x4.50mm", 22.8, 20.6,
@@ -992,7 +994,7 @@ def build_board() -> Board:
         _add_smd_passive(f"R_KEY_{kname}", "10k", "R_0603", "0603", "3V3", knet, rx, ry, "resistor", "C25804")
         _add_smd_passive(f"C_KEY_{kname}", "100nF", "C_0603", "0603", knet, "GND", cx, c_y, "capacitor", "C14663")
 
-    # 7. Zone F — Bottom: THT Buzzer Driver (2N7000 + 1N5819 + TMB12A05) + Pump Driver (IRLZ44N + 1N5822 + RC Snubber + LED_PUMP + KF301-2P)
+    # 7. Zone F — Bottom: THT Buzzer Driver (S8050 NPN + 1k Rb + 1N5819 + TMB12A05) + Pump Driver (IRLZ44N + 1N5822 + RC Snubber + LED_PUMP + KF301-2P)
     _add_tht(
         "BZ1", "TMB12A05", "Buzzer_12x9.5mm_P7.60mm", 47.0, 51.6,
         tht_footprint(
@@ -1012,24 +1014,25 @@ def build_board() -> Board:
         ),
         "schottky", pad1_role="cathode", tht_family="do41_axial", lead_range_mm=(2.8, 3.8),
     )
-    # Q2: TO-92-3 inline-wide 2N7000 — CRITICAL PINOUT: Pin 1=Source(GND), Pin 2=Gate(BZ_GATE), Pin 3=Drain(BZ_NEG)
+    # Q2: TO-92-3 inline-wide S8050 NPN BJT — CRITICAL PINOUT: Pin 1=Emitter(GND), Pin 2=Base(BZ_GATE), Pin 3=Collector(BZ_NEG)
     _add_tht(
-        "Q2", "2N7000", "TO-92-3_Inline_Wide_P2.54mm", 44.2, 37.8,
+        "Q2", "S8050", "TO-92-3_Inline_Wide_P2.54mm", 44.2, 37.8,
         tht_footprint(
             "header", refdes="Q2", columns=3, pitch_mm=2.54, drill_mm=0.85, land_mm=1.65,
             lead_mm=(0.48, 0.38), min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.25,
-            body_bbox_mm=(-2.6, -2.2, 2.6, 1.8), height_mm=5.2, nets=["GND", "BZ_GATE", "BZ_NEG"], value="2N7000",
+            body_bbox_mm=(-2.6, -2.2, 2.6, 1.8), height_mm=5.2, nets=["GND", "BZ_GATE", "BZ_NEG"], value="S8050",
         ),
-        "nmos", pad1_role="pin1", tht_family="to92_2n7000", lead_range_mm=(2.8, 3.5), standoff_mm=2.5,
+        "npn", pad1_role="pin1", tht_family="to92_s8050", lead_range_mm=(2.8, 3.5), standoff_mm=2.5,
     )
-    _add_smd_passive("R_BZ_G", "100R", "R_0603", "0603", "BUZZER_CTRL", "BZ_GATE", 39.2, 38.2, "resistor", "C22775")
+    # R_BZ_G = 1k (C21190, Basic): Ib = (3.3-0.7)/1k = 2.6 mA cleanly saturates Ic = 30 mA across -40..+85 C
+    _add_smd_passive("R_BZ_G", "1k", "R_0603", "0603", "BUZZER_CTRL", "BZ_GATE", 39.2, 38.2, "resistor", "C21190")
     _add_smd_passive("R_BZ_PD", "10k", "R_0603", "0603", "BZ_GATE", "GND", 39.2, 40.6, "resistor", "C25804")
 
     # Pump Driver: Q1 TO-220-3 IRLZ44N — CRITICAL PINOUT: Pin 1=Gate(PUMP_GATE), Pin 2=Drain(PUMP_NEG), Pin 3=Source(GND)
     _add_smd_passive("R_GATE", "100R", "R_0603", "0603", "PUMP_CTRL", "PUMP_GATE", 55.6, 36.8, "resistor", "C22775")
     _add_smd_passive("R_GPD", "10k", "R_0603", "0603", "PUMP_GATE", "GND", 60.2, 36.8, "resistor", "C25804")
     _add_tht(
-        "Q1", "IRLZ44N", "TO-220-3_Vertical_P2.54mm", 60.8, 41.6,
+        "Q1", "IRLZ44N", "TO-220-3_Vertical_P2.54mm", 60.8, 41.2,
         tht_footprint(
             "header", refdes="Q1", columns=3, pitch_mm=2.54, drill_mm=1.05, land_mm=1.95,
             lead_mm=(0.81, 0.48), min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.25,
@@ -1039,7 +1042,7 @@ def build_board() -> Board:
     )
     # D_FLY: DO-27 1N5822 Schottky (Pin 1 = Cathode 5V_RAIL, Pin 2 = Anode PUMP_NEG)
     _add_tht(
-        "D_FLY", "1N5822", "D_DO-27_P10.16mm_Horizontal", 61.6, 48.0,
+        "D_FLY", "1N5822", "D_DO-27_P10.16mm_Horizontal", 61.6, 48.6,
         tht_footprint(
             "radial", refdes="D_FLY", columns=2, pitch_mm=10.16, drill_mm=1.30, land_mm=2.30,
             lead_mm=1.15, min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.50,
@@ -1123,6 +1126,503 @@ def add_u2_tab_bridge(board: Board) -> None:
     board.traceItems.append(
         Segment(start=Position(X=ux, Y=uy + 1.85), end=Position(X=ux, Y=uy - 0.35), width=0.80, layer="F.Cu", net=net_num, tstamp=str(uuid.uuid4()))
     )
+
+
+def measure_routing_aesthetics(board: Board) -> dict[str, Any]:
+    """Measure trace corner angles, non-45° segments, foldbacks and wirelength for PCB aesthetics auditing."""
+    net_by_num = {n.number: n.name for n in board.nets if n.name}
+    segs = [it for it in board.traceItems if isinstance(it, Segment)]
+    by_nl: dict[tuple[str, int], list[tuple[tuple[float, float], tuple[float, float], float]]] = defaultdict(list)
+    non_45 = 0
+    wl = 0.0
+    for s in segs:
+        x1, y1, x2, y2 = float(s.start.X), float(s.start.Y), float(s.end.X), float(s.end.Y)
+        dx, dy = x2 - x1, y2 - y1
+        ln = math.hypot(dx, dy)
+        if ln < 1e-6:
+            continue
+        wl += ln
+        ang = math.degrees(math.atan2(abs(dy), abs(dx)))
+        if min(abs(ang - 0.0), abs(ang - 45.0), abs(ang - 90.0)) > 1.5:
+            non_45 += 1
+        by_nl[(s.layer, int(s.net))].append(((round(x1, 4), round(y1, 4)), (round(x2, 4), round(y2, 4)), ln))
+
+    zero_fb = acute = right = obtuse = straight = 0
+    right_locs: list[dict[str, Any]] = []
+    acute_locs: list[dict[str, Any]] = []
+    for (lyr, nid), lst in by_nl.items():
+        deg: dict[tuple[float, float], list[tuple[tuple[float, float], float]]] = defaultdict(list)
+        for p1, p2, ln in lst:
+            deg[p1].append((p2, ln))
+            deg[p2].append((p1, ln))
+        for pt, nbrs in deg.items():
+            if len(nbrs) != 2:
+                continue
+            (a, la), (c, lc) = nbrs
+            ux, uy = (a[0] - pt[0]) / la, (a[1] - pt[1]) / la
+            vx, vy = (c[0] - pt[0]) / lc, (c[1] - pt[1]) / lc
+            dot = max(-1.0, min(1.0, ux * vx + uy * vy))
+            ang = math.degrees(math.acos(dot))
+            if ang < 1.0:
+                zero_fb += 1
+                acute_locs.append({"layer": lyr, "net": net_by_num.get(nid, str(nid)), "x": pt[0], "y": pt[1], "angle": round(ang, 1)})
+            elif ang < 85.0:
+                acute += 1
+                acute_locs.append({"layer": lyr, "net": net_by_num.get(nid, str(nid)), "x": pt[0], "y": pt[1], "angle": round(ang, 1)})
+            elif ang <= 95.0:
+                right += 1
+                right_locs.append({"layer": lyr, "net": net_by_num.get(nid, str(nid)), "x": pt[0], "y": pt[1], "angle": round(ang, 1)})
+            elif ang < 179.0:
+                obtuse += 1
+            else:
+                straight += 1
+
+    return {
+        "segment_count": len(segs),
+        "total_wirelength_mm": round(wl, 3),
+        "non_45_segs": non_45,
+        "zero_foldbacks": zero_fb,
+        "acute_lt85": acute,
+        "acute_total": zero_fb + acute,
+        "right_angles_85_95": right,
+        "obtuse_95_179": obtuse,
+        "straight_180": straight,
+        "remaining_acute_locs": acute_locs[:15],
+        "remaining_right_locs": right_locs[:20],
+    }
+
+
+def beautify_board_traces(board: Board) -> dict[str, Any]:
+    """Post-SES DRC-guarded trace beautifier:
+    1. Drop zero-length segments, collapse collinear 0° foldbacks & merge 180° collinear splits.
+    2. Prune non-pad dangling spurs and collapse tiny acute bends when clearance allows.
+    3. Miter 90° two-segment corners on F.Cu & B.Cu into crisp 0.15-0.45 mm 45° chamfers
+       (keeping exact H/V/45° geometry and verifying >= 0.155 mm foreign clearance & edge pullback).
+    """
+    before = measure_routing_aesthetics(board)
+    net_by_num = {n.number: n.name for n in board.nets if n.name}
+    board_edge_clr = EDGE_PULLBACK_MM + 0.005
+
+    # Build immutable copper/hole obstacles (pads & vias & NPTH drills)
+    fixed_obstacles: dict[str, list[tuple[int, Any]]] = {"F.Cu": [], "B.Cu": []}
+    npth_obstacles: list[Any] = []
+    anchored_geoms: dict[tuple[str, int], list[Any]] = defaultdict(list)
+    anchored_centers: dict[tuple[str, int], set[tuple[float, float]]] = defaultdict(set)
+
+    for fp in board.footprints:
+        fx, fy = float(fp.position.X), float(fp.position.Y)
+        for p in fp.pads:
+            px, py, pg = _pad_world_geom(fp, p)
+            if p.type == "np_thru_hole":
+                d = float(p.drill.diameter) if p.drill and p.drill.diameter else M3_DRILL_MM
+                npth_obstacles.append(ShpPoint(px, py).buffer(d / 2.0, resolution=20))
+                continue
+            nid = int(p.net.number) if (p.net and p.net.name) else 0
+            if p.type == "thru_hole":
+                for lyr in ("F.Cu", "B.Cu"):
+                    fixed_obstacles[lyr].append((nid, pg))
+                    if nid:
+                        anchored_geoms[(lyr, nid)].append(pg.buffer(0.02))
+                        anchored_centers[(lyr, nid)].add((round(px, 3), round(py, 3)))
+            else:
+                fixed_obstacles["F.Cu"].append((nid, pg))
+                if nid:
+                    anchored_geoms[("F.Cu", nid)].append(pg.buffer(0.02))
+                    anchored_centers[("F.Cu", nid)].add((round(px, 3), round(py, 3)))
+
+    vias: list[Via] = [it for it in board.traceItems if isinstance(it, Via)]
+    for v in vias:
+        vx, vy, vr = float(v.position.X), float(v.position.Y), float(v.size) / 2.0
+        vg = ShpPoint(vx, vy).buffer(vr, resolution=20)
+        nid = int(v.net)
+        for lyr in ("F.Cu", "B.Cu"):
+            fixed_obstacles[lyr].append((nid, vg))
+            if nid:
+                anchored_geoms[(lyr, nid)].append(vg.buffer(0.02))
+                anchored_centers[(lyr, nid)].add((round(vx, 3), round(vy, 3)))
+
+    # Work on mutable segment records: [layer, net_id, width, x1, y1, x2, y2]
+    recs: list[list[Any]] = []
+    for it in board.traceItems:
+        if isinstance(it, Segment):
+            x1, y1 = float(it.start.X), float(it.start.Y)
+            x2, y2 = float(it.end.X), float(it.end.Y)
+            if math.hypot(x2 - x1, y2 - y1) >= 1e-4:
+                recs.append([it.layer, int(it.net), float(it.width), x1, y1, x2, y2])
+
+    # Snap near-identical micro-gap vertices (<= 0.002 mm) produced by SES export (e.g. 52.9280 vs 52.9279)
+    # so zero-length micro-segments never break chains into false dangling spurs!
+    def _snap_key(x: float, y: float) -> tuple[float, float]:
+        return (round(x, 3), round(y, 3))
+
+    def _pt_key(x: float, y: float) -> tuple[float, float]:
+        return (round(x, 4), round(y, 4))
+
+    def _snap_micro_vertices() -> None:
+        canon: dict[tuple[str, int, tuple[float, float]], tuple[float, float]] = {}
+        by_ln: dict[tuple[str, int], list[tuple[float, float]]] = defaultdict(list)
+        for r in recs:
+            by_ln[(r[0], r[1])].append((r[3], r[4]))
+            by_ln[(r[0], r[1])].append((r[5], r[6]))
+        for (lyr, nid), pts in by_ln.items():
+            # Anchor pad/via centers first so snapping never shifts a true pad/via endpoint
+            anchors = list(anchored_centers.get((lyr, nid), ()))
+            reps: list[tuple[float, float]] = list(anchors)
+            for px, py in pts:
+                k = (lyr, nid, _pt_key(px, py))
+                if k in canon:
+                    continue
+                found = None
+                for rx, ry in reps:
+                    if math.hypot(px - rx, py - ry) <= 0.0025:
+                        found = (rx, ry)
+                        break
+                if found is None:
+                    found = (round(px, 4), round(py, 4))
+                    reps.append(found)
+                canon[k] = found
+        new_recs: list[list[Any]] = []
+        for r in recs:
+            x1, y1 = canon.get((r[0], r[1], _pt_key(r[3], r[4])), (r[3], r[4]))
+            x2, y2 = canon.get((r[0], r[1], _pt_key(r[5], r[6])), (r[5], r[6]))
+            if math.hypot(x2 - x1, y2 - y1) >= 0.0025:
+                new_recs.append([r[0], r[1], r[2], x1, y1, x2, y2])
+        recs[:] = new_recs
+
+    _snap_micro_vertices()
+
+    def _is_anchored(lyr: str, nid: int, x: float, y: float) -> bool:
+        pt = ShpPoint(x, y)
+        return any(g.contains(pt) or g.distance(pt) <= 0.01 for g in anchored_geoms.get((lyr, nid), ()))
+
+    def _req_clr_for_net(nid: int) -> float:
+        nname = net_by_num.get(nid, "")
+        nc_name = NET_TO_CLASS.get(nname, "DEFAULT")
+        return max(0.151, float(NETCLASSES[nc_name].clearance_mm) + 0.001)
+
+    def _seg_geom(r: list[Any]) -> Any:
+        return ShpLineString([(r[3], r[4]), (r[5], r[6])]).buffer(r[2] / 2.0, cap_style=1, resolution=12)
+
+    def _seg_is_clear(lyr: str, nid: int, w: float, x1: float, y1: float, x2: float, y2: float, ignore_indices: set[int]) -> bool:
+        if math.hypot(x2 - x1, y2 - y1) < 1e-4:
+            return False
+        hw = w / 2.0
+        if min(x1, x2) - hw < board_edge_clr or max(x1, x2) + hw > BOARD_W - board_edge_clr:
+            return False
+        if min(y1, y2) - hw < board_edge_clr or max(y1, y2) + hw > BOARD_H - board_edge_clr:
+            return False
+        req_clr = _req_clr_for_net(nid)
+        g = ShpLineString([(x1, y1), (x2, y2)]).buffer(hw, cap_style=1, resolution=12)
+        bx0, by0, bx1, by1 = g.bounds
+        pad_b = req_clr + 0.25
+        for obs_nid, obs_g in fixed_obstacles.get(lyr, ()):
+            if obs_nid == nid:
+                continue
+            ox0, oy0, ox1, oy1 = obs_g.bounds
+            if ox1 < bx0 - pad_b or ox0 > bx1 + pad_b or oy1 < by0 - pad_b or oy0 > by1 + pad_b:
+                continue
+            if float(g.distance(obs_g)) < req_clr:
+                return False
+        for np_g in npth_obstacles:
+            ox0, oy0, ox1, oy1 = np_g.bounds
+            if ox1 < bx0 - 0.55 or ox0 > bx1 + 0.55 or oy1 < by0 - 0.55 or oy0 > by1 + 0.55:
+                continue
+            if float(g.distance(np_g)) < 0.45:
+                return False
+        for j, other in enumerate(recs):
+            if j in ignore_indices or other[0] != lyr or other[1] == nid:
+                continue
+            # Fast bbox check
+            ow = other[2] / 2.0
+            ox0 = min(other[3], other[5]) - ow
+            ox1 = max(other[3], other[5]) + ow
+            oy0 = min(other[4], other[6]) - ow
+            oy1 = max(other[4], other[6]) + ow
+            other_req = max(req_clr, _req_clr_for_net(other[1]))
+            pb = other_req + 0.05
+            if ox1 < bx0 - pb or ox0 > bx1 + pb or oy1 < by0 - pb or oy0 > by1 + pb:
+                continue
+            if float(g.distance(_seg_geom(other))) < other_req:
+                return False
+        return True
+
+    def _is_45_grid(x1: float, y1: float, x2: float, y2: float) -> bool:
+        ang = math.degrees(math.atan2(abs(y2 - y1), abs(x2 - x1)))
+        return min(abs(ang - 0.0), abs(ang - 45.0), abs(ang - 90.0)) <= 1.2
+
+    def _build_adj() -> dict[tuple[str, int, tuple[float, float]], list[tuple[int, tuple[float, float]]]]:
+        adj: dict[tuple[str, int, tuple[float, float]], list[tuple[int, tuple[float, float]]]] = defaultdict(list)
+        for i, r in enumerate(recs):
+            p1, p2 = _pt_key(r[3], r[4]), _pt_key(r[5], r[6])
+            adj[(r[0], r[1], p1)].append((i, p2))
+            adj[(r[0], r[1], p2)].append((i, p1))
+        return adj
+
+    def _dedup_exact() -> int:
+        seen: set[tuple[Any, ...]] = set()
+        kept: list[list[Any]] = []
+        removed = 0
+        for r in recs:
+            p1, p2 = _pt_key(r[3], r[4]), _pt_key(r[5], r[6])
+            if p1 == p2:
+                removed += 1
+                continue
+            a, b = (p1, p2) if p1 <= p2 else (p2, p1)
+            k = (r[0], r[1], round(r[2], 4), a, b)
+            if k in seen:
+                removed += 1
+                continue
+            seen.add(k)
+            kept.append(r)
+        recs[:] = kept
+        return removed
+
+    foldbacks_collapsed = 0
+    collinear_merged = 0
+    spurs_pruned = 0
+    acutes_fixed = 0
+    miters_applied = 0
+    miters_skipped = 0
+
+    def _run_cleanup_fixed_point() -> None:
+        nonlocal foldbacks_collapsed, collinear_merged, spurs_pruned
+        for _ in range(12):
+            changed = False
+            if _dedup_exact():
+                changed = True
+            adj = _build_adj()
+            drop_idx: set[int] = set()
+            add_recs: list[list[Any]] = []
+            for (lyr, nid, pt), nbrs in adj.items():
+                if len(nbrs) == 1:
+                    si, other_pt = nbrs[0]
+                    seg_len = math.hypot(other_pt[0] - pt[0], other_pt[1] - pt[1])
+                    # Only prune true micro-stubs (< 0.05 mm) that are NOT anchored to a pad/via!
+                    if si not in drop_idx and seg_len < 0.05 and not _is_anchored(lyr, nid, pt[0], pt[1]):
+                        drop_idx.add(si)
+                        spurs_pruned += 1
+                        changed = True
+                elif len(nbrs) == 2:
+                    (i1, a), (i2, c) = nbrs
+                    if i1 in drop_idx or i2 in drop_idx or i1 == i2:
+                        continue
+                    r1, r2 = recs[i1], recs[i2]
+                    if abs(r1[2] - r2[2]) > 1e-4:
+                        continue
+                    la = math.hypot(a[0] - pt[0], a[1] - pt[1])
+                    lc = math.hypot(c[0] - pt[0], c[1] - pt[1])
+                    if la < 1e-5 or lc < 1e-5:
+                        continue
+                    ux, uy = (a[0] - pt[0]) / la, (a[1] - pt[1]) / la
+                    vx, vy = (c[0] - pt[0]) / lc, (c[1] - pt[1]) / lc
+                    dot = max(-1.0, min(1.0, ux * vx + uy * vy))
+                    ang = math.degrees(math.acos(dot))
+                    if ang > 179.0 and not _is_anchored(lyr, nid, pt[0], pt[1]):
+                        drop_idx.update((i1, i2))
+                        if math.hypot(c[0] - a[0], c[1] - a[1]) >= 1e-4:
+                            add_recs.append([lyr, nid, r1[2], a[0], a[1], c[0], c[1]])
+                        collinear_merged += 1
+                        changed = True
+                    elif ang < 1.0 and not _is_anchored(lyr, nid, pt[0], pt[1]):
+                        drop_idx.update((i1, i2))
+                        if math.hypot(c[0] - a[0], c[1] - a[1]) >= 1e-4:
+                            add_recs.append([lyr, nid, r1[2], a[0], a[1], c[0], c[1]])
+                        foldbacks_collapsed += 1
+                        changed = True
+                    elif ang < 1.0 and _is_anchored(lyr, nid, pt[0], pt[1]):
+                        # Overlapping foldback anchored right at a pad: keep the longer segment and trim the shorter overlap safely
+                        if abs(la - lc) < 1e-4:
+                            drop_idx.add(i2)
+                            foldbacks_collapsed += 1
+                            changed = True
+                        elif la > lc:
+                            drop_idx.update((i1, i2))
+                            add_recs.append([lyr, nid, r1[2], pt[0], pt[1], c[0], c[1]])
+                            add_recs.append([lyr, nid, r1[2], c[0], c[1], a[0], a[1]])
+                            foldbacks_collapsed += 1
+                            changed = True
+                        else:
+                            drop_idx.update((i1, i2))
+                            add_recs.append([lyr, nid, r1[2], pt[0], pt[1], a[0], a[1]])
+                            add_recs.append([lyr, nid, r1[2], a[0], a[1], c[0], c[1]])
+                            foldbacks_collapsed += 1
+                            changed = True
+            if not changed:
+                break
+            recs[:] = [r for i, r in enumerate(recs) if i not in drop_idx] + add_recs
+
+    # Pass 1: Cleanup foldbacks, collinear splits & dangling spurs
+    _run_cleanup_fixed_point()
+
+    # Pass 2: Handle remaining acute (<85°) corners by beveling/shortcutting when strictly H/V/45° & clear
+    for _ in range(3):
+        adj = _build_adj()
+        did_any = False
+        for (lyr, nid, pt), nbrs in list(adj.items()):
+            if len(nbrs) != 2:
+                continue
+            (i1, a), (i2, c) = nbrs
+            if i1 >= len(recs) or i2 >= len(recs) or i1 == i2:
+                continue
+            r1, r2 = recs[i1], recs[i2]
+            if r1 is None or r2 is None or abs(r1[2] - r2[2]) > 1e-4:
+                continue
+            if _is_anchored(lyr, nid, pt[0], pt[1]):
+                continue
+            la = math.hypot(a[0] - pt[0], a[1] - pt[1])
+            lc = math.hypot(c[0] - pt[0], c[1] - pt[1])
+            if la < 1e-5 or lc < 1e-5:
+                continue
+            ux, uy = (a[0] - pt[0]) / la, (a[1] - pt[1]) / la
+            vx, vy = (c[0] - pt[0]) / lc, (c[1] - pt[1]) / lc
+            ang = math.degrees(math.acos(max(-1.0, min(1.0, ux * vx + uy * vy))))
+            if not (1.0 <= ang < 85.0):
+                continue
+            w = r1[2]
+            # Option A: direct shortcut if H/V/45°
+            if _is_45_grid(a[0], a[1], c[0], c[1]) and _seg_is_clear(lyr, nid, w, a[0], a[1], c[0], c[1], {i1, i2}):
+                recs[i1] = [lyr, nid, w, a[0], a[1], c[0], c[1]]
+                recs[i2] = None
+                acutes_fixed += 1
+                did_any = True
+                continue
+            # Option B: symmetrical bevel back from acute vertex (produces 2 obtuse corners!)
+            max_d = 0.48 * min(la, lc)
+            for cand in [0.45, 0.35, 0.25, 0.15, 0.10]:
+                d = min(cand, max_d)
+                if d < 0.08:
+                    continue
+                q1 = (pt[0] + ux * d, pt[1] + uy * d)
+                q2 = (pt[0] + vx * d, pt[1] + vy * d)
+                if _is_45_grid(q1[0], q1[1], q2[0], q2[1]) and _seg_is_clear(lyr, nid, w, q1[0], q1[1], q2[0], q2[1], {i1, i2}):
+                    recs[i1] = [lyr, nid, w, a[0], a[1], q1[0], q1[1]]
+                    recs[i2] = [lyr, nid, w, q2[0], q2[1], c[0], c[1]]
+                    recs.append([lyr, nid, w, q1[0], q1[1], q2[0], q2[1]])
+                    acutes_fixed += 1
+                    did_any = True
+                    break
+        recs[:] = [r for r in recs if r is not None]
+        if not did_any:
+            break
+        _run_cleanup_fixed_point()
+
+    # Pass 3: Miter ALL 90° corners (85-95°) into crisp 45° chamfers (0.15-0.45 mm, fallback 0.10 mm for short stubs)
+    for _ in range(4):
+        adj = _build_adj()
+        did_miter = False
+        used_idx: set[int] = set()
+        add_list: list[list[Any]] = []
+        drop_list: set[int] = set()
+        for (lyr, nid, pt), nbrs in sorted(adj.items()):
+            if len(nbrs) != 2:
+                continue
+            (i1, a), (i2, c) = nbrs
+            if i1 in used_idx or i2 in used_idx or i1 == i2:
+                continue
+            r1, r2 = recs[i1], recs[i2]
+            if abs(r1[2] - r2[2]) > 1e-4:
+                continue
+            la = math.hypot(a[0] - pt[0], a[1] - pt[1])
+            lc = math.hypot(c[0] - pt[0], c[1] - pt[1])
+            if la < 1e-5 or lc < 1e-5:
+                continue
+            ux, uy = (a[0] - pt[0]) / la, (a[1] - pt[1]) / la
+            vx, vy = (c[0] - pt[0]) / lc, (c[1] - pt[1]) / lc
+            ang = math.degrees(math.acos(max(-1.0, min(1.0, ux * vx + uy * vy))))
+            if not (85.0 <= ang <= 95.0):
+                continue
+            # Do not detach a corner that sits directly on a same-net pad/via center
+            if _is_anchored(lyr, nid, pt[0], pt[1]):
+                miters_skipped += 1
+                continue
+            w = r1[2]
+            max_d = 0.45 * min(la, lc)
+            # Build strictly deduplicated candidate chamfer lengths (target 0.35-0.45 mm, >=0.15 mm, 0.08 mm fallback)
+            cands = []
+            for base in (0.45, 0.40, 0.35, 0.28, 0.22, 0.15, 0.10, 0.08):
+                d = min(base, max_d)
+                if d >= 0.06 and (not cands or abs(d - cands[-1]) > 1e-3):
+                    cands.append(d)
+            if not cands:
+                miters_skipped += 1
+                continue
+            accepted = False
+            for d in cands:
+                q1 = (round(pt[0] + ux * d, 4), round(pt[1] + uy * d, 4))
+                q2 = (round(pt[0] + vx * d, 4), round(pt[1] + vy * d, 4))
+                if not _is_45_grid(q1[0], q1[1], q2[0], q2[1]):
+                    continue
+                if not _seg_is_clear(lyr, nid, w, q1[0], q1[1], q2[0], q2[1], {i1, i2}):
+                    continue
+                drop_list.update((i1, i2))
+                used_idx.update((i1, i2))
+                add_list.append([lyr, nid, w, a[0], a[1], q1[0], q1[1]])
+                add_list.append([lyr, nid, w, q1[0], q1[1], q2[0], q2[1]])
+                add_list.append([lyr, nid, w, q2[0], q2[1], c[0], c[1]])
+                miters_applied += 1
+                did_miter = True
+                accepted = True
+                break
+            if not accepted:
+                miters_skipped += 1
+        if not did_miter:
+            break
+        recs[:] = [r for i, r in enumerate(recs) if i not in drop_list] + add_list
+        _run_cleanup_fixed_point()
+
+    # Final cleanup pass to guarantee zero collinear splits or foldbacks
+    _run_cleanup_fixed_point()
+
+    # Backup original traceItems before swap so we can verify LVS never regresses
+    orig_traces = list(board.traceItems)
+
+    # Replace Segment items in board.traceItems while preserving Vias verbatim
+    new_traces: list[Any] = [it for it in board.traceItems if not isinstance(it, Segment)]
+    for lyr, nid, w, x1, y1, x2, y2 in recs:
+        new_traces.append(
+            Segment(
+                start=Position(X=round(x1, 4), Y=round(y1, 4)),
+                end=Position(X=round(x2, 4), Y=round(y2, 4)),
+                width=w,
+                layer=lyr,
+                net=nid,
+                tstamp=str(uuid.uuid4()),
+            )
+        )
+    board.traceItems = new_traces
+    after = measure_routing_aesthetics(board)
+    # Classify remaining 90° corners into pad-center exits vs free-routing corners
+    pad_exit_90 = 0
+    free_route_90 = 0
+    name_to_nid = {n.name: n.number for n in board.nets if n.name}
+    for loc in after["remaining_right_locs"]:
+        nid = name_to_nid.get(loc["net"], 0)
+        if _is_anchored(loc["layer"], nid, loc["x"], loc["y"]):
+            pad_exit_90 += 1
+        else:
+            free_route_90 += 1
+    after["right_angles_on_pad_centers"] = pad_exit_90
+    after["right_angles_free_routing"] = free_route_90
+
+    # Hard LVS guard inside beautifier (42/42 nets, 0 opens)
+    lvs_chk = self_check_board(board)
+    if lvs_chk["lvs_opens"] > 0 or lvs_chk["short_violations"] > 0:
+        board.traceItems = orig_traces
+        raise RuntimeError(
+            f"beautify_board_traces caused LVS regression: opens={lvs_chk['open_nets']}, shorts={lvs_chk['short_violations']}"
+        )
+    return {
+        "before": before,
+        "after": after,
+        "operations": {
+            "foldbacks_collapsed": foldbacks_collapsed,
+            "collinear_merged": collinear_merged,
+            "spurs_pruned": spurs_pruned,
+            "acutes_fixed": acutes_fixed,
+            "miters_applied": miters_applied,
+            "miters_skipped": miters_skipped,
+        },
+    }
 
 
 def add_pdn_stitching_vias(board: Board) -> dict[str, Any]:
@@ -1529,6 +2029,29 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
     mask_union = unary_union(mask_keepouts) if mask_keepouts else ShpPolygon()
     board_inner = ShpPolygon([(0.4, 0.4), (BOARD_W - 0.4, 0.4), (BOARD_W - 0.4, BOARD_H - 0.4), (0.4, BOARD_H - 0.4)])
 
+    # Collect component body/silk outline strokes as soft Tier-A obstacles so labels float cleanly in open green space
+    silk_outline_geoms: list[Any] = []
+    for fp in board.footprints:
+        ref = fp.properties.get("Reference", "")
+        if ref.startswith("H"):
+            continue
+        fx, fy = float(fp.position.X), float(fp.position.Y)
+        for g_item in fp.graphicItems:
+            if getattr(g_item, "layer", "") != "F.SilkS":
+                continue
+            if isinstance(g_item, FpRect):
+                x0, y0 = fx + float(g_item.start.X), fy + float(g_item.start.Y)
+                x1, y1 = fx + float(g_item.end.X), fy + float(g_item.end.Y)
+                ring = ShpLineString([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)])
+                silk_outline_geoms.append(ring.buffer(0.18))
+            elif isinstance(g_item, FpCircle):
+                cx, cy_c = fx + float(g_item.center.X), fy + float(g_item.center.Y)
+                ex, ey_c = fx + float(g_item.end.X), fy + float(g_item.end.Y)
+                r_c = math.hypot(ex - cx, ey_c - cy_c)
+                if r_c > 0.2:
+                    silk_outline_geoms.append(ShpPoint(cx, cy_c).buffer(r_c).exterior.buffer(0.16))
+    silk_outline_union = unary_union(silk_outline_geoms) if silk_outline_geoms else ShpPolygon()
+
     placed_boxes: list[ShpPolygon] = []
     f_segs: list[StrokeSegment] = []
     b_segs: list[StrokeSegment] = []
@@ -1543,28 +2066,47 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
         rot: float = 0.0,
         offsets: list[tuple[float, float]] | None = None,
         allow_smaller: bool = True,
+        avoid_outlines: bool = True,
         target_list: list[StrokeSegment] | None = None,
     ) -> bool:
         dest = f_segs if target_list is None else target_list
-        heights = [h, 0.80] if allow_smaller and h > 0.80 else [h]
-        cand_offsets = offsets or [(0.0, 0.0), (0.0, -1.6), (0.0, 1.6), (-2.0, 0.0), (2.0, 0.0), (0.0, -2.5), (0.0, 2.5), (-3.0, -1.5), (3.0, -1.5), (-3.0, 1.5), (3.0, 1.5)]
-        for hh in heights:
-            for ox, oy in cand_offsets:
-                segs = render_text_segments(text, x + ox, y + oy, height_mm=hh, stroke_width_mm=w, rotation_deg=rot, layer="F.SilkS", align="center", valign="center", y_down=True)
-                if not segs:
-                    continue
-                g = segments_to_geometry(segs)
-                if not board_inner.contains(g):
-                    continue
-                if g.intersects(mask_union):
-                    continue
-                bx0, by0, bx1, by1 = text_bbox(segs, pad_width=True)
-                box = ShpPolygon([(bx0 - 0.10, by0 - 0.10), (bx1 + 0.10, by0 - 0.10), (bx1 + 0.10, by1 + 0.10), (bx0 - 0.10, by1 + 0.10)])
-                if any(box.intersects(pb) for pb in placed_boxes):
-                    continue
-                dest.extend(segs)
-                placed_boxes.append(box)
-                return True
+        heights = [h]
+        if allow_smaller:
+            for cand_h in (0.80, 0.72, 0.65):
+                if cand_h < h - 1e-3:
+                    heights.append(cand_h)
+        default_offsets = [
+            (0.0, 0.0), (0.0, -1.6), (0.0, 1.6), (-2.2, 0.0), (2.2, 0.0),
+            (0.0, -2.5), (0.0, 2.5), (-3.2, -1.4), (3.2, -1.4), (-3.2, 1.4), (3.2, 1.4),
+            (0.0, -3.4), (0.0, 3.4), (-4.0, 0.0), (4.0, 0.0), (-2.4, -2.6), (2.4, -2.6),
+            (-2.4, 2.6), (2.4, 2.6), (0.0, -4.4), (0.0, 4.4),
+        ]
+        cand_offsets = offsets or default_offsets
+        tiers = [True, False] if avoid_outlines else [False]
+        for strict_outline in tiers:
+            for hh in heights:
+                sw = w if hh >= 0.78 else max(0.125, round(w * (hh / max(h, 0.78)), 3))
+                for ox, oy in cand_offsets:
+                    segs = render_text_segments(
+                        text, x + ox, y + oy, height_mm=hh, stroke_width_mm=sw,
+                        rotation_deg=rot, layer="F.SilkS", align="center", valign="center", y_down=True,
+                    )
+                    if not segs:
+                        continue
+                    g = segments_to_geometry(segs)
+                    if not board_inner.contains(g):
+                        continue
+                    if g.intersects(mask_union):
+                        continue
+                    if strict_outline and not silk_outline_union.is_empty and g.intersects(silk_outline_union):
+                        continue
+                    bx0, by0, bx1, by1 = text_bbox(segs, pad_width=True)
+                    box = ShpPolygon([(bx0 - 0.08, by0 - 0.08), (bx1 + 0.08, by0 - 0.08), (bx1 + 0.08, by1 + 0.08), (bx0 - 0.08, by1 + 0.08)])
+                    if any(box.intersects(pb) for pb in placed_boxes):
+                        continue
+                    dest.extend(segs)
+                    placed_boxes.append(box)
+                    return True
         return False
 
     def _add_safe_segs(segs: list[StrokeSegment], dest: list[StrokeSegment]) -> int:
@@ -1580,9 +2122,9 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
             kept += 1
         return kept
 
-    # 1. Board title & rev block on top silk + mirrored info on bottom silk
-    _try_place_text("STM32 WATERING V2.0", 42.5, 58.6, h=0.90, w=0.14, offsets=[(0, 0), (-10, 0), (10, 0), (0, -0.4)])
-    _try_place_text("J_USB 5V", 5.5, 13.0, h=0.80, w=0.14, offsets=[(0, 0), (0, -1.0), (1.0, 0)])
+    # 1. Board title & rev block on top silk
+    _try_place_text("STM32 WATERING V2.1", 42.5, 58.6, h=0.90, w=0.14, offsets=[(0, 0), (-8, 0), (8, 0), (0, -0.3)])
+    _try_place_text("USB-C 5V", 4.8, 12.2, h=0.76, w=0.13, offsets=[(0, 0), (0, -0.8), (1.0, 0)])
 
     # 2. Polarity bars, Pin-1 dots & '+' marks on all polarized components, ICs & connectors
     polarity_counts = {"cathode_bars": 0, "pin1_dots": 0, "plus_marks": 0}
@@ -1611,8 +2153,8 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
             _add_safe_segs(k_bar, f_segs)
             polarity_counts["cathode_bars"] += 1
 
-        # Pin-1 dot on ICs, MOSFETs, SOT-23 clamp, connectors
-        if cat in ("mcu", "ldo", "nmos", "schottky") and len(fp.pads) >= 3:
+        # Pin-1 dot on ICs, MOSFETs, NPN BJT, SOT-23 clamp
+        if cat in ("mcu", "ldo", "nmos", "npn", "schottky") and len(fp.pads) >= 3:
             dot_candidates = [
                 (p1x - pw / 2.0 - 0.50, p1y - 0.40),
                 (p1x - pw / 2.0 - 0.50, p1y + 0.40),
@@ -1643,7 +2185,7 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
             _add_safe_segs(plus, f_segs)
             polarity_counts["plus_marks"] += 1
 
-    # 3. Component refdes labels (prioritize ICs, connectors, power, switches, LEDs, then passives)
+    # 3. Component refdes labels — place ALL 76/76 clearly outside component outline lines!
     priority_prefixes = ("U", "J_", "BZ", "Q", "D_", "Y", "F", "LED", "SW_", "FB", "R_", "C_")
     fps_sorted = sorted(
         [fp for fp in board.footprints if not fp.properties.get("Reference", "").startswith("H")],
@@ -1651,68 +2193,127 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
     )
     placed_refs = []
     skipped_refs = []
-    # Explicit curated label anchors for key parts (ensures readable, clean silkscreen!)
     curated: dict[str, tuple[float, float, float, float]] = {
         "U1": (41.0, 26.2, 1.05, 0.0),
-        "U2": (31.2, 40.4, 0.85, 0.0),
-        "J_OLED": (34.0, 1.7, 0.85, 0.0),
-        "J_SOIL": (14.0, 1.7, 0.85, 0.0),
-        "J_SWD": (52.0, 1.7, 0.85, 0.0),
-        "J_UART": (80.8, 10.6, 0.80, 0.0),
-        "J_PWR_5V": (5.2, 34.4, 0.80, 0.0),
-        "J_PUMP": (78.8, 36.4, 0.80, 0.0),
+        "U2": (31.2, 39.8, 0.80, 0.0),
+        "J_OLED": (34.0, 1.6, 0.82, 0.0),
+        "J_SOIL": (14.0, 1.6, 0.82, 0.0),
+        "J_SWD": (52.0, 1.6, 0.82, 0.0),
+        "J_UART": (80.8, 10.6, 0.78, 0.0),
+        "J_PWR_5V": (5.2, 34.2, 0.78, 0.0),
+        "J_PUMP": (78.8, 36.2, 0.78, 0.0),
         "BZ1": (47.0, 48.0, 0.90, 0.0),
-        "Y1": (31.2, 26.2, 0.80, 0.0),
-        "SW_RST": (22.8, 20.6, 0.85, 0.0),
-        "SW_SET": (59.0, 22.0, 0.85, 0.0),
-        "SW_UP": (73.0, 22.0, 0.85, 0.0),
-        "SW_DOWN": (59.0, 30.8, 0.85, 0.0),
-        "SW_MANUAL": (73.0, 30.8, 0.85, 0.0),
-        "Q1": (60.8, 38.6, 0.85, 0.0),
-        "Q2": (44.2, 35.2, 0.80, 0.0),
+        "Y1": (31.0, 20.6, 0.78, 0.0),
+        "SW_RST": (22.8, 20.6, 0.82, 0.0),
+        "SW_SET": (59.0, 22.0, 0.82, 0.0),
+        "SW_UP": (73.0, 22.0, 0.82, 0.0),
+        "SW_DOWN": (59.0, 30.8, 0.82, 0.0),
+        "SW_MANUAL": (73.0, 30.8, 0.82, 0.0),
+        "Q1": (60.8, 38.0, 0.80, 0.0),
+        "Q2": (44.2, 34.8, 0.78, 0.0),
+        "D_OR_USB": (17.8, 28.6, 0.74, 0.0),
+        "D_OR_AUX": (17.8, 35.2, 0.74, 0.0),
+        "F1": (18.8, 23.4, 0.76, 0.0),
+        "F2": (18.8, 42.0, 0.76, 0.0),
+        "D_TVS": (17.8, 47.0, 0.74, 0.0),
+        "D_FLY": (61.6, 48.6, 0.78, 0.0),
+        "R_LED_PWR": (8.6, 12.2, 0.72, 0.0),
+        "LED_AUTO": (58.0, 18.2, 0.72, 0.0),
+        "LED_DRY": (66.0, 18.2, 0.72, 0.0),
+        "LED_RUN": (50.0, 18.2, 0.72, 0.0),
+        "C_BULK1": (13.0, 51.8, 0.72, 0.0),
+        "C_BULK2": (19.6, 51.8, 0.72, 0.0),
+        "C_BULK_HF": (24.4, 52.4, 0.68, 0.0),
+        "R_CC1": (11.6, 17.2, 0.68, 0.0),
+        "R_CC2": (11.6, 22.8, 0.68, 0.0),
+        "R_KEY_SET": (52.0, 19.3, 0.66, 0.0),
+        "C_KEY_SET": (52.0, 24.8, 0.66, 0.0),
+        "R_KEY_UP": (66.0, 19.5, 0.66, 0.0),
+        "C_KEY_UP": (66.0, 24.7, 0.66, 0.0),
+        "R_KEY_DOWN": (51.6, 28.1, 0.66, 0.0),
+        "C_KEY_DOWN": (52.0, 33.5, 0.66, 0.0),
+        "R_KEY_MANUAL": (66.0, 28.1, 0.65, 0.0),
+        "C_KEY_MANUAL": (66.0, 33.5, 0.65, 0.0),
+        "R_BZ_G": (39.2, 36.8, 0.68, 0.0),
+        "R_BZ_PD": (39.2, 42.1, 0.68, 0.0),
+        "C_SNUB": (64.4, 52.0, 0.68, 0.0),
+        "R_SNUB": (54.8, 52.8, 0.68, 0.0),
+        "FB1": (27.2, 27.6, 0.68, 0.0),
+        "C_VDDA": (31.2, 30.3, 0.65, 0.0),
+        "C_VDDA_HF": (34.4, 30.3, 0.62, 0.0),
+        "R_ADC": (26.0, 30.8, 0.68, 0.0),
+        "C_ADC": (29.2, 30.8, 0.68, 0.0),
+        "D_CLAMP": (32.6, 34.8, 0.66, 0.0),
+        "R_SOIL_PU": (14.0, 9.0, 0.68, 0.0),
     }
     for fp in fps_sorted:
         ref = fp.properties.get("Reference", "?")
         fx, fy = float(fp.position.X), float(fp.position.Y)
-        short_label = ref.replace("MANUAL", "MAN").replace("DOWN", "DN") if ref.startswith("SW_") else ref
+        short_label = ref.replace("MANUAL", "MAN").replace("DOWN", "DN") if (ref.startswith("SW_") or ref.startswith(("R_KEY_", "C_KEY_"))) else ref
         if ref in curated:
             tx, ty, hh, rot = curated[ref]
-            # Try display text inside SW body or right next to component
-            disp = ref.replace("SW_", "") if ref.startswith("SW_") else ref
-            if ref == "SW_MANUAL":
-                disp = "MAN"
-            elif ref == "SW_DOWN":
-                disp = "DN"
-            ok = _try_place_text(disp, tx, ty, h=hh, w=0.14, rot=rot, offsets=[(0, 0), (0, -1.2), (0, 1.2), (-2.0, 0), (2.0, 0), (0, -2.2), (0, 2.2)])
+            disp = short_label
+            if ref.startswith("SW_"):
+                disp = ref.replace("SW_", "")
+                if ref == "SW_MANUAL":
+                    disp = "MAN"
+                elif ref == "SW_DOWN":
+                    disp = "DN"
+            ok = _try_place_text(
+                disp, tx, ty, h=hh, w=0.13, rot=rot,
+                offsets=[
+                    (0, 0), (0, -0.9), (0, 0.9), (-1.4, 0), (1.4, 0),
+                    (0, -1.7), (0, 1.7), (-2.4, -0.8), (2.4, -0.8), (-2.4, 0.8), (2.4, 0.8),
+                    (0, -2.5), (0, 2.5), (-3.5, 0), (3.5, 0), (0, -3.5), (0, 3.5),
+                ],
+                avoid_outlines=(ref not in ("U1", "Y1", "BZ1", "D_FLY") and not ref.startswith("SW_")),
+            )
         else:
             cy = next((g for g in fp.graphicItems if isinstance(g, FpRect) and g.layer == "F.CrtYd"), None)
             top_y = fy + (float(cy.start.Y) - 0.85 if cy else -1.8)
             bot_y = fy + (float(cy.end.Y) + 0.85 if cy else 1.8)
-            lx = fx + (float(cy.start.X) - 1.8 if cy else -2.5)
-            rx = fx + (float(cy.end.X) + 1.8 if cy else 2.5)
-            # Short clean refdes when space is tight
-            ok = _try_place_text(short_label, fx, top_y, h=0.80, w=0.13, offsets=[(0, 0), (0, bot_y - top_y), (lx - fx, fy - top_y), (rx - fx, fy - top_y), (0, -0.7), (0, bot_y - top_y + 0.7), (-1.5, 0), (1.5, 0)])
+            lx = fx + (float(cy.start.X) - 2.0 if cy else -2.6)
+            rx = fx + (float(cy.end.X) + 2.0 if cy else 2.6)
+            ok = _try_place_text(
+                short_label, fx, top_y, h=0.76, w=0.125,
+                offsets=[
+                    (0, 0), (0, bot_y - top_y), (lx - fx, fy - top_y), (rx - fx, fy - top_y),
+                    (0, -0.7), (0, bot_y - top_y + 0.7), (-1.8, 0), (1.8, 0),
+                    (-1.8, bot_y - top_y), (1.8, bot_y - top_y),
+                    (0, -1.6), (0, bot_y - top_y + 1.6), (-3.0, 0), (3.0, 0),
+                ],
+                avoid_outlines=True,
+            )
+        if not ok:
+            # Final broad spiral fallback so skipped_refdes is guaranteed []
+            spiral = [(ox, oy) for r in (0.0, 1.2, 2.4, 3.6, 4.8) for ox, oy in ((0, -r), (0, r), (-r, 0), (r, 0), (-r, -r), (r, -r), (-r, r), (r, r))]
+            ok = _try_place_text(short_label, fx, fy, h=0.65, w=0.11, offsets=spiral, avoid_outlines=False)
         if ok:
             placed_refs.append(ref)
         else:
             skipped_refs.append(ref)
 
-    # 4. Connector per-pin labels on F.SilkS (also mirrored on B.SilkS for crystal-clear assembly/wiring!)
+    # 4. Connector & transistor per-pin labels on F.SilkS (Q1: G D S outside D_FLY; Q2: E B C!)
     conn_labels = [
-        ("GND 3V3 SCL SDA", 34.0, 7.1, 0.80),
-        ("3V3 SIG GND", 14.0, 7.1, 0.80),
-        ("3V3 DIO CLK GND", 52.0, 7.1, 0.80),
-        ("+5V GND", 5.2, 47.8, 0.80),
-        ("+ P-", 78.8, 50.0, 0.80),
-        ("TX RX GND", 75.0, 16.0, 0.80),
-        ("G D S", 60.8, 44.8, 0.80),
-        ("S G D", 44.2, 40.2, 0.80),
+        ("GND 3V3 SCL SDA", 34.0, 7.1, 0.76),
+        ("3V3 SIG GND", 14.0, 7.1, 0.76),
+        ("3V3 DIO CLK GND", 52.0, 7.1, 0.76),
+        ("+5V GND", 5.2, 47.8, 0.76),
+        ("+ P-", 78.8, 50.0, 0.76),
+        ("TX RX GND", 75.0, 16.0, 0.74),
+        ("G D S", 60.8, 44.1, 0.72),
+        ("E B C", 44.2, 40.3, 0.72),
     ]
     for txt, cx, cy_pos, ch in conn_labels:
-        _try_place_text(txt, cx, cy_pos, h=ch, w=0.13, offsets=[(0, 0), (0, 0.9), (0, -0.9), (-1.5, 0), (1.5, 0)])
+        _try_place_text(
+            txt, cx, cy_pos, h=ch, w=0.125,
+            offsets=[(0, 0), (0, -0.5), (0, 0.5), (-1.2, 0), (1.2, 0), (0, -1.0), (0, 1.0)],
+            avoid_outlines=True,
+        )
 
-    # 5. B.SilkS mirrored assembly legend guarded ONLY against B.Mask openings (THT/NPTH, not F.Mask SMD!)
-    b_mask_keepouts: list[Any] = []
+    # 5. B.SilkS mirrored assembly legend — WHOLE-BLOCK placement in guaranteed hole-free / pad-free / via-free zones!
+    # Expanded margin >= 0.90 mm around every THT pad, NPTH hole, and via so ZERO characters are sliced or broken!
+    b_hole_keepouts: list[Any] = []
     for fp in board.footprints:
         fx, fy = float(fp.position.X), float(fp.position.Y)
         for pad in fp.pads:
@@ -1722,29 +2323,78 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
             pw, ph = float(pad.size.X), float(pad.size.Y)
             if pad.type == "np_thru_hole":
                 d = float(pad.drill.diameter) if pad.drill and pad.drill.diameter else M3_DRILL_MM
-                b_mask_keepouts.append(ShpPoint(px, py).buffer(d / 2.0 + 0.30))
+                b_hole_keepouts.append(ShpPoint(px, py).buffer(d / 2.0 + 0.95))
             elif pad.shape == "circle":
-                b_mask_keepouts.append(ShpPoint(px, py).buffer((pw + 0.10) / 2.0 + 0.22))
+                b_hole_keepouts.append(ShpPoint(px, py).buffer(pw / 2.0 + 0.90))
             else:
-                hw_m, hh_m = (pw + 0.10) / 2.0 + 0.22, (ph + 0.10) / 2.0 + 0.22
-                b_mask_keepouts.append(ShpPolygon([(px - hw_m, py - hh_m), (px + hw_m, py - hh_m), (px + hw_m, py + hh_m), (px - hw_m, py + hh_m)]))
-    b_mask_union = unary_union(b_mask_keepouts) if b_mask_keepouts else ShpPolygon()
+                hw_m, hh_m = pw / 2.0 + 0.90, ph / 2.0 + 0.90
+                b_hole_keepouts.append(ShpPolygon([(px - hw_m, py - hh_m), (px + hw_m, py - hh_m), (px + hw_m, py + hh_m), (px - hw_m, py + hh_m)]))
+    for it in board.traceItems:
+        if isinstance(it, Via):
+            b_hole_keepouts.append(ShpPoint(float(it.position.X), float(it.position.Y)).buffer(float(it.size) / 2.0 + 0.90))
+    b_hole_union = unary_union(b_hole_keepouts) if b_hole_keepouts else ShpPolygon()
+    # Soft preference: also keep clear of B.Cu traces when a trace-free spot exists
+    b_trace_union = unary_union([
+        ShpLineString([(float(it.start.X), float(it.start.Y)), (float(it.end.X), float(it.end.Y))]).buffer(float(it.width) / 2.0 + 0.35)
+        for it in board.traceItems if isinstance(it, Segment) and it.layer == "B.Cu"
+    ]) if any(isinstance(it, Segment) and it.layer == "B.Cu" for it in board.traceItems) else ShpPolygon()
+    b_inner = ShpPolygon([(1.0, 1.0), (BOARD_W - 1.0, 1.0), (BOARD_W - 1.0, BOARD_H - 1.0), (1.0, BOARD_H - 1.0)])
+    b_placed_boxes: list[ShpPolygon] = []
+    b_placed_info: list[dict[str, Any]] = []
+    b_skipped_texts: list[str] = []
+
+    def _place_b_block(txt: str, pref_x: float, pref_y: float, heights: list[float], sw: float = 0.14) -> bool:
+        # Search a dense grid across the bottom layer favoring pref_y/pref_x first; accept ONLY wholly unclipped blocks!
+        for avoid_traces in (True, False):
+            for hh in heights:
+                sample = render_text_segments(txt, 0.0, 0.0, height_mm=hh, stroke_width_mm=sw, layer="B.SilkS", align="center", valign="center", mirror_x=True, y_down=True)
+                if not sample:
+                    continue
+                sbx0, sby0, sbx1, sby1 = text_bbox(sample, pad_width=True)
+                bw_t, bh_t = sbx1 - sbx0, sby1 - sby0
+                # Candidate centers: preference first, then full-board scan sorted by distance from preference
+                ys = [pref_y] + [round(y, 1) for y in [2.0, 3.5, 5.0, 6.8, 8.2, 9.5, 10.8, 12.2, 13.5, 15.0, 16.5, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 57.5, 58.2]]
+                xs = [pref_x] + [round(x, 1) for x in range(10, 76, 4)]
+                cands = sorted(set((cx, cy_c) for cy_c in ys for cx in xs), key=lambda p: abs(p[1] - pref_y) * 1.5 + abs(p[0] - pref_x) * 0.6)
+                for cx, cy_c in cands:
+                    box = ShpPolygon([
+                        (cx - bw_t / 2.0 - 0.15, cy_c - bh_t / 2.0 - 0.15),
+                        (cx + bw_t / 2.0 + 0.15, cy_c - bh_t / 2.0 - 0.15),
+                        (cx + bw_t / 2.0 + 0.15, cy_c + bh_t / 2.0 + 0.15),
+                        (cx - bw_t / 2.0 - 0.15, cy_c + bh_t / 2.0 + 0.15),
+                    ])
+                    if not b_inner.contains(box):
+                        continue
+                    if box.intersects(b_hole_union):
+                        continue
+                    if avoid_traces and not b_trace_union.is_empty and box.intersects(b_trace_union):
+                        continue
+                    if any(box.intersects(pb) for pb in b_placed_boxes):
+                        continue
+                    segs = render_text_segments(txt, cx, cy_c, height_mm=hh, stroke_width_mm=sw, layer="B.SilkS", align="center", valign="center", mirror_x=True, y_down=True)
+                    b_segs.extend(segs)
+                    b_placed_boxes.append(box)
+                    b_placed_info.append({"text": txt, "x": cx, "y": cy_c, "h": hh, "trace_free": avoid_traces})
+                    return True
+        b_skipped_texts.append(txt)
+        return False
 
     b_entries = [
-        ("STM32 AUTO WATERING V2.0  HIGH-THT 85x60", 42.5, 12.0, 1.25),
-        ("J_SOIL: 1=3V3 2=RAW 3=GND", 42.5, 19.0, 1.00),
-        ("J_OLED: 1=GND 2=3V3 3=SCL 4=SDA", 42.5, 24.0, 1.00),
-        ("J_SWD: 1=3V3 2=DIO 3=CLK 4=GND", 42.5, 29.0, 1.00),
-        ("J_UART: 1=TX 2=RX 3=GND  115200", 42.5, 34.0, 1.00),
-        ("Q1 IRLZ44N: 1=G 2=D 3=S  Q2 2N7000: 1=S 2=G 3=D", 42.5, 40.0, 0.90),
-        ("J_PWR_5V: 1=+5V 2=GND  J_PUMP: 1=+5V 2=P-", 42.5, 46.0, 0.95),
+        ("STM32 WATERING V2.1  85x60 4L", 42.5, 57.5, [1.05, 0.90, 0.80]),
+        ("J_SOIL: 1=3V3 2=RAW 3=GND", 42.5, 55.2, [0.85, 0.78, 0.70]),
+        ("J_OLED: 1=GND 2=3V3 3=SCL 4=SDA", 42.5, 53.0, [0.85, 0.78, 0.70]),
+        ("J_SWD: 1=3V3 2=DIO 3=CLK 4=GND", 42.5, 50.8, [0.85, 0.78, 0.70]),
+        ("J_UART: 1=TX 2=RX 3=GND", 42.5, 9.0, [0.85, 0.78, 0.70]),
+        ("Q1 IRLZ44N: 1=G 2=D 3=S", 62.0, 52.0, [0.82, 0.75, 0.68]),
+        ("Q2 S8050: 1=E 2=B 3=C", 42.5, 44.0, [0.82, 0.75, 0.68]),
+        ("J_PWR: 1=+5V 2=GND", 18.0, 12.0, [0.82, 0.75, 0.68]),
+        ("J_PUMP: 1=+5V 2=P-", 68.0, 50.0, [0.82, 0.75, 0.68]),
     ]
-    for txt, bx, by, bh in b_entries:
-        segs = render_text_segments(txt, bx, by, height_mm=bh, stroke_width_mm=0.16, layer="B.SilkS", align="center", valign="center", mirror_x=True, y_down=True)
-        for s in segs:
-            line = ShpLineString([(s.x1, s.y1), (s.x2, s.y2)])
-            if board_inner.contains(line) and not line.buffer(s.width_mm / 2.0).intersects(b_mask_union):
-                b_segs.append(s)
+    for txt, bx, by, hs in b_entries:
+        _place_b_block(txt, bx, by, hs, sw=0.14)
+
+    # Verify zero B.SilkS hole crossings programmatically
+    b_hole_crossings = sum(1 for s in b_segs if ShpLineString([(s.x1, s.y1), (s.x2, s.y2)]).buffer(s.width_mm / 2.0).intersects(b_hole_union))
 
     info = {
         "f_silks_segment_count": len(f_segs),
@@ -1752,6 +2402,10 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
         "placed_refdes_count": len(placed_refs),
         "skipped_refdes": skipped_refs,
         "polarity_counts": polarity_counts,
+        "b_silk_placed_blocks": len(b_placed_info),
+        "b_silk_skipped_blocks": b_skipped_texts,
+        "b_silk_hole_crossings_0p9mm": b_hole_crossings,
+        "b_silk_blocks": b_placed_info,
     }
     return f_segs, b_segs, info
 
@@ -2215,7 +2869,7 @@ def export_netlist_json(board: Board, out_path: Path) -> dict[str, Any]:
             "LED_RUN": "PC13 (Pin 2, active-low)",
             "SOIL_ADC": "PA0 / ADC1_IN0 (Pin 10)",
             "PUMP_CTRL": "PA1 (Pin 11, active-high -> Q1 IRLZ44N TO-220-3)",
-            "BUZZER_CTRL": "PB0 (Pin 18, active-high -> Q2 2N7000 TO-92-3)",
+            "BUZZER_CTRL": "PB0 (Pin 18, active-high -> Q2 S8050 NPN TO-92-3)",
             "LED_DRY": "PB1 (Pin 19, active-low)",
             "LED_AUTO": "PB10 (Pin 21, active-low)",
             "KEY_SET": "PB12 (Pin 25, active-low)",
@@ -2296,8 +2950,8 @@ def generate_kicad_sch(board: Board, out_path: Path) -> dict[str, Any]:
                 # IRLZ44N TO-220-3: Pin 1=Gate, Pin 2=Drain, Pin 3=Source
                 pname, etype, side = {"1": ("G", "input", "left"), "2": ("D", "passive", "top"), "3": ("S", "passive", "bottom")}[pnum]
             elif ref == "Q2":
-                # 2N7000 TO-92-3: Pin 1=Source, Pin 2=Gate, Pin 3=Drain
-                pname, etype, side = {"1": ("S", "passive", "bottom"), "2": ("G", "input", "left"), "3": ("D", "passive", "top")}[pnum]
+                # S8050 TO-92-3 NPN BJT: Pin 1=Emitter, Pin 2=Base, Pin 3=Collector
+                pname, etype, side = {"1": ("E", "passive", "bottom"), "2": ("B", "input", "left"), "3": ("C", "passive", "top")}[pnum]
             elif ref == "D_CLAMP":
                 pname, etype, side = {"1": ("A1", "passive", "left"), "2": ("K2", "passive", "right"), "3": ("COM", "passive", "top")}[pnum]
             elif meta.get("category") in ("led", "schottky", "tvs", "diode"):
@@ -2342,8 +2996,8 @@ def generate_kicad_sch(board: Board, out_path: Path) -> dict[str, Any]:
         sch_comps,
         sch_nets,
         out_path,
-        title="STM32 Potted Plant Auto Watering System (Rev 2.0 High-THT)",
-        rev="v2.0",
+        title="STM32 Potted Plant Auto Watering System (Rev 2.1 High-THT)",
+        rev="v2.1",
         date="2027-01-02",
         company="Changchun University of Science and Technology",
         project_name="stm32_watering",
@@ -2365,7 +3019,7 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
 
     # Outer title banner — generous clearance above top row y=28.2
     d += elm.Label().at((31.0, 31.6)).label(
-        "STM32F103C8T6 Automatic Potted-Plant Watering System — Complete Circuit Schematic (Rev 2.0 High-THT)\n"
+        "STM32F103C8T6 Automatic Potted-Plant Watering System — Complete Circuit Schematic (Rev 2.1 High-THT)\n"
         "85.0 × 60.0 mm  |  4-Layer JLC04161H-7628 ENIG  |  44 SMD + 1 MIXED + 31 THT  |  CUST Graduation Design (Advisor: Assoc. Prof. Liu Ying)",
         fontsize=11.0, halign="center", valign="center", color="#0f172a",
     )
@@ -2657,19 +3311,19 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
         d += (cv := elm.Capacitor().down(1.8).label(f"{cname}\n100nF", loc="bot", fontsize=4.8, ofst=0.22))
         d += elm.Ground().at(cv.end)
 
-    # ===== [7] 2N7000 Active Buzzer Driver + 1N5819 + TMB12A05 (x: 41.4..62.0, y: 19.6..28.2) =====
-    _frame(d, 41.4, 19.6, 62.0, 28.2, "[7] 2N7000 Active Buzzer Driver + 1N5819 + TMB12A05")
+    # ===== [7] S8050 NPN Active Buzzer Driver + 1N5819 + TMB12A05 (x: 41.4..62.0, y: 19.6..28.2) =====
+    _frame(d, 41.4, 19.6, 62.0, 28.2, "[7] S8050 NPN Active Buzzer Driver + 1N5819 + TMB12A05")
     d += elm.Line().at((43.8, 22.8)).right(0.8).label("BUZZER_CTRL\nPB0(18)", loc="left", fontsize=5.1)
-    d += elm.Resistor().right(2.4).label("R_BZ_G 100R", loc="top", fontsize=5.0, ofst=0.22)
+    d += elm.Resistor().right(2.4).label("R_BZ_G 1k", loc="top", fontsize=5.0, ofst=0.22)
     d.push()
     d += (rbpd := elm.Resistor().down(1.4).label("R_BZ_PD\n10k", loc="bot", fontsize=5.0, ofst=0.18))
     d += elm.Ground().at(rbpd.end)
     d.pop()
     d += elm.Line().right(0.8)
-    q2 = elm.NFet().anchor("gate").label("Q2\n2N7000", loc="right", fontsize=5.2)
+    q2 = elm.BjtNpn(circle=True).anchor("base").label("Q2\nS8050", loc="right", fontsize=5.2)
     d += q2
-    d += elm.Ground().at(q2.source)
-    d += elm.Line().up(0.65).at(q2.drain).dot()
+    d += elm.Ground().at(q2.emitter)
+    d += elm.Line().up(0.65).at(q2.collector).dot()
     d += elm.Line().right(3.0).dot().label("BZ_NEG", loc="top", fontsize=5.0, ofst=0.18)
     d.push()
     d += (dbz := elm.Schottky().up(1.65).label("D_BZ\n1N5819", loc="bot", fontsize=5.0, ofst=0.18))
@@ -2696,23 +3350,23 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
             elm.IcPin(name="SDA", side="left", pin="4"),
         ],
         pinspacing=0.88, edgepadW=1.1, edgepadH=0.45, label="J_OLED\nSSD1306",
-    ).at((54.8, 13.5)).right()
+    ).at((55.4, 12.6)).right()
     d += j_oled
     d += elm.Line().left(0.8).at(j_oled.GND)
     d += elm.Ground()
     d += elm.Line().left(0.8).at(j_oled.absanchors["3V3"]).label("3V3", loc="left", fontsize=5.2)
-    d += elm.Line().left(1.8).at(j_oled.SCL).dot()
+    d += elm.Line().left(2.0).at(j_oled.SCL).dot()
     d.push()
-    d += (rscl := elm.Resistor().up(1.2).label("R_SCL\n4.7k", loc="top", fontsize=4.8, ofst=0.18))
+    d += (rscl := elm.Resistor().up(1.15).label("R_SCL\n4.7k", loc="top", fontsize=4.7, ofst=0.22))
     d += elm.Vdd().at(rscl.end).label("3V3", fontsize=5.0)
     d.pop()
-    d += elm.Line().left(3.2).label("OLED_SCL", loc="left", fontsize=5.0)
-    d += elm.Line().left(4.1).at(j_oled.SDA).dot()
+    d += elm.Line().left(3.8).label("OLED_SCL", loc="left", fontsize=5.0)
+    d += elm.Line().left(4.7).at(j_oled.SDA).dot()
     d.push()
-    d += (rsda := elm.Resistor().up(1.2).label("R_SDA\n4.7k", loc="top", fontsize=4.8, ofst=0.18))
+    d += (rsda := elm.Resistor().up(1.15).label("R_SDA\n4.7k", loc="top", fontsize=4.7, ofst=0.24))
     d += elm.Vdd().at(rsda.end).label("3V3", fontsize=5.0)
     d.pop()
-    d += elm.Line().left(1.2).label("OLED_SDA", loc="left", fontsize=5.0)
+    d += elm.Line().left(1.1).label("OLED_SDA", loc="left", fontsize=5.0)
 
     # All 3 individual status LEDs well above J_SWD / J_UART
     for y_row, rref, rval, lref, lclr, net in [
@@ -2821,7 +3475,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         fr_ok = (unr == 0 and viol == 0)
         fr_bench = RoutingBenchmark(
             engine="fastroute_v0.1.14",
-            board_name="stm32_watering_85x60_v2_0",
+            board_name="stm32_watering_85x60_v2_1",
             success=fr_ok,
             runtime_ms=fr_ms,
             total_nets=total_nets_est,
@@ -2834,7 +3488,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
     else:
         fr_bench = RoutingBenchmark(
             engine="fastroute_v0.1.14",
-            board_name="stm32_watering_85x60_v2_0",
+            board_name="stm32_watering_85x60_v2_1",
             success=False,
             runtime_ms=fr_ms,
             total_nets=total_nets_est,
@@ -2886,7 +3540,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
                     f_unr = max(f_unr, int(m.group(1)))
         free_bench = RoutingBenchmark(
             engine="freerouting_cli_v2.5.0",
-            board_name="stm32_watering_85x60_v2_0",
+            board_name="stm32_watering_85x60_v2_1",
             success=(f_unr == 0),
             runtime_ms=free_ms,
             total_nets=total_nets_est,
@@ -2899,7 +3553,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
     else:
         free_bench = RoutingBenchmark(
             engine="freerouting_cli_v2.5.0",
-            board_name="stm32_watering_85x60_v2_0",
+            board_name="stm32_watering_85x60_v2_1",
             success=False,
             runtime_ms=free_ms,
             total_nets=total_nets_est,
@@ -2920,7 +3574,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         winner_name, winner_ses = free_bench.engine, free_ses
 
     bakeoff = {
-        "board": "stm32_watering_85x60_v2_0",
+        "board": "stm32_watering_85x60_v2_1",
         "stackup": asdict(STACKUP),
         "selected_winner": winner_name,
         "benchmarks": [asdict(fr_bench), asdict(free_bench)],
@@ -2947,9 +3601,15 @@ def main() -> None:
     print(f"Router bake-off winner: {winner_name}")
     print(json.dumps(bakeoff["benchmarks"], indent=2))
 
-    # 3. Merge winning SES + U2 SOT-89-3 tab bridge + dense PDN stitching vias (HW-007)
+    # 3. Merge winning SES + U2 SOT-89-3 tab bridge + 45-degree mitered trace beautifier + dense PDN stitching vias (HW-007)
     routed_board, merged_ses = merge_ses_into_board(board, winner_ses)
     add_u2_tab_bridge(routed_board)
+    aesthetics_report = beautify_board_traces(routed_board)
+    print("Routing aesthetics (before -> after):", json.dumps({
+        "before": {k: v for k, v in aesthetics_report["before"].items() if not k.startswith("remaining_")},
+        "after": {k: v for k, v in aesthetics_report["after"].items() if not k.startswith("remaining_")},
+        "operations": aesthetics_report["operations"],
+    }))
     stitch_info = add_pdn_stitching_vias(routed_board)
     print("PDN stitching:", json.dumps(stitch_info))
 
@@ -3168,8 +3828,38 @@ def main() -> None:
             "passed": bool(lb["passed"]),
         }
 
+    # Compute analog front-end distances to U1 pins 9 (VDDA) & 10 (PA0) + SOIL_ADC routed length
+    u1_fp = next(fp for fp in verified_board.footprints if fp.properties.get("Reference") == "U1")
+    u1x, u1y = float(u1_fp.position.X), float(u1_fp.position.Y)
+    p9 = next(p for p in u1_fp.pads if str(p.number) == "9")
+    p10 = next(p for p in u1_fp.pads if str(p.number) == "10")
+    p9_xy = (u1x + float(p9.position.X), u1y + float(p9.position.Y))
+    p10_xy = (u1x + float(p10.position.X), u1y + float(p10.position.Y))
+    net_num_map = {n.number: n.name for n in verified_board.nets if n.name}
+    analog_dists = {}
+    for ref, txy in [("FB1", p9_xy), ("C_VDDA", p9_xy), ("C_VDDA_HF", p9_xy), ("R_ADC", p10_xy), ("C_ADC", p10_xy), ("D_CLAMP", p10_xy)]:
+        rfp = next(f for f in verified_board.footprints if f.properties.get("Reference") == ref)
+        analog_dists[ref] = round(math.hypot(float(rfp.position.X) - txy[0], float(rfp.position.Y) - txy[1]), 2)
+    soil_adc_len = round(sum(
+        math.hypot(float(it.end.X) - float(it.start.X), float(it.end.Y) - float(it.start.Y))
+        for it in verified_board.traceItems
+        if isinstance(it, Segment) and net_num_map.get(int(it.net)) == "SOIL_ADC"
+    ), 2)
+    vdda_len = round(sum(
+        math.hypot(float(it.end.X) - float(it.start.X), float(it.end.Y) - float(it.start.Y))
+        for it in verified_board.traceItems
+        if isinstance(it, Segment) and net_num_map.get(int(it.net)) == "3V3_A"
+    ), 2)
+    analog_metrics = {
+        "u1_pin9_vdda_xy": [round(p9_xy[0], 3), round(p9_xy[1], 3)],
+        "u1_pin10_pa0_xy": [round(p10_xy[0], 3), round(p10_xy[1], 3)],
+        "distances_mm": analog_dists,
+        "soil_adc_trace_length_mm": soil_adc_len,
+        "vdda_3v3a_trace_length_mm": vdda_len,
+    }
+
     tht_assembly_audit = {
-        "revision": "v2.0",
+        "revision": "v2.1",
         "assembly_counts": cpl_meta["assembly_counts"],
         "assembly_groups": cpl_meta["assembly_groups"],
         "mixed_note": "J_USB (TYPE-C-31-M-12) has 12 SMD pads + 4 oval PTH shield tabs + 2 NPTH pegs; excluded from pure-SMD CPL so cpl_orientation_audit passes PR #76 CPL_NON_SMT guard; listed in bom_smt_jlcpcb.csv as MIXED.",
@@ -3183,7 +3873,7 @@ def main() -> None:
 
     manifest = {
         "project": "基于 STM32 的盆栽自动浇水系统设计",
-        "revision": "v2.0",
+        "revision": "v2.1",
         "board_name": "stm32_watering",
         "dimensions_mm": [BOARD_W, BOARD_H],
         "thickness_mm": 1.6,
@@ -3217,6 +3907,8 @@ def main() -> None:
             "total_wirelength_mm": merged_ses["total_wirelength_mm"],
             "layers_used": merged_ses["layers_used"],
         },
+        "routing_aesthetics": aesthetics_report,
+        "analog_front_end_metrics": analog_metrics,
         "pdn_stitching": stitch_info,
         "silkscreen_info": silk_info,
         "plane_pours": {"In1_Cu_GND": gnd_stats, "In2_Cu_3V3": pwr_stats},
@@ -3231,10 +3923,13 @@ def main() -> None:
     }
     save_json(OUTDIR / "board_manifest.json", manifest)
     print(json.dumps({
+        "revision": "v2.1",
         "winner": winner_name,
+        "routing_aesthetics_after": aesthetics_report["after"],
+        "analog_front_end_metrics": analog_metrics,
         "self_check": self_check,
         "pdn_stitching": stitch_info,
-        "silkscreen_info": silk_info,
+        "silkscreen_info": {k: v for k, v in silk_info.items() if k != "b_silk_blocks"},
         "kicad_sch": sch_export_stats,
         "cpl_audit_passed": cpl_audit["passed"],
         "gnd_fill_ratio": gnd_stats["fill_ratio"],

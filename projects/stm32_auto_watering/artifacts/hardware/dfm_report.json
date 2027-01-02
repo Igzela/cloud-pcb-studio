@@ -128,7 +128,7 @@
       }
     }
   },
-  "thermal_irlz44n_and_2n7000": {
+  "thermal_irlz44n_and_s8050": {
     "package": "TO-220-3 (Q1) / TO-92-3 (Q2)",
     "r_theta_ja_to220_cw": 62.0,
     "r_theta_ja_to92_cw": 200.0,
@@ -181,20 +181,19 @@
         "margin_to_175c_c": 131.23,
         "passed": true
       },
-      "buzzer_2n7000_0.03A_40C": {
-        "drain_current_a": 0.03,
+      "buzzer_s8050_0.03A_40C": {
+        "device": "S8050 NPN BJT (TO-92-3, E-B-C)",
+        "base_resistor_ohm": 1000.0,
+        "ib_ma": 2.6,
+        "collector_current_a": 0.03,
+        "forced_beta": 11.54,
+        "vce_sat_max_v": 0.15,
         "ambient_c": 40.0,
-        "rds_on_25c_ohm": 3.5,
-        "rds_on_hot_ohm": 5.0,
-        "rds_on_used_ohm": 5.0,
-        "vds_on_drop_25c_mv": 105.0,
-        "vds_on_drop_hot_mv": 150.0,
-        "power_dissipation_25c_w": 0.00315,
-        "power_dissipation_hot_w": 0.0045,
         "power_dissipation_w": 0.0045,
+        "power_dissipation_mw": 4.5,
         "tj_c": 40.9,
         "margin_to_150c_c": 109.1,
-        "note": "2N7000 Vgs(th) max=3.0V; adequate at 30mA typ, recommend screening or BS170/TN0702 if cold-temp corner fails",
+        "note": "Rev 2.1 replaces 2N7000 (Vgs(th),max=3.0V) with S8050 NPN + 1k base resistor: Ib=2.6mA cleanly saturates Ic=30mA (forced beta=11.5 << hFE_min), Vce(sat)<=0.15V, Pd<=4.5mW, zero threshold risk across -40..+85 C",
         "passed": true
       }
     }

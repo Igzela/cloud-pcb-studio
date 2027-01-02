@@ -110,7 +110,7 @@
       "pin": 18,
       "stm32_signal": "PB0",
       "net": "BUZZER_CTRL",
-      "function": "Active-high buzzer MOSFET Q2 gate drive"
+      "function": "Active-high buzzer S8050 NPN Q2 base drive"
     },
     {
       "pin": 19,
@@ -297,7 +297,7 @@
     "LED_RUN": "PC13 (Pin 2, active-low)",
     "SOIL_ADC": "PA0 / ADC1_IN0 (Pin 10)",
     "PUMP_CTRL": "PA1 (Pin 11, active-high -> Q1 IRLZ44N TO-220-3)",
-    "BUZZER_CTRL": "PB0 (Pin 18, active-high -> Q2 2N7000 TO-92-3)",
+    "BUZZER_CTRL": "PB0 (Pin 18, active-high -> Q2 S8050 NPN TO-92-3)",
     "LED_DRY": "PB1 (Pin 19, active-low)",
     "LED_AUTO": "PB10 (Pin 21, active-low)",
     "KEY_SET": "PB12 (Pin 25, active-low)",
@@ -908,8 +908,8 @@
       "value": "1M",
       "footprint": "R_0603",
       "position_mm": [
-        10.8,
-        9.2
+        14.0,
+        7.6
       ],
       "pins": {
         "1": "3V3",
@@ -920,8 +920,8 @@
       "value": "1k",
       "footprint": "R_0603",
       "position_mm": [
-        15.0,
-        9.2
+        26.0,
+        32.2
       ],
       "pins": {
         "1": "SOIL_RAW",
@@ -932,8 +932,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        19.2,
-        9.2
+        29.2,
+        32.2
       ],
       "pins": {
         "1": "SOIL_ADC",
@@ -944,8 +944,8 @@
       "value": "BAT54S",
       "footprint": "SOT-23",
       "position_mm": [
-        23.6,
-        9.6
+        32.6,
+        32.2
       ],
       "pins": {
         "1": "GND",
@@ -957,8 +957,8 @@
       "value": "BLM18PG121SN1D",
       "footprint": "FB_0603",
       "position_mm": [
-        28.0,
-        9.6
+        28.2,
+        29.0
       ],
       "pins": {
         "1": "3V3",
@@ -969,8 +969,8 @@
       "value": "1uF",
       "footprint": "C_0603",
       "position_mm": [
-        28.0,
-        12.2
+        31.2,
+        29.0
       ],
       "pins": {
         "1": "3V3_A",
@@ -981,8 +981,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        28.0,
-        14.8
+        34.2,
+        29.0
       ],
       "pins": {
         "1": "3V3_A",
@@ -1051,8 +1051,8 @@
       "value": "8MHz",
       "footprint": "Crystal_HC49-U_Vertical_P4.88mm",
       "position_mm": [
-        31.2,
-        26.2
+        31.0,
+        20.6
       ],
       "pins": {
         "1": "OSC_IN",
@@ -1063,8 +1063,8 @@
       "value": "33pF",
       "footprint": "C_0603",
       "position_mm": [
-        31.2,
-        18.8
+        31.0,
+        13.4
       ],
       "pins": {
         "1": "OSC_IN",
@@ -1075,8 +1075,8 @@
       "value": "33pF",
       "footprint": "C_0603",
       "position_mm": [
-        31.2,
-        33.8
+        34.4,
+        23.0
       ],
       "pins": {
         "1": "OSC_OUT",
@@ -1087,8 +1087,8 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        35.8,
-        34.4
+        36.0,
+        34.6
       ],
       "pins": {
         "1": "3V3",
@@ -1099,8 +1099,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        35.8,
-        36.8
+        36.0,
+        37.0
       ],
       "pins": {
         "1": "NRST",
@@ -1495,7 +1495,7 @@
       }
     },
     "Q2": {
-      "value": "2N7000",
+      "value": "S8050",
       "footprint": "TO-92-3_Inline_Wide_P2.54mm",
       "position_mm": [
         44.2,
@@ -1508,7 +1508,7 @@
       }
     },
     "R_BZ_G": {
-      "value": "100R",
+      "value": "1k",
       "footprint": "R_0603",
       "position_mm": [
         39.2,
@@ -1560,7 +1560,7 @@
       "footprint": "TO-220-3_Vertical_P2.54mm",
       "position_mm": [
         60.8,
-        41.6
+        41.2
       ],
       "pins": {
         "1": "PUMP_GATE",
@@ -1573,7 +1573,7 @@
       "footprint": "D_DO-27_P10.16mm_Horizontal",
       "position_mm": [
         61.6,
-        48.0
+        48.6
       ],
       "pins": {
         "1": "5V_RAIL",
