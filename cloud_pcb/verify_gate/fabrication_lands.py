@@ -52,7 +52,7 @@ def _children(expression, kind):
     return [item for item in expression if isinstance(item, list) and item and item[0] == kind]
 
 
-def _read_plated_lands(text: str, y_flip_mm: float) -> tuple[tuple[str, ...], list[_Land]]:
+def _read_plated_lands(text: str, y_flip_mm: float, *, native_pth: bool = False) -> tuple[tuple[str, ...], list[_Land]]:
     tree = parse_sexp(text)
     if not tree or tree[0] != "kicad_pcb":
         raise ValueError("expected a KiCad PCB")
@@ -87,6 +87,10 @@ def _read_plated_lands(text: str, y_flip_mm: float) -> tuple[tuple[str, ...], li
                 pad_layers.update(stack)
             if "F&B.Cu" in pad_layers:
                 pad_layers.update(_OUTER)
+            if native_pth:
+                if not pad_layers:
+                    raise ValueError(f"{label}: missing through-pad copper mask")
+                pad_layers = set(stack)
             width, height = float(pad.size.X), float(pad.size.Y)
             if not all(math.isfinite(value) and value > 0 for value in (width, height, float(pad.drill.diameter))):
                 raise ValueError(f"{label}: invalid plated pad dimensions")
@@ -239,6 +243,7 @@ def _layer_evidence(layer: str, lands: list[_Land], candidates, clears) -> tuple
 
 def audit_fabrication_lands(
     pcb: Path, gerbers: Path, *, y_flip_mm: float, copper_parser: StrictCopperParser | None = None,
+    native_pth: bool = False,
 ) -> dict[str, Any]:
     """Read both saved inputs and report per-layer plated-land correspondence."""
     if copper_parser is None:
@@ -258,7 +263,11 @@ def audit_fabrication_lands(
     try:
         if report["y_flip_mm"] is None:
             raise ValueError("Y-flip datum must be finite")
-        layers, lands = _read_plated_lands(read(pcb), y_flip_mm)
+        if type(native_pth) is not bool:
+            raise ValueError("native_pth must be boolean")
+        if native_pth:
+            report["pth_policy"] = "native_all_layers"
+        layers, lands = _read_plated_lands(read(pcb), y_flip_mm, native_pth=native_pth)
     except (OSError, ValueError, TypeError, AttributeError, IndexError, AssertionError, GEOSException) as exc:
         issues.append(dict(path=str(pcb), reason=str(exc)))
         return report

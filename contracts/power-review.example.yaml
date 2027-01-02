@@ -1,0 +1,26 @@
+# Synthetic labels. Fill nulls from a reviewed insulation design before use.
+environment:
+  working_voltage_v: null
+  impulse_voltage_v: null
+  pollution_degree: null
+  overvoltage_category: null
+  material_group: null
+  altitude_m: null
+  insulation: null
+  evidence: null
+domains:
+  primary:
+    nets: [DEMO_SOURCE]
+    surface_only: true
+    minimum_width_mm: null
+    edge_mm: null
+  control:
+    nets: [DEMO_SENSE]
+    surface_only: false
+    minimum_width_mm: null
+    edge_mm: null
+boundaries:
+  - between: [primary, control]
+    outer_mm: null
+    inner_mm: null
+    creepage_mm: null

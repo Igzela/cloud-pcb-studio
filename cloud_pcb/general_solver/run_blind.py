@@ -887,6 +887,7 @@ def _compute_min_pad_gap_by_class(
 def _build_blind_kicad_board(
     spec: dict[str, Any],
     placed: dict[str, tuple[float, float, float]],
+    *, guard_holes: bool = False,
 ) -> tuple[Board, dict[str, NetClassRule], dict[str, str], list[dict[str, Any]], ShpPolygon]:
     """Construct unrouted 4-layer kiutils Board with pitch-safe rules & impedance diff pairs."""
     outline = spec["board_outline_mm"]
@@ -998,6 +999,7 @@ def _build_blind_kicad_board(
         board.footprints.append(fp)
 
     keepouts: list[dict[str, Any]] = []
+    mounting_pads = set()
     for idx, mh in enumerate(spec.get("mounting_holes", []), start=1):
         mx = float(mh["x_mm"]) - ox
         my = float(mh["y_mm"]) - oy
@@ -1019,6 +1021,9 @@ def _build_blind_kicad_board(
         fp.pads.append(pad)
         board.footprints.append(fp)
 
+        if guard_holes:
+            mounting_pads.add(id(pad))
+            continue
         kr = drill / 2.0 + 0.55
         keepouts.append({"x_min": mx - kr, "y_min": my - kr, "x_max": mx + kr, "y_max": my + kr, "layers": ["F.Cu", "B.Cu"]})
 
@@ -1080,7 +1085,16 @@ def _build_blind_kicad_board(
         zone.polygons=[ZonePolygon(coordinates=[Coordinate(X=x,Y=y) for x,y in ko['polygon_mm']])]
         board.zones.append(zone)
 
+    if guard_holes:
+        from cloud_pcb.general_solver.hole_guards import drill_guards
+        keepouts.extend(drill_guards(board, _pad_world_polygon_kicad, mounting_pads=mounting_pads))
     return board, netclasses, net_to_class, keepouts, board_poly
+
+
+def _routing_board(spec, placed, guard_holes):
+    if guard_holes:
+        return _build_blind_kicad_board(spec, placed, guard_holes=True)
+    return _build_blind_kicad_board(spec, placed)
 
 
 def _pad_world_polygon_kicad(fp: Footprint, pad: Pad) -> Any:
@@ -1785,7 +1799,18 @@ def _saved_ground_fill_rings(geometry):
         raise ValueError('Cannot serialize invalid ground zone geometry')
     pieces = list(geometry.geoms) if geometry.geom_type == "MultiPolygon" else [geometry]
     rings = [[list(part.exterior.coords) for part in _slit_polygon_no_holes(piece)] for piece in pieces]
-    for digits in (4, 6):
+    for digits, horizontal in ((4, False), (6, False), (6, True)):
+        if horizontal:
+            # A vertical zero-width slit can graze another hole after rounding.
+            # Repartition the original shape without moving or filling that hole.
+            if not any(piece.interiors for piece in pieces):
+                break
+            from shapely.affinity import affine_transform
+            rings = [
+                [[(y, x) for x, y in part.exterior.coords]
+                 for part in _slit_polygon_no_holes(affine_transform(piece, [0, 1, 1, 0, 0, 0]))]
+                for piece in pieces
+            ]
         coordinates = [[[(round(x, digits), round(y, digits)) for x, y in ring] for ring in group]
                        for group in rings]
         rounded = [[ShpPolygon(ring) for ring in group] for group in coordinates]
@@ -1794,6 +1819,10 @@ def _saved_ground_fill_rings(geometry):
         components = [group[0] if len(group) == 1 else unary_union(group) for group in rounded]
         if any(current.geom_type != 'Polygon' or len(current.interiors) != len(original.interiors)
                for current, original in zip(components, pieces, strict=True)):
+            continue
+        if horizontal and any(
+                not current.is_valid or current.symmetric_difference(original).area > original.length * 1e-6
+                for current, original in zip(components, pieces, strict=True)):
             continue
         if len(components) == 1 or ShpMultiPolygon(components).is_valid:
             return [ring for group in coordinates for ring in group]
@@ -2013,8 +2042,11 @@ def _export_blind_gerbers(
     pours: dict[str, Any],
     H: float,
     gerber_dir: Path,
+    *, native_pth: bool = False,
 ) -> list[str]:
     """Export RS-274X Gerbers + PTH/NPTH Excellon drills with rotated oval/roundrect pads."""
+    if type(native_pth) is not bool:
+        raise ValueError("native_pth must be boolean")
     require_centered_drill_pads(board)
     outer_copper = {"F.Cu", "B.Cu"}
     copper_stack = {layer.name for layer in board.layers if layer.name.endswith(".Cu")}
@@ -2128,7 +2160,11 @@ def _export_blind_gerbers(
                 unsupported = pad_copper - copper_stack - {"*.Cu", "F&B.Cu"}
                 if unsupported:
                     raise ValueError(f"Unsupported Gerber copper layers on {pad_label}: {sorted(unsupported)}")
-                if "*.Cu" in pad_copper:
+                if native_pth and (pad.keepEndLayers or not pad_copper):
+                    raise ValueError(f"Unsupported native PTH layer policy on {pad_label}")
+                # Native plots for ordinary through pads span all copper, even with
+                # a partial mask. Preserve explicit masks for historical packets.
+                if native_pth or "*.Cu" in pad_copper:
                     pad_copper.update(copper_stack)
                 if "F&B.Cu" in pad_copper:
                     pad_copper.update(outer_copper)
@@ -2474,6 +2510,7 @@ def _run_dense_escape_pass(
     router_processes: list[dict[str, Any]],
     *,
     micro_escape: bool = False,
+    guard_holes: bool = False,
     skip_coupled_pairs: bool = False,
 ) -> dict[str, Any]:
     """Execute one dense-escape routing pass (standard or fine-pitch micro-escape)."""
@@ -2491,7 +2528,7 @@ def _run_dense_escape_pass(
 
     W = float(spec["board_outline_mm"]["width"])
     H = float(spec["board_outline_mm"]["height"])
-    alt_board, alt_netclasses, alt_net_to_class, alt_keepouts, _ = _build_blind_kicad_board(spec, placed)
+    alt_board, alt_netclasses, alt_net_to_class, alt_keepouts, _ = _routing_board(spec, placed, guard_holes)
     default_rule = alt_netclasses["DEFAULT"]
     if micro_escape:
         # 0.42/0.20 mm via preserves 0.110 mm annular ring (>= 0.10 mm DFM gate) while
@@ -2842,6 +2879,7 @@ def _run_dense_escape_candidate(
     pairs_path: Path,
     outdir: Path,
     router_processes: list[dict[str, Any]],
+    *, guard_holes: bool = False,
 ) -> dict[str, Any]:
     """Run a uniform dense-escape routing candidate using rule-sized vias, octagonal guards,
     aligned structure clearance, decoupled differential-pair foreign clearance, conservative
@@ -2849,7 +2887,7 @@ def _run_dense_escape_candidate(
     cand_dir = outdir / "dense_escape_candidate"
     pass1 = _run_dense_escape_pass(
         spec, placed, board_poly, corridors, pairs_lines, pairs_path,
-        cand_dir, outdir, router_processes, micro_escape=False,
+        cand_dir, outdir, router_processes, micro_escape=False, guard_holes=guard_holes,
     )
     if not pass1.get("ok"):
         return pass1
@@ -2861,7 +2899,7 @@ def _run_dense_escape_candidate(
         pass2 = _run_dense_escape_pass(
             spec, placed, board_poly, corridors, pairs_lines, pairs_path,
             micro_dir, outdir, router_processes,
-            micro_escape=True,
+            micro_escape=True, guard_holes=guard_holes,
             skip_coupled_pairs=(pass1["route_mode"] == "dense_escape_individual"),
         )
         pass1["candidates_log"].extend(pass2.get("candidates_log", []))
@@ -2907,7 +2945,7 @@ def _run_dense_escape_candidate(
     return pass1
 
 
-def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAULT_OUTDIR, *, derive_power: bool = False, scoped_power: bool = False, external_placement: dict[str, Any] | None = None, octagonal_fanout: bool = False, value_normalize: bool = False, freerouting_jvm: bool = False, direct_repair: bool = False, placement_recovery: bool = False, two_sided_recovery: bool = False, dense_escape_repair: bool = False) -> dict[str, Any]:
+def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAULT_OUTDIR, *, derive_power: bool = False, scoped_power: bool = False, external_placement: dict[str, Any] | None = None, octagonal_fanout: bool = False, value_normalize: bool = False, freerouting_jvm: bool = False, direct_repair: bool = False, placement_recovery: bool = False, two_sided_recovery: bool = False, dense_escape_repair: bool = False, guard_holes: bool = False) -> dict[str, Any]:
     """Execute end-to-end blind PCB build on any blind_spec.json."""
     from cloud_pcb.general_solver.electrical import derive_electrical_requirements
 
@@ -3018,7 +3056,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         }
         place_meta["side_decisions"] = side_decisions
         save_json(outdir / "placement_side_decisions.json", side_decisions)
-    board, netclasses, net_to_class, keepouts, board_poly = _build_blind_kicad_board(spec, placed)
+    board, netclasses, net_to_class, keepouts, board_poly = _routing_board(spec, placed, guard_holes)
     W = float(spec["board_outline_mm"]["width"])
     H = float(spec["board_outline_mm"]["height"])
 
@@ -3377,7 +3415,7 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     dense_escape_evidence = None
     if dense_escape_repair and (not fr_ok or fr_stats.get("unrouted", 0) > 0 or len(independent["lvs_opens"]) > 0 or spacing["real_count"] > 0):
         cand = _run_dense_escape_candidate(
-            spec, placed, board_poly, corridors, pairs_lines, pairs_path, outdir, router_processes,
+            spec, placed, board_poly, corridors, pairs_lines, pairs_path, outdir, router_processes, guard_holes=guard_holes,
         )
         route_candidates.extend(cand.get("candidates_log", []))
         save_json(outdir / "router_processes.json", router_processes)
@@ -3569,9 +3607,10 @@ if __name__ == "__main__":
     parser.add_argument("--direct-repair", action="store_true", help="Experimentally complete verified direct links between same-footprint through-hole pins")
     parser.add_argument("--placement-recovery", action="store_true", help="Retry exhausted placement with deterministic constrained packing")
     parser.add_argument("--two-sided-recovery", action="store_true", help="After ordinary placement fails, attempt typed two-sided occupancy recovery")
+    parser.add_argument("--guard-holes", action="store_true", help="Use four-layer drill envelopes")
     parser.add_argument("--dense-escape-repair", action="store_true", help="Enable safe primary DSN pin quoting, touching-pad/EPAD ground propagation, generalized direct repair, and unrouted-incumbent dense-escape candidate")
     args = parser.parse_args()
-    res = run_blind_solver(args.spec, args.outdir, derive_power=args.derive_power, scoped_power=args.scoped_power,octagonal_fanout=args.octagonal_fanout, value_normalize=args.value_normalize, freerouting_jvm=args.freerouting_jvm, direct_repair=args.direct_repair, placement_recovery=args.placement_recovery, two_sided_recovery=args.two_sided_recovery, dense_escape_repair=args.dense_escape_repair)
+    res = run_blind_solver(args.spec, args.outdir, derive_power=args.derive_power, scoped_power=args.scoped_power,octagonal_fanout=args.octagonal_fanout, value_normalize=args.value_normalize, freerouting_jvm=args.freerouting_jvm, direct_repair=args.direct_repair, placement_recovery=args.placement_recovery, two_sided_recovery=args.two_sided_recovery, dense_escape_repair=args.dense_escape_repair, guard_holes=args.guard_holes)
     print(json.dumps({
         "project": res["project_name"],
         "total_placed": res["placement_meta"]["total_placed"],

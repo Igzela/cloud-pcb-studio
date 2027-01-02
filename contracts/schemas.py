@@ -59,6 +59,7 @@ class SelectedPart:
     effective_cap_ratio: float | None = None
     solder_joints: int = 2
     source: str = "cdfer-csv"
+    mount_type: Literal["SMD", "THT", "NPTH", "MIXED"] | None = None
 
 
 @dataclass(frozen=True)

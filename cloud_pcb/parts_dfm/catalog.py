@@ -46,6 +46,7 @@ class CatalogPart:
     rated_voltage_v: float | None = None
     dielectric: str | None = None
     source: str = "cdfer-csv"
+    mount_type: Literal["SMD", "THT", "NPTH", "MIXED"] | None = None
 
 
 def normalize_lcsc_code(raw: str | int) -> str:
@@ -333,6 +334,7 @@ class PartCatalog:
                     rated_voltage_v=_extract_voltage_rating(desc, attrs),
                     dielectric=_extract_dielectric(desc, attrs),
                     source="cdfer-csv",
+                    mount_type=(row.get("mount_type") or "").strip().upper() or None,
                 )
                 self.upsert(part, prefer_existing_tier=False)
 
@@ -389,6 +391,7 @@ class PartCatalog:
                 rated_voltage_v=_extract_voltage_rating(desc, attrs),
                 dielectric=_extract_dielectric(desc, attrs),
                 source=source_name,
+                mount_type=(item.get("mount_type") or "").strip().upper() or None,
             )
             self.upsert(part, prefer_existing_tier=True)
             loaded += 1
@@ -450,6 +453,7 @@ class PartCatalog:
                 rated_voltage_v=_extract_voltage_rating(desc, attrs),
                 dielectric=_extract_dielectric(desc, attrs),
                 source="jlcsearch-live",
+                mount_type=(item.get("mount_type") or "").strip().upper() or None,
             )
             self.upsert(part, prefer_existing_tier=True)
             added.append(part)
@@ -554,6 +558,7 @@ def _make_selected(
         effective_cap_ratio=eff_ratio,
         solder_joints=joints_override if joints_override is not None else part.joints,
         source=part.source,
+        mount_type=part.mount_type,
     )
 
 
@@ -796,6 +801,8 @@ def export_bom_and_cpl(
     out_dir: str | Path = PROJECT_ROOT / "artifacts" / "spec",
 ) -> dict[str, Path]:
     """Export artifacts/spec/bom_verified.json, bom_jlcpcb.csv, and cpl_jlcpcb.csv."""
+    if any(p.mount_type not in (None, "SMD") for p in parts):
+        raise ValueError("use mounting.export_assembly for a mixed or through-hole job")
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
