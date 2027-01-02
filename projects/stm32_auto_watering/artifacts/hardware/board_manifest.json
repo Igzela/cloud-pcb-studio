@@ -75,8 +75,8 @@
   "router_winner": "fastroute_v0.1.14",
   "merged_ses_stats": {
     "routed_nets": 42,
-    "via_count": 25,
-    "total_wirelength_mm": 1490.274,
+    "via_count": 28,
+    "total_wirelength_mm": 1505.825,
     "layers_used": [
       "B.Cu",
       "F.Cu"
@@ -84,15 +84,15 @@
   },
   "routing_aesthetics": {
     "before": {
-      "segment_count": 638,
-      "total_wirelength_mm": 1492.474,
+      "segment_count": 660,
+      "total_wirelength_mm": 1508.025,
       "non_45_segs": 0,
       "zero_foldbacks": 1,
       "acute_lt85": 0,
       "acute_total": 1,
-      "right_angles_85_95": 60,
-      "obtuse_95_179": 347,
-      "straight_180": 54,
+      "right_angles_85_95": 61,
+      "obtuse_95_179": 367,
+      "straight_180": 47,
       "remaining_acute_locs": [
         {
           "layer": "F.Cu",
@@ -113,13 +113,6 @@
         {
           "layer": "F.Cu",
           "net": "3V3",
-          "x": 37.1717,
-          "y": 9.6,
-          "angle": 90.0
-        },
-        {
-          "layer": "F.Cu",
-          "net": "3V3",
           "x": 49.9717,
           "y": 9.6,
           "angle": 90.0
@@ -127,28 +120,14 @@
         {
           "layer": "F.Cu",
           "net": "3V3",
-          "x": 33.55,
-          "y": 34.0017,
-          "angle": 90.0
-        },
-        {
-          "layer": "F.Cu",
-          "net": "3V3",
-          "x": 35.22,
-          "y": 34.6,
-          "angle": 90.0
-        },
-        {
-          "layer": "F.Cu",
-          "net": "3V3",
-          "x": 32.02,
+          "x": 57.9717,
           "y": 9.6,
           "angle": 90.0
         },
         {
           "layer": "F.Cu",
           "net": "3V3",
-          "x": 57.9717,
+          "x": 32.7717,
           "y": 9.6,
           "angle": 90.0
         },
@@ -178,6 +157,20 @@
           "net": "3V3",
           "x": 46.2267,
           "y": 23.45,
+          "angle": 90.0
+        },
+        {
+          "layer": "F.Cu",
+          "net": "3V3",
+          "x": 35.22,
+          "y": 34.6,
+          "angle": 90.0
+        },
+        {
+          "layer": "F.Cu",
+          "net": "3V3",
+          "x": 34.3267,
+          "y": 33.25,
           "angle": 90.0
         },
         {
@@ -216,6 +209,13 @@
           "angle": 90.0
         },
         {
+          "layer": "F.Cu",
+          "net": "BUZZER_CTRL",
+          "x": 37.7683,
+          "y": 38.2,
+          "angle": 90.0
+        },
+        {
           "layer": "B.Cu",
           "net": "BZ_NEG",
           "x": 51.88,
@@ -232,50 +232,43 @@
         {
           "layer": "F.Cu",
           "net": "GND",
-          "x": 11.7283,
+          "x": 12.38,
           "y": 18.6,
           "angle": 90.0
         },
         {
           "layer": "F.Cu",
           "net": "GND",
-          "x": 31.65,
-          "y": 33.25,
+          "x": 11.7283,
+          "y": 18.6,
           "angle": 90.0
         }
       ]
     },
     "after": {
-      "segment_count": 669,
-      "total_wirelength_mm": 1485.645,
+      "segment_count": 694,
+      "total_wirelength_mm": 1500.579,
       "non_45_segs": 0,
       "zero_foldbacks": 0,
       "acute_lt85": 0,
       "acute_total": 0,
-      "right_angles_85_95": 23,
-      "obtuse_95_179": 421,
-      "straight_180": 50,
+      "right_angles_85_95": 21,
+      "obtuse_95_179": 447,
+      "straight_180": 43,
       "remaining_acute_locs": [],
       "remaining_right_locs": [
         {
           "layer": "F.Cu",
           "net": "3V3",
-          "x": 35.22,
-          "y": 34.6,
-          "angle": 90.0
-        },
-        {
-          "layer": "F.Cu",
-          "net": "3V3",
-          "x": 32.02,
-          "y": 9.6,
-          "angle": 90.0
-        },
-        {
-          "layer": "F.Cu",
-          "net": "3V3",
           "x": 47.4,
           "y": 21.82,
+          "angle": 90.0
+        },
+        {
+          "layer": "F.Cu",
+          "net": "3V3",
+          "x": 35.22,
+          "y": 34.6,
           "angle": 90.0
         },
         {
@@ -316,22 +309,15 @@
         {
           "layer": "F.Cu",
           "net": "GND",
-          "x": 31.65,
-          "y": 33.25,
-          "angle": 90.0
-        },
-        {
-          "layer": "F.Cu",
-          "net": "GND",
-          "x": 36.98,
-          "y": 54.4,
-          "angle": 90.0
-        },
-        {
-          "layer": "F.Cu",
-          "net": "GND",
           "x": 12.38,
           "y": 18.6,
+          "angle": 90.0
+        },
+        {
+          "layer": "F.Cu",
+          "net": "GND",
+          "x": 34.4,
+          "y": 23.78,
           "angle": 90.0
         },
         {
@@ -353,6 +339,20 @@
           "net": "GND",
           "x": 47.3766,
           "y": 23.9002,
+          "angle": 90.0
+        },
+        {
+          "layer": "B.Cu",
+          "net": "GND",
+          "x": 12.8748,
+          "y": 3.0694,
+          "angle": 90.0
+        },
+        {
+          "layer": "F.Cu",
+          "net": "KEY_MANUAL",
+          "x": 62.4819,
+          "y": 27.0843,
           "angle": 90.0
         },
         {
@@ -379,35 +379,35 @@
         {
           "layer": "F.Cu",
           "net": "NRST",
-          "x": 39.1018,
-          "y": 28.3541,
-          "angle": 90.0
-        },
-        {
-          "layer": "F.Cu",
-          "net": "NRST",
           "x": 36.78,
           "y": 34.6,
           "angle": 90.0
         },
         {
+          "layer": "B.Cu",
+          "net": "PUMP_NEG",
+          "x": 66.68,
+          "y": 48.6,
+          "angle": 90.0
+        },
+        {
           "layer": "F.Cu",
-          "net": "OSC_IN",
-          "x": 31.0,
-          "y": 18.16,
+          "net": "SOIL_ADC",
+          "x": 35.6996,
+          "y": 28.0598,
           "angle": 90.0
         }
       ],
-      "right_angles_on_pad_centers": 14,
-      "right_angles_free_routing": 6
+      "right_angles_on_pad_centers": 12,
+      "right_angles_free_routing": 8
     },
     "operations": {
       "foldbacks_collapsed": 1,
       "collinear_merged": 4,
       "spurs_pruned": 0,
       "acutes_fixed": 0,
-      "miters_applied": 37,
-      "miters_skipped": 28
+      "miters_applied": 40,
+      "miters_skipped": 23
     }
   },
   "analog_front_end_metrics": {
@@ -435,7 +435,7 @@
       "GND": 26,
       "3V3": 20
     },
-    "perimeter_gnd_added": 14,
+    "perimeter_gnd_added": 15,
     "failed_pads_gt_2p4mm": []
   },
   "silkscreen_info": {
@@ -455,8 +455,8 @@
       {
         "text": "STM32 WATERING V2.1  85x60 4L",
         "x": 66,
-        "y": 52.0,
-        "h": 1.05,
+        "y": 6.8,
+        "h": 0.9,
         "trace_free": true
       },
       {
@@ -468,17 +468,17 @@
       },
       {
         "text": "J_OLED: 1=GND 2=3V3 3=SCL 4=SDA",
-        "x": 66,
+        "x": 74,
         "y": 8.2,
-        "h": 0.85,
+        "h": 0.7,
         "trace_free": true
       },
       {
         "text": "J_SWD: 1=3V3 2=DIO 3=CLK 4=GND",
         "x": 66,
-        "y": 6.8,
+        "y": 52.0,
         "h": 0.85,
-        "trace_free": true
+        "trace_free": false
       },
       {
         "text": "J_UART: 1=TX 2=RX 3=GND",
@@ -496,8 +496,8 @@
       },
       {
         "text": "Q2 S8050: 1=E 2=B 3=C",
-        "x": 14,
-        "y": 58.2,
+        "x": 74,
+        "y": 9.5,
         "h": 0.82,
         "trace_free": true
       },
@@ -510,8 +510,8 @@
       },
       {
         "text": "J_PUMP: 1=+5V 2=P-",
-        "x": 70,
-        "y": 38.0,
+        "x": 34,
+        "y": 52.0,
         "h": 0.82,
         "trace_free": true
       }
@@ -520,19 +520,19 @@
   "plane_pours": {
     "In1_Cu_GND": {
       "net": "GND",
-      "pour_area_mm2": 4549.862,
+      "pour_area_mm2": 4547.277,
       "board_area_mm2": 5100.0,
-      "fill_ratio": 0.8921,
-      "antipad_cutouts": 108,
+      "fill_ratio": 0.8916,
+      "antipad_cutouts": 111,
       "edge_pullback_mm": 0.5,
       "is_empty": false
     },
     "In2_Cu_3V3": {
       "net": "3V3",
-      "pour_area_mm2": 4433.431,
+      "pour_area_mm2": 4429.837,
       "board_area_mm2": 5100.0,
-      "fill_ratio": 0.8693,
-      "antipad_cutouts": 149,
+      "fill_ratio": 0.8686,
+      "antipad_cutouts": 153,
       "edge_pullback_mm": 0.5,
       "is_empty": false
     }
@@ -546,7 +546,7 @@
     "clearance_violations_lt_0p125mm": [],
     "clearance_violation_count": 0,
     "min_annular_ring_mm": 0.13,
-    "min_copper_to_edge_mm": 0.9203,
+    "min_copper_to_edge_mm": 1.72,
     "trace_width_5v_rail_min_max_mm": [
       0.8,
       0.8
@@ -559,11 +559,11 @@
       0.2,
       0.4
     ],
-    "segment_count": 714,
-    "via_count": 85
+    "segment_count": 741,
+    "via_count": 89
   },
   "kicad_sch_export": {
-    "path": "/home/charlie/Projects/.worktrees/rev21-hw/projects/stm32_auto_watering/artifacts/hardware/stm32_watering.kicad_sch",
+    "path": "/home/charlie/Projects/.worktrees/rev21-int/projects/stm32_auto_watering/artifacts/hardware/stm32_watering.kicad_sch",
     "version": 20231120,
     "symbol_count": 76,
     "lib_symbol_count": 23,
@@ -604,28 +604,28 @@
       "file": "pcb_top.png",
       "width_px": 1600,
       "height_px": 1151,
-      "std_px": 58.11,
+      "std_px": 58.21,
       "non_blank": true
     },
     "pcb_bottom": {
       "file": "pcb_bottom.png",
       "width_px": 1600,
       "height_px": 1151,
-      "std_px": 41.61,
+      "std_px": 42.0,
       "non_blank": true
     },
     "pcb_inner1_gnd": {
       "file": "pcb_inner1_gnd.png",
       "width_px": 1600,
       "height_px": 1151,
-      "std_px": 78.28,
+      "std_px": 78.29,
       "non_blank": true
     },
     "pcb_inner2_pwr": {
       "file": "pcb_inner2_pwr.png",
       "width_px": 1600,
       "height_px": 1151,
-      "std_px": 80.45,
+      "std_px": 80.46,
       "non_blank": true
     }
   },

@@ -860,7 +860,7 @@ def build_board() -> Board:
         ),
         "connector", tht_family="pin_header_254", lead_range_mm=(2.8, 3.3),
     )
-    _add_smd_passive("R_SOIL_PU", "1M", "R_0603", "0603", "3V3", "SOIL_RAW", 14.0, 9.2, "resistor", "C22935")
+    _add_smd_passive("R_SOIL_PU", "1M", "R_0603", "0603", "3V3", "SOIL_RAW", 14.0, 7.6, "resistor", "C22935")
     # Analog RC filter & BAT54S clamp placed right next to U1 Pin 10 (PA0 @ (36.8, 27.95))
     _add_smd_passive("R_ADC", "1k", "R_0603", "0603", "SOIL_RAW", "SOIL_ADC", 26.0, 32.2, "resistor", "C21190")
     _add_smd_passive("C_ADC", "100nF", "C_0603", "0603", "SOIL_ADC", "GND", 29.2, 32.2, "capacitor", "C14663")
@@ -2085,7 +2085,7 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
         tiers = [True, False] if avoid_outlines else [False]
         for strict_outline in tiers:
             for hh in heights:
-                sw = w if hh >= 0.78 else max(0.11, round(w * (hh / max(h, 0.78)), 3))
+                sw = w if hh >= 0.78 else max(0.125, round(w * (hh / max(h, 0.78)), 3))
                 for ox, oy in cand_offsets:
                     segs = render_text_segments(
                         text, x + ox, y + oy, height_mm=hh, stroke_width_mm=sw,
@@ -2244,7 +2244,7 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
         "R_ADC": (26.0, 30.8, 0.68, 0.0),
         "C_ADC": (29.2, 30.8, 0.68, 0.0),
         "D_CLAMP": (32.6, 34.8, 0.66, 0.0),
-        "R_SOIL_PU": (14.0, 10.6, 0.68, 0.0),
+        "R_SOIL_PU": (14.0, 9.0, 0.68, 0.0),
     }
     for fp in fps_sorted:
         ref = fp.properties.get("Reference", "?")

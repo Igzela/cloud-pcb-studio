@@ -404,15 +404,24 @@ def _build_erc_design(
                     p_role, p_etype = "vin", "power_in"
                 elif pstr == "3":
                     p_role, p_etype = "vout", "power_out"
-            elif ref in ("Q1", "Q2"):
+            elif ref == "Q1":
                 role = "nmos"
                 attrs["channel"] = "n"
                 if pstr == "1":
                     p_role, p_etype = "gate", "input"
                 elif pstr == "2":
-                    p_role, p_etype = "source", "passive"
-                elif pstr == "3":
                     p_role, p_etype = "drain", "passive"
+                elif pstr == "3":
+                    p_role, p_etype = "source", "passive"
+            elif ref == "Q2":
+                role = "npn"
+                attrs["channel"] = "n"
+                if pstr == "1":
+                    p_role, p_etype = "emitter", "passive"
+                elif pstr == "2":
+                    p_role, p_etype = "base", "input"
+                elif pstr == "3":
+                    p_role, p_etype = "collector", "passive"
             elif ref in ("D_OR_USB", "D_OR_AUX", "D_FLY", "D_BZ"):
                 role = "schottky"
                 if pstr == "1":
@@ -879,7 +888,7 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
     n_nets = len([n for n in board.nets if n.name])
     n_fps = len(board.footprints)
     n_elec = len(bom_refs)
-    a.add("hw_rev2_0_counts", "hardware", "CRITICAL", n_nets == 42 and n_elec == 76 and n_fps == 80, f"nets={n_nets}, elec={n_fps - 4}/bom={n_elec}, total_fp={n_fps}", "42 nets, 76 electrical (44 SMD + 1 MIXED + 31 THT), 80 footprints w/ H1-H4")
+    a.add("hw_rev2_1_counts", "hardware", "CRITICAL", n_nets == 42 and n_elec == 76 and n_fps == 80, f"nets={n_nets}, elec={n_fps - 4}/bom={n_elec}, total_fp={n_fps}", "42 nets, 76 electrical (44 SMD + 1 MIXED + 31 THT), 80 footprints w/ H1-H4")
     summary.update({
         "net_count": n_nets,
         "electrical_component_count": n_elec,
@@ -909,7 +918,7 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
     a.add("hw_netlist_pinout_contract", "hardware", "CRITICAL", len(mismatches) == 0, f"{len(PIN_CONTRACT) - len(mismatches)}/{len(PIN_CONTRACT)} matched", "30/30 matched", "; ".join(mismatches))
 
     u2_ok = comps.get("U2", {}).get("value") == "BCT2014EJR33-TR" and comps.get("U2", {}).get("pins") == {"1": "GND", "2": "5V_RAIL", "3": "3V3"}
-    a.add("hw_rev2_0_u2_bct2014", "hardware", "CRITICAL", u2_ok, f"{comps.get('U2', {}).get('value')} pins={comps.get('U2', {}).get('pins')}", "BCT2014EJR33-TR {1:GND, 2:5V_RAIL, 3:3V3}")
+    a.add("hw_rev2_1_u2_bct2014", "hardware", "CRITICAL", u2_ok, f"{comps.get('U2', {}).get('value')} pins={comps.get('U2', {}).get('pins')}", "BCT2014EJR33-TR {1:GND, 2:5V_RAIL, 3:3V3}")
 
     oring_ok = (
         comps.get("D_OR_USB", {}).get("value") == "1N5822"
@@ -920,13 +929,13 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
         and comps.get("D_TVS", {}).get("value") == "P6KE6.8A"
         and comps.get("Q1", {}).get("value") == "IRLZ44N"
         and comps.get("Q1", {}).get("pins") == {"1": "PUMP_GATE", "2": "PUMP_NEG", "3": "GND"}
-        and comps.get("Q2", {}).get("value") == "2N7000"
+        and comps.get("Q2", {}).get("value") == "S8050"
         and comps.get("Q2", {}).get("pins") == {"1": "GND", "2": "BZ_GATE", "3": "BZ_NEG"}
     )
-    a.add("hw_rev2_0_dual_5v_protection_and_tht_fets", "hardware", "CRITICAL", oring_ok, f"D_OR={comps.get('D_OR_USB', {}).get('value')}/{comps.get('D_OR_AUX', {}).get('value')}, TVS={comps.get('D_TVS', {}).get('value')}, Q1={comps.get('Q1', {}).get('value')}:{comps.get('Q1', {}).get('pins')}, Q2={comps.get('Q2', {}).get('value')}:{comps.get('Q2', {}).get('pins')}", "dual 1N5822 OR-ing + RXEF150 + P6KE6.8A + IRLZ44N(1G2D3S) + 2N7000(1S2G3D)")
+    a.add("hw_rev2_1_dual_5v_protection_and_tht_fets", "hardware", "CRITICAL", oring_ok, f"D_OR={comps.get('D_OR_USB', {}).get('value')}/{comps.get('D_OR_AUX', {}).get('value')}, TVS={comps.get('D_TVS', {}).get('value')}, Q1={comps.get('Q1', {}).get('value')}:{comps.get('Q1', {}).get('pins')}, Q2={comps.get('Q2', {}).get('value')}:{comps.get('Q2', {}).get('pins')}", "dual 1N5822 OR-ing + RXEF150 + P6KE6.8A + IRLZ44N(1G2D3S) + S8050(1E2B3C)")
 
     jusb_ok = comps.get("J_USB", {}).get("footprint") == "USB_C_Receptacle_HRO_TYPE-C-31-M-12" and any(it.get("lcsc_code") == "C165948" for it in bom.get("items", []) if "J_USB" in it.get("refdes", []))
-    a.add("hw_rev2_0_j_usb_c165948", "hardware", "CRITICAL", jusb_ok, f"fp={comps.get('J_USB', {}).get('footprint')}", "HRO TYPE-C-31-M-12 (C165948)")
+    a.add("hw_rev2_1_j_usb_c165948", "hardware", "CRITICAL", jusb_ok, f"fp={comps.get('J_USB', {}).get('footprint')}", "HRO TYPE-C-31-M-12 (C165948)")
 
     pullup_snub_ok = (
         comps.get("R_SOIL_PU", {}).get("value") == "1M"
@@ -935,11 +944,11 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
         and comps.get("C_HSE1", {}).get("value") == "33pF"
         and comps.get("C_HSE2", {}).get("value") == "33pF"
     )
-    a.add("hw_rev2_0_passives_pu_snub_hse", "hardware", "HIGH", pullup_snub_ok, f"R_SOIL_PU={comps.get('R_SOIL_PU', {}).get('value')}, R_SNUB={comps.get('R_SNUB', {}).get('value')}, C_SNUB={comps.get('C_SNUB', {}).get('value')}, HSE={comps.get('C_HSE1', {}).get('value')}/{comps.get('C_HSE2', {}).get('value')}", "1M / 10R+10nF / 33pF+33pF")
+    a.add("hw_rev2_1_passives_pu_snub_hse", "hardware", "HIGH", pullup_snub_ok, f"R_SOIL_PU={comps.get('R_SOIL_PU', {}).get('value')}, R_SNUB={comps.get('R_SNUB', {}).get('value')}, C_SNUB={comps.get('C_SNUB', {}).get('value')}, HSE={comps.get('C_HSE1', {}).get('value')}/{comps.get('C_HSE2', {}).get('value')}", "1M / 10R+10nF / 33pF+33pF")
 
     expected_led_cathodes = {"LED_PWR": "GND", "LED_RUN": "LED_RUN", "LED_AUTO": "LED_AUTO", "LED_DRY": "LED_DRY", "LED_PUMP": "PUMP_NEG"}
     led_bad = [r for r, knet in expected_led_cathodes.items() if comps.get(r, {}).get("pins", {}).get("1") != knet]
-    a.add("hw_rev2_0_led_cathode_pin1", "hardware", "CRITICAL", len(led_bad) == 0, f"bad={led_bad}", "All 5 LEDs Pad 1 = Cathode")
+    a.add("hw_rev2_1_led_cathode_pin1", "hardware", "CRITICAL", len(led_bad) == 0, f"bad={led_bad}", "All 5 LEDs Pad 1 = Cathode")
 
     # Explicitly run ALL 5 new cloud_pcb.verify_gate auditors independently
     from cloud_pcb.verify_gate import (
@@ -1111,7 +1120,7 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
     m1_rmb = float(obom.get("total_materials_1board_rmb", 0.0))
     m2_rmb = float(obom.get("total_materials_2boards_spare_rmb", 0.0))
     pcb_rmb = float(bom.get("pcb_fabrication_estimate", {}).get("estimated_total_pcb_fab_rmb", 0.0))
-    a.add("hw_budget_materials_rmb", "hardware", "CRITICAL", abs(b_rmb - 29.42) < 0.05 and abs(o_rmb - 115.0) < 0.05 and m2_rmb <= 500.0, f"onboard={b_rmb:.2f}, offboard={o_rmb:.2f}, 1x={m1_rmb:.2f}, 2x={m2_rmb:.2f} RMB", "<=500.00 RMB (Rev 2.0: 29.42+115=144.42 / 173.84)")
+    a.add("hw_budget_materials_rmb", "hardware", "CRITICAL", abs(b_rmb - 29.23) < 0.05 and abs(o_rmb - 115.0) < 0.05 and m2_rmb <= 500.0, f"onboard={b_rmb:.2f}, offboard={o_rmb:.2f}, 1x={m1_rmb:.2f}, 2x={m2_rmb:.2f} RMB", "<=500.00 RMB (Rev 2.0: 29.23+115=144.23 / 173.46)")
     a.add("hw_budget_pcb_fab_rmb", "hardware", "HIGH", pcb_rmb <= 200.0 and bom.get("pcb_fabrication_estimate", {}).get("surface_finish_locked") == "ENIG", f"{pcb_rmb:.2f} RMB (ENIG)", "<=200.00 RMB, ENIG locked")
     summary.update({"onboard_1x_rmb": b_rmb, "offboard_rmb": o_rmb, "materials_1x_rmb": m1_rmb, "materials_2x_rmb": m2_rmb, "pcb_fab_rmb": pcb_rmb})
 
@@ -1122,7 +1131,7 @@ def audit_hardware(a: Auditor) -> dict[str, Any]:
     tht_audit = json.loads((HW_ARTIFACTS / "tht_assembly_audit.json").read_text(encoding="utf-8"))
     a.add("hw_dfm_rev2_0_valid", "hardware", "HIGH", bool(dfm.get("all_checks_passed")) and bool(bct_hot), f"all_passed={dfm.get('all_checks_passed')}, bct_hot={bool(bct_hot)}", "all DFM pass + BCT2014 + IRLZ44N/1N5822")
     tht_ok = tht_audit.get("hand_access", {}).get("status") == "CLEAR" and tht_audit.get("wave_access_5_0", {}).get("status") == "CLEAR" and tht_audit.get("all_lead_budgets_passed", False)
-    a.add("hw_rev2_0_tht_access_and_lead_budget", "hardware", "CRITICAL", tht_ok, f"hand={tht_audit.get('hand_access', {}).get('status')}, wave={tht_audit.get('wave_access_5_0', {}).get('status')}, lead_ok={tht_audit.get('all_lead_budgets_passed')}", "hand=CLEAR, wave=CLEAR, 14/14 lead_budget PASS")
+    a.add("hw_rev2_1_tht_access_and_lead_budget", "hardware", "CRITICAL", tht_ok, f"hand={tht_audit.get('hand_access', {}).get('status')}, wave={tht_audit.get('wave_access_5_0', {}).get('status')}, lead_ok={tht_audit.get('all_lead_budgets_passed')}", "hand=CLEAR, wave=CLEAR, 14/14 lead_budget PASS")
 
     # SPICE Rev 1.1 checks
     sp = json.loads((HW_ARTIFACTS / "spice_results.json").read_text(encoding="utf-8"))
@@ -1574,12 +1583,12 @@ def audit_docs(a: Auditor) -> dict[str, Any]:
 
     # Authoritative Rev 1.1 metric cross-checks
     xchecks = [
-        ("bom_29_42", ["29.42"], True, True),
+        ("bom_29_23", ["29.23"], True, True),
         ("offboard_115", ["115.00"], True, True),
-        ("materials_1x_144_42", ["144.42"], True, False),
-        ("materials_2x_173_84", ["173.84"], True, True),
+        ("materials_1x_144_23", ["144.23"], True, False),
+        ("materials_2x_173_46", ["173.46"], True, True),
         ("pcb_fab_108", ["108.00"], True, True),
-        ("total_581_84", ["581.84"], True, True),
+        ("total_581_46", ["581.46"], True, True),
         ("flash_17560", ["17,560", "17560"], True, True),
         ("ram_2240", ["2,240", "2240"], True, True),
         ("host_tests_165", ["165"], True, True),
@@ -1689,7 +1698,7 @@ def main() -> int:
     passed_cnt = sum(1 for c in all_checks if c["passed"])
 
     report = {
-        "revision": "v2.0",
+        "revision": "v2.1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "last_pillar_run": args.pillar,
         "overall_passed": (crit_fail == 0 and high_fail == 0 and med_fail == 0),

@@ -549,19 +549,19 @@ LOAD linker stubs
  .debug_line    0x00006ade       0xbd /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
  .debug_line    0x00006b9b      0x17a /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
 
-.debug_str      0x00000000     0x15ed
- .debug_str     0x00000000     0x15ed build/main.o
-                                0x8ce (size before relaxing)
- .debug_str     0x000015ed      0x637 build/stm32f103_hw.o
- .debug_str     0x000015ed      0x3e9 build/soil_sensor.o
- .debug_str     0x000015ed      0x501 build/flash_storage.o
- .debug_str     0x000015ed      0x2b1 build/key_driver.o
- .debug_str     0x000015ed      0x80c build/watering_fsm.o
- .debug_str     0x000015ed      0x793 build/oled_ssd1306.o
- .debug_str     0x000015ed      0x137 build/startup_stm32f103c8.o
- .debug_str     0x000015ed      0x1a5 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
- .debug_str     0x000015ed       0xa8 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
- .debug_str     0x000015ed      0x191 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
+.debug_str      0x00000000     0x15e1
+ .debug_str     0x00000000     0x15e1 build/main.o
+                                0x8c2 (size before relaxing)
+ .debug_str     0x000015e1      0x62b build/stm32f103_hw.o
+ .debug_str     0x000015e1      0x3dd build/soil_sensor.o
+ .debug_str     0x000015e1      0x4f5 build/flash_storage.o
+ .debug_str     0x000015e1      0x2a5 build/key_driver.o
+ .debug_str     0x000015e1      0x800 build/watering_fsm.o
+ .debug_str     0x000015e1      0x787 build/oled_ssd1306.o
+ .debug_str     0x000015e1      0x12b build/startup_stm32f103c8.o
+ .debug_str     0x000015e1      0x1a5 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memset.o)
+ .debug_str     0x000015e1       0xa8 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+ .debug_str     0x000015e1      0x191 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
 
 .comment        0x00000000       0x26
  .comment       0x00000000       0x26 build/main.o
@@ -612,9 +612,9 @@ LOAD linker stubs
  .debug_frame   0x00000988       0x34 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcmp.o)
 
 .debug_line_str
-                0x00000000      0x112
+                0x00000000      0x106
  .debug_line_str
-                0x00000000      0x112 build/startup_stm32f103c8.o
-                                 0x7d (size before relaxing)
+                0x00000000      0x106 build/startup_stm32f103c8.o
+                                 0x71 (size before relaxing)
  .debug_line_str
-                0x00000112       0x95 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
+                0x00000106       0x95 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v7-m/nofp/libc_nano.a(libc_a-memcpy.o)
