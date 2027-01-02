@@ -77,8 +77,14 @@ def _footprint_ref(fp: Any, idx: int) -> str:
     return f"FP{idx}"
 
 
-def _npth_keepout_lines(fp: Any, pad: Any) -> list[str]:
-    """Protect the non-plated round or oblong drill on all layers."""
+def _npth_keepout_geometry(
+    fp: Any,
+    pad: Any,
+    *,
+    clearance_mm: float = NPTH_COPPER_CLEARANCE_MM,
+    sides: int = 16,
+) -> tuple[list[str], Any]:
+    """Return 4-layer Specctra keepout lines and KiCad-frame convex hull for an NPTH drill."""
     from shapely.geometry import MultiPoint
 
     drill = pad.drill
@@ -88,25 +94,44 @@ def _npth_keepout_lines(fp: Any, pad: Any) -> list[str]:
     height = float(drill.width) if drill.oval and drill.width is not None else width
     if any(not math.isfinite(dimension) or dimension <= 0 for dimension in (width, height)):
         raise ValueError("NPTH drill dimensions must be finite and positive")
+    if not math.isfinite(clearance_mm) or clearance_mm <= 0:
+        raise ValueError("NPTH clearance must be finite and positive")
+    if type(sides) is not int or sides < 8:
+        raise ValueError("NPTH hull sides must be an integer >= 8")
 
     diameter, start, end = drill_centerline(fp, pad)
 
     # The slot is swept by a circular drill between the two endpoints.
-    # Circumscribe each end disk with a 16-gon, then form their convex hull.
+    # Circumscribe each end disk with a regular n-gon, then form their convex hull.
     # The extra micron covers the <1 µm displacement of quantized vertices.
-    sides = 16
-    radius = diameter / 2 + NPTH_COPPER_CLEARANCE_MM
+    radius = diameter / 2 + clearance_mm
     vertex_radius = (radius + .001) / math.cos(math.pi / sides)
-    vertices = []
+    vertices_um = []
+    vertices_mm = []
     for cx, cy in (start, start if end is None else end):
         for index in range(sides):
             angle = (index + .5) * math.tau / sides
             vx = cx + vertex_radius * math.cos(angle)
             vy = cy + vertex_radius * math.sin(angle)
-            vertices.append((round(vx * 1000), round(-vy * 1000)))
-    hull = MultiPoint(vertices).convex_hull
-    coordinates = " ".join(f"{int(vx)} {int(vy)}" for vx, vy in hull.exterior.coords)
-    return [f'    (keepout "" (polygon {layer} 0 {coordinates}))' for layer in COPPER_LAYERS]
+            vertices_um.append((round(vx * 1000), round(-vy * 1000)))
+            vertices_mm.append((vx, vy))
+    hull_um = MultiPoint(vertices_um).convex_hull
+    hull_mm = MultiPoint(vertices_mm).convex_hull
+    coordinates = " ".join(f"{int(vx)} {int(vy)}" for vx, vy in hull_um.exterior.coords)
+    lines = [f'    (keepout "" (polygon {layer} 0 {coordinates}))' for layer in COPPER_LAYERS]
+    return lines, hull_mm
+
+
+def _npth_keepout_lines(
+    fp: Any,
+    pad: Any,
+    *,
+    clearance_mm: float = NPTH_COPPER_CLEARANCE_MM,
+    sides: int = 16,
+) -> list[str]:
+    """Protect the non-plated round or oblong drill on all layers."""
+    lines, _ = _npth_keepout_geometry(fp, pad, clearance_mm=clearance_mm, sides=sides)
+    return lines
 
 
 def _circumscribed_pad_polygon_um(

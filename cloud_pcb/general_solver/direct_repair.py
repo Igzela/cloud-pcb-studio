@@ -129,10 +129,12 @@ def _board_obstacles(board, keepouts):
             if pad.type in ("np_thru_hole", "thru_hole") and pad.drill is None:
                 raise ValueError("missing hole geometry")
             if pad.drill is not None:
+                from cloud_pcb.verify_gate.npth_tracks import NPTH_CLEARANCE_MM
                 drill_mm = _positive(pad.drill.diameter)
                 drill_span_mm = _positive(pad.drill.width) if pad.drill.width is not None else drill_mm
                 add(COPPER_LAYERS, drill_geometry(fp, pad), drill_owner=id(pad),
-                    extra_radius_mm=max(drill_mm, drill_span_mm) / 2 * CIRCLE_CHORD_FRACTION)
+                    extra_radius_mm=max(drill_mm, drill_span_mm) / 2 * CIRCLE_CHORD_FRACTION,
+                    zone_clearance_mm=NPTH_CLEARANCE_MM if pad.type == "np_thru_hole" else 0.)
             layers = _copper_layers(pad.layers)
             if pad.type == "np_thru_hole" or not layers:
                 continue
