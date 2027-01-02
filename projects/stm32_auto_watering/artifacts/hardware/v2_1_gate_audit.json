@@ -1,0 +1,134 @@
+{
+  "revision": "v2.1",
+  "all_gates_passed": true,
+  "via_in_pad_violations": 0,
+  "inner_plane_tht_shorts": 0,
+  "inner_plane_tht_min_clearance_mm": 0.2797,
+  "gerber_parse": {
+    "gbr_ok": 11,
+    "drl_ok": 2
+  },
+  "gerber_min_annular_ring_mm": 0.13,
+  "gerber_annular_violations": 0,
+  "kicad_sch_audit": {
+    "passed": true,
+    "findings": 0
+  },
+  "svg_overlap_audit": {
+    "passed": true,
+    "glyph_groups": 0,
+    "overlaps": 0,
+    "border_crossings": 0,
+    "oob": 0,
+    "missing_refdes": 0
+  },
+  "silkscreen_audit": {
+    "passed": true,
+    "front_non_rect": 2624,
+    "front_clusters": 91,
+    "front_overlap_mm2": 0.0,
+    "back_non_rect": 916,
+    "back_clusters": 14,
+    "back_mask_overlap_mm2": 0.0,
+    "findings": 0
+  },
+  "pdn_plane_audit": {
+    "passed": true,
+    "findings": 0,
+    "zones": [
+      {
+        "net_name": "GND",
+        "layers": [
+          "In1.Cu"
+        ],
+        "is_inner": true,
+        "connect_mode": "thermal",
+        "filled_polygon_count": 1,
+        "antipad_short_count": 0
+      },
+      {
+        "net_name": "3V3",
+        "layers": [
+          "In2.Cu"
+        ],
+        "is_inner": true,
+        "connect_mode": "thermal",
+        "filled_polygon_count": 1,
+        "antipad_short_count": 0
+      }
+    ]
+  },
+  "fabrication_drills": {
+    "passed": true,
+    "status": "PASS",
+    "issues": 0
+  },
+  "cpl_orientation_audit": {
+    "passed": true,
+    "checked_count": 44,
+    "findings": 0,
+    "mixed_note": "44 pure-SMD rows in cpl_jlcpcb.csv; J_USB (MIXED) excluded per PR #76 CPL_NON_SMT guard."
+  },
+  "circuit_erc": {
+    "passed": true,
+    "status": "PASS",
+    "findings": 0
+  },
+  "routing_aesthetics_summary": {
+    "segment_count": 669,
+    "total_wirelength_mm": 1485.645,
+    "non_45_segs": 0,
+    "zero_foldbacks": 0,
+    "acute_lt85": 0,
+    "acute_total": 0,
+    "right_angles_85_95": 23,
+    "obtuse_95_179": 421,
+    "straight_180": 50,
+    "right_angles_on_pad_centers": 14,
+    "right_angles_free_routing": 6
+  },
+  "analog_front_end_metrics": {
+    "u1_pin9_vdda_xy": [
+      36.8,
+      27.45
+    ],
+    "u1_pin10_pa0_xy": [
+      36.8,
+      27.95
+    ],
+    "distances_mm": {
+      "FB1": 8.74,
+      "C_VDDA": 5.81,
+      "C_VDDA_HF": 3.03,
+      "R_ADC": 11.61,
+      "C_ADC": 8.71,
+      "D_CLAMP": 5.98
+    },
+    "soil_adc_trace_length_mm": 12.72,
+    "vdda_3v3a_trace_length_mm": 9.32
+  },
+  "silkscreen_info": {
+    "placed_refdes_count": 76,
+    "skipped_refdes": [],
+    "b_silk_placed_blocks": 9,
+    "b_silk_hole_crossings_0p9mm": 0
+  },
+  "tht_assembly_audit_summary": {
+    "assembly_counts": {
+      "SMD": 44,
+      "THT": 31,
+      "NPTH": 4,
+      "MIXED": 1,
+      "DNP": 0
+    },
+    "hand_access": "CLEAR",
+    "hand_checked_joints": 80,
+    "wave_access_5_0": "CLEAR",
+    "j_usb_shell_access": "CLEAR",
+    "lead_budget_families_passed": 14,
+    "lead_budget_families_total": 14,
+    "all_lead_budgets_passed": true
+  },
+  "spice_errors": 0,
+  "dfm_all_checks_passed": true
+}

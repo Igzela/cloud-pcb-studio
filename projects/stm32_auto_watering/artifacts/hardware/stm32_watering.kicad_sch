@@ -1,10 +1,10 @@
 (kicad_sch (version 20231120) (generator "cloud_pcb.kicad_sch_export") (generator_version "1.0")
-  (uuid 30738938-4b04-5aac-bdb8-2e966a582f0d)
+  (uuid 807f36cc-4664-5e00-96dc-82f159bb60ef)
   (paper "A0")
   (title_block
-    (title "STM32 Potted Plant Auto Watering System (Rev 2.0 High-THT)")
+    (title "STM32 Potted Plant Auto Watering System (Rev 2.1 High-THT)")
     (date "2027-01-02")
-    (rev "v2.0")
+    (rev "v2.1")
     (company "Changchun University of Science and Technology")
   )
   (lib_symbols
@@ -769,15 +769,15 @@
       )
       (symbol "stm32_watering_TO-92-3_Inline_Wide_P2.54mm_1_1"
         (pin input line (at -7.62 0 0) (length 2.54)
-          (name "G" (effects (font (size 1.016 1.016))))
+          (name "B" (effects (font (size 1.016 1.016))))
           (number "2" (effects (font (size 1.016 1.016))))
         )
         (pin passive line (at 0 5.08 270) (length 2.54)
-          (name "D" (effects (font (size 1.016 1.016))))
+          (name "C" (effects (font (size 1.016 1.016))))
           (number "3" (effects (font (size 1.016 1.016))))
         )
         (pin passive line (at 0 -5.08 90) (length 2.54)
-          (name "S" (effects (font (size 1.016 1.016))))
+          (name "E" (effects (font (size 1.016 1.016))))
           (number "1" (effects (font (size 1.016 1.016))))
         )
       )
@@ -1047,7 +1047,7 @@
     (pin "S4" (uuid f9b3f9d2-f775-5919-951b-8362e79cc4ea))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "J_USB") (unit 1)
         )
       )
@@ -1171,7 +1171,7 @@
     (pin "2" (uuid e41dcc65-c89e-56a8-abe5-3885f84f8984))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_CC1") (unit 1)
         )
       )
@@ -1217,7 +1217,7 @@
     (pin "2" (uuid 27c41cef-4b74-545b-a4f2-09106cced660))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_CC2") (unit 1)
         )
       )
@@ -1263,7 +1263,7 @@
     (pin "2" (uuid 4d386744-6648-5efe-88e7-47943ea76674))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_LED_PWR") (unit 1)
         )
       )
@@ -1306,7 +1306,7 @@
     (pin "2" (uuid be7224b1-18e1-58f1-949e-a178a3cf5dff))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "LED_PWR") (unit 1)
         )
       )
@@ -1349,7 +1349,7 @@
     (pin "2" (uuid 0623e2ac-fbfa-5c8d-b380-ad4aa1faec2e))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "F1") (unit 1)
         )
       )
@@ -1392,7 +1392,7 @@
     (pin "2" (uuid e3e26d64-e318-56cd-b08b-a2a5938b79b8))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "D_OR_USB") (unit 1)
         )
       )
@@ -1435,7 +1435,7 @@
     (pin "2" (uuid 67735a3a-7057-5ea1-b569-2abc53004a22))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "J_PWR_5V") (unit 1)
         )
       )
@@ -1478,7 +1478,7 @@
     (pin "2" (uuid b371170a-f85d-50bd-81a0-bf24a59dd2e3))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "D_OR_AUX") (unit 1)
         )
       )
@@ -1521,7 +1521,7 @@
     (pin "2" (uuid 5b136821-1559-54a0-a9be-73ef83bdde92))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "F2") (unit 1)
         )
       )
@@ -1564,7 +1564,7 @@
     (pin "2" (uuid 3b7861c6-8abb-582c-b7f1-5acbe34c187c))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "D_TVS") (unit 1)
         )
       )
@@ -1607,7 +1607,7 @@
     (pin "2" (uuid 8fa089e5-1ead-5f48-8da2-df030c58d959))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_BULK1") (unit 1)
         )
       )
@@ -1650,7 +1650,7 @@
     (pin "2" (uuid 543c12a3-f76a-5f59-89f0-7d7d83a750ab))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_BULK2") (unit 1)
         )
       )
@@ -1696,7 +1696,7 @@
     (pin "2" (uuid 6aa78e98-4a64-5296-b00c-13d43dc5f314))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_BULK_HF") (unit 1)
         )
       )
@@ -1743,7 +1743,7 @@
     (pin "1" (uuid 37f874ee-f8a0-5695-b1df-f8519e865de9))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "U2") (unit 1)
         )
       )
@@ -1795,7 +1795,7 @@
     (pin "2" (uuid c0eaf28b-83c6-5400-af7f-7e9e5fa81dfa))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_IN") (unit 1)
         )
       )
@@ -1841,7 +1841,7 @@
     (pin "2" (uuid 1a05f126-748c-5df3-858a-63f9e840659b))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_IN_HF") (unit 1)
         )
       )
@@ -1884,7 +1884,7 @@
     (pin "2" (uuid eea7c8ca-d0e0-532c-80f8-bbdd70f9482f))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_OUT") (unit 1)
         )
       )
@@ -1930,7 +1930,7 @@
     (pin "2" (uuid a1b7c5e9-3ceb-521a-b26c-1cbadffacaa3))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_OUT_HF") (unit 1)
         )
       )
@@ -1974,7 +1974,7 @@
     (pin "3" (uuid 5cd7dacd-363e-5b5f-9079-c23d06bff5b2))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "J_SOIL") (unit 1)
         )
       )
@@ -2029,7 +2029,7 @@
     (pin "2" (uuid b3cfefe0-b74e-58b2-b318-d0c9295f7949))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_SOIL_PU") (unit 1)
         )
       )
@@ -2075,7 +2075,7 @@
     (pin "2" (uuid 4a036925-57a4-5684-a528-1dd3e956119c))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_ADC") (unit 1)
         )
       )
@@ -2121,7 +2121,7 @@
     (pin "2" (uuid 3f06b3ae-e491-5402-ba36-c9e1280077bc))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_ADC") (unit 1)
         )
       )
@@ -2168,7 +2168,7 @@
     (pin "3" (uuid 02ab5c98-6ea2-5482-a709-75107aa96744))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "D_CLAMP") (unit 1)
         )
       )
@@ -2223,7 +2223,7 @@
     (pin "2" (uuid 9522bb59-5c45-5c67-980d-8d9e1068b476))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "FB1") (unit 1)
         )
       )
@@ -2269,7 +2269,7 @@
     (pin "2" (uuid 45260661-6279-5f7c-b0e3-635eeb704851))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_VDDA") (unit 1)
         )
       )
@@ -2315,7 +2315,7 @@
     (pin "2" (uuid 75c0db8b-8388-5fcd-adf2-f37dbb94aced))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_VDDA_HF") (unit 1)
         )
       )
@@ -2407,7 +2407,7 @@
     (pin "24" (uuid 05a5f759-2ac2-5505-95db-d62e109930c6))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "U1") (unit 1)
         )
       )
@@ -2720,7 +2720,7 @@
     (pin "2" (uuid 7029b968-01c7-5fbe-a60c-04e84bde2986))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "Y1") (unit 1)
         )
       )
@@ -2766,7 +2766,7 @@
     (pin "2" (uuid a4953324-99d5-5db7-bca4-4006ca2b3bcd))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_HSE1") (unit 1)
         )
       )
@@ -2812,7 +2812,7 @@
     (pin "2" (uuid f61e9463-b84b-5140-9f75-27d7a64c86b6))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_HSE2") (unit 1)
         )
       )
@@ -2858,7 +2858,7 @@
     (pin "2" (uuid dd49df34-f36b-5fca-a5e0-97938ddbf19e))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_RST") (unit 1)
         )
       )
@@ -2904,7 +2904,7 @@
     (pin "2" (uuid 7522b183-5194-5d06-a502-10b096975086))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_RST") (unit 1)
         )
       )
@@ -2949,7 +2949,7 @@
     (pin "4" (uuid 67d1ba56-4cbf-5c81-aa37-0b213b411b78))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "SW_RST") (unit 1)
         )
       )
@@ -3013,7 +3013,7 @@
     (pin "2" (uuid a811e490-568e-523e-b430-ff15aa0bff7d))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_VDD1") (unit 1)
         )
       )
@@ -3059,7 +3059,7 @@
     (pin "2" (uuid 9ab05007-7f73-5607-a0c5-b0ddf33cb5d9))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_VDD2") (unit 1)
         )
       )
@@ -3105,7 +3105,7 @@
     (pin "2" (uuid 9a331fce-9b6c-57b0-90fb-fcd91224cb4f))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_VDD3") (unit 1)
         )
       )
@@ -3151,7 +3151,7 @@
     (pin "2" (uuid 7b884ff0-e87d-590d-8bdc-efcc8fad336a))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_BOOT0") (unit 1)
         )
       )
@@ -3197,7 +3197,7 @@
     (pin "2" (uuid 6dc6eb89-6250-55a7-a4d9-901b20bae726))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_BOOT1") (unit 1)
         )
       )
@@ -3242,7 +3242,7 @@
     (pin "4" (uuid b754612d-4741-5f85-b130-6084775ff35d))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "J_OLED") (unit 1)
         )
       )
@@ -3306,7 +3306,7 @@
     (pin "2" (uuid d45db21f-980a-5364-b139-11253aba142e))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_SCL") (unit 1)
         )
       )
@@ -3352,7 +3352,7 @@
     (pin "2" (uuid c4239b3a-7bab-5d1c-97ec-3cec1bb41f24))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_SDA") (unit 1)
         )
       )
@@ -3397,7 +3397,7 @@
     (pin "4" (uuid 61e7aa19-5431-5724-a0d7-6d41a10d421c))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "J_SWD") (unit 1)
         )
       )
@@ -3459,7 +3459,7 @@
     (pin "3" (uuid 33561614-1c86-5efc-a1aa-daf4fb640f45))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "J_UART") (unit 1)
         )
       )
@@ -3514,7 +3514,7 @@
     (pin "2" (uuid b54e5fab-5029-5cca-8cdb-b5d0d57dca47))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_LED_RUN") (unit 1)
         )
       )
@@ -3557,7 +3557,7 @@
     (pin "2" (uuid 4127b47c-9775-58b8-a5de-a7e90eb4cda3))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "LED_RUN") (unit 1)
         )
       )
@@ -3603,7 +3603,7 @@
     (pin "2" (uuid 9d5bd630-215c-5be7-91d4-a1606b90dbde))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_LED_AUTO") (unit 1)
         )
       )
@@ -3646,7 +3646,7 @@
     (pin "2" (uuid 88e319ba-f6eb-579a-967e-648dd5307921))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "LED_AUTO") (unit 1)
         )
       )
@@ -3692,7 +3692,7 @@
     (pin "2" (uuid f5b920d6-6f5e-5652-be1c-68f9b8b1d93a))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_LED_DRY") (unit 1)
         )
       )
@@ -3735,7 +3735,7 @@
     (pin "2" (uuid fc4f3280-3033-5497-9407-bb27f251d0a4))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "LED_DRY") (unit 1)
         )
       )
@@ -3780,7 +3780,7 @@
     (pin "4" (uuid 8128f9b5-244c-595f-9f11-9e2294d24556))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "SW_SET") (unit 1)
         )
       )
@@ -3844,7 +3844,7 @@
     (pin "2" (uuid 974db9d9-b1f1-517c-a67c-7c79d4b053e5))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_KEY_SET") (unit 1)
         )
       )
@@ -3890,7 +3890,7 @@
     (pin "2" (uuid bae72cd5-289a-504a-aa79-1267f48cc71a))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_KEY_SET") (unit 1)
         )
       )
@@ -3935,7 +3935,7 @@
     (pin "4" (uuid 07ee6cba-ad37-59b1-97c5-b4043a26a939))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "SW_UP") (unit 1)
         )
       )
@@ -3999,7 +3999,7 @@
     (pin "2" (uuid 75e09b69-f8a6-57a9-86dc-271b4cb3c180))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_KEY_UP") (unit 1)
         )
       )
@@ -4045,7 +4045,7 @@
     (pin "2" (uuid 0b082706-0fae-5fbd-941c-af94d05ce085))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_KEY_UP") (unit 1)
         )
       )
@@ -4090,7 +4090,7 @@
     (pin "4" (uuid 498f9589-0914-557e-9205-880bdffd0357))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "SW_DOWN") (unit 1)
         )
       )
@@ -4154,7 +4154,7 @@
     (pin "2" (uuid f790b2c7-b946-57fe-93c7-3f0d9f2dc2ee))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_KEY_DOWN") (unit 1)
         )
       )
@@ -4200,7 +4200,7 @@
     (pin "2" (uuid 65d45893-fe4b-554b-bff7-4e4de182c6b2))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_KEY_DOWN") (unit 1)
         )
       )
@@ -4245,7 +4245,7 @@
     (pin "4" (uuid 5bc2c6a8-9ca6-5c63-9b2e-f1c473864fbe))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "SW_MANUAL") (unit 1)
         )
       )
@@ -4309,7 +4309,7 @@
     (pin "2" (uuid efdf147d-8ee8-5042-8ce2-0d85c275e055))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_KEY_MANUAL") (unit 1)
         )
       )
@@ -4355,7 +4355,7 @@
     (pin "2" (uuid 31fda3a4-743a-5102-a2c4-b2489766540d))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_KEY_MANUAL") (unit 1)
         )
       )
@@ -4398,7 +4398,7 @@
     (pin "2" (uuid 745e085c-2eed-5d45-b74c-1607f909890a))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "BZ1") (unit 1)
         )
       )
@@ -4441,7 +4441,7 @@
     (pin "2" (uuid ef835f09-d9f9-5dfa-b6c1-a9ffb4fe2758))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "D_BZ") (unit 1)
         )
       )
@@ -4471,7 +4471,7 @@
     (property "Reference" "Q2" (at 139.7 546.1 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Value" "2N7000" (at 139.7 556.26 0)
+    (property "Value" "S8050" (at 139.7 556.26 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Footprint" "stm32_watering:TO-92-3_Inline_Wide_P2.54mm" (at 139.7 551.18 0)
@@ -4485,7 +4485,7 @@
     (pin "1" (uuid fb039512-3f1b-52cf-93e3-31ecada00834))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "Q2") (unit 1)
         )
       )
@@ -4524,7 +4524,7 @@
     (property "Reference" "R_BZ_G" (at 40.64 581.66 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Value" "100R" (at 40.64 591.82 0)
+    (property "Value" "1k" (at 40.64 591.82 0)
       (effects (font (size 1.27 1.27)))
     )
     (property "Footprint" "stm32_watering:R_0603" (at 40.64 586.74 0)
@@ -4533,14 +4533,14 @@
     (property "Datasheet" "~" (at 40.64 586.74 0)
       (effects (font (size 1.27 1.27)) hide)
     )
-    (property "LCSC" "C22775" (at 40.64 586.74 0)
+    (property "LCSC" "C21190" (at 40.64 586.74 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (pin "1" (uuid 16bb67b5-64d0-59ab-b653-06da217747bd))
     (pin "2" (uuid 24a582d1-1fa0-5043-8415-5e1db56c1ec0))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_BZ_G") (unit 1)
         )
       )
@@ -4586,7 +4586,7 @@
     (pin "2" (uuid cead3b3b-ad78-5a92-b18a-fa5d00f723c0))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_BZ_PD") (unit 1)
         )
       )
@@ -4632,7 +4632,7 @@
     (pin "2" (uuid 06bb90ed-1d57-53e5-9bc5-79f39729b6ed))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_GATE") (unit 1)
         )
       )
@@ -4678,7 +4678,7 @@
     (pin "2" (uuid 60a6fd2e-8e84-55f8-a3fc-14d5e890666a))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_GPD") (unit 1)
         )
       )
@@ -4722,7 +4722,7 @@
     (pin "3" (uuid 01ec87ca-e15c-576f-a5f3-efa3cf0b4fe4))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "Q1") (unit 1)
         )
       )
@@ -4774,7 +4774,7 @@
     (pin "2" (uuid 4f3958b4-c2c1-5bbf-aefb-989ced6ff839))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "D_FLY") (unit 1)
         )
       )
@@ -4820,7 +4820,7 @@
     (pin "2" (uuid dce86b02-173a-572b-be90-168f5948f943))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_SNUB") (unit 1)
         )
       )
@@ -4866,7 +4866,7 @@
     (pin "2" (uuid 63ff869b-abae-5531-8ccb-bb49dcd15812))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "C_SNUB") (unit 1)
         )
       )
@@ -4912,7 +4912,7 @@
     (pin "2" (uuid d481f519-0175-5b36-b3c8-7ed61fbfc847))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "R_LED_PUMP") (unit 1)
         )
       )
@@ -4955,7 +4955,7 @@
     (pin "2" (uuid 1a29d989-d8d3-5f10-b4d6-d33e84064e6e))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "LED_PUMP") (unit 1)
         )
       )
@@ -4998,7 +4998,7 @@
     (pin "2" (uuid be2515ac-bf6d-5588-b482-177b8d223f6d))
     (instances
       (project "stm32_watering"
-        (path "/30738938-4b04-5aac-bdb8-2e966a582f0d"
+        (path "/807f36cc-4664-5e00-96dc-82f159bb60ef"
           (reference "J_PUMP") (unit 1)
         )
       )
@@ -5090,8 +5090,8 @@
     (path "/727621b5-2c07-5e91-ada5-1de8610fc28f" (reference "C_KEY_MANUAL") (unit 1) (value "100nF") (footprint "stm32_watering:C_0603"))
     (path "/8cdeb0bf-cd1a-541b-b95f-c16e258ab0d5" (reference "BZ1") (unit 1) (value "TMB12A05") (footprint "stm32_watering:Buzzer_12x9.5mm_P7.60mm"))
     (path "/7d6567b2-1979-586e-86cd-dec0848d2c05" (reference "D_BZ") (unit 1) (value "1N5819") (footprint "stm32_watering:D_DO-41_P10.16mm_Horizontal"))
-    (path "/c06c7b6e-5393-51c1-96ce-7f1bd3015593" (reference "Q2") (unit 1) (value "2N7000") (footprint "stm32_watering:TO-92-3_Inline_Wide_P2.54mm"))
-    (path "/dccafa36-1146-5823-9506-0fba6b463a06" (reference "R_BZ_G") (unit 1) (value "100R") (footprint "stm32_watering:R_0603"))
+    (path "/c06c7b6e-5393-51c1-96ce-7f1bd3015593" (reference "Q2") (unit 1) (value "S8050") (footprint "stm32_watering:TO-92-3_Inline_Wide_P2.54mm"))
+    (path "/dccafa36-1146-5823-9506-0fba6b463a06" (reference "R_BZ_G") (unit 1) (value "1k") (footprint "stm32_watering:R_0603"))
     (path "/2006b27b-cb3a-5e0e-a2e3-1d0f188c142c" (reference "R_BZ_PD") (unit 1) (value "10k") (footprint "stm32_watering:R_0603"))
     (path "/7a665ac2-cccb-5268-9d0a-41c16e038c8a" (reference "R_GATE") (unit 1) (value "100R") (footprint "stm32_watering:R_0603"))
     (path "/2fcc413d-77b8-5156-b7e1-5c2329c5bcc6" (reference "R_GPD") (unit 1) (value "10k") (footprint "stm32_watering:R_0603"))

@@ -1,7 +1,7 @@
 {
   "project": "基于 STM32 的盆栽自动浇水系统设计",
   "board": "stm32_watering",
-  "revision": "v2.0",
+  "revision": "v2.1",
   "board_size_mm": [
     85.0,
     60.0
@@ -19,11 +19,11 @@
     "extended_lines": 2,
     "market_tht_lines": 20,
     "total_solder_joints_smd": 152,
-    "onboard_parts_1x_usd": 4.09,
-    "onboard_parts_1x_rmb": 29.42,
-    "onboard_parts_5x_rmb": 147.08,
-    "jlcpcb_pcba_5x_ref_usd": 37.22,
-    "jlcpcb_pcba_5x_ref_rmb": 267.98
+    "onboard_parts_1x_usd": 4.06,
+    "onboard_parts_1x_rmb": 29.23,
+    "onboard_parts_5x_rmb": 146.16,
+    "jlcpcb_pcba_5x_ref_usd": 37.09,
+    "jlcpcb_pcba_5x_ref_rmb": 267.06
   },
   "pcb_fabrication_estimate": {
     "spec": "85.0 x 60.0 mm, 4-layer JLC04161H-7628, 1.6 mm FR4, 1oz/0.5oz, ENIG, qty=5 pcs (<=100x100 promo tier)",
@@ -144,11 +144,10 @@
     },
     {
       "refdes": [
-        "R_GATE",
-        "R_BZ_G"
+        "R_GATE"
       ],
-      "qty": 2,
-      "role": "Gate Drive Resistor (1%)",
+      "qty": 1,
+      "role": "MOSFET Gate Drive Resistor (1%)",
       "value": "100R",
       "package": "0603",
       "mpn": "0603WAF1000T5E",
@@ -156,13 +155,13 @@
       "jlcpcb_tier": "Basic",
       "stock": 11248464,
       "unit_price_usd": 0.0026,
-      "ext_price_usd": 0.0052,
+      "ext_price_usd": 0.0026,
       "unit_price_rmb": 0.019,
-      "ext_price_rmb": 0.037,
+      "ext_price_rmb": 0.019,
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "MOSFET gate damping resistors (SMD)"
+      "notes": "IRLZ44N gate damping resistor (SMD)"
     },
     {
       "refdes": [
@@ -211,9 +210,10 @@
       "refdes": [
         "R_ADC",
         "R_LED_DRY",
-        "R_LED_PUMP"
+        "R_LED_PUMP",
+        "R_BZ_G"
       ],
-      "qty": 3,
+      "qty": 4,
       "role": "Resistor 1k (1%)",
       "value": "1k",
       "package": "0603",
@@ -222,13 +222,13 @@
       "jlcpcb_tier": "Basic",
       "stock": 24277749,
       "unit_price_usd": 0.002,
-      "ext_price_usd": 0.006,
+      "ext_price_usd": 0.008,
       "unit_price_rmb": 0.014,
-      "ext_price_rmb": 0.043,
+      "ext_price_rmb": 0.058,
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "ADC anti-alias R & red/yellow LED current limiting (SMD)"
+      "notes": "ADC anti-alias R, LED limiting & S8050 base drive (Ib=2.6mA @ 3.3V) (SMD)"
     },
     {
       "refdes": [
@@ -301,7 +301,7 @@
       "solder_joints_each": 2,
       "in_basic_preferred_csv": true,
       "source": "data/jlcpcb-basic-preferred.csv",
-      "notes": "Reset/BOOT/gate pulldowns & key pull-ups (SMD)"
+      "notes": "Reset/BOOT/gate/base pulldowns & key pull-ups (SMD)"
     },
     {
       "refdes": [
@@ -468,21 +468,21 @@
         "Q2"
       ],
       "qty": 1,
-      "role": "N-MOSFET TO-92 Buzzer Switch (60V/200mA)",
-      "value": "2N7000",
+      "role": "NPN BJT TO-92 Buzzer Switch (25V/500mA)",
+      "value": "S8050",
       "package": "TO-92-3_Inline_Wide_P2.54mm",
-      "mpn": "2N7000 (TO-92-3)",
+      "mpn": "S8050 (TO-92-3)",
       "lcsc_code": "EXT/MKT",
       "jlcpcb_tier": "Market/THT",
       "stock": null,
-      "unit_price_usd": 0.05,
-      "ext_price_usd": 0.05,
-      "unit_price_rmb": 0.36,
-      "ext_price_rmb": 0.36,
+      "unit_price_usd": 0.025,
+      "ext_price_usd": 0.025,
+      "unit_price_rmb": 0.18,
+      "ext_price_rmb": 0.18,
       "solder_joints_each": 3,
       "in_basic_preferred_csv": false,
       "source": "extended_or_market_estimate",
-      "notes": "Pin 1=Source, 2=Gate, 3=Drain; check Vgs(th) margin at 3.3V gate drive"
+      "notes": "Pin 1=Emitter, 2=Base, 3=Collector; Ib=2.6mA via 1k Rb saturates Ic=30mA (Vce_sat<=0.15V)"
     },
     {
       "refdes": [

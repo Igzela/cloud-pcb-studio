@@ -196,9 +196,30 @@ class PottedSoilPlant:
 
 
 def setup_mpl_style() -> None:
+    import tempfile
+    from matplotlib import font_manager as fm
+
+    cache_dir = Path(tempfile.gettempdir()) / "noto_cjk_sc_mpl"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    ttc_specs = [
+        (Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"), cache_dir / "NotoSansCJKsc-Regular.otf"),
+        (Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"), cache_dir / "NotoSansCJKsc-Bold.otf"),
+    ]
+    loaded_any = False
+    for ttc_path, out_otf in ttc_specs:
+        if not out_otf.exists() and ttc_path.exists():
+            from fontTools.ttLib import TTCollection
+            tc = TTCollection(str(ttc_path))
+            tc.fonts[2].save(str(out_otf))
+        if out_otf.exists():
+            fm.fontManager.addfont(str(out_otf))
+            loaded_any = True
+
     plt.rcParams.update(
         {
-            "font.family": "DejaVu Sans",
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Noto Sans CJK SC", "DejaVu Sans"] if loaded_any else ["DejaVu Sans"],
+            "axes.unicode_minus": False,
             "font.size": 9.5,
             "axes.titlesize": 10.5,
             "axes.titleweight": "bold",
@@ -209,7 +230,7 @@ def setup_mpl_style() -> None:
             "legend.fontsize": 8.0,
             "figure.facecolor": "white",
             "axes.facecolor": "#FAFBFD",
-            "savefig.dpi": 200,
+            "savefig.dpi": 300,
             "savefig.bbox": "tight",
         }
     )
@@ -282,48 +303,48 @@ def run_exp1_calibration(lib: ctypes.CDLL) -> Dict:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
     fig.suptitle(
-        "SIL Experiment 1: Two-Point Relative Calibration & Soil ADC Filtering\n"
-        "(Compiled C Firmware Core via ctypes -- Software-in-the-Loop Simulation)",
+        "SIL 实验 1：两点相对标定与土壤 ADC 复合滤波性能\n"
+        "（基于 ctypes 调用编译后 C 固件核心的软件在环仿真）",
         fontsize=11,
         fontweight="bold",
         y=1.02,
     )
 
-    ax1.plot(adc_vals, inv_pct, color="#1F77B4", lw=2.2, label="Capacitive (dry=3100, wet=1350)")
-    ax1.plot(adc_vals, norm_pct, color="#7F7F7F", lw=1.4, ls="--", label="Normal polarity (dry=1000, wet=3000)")
-    ax1.axvspan(0, ADC_FAULT_LOW, color="#D62728", alpha=0.18, label="Short-GND fault (<=50)")
-    ax1.axvspan(ADC_FAULT_HIGH, 4095, color="#FF7F0E", alpha=0.20, label="Open/VDD fault (>=4045)")
+    ax1.plot(adc_vals, inv_pct, color="#1F77B4", lw=2.2, label="电容式反相标定（dry=3100，wet=1350）")
+    ax1.plot(adc_vals, norm_pct, color="#7F7F7F", lw=1.4, ls="--", label="正极性参考（dry=1000，wet=3000）")
+    ax1.axvspan(0, ADC_FAULT_LOW, color="#D62728", alpha=0.18, label="对地短路故障区（≤50）")
+    ax1.axvspan(ADC_FAULT_HIGH, 4095, color="#FF7F0E", alpha=0.20, label="开路/接电源故障区（≥4045）")
     ax1.scatter([ADC_WET_DEFAULT, ADC_DRY_DEFAULT], [100.0, 0.0], color="#1F77B4", s=55, zorder=5)
-    ax1.annotate("Wet cal\n(1350, 100%)", (ADC_WET_DEFAULT, 100.0), xytext=(1640, 92),
+    ax1.annotate("湿态标定点\n(1350, 100%)", (ADC_WET_DEFAULT, 100.0), xytext=(1640, 90),
                  arrowprops=dict(arrowstyle="->", color="#1F77B4"), fontsize=8)
-    ax1.annotate("Dry cal\n(3100, 0%)", (ADC_DRY_DEFAULT, 0.0), xytext=(2980, 16),
+    ax1.annotate("干态标定点\n(3100, 0%)", (ADC_DRY_DEFAULT, 0.0), xytext=(2940, 16),
                  arrowprops=dict(arrowstyle="->", color="#1F77B4"), fontsize=8)
-    ax1.set_xlabel("12-bit ADC Reading (LSB)")
-    ax1.set_ylabel("Moisture Reference Value (%)")
-    ax1.set_title("(a) Linear Two-Point Calibration & Fault Bands")
+    ax1.set_xlabel("12 位 ADC 采样值 (LSB)")
+    ax1.set_ylabel("土壤湿度相对参考值 (%)")
+    ax1.set_title("(a) 线性两点标定曲线与故障判据区")
     ax1.set_xlim(0, 4095)
     ax1.set_ylim(-5, 108)
     ax1.legend(loc="center left", bbox_to_anchor=(0.01, 0.35), framealpha=0.92, fontsize=7.6)
 
-    ax2.plot(t_arr, raw_adc_arr, color="#B0BEC5", lw=1.0, alpha=0.9, label=f"Raw ADC (RMSE={raw_rmse:.1f} LSB)")
-    ax2.plot(t_arr, med_adc_arr, color="#FF9800", lw=1.3, ls="-.", alpha=0.85, label="After 8-sample median")
-    ax2.plot(t_arr, filt_adc_arr, color="#0D47A1", lw=2.2, label=f"Median+4-MA (RMSE={filt_rmse:.1f} LSB)")
-    ax2.plot(t_arr, true_adc, color="#2E7D32", lw=1.2, ls="--", label="Ideal noiseless ADC")
-    ax2.annotate("EMI spikes\nrejected", xy=(2.3, 4095), xytext=(2.8, 3550),
+    ax2.plot(t_arr, raw_adc_arr, color="#B0BEC5", lw=1.0, alpha=0.9, label=f"原始 ADC（RMSE={raw_rmse:.1f} LSB）")
+    ax2.plot(t_arr, med_adc_arr, color="#FF9800", lw=1.3, ls="-.", alpha=0.85, label="8 点中值滤波输出")
+    ax2.plot(t_arr, filt_adc_arr, color="#0D47A1", lw=2.2, label=f"中值+4 点滑窗（RMSE={filt_rmse:.1f} LSB）")
+    ax2.plot(t_arr, true_adc, color="#2E7D32", lw=1.2, ls="--", label="理想无噪 ADC 真值")
+    ax2.annotate("EMI 尖峰被抑制", xy=(2.3, 4095), xytext=(2.8, 3550),
                  arrowprops=dict(arrowstyle="->", color="#C62828"), fontsize=7.8, color="#C62828")
     ax2.text(
         0.03,
         0.05,
-        f"Total RMSE drop: {reduction_pct:.1f}% (vs spikes+Gauss)\n"
-        f"Gauss-only RMSE: {raw_gauss_rmse:.1f} -> {filt_rmse:.1f} LSB ({gauss_reduction_pct:.1f}%)\n"
-        f"Step settling (<=40 LSB): {settle_t:.1f} s (<=1.0 s req.)",
+        f"总 RMSE 降幅：{reduction_pct:.1f}%（含尖峰+高斯噪声）\n"
+        f"纯高斯 RMSE：{raw_gauss_rmse:.1f} → {filt_rmse:.1f} LSB（降幅 {gauss_reduction_pct:.1f}%）\n"
+        f"阶跃稳定时间（≤40 LSB）：{settle_t:.1f} s（要求 ≤1.0 s）",
         transform=ax2.transAxes,
         fontsize=7.7,
         bbox=dict(boxstyle="round,pad=0.35", facecolor="white", edgecolor="#90A4AE", alpha=0.92),
     )
-    ax2.set_xlabel("Time (s)")
-    ax2.set_ylabel("ADC Code (LSB)")
-    ax2.set_title("(b) 8-Median + 4-MA Filter Response (fs = 10 Hz)")
+    ax2.set_xlabel("时间 (s)")
+    ax2.set_ylabel("ADC 码值 (LSB)")
+    ax2.set_title("(b) 8 点中值 + 4 点滑窗滤波响应（fs = 10 Hz）")
     ax2.set_ylim(-120, 4250)
     ax2.legend(loc="upper right", framealpha=0.92, fontsize=7.6)
 
@@ -515,8 +536,8 @@ def run_exp2_pulse_sweep(lib: ctypes.CDLL) -> Dict:
     ax_bar = fig.add_subplot(gs[:, 1])
 
     fig.suptitle(
-        "SIL Experiment 2: Intermittent Pulse-Soak Duration Sweep (Fixed soak_sec = 15 s)\n"
-        "(Compiled C FSM + Two-Compartment Soil Infiltration Model, q_pump = 2.6 %/s, tau_inf = 10 s)",
+        "SIL 实验 2：间歇脉冲浇水时长参数扫描（固定渗透等待 soak_sec = 15 s）\n"
+        "（编译后 C 状态机 + 双室土壤渗透模型，q_pump = 2.6 %/s，τ_inf = 10 s）",
         fontsize=11,
         fontweight="bold",
         y=0.99,
@@ -527,17 +548,17 @@ def run_exp2_pulse_sweep(lib: ctypes.CDLL) -> Dict:
         met = next(r for r in pulse_rows if r["pulse_sec"] == p)
         lw = 2.6 if p == 5 else 1.7
         lbl = (
-            f"pulse={p}s (m0=25%: +{met['overshoot_above_70_pct']:.1f}%, "
-            f"ens mean +{met['ensemble_mean_overshoot_pct']:.1f}%, {met['pulse_count']}p)"
+            f"脉冲={p} s（m0=25%：+{met['overshoot_above_70_pct']:.1f}%，"
+            f"系综均值 +{met['ensemble_mean_overshoot_pct']:.1f}%，{met['pulse_count']} 次）"
         )
         ax_m.plot(tr["t"], tr["m_true"], color=colors[p], lw=lw, label=lbl)
 
-    ax_m.axhline(70, color="#1565C0", ls="--", lw=1.2, label="high_th = 70%")
-    ax_m.axhline(30, color="#AD1457", ls=":", lw=1.2, label="low_th = 30%")
+    ax_m.axhline(70, color="#1565C0", ls="--", lw=1.2, label="上限阈值 high_th = 70%")
+    ax_m.axhline(30, color="#AD1457", ls=":", lw=1.2, label="下限阈值 low_th = 30%")
     ax_m.axhspan(70, 102, color="#FFCDD2", alpha=0.22)
-    ax_m.text(126, 93.0, "Overshoot zone (>70%)", color="#B71C1C", fontsize=8.2, fontweight="bold")
-    ax_m.set_ylabel("True Soil Moisture (%)")
-    ax_m.set_title("(a) Representative Trajectory (m_init = 25%)")
+    ax_m.text(124, 93.0, "过冲区 (>70%)", color="#B71C1C", fontsize=8.3, fontweight="bold")
+    ax_m.set_ylabel("真实土壤湿度 (%)")
+    ax_m.set_title("(a) 典型湿度轨迹对比（初始 m_init = 25%）")
     ax_m.set_xlim(0, 195)
     ax_m.set_ylim(20, 102)
     ax_m.legend(loc="lower right", fontsize=7.2, framealpha=0.93)
@@ -550,9 +571,9 @@ def run_exp2_pulse_sweep(lib: ctypes.CDLL) -> Dict:
                           color=colors[p], alpha=0.82)
     ax_p.set_yticks([0.46, 1.46, 2.46, 3.46])
     ax_p.set_yticklabels(["12 s", "8 s", "5 s *", "2 s"])
-    ax_p.set_xlabel("Time (s)")
-    ax_p.set_ylabel("Pulse Width")
-    ax_p.set_title("(b) Pump Gate Pulses (PA1 HIGH)")
+    ax_p.set_xlabel("时间 (s)")
+    ax_p.set_ylabel("单次脉宽")
+    ax_p.set_title("(b) 水泵驱动脉冲序列（PA1 高电平）")
     ax_p.set_ylim(0, 4.0)
 
     x = np.arange(len(pulse_candidates))
@@ -561,10 +582,10 @@ def run_exp2_pulse_sweep(lib: ctypes.CDLL) -> Dict:
     ens_max_ov = [r["ensemble_max_overshoot_pct"] for r in pulse_rows]
     ens_stop_s = [r["ensemble_mean_stop_sec"] for r in pulse_rows]
 
-    b1 = ax_bar.bar(x - w, ens_mean_ov, width=w, color="#FB8C00", label="Mean overshoot (%, m0=15..29%)")
-    b2 = ax_bar.bar(x, ens_max_ov, width=w, color="#D32F2F", label="Worst-case overshoot (%)")
+    b1 = ax_bar.bar(x - w, ens_mean_ov, width=w, color="#FB8C00", label="系综平均过冲 (%, m0=15..29%)")
+    b2 = ax_bar.bar(x, ens_max_ov, width=w, color="#D32F2F", label="最恶劣过冲 (%)")
     b3 = ax_bar.bar(x + w, [t / 4.0 for t in ens_stop_s], width=w, color="#2E7D32",
-                    label="Mean stop time / 4 (s/4)")
+                    label="平均停止时间 / 4 (s/4)")
 
     for rect, val in zip(b1, ens_mean_ov):
         ax_bar.text(rect.get_x() + rect.get_width() / 2, rect.get_height() + 0.7, f"{val:.1f}%",
@@ -579,17 +600,17 @@ def run_exp2_pulse_sweep(lib: ctypes.CDLL) -> Dict:
     ax_bar.axvspan(1 - 0.44, 1 + 0.44, color="#C8E6C9", alpha=0.38, zorder=0)
     ax_bar.set_xticks(x)
     ax_bar.set_xticklabels([
-        f"{p} s\n({r['ensemble_mean_pulses']:.1f}p)"
+        f"{p} s\n({r['ensemble_mean_pulses']:.1f} 次)"
         for p, r in zip(pulse_candidates, pulse_rows)
     ])
-    ax_bar.set_xlabel("Single-Pulse Duration (mean pulses in parens)")
-    ax_bar.set_ylabel("Overshoot (%) or Stop Time / 4 (s/4)")
-    ax_bar.set_title("(c) 15-Case Ensemble Trade-off (Optimal: pulse = 5 s)")
+    ax_bar.set_xlabel("单次脉冲时长（括号内为平均脉冲次数）")
+    ax_bar.set_ylabel("过冲 (%) 或 停止时间 / 4 (s/4)")
+    ax_bar.set_title("(c) 15 组初值系综权衡（优选：pulse = 5 s）")
     ax_bar.set_ylim(0, max(max(ens_max_ov), max(ens_stop_s) / 4.0) + 12)
     ax_bar.legend(loc="upper left", fontsize=7.5, framealpha=0.92)
 
-    soak_note = "Soak sweep @ pulse=5s (ens mean ov / stop): " + "  |  ".join(
-        f"{r['soak_sec']}s: +{r['ensemble_mean_overshoot_pct']:.1f}% / {r['ensemble_mean_stop_sec']:.0f}s"
+    soak_note = "渗透等待扫描（固定 pulse=5 s，平均过冲 / 停止时间）：" + "  |  ".join(
+        f"{r['soak_sec']} s：+{r['ensemble_mean_overshoot_pct']:.1f}% / {r['ensemble_mean_stop_sec']:.0f} s"
         for r in soak_rows
     )
     fig.text(
@@ -691,47 +712,47 @@ def run_exp3_auto_cycle(lib: ctypes.CDLL) -> Dict:
         gridspec_kw={"height_ratios": [2.2, 0.9, 1.05], "hspace": 0.22},
     )
     fig.suptitle(
-        "SIL Experiment 3: Multi-Cycle Automatic Hysteresis (30%/70%), Pulse-Soak & RAM Dry-Alert Mute\n"
-        "(Compiled C Firmware Core via ctypes; accelerated k_evap = 0.004 /s for 2-cycle plot)",
+        "SIL 实验 3：多周期自动滞回控制（30%/70%）、间歇渗透与偏干告警临时静音\n"
+        "（编译后 C 固件核心仿真；为展示双周期，蒸发系数加速设为 k_evap = 0.004 /s）",
         fontsize=11,
         fontweight="bold",
         y=0.98,
     )
 
-    ax1.plot(t, m_true, color="#1565C0", lw=2.0, label="True soil moisture (%)")
-    ax1.plot(t, m_filt, color="#00ACC1", lw=1.2, ls="--", alpha=0.9, label="Filtered moisture ref (C core)")
-    ax1.axhline(70, color="#2E7D32", ls="--", lw=1.2, label="high_th = 70%")
-    ax1.axhline(30, color="#C62828", ls=":", lw=1.3, label="low_th = 30%")
-    ax1.axhspan(30, 70, color="#E8F5E9", alpha=0.45, label="Hysteresis deadband")
+    ax1.plot(t, m_true, color="#1565C0", lw=2.0, label="真实土壤湿度 (%)")
+    ax1.plot(t, m_filt, color="#00ACC1", lw=1.2, ls="--", alpha=0.9, label="滤波湿度参考值（C 核心）")
+    ax1.axhline(70, color="#2E7D32", ls="--", lw=1.2, label="上限 high_th = 70%")
+    ax1.axhline(30, color="#C62828", ls=":", lw=1.3, label="下限 low_th = 30%")
+    ax1.axhspan(30, 70, color="#E8F5E9", alpha=0.45, label="滞回死区")
     if ep2_mute_t is not None:
         ax1.axvline(ep2_mute_t, color="#6A1B9A", ls="-.", lw=1.2)
-        ax1.text(ep2_mute_t - 58, 82, "KEY_UP:\nMUTE", color="#6A1B9A", fontsize=8.0, fontweight="bold",
+        ax1.text(ep2_mute_t - 62, 82, "KEY_UP：\n临时静音", color="#6A1B9A", fontsize=8.0, fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#6A1B9A", alpha=0.88))
     if ep2_on_t is not None:
         ax1.axvline(ep2_on_t, color="#2E7D32", ls="-.", lw=1.2)
-        ax1.text(ep2_on_t + 6, 82, "AUTO-CLEAR\n(>low_th+3%)", color="#2E7D32", fontsize=7.6, fontweight="bold",
+        ax1.text(ep2_on_t + 6, 82, "自动恢复\n(>low_th+3%)", color="#2E7D32", fontsize=7.6, fontweight="bold",
                  bbox=dict(boxstyle="round,pad=0.2", facecolor="white", edgecolor="#2E7D32", alpha=0.88))
-    ax1.set_ylabel("Moisture (%)")
+    ax1.set_ylabel("土壤湿度 (%)")
     ax1.set_ylim(20, 94)
     ax1.set_xlim(0, total_s)
     ax1.legend(loc="upper left", ncol=3, fontsize=7.6, framealpha=0.92)
 
-    ax2.fill_between(t, 0, pump, step="post", color="#1976D2", alpha=0.85, label="Pump ON (PA1)")
+    ax2.fill_between(t, 0, pump, step="post", color="#1976D2", alpha=0.85, label="水泵开启（PA1）")
     soak_mask = (state == STATE_AUTO_SOAKING).astype(float)
-    ax2.fill_between(t, 0, 0.55 * soak_mask, step="post", color="#FFB300", alpha=0.65, label="Soaking wait")
-    ax2.set_ylabel("Actuator")
+    ax2.fill_between(t, 0, 0.55 * soak_mask, step="post", color="#FFB300", alpha=0.65, label="渗透等待期")
+    ax2.set_ylabel("执行器")
     ax2.set_yticks([0, 1])
-    ax2.set_yticklabels(["OFF", "ON"])
+    ax2.set_yticklabels(["关", "开"])
     ax2.set_ylim(-0.08, 1.25)
     ax2.legend(loc="upper left", ncol=2, fontsize=8)
 
-    ax3.fill_between(t, 0.0, 0.4 * buzzer, step="post", color="#E53935", alpha=0.88, label="Buzzer (PB0, 200ms beep)")
-    ax3.plot(t, 0.5 + 0.4 * led_dry, color="#B71C1C", lw=1.4, drawstyle="steps-post", label="LED_DRY (PB1)")
-    ax3.plot(t, 1.05 + 0.35 * alm_en, color="#6A1B9A", lw=1.6, drawstyle="steps-post", label="ALM unmuted (OLED)")
+    ax3.fill_between(t, 0.0, 0.4 * buzzer, step="post", color="#E53935", alpha=0.88, label="蜂鸣器（PB0，200 ms 鸣叫）")
+    ax3.plot(t, 0.5 + 0.4 * led_dry, color="#B71C1C", lw=1.4, drawstyle="steps-post", label="偏干红灯 LED_DRY（PB1）")
+    ax3.plot(t, 1.05 + 0.35 * alm_en, color="#6A1B9A", lw=1.6, drawstyle="steps-post", label="告警有效（未被静音）")
     ax3.set_yticks([0.2, 0.7, 1.22])
-    ax3.set_yticklabels(["Buzzer", "LED_DRY", "ALM:ON"])
-    ax3.set_xlabel("Time (s)")
-    ax3.set_ylabel("Alert Signals")
+    ax3.set_yticklabels(["蜂鸣器", "偏干灯", "告警状态"])
+    ax3.set_xlabel("时间 (s)")
+    ax3.set_ylabel("告警信号")
     ax3.set_ylim(-0.05, 1.62)
     ax3.legend(loc="lower left", ncol=3, fontsize=7.6, framealpha=0.92)
 
@@ -813,49 +834,49 @@ def run_exp4_manual_and_faults(lib: ctypes.CDLL) -> Dict:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.5))
     fig.suptitle(
-        "SIL Experiment 4: Manual Timeout Cutoff & Fault-Protection Interlocks\n"
-        "(Compiled C Firmware Core via ctypes -- Safety Verification)",
+        "SIL 实验 4：手动限时强停与故障安全联锁保护验证\n"
+        "（编译后 C 固件核心仿真 — 安全性测试）",
         fontsize=11,
         fontweight="bold",
         y=1.02,
     )
 
-    ax1.fill_between(t_a, 0, pump_a, step="post", color="#1E88E5", alpha=0.78, label="Pump ON (PA1)")
+    ax1.fill_between(t_a, 0, pump_a, step="post", color="#1E88E5", alpha=0.78, label="水泵开启（PA1）")
     ax1.axvline(2.0, color="#2E7D32", ls="--", lw=1.1)
-    ax1.text(2.2, 1.07, "Start #1", fontsize=7.8, color="#2E7D32")
+    ax1.text(2.2, 1.07, "启动 #1", fontsize=7.8, color="#2E7D32")
     ax1.axvline(7.0, color="#EF6C00", ls="--", lw=1.1)
-    ax1.text(7.2, 1.07, "Stop #1\n(User)", fontsize=7.6, color="#EF6C00")
+    ax1.text(7.2, 1.07, "停止 #1\n（手动急停）", fontsize=7.6, color="#EF6C00")
     ax1.axvline(12.0, color="#2E7D32", ls="--", lw=1.1)
-    ax1.text(12.3, 1.07, "Start #2\n(Unattended)", fontsize=7.6, color="#2E7D32")
+    ax1.text(12.3, 1.07, "启动 #2\n（无人值守）", fontsize=7.6, color="#2E7D32")
     cutoff_x = 12.0 + (manual_cutoff_s or 15.0)
     ax1.axvline(cutoff_x, color="#C62828", ls="-.", lw=1.4)
-    ax1.text(cutoff_x + 0.3, 0.72, f"Hard cutoff\n({manual_cutoff_s:.1f} s cap)", fontsize=8, color="#C62828")
-    ax1.set_xlabel("Time (s)")
-    ax1.set_ylabel("Pump State")
+    ax1.text(cutoff_x + 0.3, 0.72, f"强制切断\n（{manual_cutoff_s:.1f} s 上限）", fontsize=8, color="#C62828")
+    ax1.set_xlabel("时间 (s)")
+    ax1.set_ylabel("水泵状态")
     ax1.set_yticks([0, 1])
-    ax1.set_yticklabels(["OFF", "ON"])
+    ax1.set_yticklabels(["关", "开"])
     ax1.set_ylim(-0.08, 1.28)
-    ax1.set_title("(a) Manual Start/Stop & 15 s Mandatory Timeout")
+    ax1.set_title("(a) 手动启停与 15 s 强制超时保护")
     ax1.legend(loc="lower right", fontsize=8)
 
-    ax2.fill_between(t_b, 0, pump_b, step="post", color="#1565C0", alpha=0.72, label="Pump ON (PA1)")
+    ax2.fill_between(t_b, 0, pump_b, step="post", color="#1565C0", alpha=0.72, label="水泵开启（PA1）")
     tmo_mask = ((fault_b & FAULT_AUTO_TIMEOUT) != 0).astype(float)
     opn_mask = ((fault_b & FAULT_SENSOR_OPEN) != 0).astype(float)
     ax2.fill_between(t_b, 1.05, 1.05 + 0.25 * tmo_mask, step="post", color="#D32F2F", alpha=0.85,
-                     label="FAULT_AUTO_TIMEOUT (30 s cum.)")
+                     label="自动超时锁定（累计 30 s）")
     ax2.fill_between(t_b, 1.35, 1.35 + 0.25 * opn_mask, step="post", color="#FF9800", alpha=0.85,
-                     label="FAULT_SENSOR_OPEN (ADC>=4045)")
-    ax2.plot(t_b, cum_pump_b / 30.0, color="#00695C", lw=1.4, ls="--", label="Cum. pump / 30 s")
-    ax2.text(107, 1.13, "Latched", fontsize=7.2, color="white", fontweight="bold")
-    ax2.annotate("KEY_DOWN\nclear", xy=(128.0, 1.05), xytext=(111.0, 0.70),
+                     label="传感器开路故障（ADC≥4045）")
+    ax2.plot(t_b, cum_pump_b / 30.0, color="#00695C", lw=1.4, ls="--", label="累计浇水时长 / 30 s")
+    ax2.text(106, 1.13, "锁定", fontsize=7.2, color="white", fontweight="bold")
+    ax2.annotate("KEY_DOWN\n人工清除", xy=(128.0, 1.05), xytext=(108.0, 0.70),
                  arrowprops=dict(arrowstyle="->", color="#4A148C"), fontsize=7.5, color="#4A148C")
-    ax2.set_xlabel("Time (s)")
-    ax2.set_ylabel("Normalized Level / State")
+    ax2.set_xlabel("时间 (s)")
+    ax2.set_ylabel("归一化电平 / 状态")
     ax2.set_yticks([0, 1])
-    ax2.set_yticklabels(["OFF", "ON"])
+    ax2.set_yticklabels(["关", "开"])
     ax2.set_ylim(-0.08, 1.98)
     ax2.set_xlim(0, 150)
-    ax2.set_title("(b) Dry-Pump Cumulative Cap & Sensor Open Abort")
+    ax2.set_title("(b) 干抽累计超时锁定与传感器开路急停")
     ax2.legend(loc="upper left", ncol=2, fontsize=7.0, framealpha=0.92)
 
     fig.tight_layout()
