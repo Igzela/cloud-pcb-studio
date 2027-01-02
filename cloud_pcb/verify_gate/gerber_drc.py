@@ -375,6 +375,40 @@ def _compute_min_annular_ring(
     violations: list[dict[str, Any]] = []
     for hole in pth.objects:
         hd = float(hole.aperture.diameter)
+        if isinstance(hole, GbLine):
+            hx = (float(hole.x1) + float(hole.x2)) / 2.0
+            hy = (float(hole.y1) + float(hole.y2)) / 2.0
+            centerline = LineString([(float(hole.x1), float(hole.y1)), (float(hole.x2), float(hole.y2))])
+            slot_len = math.hypot(float(hole.x2) - float(hole.x1), float(hole.y2) - float(hole.y1))
+            for lname, flashes in (("F_Cu", f_flashes), ("B_Cu", b_flashes)):
+                if not flashes:
+                    continue
+                best = min(flashes, key=lambda f: (float(f.x) - hx) ** 2 + (float(f.y) - hy) ** 2)
+                dist = math.hypot(float(best.x) - hx, float(best.y) - hy)
+                if dist > 0.08:
+                    continue
+                pad_geom = _gerbonara_obj_to_shapely(best)
+                if pad_geom is not None and not pad_geom.is_empty and pad_geom.covers(centerline):
+                    ar = float(centerline.distance(pad_geom.boundary)) - hd / 2.0
+                else:
+                    ar = -hd / 2.0
+                bb = best.bounding_box()
+                pad_d = min(float(bb[1][0]) - float(bb[0][0]), float(bb[1][1]) - float(bb[0][1]))
+                if min_ar is None or ar < min_ar:
+                    min_ar = ar
+                if ar < 0.10 - 1e-6:
+                    violations.append(
+                        {
+                            "layer": lname,
+                            "x": round(hx, 3),
+                            "y": round(hy, 3),
+                            "drill_mm": round(hd, 3),
+                            "slot_length_mm": round(slot_len + hd, 3),
+                            "pad_mm": round(pad_d, 3),
+                            "annular_ring_mm": round(ar, 4),
+                        }
+                    )
+            continue
         hx, hy = float(hole.x), float(hole.y)
         for lname, flashes in (("F_Cu", f_flashes), ("B_Cu", b_flashes)):
             if not flashes:

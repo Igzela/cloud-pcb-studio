@@ -12,6 +12,8 @@ from typing import Any
 import numpy as np
 import resvg_py
 from gerbonara.excellon import ExcellonFile
+from gerbonara.graphic_objects import Flash as GbFlash
+from gerbonara.graphic_objects import Line as GbLine
 from PIL import Image
 from pygerber.common.rgba import RGBA
 from pygerber.gerberx3.api.v2 import ColorScheme
@@ -147,13 +149,26 @@ def render_composite_board_png(
                 warnings.simplefilter("ignore", SyntaxWarning)
                 ex = ExcellonFile.open(drl_path)
             for hole in ex.objects:
-                cx = float(hole.x) - ex0
-                cy = ey1 - float(hole.y)
-                r = max(float(hole.aperture.diameter) / 2.0, 0.08)
-                drill_circles.append(
-                    f'<circle cx="{cx:.4f}" cy="{cy:.4f}" r="{r:.4f}" '
-                    f'fill="{fill_hex}" stroke="{ring_hex}" stroke-width="0.06"/>'
-                )
+                dia = max(float(hole.aperture.diameter), 0.16)
+                if isinstance(hole, GbLine):
+                    x1, y1 = float(hole.x1) - ex0, ey1 - float(hole.y1)
+                    x2, y2 = float(hole.x2) - ex0, ey1 - float(hole.y2)
+                    drill_circles.append(
+                        f'<line x1="{x1:.4f}" y1="{y1:.4f}" x2="{x2:.4f}" y2="{y2:.4f}" '
+                        f'stroke="{ring_hex}" stroke-width="{dia + 0.12:.4f}" stroke-linecap="round"/>'
+                    )
+                    drill_circles.append(
+                        f'<line x1="{x1:.4f}" y1="{y1:.4f}" x2="{x2:.4f}" y2="{y2:.4f}" '
+                        f'stroke="{fill_hex}" stroke-width="{dia:.4f}" stroke-linecap="round"/>'
+                    )
+                elif isinstance(hole, GbFlash):
+                    cx = float(hole.x) - ex0
+                    cy = ey1 - float(hole.y)
+                    r = dia / 2.0
+                    drill_circles.append(
+                        f'<circle cx="{cx:.4f}" cy="{cy:.4f}" r="{r:.4f}" '
+                        f'fill="{fill_hex}" stroke="{ring_hex}" stroke-width="0.06"/>'
+                    )
 
     edge_frag = _render_layer_svg_fragment(
         edge_path, RGBA(r=56, g=189, b=248, a=255), RGBA(r=0, g=0, b=0, a=0), "edge", bounds
