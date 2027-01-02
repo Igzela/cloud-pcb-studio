@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -2498,6 +2499,271 @@ def _build_fine_ic_escape_rings(board: Board, ring_width_mm: float = 2.0) -> dic
     return rings
 
 
+
+_FASTROUTE_BIN_SHA_CACHE: dict[tuple[str, int, int], str] = {}
+
+
+def _fastroute_binary_sha256(executable: str) -> str | None:
+    resolved = shutil.which(executable)
+    candidate = Path(resolved) if resolved else Path(executable)
+    try:
+        resolved_path = candidate.resolve()
+        st = resolved_path.stat()
+    except OSError:
+        return None
+    if not resolved_path.is_file():
+        return None
+    memo_key = (str(resolved_path), st.st_mtime_ns, st.st_size)
+    cached = _FASTROUTE_BIN_SHA_CACHE.get(memo_key)
+    if cached is not None:
+        return cached
+    h = hashlib.sha256()
+    with resolved_path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            h.update(chunk)
+    digest = h.hexdigest()
+    _FASTROUTE_BIN_SHA_CACHE[memo_key] = digest
+    return digest
+
+
+def _normalize_fastroute_flags(cmd: list[str]) -> list[str]:
+    normalized: list[str] = []
+    args = [str(part) for part in cmd[1:]]
+    i = 0
+    while i < len(args):
+        tok = args[i]
+        if tok in ("-de", "-do"):
+            i += 2
+            continue
+        if tok.startswith("--report=") or tok.startswith("--de=") or tok.startswith("--do="):
+            i += 1
+            continue
+        if tok.startswith("--pairs=") or tok.startswith("--tune="):
+            flag_name, raw_path = tok.split("=", 1)
+            fpath = Path(raw_path)
+            if fpath.is_file():
+                fsha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+                normalized.append(f"{flag_name}-sha256={fsha}")
+            else:
+                normalized.append(tok)
+            i += 1
+            continue
+        normalized.append(tok)
+        i += 1
+    normalized.sort()
+    return normalized
+
+
+def _fastroute_cache_key(cmd: list[str], dsn_path: Path) -> str | None:
+    if not cmd:
+        return None
+    bin_sha = _fastroute_binary_sha256(str(cmd[0]))
+    if bin_sha is None:
+        return None
+    try:
+        dsn_sha = hashlib.sha256(Path(dsn_path).read_bytes()).hexdigest()
+    except OSError:
+        return None
+    payload = json.dumps(
+        {
+            "fastroute_binary_sha256": bin_sha,
+            "dsn_bytes_sha256": dsn_sha,
+            "normalized_cli_flags": _normalize_fastroute_flags(cmd),
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _scale_fastroute_retry_cmd(cmd: list[str], timeout_s: float, scale: float) -> tuple[list[str], float]:
+    if scale >= 1.0:
+        return list(cmd), timeout_s
+    scaled_cmd: list[str] = []
+    for tok in cmd:
+        if isinstance(tok, str) and tok.startswith("--max-time="):
+            raw_val = tok.split("=", 1)[1]
+            try:
+                scaled_val = max(1, round(float(raw_val) * scale))
+                scaled_cmd.append(f"--max-time={scaled_val}")
+                continue
+            except ValueError:
+                pass
+        scaled_cmd.append(tok)
+    return scaled_cmd, max(1.0, float(timeout_s) * scale)
+
+
+class _FastRouteBudgetTracker:
+    """Opt-in tracker for FastRoute timeout/stagnation early stopping."""
+
+    def __init__(self, stagnation_limit: int | None = None) -> None:
+        if stagnation_limit is not None:
+            if isinstance(stagnation_limit, bool) or not isinstance(stagnation_limit, int) or stagnation_limit < 1:
+                raise ValueError("fastroute_stagnation_limit must be a positive integer")
+        self.stagnation_limit = stagnation_limit
+        self.best_pair: tuple[int, int] | None = None
+        self.consecutive_no_improve = 0
+        self.primary_timed_out = False
+        self.attempt_count = 0
+        self.timeout_count = 0
+        self.consecutive_timeouts = 0
+        self.early_stop_reason: str | None = None
+        self.history: list[dict[str, Any]] = []
+
+    def record(
+        self,
+        mode: str,
+        *,
+        real_violations: int | None,
+        unrouted: int | None,
+        trace_length_mm: float | None,
+        timed_out: bool,
+    ) -> str | None:
+        self.attempt_count += 1
+        if timed_out:
+            self.timeout_count += 1
+            self.consecutive_timeouts += 1
+        else:
+            self.consecutive_timeouts = 0
+        if self.attempt_count == 1 and timed_out:
+            self.primary_timed_out = True
+        improved = False
+        if real_violations is not None and unrouted is not None:
+            pair = (int(real_violations), int(unrouted))
+            if self.best_pair is None or pair < self.best_pair:
+                self.best_pair = pair
+                self.consecutive_no_improve = 0
+                improved = True
+            else:
+                self.consecutive_no_improve += 1
+        elif self.attempt_count > 1 or timed_out:
+            self.consecutive_no_improve += 1
+        self.history.append(
+            {
+                "mode": mode,
+                "real_violations": real_violations,
+                "unrouted": unrouted,
+                "trace_length_mm": trace_length_mm,
+                "timed_out": timed_out,
+                "improved": improved,
+            }
+        )
+        if self.stagnation_limit is not None and self.early_stop_reason is None:
+            if self.attempt_count >= 2 and self.primary_timed_out and self.consecutive_timeouts >= 2:
+                self.early_stop_reason = "primary_and_first_alternate_timeout"
+            elif self.consecutive_no_improve >= self.stagnation_limit:
+                self.early_stop_reason = f"stagnation_limit_reached:{self.stagnation_limit}"
+        return self.early_stop_reason
+
+    def should_stop(self) -> bool:
+        return self.stagnation_limit is not None and self.early_stop_reason is not None
+
+
+def _run_fastroute_command(
+    cmd: list[str],
+    dsn_path: Path,
+    ses_path: Path,
+    rep_path: Path,
+    *,
+    timeout_s: float,
+    cwd: Path = PROJECT_ROOT,
+    router_cache_dir: Path | None = None,
+    cache_events: list[dict[str, Any]] | None = None,
+) -> tuple[int, str | None, str | None, bool, dict[str, Any] | None]:
+    cache_key: str | None = None
+    entry_dir: Path | None = None
+    if router_cache_dir is not None:
+        cache_root = Path(router_cache_dir)
+        cache_key = _fastroute_cache_key(cmd, dsn_path)
+        if cache_key is not None:
+            entry_dir = cache_root / cache_key[:2] / cache_key
+            meta_file = entry_dir / "meta.json"
+            cached_ses = entry_dir / "board.ses"
+            cached_rep = entry_dir / "fastroute_report.json"
+            if meta_file.is_file() and cached_ses.is_file() and cached_rep.is_file():
+                try:
+                    meta = json.loads(meta_file.read_text(encoding="utf-8"))
+                    json.loads(cached_rep.read_text(encoding="utf-8"))
+                    if meta.get("cache_key") == cache_key and meta.get("returncode") == 0:
+                        ses_path.parent.mkdir(parents=True, exist_ok=True)
+                        rep_path.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(cached_ses, ses_path)
+                        shutil.copyfile(cached_rep, rep_path)
+                        event = {
+                            "status": "hit",
+                            "cache_key": cache_key,
+                            "ses_path": str(ses_path),
+                            "report_path": str(rep_path),
+                        }
+                        if cache_events is not None:
+                            cache_events.append(event)
+                        return 0, f"[router-cache] hit key={cache_key}\n", "", False, event
+                except (OSError, ValueError, TypeError):
+                    pass
+
+    rc = -1
+    stdout: str | None = None
+    stderr: str | None = None
+    timed_out = False
+    try:
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout_s, check=False)
+        rc, stdout, stderr = proc.returncode, proc.stdout, proc.stderr
+    except subprocess.TimeoutExpired as exc:
+        rc = -1
+        timed_out = True
+        stdout, stderr = exc.stdout, exc.stderr
+
+    event: dict[str, Any] | None = None
+    if router_cache_dir is not None and cache_key is not None and entry_dir is not None:
+        if rc == 0 and not timed_out and ses_path.is_file() and rep_path.is_file():
+            try:
+                entry_dir.parent.mkdir(parents=True, exist_ok=True)
+                tmp_dir = entry_dir.parent / f".{cache_key}.{os.getpid()}.{uuid.uuid4().hex}.tmp"
+                tmp_dir.mkdir(parents=True, exist_ok=True)
+                try:
+                    shutil.copyfile(ses_path, tmp_dir / "board.ses")
+                    shutil.copyfile(rep_path, tmp_dir / "fastroute_report.json")
+                    meta_payload = {
+                        "cache_key": cache_key,
+                        "returncode": rc,
+                        "fastroute_binary_sha256": _fastroute_binary_sha256(str(cmd[0])),
+                        "dsn_bytes_sha256": hashlib.sha256(Path(dsn_path).read_bytes()).hexdigest(),
+                        "normalized_cli_flags": _normalize_fastroute_flags(cmd),
+                    }
+                    (tmp_dir / "meta.json").write_text(json.dumps(meta_payload, indent=2), encoding="utf-8")
+                    if not entry_dir.exists():
+                        try:
+                            os.replace(tmp_dir, entry_dir)
+                        except OSError:
+                            # Another worker populated entry_dir concurrently.
+                            pass
+                finally:
+                    if tmp_dir.exists():
+                        shutil.rmtree(tmp_dir, ignore_errors=True)
+                event = {
+                    "status": "miss_stored",
+                    "cache_key": cache_key,
+                    "ses_path": str(ses_path),
+                    "report_path": str(rep_path),
+                }
+            except OSError:
+                event = {
+                    "status": "miss_store_failed",
+                    "cache_key": cache_key,
+                    "ses_path": str(ses_path),
+                    "report_path": str(rep_path),
+                }
+        else:
+            event = {
+                "status": "miss_not_cached",
+                "cache_key": cache_key,
+                "returncode": rc,
+                "timed_out": timed_out,
+            }
+        if cache_events is not None:
+            cache_events.append(event)
+    return rc, stdout, stderr, timed_out, event
+
 def _run_dense_escape_pass(
     spec: dict[str, Any],
     placed: dict[str, tuple[float, float, float]],
@@ -2512,6 +2778,10 @@ def _run_dense_escape_pass(
     micro_escape: bool = False,
     guard_holes: bool = False,
     skip_coupled_pairs: bool = False,
+    budget_tracker: _FastRouteBudgetTracker | None = None,
+    retry_timeout_scale: float = 1.0,
+    router_cache_dir: Path | None = None,
+    cache_events: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Execute one dense-escape routing pass (standard or fine-pitch micro-escape)."""
     from copy import deepcopy
@@ -2649,19 +2919,18 @@ def _run_dense_escape_pass(
         tune.write_text("\n".join(lines) + "\n", encoding="utf-8")
         cmd.append(f"--tune={tune}")
 
+    run_cmd, run_timeout = _scale_fastroute_retry_cmd(cmd, 160, retry_timeout_scale)
     t0 = time.perf_counter()
-    rc = -1
-    stdout = stderr = None
-    timed_out = False
-    try:
-        proc = subprocess.run(cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=160, check=False)
-        rc, stdout, stderr = proc.returncode, proc.stdout, proc.stderr
-    except subprocess.TimeoutExpired as exc:
-        timed_out = True
-        stdout, stderr = exc.stdout, exc.stderr
+    rc, stdout, stderr, timed_out, cache_ev = _run_fastroute_command(
+        run_cmd, alt_dsn, alt_ses, alt_rep,
+        timeout_s=run_timeout, cwd=PROJECT_ROOT,
+        router_cache_dir=router_cache_dir, cache_events=cache_events,
+    )
     runtime_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-    rec_primary = save_router_log(cand_dir / "fastroute_primary.log", cmd, rc, stdout, stderr, timed_out=timed_out)
+    rec_primary = save_router_log(cand_dir / "fastroute_primary.log", run_cmd, rc, stdout, stderr, timed_out=timed_out)
     rec_primary["log"] = str((cand_dir / "fastroute_primary.log").relative_to(root_outdir))
+    if cache_ev is not None:
+        rec_primary["router_cache"] = cache_ev
     router_processes.append(rec_primary)
 
     ok = rc == 0 and alt_ses.exists() and alt_rep.exists()
@@ -2674,10 +2943,22 @@ def _run_dense_escape_pass(
         if (pairs_lines and skip_coupled_pairs)
         else (f"{prefix}_coupled_pairs" if pairs_lines else f"{prefix}_standard")
     )
-    used_cmd = cmd
+    used_cmd = run_cmd
     candidates_log = [dict(mode=mode, unrouted=stats.get("unrouted"), real_violations=spacing["real_count"])]
+    if budget_tracker is not None:
+        budget_tracker.record(
+            mode,
+            real_violations=spacing["real_count"] if alt_rep.exists() else None,
+            unrouted=stats.get("unrouted") if alt_rep.exists() else None,
+            trace_length_mm=stats.get("trace_length_mm") if alt_rep.exists() else None,
+            timed_out=timed_out,
+        )
 
-    if (not ok or stats.get("unrouted", 0) > 0) and not (micro_escape and skip_coupled_pairs):
+    if (
+        (not ok or stats.get("unrouted", 0) > 0)
+        and not (micro_escape and skip_coupled_pairs)
+        and not (budget_tracker is not None and budget_tracker.should_stop())
+    ):
         ind_ses = cand_dir / "board_fastroute_individual.ses"
         ind_rep = cand_dir / "fastroute_individual_report.json"
         ind_cmd = [v for v in cmd if not v.startswith("--pairs=") and not v.startswith("--report=")]
@@ -2691,25 +2972,32 @@ def _run_dense_escape_pass(
                 lines.extend([f"group pair_{i} tolerance={float(pair.get('max_skew_mm', .2))}", "  " + pair["pos_net"], "  " + pair["neg_net"]])
             tune.write_text("\n".join(lines) + "\n", encoding="utf-8")
             ind_cmd.append(f"--tune={tune}")
+        ind_run_cmd, ind_run_timeout = _scale_fastroute_retry_cmd(ind_cmd, 160, retry_timeout_scale)
         ta = time.perf_counter()
-        ind_rc = -1
-        ind_stdout = ind_stderr = None
-        ind_timed_out = False
-        try:
-            ind_proc = subprocess.run(ind_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=160, check=False)
-            ind_rc, ind_stdout, ind_stderr = ind_proc.returncode, ind_proc.stdout, ind_proc.stderr
-        except subprocess.TimeoutExpired as exc:
-            ind_timed_out = True
-            ind_stdout, ind_stderr = exc.stdout, exc.stderr
+        ind_rc, ind_stdout, ind_stderr, ind_timed_out, ind_cache_ev = _run_fastroute_command(
+            ind_run_cmd, alt_dsn, ind_ses, ind_rep,
+            timeout_s=ind_run_timeout, cwd=PROJECT_ROOT,
+            router_cache_dir=router_cache_dir, cache_events=cache_events,
+        )
         runtime_ms += round((time.perf_counter() - ta) * 1000.0, 2)
-        rec_ind = save_router_log(cand_dir / "fastroute_individual.log", ind_cmd, ind_rc, ind_stdout, ind_stderr, timed_out=ind_timed_out)
+        rec_ind = save_router_log(cand_dir / "fastroute_individual.log", ind_run_cmd, ind_rc, ind_stdout, ind_stderr, timed_out=ind_timed_out)
         rec_ind["log"] = str((cand_dir / "fastroute_individual.log").relative_to(root_outdir))
+        if ind_cache_ev is not None:
+            rec_ind["router_cache"] = ind_cache_ev
         router_processes.append(rec_ind)
         if ind_rc == 0 and ind_ses.exists() and ind_rep.exists():
             ind_report = json.loads(ind_rep.read_text(encoding="utf-8"))
             ind_spacing = classify_router_violations(ind_report, spec)
             ind_stats = ind_report.get("stats", {})
             candidates_log.append(dict(mode=f"{prefix}_individual", unrouted=ind_stats.get("unrouted"), real_violations=ind_spacing["real_count"]))
+            if budget_tracker is not None:
+                budget_tracker.record(
+                    f"{prefix}_individual",
+                    real_violations=ind_spacing["real_count"],
+                    unrouted=ind_stats.get("unrouted"),
+                    trace_length_mm=ind_stats.get("trace_length_mm"),
+                    timed_out=ind_timed_out,
+                )
             def _obj(st, sp):
                 return (sp["real_count"], st.get("unrouted", 999), st.get("trace_length_mm", float("inf")))
             if not ok or _obj(ind_stats, ind_spacing) < _obj(stats, spacing):
@@ -2721,7 +3009,15 @@ def _run_dense_escape_pass(
                 shutil.copyfile(ind_rep, alt_rep)
                 rep, stats, spacing, rc, ok = ind_report, ind_stats, ind_spacing, ind_rc, True
                 mode = f"{prefix}_individual"
-                used_cmd = ind_cmd
+                used_cmd = ind_run_cmd
+        elif budget_tracker is not None:
+            budget_tracker.record(
+                f"{prefix}_individual",
+                real_violations=None,
+                unrouted=None,
+                trace_length_mm=None,
+                timed_out=ind_timed_out,
+            )
 
     if not ok:
         return {"ok": False, "runtime_ms": runtime_ms, "candidates_log": candidates_log, "error": f"{prefix} fastroute rc={rc}"}
@@ -2879,7 +3175,12 @@ def _run_dense_escape_candidate(
     pairs_path: Path,
     outdir: Path,
     router_processes: list[dict[str, Any]],
-    *, guard_holes: bool = False,
+    *,
+    guard_holes: bool = False,
+    budget_tracker: _FastRouteBudgetTracker | None = None,
+    retry_timeout_scale: float = 1.0,
+    router_cache_dir: Path | None = None,
+    cache_events: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Run a uniform dense-escape routing candidate using rule-sized vias, octagonal guards,
     aligned structure clearance, decoupled differential-pair foreign clearance, conservative
@@ -2888,19 +3189,27 @@ def _run_dense_escape_candidate(
     pass1 = _run_dense_escape_pass(
         spec, placed, board_poly, corridors, pairs_lines, pairs_path,
         cand_dir, outdir, router_processes, micro_escape=False, guard_holes=guard_holes,
+        budget_tracker=budget_tracker, retry_timeout_scale=retry_timeout_scale,
+        router_cache_dir=router_cache_dir, cache_events=cache_events,
     )
     if not pass1.get("ok"):
         return pass1
 
     min_gaps = _compute_min_pad_gap_by_class(spec, pass1["net_to_class"])
     is_ultra_fine = min(min_gaps.values(), default=0.25) <= 0.22
-    if pass1["fr_stats"].get("unrouted", 0) > 0 and is_ultra_fine:
+    if (
+        pass1["fr_stats"].get("unrouted", 0) > 0
+        and is_ultra_fine
+        and not (budget_tracker is not None and budget_tracker.should_stop())
+    ):
         micro_dir = cand_dir / "micro_escape"
         pass2 = _run_dense_escape_pass(
             spec, placed, board_poly, corridors, pairs_lines, pairs_path,
             micro_dir, outdir, router_processes,
             micro_escape=True, guard_holes=guard_holes,
             skip_coupled_pairs=(pass1["route_mode"] == "dense_escape_individual"),
+            budget_tracker=budget_tracker, retry_timeout_scale=retry_timeout_scale,
+            router_cache_dir=router_cache_dir, cache_events=cache_events,
         )
         pass1["candidates_log"].extend(pass2.get("candidates_log", []))
         if pass2.get("ok"):
@@ -2945,9 +3254,21 @@ def _run_dense_escape_candidate(
     return pass1
 
 
-def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAULT_OUTDIR, *, derive_power: bool = False, scoped_power: bool = False, external_placement: dict[str, Any] | None = None, octagonal_fanout: bool = False, value_normalize: bool = False, freerouting_jvm: bool = False, direct_repair: bool = False, placement_recovery: bool = False, two_sided_recovery: bool = False, dense_escape_repair: bool = False, guard_holes: bool = False) -> dict[str, Any]:
+def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAULT_OUTDIR, *, derive_power: bool = False, scoped_power: bool = False, external_placement: dict[str, Any] | None = None, octagonal_fanout: bool = False, value_normalize: bool = False, freerouting_jvm: bool = False, direct_repair: bool = False, placement_recovery: bool = False, two_sided_recovery: bool = False, dense_escape_repair: bool = False, guard_holes: bool = False, fastroute_stagnation_limit: int | None = None, fastroute_retry_timeout_scale: float = 1.0, router_cache_dir: Path | None = None) -> dict[str, Any]:
     """Execute end-to-end blind PCB build on any blind_spec.json."""
     from cloud_pcb.general_solver.electrical import derive_electrical_requirements
+
+    if (
+        isinstance(fastroute_retry_timeout_scale, bool)
+        or not isinstance(fastroute_retry_timeout_scale, (int, float))
+        or not math.isfinite(float(fastroute_retry_timeout_scale))
+        or not (0.0 < float(fastroute_retry_timeout_scale) <= 1.0)
+    ):
+        raise ValueError("fastroute_retry_timeout_scale must be a finite float in (0, 1]")
+    retry_timeout_scale = float(fastroute_retry_timeout_scale)
+    budget_tracker = _FastRouteBudgetTracker(fastroute_stagnation_limit)
+    cache_events: list[dict[str, Any]] = []
+    cache_dir = Path(router_cache_dir) if router_cache_dir is not None else None
 
     raw_spec = json.loads(spec_path.read_text(encoding="utf-8"))
     for component in raw_spec.get("components", []):
@@ -3150,24 +3471,21 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     if pairs_lines:
         fr_cmd.append(f"--pairs={pairs_path}")
     t0 = time.perf_counter()
-    fr_rc = -1
     from cloud_pcb.general_solver.router_logs import save_router_log
     router_processes=[]
-    fr_stdout=fr_stderr=None
-    fr_timed_out=False
-    try:
-        fr_proc = subprocess.run(fr_cmd, cwd=PROJECT_ROOT, capture_output=True, text=True, timeout=150, check=False)
-        fr_rc = fr_proc.returncode
-        fr_stdout,fr_stderr=fr_proc.stdout,fr_proc.stderr
-    except subprocess.TimeoutExpired as exc:
-        fr_rc = -1
-        fr_timed_out=True
-        fr_stdout,fr_stderr=exc.stdout,exc.stderr
+    fr_rc, fr_stdout, fr_stderr, fr_timed_out, fr_cache_ev = _run_fastroute_command(
+        fr_cmd, dsn_path, fr_ses, fr_rep_path,
+        timeout_s=150, cwd=PROJECT_ROOT,
+        router_cache_dir=cache_dir, cache_events=cache_events,
+    )
     fr_ms = round((time.perf_counter() - t0) * 1000.0, 2)
-    router_processes.append(save_router_log(
+    fr_log_rec = save_router_log(
         outdir / 'fastroute_primary.log', fr_cmd, fr_rc, fr_stdout, fr_stderr,
         timed_out=fr_timed_out, input_dsn=initial_dsn,
-    ))
+    )
+    if fr_cache_ev is not None:
+        fr_log_rec["router_cache"] = fr_cache_ev
+    router_processes.append(fr_log_rec)
     fr_ok = fr_rc == 0 and fr_ses.exists()
     fr_report=json.loads(fr_rep_path.read_text(encoding='utf-8')) if fr_rep_path.exists() else {}
     fr_stats = fr_report.get('stats',{})
@@ -3175,7 +3493,14 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     spacing=classify_router_violations(fr_report,spec)
     route_mode='coupled_pairs' if pairs_lines else 'standard'
     route_candidates=[dict(mode=route_mode,unrouted=fr_stats.get('unrouted'),real_violations=spacing['real_count'])]
-    if pairs_lines and fr_stats.get('unrouted',0)>0:
+    budget_tracker.record(
+        route_mode,
+        real_violations=spacing['real_count'] if fr_rep_path.exists() else None,
+        unrouted=fr_stats.get('unrouted') if fr_rep_path.exists() else None,
+        trace_length_mm=fr_stats.get('trace_length_mm') if fr_rep_path.exists() else None,
+        timed_out=fr_timed_out,
+    )
+    if pairs_lines and fr_stats.get('unrouted',0)>0 and not budget_tracker.should_stop():
         # Dense endpoints may not admit the coupled router's full-width entry.
         # Try independently routed controlled-width nets with length tuning;
         # keep the candidate only if its actual routing/DRC objective improves.
@@ -3189,24 +3514,40 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         alt_cmd[alt_cmd.index('-do')+1]=str(alt_ses)
         alt_cmd=[v.replace('--router.neck_width_um=160','--router.neck_width_um=125') for v in alt_cmd]
         alt_cmd.extend([f'--report={alt_rep}',f'--tune={tune}'])
+        alt_run_cmd, alt_run_timeout = _scale_fastroute_retry_cmd(alt_cmd, 150, retry_timeout_scale)
         ta=time.perf_counter()
-        alt_stdout=alt_stderr=None
-        alt_timed_out=False
-        try:
-            alternate=subprocess.run(alt_cmd,cwd=PROJECT_ROOT,capture_output=True,text=True,timeout=150,check=False)
-            alt_stdout,alt_stderr=alternate.stdout,alternate.stderr
-            alt_rc=alternate.returncode
-        except subprocess.TimeoutExpired as exc:
-            alt_rc=-1;alt_timed_out=True
-            alt_stdout,alt_stderr=exc.stdout,exc.stderr
+        alt_rc, alt_stdout, alt_stderr, alt_timed_out, alt_cache_ev = _run_fastroute_command(
+            alt_run_cmd, dsn_path, alt_ses, alt_rep,
+            timeout_s=alt_run_timeout, cwd=PROJECT_ROOT,
+            router_cache_dir=cache_dir, cache_events=cache_events,
+        )
         fr_ms+=round((time.perf_counter()-ta)*1000,2)
-        router_processes.append(save_router_log(
-            outdir / 'fastroute_individual.log', alt_cmd, alt_rc, alt_stdout, alt_stderr,
+        alt_log_rec = save_router_log(
+            outdir / 'fastroute_individual.log', alt_run_cmd, alt_rc, alt_stdout, alt_stderr,
             timed_out=alt_timed_out, input_dsn=initial_dsn,
-        ))
+        )
+        if alt_cache_ev is not None:
+            alt_log_rec["router_cache"] = alt_cache_ev
+        router_processes.append(alt_log_rec)
         if alt_rep.exists() and alt_ses.exists() and alt_rc==0:
             alt_report=json.loads(alt_rep.read_text());alt_spacing=classify_router_violations(alt_report,spec);alt_stats=alt_report.get('stats',{})
             route_candidates.append(dict(mode='individual_with_length_tuning',unrouted=alt_stats.get('unrouted'),real_violations=alt_spacing['real_count']))
+            budget_tracker.record(
+                'individual_with_length_tuning',
+                real_violations=alt_spacing['real_count'],
+                unrouted=alt_stats.get('unrouted'),
+                trace_length_mm=alt_stats.get('trace_length_mm'),
+                timed_out=alt_timed_out,
+            )
+        else:
+            budget_tracker.record(
+                'individual_with_length_tuning',
+                real_violations=None,
+                unrouted=None,
+                trace_length_mm=None,
+                timed_out=alt_timed_out,
+            )
+        if alt_rep.exists() and alt_ses.exists() and alt_rc==0:
             def objective(stats,spacing):return (spacing['real_count'],stats.get('unrouted',999),stats.get('trace_length_mm',float('inf')))
             if objective(alt_stats,alt_spacing)<objective(fr_stats,spacing):
                 shutil.copyfile(fr_ses,outdir/'board_fastroute_coupled.ses');shutil.copyfile(fr_rep_path,outdir/'fastroute_coupled_report.json')
@@ -3413,9 +3754,17 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
     independent = audit_general_board(routed_board, spec, placed, keepouts)
 
     dense_escape_evidence = None
-    if dense_escape_repair and (not fr_ok or fr_stats.get("unrouted", 0) > 0 or len(independent["lvs_opens"]) > 0 or spacing["real_count"] > 0):
+    if dense_escape_repair and budget_tracker.should_stop():
+        dense_escape_evidence = {"status": "skipped_early_stop", "reason": budget_tracker.early_stop_reason}
+        save_json(outdir / "dense_escape.json", dense_escape_evidence)
+    elif dense_escape_repair and (not fr_ok or fr_stats.get("unrouted", 0) > 0 or len(independent["lvs_opens"]) > 0 or spacing["real_count"] > 0):
         cand = _run_dense_escape_candidate(
-            spec, placed, board_poly, corridors, pairs_lines, pairs_path, outdir, router_processes, guard_holes=guard_holes,
+            spec, placed, board_poly, corridors, pairs_lines, pairs_path, outdir, router_processes,
+            guard_holes=guard_holes,
+            budget_tracker=budget_tracker,
+            retry_timeout_scale=retry_timeout_scale,
+            router_cache_dir=cache_dir,
+            cache_events=cache_events,
         )
         route_candidates.extend(cand.get("candidates_log", []))
         save_json(outdir / "router_processes.json", router_processes)
@@ -3585,12 +3934,20 @@ def run_blind_solver(spec_path: Path = DEFAULT_BLIND_SPEC, outdir: Path = DEFAUL
         "direct_repair": direct_evidence,
         "dense_escape": dense_escape_evidence,
         "routing_candidates": route_candidates,
+        "early_stop_reason": budget_tracker.early_stop_reason,
         "full_width_at_pin_diff_classes": no_neckdown,
         "keepouts": keepouts,
         "rf_unresolved": rf_unknown,
         "power_width_distribution_mm": width_distribution(routed_board,{n for n,c in net_to_class.items() if c.startswith('POWER')}),
         "assembly": assembly,
     }
+    if cache_dir is not None:
+        summary["router_cache"] = {
+            "dir": str(cache_dir),
+            "hits": sum(1 for ev in cache_events if ev.get("status") == "hit"),
+            "misses": sum(1 for ev in cache_events if ev.get("status") != "hit"),
+            "events": cache_events,
+        }
     save_json(outdir / "blind_run_report.json", summary)
     return summary
 
@@ -3609,8 +3966,11 @@ if __name__ == "__main__":
     parser.add_argument("--two-sided-recovery", action="store_true", help="After ordinary placement fails, attempt typed two-sided occupancy recovery")
     parser.add_argument("--guard-holes", action="store_true", help="Use four-layer drill envelopes")
     parser.add_argument("--dense-escape-repair", action="store_true", help="Enable safe primary DSN pin quoting, touching-pad/EPAD ground propagation, generalized direct repair, and unrouted-incumbent dense-escape candidate")
+    parser.add_argument("--fastroute-stagnation-limit", type=int, default=None, help="Opt-in: stop futile FastRoute retries after primary+first-alternate timeout or N non-improving candidates")
+    parser.add_argument("--fastroute-retry-timeout-scale", type=float, default=1.0, help="Opt-in: scale retry FastRoute timeouts in (0, 1] (default 1.0 preserves timeouts)")
+    parser.add_argument("--router-cache-dir", type=Path, default=None, help="Opt-in: directory for content-addressed FastRoute .ses/report cache")
     args = parser.parse_args()
-    res = run_blind_solver(args.spec, args.outdir, derive_power=args.derive_power, scoped_power=args.scoped_power,octagonal_fanout=args.octagonal_fanout, value_normalize=args.value_normalize, freerouting_jvm=args.freerouting_jvm, direct_repair=args.direct_repair, placement_recovery=args.placement_recovery, two_sided_recovery=args.two_sided_recovery, dense_escape_repair=args.dense_escape_repair, guard_holes=args.guard_holes)
+    res = run_blind_solver(args.spec, args.outdir, derive_power=args.derive_power, scoped_power=args.scoped_power,octagonal_fanout=args.octagonal_fanout, value_normalize=args.value_normalize, freerouting_jvm=args.freerouting_jvm, direct_repair=args.direct_repair, placement_recovery=args.placement_recovery, two_sided_recovery=args.two_sided_recovery, dense_escape_repair=args.dense_escape_repair, guard_holes=args.guard_holes, fastroute_stagnation_limit=args.fastroute_stagnation_limit, fastroute_retry_timeout_scale=args.fastroute_retry_timeout_scale, router_cache_dir=args.router_cache_dir)
     print(json.dumps({
         "project": res["project_name"],
         "total_placed": res["placement_meta"]["total_placed"],

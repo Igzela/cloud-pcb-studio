@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import math
 import re
+import threading
 import warnings
+from collections import OrderedDict
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -155,23 +158,31 @@ class StrictCopperParser:
             StrictGerber.from_str(text).parse(on_parser_error=OnParserErrorEnum.Raise).get_info()
 
 
-def _read_artwork(
-    text: str, copper_parser: StrictCopperParser | None = None,
-) -> tuple[list[tuple[int, str, Polygon]], list[tuple[int, Polygon]], GerberFile]:
-    if copper_parser is None:
-        copper_parser = StrictCopperParser()
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    if not lines or lines[-1] != "M02*" or any(lines.count(token) != 1
-                                                 for token in ("M02*", "%MOMM*%", "%FSLAX45Y45*%")):
-        raise ValueError("requires complete absolute metric 4:5 solver Gerber")
-    for line in lines:
-        if re.fullmatch(r"G04[^*]*\*", line):
-            if line[3:].lstrip().startswith("#@!"):
-                raise ValueError("unsupported structured Gerber attribute comment")
-            continue
-        if not (_PARAMETER.fullmatch(line) or _OPERATION.fullmatch(line)):
-            raise ValueError(f"unsupported solver Gerber statement {line[:60]!r}")
-    copper_parser.parse(text)
+_ARTWORK_CACHE_MAXSIZE = 64
+_ARTWORK_CACHE: OrderedDict[
+    str,
+    tuple[tuple[tuple[int, str, Polygon], ...], tuple[tuple[int, Polygon], ...], GerberFile],
+] = OrderedDict()
+_ARTWORK_CACHE_LOCK = threading.Lock()
+
+
+def clear_artwork_cache() -> None:
+    """Clear cached parsed Gerber artwork geometries (primarily for tests/benchmarks)."""
+    with _ARTWORK_CACHE_LOCK:
+        _ARTWORK_CACHE.clear()
+
+
+def _parse_artwork_cached(
+    text: str, *, need_artwork: bool = True,
+) -> tuple[list[tuple[int, str, Polygon]], list[tuple[int, Polygon]], GerberFile | None]:
+    cache_key = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    with _ARTWORK_CACHE_LOCK:
+        cached = _ARTWORK_CACHE.get(cache_key)
+        if cached is not None:
+            _ARTWORK_CACHE.move_to_end(cache_key)
+            candidates_t, clears_t, artwork_obj = cached
+            return list(candidates_t), list(clears_t), (copy.deepcopy(artwork_obj) if need_artwork else None)
+
     with warnings.catch_warnings():
         warnings.simplefilter("error", SyntaxWarning)
         warnings.simplefilter("ignore", PyparsingDeprecationWarning)
@@ -202,7 +213,34 @@ def _read_artwork(
                 clears.append((index, geometry))
         else:
             raise ValueError(f"unsupported solver Gerber object {type(obj).__name__}")
-    return candidates, clears, artwork
+
+    with _ARTWORK_CACHE_LOCK:
+        _ARTWORK_CACHE[cache_key] = (tuple(candidates), tuple(clears), artwork)
+        _ARTWORK_CACHE.move_to_end(cache_key)
+        while len(_ARTWORK_CACHE) > _ARTWORK_CACHE_MAXSIZE:
+            _ARTWORK_CACHE.popitem(last=False)
+
+    return candidates, clears, (copy.deepcopy(artwork) if need_artwork else None)
+
+
+def _read_artwork(
+    text: str, copper_parser: StrictCopperParser | None = None, *, _need_artwork: bool = True,
+) -> tuple[list[tuple[int, str, Polygon]], list[tuple[int, Polygon]], GerberFile | None]:
+    if copper_parser is None:
+        copper_parser = StrictCopperParser()
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if not lines or lines[-1] != "M02*" or any(lines.count(token) != 1
+                                                 for token in ("M02*", "%MOMM*%", "%FSLAX45Y45*%")):
+        raise ValueError("requires complete absolute metric 4:5 solver Gerber")
+    for line in lines:
+        if re.fullmatch(r"G04[^*]*\*", line):
+            if line[3:].lstrip().startswith("#@!"):
+                raise ValueError("unsupported structured Gerber attribute comment")
+            continue
+        if not (_PARAMETER.fullmatch(line) or _OPERATION.fullmatch(line)):
+            raise ValueError(f"unsupported solver Gerber statement {line[:60]!r}")
+    copper_parser.parse(text)
+    return _parse_artwork_cached(text, need_artwork=_need_artwork)
 
 
 def _layer_evidence(layer: str, lands: list[_Land], candidates, clears) -> tuple[dict[str, Any], dict[int, int]]:
@@ -275,7 +313,7 @@ def audit_fabrication_lands(
     for layer in layers:
         path = gerbers / (layer.replace(".", "_") + ".gbr")
         try:
-            candidates, clears, _ = _read_artwork(read(path), copper_parser)
+            candidates, clears, _ = _read_artwork(read(path), copper_parser, _need_artwork=False)
             reports[layer], _ = _layer_evidence(layer, lands, candidates, clears)
         except (OSError, ValueError, TypeError, AttributeError, KeyError, SyntaxError, SyntaxWarning, ParseBaseException, GEOSException) as exc:
             issues.append(dict(path=str(path), reason=str(exc)))

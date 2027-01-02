@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import json
 import math
+import threading
 import warnings
+from collections import OrderedDict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
@@ -261,6 +263,20 @@ def _final_dark_solid_lands(gerber: GbGerberFile) -> list[CircularLand]:
     return result
 
 
+_GERBER_UNION_CACHE_MAXSIZE = 128
+_GERBER_UNION_CACHE: OrderedDict[
+    tuple[str, int, int],
+    tuple[Any, tuple[Any, ...], tuple[float, ...], tuple[CircularLand, ...] | None],
+] = OrderedDict()
+_GERBER_UNION_CACHE_LOCK = threading.Lock()
+
+
+def clear_gerber_layer_union_cache() -> None:
+    """Clear cached Gerber layer unions (primarily for tests/benchmarks)."""
+    with _GERBER_UNION_CACHE_LOCK:
+        _GERBER_UNION_CACHE.clear()
+
+
 def _gerber_layer_union(
     gbr_path: Path, *, circle_lands: list[CircularLand] | None = None
 ) -> tuple[Any, list[Any], list[float]]:
@@ -268,9 +284,28 @@ def _gerber_layer_union(
 
     Supply the output list only for strict-parsed, solver-native artwork.
     """
+    need_lands = circle_lands is not None
+    cache_key: tuple[str, int, int] | None = None
+    try:
+        resolved = Path(gbr_path).resolve()
+        st = resolved.stat()
+        cache_key = (str(resolved), st.st_mtime_ns, st.st_size)
+    except OSError:
+        cache_key = None
+
+    if cache_key is not None:
+        with _GERBER_UNION_CACHE_LOCK:
+            cached = _GERBER_UNION_CACHE.get(cache_key)
+            if cached is not None and (not need_lands or cached[3] is not None):
+                _GERBER_UNION_CACHE.move_to_end(cache_key)
+                if circle_lands is not None and cached[3] is not None:
+                    circle_lands[:] = list(cached[3])
+                return cached[0], list(cached[1]), list(cached[2])
+
     gb = GbGerberFile.open(gbr_path)
-    if circle_lands is not None:
-        circle_lands[:] = _final_dark_solid_lands(gb)
+    computed_lands: tuple[CircularLand, ...] | None = None
+    if need_lands:
+        computed_lands = tuple(_final_dark_solid_lands(gb))
     batch: list[Any] = []
     polarity: bool | None = None
     copper=Polygon()
@@ -295,6 +330,18 @@ def _gerber_layer_union(
     if batch:
         group=unary_union(batch)
         copper=copper.union(group) if polarity else copper.difference(group)
+
+    if cache_key is not None:
+        with _GERBER_UNION_CACHE_LOCK:
+            existing = _GERBER_UNION_CACHE.get(cache_key)
+            lands_to_store = computed_lands if computed_lands is not None else (existing[3] if existing is not None else None)
+            _GERBER_UNION_CACHE[cache_key] = (copper, tuple(flashes), tuple(widths), lands_to_store)
+            _GERBER_UNION_CACHE.move_to_end(cache_key)
+            while len(_GERBER_UNION_CACHE) > _GERBER_UNION_CACHE_MAXSIZE:
+                _GERBER_UNION_CACHE.popitem(last=False)
+
+    if circle_lands is not None and computed_lands is not None:
+        circle_lands[:] = list(computed_lands)
     return copper, flashes, widths
 
 
