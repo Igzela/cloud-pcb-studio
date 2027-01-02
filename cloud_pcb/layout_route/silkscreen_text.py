@@ -21,7 +21,7 @@ from gerbonara.utils import MM
 from kiutils.items.common import Position, Stroke
 from kiutils.items.fpitems import FpLine
 from kiutils.items.gritems import GrLine
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 # Stroke glyphs defined on a normalized width x height grid (X: 0..4, Y: 0..6, Y-up).
@@ -489,10 +489,12 @@ def place_label_avoiding_keepouts(
     anchor_bbox: tuple[float, float, float, float],
     *,
     mask_keepout: Any = None,
+    outline_keepouts: Any = None,
     board_bounds: tuple[float, float, float, float] | None = None,
     occupied_boxes: list[tuple[float, float, float, float]] | None = None,
     height_mm: float = 0.90,
     stroke_width_mm: float = 0.15,
+    min_stroke_width_mm: float = 0.125,
     layer: str = "F.SilkS",
     mirror_x: bool = False,
     margin_mm: float = 0.20,
@@ -504,20 +506,27 @@ def place_label_avoiding_keepouts(
 ) -> PlacedText | None:
     """Search candidate positions around ``anchor_bbox`` for zero mask/edge/text collision.
 
+    Enforces ``stroke_width_mm >= min_stroke_width_mm`` (default 0.125 mm for fab
+    legibility). When ``outline_keepouts`` is provided, uses two-tier placement:
+    Tier A avoids both ``mask_keepout`` and ``outline_keepouts``; Tier B falls back
+    to avoiding ``mask_keepout`` only.
+
     Returns the closest collision-free :class:`PlacedText` guaranteeing ``0.0 mm²``
     overlap with ``mask_keepout``. Mutates ``occupied_boxes`` if supplied.
     """
     if not text:
         return None
+    eff_stroke_w = max(float(stroke_width_mm), float(min_stroke_width_mm))
     ax0, ay0, ax1, ay1 = anchor_bbox
     acx = (ax0 + ax1) / 2.0
     acy = (ay0 + ay1) / 2.0
-    aw = max(0.0, ax1 - ax0)
-    ah = max(0.0, ay1 - ay0)
 
     keepout_buffered = None
     if mask_keepout is not None and not getattr(mask_keepout, "is_empty", True):
         keepout_buffered = mask_keepout.buffer(margin_mm) if margin_mm > 0 else mask_keepout
+
+    has_outline = outline_keepouts is not None and not getattr(outline_keepouts, "is_empty", True)
+    tiers = (True, False) if has_outline else (False,)
 
     board_poly = None
     if board_bounds is not None:
@@ -531,77 +540,78 @@ def place_label_avoiding_keepouts(
     occ_polys = [box(*ob) for ob in (occupied_boxes or ())]
     heights = [height_mm] + [h for h in allow_fallback_heights if h < height_mm]
 
-    for h in heights:
-        for rot in rotations:
-            # Measure centered text box at origin for exact offset clearance.
-            probe = render_text_segments(
-                text,
-                0.0,
-                0.0,
-                height_mm=h,
-                stroke_width_mm=stroke_width_mm,
-                rotation_deg=rot,
-                layer=layer,
-                mirror_x=mirror_x,
-                y_down=y_down,
-            )
-            px0, py0, px1, py1 = text_bbox(probe, pad_width=True)
-            tw = px1 - px0
-            th = py1 - py0
+    for avoid_outlines in tiers:
+        for h in heights:
+            for rot in rotations:
+                probe = render_text_segments(
+                    text,
+                    0.0,
+                    0.0,
+                    height_mm=h,
+                    stroke_width_mm=eff_stroke_w,
+                    rotation_deg=rot,
+                    layer=layer,
+                    mirror_x=mirror_x,
+                    y_down=y_down,
+                )
+                px0, py0, px1, py1 = text_bbox(probe, pad_width=True)
+                tw = px1 - px0
+                th = py1 - py0
 
-            for off in extra_offsets_mm:
-                candidates = [
-                    (acx, ay0 - off - th / 2.0),  # above
-                    (acx, ay1 + off + th / 2.0),  # below
-                    (ax1 + off + tw / 2.0, acy),  # right
-                    (ax0 - off - tw / 2.0, acy),  # left
-                    (ax1 + off + tw / 2.0, ay0 - off - th / 2.0),  # top-right
-                    (ax0 - off - tw / 2.0, ay0 - off - th / 2.0),  # top-left
-                    (ax1 + off + tw / 2.0, ay1 + off + th / 2.0),  # bottom-right
-                    (ax0 - off - tw / 2.0, ay1 + off + th / 2.0),  # bottom-left
-                    (acx, acy),  # centered inside component body if clear of mask
-                ]
-                for cx, cy in candidates:
-                    cand_box = box(cx - tw / 2.0, cy - th / 2.0, cx + tw / 2.0, cy + th / 2.0)
-                    if board_poly is not None and not board_poly.contains(cand_box):
-                        continue
-                    if any(cand_box.intersects(op) for op in occ_polys):
-                        continue
-
-                    segs = render_text_segments(
-                        text,
-                        cx,
-                        cy,
-                        height_mm=h,
-                        stroke_width_mm=stroke_width_mm,
-                        rotation_deg=rot,
-                        layer=layer,
-                        mirror_x=mirror_x,
-                        y_down=y_down,
-                    )
-                    seg_geom = segments_to_geometry(segs)
-                    if keepout_buffered is not None and keepout_buffered.intersects(seg_geom):
-                        continue
-                    # Strict zero-overlap assertion against raw mask openings.
-                    if mask_keepout is not None and not getattr(mask_keepout, "is_empty", True):
-                        if mask_keepout.intersection(seg_geom).area > 0.0:
+                for off in extra_offsets_mm:
+                    candidates = [
+                        (acx, ay0 - off - th / 2.0),  # above
+                        (acx, ay1 + off + th / 2.0),  # below
+                        (ax1 + off + tw / 2.0, acy),  # right
+                        (ax0 - off - tw / 2.0, acy),  # left
+                        (ax1 + off + tw / 2.0, ay0 - off - th / 2.0),  # top-right
+                        (ax0 - off - tw / 2.0, ay0 - off - th / 2.0),  # top-left
+                        (ax1 + off + tw / 2.0, ay1 + off + th / 2.0),  # bottom-right
+                        (ax0 - off - tw / 2.0, ay1 + off + th / 2.0),  # bottom-left
+                        (acx, acy),  # centered inside component body if clear
+                    ]
+                    for cx, cy in candidates:
+                        cand_box = box(cx - tw / 2.0, cy - th / 2.0, cx + tw / 2.0, cy + th / 2.0)
+                        if board_poly is not None and not board_poly.contains(cand_box):
+                            continue
+                        if any(cand_box.intersects(op) for op in occ_polys):
                             continue
 
-                    bb = _bbox_tuple(box(*text_bbox(segs, pad_width=True)))
-                    if occupied_boxes is not None:
-                        occupied_boxes.append((bb[0] - 0.10, bb[1] - 0.10, bb[2] + 0.10, bb[3] + 0.10))
-                    return PlacedText(
-                        text=text,
-                        x=round(cx, 5),
-                        y=round(cy, 5),
-                        height_mm=h,
-                        stroke_width_mm=stroke_width_mm,
-                        rotation_deg=rot,
-                        layer=layer,
-                        mirrored=mirror_x,
-                        segments=segs,
-                        bbox=bb,
-                    )
+                        segs = render_text_segments(
+                            text,
+                            cx,
+                            cy,
+                            height_mm=h,
+                            stroke_width_mm=eff_stroke_w,
+                            rotation_deg=rot,
+                            layer=layer,
+                            mirror_x=mirror_x,
+                            y_down=y_down,
+                        )
+                        seg_geom = segments_to_geometry(segs)
+                        if keepout_buffered is not None and keepout_buffered.intersects(seg_geom):
+                            continue
+                        if avoid_outlines and outline_keepouts.intersects(seg_geom):
+                            continue
+                        if mask_keepout is not None and not getattr(mask_keepout, "is_empty", True):
+                            if mask_keepout.intersection(seg_geom).area > 0.0:
+                                continue
+
+                        bb = _bbox_tuple(box(*text_bbox(segs, pad_width=True)))
+                        if occupied_boxes is not None:
+                            occupied_boxes.append((bb[0] - 0.10, bb[1] - 0.10, bb[2] + 0.10, bb[3] + 0.10))
+                        return PlacedText(
+                            text=text,
+                            x=round(cx, 5),
+                            y=round(cy, 5),
+                            height_mm=h,
+                            stroke_width_mm=eff_stroke_w,
+                            rotation_deg=rot,
+                            layer=layer,
+                            mirrored=mirror_x,
+                            segments=segs,
+                            bbox=bb,
+                        )
     return None
 
 
@@ -610,9 +620,12 @@ def place_component_silkscreen(
     *,
     mask_keepout_front: Any = None,
     mask_keepout_back: Any = None,
+    outline_keepouts_front: Any = None,
+    outline_keepouts_back: Any = None,
     board_bounds: tuple[float, float, float, float] | None = None,
     default_height_mm: float = 0.90,
     stroke_width_mm: float = 0.15,
+    min_stroke_width_mm: float = 0.125,
     y_down: bool = True,
 ) -> SilkscreenPlan:
     """Batch-place reference designators and optional polarity/pin markers with mask avoidance.
@@ -632,16 +645,20 @@ def place_component_silkscreen(
         is_back = side.startswith("B")
         layer = "B.SilkS" if is_back else "F.SilkS"
         keepout = mask_keepout_back if is_back else mask_keepout_front
+        outline_ko = outline_keepouts_back if is_back else outline_keepouts_front
         occ = occ_back if is_back else occ_front
+        eff_sw = max(float(stroke_width_mm), float(min_stroke_width_mm))
 
         placed = place_label_avoiding_keepouts(
             ref,
             bbox,
             mask_keepout=keepout,
+            outline_keepouts=outline_ko,
             board_bounds=board_bounds,
             occupied_boxes=occ,
             height_mm=float(comp.get("height_mm", default_height_mm)),
-            stroke_width_mm=stroke_width_mm,
+            stroke_width_mm=eff_sw,
+            min_stroke_width_mm=min_stroke_width_mm,
             layer=layer,
             mirror_x=is_back,
             y_down=y_down,
@@ -697,3 +714,214 @@ def place_component_silkscreen(
         overlap_area += float(segments_to_geometry(back_segs).intersection(mask_keepout_back).area)
     plan.mask_overlap_area_mm2 = round(overlap_area, 6)
     return plan
+def _derive_board_bbox_for_silk(board: Any) -> tuple[float, float, float, float]:
+    from cloud_pcb.layout_route.plane_and_pdn import derive_board_bbox
+
+    return derive_board_bbox(board)
+
+
+def place_bottom_legend_blocks(
+    board: Any,
+    entries: Iterable[tuple[Any, ...] | Mapping[str, Any]],
+    *,
+    board_bbox: tuple[float, float, float, float] | None = None,
+    hole_clearance_mm: float = 0.90,
+    min_stroke_width_mm: float = 0.125,
+    stroke_width_mm: float = 0.13,
+    prefer_trace_free: bool = True,
+    edge_margin_mm: float = 1.0,
+    trace_clearance_mm: float = 0.35,
+    box_pad_mm: float = 0.15,
+    default_heights_mm: Sequence[float] = (0.85, 0.78, 0.70),
+    default_npth_drill_mm: float = 3.2,
+    y_down: bool = True,
+) -> tuple[list[StrokeSegment], dict[str, Any]]:
+    """Place mirrored ``B.SilkS`` legend blocks in hole-free zones with zero hole crossings.
+
+    Each item in ``entries`` may be either:
+      - a tuple ``(text, pref_x, pref_y, heights)`` or ``(text, pref_x, pref_y)``, or
+      - a mapping with keys ``text``, ``x``, ``y``, and optional ``heights``.
+
+    When ``prefer_trace_free=True``, tries to avoid ``B.Cu`` traces first and falls
+    back to hole-free-only placement if no trace-free location exists. Always enforces
+    ``stroke_width_mm >= min_stroke_width_mm`` and zero intersections with PTH/NPTH/via
+    keepouts expanded by ``hole_clearance_mm``.
+    """
+    from kiutils.items.brditems import Segment, Via
+
+    xmin, ymin, xmax, ymax = board_bbox if board_bbox is not None else _derive_board_bbox_for_silk(board)
+    eff_sw = max(float(stroke_width_mm), float(min_stroke_width_mm))
+
+    hole_keepouts: list[Any] = []
+    for fp in getattr(board, "footprints", ()):
+        fx, fy = float(fp.position.X), float(fp.position.Y)
+        for pad in getattr(fp, "pads", ()):
+            if pad.type not in ("thru_hole", "np_thru_hole"):
+                continue
+            px, py = fx + float(pad.position.X), fy + float(pad.position.Y)
+            pw, ph = float(pad.size.X), float(pad.size.Y)
+            if pad.type == "np_thru_hole":
+                d = float(pad.drill.diameter) if (pad.drill and pad.drill.diameter) else default_npth_drill_mm
+                hole_keepouts.append(Point(px, py).buffer(d / 2.0 + hole_clearance_mm))
+            elif pad.shape == "circle":
+                hole_keepouts.append(Point(px, py).buffer(pw / 2.0 + hole_clearance_mm))
+            else:
+                hw_k, hh_k = pw / 2.0 + hole_clearance_mm, ph / 2.0 + hole_clearance_mm
+                hole_keepouts.append(box(px - hw_k, py - hh_k, px + hw_k, py + hh_k))
+    for it in getattr(board, "traceItems", ()):
+        if isinstance(it, Via):
+            hole_keepouts.append(Point(float(it.position.X), float(it.position.Y)).buffer(float(it.size) / 2.0 + hole_clearance_mm))
+    hole_union = unary_union(hole_keepouts) if hole_keepouts else Polygon()
+
+    b_trace_geoms = [
+        LineString([(float(it.start.X), float(it.start.Y)), (float(it.end.X), float(it.end.Y))]).buffer(
+            float(it.width) / 2.0 + trace_clearance_mm
+        )
+        for it in getattr(board, "traceItems", ())
+        if isinstance(it, Segment) and it.layer == "B.Cu"
+    ]
+    trace_union = unary_union(b_trace_geoms) if b_trace_geoms else Polygon()
+
+    inner = box(xmin + edge_margin_mm, ymin + edge_margin_mm, xmax - edge_margin_mm, ymax - edge_margin_mm)
+    scan_x0, scan_y0 = xmin + edge_margin_mm + 1.0, ymin + edge_margin_mm + 1.0
+    scan_x1, scan_y1 = xmax - edge_margin_mm - 1.0, ymax - edge_margin_mm - 1.0
+    grid_ys: list[float] = []
+    cur_y = scan_y0
+    while cur_y <= scan_y1 + 1e-6:
+        grid_ys.append(round(cur_y, 2))
+        cur_y += 1.5
+    grid_xs: list[float] = []
+    cur_x = scan_x0
+    while cur_x <= scan_x1 + 1e-6:
+        grid_xs.append(round(cur_x, 2))
+        cur_x += 4.0
+
+    placed_boxes: list[Polygon] = []
+    placed_info: list[dict[str, Any]] = []
+    skipped_texts: list[str] = []
+    b_segs: list[StrokeSegment] = []
+
+    tiers = (True, False) if prefer_trace_free else (False,)
+    for raw in entries:
+        if isinstance(raw, Mapping):
+            txt = str(raw["text"])
+            pref_x = float(raw["x"])
+            pref_y = float(raw["y"])
+            heights = [float(h) for h in raw.get("heights", default_heights_mm)]
+        elif len(raw) == 4:
+            txt = str(raw[0])
+            pref_x = float(raw[1])
+            pref_y = float(raw[2])
+            heights = [float(h) for h in raw[3]]
+        else:
+            txt = str(raw[0])
+            pref_x = float(raw[1])
+            pref_y = float(raw[2])
+            heights = [float(h) for h in default_heights_mm]
+
+        placed_ok = False
+        ys = [round(pref_y, 2)] + grid_ys
+        xs = [round(pref_x, 2)] + grid_xs
+        cands = sorted(
+            {(cx, cy) for cy in ys for cx in xs},
+            key=lambda pt: abs(pt[1] - pref_y) * 1.5 + abs(pt[0] - pref_x) * 0.6,
+        )
+        for avoid_traces in tiers:
+            if placed_ok:
+                break
+            for hh in heights:
+                if placed_ok:
+                    break
+                sample = render_text_segments(
+                    txt,
+                    0.0,
+                    0.0,
+                    height_mm=hh,
+                    stroke_width_mm=eff_sw,
+                    layer="B.SilkS",
+                    align="center",
+                    valign="center",
+                    mirror_x=True,
+                    y_down=y_down,
+                )
+                if not sample:
+                    continue
+                sbx0, sby0, sbx1, sby1 = text_bbox(sample, pad_width=True)
+                bw_t, bh_t = sbx1 - sbx0, sby1 - sby0
+                for cx, cy in cands:
+                    cand_box = box(
+                        cx - bw_t / 2.0 - box_pad_mm,
+                        cy - bh_t / 2.0 - box_pad_mm,
+                        cx + bw_t / 2.0 + box_pad_mm,
+                        cy + bh_t / 2.0 + box_pad_mm,
+                    )
+                    if not inner.contains(cand_box):
+                        continue
+                    if not hole_union.is_empty and cand_box.intersects(hole_union):
+                        continue
+                    if avoid_traces and not trace_union.is_empty and cand_box.intersects(trace_union):
+                        continue
+                    if any(cand_box.intersects(pb) for pb in placed_boxes):
+                        continue
+                    segs = render_text_segments(
+                        txt,
+                        cx,
+                        cy,
+                        height_mm=hh,
+                        stroke_width_mm=eff_sw,
+                        layer="B.SilkS",
+                        align="center",
+                        valign="center",
+                        mirror_x=True,
+                        y_down=y_down,
+                    )
+                    b_segs.extend(segs)
+                    placed_boxes.append(cand_box)
+                    placed_info.append({
+                        "text": txt,
+                        "x": cx,
+                        "y": cy,
+                        "h": hh,
+                        "stroke_width_mm": eff_sw,
+                        "trace_free": avoid_traces,
+                    })
+                    placed_ok = True
+                    break
+        if not placed_ok:
+            skipped_texts.append(txt)
+
+    hole_crossings = 0
+    if not hole_union.is_empty:
+        hole_crossings = sum(
+            1
+            for s in b_segs
+            if LineString([(s.x1, s.y1), (s.x2, s.y2)]).buffer(s.width_mm / 2.0).intersects(hole_union)
+        )
+
+    info = {
+        "placed_blocks": len(placed_info),
+        "skipped_blocks": skipped_texts,
+        "hole_crossings": hole_crossings,
+        "hole_clearance_mm": hole_clearance_mm,
+        "min_stroke_width_mm": min_stroke_width_mm,
+        "stroke_width_mm": eff_sw,
+        "blocks": placed_info,
+    }
+    return b_segs, info
+
+
+def inject_board_silk_gr_lines(
+    pcb_path: Path | str,
+    f_segs: Sequence[StrokeSegment],
+    b_segs: Sequence[StrokeSegment],
+) -> None:
+    """Append vector silkscreen ``gr_line`` S-expressions into a ``.kicad_pcb`` file."""
+    path = Path(pcb_path)
+    lines_f = segments_to_kicad_gr_line_sexprs(f_segs, layer="F.SilkS")
+    lines_b = segments_to_kicad_gr_line_sexprs(b_segs, layer="B.SilkS")
+    block = "\n".join(lines_f + lines_b)
+    txt = path.read_text(encoding="utf-8")
+    pos = txt.rfind(")")
+    if pos < 0:
+        raise RuntimeError(f"Malformed {path}")
+    path.write_text(txt[:pos] + "\n" + block + "\n)\n", encoding="utf-8")

@@ -183,3 +183,105 @@ def test_silkscreen_audit_rejects_clipped_orthogonal_only_dashes(tmp_path: Path)
     assert res["mask_overlap_mm2"] == 0.0
     assert any(f["code"] == "FRONT_SILK_NO_GLYPH_STROKES" for f in res["findings"])
 
+
+
+def test_min_stroke_width_floor_and_tier_a_outline_avoidance():
+    from kiutils.board import Board
+    from kiutils.footprint import DrillDefinition, Footprint, Pad
+    from kiutils.items.brditems import Segment, Via
+    from kiutils.items.common import Position
+    from kiutils.items.gritems import GrRect
+    from shapely.geometry import LineString
+
+    from cloud_pcb.layout_route.silkscreen_text import (
+        inject_board_silk_gr_lines,
+        place_bottom_legend_blocks,
+    )
+
+    # Stroke width below floor (0.09) must be clamped up to min_stroke_width_mm (0.125)
+    placed_floor = place_label_avoiding_keepouts(
+        "R1",
+        (10.0, 10.0, 12.0, 12.0),
+        board_bounds=(0.0, 0.0, 30.0, 30.0),
+        stroke_width_mm=0.09,
+        min_stroke_width_mm=0.125,
+    )
+    assert placed_floor is not None
+    assert placed_floor.stroke_width_mm == 0.125
+    assert all(s.width_mm >= 0.125 for s in placed_floor.segments)
+
+    # Tier-A soft avoidance: outline right above the anchor forces placement elsewhere
+    outline_above = box(7.0, 6.0, 15.0, 9.8)
+    placed_tier_a = place_label_avoiding_keepouts(
+        "R2",
+        (10.0, 10.0, 12.0, 12.0),
+        outline_keepouts=outline_above,
+        board_bounds=(0.0, 0.0, 30.0, 30.0),
+        stroke_width_mm=0.13,
+        min_stroke_width_mm=0.125,
+    )
+    assert placed_tier_a is not None
+    assert not outline_above.intersects(segments_to_geometry(placed_tier_a.segments))
+
+    # Fallback: when outline surrounds the entire valid region, still places cleanly avoiding mask only
+    mask_center = box(10.0, 10.0, 12.0, 12.0)
+    outline_all = box(0.0, 0.0, 30.0, 30.0)
+    placed_fallback = place_label_avoiding_keepouts(
+        "R3",
+        (10.0, 10.0, 12.0, 12.0),
+        mask_keepout=mask_center,
+        outline_keepouts=outline_all,
+        board_bounds=(0.0, 0.0, 30.0, 30.0),
+        min_stroke_width_mm=0.125,
+    )
+    assert placed_fallback is not None
+    assert mask_center.intersection(segments_to_geometry(placed_fallback.segments)).area == 0.0
+
+    # Bottom legend block placement avoids PTH, NPTH, and vias with 0 hole crossings
+    board = Board.create_new()
+    board.graphicItems.append(GrRect(start=Position(X=0.0, Y=0.0), end=Position(X=60.0, Y=40.0), layer="Edge.Cuts", width=0.10))
+    fp = Footprint()
+    fp.entryName = "HDR"
+    fp.properties = {"Reference": "J_A", "Value": "HDR"}
+    fp.position = Position(X=30.0, Y=20.0)
+    fp.pads.append(
+        Pad(
+            number="1", type="thru_hole", shape="circle", position=Position(X=0.0, Y=0.0),
+            size=Position(X=2.0, Y=2.0), drill=DrillDefinition(diameter=1.0), layers=["*.Cu"],
+        )
+    )
+    board.footprints.append(fp)
+    board.traceItems.append(Via(position=Position(X=35.0, Y=20.0), size=0.6, drill=0.3, layers=["F.Cu", "B.Cu"], net=1))
+    board.traceItems.append(Segment(start=Position(X=10.0, Y=20.0), end=Position(X=50.0, Y=20.0), width=0.3, layer="B.Cu", net=1))
+
+    b_segs, info = place_bottom_legend_blocks(
+        board,
+        [
+            ("REV 2.2 TEST BOARD", 30.0, 20.0, [0.90, 0.80]),
+            ("J_A: 1=VCC 2=GND", 30.0, 22.0, [0.80, 0.72]),
+        ],
+        hole_clearance_mm=0.90,
+        min_stroke_width_mm=0.125,
+        stroke_width_mm=0.10,  # intentionally below floor -> clamped to 0.125
+        prefer_trace_free=True,
+    )
+    assert info["placed_blocks"] == 2
+    assert info["skipped_blocks"] == []
+    assert info["hole_crossings"] == 0
+    assert info["stroke_width_mm"] == 0.125
+    assert all(s.width_mm >= 0.125 for s in b_segs)
+    # Verify actual clearance from PTH hole at (30, 20)
+    pth_ko = LineString([(30.0, 20.0), (30.0, 20.0)]).buffer(1.0 + 0.90)
+    assert not any(LineString([(s.x1, s.y1), (s.x2, s.y2)]).buffer(s.width_mm / 2.0).intersects(pth_ko) for s in b_segs)
+
+    # inject_board_silk_gr_lines writes both F.SilkS and B.SilkS gr_line S-exprs
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as td:
+        pcb_file = Path(td) / "test.kicad_pcb"
+        board.to_file(str(pcb_file))
+        f_segs = render_text_segments("T1", 5.0, 5.0, height_mm=0.9, stroke_width_mm=0.13, layer="F.SilkS")
+        inject_board_silk_gr_lines(pcb_file, f_segs, b_segs)
+        out_txt = pcb_file.read_text(encoding="utf-8")
+        assert '(layer "F.SilkS")' in out_txt
+        assert '(layer "B.SilkS")' in out_txt
