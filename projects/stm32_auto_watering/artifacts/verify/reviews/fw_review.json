@@ -1,0 +1,205 @@
+{
+  "review_title": "STM32F103C8T6 Auto-Watering Firmware Deep Review (RM0008 Rev 21 & DS5319)",
+  "project": "projects/stm32_auto_watering",
+  "branch": "feat/stm32-auto-watering",
+  "reviewer": "fw-reviewer",
+  "date": "2027-01-02",
+  "references": [
+    "ST RM0008 Rev 21 (STM32F103xx Reference Manual)",
+    "ST DS5319 (STM32F103x8/xB Datasheet)",
+    "ST PM0056 (Cortex-M3 Programming Manual)",
+    "Solomon Systech SSD1306 Rev 1.1 Datasheet",
+    "artifacts/hardware/netlist.json"
+  ],
+  "elf_inspected": "projects/stm32_auto_watering/firmware/build/stm32_auto_watering.elf",
+  "summary": {
+    "critical": 0,
+    "high": 4,
+    "medium": 9,
+    "low": 5,
+    "total_defects": 18,
+    "overall_verdict": "CONDITIONAL_PASS_FIX_HIGH_BEFORE_HARDWARE"
+  },
+  "defects": [
+    {
+      "id": "FW-001",
+      "severity": "HIGH",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 432,
+      "register_or_func": "flash_wait_busy() (L432-434), hw_adc_read_soil() (L301-305), hw_i2c_write() (L325-372)",
+      "finding": "Every polling timeout loop uses `while (cond && (timeout-- > 0UL))` followed by `if (timeout == 0UL)` or `(timeout > 0UL)`. When a loop times out with `cond` still true, `timeout-- > 0UL` evaluates `0 > 0` (false) and STILL decrements `timeout` to `0xFFFFFFFFUL`. Verified in ELF disassembly: `flash_wait_busy()` at `0x08000bea` branches to `movs r0, #0` (SUCCESS) on timeout and returns `-1` if `BSY` clears on the final iteration; `hw_i2c_write()` at `0x08000a7a` returns `0` (SUCCESS) on `BTF` timeout and never triggers `hw_i2c_recover()` on `BUSY`/`SB`/`ADDR`/`TXE` timeouts; `hw_adc_read_soil()` skips the `4095U` safe fallback on timeout and returns stale `ADC1->DR`.",
+      "recommended_fix": "Rewrite every timeout wait loop to check `--timeout == 0UL` inside the loop body (or compare `timeout == 0UL` with `while (cond) { if (timeout == 0UL) return -1; timeout--; }`). Optionally add a helper `static int wait_mask(volatile uint32_t *reg, uint32_t mask, uint32_t want, uint32_t timeout)` or SysTick-based deadline helper so timing is independent of CPU clock (72 MHz vs 8 MHz HSI).",
+      "test_to_add": "Host mock-register unit test for `stm32f103_hw.c` where `FLASH->SR.BSY`, `ADC1->SR.EOC`, and `I2C1->SR1/SR2` flags never transition (must return `-1` / `4095U`) and where the flag transitions on the exact final iteration (must return `0` / valid `DR`)."
+    },
+    {
+      "id": "FW-002",
+      "severity": "HIGH",
+      "file": "firmware/Core/Src/startup_stm32f103c8.s",
+      "line": 59,
+      "register_or_func": "Default_Handler / g_pfnVectors (IRQ0..IRQ42, L87-129)",
+      "finding": "`Default_Handler` lacks `.type Default_Handler, %function` (or `.thumb_func`). Consequently, `arm-none-eabi-readelf -s` shows `224: 08003350 2 NOTYPE GLOBAL DEFAULT 2 Default_Handler`, and all 43 external IRQ entries in `.isr_vector` (`0x08000040`–`0x080000EB`, `WWDG` through `USBWakeUp`) store `0x08003350` (Thumb bit LSB = 0). Core exceptions only got `0x08003351` via `.thumb_set`. Any spurious or future enabled external IRQ triggers an `INVSTATE` UsageFault escalating to HardFault instead of entering `Default_Handler`.",
+      "recommended_fix": "Add `.type Default_Handler, %function` (and `.thumb_func`) immediately before `Default_Handler:` on line 59. Optionally also add `.balign 256` before `g_pfnVectors:` so VTOR alignment stays guaranteed if relocated.",
+      "test_to_add": "Post-build ELF check script asserting every non-zero entry at index >= 1 in `.isr_vector` has `(addr & 1) == 1` and lies within `.text` (`0x08000000`–`0x0800FBFF`)."
+    },
+    {
+      "id": "FW-003",
+      "severity": "HIGH",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 309,
+      "register_or_func": "hw_i2c_recover(), hw_init() (L205)",
+      "finding": "`hw_i2c_recover()` only calls `i2c1_init()` (`APB1RSTR` + `SWRST`), which resets the STM32 peripheral only and does NOT clock out a stuck slave. If the SSD1306 is interrupted mid-byte (brownout, IWDG reset, or pump EMI glitch) and holds `SDA` low, `I2C1->SR2.BUSY` remains stuck at `1` permanently. Combined with FW-001, every 200 ms OLED refresh stalls through repeated 20,000-iteration loops (>500 ms at 72 MHz, >4 s at 8 MHz HSI, exceeding the 1.334 s worst-case IWDG timeout). `hw_i2c_recover()` is also omitted prior to `i2c1_init()` at boot.",
+      "recommended_fix": "Implement true I2C bus recovery in `hw_i2c_recover()`: disable `I2C1->CR1.PE`, reconfigure `PB6` (`SCL`) and `PB7` (`SDA`) as open-drain GPIO (`0x6U`, 2 MHz), release `SDA` high, toggle up to 9 `SCL` pulses (5 µs low / 5 µs high) stopping once `SDA` reads high, issue a manual `STOP` condition (`SDA` low -> `SCL` high -> `SDA` high), restore `PB6`/`PB7` to `AF_OD` (`0xFU`), then call `i2c1_init()`. Call `hw_i2c_recover()` once before `i2c1_init()` on boot (only if `SDA == 0`). Also rate-limit OLED reconnect attempts (e.g., once per 1–2 s instead of every 200 ms) so a missing OLED cannot impact loop latency.",
+      "test_to_add": "Mock GPIO/I2C unit test verifying 9-pulse + STOP sequence terminates early when `SDA` releases on pulse N, stops at 9 pulses if `SDA` stays low, and restores `AF_OD` pin mode; bench test holding `SDA` to GND during reset."
+    },
+    {
+      "id": "FW-004",
+      "severity": "HIGH",
+      "file": "firmware/Core/Src/main.c",
+      "line": 79,
+      "register_or_func": "main() (L79-88, L112-127), soil_sensor_update() (L129-174), netlist.json J_SOIL/SOIL_RAW",
+      "finding": "Boot-time and unplugged-sensor safety gap: (1) `main.c:79` seeds only 1 ADC sample before entering the loop, while `SOIL_FAULT_DEBOUNCE_CNT = 5` requires 5 samples (500 ms) to assert `FAULT_SENSOR_OPEN`/`SHORT`. If the sensor is disconnected (`4095`) or shorted (`0`) at power-on, `moisture_x10 = 0` with `fault = NONE` for the first 400 ms, so at `t = 100 ms` the FSM energizes the pump (`PA1` high) for ~400 ms on every boot before sample #5 aborts it. (2) Per `netlist.json`, `SOIL_RAW`/`SOIL_ADC` has no external pull-up or pull-down resistor (`J_SOIL.2 -> R_ADC(1k) -> SOIL_ADC`, `C_ADC=100nF`, `BAT54S` clamp only); an unplugged sensor can float in `3100..4044` LSB, reading `0%` with NO fault and running auto-watering up to `auto_max_total_sec` (30 s).",
+      "recommended_fix": "In firmware, gate auto-watering entry in `STATE_IDLE` behind a startup sensor-prime flag (e.g., require `sensor.med_count >= SOIL_MEDIAN_WINDOW` = 8 samples = 800 ms and `sensor.fault == SOIL_FAULT_NONE` before allowing auto-watering). In the next PCB revision, add a weak pull-up resistor (e.g., `1 MΩ` to `3V3` on `SOIL_RAW`, introducing <0.1% offset vs typical sensor output impedance) so an unplugged probe deterministically rails to `4095` (`FAULT_SENSOR_OPEN`).",
+      "test_to_add": "Unit/SIL test booting with `raw_adc = 4095` and `raw_adc = 0` from tick 0: assert `pump_on == 0` for all ticks including `t = 0..1000 ms` until `FAULT_SENSOR_OPEN`/`SHORT` latches."
+    },
+    {
+      "id": "FW-005",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 462,
+      "register_or_func": "hw_flash_erase_page() (L460-473), hw_flash_write_halfwords() (L490-512), flash_storage_save() (L289-308), main.c (L134-137)",
+      "finding": "Multiple Flash Page 63 persistence defects: (1) `hw_flash_erase_page()` and `hw_flash_write_halfwords()` clear `PGERR` (bit 2), `WRPRTERR` (bit 4), and `EOP` (bit 5) before starting, but never check `PGERR`/`WRPRTERR` after `BSY` clears nor clear `EOP`. (2) `flash_storage_save()` performs a full Page 63 erase and rewrites offset `0` (28 B, leaving 996 B unused) on every `KEY_UP`/`KEY_DOWN` press — creating a 20–40 ms power-loss tear window that silently loses user calibration and reducing wear margin (DS5319 `N_END` = 10,000 cycles min on STM32F103). (3) `main.c:135` discards `(void)flash_storage_save(&fsm.cfg);` with no error reporting or retry. (4) `flash_wait_busy()` `100,000` loops ≈ 8.3 ms at 72 MHz (safe only because single-bank Flash fetch stalls during `t_ERASE` = 20–40 ms), and `cpsid i` blocks SysTick during the erase so `g_ms_ticks` lags ~20–40 ms per save.",
+      "recommended_fix": "Check `FLASH->SR & ((1UL << 2) | (1UL << 4))` after erase/program and clear `EOP`/`PGERR`/`WRPRTERR`; return `-1` if any error bit is set. Use append-only wear-leveling across Page 63 (36 × 28-byte slots with a monotonic `seq` counter and CRC16) so 35 of 36 saves require no erase and a power-loss tear preserves the previous valid record. Surface save failures from `main.c` via a UART warning and brief OLED error badge. Increase `flash_wait_busy()` loop count to >= 1,000,000 (~80 ms) as defense-in-depth and avoid `cpsid i` when only SysTick uses interrupts (or execute wait with `PRIMASK` unchanged since `SysTick_Handler` only increments `g_ms_ticks` in SRAM).",
+      "test_to_add": "Unit tests injecting erase/write backend failure (`-1`), power-loss torn write mid-record (verifying previous slot recovery once wear-leveling is added), and mock-register test asserting `PGERR`/`WRPRTERR` returns `-1`."
+    },
+    {
+      "id": "FW-006",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/soil_sensor.c",
+      "line": 136,
+      "register_or_func": "soil_sensor_update() (L136-174)",
+      "finding": "Two coupled fault-handling bugs: (1) Asymmetric debounce — asserting `OPEN_VDD`/`SHORT_GND` takes 5 consecutive faulty samples (500 ms), but clearing requires only 1 valid sample (L167-174), causing rapid fault chatter on a loose wire near `4045`/`50` LSB. (2) Fault-rail samples (`0` or `4095`) are still pushed into `med_buf` and `ma_buf` (L136-152), poisoning `filtered_adc` near `4095` (`0%` moisture for capacitive polarity) for 400–800 ms after fault recovery — causing a spurious pump-ON pulse even when soil is wet.",
+      "recommended_fix": "Add symmetric recovery debounce (e.g., 5 consecutive healthy samples inside hysteresis band `raw > 95 && raw < 3995`) before clearing `OPEN_VDD`/`SHORT_GND`. Skip pushing out-of-range fault samples into `med_buf`/`ma_buf` (or reset/re-seed filter buffers on fault-to-healthy transition).",
+      "test_to_add": "Unit test injecting 10 samples of `4090`, then alternating `4040`/`4050` (must stay faulted), then 1–4 valid wet samples `1500` (must stay faulted), then 5th valid wet sample `1500` (must clear fault and report wet moisture, NOT `0%`)."
+    },
+    {
+      "id": "FW-007",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/watering_fsm.c",
+      "line": 420,
+      "register_or_func": "handle_menu_event() (L39-44), watering_fsm_step() (L420-430), oled_ssd1306.c (L503)",
+      "finding": "The OLED banner prompts `ALERT:DRY  UP:MUTE ` (`oled_ssd1306.c:503`), but `KEY_UP` toggles the persistent Flash setting `cfg.dry_alarm_enabled = 0` (`watering_fsm.c:41-43`), permanently silencing dry alerts across future watering cycles and reboots. Worse, line 422 gates the `STATE_FAULT_TIMEOUT`, `FAULT_SENSOR_OPEN`, `FAULT_SENSOR_SHORT`, and `FAULT_CAL_INVALID` buzzer on `ctx->cfg.dry_alarm_enabled != 0U`, so muting a dry alert silently disables safety-critical fault alarms too.",
+      "recommended_fix": "Separate persistent `cfg.dry_alarm_enabled` (configured via menu or long-press `UP`) from a RAM-only `dry_alert_muted` flag that auto-clears once `moisture_x10 >= low_th * 10 + 30` (3% hysteresis) or enters a new dry episode. Keep the buzzer active (or intermittent reminder) for `STATE_FAULT_TIMEOUT` and hardware sensor faults regardless of dry-alert mute.",
+      "test_to_add": "Unit test: trigger dry alert -> mute via `UP` -> verify dry buzzer silenced -> raise moisture above `low_th + 5%` -> drop below `low_th` again -> verify dry alert re-arms; also verify `FAULT_SENSOR_OPEN` and `FAULT_AUTO_TIMEOUT` still sound buzzer when `dry_alarm_enabled == 0`."
+    },
+    {
+      "id": "FW-008",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/oled_ssd1306.c",
+      "line": 163,
+      "register_or_func": "oled_init() (L163, L169), oled_flush() (L202-208)",
+      "finding": "Two SSD1306 datasheet deviations: (1) `init_seq` sets Horizontal Addressing Mode (`0x20 0x00`, L163), yet `oled_flush()` sends Page Addressing commands `0xB0+page`, `0x00`, `0x10` (L203-205), which per SSD1306 Rev 1.1 §10.1.3 are valid ONLY in Page Addressing Mode (`0x20 0x02`). In Horizontal mode, a single dropped byte or glitch permanently shifts the displayed image until re-init. (2) `init_seq` sends `0xDB 0x40` (`VCOMH`, L169), which is undocumented/out-of-spec in the Solomon Systech SSD1306 datasheet (valid values: `0x00` = 0.65×VCC, `0x20` = 0.77×VCC, `0x30` = 0.83×VCC).",
+      "recommended_fix": "Change `0x20, 0x00` to `0x20, 0x02` (Page Addressing Mode) to match `oled_flush()`, OR keep Horizontal mode and issue `0x21 0x00 0x7F` + `0x22 0x00 0x07` before streaming each frame. Change `0xDB, 0x40` to `0xDB, 0x30` (or `0x20`).",
+      "test_to_add": "Host test capturing `hw_i2c_write` packets from `oled_init()` and `oled_flush()`: verify addressing mode command matches `0xB0..0xB7` / `0x00` / `0x10` page commands and `0xDB` argument is in `{0x00, 0x20, 0x30}`."
+    },
+    {
+      "id": "FW-009",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 163,
+      "register_or_func": "i2c1_init() (L163), clock_init_72mhz() (L52-71)",
+      "finding": "Clock-fallback defects: (1) Under 8 MHz HSI fallback (`g_apb1_hz = 8000000UL`), `g_apb1_hz / (3 * 400000)` integer-truncates `6.67` to `CCR = 6`, producing `SCL = 8 MHz / (3 * 6) = 444.4 kHz` (11% above the 400 kHz I2C Fast-Mode spec!). (2) If `HSERDY` succeeds but `PLLRDY` times out (L52-66), `FLASH->ACR` (2 WS), `RCC->CFGR` (`PPRE1=/2`, `ADCPRE=/6`), `HSEON`, and `PLLON` are NOT restored — so actual `APB1 = 4 MHz` while `g_apb1_hz` claims `8 MHz`. (3) Lines 59-64 unconditionally assign `g_sysclk_hz = 72 MHz` without checking `(RCC->CFGR & 0xCUL) == 0x8UL` after the `SWS` wait times out.",
+      "recommended_fix": "Use ceiling division for `CCR`: `ccr_val = (g_apb1_hz + (3UL * 400000UL) - 1UL) / (3UL * 400000UL);` (gives `30` = 400.0 kHz at 36 MHz, `7` = 381.0 kHz at 8 MHz). In `clock_init_72mhz()`, verify `(RCC->CFGR & 0xCUL) == 0x8UL` before returning 72 MHz; on PLL/SWS fallback, reset `RCC->CFGR` prescalers/SW to HSI (`/1`), restore `FLASH->ACR = (1UL << 4) | 0x0UL`, and clear `PLLON`/`HSEON`.",
+      "test_to_add": "Mock-register clock/I2C test covering: (a) normal 72 MHz HSE (`CCR=30`, `TRISE=11`, `BRR=625`), (b) HSE fail -> 8 MHz HSI (`SCL <= 400 kHz`, `CCR=7`), (c) `HSERDY=1` with `PLLRDY=0` (verifies `PPRE1=0`, `g_apb1_hz=8 MHz`, `PLLON=0`)."
+    },
+    {
+      "id": "FW-010",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 167,
+      "register_or_func": "i2c1_init() CCR/TRISE, netlist.json R_SCL/R_SDA (4.7 kΩ)",
+      "finding": "Hardware-software I2C timing margin: `i2c1_init()` configures 400 kHz Fast Mode (`TRISE = 11` for 300 ns max rise time), while `netlist.json` populates `R_SCL`/`R_SDA = 4.7 kΩ` to `3V3`. Rise time `t_r(30–70%) = 0.8473 × R_p × C_bus` exceeds 300 ns whenever total bus capacitance `C_bus > 75.3 pF` (398 ns at 100 pF; header + Dupont wires + OLED PCB + pins typically add 40–100 pF). If the offboard OLED module lacks parallel onboard pull-ups, 400 kHz edges may violate Fm spec and cause NACKs/glitches.",
+      "recommended_fix": "Verify `SCL`/`SDA` rise time on an oscilloscope with the exact OLED module attached (if the OLED module already includes 4.7 kΩ–10 kΩ pull-ups, parallel resistance is ~2.35–3.2 kΩ and passes). Otherwise change `R_SCL`/`R_SDA` to `2.2 kΩ` or add a compile-time/runtime 100 kHz Standard-Mode option (`CCR = 180`, `TRISE = 37` at 36 MHz; full 1 KB flush is still ~113 ms).",
+      "test_to_add": "Oscilloscope rise-time verification (`t_r(30–70%) <= 300 ns` at 400 kHz) and I2C stress test toggling pump load 100× while refreshing OLED."
+    },
+    {
+      "id": "FW-011",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 348,
+      "register_or_func": "hw_i2c_write() (L345-372, I2C1->SR1)",
+      "finding": "Incomplete I2C1 error handling: (1) Line 369 waits for `BTF` (bit 2) without checking `AF` (bit 10); a NACK on the final data byte wastes the full 20,000-iteration timeout. (2) `BERR` (bit 8), `ARLO` (bit 9), and `OVR` (bit 11) error flags from pump-switching EMI are never checked or cleared. (3) Lines 348 and 360 clear `AF` via read-modify-write `I2C1->SR1 &= ~(1UL << 10)` instead of direct write-0 mask `I2C1->SR1 = ~(1UL << 10)` (RM0008 defines `SR1` error bits as `rc_w0`).",
+      "recommended_fix": "Poll `((I2C1->SR1 & (BTF | AF | BERR | ARLO | OVR)) == 0UL)` on the final wait (and include `BERR | ARLO | OVR` in `ADDR`/`TXE` waits), clear error bits with direct write `I2C1->SR1 = ~(AF | BERR | ARLO | OVR)`, issue `STOP`, and call `hw_i2c_recover()` on `BERR`/`ARLO`.",
+      "test_to_add": "Mock-register I2C test injecting `AF` on the final byte (returns `-1` promptly without full timeout spin) and `BERR`/`ARLO` mid-transfer (clears flag and invokes recovery)."
+    },
+    {
+      "id": "FW-012",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/main.c",
+      "line": 104,
+      "register_or_func": "main() (L100-109, L118-127, L141-149), key_driver_update() (L38-41)",
+      "finding": "Cooperative scheduling timing and key-event loss: (1) `oled_flush()` executes 88 polled I2C transactions (1,224 bytes; ~28.2 ms wire time, ~33–38 ms total blocking) every 200 ms, yet `main.c:104` and `main.c:127` pass constant nominal `dt_ms` (`10 ms`, `100 ms`) instead of actual elapsed time (`now - t_key`, `now - t_fsm`). Key debounce and 1.0 s long-press timing therefore run ~15–20% slower in real time, and FSM timers drift if a loop iteration exceeds 100 ms. (2) If `dt_ms` is switched to actual elapsed time without guarding `key_driver.c:40` (`k->debounce_ms = dt_ms;`), any single stall >= 20 ms bypasses debounce on the very first changed sample. (3) `pending_key_evt` (L107) holds only 1 event, silently overwriting an earlier event if two occur inside a 100 ms FSM period.",
+      "recommended_fix": "Flush the OLED cooperatively (1 page of 128 B per superloop tick, ~4 ms each) to cut worst-case loop stall by 8×. Pass actual elapsed `dt_ms` (clamped for `key_driver`) and require at least 2 consecutive matching samples (`sample_cnt >= 2`) before `key_driver` accepts a transition even when `dt_ms >= 20`. Replace single-slot `pending_key_evt` with a 4-entry FIFO ring buffer.",
+      "test_to_add": "Unit test calling `key_driver_update(KEY_BIT_UP, 35, ev)` on a single 35 ms glitch followed by `0` (must NOT register a press or short event); test queuing 2 rapid key events within 100 ms."
+    },
+    {
+      "id": "FW-013",
+      "severity": "MEDIUM",
+      "file": "firmware/Core/Src/watering_fsm.c",
+      "line": 46,
+      "register_or_func": "handle_menu_event() (L24-37, L46-51, L83-239), watering_fsm_step() (L331-346)",
+      "finding": "Control UX/safety edge cases: (1) Settings menu (`MENU_LOW_TH`..`MENU_SAVE_EXIT`) has no inactivity timeout; while pump-OFF inside the menu is safe, abandoning the menu disables auto-watering indefinitely. (2) In `STATE_FAULT_TIMEOUT`, pressing `KEY_DOWN` (L48-50) clears `FAULT_AUTO_TIMEOUT` and sets `STATE_IDLE` inside `handle_menu_event()`, and then the `switch (ctx->state)` at L331 executes on the exact same tick — immediately restarting `STATE_AUTO_WATERING` (pump ON) with zero pause while the water reservoir may still be empty.",
+      "recommended_fix": "Add a menu inactivity timer (e.g., 60 s without key events discards `edit_cfg` and returns to `MENU_NORMAL`). On `KEY_DOWN` clearing `STATE_FAULT_TIMEOUT`, either return early / skip auto-entry for that tick (and optionally require 2 s settle or disable auto-start until user confirms reservoir refill / presses `MANUAL` or `DOWN` again).",
+      "test_to_add": "Unit test: enter menu and idle 60 s (must auto-cancel to `MENU_NORMAL` without saving); clear `STATE_FAULT_TIMEOUT` via `KEY_DOWN` while `moisture < low_th` and verify pump does NOT immediately energize on the clearing tick."
+    },
+    {
+      "id": "FW-014",
+      "severity": "LOW",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 184,
+      "register_or_func": "hw_iwdg_init() (L184-192, IWDG->SR)",
+      "finding": "Per RM0008 Ch 19.3.2/19.3.3, `IWDG->SR` (`PVU` bit 0, `RVU` bit 1) should be verified `0` (with timeout) before concluding prescaler/reload update and issuing `KR = 0xAAAA`. Timeout math itself is sound across DS5319 LSI range (30–60 kHz): `1.334 s` min (60 kHz), `2.002 s` nom (40 kHz), `2.669 s` max (30 kHz).",
+      "recommended_fix": "Start with `IWDG->KR = 0xCCCCUL`, `IWDG->KR = 0x5555UL`, set `PR`/`RLR`, wait (with timeout) for `IWDG->SR == 0UL`, then reload `IWDG->KR = 0xAAAAUL`.",
+      "test_to_add": "Mock-register test verifying `hw_iwdg_init()` checks `IWDG->SR` before final reload and does not hang if `SR` stays non-zero."
+    },
+    {
+      "id": "FW-015",
+      "severity": "LOW",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 115,
+      "register_or_func": "gpio_init() (L115 PA10), usart1_init() (L181), hw_uart_putc() (L375-381)",
+      "finding": "`PA10` (`USART1_RX`) is configured as floating input (`0x4U`) with `RE=1` enabled even though firmware never reads `USART1->DR`. An unconnected `J_UART` header floats and continuously latches `FE`/`NE`/`ORE` flags. Additionally, `hw_uart_putc()` writes `USART1->DR` unconditionally even after its `TXE` wait times out (and uses `timeout-- > 0UL`).",
+      "recommended_fix": "Set `PA10` to input pull-up (`0x8U` with `GPIOA->BSRR = (1UL << 10)`) or omit `RE` (`1UL << 2`) until UART command reception is implemented. Return immediately without writing `DR` if `TXE` times out in `hw_uart_putc()`.",
+      "test_to_add": "Mock-register check confirming `PA10` idles high (pull-up) and `hw_uart_putc()` skips `DR` write on `TXE` timeout."
+    },
+    {
+      "id": "FW-016",
+      "severity": "LOW",
+      "file": "firmware/Core/Src/stm32f103_hw.c",
+      "line": 84,
+      "register_or_func": "gpio_init() (L84), adc1_init() (L126, L139-146), i2c1_init() (L154), usart1_init() (L175), hw_toggle_led_run() (L273), clock_init_72mhz()",
+      "finding": "Minor bare-metal hardening gaps: (1) No dummy read of `RCC->APB2ENR`/`APB1ENR` after enabling peripheral clocks (RM0008/errata recommend 1-cycle delay before first register access). (2) `adc1_init()` ignores `RSTCAL`/`CAL` timeouts silently. (3) `hw_toggle_led_run()` performs non-atomic RMW `GPIOC->ODR ^= ...` instead of `BSRR`/`BRR`. (4) `clock_init_72mhz()` does not enable Clock Security System (`CSSON`, `RCC->CR` bit 19) to handle HSE failure during runtime humidity/vibration.",
+      "recommended_fix": "Add `(void)RCC->APB2ENR;` / `(void)RCC->APB1ENR;` after clock-enable writes; track an ADC calibration-fault flag if `RSTCAL`/`CAL` times out; replace `ODR ^=` with `BSRR`/`BRR` conditional on `ODR & mask`; optionally enable `CSSON`.",
+      "test_to_add": "Mock-register test for `adc1_init()` reporting calibration timeout."
+    },
+    {
+      "id": "FW-017",
+      "severity": "LOW",
+      "file": "sim/run_sil_experiments.py",
+      "line": 388,
+      "register_or_func": "simulate_single_episode() (L388), run_exp3_auto_cycle() (L659), test_firmware.c",
+      "finding": "SIL and host unit-test coverage gaps (SIL disclosures themselves are honest and clear, and 91/91 assertions pass): `run_sil_experiments.py` clips raw ADC to `[60, 4035]` in Exp 2 & 3 (excluding fault bands), skips `SHORT_GND`/`CAL_INVALID`/in-`SOAK` aborts and `tau_inf` soil-type sweeps, and bypasses `key_driver.c`/`flash_storage.c`/I2C jitter. (Note: in Exp 3, `min_moisture_pct = 30.36%` still starts watering because Gaussian noise dipped filtered moisture below `30.0%` without entry debounce.) `test_firmware.c` omits Flash error-backend injection, `SHORT_GND`/`CAL_INVALID`/in-`SOAK` aborts, fault chatter, boot-open-sensor, `dt_ms >= 20 ms` key debounce, fault-buzzer when `dry_alarm_enabled == 0`, `MENU_SOAK_SEC`/`AUTO_MAX`/`MANUAL_MAX` bounds, OLED fault banners, and `-fsanitize=address,undefined`.",
+      "recommended_fix": "Add SIL Experiment 5 covering noisy boundary fault chatter, `SHORT_GND`, `CAL_INVALID`, and `tau_inf in {5, 10, 20, 30}` s sensitivity. Expand `test_firmware.c` with the missing corner cases listed above and add a `test-asan` Makefile target using `-fsanitize=address,undefined`.",
+      "test_to_add": "All cases listed in `finding`, plus a CI check validating `.isr_vector` Thumb bits on the compiled ARM ELF."
+    },
+    {
+      "id": "FW-018",
+      "severity": "LOW",
+      "file": "firmware/Core/Src/watering_fsm.c",
+      "line": 187,
+      "register_or_func": "MENU_CAL_DRY/WET (L184-218), STATE_MANUAL_WATERING (L62-75), oled_ssd1306.c (L446-449), key_driver.c (L58-64), Makefile (L60-61), sim_bridge.c (L70-71)",
+      "finding": "Minor polish items: (1) `MENU_CAL_DRY`/`MENU_CAL_WET` only check debounced `sensor_hw_fault`, not whether `filtered_adc` lies inside `[51, 4044]`. (2) `STATE_MANUAL_WATERING` can start during active `FAULT_SENSOR_OPEN`/`SHORT` (bounded by 15 s cap; confirm intended and document). (3) `oled_render_ui()` still draws progress bar at `0%` when sensor is faulted (`REF:---%`). (4) `key_driver.c` lacks auto-repeat on held `UP`/`DOWN` (21 long presses needed to move `soak_sec` from 15 to 120 s). (5) `Makefile:60-61` omits `-g` for `.s` assembly debug info. (6) `sim_bridge.c:70-71` relies on 2 bytes of implicit struct padding before `phase_elapsed_ms` (matches ctypes `sizeof = 40`, fine but implicit).",
+      "recommended_fix": "Reject calibration capture if `in->filtered_adc <= SOIL_ADC_FAULT_LOW || in->filtered_adc >= SOIL_ADC_FAULT_HIGH`; document manual override policy in sensor fault; render empty/dashed bar on sensor fault; optionally add 250 ms key auto-repeat while held in menu; add `-g` to assembler rule; make `reserved[3]` explicit in `sil_step_result_t` (with `_Static_assert`).",
+      "test_to_add": "Unit test rejecting `MENU_CAL_DRY` capture when `filtered_adc == 4090` before 5-sample debounce finishes, and verifying progress bar blank/distinct state on sensor fault."
+    }
+  ]
+}

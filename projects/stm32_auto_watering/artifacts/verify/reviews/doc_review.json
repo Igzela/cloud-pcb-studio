@@ -1,0 +1,501 @@
+{
+  "reviewer": "doc-reviewer",
+  "project": "projects/stm32_auto_watering",
+  "branch": "feat/stm32-auto-watering",
+  "review_date": "2027-01-02",
+  "environment_limitations": [
+    "libreoffice, soffice, pdftoppm, and pandoc are not installed in this VM; DOCX review relies on complete python-docx + raw OOXML + XML media/blip/field/fontTable inspection rather than rendered page images.",
+    "CNKI/Wanfang paywalled/non-indexed Chinese records could not be browsed directly; primary journal sites (j-csam.org, eage.com.cn, ggpsxb.com, tcsae.org, aeeisp.com, hanspub.org, shaangu-group.com) and MDPI/PubMed/PMC were used.",
+    "google:browse output for MDPI s25020343 truncated before Tables 1 and 2, and /xml returned unavailable; Table 2 stats in 03_外文翻译.md were verified arithmetically (12*Mean integer check, SD/Mean=CV +-0.005%, regression check) but remain flagged for visual PDF spot-check."
+  ],
+  "severity_counts": {
+    "CRITICAL": 2,
+    "HIGH": 5,
+    "MEDIUM": 8,
+    "LOW": 5,
+    "total": 20
+  },
+  "citation_summary": {
+    "total_references": 26,
+    "pdf_verbatim": 7,
+    "pdf_verbatim_also_corroborated_online": 5,
+    "added_references_count": 19,
+    "added_verified_exact_or_minor_date": 18,
+    "added_verified_primary": 15,
+    "added_verified_secondary_only": 3,
+    "errors": 1,
+    "unverified": 0,
+    "note": "All 26 papers are real. [1]-[7] match source_proposal.pdf verbatim. [11] has a 1-character typo in the second author's name (陈庄 -> 陈壮)."
+  },
+  "citation_audit": [
+    {
+      "num": 1,
+      "status": "PDF_VERBATIM",
+      "text_in_docs": "王维, 杜诗婷, 韩改宁. 基于 STM32 和云平台的植物浇水系统的设计与实现[J]. 微型电脑应用, 2023, 39(12): 5-8.",
+      "evidence_url": "docs/source_proposal.pdf (not returned in public Google snippet index; confirm on CNKI on campus network)",
+      "corrected_citation": null,
+      "notes": "Verbatim match across 01, 02, 04 vs source_proposal.pdf."
+    },
+    {
+      "num": 2,
+      "status": "PDF_VERBATIM",
+      "text_in_docs": "王卫华, 曹金华. 基于 STM32 和云平台的智能浇灌系统设计[J]. 工业仪表与自动化装置, 2024(6).",
+      "evidence_url": "http://yb-zdh.shaangu-group.com/OA/pdfdow.aspx?Sid=20240412",
+      "corrected_citation": null,
+      "notes": "Verbatim match vs source_proposal.pdf and corroborated on official journal site. Note: page range missing in both proposal PDF and docs."
+    },
+    {
+      "num": 3,
+      "status": "PDF_VERBATIM",
+      "text_in_docs": "郑旸, 曾国辉, 廖鸿飞, 等. 基于 STM32 的智能浇花系统设计与实现[J]. 软件工程与应用, 2021, 10(6): 791-798.",
+      "evidence_url": "https://www.hanspub.org/journal/paperinformation?paperid=47476",
+      "corrected_citation": null,
+      "notes": "Verbatim match vs source_proposal.pdf and verified exact on Hanspub (full authors: 郑旸, 曾国辉, 廖鸿飞, 陈涛, 陈功, 马驰)."
+    },
+    {
+      "num": 4,
+      "status": "PDF_VERBATIM",
+      "text_in_docs": "陶曾杰, 宋春雨, 黄攀, 等. 基于 STM32 的智能浇水系统[J]. 西华大学学报(自然科学版), 2019, 38(5): 84-88.",
+      "evidence_url": "docs/source_proposal.pdf (not returned in public Google snippet index; confirm on CNKI on campus network)",
+      "corrected_citation": null,
+      "notes": "Verbatim match across 01, 02, 04 vs source_proposal.pdf."
+    },
+    {
+      "num": 5,
+      "status": "PDF_VERBATIM",
+      "text_in_docs": "STMicroelectronics. STM32F103x8/STM32F103xB 数据手册[EB/OL]. [2026-10-30].",
+      "evidence_url": "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+      "corrected_citation": "STMicroelectronics. STM32F103x8/STM32F103xB 数据手册 (DS5319 Rev 20)[EB/OL]. (2025-07)[2026-10-30]. https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+      "notes": "Verbatim match vs source_proposal.pdf; optional enrichment with doc ID DS5319 Rev 20 (Jul. 2025)."
+    },
+    {
+      "num": 6,
+      "status": "PDF_VERBATIM",
+      "text_in_docs": "STMicroelectronics. RM0008 STM32F1 系列微控制器参考手册[EB/OL]. [2026-10-30].",
+      "evidence_url": "https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+      "corrected_citation": "STMicroelectronics. RM0008 STM32F1 系列微控制器参考手册 (Rev 21)[EB/OL]. (2021-02)[2026-10-30].",
+      "notes": "Verbatim match vs source_proposal.pdf; optional enrichment with Rev 21 (Feb. 2021)."
+    },
+    {
+      "num": 7,
+      "status": "PDF_VERBATIM",
+      "text_in_docs": "刘军. 基于 STM32 的智能灌溉控制系统设计[J]. 农机化研究, 2022(10): 181-184.",
+      "evidence_url": "https://www.aeeisp.com/njhyj/article/doi/10.13427/j.cnki.njyi.2022.10.032",
+      "corrected_citation": "刘军. 基于 STM32 的智能灌溉控制系统设计[J]. 农机化研究, 2022, 44(10): 181-184. DOI: 10.13427/j.cnki.njyi.2022.10.032.",
+      "notes": "Verbatim match vs source_proposal.pdf; official journal page includes volume 44 and DOI."
+    },
+    {
+      "num": 8,
+      "status": "VERIFIED",
+      "text_in_docs": "张亚峰, 郭霞雲. 基于 STM32 和 OneNET 云平台的智能花盆远程操控系统设计[J]. 工业控制计算机, 2022, 35(12): 151-152, 155.",
+      "evidence_url": "https://www.hanspub.org/journal/paperinformation?paperid=108631",
+      "corrected_citation": null,
+      "notes": "Corroborated via peer-reviewed secondary citation (Hanspub 2025, DOI: 10.12677/iae.2025.131001; exact authors including traditional character 雲, vol 35(12): 151-152+155). Confirm primary CNKI record on campus network."
+    },
+    {
+      "num": 9,
+      "status": "VERIFIED",
+      "text_in_docs": "刘强强, 李海潮, 王爽, 等. 基于单片机控制的园林智能浇水系统设计[J]. 模具制造, 2023, 23(10): 190-192.",
+      "evidence_url": "https://www.hanspub.org/journal/paperinformation?paperid=108631",
+      "corrected_citation": null,
+      "notes": "Corroborated via peer-reviewed secondary citation (Hanspub 2025, DOI: 10.12677/iae.2025.131001). Confirm primary CNKI record on campus network."
+    },
+    {
+      "num": 10,
+      "status": "VERIFIED",
+      "text_in_docs": "徐兴倩, 王海军, 屈新, 等. 土壤介电常数模型研究综述[J]. 灌溉排水学报, 2024, 43(3): 61-70.",
+      "evidence_url": "https://www.ggpsxb.com/jgpxxb/ch/reader/view_abstract.aspx?file_no=20200312&flag=1",
+      "corrected_citation": null,
+      "notes": "Verified exact on official journal site ggpsxb.com and TCSAE (full authors: 徐兴倩, 王海军, 屈新, 彭光灿, 赵熹)."
+    },
+    {
+      "num": 11,
+      "status": "ERROR",
+      "text_in_docs": "赵燕东, 陈庄, 高志涛, 等. SWR 土壤湿度传感器温漂特性与补偿研究[J]. 农业机械学报, 2019, 50(8): 257-263.",
+      "evidence_url": "https://www.j-csam.org/jcsam/article/abstract/20190828",
+      "corrected_citation": "赵燕东, 陈壮, 高志涛, 等. SWR 土壤湿度传感器温漂特性与补偿研究[J]. 农业机械学报, 2019, 50(8): 257-263.",
+      "notes": "TYPO in second author name across 01, 02, and 04: written as 陈庄, official j-csam.org record is 陈壮 (CHEN Zhuang). Full authors: 赵燕东, 陈壮, 高志涛, 张鑫, 于福满."
+    },
+    {
+      "num": 12,
+      "status": "VERIFIED",
+      "text_in_docs": "王柳, 丁小明, 李恺, 等. 椰糠条栽培番茄的称量反馈智能灌溉系统研制[J]. 农业工程学报, 2021, 37(8): 133-142.",
+      "evidence_url": "http://tcsae.org/en/article/doi/10.11975/j.issn.1002-6819.202401146",
+      "corrected_citation": null,
+      "notes": "Verified verbatim in official TCSAE journal reference list."
+    },
+    {
+      "num": 13,
+      "status": "VERIFIED",
+      "text_in_docs": "卢筱蕾, 马薇, 孙欣然. 基于 Arduino 的智能浇水花盆[J]. 电子世界, 2020(16): 171-173.",
+      "evidence_url": "https://www.hanspub.org/journal/paperinformation?paperid=108631",
+      "corrected_citation": null,
+      "notes": "Corroborated via peer-reviewed secondary citation (Hanspub 2025, DOI: 10.12677/iae.2025.131001). Confirm primary CNKI record on campus network."
+    },
+    {
+      "num": 14,
+      "status": "VERIFIED",
+      "text_in_docs": "李明, 任鹏, 孔德龙, 等. 基于 Arduino 的自动浇花机[J]. 电气时代, 2019(12): 72-74.",
+      "evidence_url": "http://www.eage.com.cn/article/id/ddb6a373-2799-40b0-9008-88802828f658",
+      "corrected_citation": null,
+      "notes": "Verified exact on official journal page eage.com.cn (full authors: 李明, 任鹏, 孔德龙, 田微, 雷声)."
+    },
+    {
+      "num": 15,
+      "status": "VERIFIED",
+      "text_in_docs": "ABDELMONEIM A A, AL KALAANY C M, KHADRA R, et al. Calibration of low-cost capacitive soil moisture sensors for irrigation management applications[J]. Sensors, 2025, 25(2): 343. DOI: 10.3390/s25020343.",
+      "evidence_url": "https://www.mdpi.com/1424-8220/25/2/343",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI, PubMed (PMID: 39860712), and PMC (PMCID: PMC11768944). Published 2025-01-09, 16 pp."
+    },
+    {
+      "num": 16,
+      "status": "VERIFIED",
+      "text_in_docs": "SCHWAMBACK D, PERSSON M, BERNDTSSON R, et al. Automated low-cost soil moisture sensors: trade-off between cost and accuracy[J]. Sensors, 2023, 23(5): 2451. DOI: 10.3390/s23052451.",
+      "evidence_url": "https://www.mdpi.com/1424-8220/23/5/2451",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI, PubMed (PMID: 36904655), PMC10007478. 63 sensors & single-point dry calibration confirmed in abstract."
+    },
+    {
+      "num": 17,
+      "status": "VERIFIED",
+      "text_in_docs": "OKASHA A M, IBRAHIM H G, ELMETWALLI A H, et al. Designing low-cost capacitive-based soil moisture sensor and smart monitoring unit operated by solar cells for greenhouse irrigation management[J]. Sensors, 2021, 21(16): 5387. DOI: 10.3390/s21165387.",
+      "evidence_url": "https://www.mdpi.com/1424-8220/21/16/5387",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI, PubMed (PMID: 34450826), PMC8399650. R2=0.967, RMSE=0.014 confirmed in abstract."
+    },
+    {
+      "num": 18,
+      "status": "VERIFIED",
+      "text_in_docs": "PLACIDI P, GASPERINI L, GRASSI A, et al. Characterization of low-cost capacitive soil moisture sensors for IoT networks[J]. Sensors, 2020, 20(12): 3585. DOI: 10.3390/s20123585.",
+      "evidence_url": "https://www.mdpi.com/1424-8220/20/12/3585",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI and PMC7348898 (first 3 authors: Pisana Placidi, Laura Gasperini, Alessandro Grassi)."
+    },
+    {
+      "num": 19,
+      "status": "VERIFIED",
+      "text_in_docs": "ADLA S, RAI N K, KARUMANCHI S H, et al. Laboratory calibration and performance evaluation of low-cost capacitive and very low-cost resistive soil moisture sensors[J]. Sensors, 2020, 20(2): 363. DOI: 10.3390/s20020363.",
+      "evidence_url": "https://www.mdpi.com/1424-8220/20/2/363",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI, PubMed (PMID: 31936425), PMC7014303. SM100 (1.67%/2.36%), YL100 (3.51%/5.21%), YL69 (4.13%/5.54%) confirmed verbatim in abstract."
+    },
+    {
+      "num": 20,
+      "status": "VERIFIED",
+      "text_in_docs": "GARCÍA L, PARRA L, JIMENEZ J M, et al. IoT-based smart irrigation systems: an overview on the recent trends on sensors and IoT systems for irrigation in precision agriculture[J]. Sensors, 2020, 20(4): 1042. DOI: 10.3390/s20041042.",
+      "evidence_url": "https://www.mdpi.com/1424-8220/20/4/1042",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI, PubMed (PMID: 32075172), PMC7070544."
+    },
+    {
+      "num": 21,
+      "status": "VERIFIED",
+      "text_in_docs": "DOMÍNGUEZ-NIÑO J M, OLIVER-MANERA J, ARBAT G, et al. Analysis of the variability in soil moisture measurements by capacitance sensors in a drip-irrigated orchard[J]. Sensors, 2020, 20(18): 5100. DOI: 10.3390/s20185100.",
+      "evidence_url": "https://www.mdpi.com/1424-8220/20/18/5100",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI and PubMed (PMID: 32906820). 57 sensors / HYDRUS-3D confirmed in abstract."
+    },
+    {
+      "num": 22,
+      "status": "VERIFIED",
+      "text_in_docs": "NAGAHAGE E A A D, NAGAHAGE I S P, FUJINO T. Calibration and validation of a low-cost capacitive moisture sensor to integrate the automated soil moisture monitoring system[J]. Agriculture, 2019, 9(7): 141. DOI: 10.3390/agriculture9070141.",
+      "evidence_url": "https://www.mdpi.com/2077-0472/9/7/141",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI; RMSE 0.09 (full) / 0.05 (field capacity) cm3/cm3 corroborated in Abdelmoneim 2025."
+    },
+    {
+      "num": 23,
+      "status": "VERIFIED",
+      "text_in_docs": "BOGENA H R, HUISMAN J A, SCHILLING B, et al. Effective calibration of low-cost soil water content sensors[J]. Sensors, 2017, 17(1): 208. DOI: 10.3390/s17010208.",
+      "evidence_url": "https://www.mdpi.com/1424-8220/17/1/208",
+      "corrected_citation": null,
+      "notes": "Exact match on MDPI, PubMed (PMID: 28117731), PMC5298779. 701 SMT100 sensors & RMSE 0.95 -> 0.48 vol.% confirmed verbatim in full text."
+    },
+    {
+      "num": 24,
+      "status": "VERIFIED",
+      "text_in_docs": "TOPP G C, DAVIS J L, ANNAN A P. Electromagnetic determination of soil water content: measurements in coaxial transmission lines[J]. Water Resources Research, 1980, 16(3): 574-582.",
+      "evidence_url": "https://cir.nii.ac.jp/crid/1362544419203318144",
+      "corrected_citation": "TOPP G C, DAVIS J L, ANNAN A P. Electromagnetic determination of soil water content: measurements in coaxial transmission lines[J]. Water Resources Research, 1980, 16(3): 574-582. DOI: 10.1029/WR016i003p00574.",
+      "notes": "Exact match; optional addition of verified DOI 10.1029/WR016i003p00574."
+    },
+    {
+      "num": 25,
+      "status": "VERIFIED",
+      "text_in_docs": "STMicroelectronics. AN2834: How to optimize the ADC accuracy in the STM32 MCUs[EB/OL]. (2022-03-15)[2026-10-30].",
+      "evidence_url": "https://www.st.com/resource/en/application_note/cd00211314-how-to-optimize-the-adc-accuracy-in-the-stm32-mcus-stmicroelectronics.pdf",
+      "corrected_citation": "STMicroelectronics. AN2834: How to optimize the ADC accuracy in the STM32 MCUs (Rev 10)[EB/OL]. (2024-10)[2026-10-30].",
+      "notes": "Document real; note 2022-03-15 is the Japanese translation date (Rev 1 [English Rev 7]). Latest English AN2834 Rev 10 is Oct. 2024."
+    },
+    {
+      "num": 26,
+      "status": "VERIFIED",
+      "text_in_docs": "Solomon Systech. SSD1306: 128 × 64 Dot Matrix OLED/PLED Segment/Common Driver with Controller (Rev 1.1)[EB/OL]. (2008-04)[2026-10-30].",
+      "evidence_url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf",
+      "corrected_citation": null,
+      "notes": "Exact match on official datasheet (Apr 2008, Rev 1.1, 59 pp.)."
+    }
+  ],
+  "docx_leak_audit": {
+    "01_开题报告.docx": {
+      "size_bytes": 56818,
+      "paragraphs": 106,
+      "tables": 4,
+      "media_files": 0,
+      "backtick_leaks": 0,
+      "dollar_leaks": 0,
+      "backslash_cmd_leaks": 0,
+      "corrupted_left_tokens": 0,
+      "raw_italic_math_runs": 0,
+      "empty_table_cells": 0,
+      "orphaned_headings_before_pagebreak": 0
+    },
+    "02_文献综述.docx": {
+      "size_bytes": 54456,
+      "paragraphs": 85,
+      "tables": 1,
+      "media_files": 0,
+      "backtick_leaks": 0,
+      "dollar_leaks": 0,
+      "backslash_cmd_leaks": 0,
+      "corrupted_left_tokens": 0,
+      "raw_italic_math_runs": 2,
+      "raw_italic_math_samples": ["T0R5C4: R^2", "T0R7C4: R^2"],
+      "empty_table_cells": 0,
+      "orphaned_headings_before_pagebreak": 0
+    },
+    "03_外文翻译.docx": {
+      "size_bytes": 58453,
+      "paragraphs": 76,
+      "tables": 3,
+      "media_files": 0,
+      "backtick_leaks": 0,
+      "dollar_leaks": 2,
+      "dollar_locations": ["P33 ($R^2$ inside bold span)"],
+      "backslash_cmd_leaks": 0,
+      "corrupted_left_tokens": 0,
+      "caret_leaks": 14,
+      "raw_italic_math_runs": 22,
+      "empty_table_cells": 12,
+      "empty_table_cells_note": "T1 col 0 row-group labels unmerged (should use w:vMerge)",
+      "orphaned_headings_before_pagebreak": 0
+    },
+    "04_毕业设计论文.docx": {
+      "size_bytes": 3203045,
+      "paragraphs": 349,
+      "tables": 24,
+      "media_files": 14,
+      "backtick_leaks": 114,
+      "backtick_blocks": 37,
+      "dollar_leaks": 2,
+      "dollar_note": "Currency strings $3.80 and $36.21 in P186 inside bold spans (not math leaks, but latent regex hazard)",
+      "backslash_cmd_leaks": 13,
+      "corrupted_left_tokens": 2,
+      "corrupted_equations": [
+        "P129 (Eq 3-1): f_c = (1)/(2\\pi R C) = \\frac12\\pi × 1000 Ω × 100 × 10^-9 F ≈ 1591.55 Hz   (3-1)",
+        "P206 (Eq 4-1): R_ref(%) = \\operatornameclamp≤ft(\\fraca_dry - a_filta_dry - a_wet × 100,  0,  100)   (4-1)",
+        "P207 inline: 4095 × 1000 = 4,095,000 \\ll 2^32",
+        "P244 inline: u(t) \\in \\0, 1\\",
+        "P245 (Eq 5-1): (ds)/(dt) = q_pump  u(t) - \\fracs(t)τ_inf   (5-1)",
+        "P246 (Eq 5-2): (dm)/(dt) = \\fracs(t)τ_inf - k_evap \\max\\!≤ft(m(t) - m_amb,  0)   (5-2)"
+      ],
+      "raw_italic_math_runs": 32,
+      "empty_table_cells": 0,
+      "expected_blank_fill_ins": 42,
+      "orphaned_headings_before_pagebreak": 4,
+      "orphaned_heading_locations": ["P309->P310 (参考文献)", "P338->P339 (致谢)", "P343->P344 (附录 A)", "P346->P347 (附录 B)"],
+      "missing_chapter_pagebreaks": ["第 1 章", "第 2 章", "第 3 章", "第 4 章", "第 5 章", "第 6 章"]
+    }
+  },
+  "findings": [
+    {
+      "id": "DOC-001",
+      "severity": "CRITICAL",
+      "category": "docx_latex_corruption",
+      "file": "docs/export_docx.py; docs/docx/04_毕业设计论文.docx; docs/docx/03_外文翻译.docx; docs/docx/02_文献综述.docx",
+      "location": "export_docx.py L223-267 (L230, L255, L262); 04 docx P129, P206, P207, P244, P245, P246, T10R1C3, T10R4C3",
+      "finding": "Multiple core thesis equations are visibly corrupted in 04_毕业设计论文.docx: (1) (r'\\\\le', '≤') executes before (r'\\\\left', ''), turning \\left into '≤ft' in Eq (4-1) and Eq (5-2); (2) the \\frac regex \\\\frac\\{([^{}]+)\\}\\{([^{}]+)\\} fails on nested braces (e.g. \\text{...}), leaving '\\frac12\\pi', '\\fraca_dry - a_filta_dry - a_wet', and '\\fracs(t)τ_inf'; (3) missing mappings for \\pi, \\ll, \\in, \\max, \\operatorname, \\!, \\{, \\} emit 13 raw backslash tokens; (4) subscripts/superscripts remain as raw '_' and '^' text across 32 runs in 04, 22 in 03, and 2 in 02.",
+      "recommended_fix": "Replace regex-order hacks in clean_latex_math() with longest-command-first tokenization (or proper Word OMML via mathml2omml/latex2mathml), a balanced-brace \\frac parser, full Greek/operator dictionary (\\pi, \\ll, \\in, \\max, \\operatorname, \\!, \\{, \\}), and true python-docx run.font.subscript / run.font.superscript emission. Add automated post-export assertions forbidding '$', '\\\\', '≤ft', '_{', '^{'."
+    },
+    {
+      "id": "DOC-002",
+      "severity": "CRITICAL",
+      "category": "docx_markdown_leak",
+      "file": "docs/export_docx.py; docs/docx/04_毕业设计论文.docx; docs/docx/03_外文翻译.docx",
+      "location": "export_docx.py L218, L279; 04 docx 37 blocks (114 backticks, incl. captions 表 3-2/3-3/3-5/4-1/4-3/4-4/5-2/5-3 and P124-P261, T2/T4/T8); 03 docx P33 (2 '$' chars)",
+      "finding": "INLINE_TOKEN_RE splits **...** greedily without recursive inline parsing, so backticks (`...`) and inline LaTeX ($...$) nested inside bold spans leak verbatim into Word output: 114 raw backticks in 04_毕业设计论文.docx and 2 raw '$' signs ('$R^2$') in 03_外文翻译.docx P33.",
+      "recommended_fix": "Refactor add_rich_runs() into a recursive inline parser that handles nested bold/italic/code/math spans (passing inherited bold=True/italic=True down when recursing inside **...**). Re-export all DOCX files and assert zero backticks and zero math '$' in output."
+    },
+    {
+      "id": "DOC-003",
+      "severity": "HIGH",
+      "category": "citation_error",
+      "file": "docs/01_开题报告.md; docs/02_文献综述.md; docs/04_毕业设计论文.md",
+      "location": "Ref [11] in all 3 docs (02 L144, 04 L318/L716, 01 ref list)",
+      "finding": "Second author name of reference [11] is misspelled as '陈庄' across all three documents. Official Transactions of the Chinese Society for Agricultural Machinery record (https://www.j-csam.org/jcsam/article/abstract/20190828) lists '陈壮' (CHEN Zhuang).",
+      "recommended_fix": "Change '赵燕东, 陈庄, 高志涛, 等.' to '赵燕东, 陈壮, 高志涛, 等.' in 01_开题报告.md, 02_文献综述.md, and 04_毕业设计论文.md, then re-export DOCX."
+    },
+    {
+      "id": "DOC-004",
+      "severity": "HIGH",
+      "category": "docx_pagination",
+      "file": "docs/export_docx.py; docs/docx/04_毕业设计论文.docx",
+      "location": "export_docx.py L544-545; 04 docx P309->P310, P338->P339, P343->P344, P346->P347",
+      "finding": "Two pagination bugs in thesis export: (1) doc.add_page_break() is called AFTER emitting Heading 1, leaving 参考文献, 致谢, 附录 A, and 附录 B orphaned at the bottom of the preceding page; (2) regex r'^第[1-6一二三四五六]章' fails to match spaced titles ('第 1 章 绪论' .. '第 6 章 总结与展望'), so Chapters 1-6 receive no page breaks at all.",
+      "recommended_fix": "Match r'^第\\s*[1-6一二三四五六]\\s*章|^(参考文献|致谢|附录)' and set paragraph_format.page_break_before = True on the Heading 1 paragraph (do NOT append doc.add_page_break() after it). Also set keep_with_next = True on all headings and table captions."
+    },
+    {
+      "id": "DOC-005",
+      "severity": "HIGH",
+      "category": "citation_completeness",
+      "file": "docs/01_开题报告.md; docs/02_文献综述.md",
+      "location": "01_开题报告.md body vs [17],[24]; 02_文献综述.md body vs [21]",
+      "finding": "Uncited bibliography entries: 01_开题报告.md never cites [17] (Okasha 2021) or [24] (Topp 1980) in body text; 02_文献综述.md never cites [21] (Domínguez-Niño 2020) in body text. (04_毕业设计论文.md cites all 26/26.)",
+      "recommended_fix": "Either add genuine in-text citations where relevant ([17] solar/capacitive calibration & [24] dielectric polynomial in 01; [21] spatial variability under drip irrigation in 02) or trim unused entries if per-document numbering is preferred."
+    },
+    {
+      "id": "DOC-006",
+      "severity": "HIGH",
+      "category": "citation_numbering",
+      "file": "docs/01_开题报告.md; docs/02_文献综述.md; docs/04_毕业设计论文.md",
+      "location": "Body citation first-appearance order across 01, 02, 04",
+      "finding": "Violates GB/T 7714-2015 sequential-encoding rule (顺序编码制): first appearances in 04_毕业设计论文.md are [15, 20, 24, 23, 19, 18, 22, 17, 16, 21, 13, 14, 9, 4, 3, 7, 1, 2, 8, 10, 11, 12, 5, 6, 26, 25]. Similar non-sequential orders appear in 01 and 02.",
+      "recommended_fix": "Write a small deterministic renumbering pass before final submission (per document, or keep unified thesis numbering synchronized across 01/02/04 if required by the advisor) so citations appear strictly as [1], [2], [3], ..."
+    },
+    {
+      "id": "DOC-007",
+      "severity": "HIGH",
+      "category": "translation_fidelity",
+      "file": "docs/03_外文翻译.md",
+      "location": "Table 1 (source Table 2); L45, L63-65, L127, L139-155, L198",
+      "finding": "Abdelmoneim et al. (Sensors 2025, 25(2): 343, PMID: 39860712, PMCID: PMC11768944, CC BY 4.0) is genuine and metadata/abstract/regression/RMSE/CV match exactly. Table 1 (source Table 2) is arithmetically self-consistent (all 15 means satisfy 12*Mean in Z; SD/Mean = CV +-0.005%; consistent with a=-0.025, b=66.967). However: (1) raw HTML/PDF cells of source Tables 1 & 2—including the claim about probes 11 & 12 at L127/L198—could not be retrieved via google:browse (truncated before tables) and need manual PDF check; (2) Section 1 condenses/omits literature paragraphs ([37]-[40], [45]) and Section 2.1 omits ESP32 specs/GPIO 34, 19, 23/C++/Arduino IDE; (3) Section 3 is a clearly labeled digest rather than verbatim source excerpts.",
+      "recommended_fix": "Visually verify every cell of Table 1 (source Table 2) and the probes 11 & 12 remark against the official MDPI PDF (https://www.mdpi.com/1424-8220/25/2/343/pdf). Restore omitted GPIO/ESP32 details in §2.1 if full literal translation is expected, and attach the original published CC BY 4.0 PDF if required by the department."
+    },
+    {
+      "id": "DOC-008",
+      "severity": "MEDIUM",
+      "category": "docx_table_layout",
+      "file": "docs/export_docx.py; docs/docx/04_毕业设计论文.docx",
+      "location": "export_docx.py L344; 04 docx T7 (表 3-1, 8 cols), T12 (表 4-1, 8 cols), T17 (表 5-2, 10 cols)",
+      "finding": "Tables use autofit=True and tblW='auto'/0 with no explicit column widths. With 16.0 cm printable width on portrait A4, 8-column and 10-column tables (especially T17 Table 5-2) average 1.6 cm per column, risking aggressive multi-line header wrapping or clipping.",
+      "recommended_fix": "Set table.autofit = False, explicit w:tblLayout w:type='fixed', proportional column widths summing to 16.0 cm, tighter cell padding (left/right 35-50 dxa), and 7.5-8 pt font for >=8-column tables (or use a landscape section for Table 5-2 if desired)."
+    },
+    {
+      "id": "DOC-009",
+      "severity": "MEDIUM",
+      "category": "docx_table_layout",
+      "file": "docs/docx/03_外文翻译.docx; docs/export_docx.py",
+      "location": "03 docx T1 (12 empty cells in col 0)",
+      "finding": "Table 1 leaves column 0 empty on continuation rows for Mean, SD, and CV (12 empty cells) instead of vertically merging cells.",
+      "recommended_fix": "Support vertical cell merging (w:vMerge restart/continue) in export_docx.py or repeat group labels cleanly in column 0."
+    },
+    {
+      "id": "DOC-010",
+      "severity": "MEDIUM",
+      "category": "docx_toc",
+      "file": "docs/04_毕业设计论文.md; docs/docx/04_毕业设计论文.docx",
+      "location": "04_毕业设计论文.md L49-89; 04 docx P21-59",
+      "finding": "The thesis Table of Contents is a static bullet list without page numbers or a Word TOC field, falling short of Changchun University of Science and Technology (长春理工大学) thesis formatting expectations.",
+      "recommended_fix": "Insert a native Word TOC field (TOC \\o \"1-3\" \\h \\z \\u) with updateFields=true in word/settings.xml (and/or update page numbers once in LibreOffice/Word before PDF export)."
+    },
+    {
+      "id": "DOC-011",
+      "severity": "MEDIUM",
+      "category": "docx_regex_hazard",
+      "file": "docs/export_docx.py",
+      "location": "export_docx.py L218 (INLINE_TOKEN_RE)",
+      "finding": "INLINE_TOKEN_RE matches \\$[^$]+\\$ without checking for currency patterns like '$3.80 ... $36.21'. It was only spared in 04 P186 because both USD figures happened to be inside bold (**...**) spans; fixing DOC-002's recursion without tightening the math regex would corrupt P186 into italic math!",
+      "recommended_fix": "Restrict inline math matching so '$' followed immediately by a digit and punctuation/space with another currency '$' does not match, or require explicit escaping (\\$ for currency) / negative lookahead (?![0-9]+\\.[0-9]{2}\\b)."
+    },
+    {
+      "id": "DOC-012",
+      "severity": "MEDIUM",
+      "category": "technical_consistency",
+      "file": "docs/04_毕业设计论文.md; artifacts/hardware/dfm_report.json",
+      "location": "04_毕业设计论文.md L389 (Table 3-4); dfm_report.json thermal_ao3400a.cases.pump_stall_1.0A_40C",
+      "finding": "AO3400A stall row (1.0 A, 40 C) lists P_d = 0.0648 W (computed with hot R_DS(on) = 0.0648 Ω) alongside V_DS = 48.0 mV (computed with cold 25 C R_DS(on) = 0.048 Ω). At hot R_DS(on), V_DS is 64.8 mV.",
+      "recommended_fix": "Fix vds_on_drop_mv computation in hardware/spec_and_dfm.py to use rds_on_hot_ohm (64.8 mV at 1.0 A, 32.4 mV at 0.5 A), or explicitly annotate '(25 C cold)' in Table 3-4."
+    },
+    {
+      "id": "DOC-013",
+      "severity": "MEDIUM",
+      "category": "cross_doc_consistency",
+      "file": "docs/01_开题报告.md; docs/04_毕业设计论文.md",
+      "location": "01_开题报告.md L105 vs 04_毕业设计论文.md §4.3 / watering_fsm.h",
+      "finding": "FSM state names in 01_开题报告.md (MONITOR, AUTO_PULSE, AUTO_SOAK, MANUAL_RUN, LOCKOUT_ALARM, MENU_CONFIG) do not match the implemented firmware and thesis names (STATE_IDLE, STATE_AUTO_WATERING, STATE_AUTO_SOAKING, STATE_MANUAL_WATERING, STATE_FAULT_TIMEOUT + MENU_* overlay).",
+      "recommended_fix": "Align state names in 01_开题报告.md (or add a parenthetical note showing the final implemented enum names) so defense reviewers see seamless continuity."
+    },
+    {
+      "id": "DOC-014",
+      "severity": "MEDIUM",
+      "category": "citation_format",
+      "file": "docs/01_开题报告.md; docs/02_文献综述.md; docs/04_毕业设计论文.md",
+      "location": "Refs [2], [5], [6], [7], [24], [25]",
+      "finding": "Minor GB/T 7714-2015 completeness items: [7] (PDF verbatim) omits volume '44' and DOI 10.13427/j.cnki.njyi.2022.10.032; [2] (PDF verbatim) omits page range; [5] omits 'DS5319 Rev 20 (2025-07)'; [6] omits 'Rev 21 (2021-02)'; [24] omits DOI 10.1029/WR016i003p00574; [25] cites '2022-03-15' (Japanese Rev 1 / EN Rev 7 date) instead of current English Rev 10 (2024-10).",
+      "recommended_fix": "Preserve [1]-[7] verbatim if the advisor expects strict proposal matching, or confirm with advisor before adding volume/DOI/revision metadata to [5], [6], [7], [24], and updating [25] to Rev 10 (2024-10)."
+    },
+    {
+      "id": "DOC-015",
+      "severity": "MEDIUM",
+      "category": "html_markdown_leak",
+      "file": "artifacts/workbench.html",
+      "location": "workbench.html L184",
+      "finding": "Literal Markdown backticks inside HTML table cell: <b>OLED12864（SSD1306，4 针 I2C1 `0x3C`）</b>.",
+      "recommended_fix": "Replace `0x3C` with <code>0x3C</code>."
+    },
+    {
+      "id": "DOC-016",
+      "severity": "LOW",
+      "category": "word_count_margin",
+      "file": "docs/04_毕业设计论文.md; docs/01_开题报告.md",
+      "location": "01_开题报告.md L159 vs 04_毕业设计论文.md body",
+      "finding": "04_毕业设计论文.md has Word-style estimate 17,793 (15,643 CJK + 2,150 EN words), exceeding 15,000. However, CJK-only body characters (excluding refs/TOC/abstract/appendices) total 14,792—208 chars under 15,000 under the strictest counting method. (02_文献综述.md has 5,641 CJK / 6,065 est., comfortably >= 4,500; 03_外文翻译.md CN translation body has 3,574 CJK chars.)",
+      "recommended_fix": "Add ~350-500 CJK characters of engineering discussion in §5.3/§6.2 if the department counts Chinese body characters only."
+    },
+    {
+      "id": "DOC-017",
+      "severity": "LOW",
+      "category": "thesis_cover_fields",
+      "file": "docs/01_开题报告.md; docs/02_文献综述.md; docs/03_外文翻译.md; docs/04_毕业设计论文.md",
+      "location": "Cover / header metadata tables",
+      "finding": "No student name, student ID, class, or major selection fields are included (appropriately unfabricated, since none exist in the proposal PDF), though final Changchun University of Science and Technology submissions require them on cover sheets.",
+      "recommended_fix": "Add blank placeholder lines (姓名：____ / 学号：____ / 班级：____) on the thesis cover before printing."
+    },
+    {
+      "id": "DOC-018",
+      "severity": "LOW",
+      "category": "docx_polish",
+      "file": "docs/04_毕业设计论文.md; docs/docx/04_毕业设计论文.docx",
+      "location": "04 L350 (图 3-6, 图 3-7); word/fontTable.xml",
+      "finding": "图 3-6 and 图 3-7 are referenced via range ('图 3-5 至图 3-8') rather than individually in prose; fontTable.xml does not explicitly list CJK fonts (relies on OS font fallback); visual page layout could not be inspected because LibreOffice/pdftoppm are unavailable in this VM.",
+      "recommended_fix": "Briefly cite 图 3-6 (B.Cu routing) and 图 3-7 (In1.Cu GND plane) directly in §3.7.1 prose, and perform one visual page-by-page pass in Word or LibreOffice before final printing."
+    },
+    {
+      "id": "DOC-019",
+      "severity": "LOW",
+      "category": "cross_doc_consistency",
+      "file": "docs/01_开题报告.md",
+      "location": "01_开题报告.md L96",
+      "finding": "Opening report hardware summary omits SS14 buzzer freewheeling diode and BLM18PG121SN1D analog ferrite bead, both of which are implemented and documented in 04, 05_BOM, and bom.json.",
+      "recommended_fix": "Mention SS14 and BLM18PG121SN1D briefly in §3.1 of 01_开题报告.md for complete alignment."
+    },
+    {
+      "id": "DOC-020",
+      "severity": "LOW",
+      "category": "citation_verification_depth",
+      "file": "docs/01_开题报告.md; docs/02_文献综述.md; docs/04_毕业设计论文.md",
+      "location": "Refs [1], [4], [8], [9], [13]",
+      "finding": "Verification strength varies for Chinese journals not fully exposed to public Google search: [1] and [4] are verbatim from source_proposal.pdf without online snippet corroboration; [8], [9], and [13] were corroborated via secondary citation in Hanspub 2025 (DOI: 10.12677/iae.2025.131001) rather than primary CNKI pages.",
+      "recommended_fix": "Have the student spot-check [1], [4], [8], [9], and [13] directly in CNKI/Wanfang on the campus network before final thesis binding."
+    }
+  ],
+  "upstream_lessons": [
+    "Build a recursive inline Markdown+LaTeX parser in export_docx.py so bold/italic/code/math nesting never leaks backticks or '$' delimiters.",
+    "Distinguish currency '$<digits>' from inline LaTeX math (or require escaped '\\$' for currency) inside the parser.",
+    "Replace ad-hoc LaTeX regex replacement with longest-command-first tokenization, balanced-brace \\frac parsing, and true OOXML subscript/superscript or latex2mathml->OMML conversion.",
+    "Apply page_break_before = True (never post-heading add_page_break()) with spaced Chinese chapter regex r'^第\\s*[0-9一二三四五六七八九十]+\\s*章'.",
+    "Add fixed table layout (w:tblLayout='fixed'), proportional column widths summing to printable width, and w:vMerge support for grouped table rows.",
+    "Add an automated post-export DOCX/HTML linter asserting zero Markdown/LaTeX leaks, zero orphaned headings before page breaks, zero uncited refs, sequential GB/T 7714-2015 first-appearance order, and Crossref/MDPI DOI resolution."
+  ]
+}
