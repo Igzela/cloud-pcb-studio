@@ -9,15 +9,17 @@ Follows 长春理工大学《长理工教字〔2021〕18号》and BEM800 academi
   - Body: 小四 (12 pt), justified, 2-char (24 pt) first-line indent.
   - H1: 三号 (16 pt) bold centered; H2: 四号 (14 pt) bold left indent 2 chars (28 pt);
     H3/H4: 小四 (12 pt) bold left indent 2 chars (24 pt).
-  - 04_毕业设计论文.docx uses exact 3-section Word architecture:
+  - 04_毕业设计论文.docx uses exact 4-section Word architecture (长理工教字〔2021〕18号 表 3.1):
       * Section 1 (no hdr/ftr): Cover Page + Originality Commitment reservation page.
-      * Section 2 (upperRoman I, II, III...): 摘  要, Abstract, native TOC + PAGEREF.
-      * Section 3 (decimal 1, 2, 3...): Body chapters + continuous 参考文献/致谢/附录.
+      * Section 2 (upperRoman I, II): 摘  要, Abstract.
+      * Section 3 (upperRoman I...): native TOC + PAGEREF (摘要、目录分别编码).
+      * Section 4 (decimal 1, 2, 3...): Body chapters + continuous 参考文献/致谢/附录.
   - Standard three-line tables (三线表): 1.5 pt top/bottom, 0.75 pt header bottom, no fill.
   - Centered equations with right-aligned tags at 14.66 cm; superscript Times New Roman
     小五 (9 pt) in-text citations (preserving inline 文献[n]).
+  - Optional --anon flag also exports 04_毕业设计论文_匿名版.docx (教务处〔2023〕57号).
   - Optional --pdf flag exports docs/pdf/*.pdf via headless LibreOffice (isolated profile).
-  - Built-in --check OOXML, margin, pagination, three-line table, font, and leak audit.
+  - Built-in --check OOXML, margin, pagination, three-line table, font, mono, anon, and leak audit.
 """
 
 from __future__ import annotations
@@ -76,8 +78,8 @@ COLOR_TEXT = COLOR_BLACK
 COLOR_MUTED = COLOR_BLACK
 COLOR_CODE = COLOR_BLACK
 
-CODE_BG = "F5F5F5"
-CODE_BORDER = "666666"
+CODE_BG = "F8F9FA"
+CODE_BORDER = "CCCCCC"
 QUOTE_BORDER = "666666"
 
 FONT_CJK_BODY = "宋体"
@@ -85,8 +87,16 @@ FONT_CJK_HEI = "黑体"
 FONT_LATIN = "Times New Roman"
 FONT_MONO = "DejaVu Sans Mono"
 
+MONO_FONT_RE = re.compile(r"(Mono|Courier|Consolas)", re.IGNORECASE)
+LONG_ASCII_TOKEN_RE = re.compile(r"[A-Za-z0-9_./:-]{18,}")
+LONG_PATH_LIST_RE = re.compile(
+    r"[A-Za-z0-9_./:-]{24,}|[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+\.[A-Za-z0-9]{1,8}"
+)
+
 # Thesis metadata for cover page
 THESIS_UNIVERSITY = "长 春 理 工 大 学"
+THESIS_UNIVERSITY_ANON = "****"
+THESIS_HEADER_ANON = "本科生毕业设计"
 THESIS_DOC_TYPE = "本科生毕业设计说明书"
 THESIS_TITLE_ZH = "基于 STM32 的盆栽自动浇水系统设计"
 THESIS_TITLE_EN = "Design of an Automatic Potted-Plant Watering System Based on STM32"
@@ -99,17 +109,31 @@ THESIS_COVER_ROWS: List[Tuple[str, str]] = [
     ("指导教师：", "刘颖  副教授"),
     ("设计地点：", "电子信息工程系专业实验室"),
 ]
+THESIS_COVER_ROWS_ANON: List[Tuple[str, str]] = [
+    ("学院：", "****"),
+    ("专业：", "****"),
+    ("学生姓名：", "匿名"),
+    ("学号：", "****"),
+    ("指导教师：", "匿名"),
+    ("设计地点：", "****"),
+]
 ORIGINALITY_TITLE = "本科生毕业设计（论文）原创承诺书"
 ORIGINALITY_BODY = (
     "本页预留。正式承诺书以学校发布版本为准，"
     "由学生本人核对学术规范及辅助工具使用说明后填写。"
 )
+ORIGINALITY_BODY_ANON = "本页为匿名查重版预留页，已隐去个人与学校信息。"
+ACK_ANON_BODY = "（本版本为匿名盲审及查重专用版，已按教务处〔2023〕57号要求隐去个人、导师及学校致谢信息。）"
+ANON_THESIS_DOCX = "04_毕业设计论文_匿名版.docx"
+ANON_FORBIDDEN_TERMS = ("刘颖", "长春理工大学")
 
 # Headings control
 CHAPTER_BREAK_RE = re.compile(r"^第\s*[0-9一二三四五六七八九十]+\s*章|^结论$")
 CONTINUOUS_H1_RE = re.compile(r"^(参考文献|致谢|附录)")
 CITE_RE = re.compile(r"^\[([1-9]\d{0,2}(?:\s*[,，\-–—]\s*[1-9]\d{0,2})*)\]")
 TRAILING_PUNCT_RE = re.compile(r"[。，；：、.,;:]+$")
+CAPTION_REV_STANDALONE_RE = re.compile(r"\s*[（(]\s*Rev\.?\s*\d+(?:\.\d+)*\s*[）)]", re.IGNORECASE)
+CAPTION_REV_INSIDE_RE = re.compile(r"\s*[，,]\s*Rev\.?\s*\d+(?:\.\d+)*(?=\s*[）)])", re.IGNORECASE)
 
 # Valid OOXML sectPr child order for placing w:pgNumType safely
 _SECTPR_AFTER_PGNUM = (
@@ -129,6 +153,33 @@ _SECTPR_AFTER_PGNUM = (
 
 def strip_trailing_punct(text: str) -> str:
     return TRAILING_PUNCT_RE.sub("", text.strip())
+
+
+def clean_caption_text(text: str) -> str:
+    """Strip stray (Rev X.Y) suffixes and trailing punctuation from captions."""
+    t = CAPTION_REV_STANDALONE_RE.sub("", text.strip())
+    t = CAPTION_REV_INSIDE_RE.sub("", t)
+    return strip_trailing_punct(t)
+
+
+def insert_soft_breaks(text: str) -> str:
+    """Insert zero-width spaces after /, _, - inside long ASCII tokens (len >= 18)."""
+    if len(text) < 18:
+        return text
+
+    def _repl(m: re.Match) -> str:
+        tok = m.group(0)
+        return re.sub(r"([/_-])(?=[A-Za-z0-9])", "\\1\u200b", tok)
+
+    return LONG_ASCII_TOKEN_RE.sub(_repl, text)
+
+
+def _list_alignment(item_text: str) -> WD_ALIGN_PARAGRAPH:
+    """Left-align list items containing long file paths or unbroken ASCII tokens."""
+    plain = item_text.replace("`", "").replace("**", "")
+    if LONG_PATH_LIST_RE.search(plain):
+        return WD_ALIGN_PARAGRAPH.LEFT
+    return WD_ALIGN_PARAGRAPH.JUSTIFY
 
 
 # ---------------------------------------------------------------------------
@@ -221,6 +272,25 @@ def set_paragraph_shading(paragraph, fill_hex: Optional[str] = None, left_border
             f'</w:pBdr>'
         )
         ppr.append(pbdr)
+
+
+def set_code_block_style(paragraph, fill_hex: str = CODE_BG, border_hex: str = CODE_BORDER) -> None:
+    """Style fenced code blocks with #F8F9FA shading and 0.5 pt #CCCCCC 4-sided border."""
+    ppr = paragraph._p.get_or_add_pPr()
+    for old in ppr.findall(qn("w:shd")):
+        ppr.remove(old)
+    ppr.append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{fill_hex}"/>'))
+    for old in ppr.findall(qn("w:pBdr")):
+        ppr.remove(old)
+    pbdr = parse_xml(
+        f'<w:pBdr {nsdecls("w")}>'
+        f'  <w:top w:val="single" w:sz="4" w:space="4" w:color="{border_hex}"/>'
+        f'  <w:left w:val="single" w:sz="4" w:space="6" w:color="{border_hex}"/>'
+        f'  <w:bottom w:val="single" w:sz="4" w:space="4" w:color="{border_hex}"/>'
+        f'  <w:right w:val="single" w:sz="4" w:space="6" w:color="{border_hex}"/>'
+        f'</w:pBdr>'
+    )
+    ppr.append(pbdr)
 
 
 def clear_cell_shading(cell) -> None:
@@ -986,7 +1056,7 @@ def parse_inline_md(
         if ch == "`":
             end = text.find("`", i + 1)
             if end != -1 and end > i + 1:
-                push(text[i + 1 : end], b=bold, it=italic, mono=True, color=COLOR_CODE)
+                push(text[i + 1 : end], b=bold, it=italic, mono=False, color=None)
                 i = end + 1
                 continue
             push("`")
@@ -1077,7 +1147,8 @@ def add_rich_runs(
 ) -> None:
     segs = parse_inline_md(text, bold=base_bold, italic=base_italic, allow_citations=allow_citations)
     for sg in segs:
-        r = paragraph.add_run(sg.text)
+        txt = sg.text if (sg.mono or sg.sub or sg.sup) else insert_soft_breaks(sg.text)
+        r = paragraph.add_run(txt)
         sz = sg.size_pt if sg.size_pt is not None else base_size
         if sg.mono:
             set_run_font(
@@ -1177,37 +1248,91 @@ def parse_alignments(sep_line: str) -> List[WD_ALIGN_PARAGRAPH]:
     return aligns
 
 
+def _clean_table_measure_text(text: str) -> str:
+    """Lightly strip Markdown/LaTeX wrappers for realistic column width estimation."""
+    t = re.sub(r"\\(?:text|mathrm|operatorname|textrm|mathbf|boldsymbol)\{([^{}]*)\}", r"\1", text)
+    t = re.sub(r"\*\*|`|\$|\\|\{|\}|_|\^", "", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t
+
+
 def _visual_width(text: str) -> float:
-    t = re.sub(r"\*\*|`|\$", "", text)
+    t = _clean_table_measure_text(text)
     w = 0.0
     for ch in t:
         if "\u4e00" <= ch <= "\u9fff" or "\u3000" <= ch <= "\u303f" or "\uff00" <= ch <= "\uffef":
-            w += 1.85
+            w += 2.0
         else:
-            w += 1.05
+            w += 1.0
     return w
 
 
-def compute_col_widths_dxa(rows: List[List[str]], ncols: int) -> List[int]:
+def _header_min_word_width(text: str) -> float:
+    """Width of the widest unbreakable CJK phrase or ASCII word in a header cell."""
+    t = _clean_table_measure_text(text)
+    if not t:
+        return 0.0
+    tokens = re.split(r"[\s（）()/:：,，;；、]+", t)
+    max_w = 0.0
+    for tok in tokens:
+        if not tok:
+            continue
+        w = 0.0
+        for ch in tok:
+            if "\u4e00" <= ch <= "\u9fff" or "\u3000" <= ch <= "\u303f" or "\uff00" <= ch <= "\uffef":
+                w += 2.0
+            else:
+                w += 1.0
+        if w > max_w:
+            max_w = w
+    return max_w
+
+
+def compute_col_widths_dxa(
+    rows: List[List[str]],
+    ncols: int,
+    *,
+    hdr_pt: float = 10.5,
+    pad_lr: int = 52,
+) -> List[int]:
     scores: List[float] = []
+    hdr_floors: List[int] = []
+    # Approximate dxa per 1.0 ASCII unit (bold header slightly wider than regular 0.5 em)
+    dxa_per_unit = hdr_pt * 20.0 * 0.54
     for ci in range(ncols):
-        hdr_w = _visual_width(rows[0][ci]) if ci < len(rows[0]) else 4.0
+        hdr_txt = rows[0][ci] if ci < len(rows[0]) else ""
+        hdr_w = _visual_width(hdr_txt) if hdr_txt else 4.0
+        hdr_word_w = _header_min_word_width(hdr_txt)
         body_ws = sorted(_visual_width(r[ci]) for r in rows[1:] if ci < len(r) and r[ci].strip())
         if body_ws:
             p75 = body_ws[min(len(body_ws) - 1, int(0.75 * len(body_ws)))]
             max_w = body_ws[-1]
-            raw = max(min(hdr_w, 16.0), min(p75, 28.0) * 0.75 + min(max_w, 34.0) * 0.25)
+            hdr_guard = max(min(hdr_w, 16.0), min(hdr_word_w + 1.0, 14.0))
+            raw = max(hdr_guard, min(p75, 28.0) * 0.72 + min(max_w, 34.0) * 0.28)
         else:
             raw = max(hdr_w, 4.0)
         scores.append(max(raw, 3.2))
 
-    min_col_dxa = max(480, int(PRINTABLE_WIDTH_DXA * (0.06 if ncols >= 8 else 0.075)))
+        if ncols <= 6 and hdr_word_w > 0:
+            # Guard widest header word (capped at 6 CJK chars = 12.0 units) against single-char wrap
+            floor_units = min(hdr_word_w, 12.0)
+            hdr_floors.append(int(round(floor_units * dxa_per_unit)) + 2 * pad_lr + 36)
+        else:
+            hdr_floors.append(0)
+
+    base_min_dxa = max(480, int(PRINTABLE_WIDTH_DXA * (0.06 if ncols >= 8 else 0.075)))
+    col_mins = [max(base_min_dxa, hf) for hf in hdr_floors]
+    total_min = sum(col_mins)
+    if total_min > PRINTABLE_WIDTH_DXA:
+        scale = PRINTABLE_WIDTH_DXA / float(total_min)
+        col_mins = [max(480, int(round(m * scale))) for m in col_mins]
+
     total_score = sum(scores)
-    widths = [max(min_col_dxa, int(round(PRINTABLE_WIDTH_DXA * s / total_score))) for s in scores]
+    widths = [max(col_mins[i], int(round(PRINTABLE_WIDTH_DXA * s / total_score))) for i, s in enumerate(scores)]
 
     diff = PRINTABLE_WIDTH_DXA - sum(widths)
     if diff != 0:
-        adjustable = [i for i, w in enumerate(widths) if w + diff >= min_col_dxa or diff > 0]
+        adjustable = [i for i, w in enumerate(widths) if w + diff >= col_mins[i] or diff > 0]
         if not adjustable:
             adjustable = list(range(ncols))
         order = sorted(adjustable, key=lambda idx: widths[idx], reverse=(diff < 0))
@@ -1215,9 +1340,9 @@ def compute_col_widths_dxa(rows: List[List[str]], ncols: int) -> List[int]:
         step = 1 if diff > 0 else -1
         while diff != 0:
             ci = order[idx_k % len(order)]
-            if step < 0 and widths[ci] <= min_col_dxa:
+            if step < 0 and widths[ci] <= col_mins[ci]:
                 idx_k += 1
-                if idx_k > ncols * 4:
+                if idx_k > ncols * 6:
                     break
                 continue
             widths[ci] += step
@@ -1234,19 +1359,19 @@ def add_table(doc: Document, rows: List[List[str]], aligns: List[WD_ALIGN_PARAGR
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
 
-    col_widths = compute_col_widths_dxa(rows, ncols)
-    set_table_fixed_layout(table, col_widths)
-    set_table_three_line_borders(table)
-
     # 五号 (10.5 pt) default; adaptive 小五 (9.0 pt) or smaller for >=7-col dense tables
     if ncols >= 9:
-        hdr_pt, body_pt, pad_lr, pad_tb = 7.5, 7.5, 20, 40
+        hdr_pt, body_pt, pad_lr, pad_tb = 7.5, 7.5, 20, 70
     elif ncols == 8:
-        hdr_pt, body_pt, pad_lr, pad_tb = 8.0, 8.0, 26, 42
+        hdr_pt, body_pt, pad_lr, pad_tb = 8.0, 8.0, 26, 70
     elif ncols == 7:
-        hdr_pt, body_pt, pad_lr, pad_tb = 9.0, 9.0, 28, 45
+        hdr_pt, body_pt, pad_lr, pad_tb = 9.0, 9.0, 28, 70
     else:
-        hdr_pt, body_pt, pad_lr, pad_tb = 10.5, 10.5, 52, 50
+        hdr_pt, body_pt, pad_lr, pad_tb = 10.5, 10.5, 52, 70
+
+    col_widths = compute_col_widths_dxa(rows, ncols, hdr_pt=hdr_pt, pad_lr=pad_lr)
+    set_table_fixed_layout(table, col_widths)
+    set_table_three_line_borders(table)
 
     hdr_trPr = table.rows[0]._tr.get_or_add_trPr()
     hdr_trPr.append(OxmlElement("w:tblHeader"))
@@ -1338,7 +1463,7 @@ def add_figure(doc: Document, md_path: pathlib.Path, alt: str, img_ref: str) -> 
     run = p_img.add_run()
     run.add_picture(str(img_path), width=Cm(MAX_IMAGE_WIDTH_CM))
 
-    cap_txt = strip_trailing_punct(alt.strip())
+    cap_txt = clean_caption_text(alt)
     if cap_txt:
         p_cap = doc.add_paragraph()
         p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -1359,17 +1484,20 @@ def add_figure(doc: Document, md_path: pathlib.Path, alt: str, img_ref: str) -> 
 
 
 # ---------------------------------------------------------------------------
-# Thesis front matter (Section 1 cover + originality, Section 2 abstracts + TOC)
+# Thesis front matter (Section 1 cover + originality, Section 2 abstracts, Section 3 TOC)
 # ---------------------------------------------------------------------------
 
-def _add_cover_page(doc: Document) -> None:
+def _add_cover_page(doc: Document, *, anon: bool = False) -> None:
+    univ_txt = THESIS_UNIVERSITY_ANON if anon else THESIS_UNIVERSITY
+    cover_rows = THESIS_COVER_ROWS_ANON if anon else THESIS_COVER_ROWS
+
     p_univ = doc.add_paragraph()
     p_univ.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_univ.paragraph_format.space_before = Pt(42)
     p_univ.paragraph_format.space_after = Pt(18)
     p_univ.paragraph_format.line_spacing = 1.25
     disable_snap_to_grid(p_univ)
-    r = p_univ.add_run(THESIS_UNIVERSITY)
+    r = p_univ.add_run(univ_txt)
     set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 22.0, bold=True, color=COLOR_BLACK)
 
     p_type = doc.add_paragraph()
@@ -1400,14 +1528,14 @@ def _add_cover_page(doc: Document) -> None:
     set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 14.0, bold=True, color=COLOR_BLACK)
 
     # 6-row borderless-label / bottom-underlined-value metadata table
-    meta_tbl = doc.add_table(rows=len(THESIS_COVER_ROWS), cols=2)
+    meta_tbl = doc.add_table(rows=len(cover_rows), cols=2)
     meta_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     meta_tbl.autofit = False
     col_widths = [int(round(3.6 * 566.929133858)), int(round(7.8 * 566.929133858))]
     set_table_fixed_layout(meta_tbl, col_widths)
     set_table_borderless(meta_tbl)
 
-    for ri, (lbl, val) in enumerate(THESIS_COVER_ROWS):
+    for ri, (lbl, val) in enumerate(cover_rows):
         tr = meta_tbl.rows[ri]
         trPr = tr._tr.get_or_add_trPr()
         trPr.append(OxmlElement("w:cantSplit"))
@@ -1454,7 +1582,7 @@ def _add_cover_page(doc: Document) -> None:
     set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 14.0, bold=True, color=COLOR_BLACK)
 
 
-def _add_originality_page(doc: Document) -> None:
+def _add_originality_page(doc: Document, *, anon: bool = False) -> None:
     p_t = doc.add_paragraph()
     p_t.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_t.paragraph_format.page_break_before = True
@@ -1473,7 +1601,7 @@ def _add_originality_page(doc: Document) -> None:
     p_b.paragraph_format.space_after = Pt(0)
     p_b.paragraph_format.line_spacing = 1.25
     disable_snap_to_grid(p_b)
-    rb = p_b.add_run(ORIGINALITY_BODY)
+    rb = p_b.add_run(ORIGINALITY_BODY_ANON if anon else ORIGINALITY_BODY)
     set_run_font(rb, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
 
 
@@ -1538,12 +1666,13 @@ def _scan_body_headings(lines: List[str], start_idx: int) -> List[Tuple[int, str
 
 
 def _add_toc_page(doc: Document, toc_items: List[Tuple[int, str, str]]) -> None:
-    """Add independent 目  录 page with native Word TOC field & PAGEREF entries."""
+    """Add Section 3 目  录 page(s) with native Word TOC field & PAGEREF entries."""
     enable_update_fields_on_open(doc)
 
     p_title = doc.add_paragraph()
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_title.paragraph_format.page_break_before = True
+    # Follows Section 3 NEXT-PAGE section break; no extra page_break_before
+    p_title.paragraph_format.page_break_before = False
     p_title.paragraph_format.space_before = Pt(0)
     p_title.paragraph_format.space_after = Pt(12)
     p_title.paragraph_format.line_spacing = 1.25
@@ -1594,7 +1723,7 @@ def _add_toc_page(doc: Document, toc_items: List[Tuple[int, str, str]]) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Block parser for Markdown body (shared by thesis Section 3 and 01/02/03)
+# Block parser for Markdown body (shared by thesis Section 4 and 01/02/03)
 # ---------------------------------------------------------------------------
 
 def _render_markdown_blocks(
@@ -1605,6 +1734,7 @@ def _render_markdown_blocks(
     *,
     is_thesis: bool,
     body_bookmarks: Optional[List[Tuple[int, str]]] = None,
+    anon: bool = False,
 ) -> None:
     i = start_idx
     first_h1_seen = False
@@ -1613,6 +1743,7 @@ def _render_markdown_blocks(
     code_buf: List[str] = []
     pending_page_break = False
     bm_cursor = 0
+    skip_until_next_h1 = False
 
     def apply_pending_break(paragraph) -> None:
         nonlocal pending_page_break
@@ -1652,10 +1783,10 @@ def _render_markdown_blocks(
                     p.paragraph_format.line_spacing = 1.15
                     disable_snap_to_grid(p)
                     apply_pending_break(p)
-                    set_paragraph_shading(p, CODE_BG, left_border_hex=CODE_BORDER)
+                    set_code_block_style(p, CODE_BG, CODE_BORDER)
                     label = f"[{code_lang}] " if code_lang else ""
                     r = p.add_run(label + "\n".join(code_buf))
-                    set_run_font(r, FONT_MONO, FONT_CJK_BODY, 8.5, color=COLOR_BLACK)
+                    set_run_font(r, FONT_MONO, FONT_CJK_BODY, 9.5, color=COLOR_BLACK)
                 code_buf = []
                 code_lang = ""
             i += 1
@@ -1665,6 +1796,13 @@ def _render_markdown_blocks(
             code_buf.append(line)
             i += 1
             continue
+
+        if skip_until_next_h1:
+            if re.match(r"^#\s+", stripped):
+                skip_until_next_h1 = False
+            else:
+                i += 1
+                continue
 
         # Display math $$...$$
         if stripped.startswith("$$"):
@@ -1793,6 +1931,18 @@ def _render_markdown_blocks(
                 add_bookmark(p, bm_id, bm_name)
                 bm_cursor += 1
 
+            if anon and is_thesis and lvl == 1 and re.match(r"^致\s*谢$", htxt):
+                p_ack = doc.add_paragraph()
+                p_ack.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                p_ack.paragraph_format.first_line_indent = Pt(24)
+                p_ack.paragraph_format.space_before = Pt(0)
+                p_ack.paragraph_format.space_after = Pt(0)
+                p_ack.paragraph_format.line_spacing = 1.25
+                disable_snap_to_grid(p_ack)
+                r_ack = p_ack.add_run(ACK_ANON_BODY)
+                set_run_font(r_ack, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
+                skip_until_next_h1 = True
+
             i += 1
             continue
 
@@ -1829,7 +1979,7 @@ def _render_markdown_blocks(
         m_ol = re.match(r"^(\d+)[.、]\s+(.+)$", stripped)
         if m_ul:
             p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.alignment = _list_alignment(m_ul.group(1))
             p.paragraph_format.left_indent = Pt(24)
             p.paragraph_format.first_line_indent = Pt(-12)
             p.paragraph_format.space_before = Pt(0)
@@ -1844,7 +1994,7 @@ def _render_markdown_blocks(
             continue
         if m_ol:
             p = doc.add_paragraph()
-            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.alignment = _list_alignment(m_ol.group(2))
             p.paragraph_format.left_indent = Pt(24)
             p.paragraph_format.first_line_indent = Pt(-14)
             p.paragraph_format.space_before = Pt(0)
@@ -1878,7 +2028,7 @@ def _render_markdown_blocks(
             clean_cap = stripped
             if clean_cap.startswith("**") and clean_cap.endswith("**") and clean_cap.count("**") == 2:
                 clean_cap = clean_cap[2:-2]
-            clean_cap = strip_trailing_punct(clean_cap)
+            clean_cap = clean_caption_text(clean_cap)
             is_table_cap = stripped.startswith("**表")
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -1950,13 +2100,20 @@ def _render_markdown_blocks(
 
 
 # ---------------------------------------------------------------------------
-# Converters: Thesis (3-section BEM800) & Companion docs (01/02/03)
+# Converters: Thesis (4-section CUST) & Companion docs (01/02/03)
 # ---------------------------------------------------------------------------
 
-def convert_thesis_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, header_text: str) -> None:
+def convert_thesis_to_docx(
+    md_path: pathlib.Path,
+    docx_path: pathlib.Path,
+    header_text: str,
+    *,
+    anon: bool = False,
+) -> None:
     lines = md_path.read_text(encoding="utf-8").splitlines()
     zh_body, zh_kw, en_body, en_kw, body_start = _extract_thesis_parts(lines)
     body_headings = _scan_body_headings(lines, body_start)
+    effective_header = THESIS_HEADER_ANON if anon else header_text
 
     doc = Document()
     configure_base_styles(doc)
@@ -1965,13 +2122,13 @@ def convert_thesis_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, heade
     sec1 = doc.sections[0]
     apply_section_geometry(sec1)
     clear_header_footer(sec1)
-    _add_cover_page(doc)
-    _add_originality_page(doc)
+    _add_cover_page(doc, anon=anon)
+    _add_originality_page(doc, anon=anon)
 
-    # ---- Section 2: Front matter (upperRoman I, II, III...) ----
+    # ---- Section 2: Abstracts (upperRoman I, II) ----
     sec2 = doc.add_section(WD_SECTION.NEW_PAGE)
     apply_section_geometry(sec2)
-    configure_header_footer(sec2, header_text, num_fmt="upperRoman", num_start=1)
+    configure_header_footer(sec2, effective_header, num_fmt="upperRoman", num_start=1)
 
     # Prepare bookmarks for 摘  要, Abstract, and all body H1..H3
     bm_id = 1
@@ -2073,13 +2230,16 @@ def convert_thesis_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, heade
         rv = p_ekw.add_run("  " + "; ".join(en_kws))
         set_run_font(rv, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
 
-    # Independent page: 目  录
-    _add_toc_page(doc, toc_items)
-
-    # ---- Section 3: Main body (decimal 1, 2, 3...) ----
+    # ---- Section 3: 目  录 (upperRoman restarted at I, 摘要/目录分别编码) ----
     sec3 = doc.add_section(WD_SECTION.NEW_PAGE)
     apply_section_geometry(sec3)
-    configure_header_footer(sec3, header_text, num_fmt="decimal", num_start=1)
+    configure_header_footer(sec3, effective_header, num_fmt="upperRoman", num_start=1)
+    _add_toc_page(doc, toc_items)
+
+    # ---- Section 4: Main body (decimal 1, 2, 3...) ----
+    sec4 = doc.add_section(WD_SECTION.NEW_PAGE)
+    apply_section_geometry(sec4)
+    configure_header_footer(sec4, effective_header, num_fmt="decimal", num_start=1)
 
     _render_markdown_blocks(
         doc,
@@ -2088,15 +2248,22 @@ def convert_thesis_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, heade
         body_start,
         is_thesis=True,
         body_bookmarks=body_bms,
+        anon=anon,
     )
 
     docx_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(docx_path))
 
 
-def convert_markdown_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, header_text: str) -> None:
+def convert_markdown_to_docx(
+    md_path: pathlib.Path,
+    docx_path: pathlib.Path,
+    header_text: str,
+    *,
+    anon: bool = False,
+) -> None:
     if "论文" in md_path.name:
-        convert_thesis_to_docx(md_path, docx_path, header_text)
+        convert_thesis_to_docx(md_path, docx_path, header_text, anon=anon)
         return
 
     lines = md_path.read_text(encoding="utf-8").splitlines()
@@ -2153,9 +2320,9 @@ def _run_libreoffice_pdf(docx_path: pathlib.Path, out_dir: pathlib.Path) -> path
 
 
 def _norm_match_text(s: str) -> str:
-    # Strip inline markdown/latex wrappers lightly and all whitespace for reliable PDF line matching
+    # Strip inline markdown/latex wrappers, zero-width breaks, and all whitespace
     t = re.sub(r"\$[^$]+\$", "", s)
-    t = t.replace("**", "").replace("`", "").replace("*", "")
+    t = t.replace("**", "").replace("`", "").replace("*", "").replace("\u200b", "")
     t = re.sub(r"\s+", "", t)
     return t
 
@@ -2181,15 +2348,25 @@ def _resolve_toc_pages_from_pdf(pdf_path: pathlib.Path, targets: List[Tuple[str,
         nonempty = [ln.strip() for ln in pg.splitlines() if ln.strip()]
         label = nonempty[-1] if nonempty else ""
         # Skip header (line 0) and footer (last line) when scanning for heading starts
-        body_lines = [re.sub(r"\s+", "", ln) for ln in nonempty[1:-1]] if len(nonempty) >= 3 else []
+        body_lines = [re.sub(r"[\s\u200b]+", "", ln) for ln in nonempty[1:-1]] if len(nonempty) >= 3 else []
         joined = "".join(body_lines)
         page_info.append((label, body_lines, joined))
 
-    # Locate the first Arabic body page ("1") to anchor chapter headings and skip TOC pages
-    first_arabic_idx = 0
+    # Locate the first Arabic body page ("1") to anchor chapter headings (Section 4)
+    first_arabic_idx = len(page_info)
     for idx, (lbl, _, _) in enumerate(page_info):
         if lbl == "1":
             first_arabic_idx = idx
+            break
+
+    # Locate Section 3 (TOC) start so 摘要/Abstract resolve strictly inside Section 2
+    first_toc_idx = first_arabic_idx
+    for idx in range(0, first_arabic_idx):
+        lbl, body_lines, _ = page_info[idx]
+        if not re.match(r"^[IVXLCDM]+$", lbl):
+            continue
+        if any(ln == "目录" for ln in body_lines[:3]):
+            first_toc_idx = idx
             break
 
     mapping: Dict[str, str] = {}
@@ -2200,7 +2377,7 @@ def _resolve_toc_pages_from_pdf(pdf_path: pathlib.Path, targets: List[Tuple[str,
             continue
         prefix = key[: min(len(key), 14)]
         if bm_name in ("_Toc_0001", "_Toc_0002"):
-            for idx in range(0, first_arabic_idx):
+            for idx in range(0, first_toc_idx):
                 lbl, body_lines, _ = page_info[idx]
                 if not re.match(r"^[IVXLCDM]+$", lbl):
                     continue
@@ -2261,7 +2438,10 @@ def export_docx_to_pdf(docx_path: pathlib.Path, pdf_dir: pathlib.Path, *, md_pat
             targets = _extract_toc_bookmark_targets(md_path)
             page_map = _resolve_toc_pages_from_pdf(p1_pdf, targets)
             n_upd = _patch_docx_pageref_values(docx_path, page_map)
-            print(f"[TOC]  populated {n_upd}/{len(targets)} PAGEREF cached page numbers in {docx_path.name}")
+            print(
+                f"[TOC]  populated {n_upd}/{len(targets)} PAGEREF cached page numbers in {docx_path.name} "
+                f"(摘要={page_map.get('_Toc_0001', '?')}, Abstract={page_map.get('_Toc_0002', '?')})"
+            )
     return _run_libreoffice_pdf(docx_path, pdf_dir)
 
 
@@ -2277,9 +2457,31 @@ def _is_cover_meta_table(table) -> bool:
     return first_txt.startswith("学院")
 
 
+def _is_code_block_paragraph(p) -> bool:
+    ppr = p._p.find(qn("w:pPr"))
+    if ppr is None:
+        return False
+    shd = ppr.find(qn("w:shd"))
+    return shd is not None and (shd.get(qn("w:fill")) or "").upper() == CODE_BG.upper()
+
+
+def _rpr_is_mono(rpr) -> bool:
+    if rpr is None:
+        return False
+    rf = rpr.find(qn("w:rFonts"))
+    if rf is None:
+        return False
+    for attr in (qn("w:ascii"), qn("w:hAnsi"), qn("w:cs")):
+        val = rf.get(attr) or ""
+        if MONO_FONT_RE.search(val):
+            return True
+    return False
+
+
 def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
     doc = Document(str(docx_path))
     is_thesis = "论文" in docx_path.name
+    is_anon = "匿名版" in docx_path.name
 
     backticks = 0
     math_dollars = 0
@@ -2289,14 +2491,15 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
     raw_mermaid = 0
     raw_caret = 0
     raw_brace_sub = 0
+    inline_mono = 0
     samples: List[str] = []
 
-    def check_run(txt: str, is_mono: bool, loc: str) -> None:
+    def check_run(txt: str, is_mono: bool, loc: str, *, allow_anon_mask: bool = False) -> None:
         nonlocal backticks, math_dollars, raw_cmds, corrupted_left, raw_bold, raw_mermaid, raw_caret, raw_brace_sub
         if "`" in txt:
             backticks += txt.count("`")
             samples.append(f"{loc}: backtick {txt[:60]!r}")
-        if "**" in txt:
+        if "**" in txt and not (allow_anon_mask and txt.strip() == "****"):
             raw_bold += txt.count("**")
             samples.append(f"{loc}: ** {txt[:60]!r}")
         if "≤ft" in txt:
@@ -2320,17 +2523,20 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
             raw_brace_sub += 1
             samples.append(f"{loc}: brace_sub {txt[:60]!r}")
 
-    def is_mono_run(run) -> bool:
-        rpr = run._r.find(qn("w:rPr"))
-        if rpr is None:
-            return False
-        rf = rpr.find(qn("w:rFonts"))
-        return rf is not None and "Mono" in (rf.get(qn("w:ascii")) or "")
-
     for pi, p in enumerate(doc.paragraphs):
+        in_code_blk = _is_code_block_paragraph(p)
         for r in p.runs:
             if r.text:
-                check_run(r.text, is_mono_run(r), f"P{pi}")
+                mono = _rpr_is_mono(r._r.find(qn("w:rPr")))
+                if mono and not in_code_blk:
+                    inline_mono += 1
+                    samples.append(f"P{pi}: inline mono {r.text[:40]!r}")
+                check_run(
+                    r.text,
+                    mono,
+                    f"P{pi}",
+                    allow_anon_mask=(is_anon and pi == 0),
+                )
 
     unmerged_empty = 0
     bad_tables = 0
@@ -2372,10 +2578,16 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
                 for r in tc.iter(qn("w:r")):
                     txt = "".join(t_el.text or "" for t_el in r.findall(qn("w:t")))
                     if txt:
-                        rpr = r.find(qn("w:rPr"))
-                        rf = rpr.find(qn("w:rFonts")) if rpr is not None else None
-                        mono = rf is not None and "Mono" in (rf.get(qn("w:ascii")) or "")
-                        check_run(txt, mono, f"T{ti}R{ri}C{ci}")
+                        mono = _rpr_is_mono(r.find(qn("w:rPr")))
+                        if mono:
+                            inline_mono += 1
+                            samples.append(f"T{ti}R{ri}C{ci}: inline mono {txt[:40]!r}")
+                        check_run(
+                            txt,
+                            mono,
+                            f"T{ti}R{ri}C{ci}",
+                            allow_anon_mask=(is_anon and is_cover_meta),
+                        )
 
     # Margins & section architecture check
     n_sections = len(doc.sections)
@@ -2396,9 +2608,10 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
 
     sec1_empty_hf = True
     sec2_roman = False
-    sec3_arabic = False
+    sec3_roman = False
+    sec4_arabic = False
     if is_thesis:
-        if n_sections == 3:
+        if n_sections == 4:
             s0 = doc.sections[0]
             h0 = "".join(p.text for p in s0.header.paragraphs).strip()
             f0 = "".join(p.text for p in s0.footer.paragraphs).strip()
@@ -2408,14 +2621,18 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
             pn1 = doc.sections[1]._sectPr.find(qn("w:pgNumType"))
             sec2_roman = pn1 is not None and pn1.get(qn("w:fmt")) == "upperRoman" and pn1.get(qn("w:start")) == "1"
             pn2 = doc.sections[2]._sectPr.find(qn("w:pgNumType"))
-            sec3_arabic = pn2 is not None and pn2.get(qn("w:fmt")) == "decimal" and pn2.get(qn("w:start")) == "1"
+            sec3_roman = pn2 is not None and pn2.get(qn("w:fmt")) == "upperRoman" and pn2.get(qn("w:start")) == "1"
+            pn3 = doc.sections[3]._sectPr.find(qn("w:pgNumType"))
+            sec4_arabic = pn3 is not None and pn3.get(qn("w:fmt")) == "decimal" and pn3.get(qn("w:start")) == "1"
             if not sec2_roman:
                 samples.append("S1: missing pgNumType upperRoman start=1")
-            if not sec3_arabic:
-                samples.append("S2: missing pgNumType decimal start=1")
+            if not sec3_roman:
+                samples.append("S2: missing pgNumType upperRoman start=1")
+            if not sec4_arabic:
+                samples.append("S3: missing pgNumType decimal start=1")
         else:
             sec1_empty_hf = False
-            samples.append(f"Expected 3 sections in thesis, got {n_sections}")
+            samples.append(f"Expected 4 sections in thesis, got {n_sections}")
 
     # Headings pagination check
     orphans = 0
@@ -2465,6 +2682,52 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
     has_update_fields = False
     media: List[str] = []
 
+    # Anonymous thesis leak audit (cover, originality, headers/footers, acknowledgements)
+    anon_leaks = 0
+    anon_ack_ok = True
+    if is_anon:
+        # Check cover + originality paragraphs (up to first section break) and cover meta table
+        in_sec1 = True
+        in_ack = False
+        ack_text_parts: List[str] = []
+        for pi, p in enumerate(paras):
+            style_name = p.style.name if p.style else ""
+            if in_sec1:
+                ptxt = p.text or ""
+                for term in ANON_FORBIDDEN_TERMS:
+                    if term in ptxt or term in re.sub(r"\s+", "", ptxt):
+                        anon_leaks += 1
+                        samples.append(f"ANON cover P{pi}: leaked {term!r}")
+                ppr = p._p.find(qn("w:pPr"))
+                if ppr is not None and ppr.find(qn("w:sectPr")) is not None:
+                    in_sec1 = False
+            if style_name == "Heading 1":
+                htxt = (p.text or "").strip()
+                if re.match(r"^致\s*谢$", htxt):
+                    in_ack = True
+                    continue
+                elif in_ack:
+                    in_ack = False
+            if in_ack:
+                ptxt = p.text or ""
+                ack_text_parts.append(ptxt)
+                for term in ANON_FORBIDDEN_TERMS:
+                    if term in ptxt or term in re.sub(r"\s+", "", ptxt):
+                        anon_leaks += 1
+                        samples.append(f"ANON ack P{pi}: leaked {term!r}")
+        if not any("匿名" in part for part in ack_text_parts):
+            anon_ack_ok = False
+            anon_leaks += 1
+            samples.append("ANON ack: missing anonymized notice")
+
+        for ti, t in enumerate(doc.tables):
+            if ti == 0 and _is_cover_meta_table(t):
+                tbl_txt = "".join(cell.text for row in t.rows for cell in row.cells)
+                for term in ANON_FORBIDDEN_TERMS:
+                    if term in tbl_txt or term in re.sub(r"\s+", "", tbl_txt):
+                        anon_leaks += 1
+                        samples.append(f"ANON cover table: leaked {term!r}")
+
     with zipfile.ZipFile(docx_path) as zf:
         media = [n for n in zf.namelist() if n.startswith("word/media/")]
         for name in zf.namelist():
@@ -2479,6 +2742,11 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
                 if "1B365D" in txt.upper():
                     navy_leaks += txt.upper().count("1B365D")
                     samples.append(f"{name}: contains legacy #1B365D")
+                if is_anon and (name.startswith("word/header") or name.startswith("word/footer")):
+                    for term in ANON_FORBIDDEN_TERMS:
+                        if term in txt:
+                            anon_leaks += 1
+                            samples.append(f"ANON {name}: leaked {term!r}")
         doc_xml = zf.read("word/document.xml").decode("utf-8")
         styles_xml = zf.read("word/styles.xml").decode("utf-8") if "word/styles.xml" in zf.namelist() else ""
         settings_xml = zf.read("word/settings.xml").decode("utf-8") if "word/settings.xml" in zf.namelist() else ""
@@ -2503,11 +2771,15 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
         "margins_ok": margins_ok,
         "sec1_empty_hf": sec1_empty_hf if is_thesis else "n/a",
         "sec2_roman": sec2_roman if is_thesis else "n/a",
-        "sec3_arabic": sec3_arabic if is_thesis else "n/a",
+        "sec3_roman": sec3_roman if is_thesis else "n/a",
+        "sec4_arabic": sec4_arabic if is_thesis else "n/a",
         "xml_ok": xml_ok,
         "navy_leaks": navy_leaks,
         "bad_tables": bad_tables,
         "fonts_ok": has_song and has_tnr,
+        "inline_mono": inline_mono,
+        "anon_leaks": anon_leaks if is_anon else "n/a",
+        "anon_ack_ok": anon_ack_ok if is_anon else "n/a",
         "backticks": backticks,
         "math_dollars": math_dollars,
         "raw_cmds": raw_cmds,
@@ -2527,9 +2799,67 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
     }
 
 
+def _evaluate_and_print_audit(dst: pathlib.Path) -> bool:
+    rep = audit_docx(dst)
+    is_thesis = "论文" in dst.name
+    is_anon = "匿名版" in dst.name
+    leaks = (
+        int(rep["backticks"])
+        + int(rep["math_dollars"])
+        + int(rep["raw_cmds"])
+        + int(rep["corrupted_left"])
+        + int(rep["raw_bold"])
+        + int(rep["raw_mermaid"])
+        + int(rep["raw_caret"])
+        + int(rep["raw_brace_sub"])
+        + int(rep["unmerged_empty"])
+        + int(rep["orphans"])
+        + int(rep["navy_leaks"])
+        + int(rep["bad_tables"])
+        + int(rep["inline_mono"])
+    )
+    if is_anon:
+        leaks += int(rep["anon_leaks"])
+    struct_fail = (not rep["xml_ok"]) or (not rep["margins_ok"]) or (not rep["fonts_ok"])
+    if is_thesis:
+        pb_ok, pb_exp = str(rep["chapter_pb"]).split("/")
+        cp_ok, cp_exp = str(rep["cont_pb"]).split("/")
+        struct_fail = struct_fail or (
+            rep["sections"] != 4
+            or (not rep["sec1_empty_hf"])
+            or (not rep["sec2_roman"])
+            or (not rep["sec3_roman"])
+            or (not rep["sec4_arabic"])
+            or pb_ok != pb_exp
+            or cp_ok != cp_exp
+            or (not rep["toc_field"])
+            or (not rep["pageref"])
+            or (not rep["update_fields"])
+        )
+    if is_anon:
+        struct_fail = struct_fail or (not rep["anon_ack_ok"])
+    passed = leaks == 0 and not struct_fail
+    status = "PASS" if passed else "FAIL"
+    anon_str = f" anonLeak={rep['anon_leaks']}" if is_anon else ""
+    print(
+        f"[{status}] {rep['file']}: {rep['bytes']} B, sec={rep['sections']}, P={rep['paras']}, "
+        f"T={rep['tables']}, img={rep['media']} | mar={rep['margins_ok']} xml={rep['xml_ok']} "
+        f"fonts={rep['fonts_ok']} mono={rep['inline_mono']} navy={rep['navy_leaks']} badT={rep['bad_tables']} | "
+        f"`={rep['backticks']} $={rep['math_dollars']} \\cmd={rep['raw_cmds']} "
+        f"≤ft={rep['corrupted_left']} **={rep['raw_bold']} ^={rep['raw_caret']} "
+        f"empty={rep['unmerged_empty']} orphan={rep['orphans']} | "
+        f"s1hf={rep['sec1_empty_hf']} s2R={rep['sec2_roman']} s3R={rep['sec3_roman']} s4A={rep['sec4_arabic']} "
+        f"ch_pb={rep['chapter_pb']} cont_pb={rep['cont_pb']} toc={rep['toc_field']} pr={rep['pageref']}{anon_str}"
+    )
+    for s in rep["samples"]:
+        print(f"    -> {s}")
+    return passed
+
+
 def main() -> int:
     check_only = "--check" in sys.argv
     export_pdf = "--pdf" in sys.argv
+    export_anon = "--anon" in sys.argv
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ok = 0
     failed_audit = 0
@@ -2550,52 +2880,21 @@ def main() -> int:
             pdf_path = export_docx_to_pdf(dst, PDF_DIR, md_path=src)
             print(f"[PDF]  {pdf_path.name}: {pdf_path.stat().st_size} B")
 
-        rep = audit_docx(dst)
-        leaks = (
-            int(rep["backticks"])
-            + int(rep["math_dollars"])
-            + int(rep["raw_cmds"])
-            + int(rep["corrupted_left"])
-            + int(rep["raw_bold"])
-            + int(rep["raw_mermaid"])
-            + int(rep["raw_caret"])
-            + int(rep["raw_brace_sub"])
-            + int(rep["unmerged_empty"])
-            + int(rep["orphans"])
-            + int(rep["navy_leaks"])
-            + int(rep["bad_tables"])
-        )
-        struct_fail = (not rep["xml_ok"]) or (not rep["margins_ok"]) or (not rep["fonts_ok"])
-        if "论文" in dst_name:
-            pb_ok, pb_exp = str(rep["chapter_pb"]).split("/")
-            cp_ok, cp_exp = str(rep["cont_pb"]).split("/")
-            struct_fail = struct_fail or (
-                rep["sections"] != 3
-                or (not rep["sec1_empty_hf"])
-                or (not rep["sec2_roman"])
-                or (not rep["sec3_arabic"])
-                or pb_ok != pb_exp
-                or cp_ok != cp_exp
-                or (not rep["toc_field"])
-                or (not rep["pageref"])
-                or (not rep["update_fields"])
-            )
-        status = "PASS" if (leaks == 0 and not struct_fail) else "FAIL"
-        if status == "FAIL":
+        if not _evaluate_and_print_audit(dst):
             failed_audit += 1
-        print(
-            f"[{status}] {rep['file']}: {rep['bytes']} B, sec={rep['sections']}, P={rep['paras']}, "
-            f"T={rep['tables']}, img={rep['media']} | mar={rep['margins_ok']} xml={rep['xml_ok']} "
-            f"fonts={rep['fonts_ok']} navy={rep['navy_leaks']} badT={rep['bad_tables']} | "
-            f"`={rep['backticks']} $={rep['math_dollars']} \\cmd={rep['raw_cmds']} "
-            f"≤ft={rep['corrupted_left']} **={rep['raw_bold']} ^={rep['raw_caret']} "
-            f"empty={rep['unmerged_empty']} orphan={rep['orphans']} | "
-            f"s1hf={rep['sec1_empty_hf']} s2R={rep['sec2_roman']} s3A={rep['sec3_arabic']} "
-            f"ch_pb={rep['chapter_pb']} cont_pb={rep['cont_pb']} toc={rep['toc_field']} pr={rep['pageref']}"
-        )
-        for s in rep["samples"]:
-            print(f"    -> {s}")
         ok += 1
+
+    # Anonymous thesis export (--anon) and/or audit (--check when file exists)
+    thesis_src = DOCS_DIR / "04_毕业设计论文.md"
+    anon_dst = OUT_DIR / ANON_THESIS_DOCX
+    if export_anon and not check_only and thesis_src.exists():
+        convert_thesis_to_docx(thesis_src, anon_dst, THESIS_HEADER_ANON, anon=True)
+        if export_pdf:
+            pdf_path = export_docx_to_pdf(anon_dst, PDF_DIR, md_path=thesis_src)
+            print(f"[PDF]  {pdf_path.name}: {pdf_path.stat().st_size} B")
+    if (export_anon or check_only) and anon_dst.exists():
+        if not _evaluate_and_print_audit(anon_dst):
+            failed_audit += 1
 
     return 0 if (ok == len(TARGETS) and failed_audit == 0) else 1
 
