@@ -109,3 +109,57 @@
 3. **丝印与制造输出阶段**：用 `silkscreen_text.place_component_silkscreen()` 与 `write_silkscreen_gerber()` 输出清晰可读且零阻焊重叠的丝印层，再经 `audit_gerber_silkscreen()`、`audit_pdn_and_planes()` 与 `audit_cpl_orientation()` 复核，并人工查看 `render_orientation_overlay_svg()` 及板厂贴片预览后方可下单。
 4. **守住通用性原则**：未来任何项目新增规则，一律通过 `role` / `attrs` / 几何语义 / 厂商参数表扩展，严禁在 `cloud_pcb/` 中硬编码项目位号、网络名或坐标。
 5. **槽孔渲染兼容性**：`cloud_pcb/verify_gate/visual_inspect.py` 已兼容 Excellon 路由椭圆槽孔（`gerbonara.graphic_objects.Line`，与常规圆孔 `Flash` 并存），避免连接器屏蔽脚槽孔导致合成 PNG 渲染崩溃（回归测试见 `tests/test_visual_inspect_slots.py`）。
+
+---
+
+## Rev 2.2 通用化沉淀模块（UP-002 v2 与 UP-008 ~ UP-012）
+
+本批模块全部从项目脚本中抽离为**零项目耦合**（无硬编码位号、网络名或板框尺寸）的通用实现，配套独立单元测试。
+
+### 8. UP-002 v2：`cloud_pcb/layout_route/silkscreen_text.py`（增强）
+
+- **背景教训**：极小丝印线宽（`< 0.125 mm`）易在阻焊/丝印印刷中丢失；底层装配丝印若不避让 PTH/NPTH 孔与过孔，会被钻孔裁切。
+- **新增/增强 API**：
+  - `place_label_avoiding_keepouts(..., min_stroke_width_mm=0.125, outline_keepouts=None)`：强制丝印笔画线宽下限 `>= min_stroke_width_mm`；提供两阶段放置（Tier-A 先避让丝印外框与阻焊开窗，Tier-B 仅退回避让阻焊开窗）。
+  - `place_component_silkscreen(..., min_stroke_width_mm=0.125, outline_keepouts_front=None, outline_keepouts_back=None)`：向批量放置透传上述约束。
+  - `place_bottom_legend_blocks(board, entries, *, board_bbox=None, hole_clearance_mm=0.90, min_stroke_width_mm=0.125, stroke_width_mm=0.13, prefer_trace_free=True)`：在无孔/无过孔（可扩展 `hole_clearance_mm`）且优先无底层走线的区域整块放置镜像 `B.SilkS` 装配文字，确保 `hole_crossings == 0`。
+  - `inject_board_silk_gr_lines(pcb_path, f_segs, b_segs)`：将矢量丝印笔画追加为 `.kicad_pcb` 的 `gr_line` S 表达式，确保 KiCad 文件与 Gerber 一致。
+
+### 9. UP-008：`cloud_pcb/layout_route/trace_beautifier.py`
+
+- **背景教训**：自动布线器 SES 导出常带零长度微段、180° 共线分段、0° 折返重叠、非焊盘微刺以及 90° 直角拐点。
+- **关键 API**：
+  - `measure_routing_aesthetics(board) -> dict`：统计线段数、总长度、非 45° 线段、0° 折返、锐角 `<85°`、直角 `85°–95°`、钝角与共线数量。
+  - `beautify_board_traces(board, *, board_bbox=None, min_clearance_mm=0.155, edge_pullback_mm=0.45, net_clearances_mm=None, spur_max_len_mm=0.05, lvs_check_fn=None) -> dict`：自动从 `Edge.Cuts` 推导 `board_bbox`；执行微间隙吸附、折返/共线合并、非焊盘短刺清理、锐角消除以及受 DRC 间距与板边回退保护的 45° 倒角；内置 LVS 回归回滚保护（失败则恢复原始 `traceItems` 并抛出 `RuntimeError`）。
+
+### 10. UP-009：`cloud_pcb/layout_route/kicad_tht_bridge.py`
+
+- **背景教训**：不同器件族不能只抽查单个样品，也不能写死 `0–0.5 mm` 的抬高量假设。
+- **关键 API**：
+  - `tht_part_to_kicad_specs(tht_part, *, vertical=False, silk_rect=None, margin_mm=0.20, tht_family="", lead_range_mm=(2.8, 3.8), standoff_mm=0.0)`：将中性 THT 模板转换为 KiCad 焊盘列表、Courtyard、丝印框与旋转后元数据（无全局可变状态）。
+  - `board_to_assembly_parts(board, component_meta=None, *, body_specs=None)`：生成兼容 `parts_dfm.mounting.mount_type()` / `split_assembly()` 的装配记录（支持 `SMD` / `MIXED` / `THT` / `NPTH`）。
+  - `audit_tht_lead_budgets_per_part(parts, *, board_thickness_mm=1.6, board_tolerance_mm=0.16, min_protrusion_mm=0.5, max_protrusion_mm=2.5, ...)`：按**每个** THT 器件自身声明的 `standoff_mm` / `standoff_range_mm` 与统一 `lead_range_mm` 逐一校核伸出量与最小孔环（缺失参数显式判失败）。
+
+### 11. UP-010：`cloud_pcb/layout_route/plane_and_pdn.py`
+
+- **背景教训**：KiCad 9/10 严格拒绝旧版 `(mode solid)` 填充语法；内电层若依赖 Gerber `LPC` 负片挖空再叠放热焊盘暗闪，易与邻近 NPTH 或异网 PTH 发生间距入侵或触发 CAM 解析差异。
+- **关键 API**：
+  - `derive_board_bbox(board)`、`pad_world_geom(fp, pad)`、`check_courtyard_overlaps(board, *, board_bbox=None, allowed_overhang_mm=None)`
+  - `add_pdn_stitching_vias(board, *, plane_nets=("GND", "3V3"), board_bbox=None, max_pad_dist_mm=2.4, add_perimeter_ring=True, perimeter_net="GND", dual_via_refs=None, ...)`
+  - `build_plane_pour_geometry(board, net_name, *, npth_clearance_mm=0.30, pth_clearance_mm=0.35, thermal_gap_mm=0.25, thermal_spoke_width_mm=0.35, include_thermal_reliefs=True)`：构建**纯正极性（LPD）**内电层几何，并将 4 辐热焊盘与全部 NPTH/异网 PTH 硬禁布区做几何裁剪，无需 `LPC` 负片黑科技。
+  - `keyhole_polygon_coords(poly)`、`export_pure_lpd_plane_gerber_objects(plane_geom, *, flip_y_height_mm=None)`
+  - `build_kicad_zone(...)`、`inject_inner_zones(...)`、`serialize_zone_filled_polygons(pcb_path, layer_polys)`：严格输出 KiCad 8/9/10 合法的 `(fill yes (thermal_gap ...) (thermal_bridge_width ...))` 与 `(min_thickness 0.25)` / `(clearance 0.30)`，并自动清洗遗留的 `(mode solid)`。
+  - `export_thermal_relief_pad(...)`、`self_check_board(board, *, board_bbox=None, power_nets=None, ...)`
+
+### 12. UP-011：`cloud_pcb/verify_gate/inner_plane_clearance_audit.py`
+
+- **背景教训**：必须在 Gerber + Excellon 制造层直接复核内电层铜皮与钻孔的真实间距，以及是否存在易破坏严谨解析器的非区域 `LPC` 负片指令。
+- **关键 API**：
+  - `audit_inner_plane_clearances(gerber_dir=None, *, inner_gerber_paths=None, pth_drl_path=None, npth_drl_path=None, min_npth_clearance_mm=0.20, min_pth_clearance_mm=0.30, connected_holes_by_layer=None, flag_lpc_non_region=True)`：基于 `gerbonara` + `shapely` 重建内电层正负铜皮并检查所有 NPTH 孔距、异网 PTH 孔距及非区域 `LPC` 操作。
+
+### 13. UP-012：`cloud_pcb/verify_gate/kicad_native_audit.py`
+
+- **背景教训**：脚本自检无法替代原生 KiCad 9/10 解析器对 S 表达式、实时重灌铜 DRC、原理图 ERC 与 XML 网表一致性的验证。
+- **关键 API**：
+  - `find_kicad_cli(kicad_cli_path=None)`、`compare_xml_netlist_to_pcb(xml_path, pcb_path)`
+  - `run_kicad_native_audit(*, pcb_path=None, sch_path=None, kicad_cli_path=None, out_dir=None, check_refill_zones=True, check_netlist_parity=False)`：自动执行保存版 DRC、`--refill-zones` 重灌铜 DRC、ERC（区分 error 与 warning）与可选 XML 网表核对；环境未安装 `kicad-cli` 时优雅返回 `status="SKIPPED"`。
