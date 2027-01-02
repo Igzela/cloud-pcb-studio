@@ -1,32 +1,32 @@
 {
-  "revision": "v1.1",
-  "generated_at": "2027-01-02T06:26:46.285671+00:00",
+  "revision": "v2.0",
+  "generated_at": "2027-01-02T11:21:39.061282+00:00",
   "last_pillar_run": "all",
   "overall_passed": true,
-  "total_checks": 176,
-  "passed_checks": 176,
+  "total_checks": 177,
+  "passed_checks": 177,
   "failed_checks": 0,
   "critical_count": 0,
   "high_count": 0,
   "medium_count": 0,
   "summaries": {
     "hardware": {
-      "board_size_mm": "70.00 x 50.00",
+      "board_size_mm": "85.00 x 60.00",
       "min_copper_to_edge_mm": 0.5,
       "silk_mask_overlap_F.SilkS_mm2": 0.0,
       "silk_mask_overlap_B.SilkS_mm2": 0.0,
-      "pth_hole_count": 135,
+      "pth_hole_count": 177,
       "pth_slot_count": 4,
       "min_annular_ring_mm": 0.13,
       "lvs_opens": 0,
       "lvs_shorts": 0,
-      "min_clearance_mm": 0.1517,
-      "worst_clearance_pair": "F.Cu:GND<->BUZZER_CTRL",
+      "min_clearance_mm": 0.1516,
+      "worst_clearance_pair": "B.Cu:UART_TX<->UART_RX",
       "net_count": 42,
       "electrical_component_count": 76,
       "footprint_count": 80,
-      "segment_count": 750,
-      "via_count": 111,
+      "segment_count": 695,
+      "via_count": 93,
       "circuit_erc_summary": {
         "CRITICAL": 0,
         "HIGH": 0,
@@ -38,18 +38,18 @@
       "pdn_stitching": {
         "3V3": {
           "vias": 23,
-          "max_mm": 1.45
+          "max_mm": 1.75
         },
         "GND": {
-          "vias": 59,
-          "max_mm": 2.239
+          "vias": 42,
+          "max_mm": 2.097
         }
       },
       "router_winner": "fastroute_v0.1.14",
-      "onboard_1x_rmb": 27.73,
+      "onboard_1x_rmb": 29.42,
       "offboard_rmb": 115.0,
-      "materials_1x_rmb": 142.73,
-      "materials_2x_rmb": 170.46,
+      "materials_1x_rmb": 144.42,
+      "materials_2x_rmb": 173.84,
       "pcb_fab_rmb": 108.0
     },
     "firmware": {
@@ -62,16 +62,16 @@
       "sil_pulse_sec": 5
     },
     "docs": {
-      "cjk_01_开题报告.md": 6124,
-      "cjk_02_文献综述.md": 5965,
+      "cjk_01_开题报告.md": 6162,
+      "cjk_02_文献综述.md": 5982,
       "cjk_03_外文翻译.md": 5329,
-      "cjk_04_毕业设计论文.md": 17414,
-      "cjk_05_BOM采购与实物调试指南.md": 1710,
+      "cjk_04_毕业设计论文.md": 17794,
+      "cjk_05_BOM采购与实物调试指南.md": 1144,
       "thesis_ref_count": 26,
       "thesis_image_links": 14,
       "thesis_docx_imgs": 14,
       "thesis_docx_tables": 25,
-      "workbench_bytes": 5514269,
+      "workbench_bytes": 5716722,
       "workbench_b64_imgs": 14
     }
   },
@@ -90,7 +90,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "5136x4080, std=32.87, bytes=622188",
+      "measured": "5136x4080, std=33.09, bytes=631822",
       "threshold": "valid PNG, >=200x150, std>5",
       "detail": ""
     },
@@ -99,7 +99,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "1600x1168, std=61.95, bytes=310704",
+      "measured": "1600x1151, std=58.28, bytes=321349",
       "threshold": "valid PNG, >=200x150, std>5",
       "detail": ""
     },
@@ -108,7 +108,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "1600x1168, std=41.30, bytes=157610",
+      "measured": "1600x1151, std=44.07, bytes=208586",
       "threshold": "valid PNG, >=200x150, std>5",
       "detail": ""
     },
@@ -117,7 +117,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "1600x1168, std=78.47, bytes=115866",
+      "measured": "1600x1151, std=78.29, bytes=165517",
       "threshold": "valid PNG, >=200x150, std>5",
       "detail": ""
     },
@@ -126,7 +126,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "1600x1168, std=80.60, bytes=115450",
+      "measured": "1600x1151, std=80.46, bytes=146337",
       "threshold": "valid PNG, >=200x150, std>5",
       "detail": ""
     },
@@ -135,7 +135,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "1728x1188, std=40.79, bytes=159710",
+      "measured": "1728x1188, std=40.94, bytes=162314",
       "threshold": "valid PNG, >=200x150, std>5",
       "detail": ""
     },
@@ -153,7 +153,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "1692x1476, std=45.18, bytes=211626",
+      "measured": "1692x1476, std=45.29, bytes=211576",
       "threshold": "valid PNG, >=200x150, std>5",
       "detail": ""
     },
@@ -189,7 +189,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "objs=1024",
+      "measured": "objs=874",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -207,7 +207,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "objs=184",
+      "measured": "objs=313",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -225,7 +225,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "objs=152",
+      "measured": "objs=197",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -243,7 +243,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "objs=205",
+      "measured": "objs=324",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -279,7 +279,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "objs=24",
+      "measured": "objs=84",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -297,7 +297,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "objs=209",
+      "measured": "objs=149",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -315,7 +315,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "objs=2228",
+      "measured": "objs=2529",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -333,7 +333,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "objs=865",
+      "measured": "objs=1009",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -360,7 +360,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "70.000 x 50.000 mm",
+      "measured": "85.000 x 60.000 mm",
       "threshold": "70.0 x 50.0 mm (±0.1)",
       "detail": ""
     },
@@ -423,7 +423,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "PTH.drl: 135 objs (131 round, 4 slots)",
+      "measured": "PTH.drl: 177 objs (173 round, 4 slots)",
       "threshold": "parsed ok",
       "detail": ""
     },
@@ -459,7 +459,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "top=800x584(std=59.51), bot=800x584(std=39.64)",
+      "measured": "top=800x576(std=55.39), bot=800x576(std=43.41)",
       "threshold": "renders top+bottom non-blank w/ Excellon Line oval slots",
       "detail": ""
     },
@@ -486,7 +486,7 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "0.1517 mm (F.Cu:GND<->BUZZER_CTRL)",
+      "measured": "0.1516 mm (B.Cu:UART_TX<->UART_RX)",
       "threshold": ">=0.125 mm",
       "detail": ""
     },
@@ -509,12 +509,12 @@
       "detail": ""
     },
     {
-      "name": "hw_rev1_1_counts",
+      "name": "hw_rev2_0_counts",
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
       "measured": "nets=42, elec=76/bom=76, total_fp=80",
-      "threshold": "42 nets, 76 electrical, 80 footprints w/ H1-H4",
+      "threshold": "42 nets, 76 electrical (44 SMD + 1 MIXED + 31 THT), 80 footprints w/ H1-H4",
       "detail": ""
     },
     {
@@ -522,7 +522,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "min=0.800mm, max=0.800mm (53 segs)",
+      "measured": "min=0.800mm, max=0.800mm (44 segs)",
       "threshold": ">=0.800 mm",
       "detail": ""
     },
@@ -531,7 +531,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "min=0.800mm, max=0.800mm (14 segs)",
+      "measured": "min=0.800mm, max=0.800mm (10 segs)",
       "threshold": ">=0.800 mm",
       "detail": ""
     },
@@ -545,7 +545,7 @@
       "detail": ""
     },
     {
-      "name": "hw_rev1_1_u2_bct2014",
+      "name": "hw_rev2_0_u2_bct2014",
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
@@ -554,16 +554,16 @@
       "detail": ""
     },
     {
-      "name": "hw_rev1_1_dual_5v_protection",
+      "name": "hw_rev2_0_dual_5v_protection_and_tht_fets",
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "D_OR_USB=SS34, D_OR_AUX=SS34, F1/F2=True, TVS=SMBJ6.0A",
-      "threshold": "dual SS34 OR-ing + F1/F2 + SMBJ6.0A",
+      "measured": "D_OR=1N5822/1N5822, TVS=P6KE6.8A, Q1=IRLZ44N:{'1': 'PUMP_GATE', '2': 'PUMP_NEG', '3': 'GND'}, Q2=2N7000:{'1': 'GND', '2': 'BZ_GATE', '3': 'BZ_NEG'}",
+      "threshold": "dual 1N5822 OR-ing + RXEF150 + P6KE6.8A + IRLZ44N(1G2D3S) + 2N7000(1S2G3D)",
       "detail": ""
     },
     {
-      "name": "hw_rev1_1_j_usb_c165948",
+      "name": "hw_rev2_0_j_usb_c165948",
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
@@ -572,7 +572,7 @@
       "detail": ""
     },
     {
-      "name": "hw_rev1_1_passives_pu_snub_hse",
+      "name": "hw_rev2_0_passives_pu_snub_hse",
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
@@ -581,7 +581,7 @@
       "detail": ""
     },
     {
-      "name": "hw_rev1_1_led_cathode_pin1",
+      "name": "hw_rev2_0_led_cathode_pin1",
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
@@ -612,7 +612,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "front_non_rect=2160, clusters=81, F_ov=0.0, B_ov=0.0, findings=0",
+      "measured": "front_non_rect=2429, clusters=86, F_ov=0.0, B_ov=0.0, findings=0",
       "threshold": "PASS, 0 findings, 0.0 mm2 mask overlap",
       "detail": "[]"
     },
@@ -630,7 +630,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "GND=59 vias max 2.239mm, 3V3=23 vias max 1.45mm, zones=[1, 1], findings=0",
+      "measured": "GND=42 vias max 2.097mm, 3V3=23 vias max 1.75mm, zones=[1, 1], findings=0",
       "threshold": "PASS, filled inner zones w/ 0 antipad shorts, max<=5.0mm, 0 findings",
       "detail": "[]"
     },
@@ -641,15 +641,15 @@
       "passed": true,
       "measured": "findings=1",
       "threshold": "informational (PA0/PA1 adjacent LQFP-48 0.5mm-pitch breakout = 0.300 mm edge-to-edge)",
-      "detail": "[{'severity': 'MEDIUM', 'code': 'ANALOG_COUPLING_CLEARANCE_LOW', 'message': \"Analog net 'SOIL_ADC' sits 0.300 mm from 'PUMP_CTRL' on F.Cu (< 0.40 mm)\", 'detail': {'worst': {'layer': 'F.Cu', 'analog_net': 'SOIL_ADC', 'aggressor_net': 'PUMP_CTRL', 'clearance_mm': 0.3, 'required_mm': 0.4}, 'violation_count': 1}}]"
+      "detail": "[{'severity': 'MEDIUM', 'code': 'ANALOG_COUPLING_CLEARANCE_LOW', 'message': \"Analog net 'SOIL_ADC' sits 0.300 mm from 'PUMP_CTRL' on F.Cu (< 0.40 mm)\", 'detail': {'worst': {'layer': 'F.Cu', 'analog_net': 'SOIL_ADC', 'aggressor_net': 'PUMP_CTRL', 'clearance_mm': 0.3, 'required_mm': 0.4}, 'violation_count': 6}}]"
     },
     {
       "name": "hw_gate_cpl_orientation_audit",
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "checked=76, findings=0",
-      "threshold": "PASS, 76 rows, 0 findings",
+      "measured": "checked=44, findings=0",
+      "threshold": "PASS, 44 pure-SMD rows, 0 findings",
       "detail": "[]"
     },
     {
@@ -666,8 +666,8 @@
       "pillar": "hardware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "onboard=27.73, offboard=115.00, 1x=142.73, 2x=170.46 RMB",
-      "threshold": "<=500.00 RMB (Rev 1.1: 27.73+115=142.73 / 170.46)",
+      "measured": "onboard=29.42, offboard=115.00, 1x=144.42, 2x=173.84 RMB",
+      "threshold": "<=500.00 RMB (Rev 2.0: 29.42+115=144.42 / 173.84)",
       "detail": ""
     },
     {
@@ -680,21 +680,30 @@
       "detail": ""
     },
     {
-      "name": "hw_dfm_rev1_1_valid",
+      "name": "hw_dfm_rev2_0_valid",
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "all_passed=True, cold_hot_fet=True",
-      "threshold": "all DFM pass + BCT2014 + cold/hot AO3400A",
+      "measured": "all_passed=True, bct_hot=True",
+      "threshold": "all DFM pass + BCT2014 + IRLZ44N/1N5822",
       "detail": ""
     },
     {
-      "name": "hw_spice_rev1_1_results",
+      "name": "hw_rev2_0_tht_access_and_lead_budget",
+      "pillar": "hardware",
+      "severity": "CRITICAL",
+      "passed": true,
+      "measured": "hand=CLEAR, wave=CLEAR, lead_ok=True",
+      "threshold": "hand=CLEAR, wave=CLEAR, 14/14 lead_budget PASS",
+      "detail": ""
+    },
+    {
+      "name": "hw_spice_rev2_0_results",
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "err=0, wc_3v3=3.2901V, fly=102.71->5.3V, inrush=16.262->0.477A, open_lsb=4015/4054",
-      "threshold": "0 errors, Rev 1.1 corners verified",
+      "measured": "err=0, wc_3v3=3.2903V, fly=102.73->5.27V, inrush=16.052->0.563A, open_lsb=4015/4054",
+      "threshold": "0 errors, Rev 2.0 corners verified",
       "detail": ""
     },
     {
@@ -711,7 +720,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "38 rows",
+      "measured": "39 rows",
       "threshold": ">=25 rows",
       "detail": ""
     },
@@ -720,7 +729,7 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "38 rows",
+      "measured": "39 rows",
       "threshold": ">=25 rows",
       "detail": ""
     },
@@ -729,8 +738,8 @@
       "pillar": "hardware",
       "severity": "HIGH",
       "passed": true,
-      "measured": "77 rows",
-      "threshold": ">=77 rows",
+      "measured": "45 rows",
+      "threshold": ">=45 rows",
       "detail": ""
     },
     {
@@ -882,7 +891,7 @@
       "pillar": "firmware",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "147560",
+      "measured": "147592",
       "threshold": ">0 bytes",
       "detail": ""
     },
@@ -1143,7 +1152,7 @@
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "6124 CJK chars (13700 total)",
+      "measured": "6162 CJK chars (13878 total)",
       "threshold": ">=1500 CJK chars",
       "detail": ""
     },
@@ -1161,7 +1170,7 @@
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "5965 CJK chars (12041 total)",
+      "measured": "5982 CJK chars (12089 total)",
       "threshold": ">=4500 CJK chars",
       "detail": ""
     },
@@ -1197,7 +1206,7 @@
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "17414 CJK chars (62370 total)",
+      "measured": "17794 CJK chars (62364 total)",
       "threshold": ">=15000 CJK chars",
       "detail": ""
     },
@@ -1215,7 +1224,7 @@
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "1710 CJK chars (11888 total)",
+      "measured": "1144 CJK chars (11257 total)",
       "threshold": ">=1000 CJK chars",
       "detail": ""
     },
@@ -1391,11 +1400,11 @@
       "detail": "missing: []"
     },
     {
-      "name": "doc_xcheck_bom_27_73",
+      "name": "doc_xcheck_bom_29_42",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=True (27.73)",
+      "measured": "thesis=True, wb=True (29.42)",
       "threshold": "thesis=True, wb=True",
       "detail": ""
     },
@@ -1409,20 +1418,20 @@
       "detail": ""
     },
     {
-      "name": "doc_xcheck_materials_1x_142_73",
+      "name": "doc_xcheck_materials_1x_144_42",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=False (142.73)",
+      "measured": "thesis=True, wb=False (144.42)",
       "threshold": "thesis=True, wb=False",
       "detail": ""
     },
     {
-      "name": "doc_xcheck_materials_2x_170_46",
+      "name": "doc_xcheck_materials_2x_173_84",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=True (170.46)",
+      "measured": "thesis=True, wb=True (173.84)",
       "threshold": "thesis=True, wb=True",
       "detail": ""
     },
@@ -1436,11 +1445,11 @@
       "detail": ""
     },
     {
-      "name": "doc_xcheck_total_578_46",
+      "name": "doc_xcheck_total_581_84",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=True (578.46)",
+      "measured": "thesis=True, wb=True (581.84)",
       "threshold": "thesis=True, wb=True",
       "detail": ""
     },
@@ -1490,47 +1499,47 @@
       "detail": ""
     },
     {
-      "name": "doc_xcheck_flyback_clamp_5_30",
+      "name": "doc_xcheck_flyback_clamp_5_27",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=True (5.30)",
+      "measured": "thesis=True, wb=True (5.27)",
       "threshold": "thesis=True, wb=True",
       "detail": ""
     },
     {
-      "name": "doc_xcheck_flyback_unclamped_102_71",
+      "name": "doc_xcheck_flyback_unclamped_102_73",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=True (102.71)",
+      "measured": "thesis=True, wb=True (102.73)",
       "threshold": "thesis=True, wb=True",
       "detail": ""
     },
     {
-      "name": "doc_xcheck_inrush_16_262",
+      "name": "doc_xcheck_inrush_16_052",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=True (16.262)",
+      "measured": "thesis=True, wb=True (16.052)",
       "threshold": "thesis=True, wb=True",
       "detail": ""
     },
     {
-      "name": "doc_xcheck_inrush_0_477",
+      "name": "doc_xcheck_inrush_0_563",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=True (0.477)",
+      "measured": "thesis=True, wb=True (0.563)",
       "threshold": "thesis=True, wb=True",
       "detail": ""
     },
     {
-      "name": "doc_xcheck_ldo_wc_3_2901",
+      "name": "doc_xcheck_ldo_wc_3_2903",
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "thesis=True, wb=True (3.2901)",
+      "measured": "thesis=True, wb=True (3.2903)",
       "threshold": "thesis=True, wb=True",
       "detail": ""
     },
@@ -1566,7 +1575,7 @@
       "pillar": "docs",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "P=107 T=4 img=0 | `=0 $=0 \\cmd=0 ≤ft=0 **=0 mmd=0 orphH1=0 emptyTC=0",
+      "measured": "P=98 T=4 img=0 | `=0 $=0 \\cmd=0 ≤ft=0 **=0 mmd=0 orphH1=0 emptyTC=0",
       "threshold": "0 leaks, 0 orphaned H1, 0 unmerged empty cells",
       "detail": ""
     },
@@ -1575,7 +1584,7 @@
       "pillar": "docs",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "P=87 T=1 img=0 | `=0 $=0 \\cmd=0 ≤ft=0 **=0 mmd=0 orphH1=0 emptyTC=0",
+      "measured": "P=79 T=1 img=0 | `=0 $=0 \\cmd=0 ≤ft=0 **=0 mmd=0 orphH1=0 emptyTC=0",
       "threshold": "0 leaks, 0 orphaned H1, 0 unmerged empty cells",
       "detail": ""
     },
@@ -1584,7 +1593,7 @@
       "pillar": "docs",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "P=76 T=3 img=0 | `=0 $=0 \\cmd=0 ≤ft=0 **=0 mmd=0 orphH1=0 emptyTC=0",
+      "measured": "P=67 T=3 img=0 | `=0 $=0 \\cmd=0 ≤ft=0 **=0 mmd=0 orphH1=0 emptyTC=0",
       "threshold": "0 leaks, 0 orphaned H1, 0 unmerged empty cells",
       "detail": ""
     },
@@ -1602,7 +1611,7 @@
       "pillar": "docs",
       "severity": "CRITICAL",
       "passed": true,
-      "measured": "P=357 T=25 img=14 | `=0 $=0 \\cmd=0 ≤ft=0 **=0 mmd=0 orphH1=0 emptyTC=0",
+      "measured": "P=371 T=25 img=14 | `=0 $=0 \\cmd=0 ≤ft=0 **=0 mmd=0 orphH1=0 emptyTC=0",
       "threshold": "0 leaks, 0 orphaned H1, 0 unmerged empty cells",
       "detail": ""
     },
@@ -1638,7 +1647,7 @@
       "pillar": "docs",
       "severity": "HIGH",
       "passed": true,
-      "measured": "14 base64 images, bytes=5514269",
+      "measured": "14 base64 images, bytes=5716722",
       "threshold": ">=14 valid base64 images",
       "detail": ""
     },
