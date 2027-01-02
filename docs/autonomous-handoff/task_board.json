@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2027-01-01T15:58:00.814912+00:00",
+  "updated_at_taipei": "2027-01-01 23:58",
+  "repo": "Igzela/cloud-pcb-studio",
+  "main_sha": "c4096a5f905325c91db73ba0fcbf3915392a26e1",
+  "current_phase": "paused_by_user",
+  "policies": {
+    "merge": "pr_swarm_review_then_squash_merge",
+    "direct_push_main": false,
+    "historical_draft_prs_untouched": [
+      7,
+      8,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      28
+    ],
+    "external_research": "before_every_change",
+    "external_research_dir": ".run/research_notes",
+    "llm_council": "decision_points_only_same_model_blind",
+    "llm_council_seats": 3,
+    "llm_council_log_dir": ".run/council_log",
+    "external_hydrogen_ref": "disabled",
+    "wip_cap_open_auto_prs": 2,
+    "round_timeout_min": 180,
+    "long_run_exec_rule": "always use IsDaemon=true with stdout/stderr redirected to .run/<round>.log to prevent BrokenPipeError"
+  },
+  "schedule": {
+    "trigger_id": "026b9d2a-ed6f-5f9c-b9c9-7922c85a42f0",
+    "cron": "0 9,19 * * *",
+    "timezone": "Asia/Taipei",
+    "next_run_taipei": null,
+    "armed": false,
+    "state": "paused"
+  },
+  "circuit_breakers": {
+    "infra_fail_streak": 0,
+    "infra_fail_limit": 2,
+    "same_bottleneck_reject_streak": {},
+    "same_bottleneck_reject_limit": 3,
+    "disk_avail_gb": 78,
+    "disk_floor_gb": 10
+  },
+  "diagnostic_anchor": {
+    "label": "epoch-v2-baseline-check-r2",
+    "run_dir": "artifacts/optimization/runs/20261231T092613591435Z-epoch-v2-baseline-check-r2",
+    "base_sha": "c4096a5",
+    "variant": "dense-escape-repair",
+    "promoted": false,
+    "engineering_pass": null,
+    "tests": "658 passed, 2 skipped (343.03s)",
+    "runtime_s": 4597.702,
+    "fabrication_lands_pass": "7/7",
+    "skeptic_audit": "board #47",
+    "legacy_state_json": "artifacts/optimization/runs/20261122T134458373666Z-exact-geometry-and-micro-escape (untouched)",
+    "cases": {
+      "case1": {
+        "unr": 0,
+        "opens_nom": 0,
+        "opens_drl": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "vip": 0,
+        "wl_mm": 953.306,
+        "cap_mm": 3.345,
+        "gnd_def": 0.0,
+        "rf_fail": 0,
+        "edge_def": 0.0,
+        "env_unv": 46,
+        "lands": "PASS",
+        "npth": "PASS",
+        "npth_ov": 0,
+        "npth_min_mm": 2.755,
+        "pour_prio": "TIED",
+        "diff": "1 UNK",
+        "runtime_s": 164.8,
+        "note": ""
+      },
+      "case2": {
+        "unr": 0,
+        "opens_nom": 0,
+        "opens_drl": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "vip": 0,
+        "wl_mm": 1240.953,
+        "cap_mm": 7.706,
+        "gnd_def": 0.0,
+        "rf_fail": 1,
+        "edge_def": 0.0,
+        "env_unv": 59,
+        "lands": "PASS",
+        "npth": "FAIL",
+        "npth_ov": 0,
+        "npth_min_mm": 0.1536,
+        "pour_prio": "TIED",
+        "diff": "2 UNK",
+        "runtime_s": 247.1,
+        "note": "RF keepout input blocker"
+      },
+      "case3": {
+        "unr": 0,
+        "opens_nom": 0,
+        "opens_drl": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "vip": 0,
+        "wl_mm": 1113.652,
+        "cap_mm": 3.949,
+        "gnd_def": 0.0,
+        "rf_fail": 0,
+        "edge_def": 0.0,
+        "env_unv": 74,
+        "lands": "PASS",
+        "npth": "N/A",
+        "npth_ov": 0,
+        "npth_min_mm": null,
+        "pour_prio": "NO_TIES",
+        "diff": "none",
+        "runtime_s": 748.8,
+        "note": "holes=0"
+      },
+      "case4": {
+        "unr": 0,
+        "opens_nom": 0,
+        "opens_drl": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "vip": 0,
+        "wl_mm": 3230.733,
+        "cap_mm": 13.875,
+        "gnd_def": 0.0,
+        "rf_fail": 0,
+        "edge_def": 0.0,
+        "env_unv": 108,
+        "lands": "PASS",
+        "npth": "PASS",
+        "npth_ov": 0,
+        "npth_min_mm": 0.2514,
+        "pour_prio": "NO_TIES",
+        "diff": "1 PASS",
+        "runtime_s": 572.3,
+        "note": "Freerouting comparison rc=-1 timeout"
+      },
+      "case5": {
+        "unr": 2,
+        "opens_nom": 2,
+        "opens_drl": 5,
+        "shorts": 0,
+        "spacing": 0,
+        "vip": 0,
+        "wl_mm": 924.163,
+        "cap_mm": 6.884,
+        "gnd_def": 0.0622,
+        "rf_fail": 0,
+        "edge_def": 0.2,
+        "env_unv": 52,
+        "lands": "PASS",
+        "npth": "FAIL",
+        "npth_ov": 5,
+        "npth_min_mm": -1.1549,
+        "pour_prio": "NO_TIES",
+        "diff": "8 FAIL, 1 UNK",
+        "runtime_s": 875.0,
+        "note": "USB1 0.30mm edge input blocker; /M3_N unrouted"
+      },
+      "case10": {
+        "unr": 0,
+        "opens_nom": 0,
+        "opens_drl": 0,
+        "shorts": 0,
+        "spacing": 0,
+        "vip": 0,
+        "wl_mm": 1600.534,
+        "cap_mm": 12.392,
+        "gnd_def": 0.0,
+        "rf_fail": 0,
+        "edge_def": 0.0,
+        "env_unv": 84,
+        "lands": "PASS",
+        "npth": "N/A",
+        "npth_ov": 0,
+        "npth_min_mm": null,
+        "pour_prio": "NO_TIES",
+        "diff": "1 UNK",
+        "runtime_s": 980.1,
+        "note": "holes=0; slowest board"
+      },
+      "case11": {
+        "unr": 0,
+        "opens_nom": 0,
+        "opens_drl": 2,
+        "shorts": 0,
+        "spacing": 0,
+        "vip": 0,
+        "wl_mm": 1630.495,
+        "cap_mm": 14.28,
+        "gnd_def": 0.0,
+        "rf_fail": 0,
+        "edge_def": 0.0,
+        "env_unv": 69,
+        "lands": "PASS",
+        "npth": "FAIL",
+        "npth_ov": 2,
+        "npth_min_mm": -1.4191,
+        "pour_prio": "UNKNOWN",
+        "diff": "2 UNK",
+        "runtime_s": 662.6,
+        "note": "F.Cu healed UNK->MEAS; In2 POWER_island MultiPolygon"
+      }
+    }
+  },
+  "columns": {
+    "done": [
+      {
+        "id": "P0-01",
+        "title": "VM bootstrap, sparse-checkout & Phase 0 hardening",
+        "pr": 69,
+        "commit": "74429e7",
+        "status": "merged",
+        "notes": "619 passed, 1 skipped; --no-promote, extended fingerprint/runtime, docs"
+      },
+      {
+        "id": "P1-01",
+        "title": "Live inner-layer plated lands & post-cutout In1 area (#21/#8)",
+        "pr": 70,
+        "commit": "b4e5c6d",
+        "status": "merged",
+        "notes": "622 passed, 2 skipped; drove 7/7 fabrication_lands PASS in r2"
+      },
+      {
+        "id": "P1-02",
+        "title": "Fold #32 fail-closed checks into terminal_inventory.py",
+        "pr": 71,
+        "commit": "9e30d64",
+        "status": "merged",
+        "notes": "620 passed, 1 skipped; 7/7 real exposed boards PASS"
+      },
+      {
+        "id": "P1-03",
+        "title": "Wire live gates, parser reuse, checkpoints, NPTH & plugs",
+        "pr": 72,
+        "commit": "c4096a5",
+        "status": "merged",
+        "notes": "658 passed, 2 skipped; #23/#26/#24/#27/#31+#62/NPTH 0.25/UNKNOWN+cap plugs"
+      },
+      {
+        "id": "P1-04",
+        "title": "Epoch v2 7-board diagnostic baseline (r2) & skeptic audit",
+        "pr": null,
+        "commit": "c4096a5",
+        "status": "done_diagnostic",
+        "notes": "7/7 complete, 7/7 lands PASS, 76.6 min, anchor verified by skeptic (#47)"
+      }
+    ],
+    "next_up": [],
+    "backlog": [
+      {
+        "id": "P2-02",
+        "priority": "P1",
+        "title": "Deterministic zone refill priorities & single-exterior POWER_island zones",
+        "status": "queued",
+        "target_files": [
+          "cloud_pcb/general_solver/run_blind.py",
+          "cloud_pcb/verify_gate/reference_pours.py"
+        ],
+        "hypothesis": "Assign deterministic non-tied zone priorities on shared copper layers and split multi-polygon POWER_island zones into single-exterior zones.",
+        "expected_impact": "Clears case1/case2 In2.Cu equal-priority ties (#62 UUID-permutation risk) and case11 In2.Cu refill_priority UNKNOWN.",
+        "research_note": null,
+        "council_note": null,
+        "attempts": 0,
+        "reject_streak": 0
+      },
+      {
+        "id": "P2-03",
+        "priority": "P1",
+        "title": "Profile & stabilize runtime (76.6m -> <50m) and case4 Freerouting rc=-1 timeout",
+        "status": "queued",
+        "target_files": [
+          "scripts/optimize_pcb.py",
+          "cloud_pcb/general_solver/run_blind.py"
+        ],
+        "hypothesis": "Profile per-stage runtime on case3/5/10/11 and decouple/bound diagnostic Freerouting comparison timeout so FastRoute 0/0/0/0/0 boards do not fail invalid[0].",
+        "expected_impact": "Lower round wall-time, eliminate case4 Freerouting comparison invalid, add headroom on case5 (875s) and case10 (980s).",
+        "research_note": null,
+        "council_note": null,
+        "attempts": 0,
+        "reject_streak": 0
+      },
+      {
+        "id": "P2-04",
+        "priority": "P1",
+        "title": "Decoupling-first local placement priority (5/7 boards exceed 4.5mm target)",
+        "status": "queued",
+        "target_files": [
+          "cloud_pcb/general_solver/run_blind.py",
+          "cloud_pcb/general_solver/power.py"
+        ],
+        "hypothesis": "Tighten generic IC-supply-pin to bypass-cap co-placement priority without global supply-semantics trace widening.",
+        "expected_impact": "Reduce cap_distance_mm on case2 (7.71), case4 (13.88), case5 (6.88), case10 (12.39), case11 (14.28).",
+        "research_note": null,
+        "council_note": null,
+        "attempts": 0,
+        "reject_streak": 0
+      },
+      {
+        "id": "P2-05",
+        "priority": "P2",
+        "title": "Generic congestion/escape-order & In1 fill recovery (case5 /M3_N + 78.78% fill)",
+        "status": "queued",
+        "target_files": [
+          "cloud_pcb/general_solver/run_blind.py",
+          "cloud_pcb/general_solver/direct_repair.py"
+        ],
+        "hypothesis": "Generic fanout/escape congestion planning and diff-pair length/skew repair targeting unrouted/open components without net-name rules.",
+        "expected_impact": "case5 unrouted 2->0, nominal opens 2->0, ground_fill_deficit 0.0622->0, diff-pair skew reduction.",
+        "research_note": null,
+        "council_note": null,
+        "attempts": 0,
+        "reject_streak": 0
+      },
+      {
+        "id": "P2-06",
+        "priority": "P2",
+        "title": "Synthetic dense / two-sided packing recovery fixtures (Case 6/7/9 class)",
+        "status": "queued",
+        "target_files": [
+          "cloud_pcb/general_solver/two_side_packing.py",
+          "cloud_pcb/general_solver/placement_recovery.py"
+        ],
+        "hypothesis": "Validate and improve legacy-first two-sided occupancy recovery using purely synthetic dense/fragmented/tight-envelope fixtures (zero sealed holdout reads).",
+        "expected_impact": "Unblocks placement exhaustion class seen in diverse-four-layer-01 without leaking holdouts.",
+        "research_note": null,
+        "council_note": null,
+        "attempts": 0,
+        "reject_streak": 0
+      },
+      {
+        "id": "P2-07",
+        "priority": "P3",
+        "title": "Small follow-up: Epoch v2 dual drilled claim parity in serialized_electrical.py",
+        "status": "queued_after_epoch_v2_promo",
+        "target_files": [
+          "cloud_pcb/verify_gate/serialized_electrical.py",
+          "cloud_pcb/general_solver/optimization.py"
+        ],
+        "hypothesis": "Enable strict drilled=True claim-vs-claim parity once baseline emits clean drilled_lvs_opens (step 2 of #68 rollout).",
+        "expected_impact": "Prevents router claims from diverging from post-NPTH-cut electrical truth.",
+        "research_note": null,
+        "council_note": null,
+        "attempts": 0,
+        "reject_streak": 0
+      }
+    ],
+    "in_progress": [
+      {
+        "id": "P2-01",
+        "priority": "P0",
+        "title": "True NPTH hole/slot copper-clearance keepouts across all 4 copper layers",
+        "status": "paused_wip_quota",
+        "target_files": [
+          "cloud_pcb/general_solver/run_blind.py",
+          "cloud_pcb/verify_gate/npth_tracks.py"
+        ],
+        "hypothesis": "Emitting exact blind-geometry NPTH hole/slot keepout boundaries (0.25mm internal mask guard + clearance margin) on F/In1/In2/B in FastRoute DSN and repair eliminates post-cut NPTH track severing without per-net logic.",
+        "expected_impact": "case11 2/2 opens & 2 overlaps (-1.42mm), case5 3/5 post-cut opens & 5 overlaps (-1.15mm), case2 4 <0.25mm violations (0.154mm).",
+        "acceptance_criteria": "7-board optimize_pcb run: zero new regressions on any board, measurable NPTH/drilled-open reduction, pytest + CI green, verifier [approved], squash-merge.",
+        "research_note": ".run/research_notes/P2-01.md",
+        "council_note": ".run/council_log/P2-01-strategy.md",
+        "attempts": 1,
+        "reject_streak": 0,
+        "branch": "auto/p2-01-npth-keepouts",
+        "notes": "WIP committed and pushed to origin/auto/p2-01-npth-keepouts (direct_repair.py, run_blind.py:1023, dsn_ses_bridge.py helper). Remaining: fastroute probe, board_to_dsn parameterization, run_blind.py:2568/3068 wiring, tests/test_npth_keepouts.py, pytest, 7-board run."
+      }
+    ],
+    "blocked_or_deferred": [
+      {
+        "id": "BLK-01",
+        "title": "case5 USB1 0.30mm < 0.50mm edge copper",
+        "reason": "Input/mechanical datum blocker (docs/engineering-input-evidence.zh-CN.md) — human decision required"
+      },
+      {
+        "id": "BLK-02",
+        "title": "case2 ESP32-WROOM-32E RF keepout missing",
+        "reason": "Missing antenna keepout in blind spec — BOM/input evidence required"
+      },
+      {
+        "id": "BLK-03",
+        "title": "492 unverified mechanical envelopes (7/7 boards)",
+        "reason": "Parametric estimates only; engineering_pass stays null"
+      },
+      {
+        "id": "BLK-04",
+        "title": "11 historical Draft PRs (#7/#8/#18-#28)",
+        "reason": "Left open & untouched until user authorizes cleanup checklist; #18/#20 legacy Board 1 deferred"
+      },
+      {
+        "id": "BLK-05",
+        "title": "Rejected prior variants (supply-semantics, scoped-supply, octagonal-fanout, value-normalize, two-sided-recovery)",
+        "reason": "Do not retry without a materially new hypothesis"
+      }
+    ]
+  },
+  "research_index": [
+    {
+      "card": "P2-01",
+      "path": ".run/research_notes/P2-01.md",
+      "sources": [
+        "2AMLogic/kicad-tools#7483",
+        "2AMLogic/kicad-tools#8675",
+        "vibeic/fastroute docs/IMPROVEMENTS.md",
+        "KiCad DFM",
+        "Specctra DSN"
+      ]
+    }
+  ],
+  "council_index": [
+    {
+      "decision": "P2-01-strategy",
+      "path": ".run/council_log/P2-01-strategy.md",
+      "winner": "Gamma (3x 1st) + 64-gon bulge fix + per-NPTH tiering",
+      "mode": "same_model_blind_3_seat"
+    }
+  ]
+}
