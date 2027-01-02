@@ -18,8 +18,10 @@ import signal
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 from importlib.metadata import distributions
 from pathlib import Path
@@ -188,21 +190,80 @@ def verify_measured_drill_artifacts(entry, metrics):
             raise ValueError('measured fabrication artifact differs from archive: ' + relative)
 
 
-def baseline_measurements(suite,pointer):
-    manifest=verify_manifest(pointer)
-    entries={str(c.get('id',c.get('case'))):c for c in manifest['cases']};result={};reports={};details={}
+def _resolve_workers(value, num_cases):
+    if value is None:
+        return 1
+    if isinstance(value, bool):
+        raise ValueError('workers must be a positive integer or "auto"')
+    if isinstance(value, str):
+        raw = value.strip().lower()
+        if raw == 'auto':
+            return min(max(1, num_cases), max(1, (os.cpu_count() or 2) // 2))
+        if not raw.isdigit():
+            raise ValueError('workers must be a positive integer or "auto"')
+        parsed = int(raw)
+    elif isinstance(value, int):
+        parsed = value
+    else:
+        raise ValueError('workers must be a positive integer or "auto"')
+    if parsed < 1:
+        raise ValueError('workers must be a positive integer or "auto"')
+    return min(parsed, max(1, num_cases))
+
+
+def baseline_measurements(suite, pointer, *, workers=None):
+    manifest = verify_manifest(pointer)
+    entries = {str(c.get('id', c.get('case'))): c for c in manifest['cases']}
+    work = []
     for case in suite['cases']:
-        if case['split']!='regression':continue
-        key=str(case['legacy_case']) if pointer['format']=='v3_freeze' else case['id']
-        if key not in entries:raise ValueError('baseline does not cover regression dataset: '+case['id'])
-        entry=entries[key]
-        if entry['spec_sha256']!=case['spec_sha256']:raise ValueError('baseline input differs from suite: '+case['id'])
-        directory=local_path(entry['outdir']);report=json.loads((directory/'blind_run_report.json').read_text());spec=json.loads(local_path(case['spec']).read_text())
-        result[case['id']]=report_metrics(report,directory/'routed.kicad_pcb',spec,verify_drills=True,verify_lands=True,verify_npth_tracks=True)
-        verify_measured_drill_artifacts(entry,result[case['id']])
-        reports[case['id']]=report
-        details[case['id']]=dict(ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],artifact_directory=str(directory.relative_to(ROOT)))
-    return result,reports,details
+        if case['split'] != 'regression':
+            continue
+        key = str(case['legacy_case']) if pointer['format'] == 'v3_freeze' else case['id']
+        if key not in entries:
+            raise ValueError('baseline does not cover regression dataset: ' + case['id'])
+        entry = entries[key]
+        if entry['spec_sha256'] != case['spec_sha256']:
+            raise ValueError('baseline input differs from suite: ' + case['id'])
+        work.append((case, entry))
+
+    def _audit_case(item):
+        case, entry = item
+        directory = local_path(entry['outdir'])
+        report = json.loads((directory / 'blind_run_report.json').read_text())
+        spec = json.loads(local_path(case['spec']).read_text())
+        measured = report_metrics(
+            report,
+            directory / 'routed.kicad_pcb',
+            spec,
+            verify_drills=True,
+            verify_lands=True,
+            verify_npth_tracks=True,
+        )
+        verify_measured_drill_artifacts(entry, measured)
+        detail = dict(
+            ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],
+            artifact_directory=str(directory.relative_to(ROOT)),
+        )
+        return case['id'], measured, report, detail
+
+    if workers is None:
+        max_workers = min(len(work), max(1, (os.cpu_count() or 2) // 2)) if len(work) > 1 else 1
+    else:
+        max_workers = _resolve_workers(workers, len(work))
+    if max_workers > 1:
+        with ThreadPoolExecutor(max_workers=max_workers) as pool:
+            outputs = list(pool.map(_audit_case, work))
+    else:
+        outputs = [_audit_case(item) for item in work]
+
+    result = {}
+    reports = {}
+    details = {}
+    for case_id, measured, report, detail in outputs:
+        result[case_id] = measured
+        reports[case_id] = report
+        details[case_id] = detail
+    return result, reports, details
 
 
 def round_reference_pours(baseline_board, candidate_board):
@@ -514,6 +575,8 @@ def run_round(args):
     all_ids={c['id'] for c in suite['cases'] if c['split']=='regression'}
     selected=all_ids if args.cases=='all' else set(args.cases.split(','))
     if not selected or not selected.issubset(all_ids):raise ValueError('run accepts exposed regression IDs only; sealed holdouts cannot be optimization cases')
+    selected_cases = [case for case in suite['cases'] if case['id'] in selected]
+    resolved_workers = _resolve_workers(getattr(args, 'workers', 1), len(selected_cases))
     if not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,47}',args.label):raise ValueError('label must be a short lowercase filename token')
     snapshot=source_snapshot(args.suite)
     experiment = dict(code=snapshot, variant=args.variant, inputs={c['id']:c['spec_sha256'] for c in suite['cases'] if c['id'] in selected}, case_timeout_s=case_timeout)
@@ -535,7 +598,7 @@ def run_round(args):
     source_archive=directory/'source.tar.gz'
     with tarfile.open(source_archive,'w:gz') as archive:
         for name in sorted(snapshot):archive.add(ROOT/name,arcname=name,recursive=False)
-    manifest=dict(schema_version=1,status='running',started_at=now(),hypothesis=args.hypothesis,variant=args.variant,experiment_key=experiment_key,code=snapshot,source_archive_sha256=digest(source_archive),baseline=pointer,cases=[],case_timeout_s=args.case_timeout,selected_inputs=experiment['inputs'],**runtime)
+    manifest=dict(schema_version=1,status='running',started_at=now(),hypothesis=args.hypothesis,variant=args.variant,experiment_key=experiment_key,code=snapshot,source_archive_sha256=digest(source_archive),baseline=pointer,cases=[],case_timeout_s=args.case_timeout,workers=resolved_workers,selected_inputs=experiment['inputs'],**runtime)
     if jvm_runtime is not None:
         manifest['freerouting_runtime'] = jvm_runtime
     if resumed_from is not None:
@@ -553,23 +616,53 @@ def run_round(args):
     try:
         assert_unchanged(snapshot,args.suite)
         if tests_rc!=0:raise RuntimeError('pytest failed; no expensive board runs started')
-        for case in suite['cases']:
-            if case['id'] not in selected:continue
-            assert_unchanged(snapshot,args.suite);case_id=case['id'];out=directory/case_id;out.mkdir()
+        state_lock = threading.Lock()
+        selected_ids = [case['id'] for case in selected_cases]
+        manifest_entries = {}
+        copied_inputs = {}
+        case_outs = {}
+        manifest.setdefault('inputs', {})
+        for case in selected_cases:
+            case_id = case['id']
+            out = directory / case_id
+            out.mkdir()
             copied = directory / 'inputs' / (case_id + '.json')
             expected_sha = case['spec_sha256']
-            manifest.setdefault('inputs', {})[str(copied.relative_to(ROOT))] = expected_sha
+            manifest['inputs'][str(copied.relative_to(ROOT))] = expected_sha
             copied.write_bytes(local_path(case['spec']).read_bytes())
-            t0=time.monotonic();entry=dict(id=case_id,outdir=str(out.relative_to(ROOT)),spec_sha256=case['spec_sha256'],status='running')
+            entry = dict(id=case_id, outdir=str(out.relative_to(ROOT)), spec_sha256=expected_sha, status='pending')
+            manifest_entries[case_id] = entry
+            copied_inputs[case_id] = copied
+            case_outs[case_id] = out
             manifest['cases'].append(entry)
-            print(json.dumps(dict(event='case_start',case=case_id)),flush=True)
+        atomic_json(directory / 'manifest.json', manifest)
+
+        def _execute_case(case):
+            case_id = case['id']
+            out = case_outs[case_id]
+            copied = copied_inputs[case_id]
+            expected_sha = case['spec_sha256']
+            entry = manifest_entries[case_id]
+            t0 = time.monotonic()
+            with state_lock:
+                assert_unchanged(snapshot, args.suite)
+                entry['status'] = 'running'
+                print(json.dumps(dict(event='case_start', case=case_id)), flush=True)
             solver_checkpoint = None
+            measured = None
+            detail = None
+            case_tasks = []
+            case_failure = None
             try:
-                command=['python','-m','cloud_pcb.general_solver.run_blind','--spec',copied,'--outdir',out]
-                if args.variant in ('supply-semantics','scoped-supply'):command.append('--derive-power')
-                if args.variant=='scoped-supply':command.append('--scoped-power')
-                if args.variant=='octagonal-fanout':command.append('--octagonal-fanout')
-                if args.variant=='value-normalize':command.append('--value-normalize')
+                command = ['python', '-m', 'cloud_pcb.general_solver.run_blind', '--spec', copied, '--outdir', out]
+                if args.variant in ('supply-semantics', 'scoped-supply'):
+                    command.append('--derive-power')
+                if args.variant == 'scoped-supply':
+                    command.append('--scoped-power')
+                if args.variant == 'octagonal-fanout':
+                    command.append('--octagonal-fanout')
+                if args.variant == 'value-normalize':
+                    command.append('--value-normalize')
                 if jvm_runtime is not None:
                     command.append('--freerouting-jvm')
                 if args.variant in ('direct-repair', 'placement-recovery', 'two-sided-recovery', 'dense-escape-repair', 'guard-holes'):
@@ -585,11 +678,12 @@ def run_round(args):
                 read_copied_input(copied, expected_sha)
                 if case_id in reusable:
                     raw = copy_resume_case(resumed_from, case_id, reusable[case_id], out, expected_sha)
-                    entry['reused_from'] = str(Path(resumed_from['directory']) / case_id)
+                    with state_lock:
+                        entry['reused_from'] = str(Path(resumed_from['directory']) / case_id)
                     # Legacy complete cases have no recorded solver exit. Review them directly.
                     rc = reusable[case_id].get('solver_returncode')
                 else:
-                    rc=sourced_process(command,out/'solver.log',args.case_timeout)
+                    rc = sourced_process(command, out / 'solver.log', args.case_timeout)
                     if type(rc) is not int or rc != 0:
                         raise RuntimeError('solver process exit ' + str(rc))
                     raw = case_artifacts(out)
@@ -597,61 +691,108 @@ def run_round(args):
                     required = {str((out / name).relative_to(ROOT)) for name in SOLVER_OUTPUTS}
                     if raw != solver_artifacts(out, raw) or not required.issubset(raw):
                         raise ValueError('solver output set is incomplete or contains review files')
-                    assert_unchanged(snapshot, args.suite)
+                    with state_lock:
+                        assert_unchanged(snapshot, args.suite)
                     if (round_runtime() != runtime or
                             (jvm_runtime is not None and resolve_freerouting_jvm(ROOT).provenance != jvm_runtime)):
                         raise ValueError('runtime changed during solver execution')
                     read_copied_input(copied, expected_sha)
-                    entry.update(status=PENDING_REVIEW, solver_returncode=rc, artifacts=raw)
-                    atomic_json(directory/'manifest.json', manifest)
+                    with state_lock:
+                        entry.update(status=PENDING_REVIEW, solver_returncode=rc, artifacts=raw)
+                        atomic_json(directory / 'manifest.json', manifest)
                     solver_checkpoint = raw
                 spec_bytes = read_copied_input(copied, expected_sha)
-                report=json.loads((out/'blind_run_report.json').read_text());spec=json.loads(spec_bytes);browser=inspect_browser(out)
-                metrics=report_metrics(report,out/'routed.kicad_pcb',spec,verify_drills=True,require_land_report=True,verify_npth_tracks=True)
-                if not browser['passed']:metrics['evidence_errors'].append('browser assembly verification failed')
+                report = json.loads((out / 'blind_run_report.json').read_text())
+                spec = json.loads(spec_bytes)
+                browser = inspect_browser(out)
+                metrics = report_metrics(report, out / 'routed.kicad_pcb', spec, verify_drills=True, require_land_report=True, verify_npth_tracks=True)
+                if not browser['passed']:
+                    metrics['evidence_errors'].append('browser assembly verification failed')
                 if jvm_runtime is not None:
                     comparison = report.get('freerouting_comparison') or {}
                     if comparison.get('runtime') != jvm_runtime:
                         metrics['evidence_errors'].append('Freerouting JVM runtime differs from the frozen provenance')
                     if comparison.get('status') != 'completed':
-                        metrics['evidence_errors'].append('Freerouting comparison did not complete: '+comparison.get('error','missing comparison'))
-                conflicts=input_conflicts(spec)
-                result['case_details'][case_id]=dict(ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],artifact_directory=str(out.relative_to(ROOT)),electrical_derivations=report.get('electrical_derivations',[]),input_conflicts=conflicts)
+                        metrics['evidence_errors'].append('Freerouting comparison did not complete: ' + comparison.get('error', 'missing comparison'))
+                conflicts = input_conflicts(spec)
+                detail = dict(
+                    ground_fill_ratio=report['gnd_pour_stats']['fill_ratio'],
+                    artifact_directory=str(out.relative_to(ROOT)),
+                    electrical_derivations=report.get('electrical_derivations', []),
+                    input_conflicts=conflicts,
+                )
                 baseline_board = local_path(baseline_details[case_id]['artifact_directory']) / 'routed.kicad_pcb'
-                pour_comparison = round_reference_pours(baseline_board, out/'routed.kicad_pcb')
-                comparison_file = out/'reference_pour_comparison.json'
+                pour_comparison = round_reference_pours(baseline_board, out / 'routed.kicad_pcb')
+                comparison_file = out / 'reference_pour_comparison.json'
                 atomic_json(comparison_file, pour_comparison)
-                result['case_details'][case_id]['reference_pour_comparison'] = dict(
-                    status=pour_comparison['status'], net=pour_comparison['net'], issues=pour_comparison['issues'],
-                    baseline_issues=pour_comparison['baseline_issues'], candidate_issues=pour_comparison['candidate_issues'],
+                detail['reference_pour_comparison'] = dict(
+                    status=pour_comparison['status'],
+                    net=pour_comparison['net'],
+                    issues=pour_comparison['issues'],
+                    baseline_issues=pour_comparison['baseline_issues'],
+                    candidate_issues=pour_comparison['candidate_issues'],
                     file=str(comparison_file.relative_to(ROOT)),
                     layers={layer: {name: value for name, value in row.items() if not name.startswith('largest_')}
-                            for layer, row in pour_comparison['layers'].items()})
+                            for layer, row in pour_comparison['layers'].items()},
+                )
                 if 'reused_from' in entry:
-                    result['case_details'][case_id]['reused_from'] = entry['reused_from']
-                atomic_json(out/'metrics.json',metrics)
-                entry['artifacts'] = case_artifacts(out)
-                verify_checkpoint_copper(out, metrics['fabrication_lands'], entry['artifacts'])
-                if rc is not None and solver_artifacts(out, entry['artifacts']) != raw:
+                    detail['reused_from'] = entry['reused_from']
+                atomic_json(out / 'metrics.json', metrics)
+                artifacts = case_artifacts(out)
+                verify_checkpoint_copper(out, metrics['fabrication_lands'], artifacts)
+                if rc is not None and solver_artifacts(out, artifacts) != raw:
                     raise ValueError('solver output bytes or file set changed during review: ' + case_id)
-                result['measurements'][case_id] = metrics
-                result['tasks'].extend(triage(case_id,report,metrics,conflicts))
-                entry.update(status='complete',browser_passed=browser['passed'])
+                measured = metrics
+                case_tasks = triage(case_id, report, metrics, conflicts)
+                with state_lock:
+                    entry['artifacts'] = artifacts
+                    entry.update(status='complete', browser_passed=browser['passed'])
             except Exception as exc:
-                entry.update(status='failed', error=str(exc))
-                failure = dict(case=case_id, error=str(exc), traceback=traceback.format_exc())
-                result['failures'].append(failure)
-                atomic_json(out / FAILURE_REPORT, failure)
-                if solver_checkpoint is not None:
-                    entry['solver_artifacts'] = solver_checkpoint
+                case_failure = dict(case=case_id, error=str(exc), traceback=traceback.format_exc())
+                atomic_json(out / FAILURE_REPORT, case_failure)
                 try:
-                    entry['artifacts'] = case_artifacts(out)
+                    artifacts = case_artifacts(out)
+                    inv_error = None
                 except (OSError, ValueError) as inventory_error:
-                    entry['artifacts'] = {}
-                    entry['artifact_error'] = str(inventory_error)
-            assert_unchanged(snapshot,args.suite)
-            entry['runtime_s']=round(time.monotonic()-t0,3);atomic_json(directory/'manifest.json',manifest)
-            print(json.dumps(dict(event='case_finish',case=case_id,status=entry['status'],runtime_s=entry['runtime_s'])),flush=True)
+                    artifacts = {}
+                    inv_error = str(inventory_error)
+                with state_lock:
+                    entry.update(status='failed', error=str(exc))
+                    if solver_checkpoint is not None:
+                        entry['solver_artifacts'] = solver_checkpoint
+                    entry['artifacts'] = artifacts
+                    if inv_error is not None:
+                        entry['artifact_error'] = inv_error
+            with state_lock:
+                assert_unchanged(snapshot, args.suite)
+                entry['runtime_s'] = round(time.monotonic() - t0, 3)
+                atomic_json(directory / 'manifest.json', manifest)
+                print(json.dumps(dict(event='case_finish', case=case_id, status=entry['status'], runtime_s=entry['runtime_s'])), flush=True)
+            return case_id, measured, detail, case_tasks, case_failure
+
+        if resolved_workers > 1:
+            with ThreadPoolExecutor(max_workers=resolved_workers) as pool:
+                futures = [pool.submit(_execute_case, case) for case in selected_cases]
+                case_results = [fut.result() for fut in futures]
+        else:
+            case_results = [_execute_case(case) for case in selected_cases]
+
+        by_id = {case_id: (measured, detail, case_tasks, case_failure)
+                 for case_id, measured, detail, case_tasks, case_failure in case_results}
+        manifest['cases'] = [manifest_entries[case_id] for case_id in selected_ids]
+        result['measurements'] = {}
+        result['case_details'] = {}
+        result['tasks'] = []
+        result['failures'] = []
+        for case_id in selected_ids:
+            measured, detail, case_tasks, case_failure = by_id[case_id]
+            if measured is not None:
+                result['measurements'][case_id] = measured
+            if detail is not None:
+                result['case_details'][case_id] = detail
+            result['tasks'].extend(case_tasks)
+            if case_failure is not None:
+                result['failures'].append(case_failure)
         reference_pours = {case: details['reference_pour_comparison'] for case, details in result['case_details'].items()
                            if 'reference_pour_comparison' in details}
         result['decision']=compare_candidate(
@@ -720,6 +861,7 @@ def main():
     run=sub.add_parser('run');run.add_argument('--label',required=True);run.add_argument('--hypothesis',required=True);run.add_argument('--cases',default='all');run.add_argument('--case-timeout',type=int,default=900);run.add_argument('--variant',choices=('stable','supply-semantics','scoped-supply','octagonal-fanout','value-normalize','freerouting-jvm','direct-repair','placement-recovery','two-sided-recovery','dense-escape-repair', 'guard-holes'),default='stable')
     run.add_argument('--resume-from', type=Path, help='reuse verified case checkpoints from an unfinalized run directory')
     run.add_argument('--no-promote', action='store_true', help='evaluate and write round records without updating state.json or last_run.json')
+    run.add_argument('-j', '--workers', default='1', help='number of concurrent case workers (positive integer or "auto", default 1)')
     args=parser.parse_args()
     if os.environ.get('PCB_STUDIO_ROOT')!=str(ROOT):parser.error('run source scripts/env.sh before invoking Python')
     if args.command=='history':
@@ -741,6 +883,8 @@ def main():
         try:fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:parser.error('another optimization round is already running')
         if args.case_timeout<1:parser.error('case timeout must be positive')
+        try:_resolve_workers(args.workers,1)
+        except ValueError as exc:parser.error(str(exc))
         return run_round(args)
 
 

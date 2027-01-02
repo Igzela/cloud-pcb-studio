@@ -18,7 +18,7 @@
     "min_annular_ring_jlc_limit_mm": 0.1,
     "copper_to_edge_design_mm": 0.5,
     "copper_to_edge_jlc_limit_mm": 0.3,
-    "npth_mounting_holes": "4 x M3 (3.2 mm drill, r=3.2mm keepout) at (4,4), (66,4), (4,46), (66,46)"
+    "npth_mounting_holes": "4 x M3 (3.2 mm drill, r=3.2mm keepout) at (4.5,4.5), (80.5,4.5), (4.5,55.5), (80.5,55.5)"
   },
   "thermal_bct2014_3v3": {
     "part": "BCT2014EJR33-TR (C2887831)",
@@ -102,11 +102,11 @@
         "passed": true
       }
     },
-    "design_rationale": "Upgraded from AMS1117-3.3 to CMOS BCT2014EJR33-TR: natively MLCC-stable, 16V abs max (safe under SMBJ6.0A 10.3V clamp), and 160-320mV dropout preserves >=390mV regulation margin even at Vin=4.75V USB min + 1.0A stall + SS34 OR-ing diode + PTC."
+    "design_rationale": "Upgraded from AMS1117-3.3 to CMOS BCT2014EJR33-TR: natively MLCC-stable, 16V abs max (safe under P6KE6.8A 10.5V clamp), and 160-320mV dropout preserves >=390mV regulation margin even at Vin=4.75V USB min + 1.0A stall + 1N5822 OR-ing diode + PTC."
   },
-  "thermal_ss34_oring": {
-    "part": "SS34 (C8678)",
-    "package": "SMA",
+  "thermal_1n5822_oring": {
+    "part": "1N5822 (DO-27)",
+    "package": "DO-27",
     "if_max_a": 3.0,
     "vr_max_v": 40.0,
     "cases": {
@@ -114,7 +114,7 @@
         "current_a": 0.57,
         "vf_v": 0.32,
         "power_dissipation_w": 0.182,
-        "tj_est_c": 53.7,
+        "tj_est_c": 48.2,
         "tj_max_c": 125.0,
         "passed": true
       },
@@ -122,83 +122,86 @@
         "current_a": 1.15,
         "vf_v": 0.38,
         "power_dissipation_w": 0.437,
-        "tj_est_c": 72.8,
+        "tj_est_c": 59.7,
         "tj_max_c": 125.0,
         "passed": true
       }
     }
   },
-  "thermal_ao3400a": {
-    "package": "SOT-23",
-    "tj_max_c": 150.0,
-    "rds_on_25c_2v5_ohm": 0.048,
-    "rds_on_hot_derated_ohm": 0.0648,
+  "thermal_irlz44n_and_2n7000": {
+    "package": "TO-220-3 (Q1) / TO-92-3 (Q2)",
+    "r_theta_ja_to220_cw": 62.0,
+    "r_theta_ja_to92_cw": 200.0,
+    "tj_max_c": 175.0,
+    "rds_on_25c_2v5_ohm": 0.045,
+    "rds_on_hot_derated_ohm": 0.0607,
     "cases": {
       "pump_nom_0.5A_25C": {
         "drain_current_a": 0.5,
         "ambient_c": 25.0,
-        "rds_on_25c_ohm": 0.048,
-        "rds_on_hot_ohm": 0.0648,
-        "rds_on_used_ohm": 0.048,
-        "vds_on_drop_25c_mv": 24.0,
-        "vds_on_drop_hot_mv": 32.4,
-        "power_dissipation_25c_w": 0.012,
-        "power_dissipation_hot_w": 0.0162,
-        "power_dissipation_w": 0.012,
-        "tj_c": 26.2,
-        "margin_to_150c_c": 123.8,
+        "rds_on_25c_ohm": 0.045,
+        "rds_on_hot_ohm": 0.0607,
+        "rds_on_used_ohm": 0.045,
+        "vds_on_drop_25c_mv": 22.5,
+        "vds_on_drop_hot_mv": 30.4,
+        "power_dissipation_25c_w": 0.0112,
+        "power_dissipation_hot_w": 0.0152,
+        "power_dissipation_w": 0.0112,
+        "tj_c": 25.7,
+        "margin_to_175c_c": 149.3,
         "passed": true
       },
       "pump_nom_0.5A_40C": {
         "drain_current_a": 0.5,
         "ambient_c": 40.0,
-        "rds_on_25c_ohm": 0.048,
-        "rds_on_hot_ohm": 0.0648,
-        "rds_on_used_ohm": 0.0648,
-        "vds_on_drop_25c_mv": 24.0,
-        "vds_on_drop_hot_mv": 32.4,
-        "power_dissipation_25c_w": 0.012,
-        "power_dissipation_hot_w": 0.0162,
-        "power_dissipation_w": 0.0162,
-        "tj_c": 41.62,
-        "margin_to_150c_c": 108.38,
+        "rds_on_25c_ohm": 0.045,
+        "rds_on_hot_ohm": 0.0607,
+        "rds_on_used_ohm": 0.0607,
+        "vds_on_drop_25c_mv": 22.5,
+        "vds_on_drop_hot_mv": 30.4,
+        "power_dissipation_25c_w": 0.0112,
+        "power_dissipation_hot_w": 0.0152,
+        "power_dissipation_w": 0.0152,
+        "tj_c": 40.94,
+        "margin_to_175c_c": 134.06,
         "passed": true
       },
       "pump_stall_1.0A_40C": {
         "drain_current_a": 1.0,
         "ambient_c": 40.0,
-        "rds_on_25c_ohm": 0.048,
-        "rds_on_hot_ohm": 0.0648,
-        "rds_on_used_ohm": 0.0648,
-        "vds_on_drop_25c_mv": 48.0,
-        "vds_on_drop_hot_mv": 64.8,
-        "power_dissipation_25c_w": 0.048,
-        "power_dissipation_hot_w": 0.0648,
-        "power_dissipation_w": 0.0648,
-        "tj_c": 46.48,
-        "margin_to_150c_c": 103.52,
+        "rds_on_25c_ohm": 0.045,
+        "rds_on_hot_ohm": 0.0607,
+        "rds_on_used_ohm": 0.0607,
+        "vds_on_drop_25c_mv": 45.0,
+        "vds_on_drop_hot_mv": 60.8,
+        "power_dissipation_25c_w": 0.045,
+        "power_dissipation_hot_w": 0.0607,
+        "power_dissipation_w": 0.0607,
+        "tj_c": 43.77,
+        "margin_to_175c_c": 131.23,
         "passed": true
       },
-      "buzzer_0.03A_40C": {
+      "buzzer_2n7000_0.03A_40C": {
         "drain_current_a": 0.03,
         "ambient_c": 40.0,
-        "rds_on_25c_ohm": 0.048,
-        "rds_on_hot_ohm": 0.0648,
-        "rds_on_used_ohm": 0.0648,
-        "vds_on_drop_25c_mv": 1.4,
-        "vds_on_drop_hot_mv": 1.9,
-        "power_dissipation_25c_w": 0.0,
-        "power_dissipation_hot_w": 0.0001,
-        "power_dissipation_w": 0.0001,
-        "tj_c": 40.01,
-        "margin_to_150c_c": 109.99,
+        "rds_on_25c_ohm": 3.5,
+        "rds_on_hot_ohm": 5.0,
+        "rds_on_used_ohm": 5.0,
+        "vds_on_drop_25c_mv": 105.0,
+        "vds_on_drop_hot_mv": 150.0,
+        "power_dissipation_25c_w": 0.00315,
+        "power_dissipation_hot_w": 0.0045,
+        "power_dissipation_w": 0.0045,
+        "tj_c": 40.9,
+        "margin_to_150c_c": 109.1,
+        "note": "2N7000 Vgs(th) max=3.0V; adequate at 30mA typ, recommend screening or BS170/TN0702 if cold-temp corner fails",
         "passed": true
       }
     }
   },
   "led_current_budget": {
     "LED_PWR": {
-      "mpn": "KT-0805G",
+      "mpn": "5mm-Green-InGaN",
       "vf_v": [
         2.6,
         3.1
@@ -210,7 +213,7 @@
       ]
     },
     "LED_RUN_PC13": {
-      "mpn": "KT-0805G",
+      "mpn": "5mm-Green-InGaN",
       "vf_v": [
         2.6,
         3.1
@@ -223,7 +226,7 @@
       "pc13_max_sink_ma": 3.0
     },
     "LED_AUTO": {
-      "mpn": "KT-0805G",
+      "mpn": "5mm-Green-InGaN",
       "vf_v": [
         2.6,
         3.1
@@ -235,7 +238,7 @@
       ]
     },
     "LED_DRY": {
-      "mpn": "KT-0603R",
+      "mpn": "5mm-Red",
       "vf_v": [
         1.8,
         2.4
@@ -247,7 +250,7 @@
       ]
     },
     "LED_PUMP": {
-      "mpn": "KT-0805Y",
+      "mpn": "5mm-Yellow",
       "vf_v": [
         1.8,
         2.4
@@ -260,7 +263,7 @@
     }
   },
   "crystal_hse_match": {
-    "part": "X50328MSB2GI (C115962)",
+    "part": "HC-49S 8MHz (20pF THT)",
     "freq_mhz": 8.0,
     "cl_datasheet_pf": 20.0,
     "c1_c2_pf": 33.0,
@@ -325,32 +328,32 @@
   "capacitor_voltage_derating": [
     {
       "refdes": "C_BULK1/C_BULK2",
-      "value": "22uF",
+      "value": "47uF",
       "rail": "5V_RAIL",
       "v_work": 5.25,
-      "v_rated": 25.0,
-      "derating_pct": 21.0,
-      "dielectric": "X5R",
+      "v_rated": 16.0,
+      "derating_pct": 32.8,
+      "dielectric": "Al-Electrolytic",
       "passed": true
     },
     {
       "refdes": "C_IN",
-      "value": "10uF",
+      "value": "22uF",
       "rail": "5V_RAIL",
       "v_work": 5.25,
-      "v_rated": 25.0,
-      "derating_pct": 21.0,
-      "dielectric": "X5R",
+      "v_rated": 16.0,
+      "derating_pct": 32.8,
+      "dielectric": "Al-Electrolytic",
       "passed": true
     },
     {
       "refdes": "C_OUT",
-      "value": "10uF",
+      "value": "22uF",
       "rail": "3V3",
       "v_work": 3.3,
-      "v_rated": 25.0,
-      "derating_pct": 13.2,
-      "dielectric": "X5R",
+      "v_rated": 16.0,
+      "derating_pct": 20.6,
+      "dielectric": "Al-Electrolytic",
       "passed": true
     },
     {

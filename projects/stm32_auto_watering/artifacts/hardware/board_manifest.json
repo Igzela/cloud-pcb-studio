@@ -1,10 +1,10 @@
 {
   "project": "\u57fa\u4e8e STM32 \u7684\u76c6\u683d\u81ea\u52a8\u6d47\u6c34\u7cfb\u7edf\u8bbe\u8ba1",
-  "revision": "v1.1",
+  "revision": "v2.0",
   "board_name": "stm32_watering",
   "dimensions_mm": [
-    70.0,
-    50.0
+    85.0,
+    60.0
   ],
   "thickness_mm": 1.6,
   "stackup": {
@@ -40,31 +40,43 @@
     "keepout_radius_mm": 3.2,
     "coords_mm": [
       [
-        4.0,
-        4.0
+        4.5,
+        4.5
       ],
       [
-        66.0,
-        4.0
+        80.5,
+        4.5
       ],
       [
-        4.0,
-        46.0
+        4.5,
+        55.5
       ],
       [
-        66.0,
-        46.0
+        80.5,
+        55.5
       ]
     ]
   },
   "component_count_electrical": 76,
+  "smd_count": 44,
+  "mixed_count": 1,
+  "tht_count": 31,
+  "npth_count": 4,
+  "tht_assembly_summary": {
+    "hand_access_status": "CLEAR",
+    "hand_checked_joints": 80,
+    "hand_issues": 0,
+    "wave_access_status": "CLEAR",
+    "wave_issues": 0,
+    "all_lead_budgets_passed": true
+  },
   "component_count_total_footprints": 80,
   "net_count": 42,
   "router_winner": "fastroute_v0.1.14",
   "merged_ses_stats": {
     "routed_nets": 42,
-    "via_count": 32,
-    "total_wirelength_mm": 1272.931,
+    "via_count": 29,
+    "total_wirelength_mm": 1460.927,
     "layers_used": [
       "B.Cu",
       "F.Cu"
@@ -72,53 +84,47 @@
   },
   "pdn_stitching": {
     "added_by_net": {
-      "GND": 45,
-      "3V3": 23
+      "GND": 27,
+      "3V3": 22
     },
-    "perimeter_gnd_added": 11,
+    "perimeter_gnd_added": 15,
     "failed_pads_gt_2p4mm": []
   },
   "silkscreen_info": {
-    "f_silks_segment_count": 2096,
-    "b_silks_segment_count": 865,
-    "placed_refdes_count": 63,
+    "f_silks_segment_count": 2363,
+    "b_silks_segment_count": 1009,
+    "placed_refdes_count": 69,
     "skipped_refdes": [
-      "D_CLAMP",
-      "D_OR_USB",
+      "LED_AUTO",
+      "R_BZ_G",
       "R_BZ_PD",
-      "R_LED_RUN",
-      "R_SNUB",
-      "C_BULK_HF",
-      "C_HSE2",
-      "C_IN_HF",
       "C_KEY_DOWN",
       "C_KEY_MANUAL",
-      "C_RST",
-      "C_SNUB",
-      "C_VDDA_HF"
+      "C_KEY_SET",
+      "C_SNUB"
     ],
     "polarity_counts": {
       "cathode_bars": 10,
       "pin1_dots": 4,
-      "plus_marks": 3
+      "plus_marks": 7
     }
   },
   "plane_pours": {
     "In1_Cu_GND": {
       "net": "GND",
-      "pour_area_mm2": 3205.33,
-      "board_area_mm2": 3500.0,
-      "fill_ratio": 0.9158,
-      "antipad_cutouts": 73,
+      "pour_area_mm2": 4544.937,
+      "board_area_mm2": 5100.0,
+      "fill_ratio": 0.8912,
+      "antipad_cutouts": 114,
       "edge_pullback_mm": 0.5,
       "is_empty": false
     },
     "In2_Cu_3V3": {
       "net": "3V3",
-      "pour_area_mm2": 3154.011,
-      "board_area_mm2": 3500.0,
-      "fill_ratio": 0.9011,
-      "antipad_cutouts": 115,
+      "pour_area_mm2": 4427.319,
+      "board_area_mm2": 5100.0,
+      "fill_ratio": 0.8681,
+      "antipad_cutouts": 156,
       "edge_pullback_mm": 0.5,
       "is_empty": false
     }
@@ -128,7 +134,7 @@
     "open_nets": [],
     "lvs_opens": 0,
     "short_violations": 0,
-    "min_inter_net_clearance_mm": 0.1517,
+    "min_inter_net_clearance_mm": 0.1516,
     "clearance_violations_lt_0p125mm": [],
     "clearance_violation_count": 0,
     "min_annular_ring_mm": 0.13,
@@ -145,14 +151,14 @@
       0.2,
       0.4
     ],
-    "segment_count": 750,
-    "via_count": 111
+    "segment_count": 695,
+    "via_count": 93
   },
   "kicad_sch_export": {
-    "path": "/home/antigravity/Igzela/cloud-pcb-studio/projects/stm32_auto_watering/artifacts/hardware/stm32_watering.kicad_sch",
+    "path": "/home/charlie/Projects/.worktrees/pcb-hw-rev2/projects/stm32_auto_watering/artifacts/hardware/stm32_watering.kicad_sch",
     "version": 20231120,
     "symbol_count": 76,
-    "lib_symbol_count": 22,
+    "lib_symbol_count": 23,
     "pin_count": 232,
     "wire_count": 208,
     "label_count": 208,
@@ -189,31 +195,31 @@
     "pcb_top": {
       "file": "pcb_top.png",
       "width_px": 1600,
-      "height_px": 1168,
-      "std_px": 61.95,
+      "height_px": 1151,
+      "std_px": 58.28,
       "non_blank": true
     },
     "pcb_bottom": {
       "file": "pcb_bottom.png",
       "width_px": 1600,
-      "height_px": 1168,
-      "std_px": 41.3,
+      "height_px": 1151,
+      "std_px": 44.07,
       "non_blank": true
     },
     "pcb_inner1_gnd": {
       "file": "pcb_inner1_gnd.png",
       "width_px": 1600,
-      "height_px": 1168,
-      "std_px": 78.47,
+      "height_px": 1151,
+      "std_px": 78.29,
       "non_blank": true
     },
     "pcb_inner2_pwr": {
       "file": "pcb_inner2_pwr.png",
       "width_px": 1600,
-      "height_px": 1168,
-      "std_px": 80.6,
+      "height_px": 1151,
+      "std_px": 80.46,
       "non_blank": true
     }
   },
-  "cpl_rows": 76
+  "cpl_rows": 44
 }

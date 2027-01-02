@@ -1,11 +1,12 @@
-"""Generate complete Rev 1.1 4-layer JLC04161H-7628 KiCad PCB, autorouter bake-off,
-Gerbers w/ stroke-font silkscreen + thermal reliefs, keyhole-filled inner zones,
-real multi-pin KiCad 8 .kicad_sch, overlap-free schemdraw SVG/PNG, CPL w/ verified
-rotation offsets + orientation overlay SVG, netlist.json, and composite renders.
+"""Generate complete Rev 2.0 Mixed-Technology High-THT 4-layer JLC04161H-7628 KiCad PCB,
+autorouter bake-off, Gerbers w/ stroke-font silkscreen + thermal reliefs, keyhole-filled inner zones,
+real multi-pin KiCad 8 .kicad_sch, overlap-free schemdraw SVG/PNG, PR #76 assembly split &
+SMT-only CPL w/ orientation overlay SVG, THT hand/wave access & lead-budget audit,
+netlist.json, and composite renders.
 
 Project: 长春理工大学本科毕业设计「基于 STM32 的盆栽自动浇水系统设计」
-Board:   70.0 x 50.0 mm, 4-layer JLC04161H-7628 (F.Cu / In1.Cu GND / In2.Cu 3V3 / B.Cu)
-Rev:     v1.1 (closes HW-001..HW-028 + FW-004 1M pull-up + DOC-012)
+Board:   85.0 x 60.0 mm, 4-layer JLC04161H-7628 (F.Cu / In1.Cu GND / In2.Cu 3V3 / B.Cu)
+Rev:     v2.0 (Mixed-Technology High-THT: 31 THT + 44 SMD + 1 MIXED USB-C = 76 electrical, 4 NPTH)
 """
 
 from __future__ import annotations
@@ -54,6 +55,10 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from cloud_pcb.layout_route.dsn_ses_bridge import board_to_dsn, merge_ses_into_board, parse_ses
+from cloud_pcb.layout_route.tht import footprint as tht_footprint
+from cloud_pcb.parts_dfm.mounting import mount_type, split_assembly
+from cloud_pcb.parts_dfm.process_limits import lead_budget
+from cloud_pcb.parts_dfm.tht_access import audit_access
 from cloud_pcb.layout_route.kicad_sch_export import SchComponent, SchNet, SchPin, export_kicad_schematic
 from cloud_pcb.layout_route.silkscreen_text import (
     StrokeSegment,
@@ -77,10 +82,10 @@ from contracts.schemas import NetClassRule, RoutingBenchmark, StackupProfile, sa
 OUTDIR = PROJECT_DIR / "artifacts" / "hardware"
 GERBER_DIR = OUTDIR / "gerbers"
 
-BOARD_W = 70.0
-BOARD_H = 50.0
+BOARD_W = 85.0
+BOARD_H = 60.0
 EDGE_PULLBACK_MM = 0.50
-MOUNTING_HOLES_MM = [(4.0, 4.0), (66.0, 4.0), (4.0, 46.0), (66.0, 46.0)]
+MOUNTING_HOLES_MM = [(4.5, 4.5), (80.5, 4.5), (4.5, 55.5), (80.5, 55.5)]
 M3_DRILL_MM = 3.2
 M3_KEEPOUT_HALF_MM = 3.2  # HW-022: r = 3.2 mm >= 3.0 mm (M3 screw head OD 5.5-6.0 mm)
 
@@ -225,35 +230,16 @@ JLCPCB_ROTATION_OFFSETS: dict[str, dict[str, float]] = {
     "by_lcsc": {
         "C8734": 270.0,     # STM32F103C8T6 LQFP-48: Pin 1 top-left -> JLCPCB 270 deg
         "C2887831": 180.0,  # BCT2014EJR33-TR SOT-89-3
-        "C20917": 180.0,    # AO3400A SOT-23
         "C7420333": 180.0,  # BAT54S SOT-23
-        "C8678": 0.0,       # SS34 SMA (Pad 1 = Cathode at -X)
-        "C2480": 0.0,       # SS14 SMA (Pad 1 = Cathode at -X)
-        "C19077560": 0.0,   # SMBJ6.0A SMB (Pad 1 = Cathode at -X)
-        "C2297": 0.0,       # KT-0805G LED (Pad 1 = Cathode at -X)
-        "C2296": 0.0,       # KT-0805Y LED (Pad 1 = Cathode at -X)
-        "C2286": 0.0,       # KT-0603R LED (Pad 1 = Cathode at -X)
-        "C115962": 90.0,    # X50328MSB2GI SMD5032-2P
-        "C318884": 0.0,     # TS-1187A-B-A-B SW-SMD-4P
-        "C165948": 90.0,    # HRO TYPE-C-31-M-12 rotated mouth-left
+        "C165948": 90.0,    # HRO TYPE-C-31-M-12 rotated mouth-left (MIXED hybrid ref)
     },
     "by_package": {
         "LQFP-48_7x7mm_P0.5mm": 270.0,
         "SOT-89-3": 180.0,
         "SOT-23": 180.0,
-        "DO-214AC_SMA": 0.0,
-        "DO-214AA_SMB": 0.0,
-        "LED_0805": 0.0,
-        "LED_0603": 0.0,
-        "SMD5032-2P": 90.0,
-        "SW-SMD-4P": 0.0,
         "USB_C_Receptacle_HRO_TYPE-C-31-M-12": 90.0,
     },
     "by_category": {
-        "diode": 0.0,
-        "schottky": 0.0,
-        "tvs": 0.0,
-        "led": 0.0,
         "ic": 270.0,
         "mcu": 270.0,
         "ldo": 180.0,
@@ -262,10 +248,90 @@ JLCPCB_ROTATION_OFFSETS: dict[str, dict[str, float]] = {
 
 # Component metadata (categories, LCSC codes, Pad-1 roles) shared by CPL audit & silkscreen
 COMPONENT_META: dict[str, dict[str, Any]] = {}
+# Authoritative PR #76 THT factory dicts + mechanical body envelopes for tht_access / lead_budget
+THT_SPECS: dict[str, dict[str, Any]] = {}
+BODY_SPECS: dict[str, dict[str, Any]] = {}
 
 
-def _reg_meta(ref: str, category: str, lcsc: str = "", pad1_role: str = "") -> None:
+def _reg_meta(
+    ref: str,
+    category: str,
+    lcsc: str = "",
+    pad1_role: str = "",
+    *,
+    height_mm: float = 0.85,
+    standoff_mm: float = 0.0,
+    body_bbox_mm: tuple[float, float, float, float] | None = None,
+    tht_family: str | None = None,
+    lead_range_mm: tuple[float, float] | None = None,
+) -> None:
     COMPONENT_META[ref] = {"category": category, "lcsc": lcsc, "pad1_role": pad1_role}
+    BODY_SPECS[ref] = {
+        "height_mm": height_mm,
+        "standoff_mm": standoff_mm,
+        "body_bbox_mm": body_bbox_mm,
+        "tht_family": tht_family,
+        "lead_range_mm": lead_range_mm,
+    }
+
+
+def _tht_to_kicad(
+    tht_part: dict[str, Any],
+    *,
+    vertical: bool = False,
+    silk_rect: tuple[float, float, float, float] | None = None,
+    margin_mm: float = 0.20,
+    tht_family: str = "",
+    lead_range_mm: tuple[float, float] = (2.8, 3.8),
+    standoff_mm: float = 0.0,
+) -> tuple[list[dict[str, Any]], tuple[float, float, float, float], tuple[float, float, float, float], dict[str, Any]]:
+    """Convert a PR #76 cloud_pcb.layout_route.tht.footprint() dict into KiCad pads, courtyard & silk rect."""
+    part_stored = dict(tht_part)
+    pads_out: list[dict[str, Any]] = []
+    transformed_pads: list[dict[str, Any]] = []
+    bx0, by0, bx1, by1 = tht_part["body_bbox_mm"]
+    if vertical:
+        # Rotate +90 deg: (x, y) -> (-y, x) so linear row runs vertically down +Y
+        bx0, by0, bx1, by1 = -by1, bx0, -by0, bx1
+    for pd in tht_part["pads"]:
+        px, py = float(pd["x_rel_mm"]), float(pd["y_rel_mm"])
+        if vertical:
+            px, py = -py, px
+        tp = dict(pd)
+        tp["x_rel_mm"] = round(px, 4)
+        tp["y_rel_mm"] = round(py, 4)
+        transformed_pads.append(tp)
+        pads_out.append(
+            {
+                "num": str(pd["num"]),
+                "type": pd["type"],
+                "shape": pd["shape"],
+                "x": round(px, 4),
+                "y": round(py, 4),
+                "w": float(pd["w_mm"]),
+                "h": float(pd["h_mm"]),
+                "drill": float(pd["drill_mm"]),
+                "net": pd.get("net") or None,
+            }
+        )
+    part_stored["pads"] = transformed_pads
+    part_stored["body_bbox_mm"] = (round(bx0, 4), round(by0, 4), round(bx1, 4), round(by1, 4))
+    part_stored["standoff_mm"] = standoff_mm
+    part_stored["tht_family"] = tht_family
+    part_stored["lead_range_mm"] = lead_range_mm
+    THT_SPECS[tht_part["refdes"]] = part_stored
+
+    # Courtyard encloses both body_bbox_mm and all pad lands + margin
+    cx0, cy0, cx1, cy1 = bx0, by0, bx1, by1
+    for pd in pads_out:
+        hw, hh = pd["w"] / 2.0, pd["h"] / 2.0
+        cx0 = min(cx0, pd["x"] - hw)
+        cy0 = min(cy0, pd["y"] - hh)
+        cx1 = max(cx1, pd["x"] + hw)
+        cy1 = max(cy1, pd["y"] + hh)
+    courtyard = (round(cx0 - margin_mm, 3), round(cy0 - margin_mm, 3), round(cx1 + margin_mm, 3), round(cy1 + margin_mm, 3))
+    sr = silk_rect if silk_rect is not None else (round(bx0 + 0.15, 3), round(by0 + 0.15, 3), round(bx1 - 0.15, 3), round(by1 - 0.15, 3))
+    return pads_out, courtyard, sr, part_stored
 
 
 def _make_footprint(
@@ -450,9 +516,11 @@ def _sot23_pads(n1: str, n2: str, n3: str) -> tuple[list[dict[str, Any]], tuple[
 
 def build_board() -> Board:
     COMPONENT_META.clear()
+    THT_SPECS.clear()
+    BODY_SPECS.clear()
     board = Board.create_new()
     board.version = "20231120"
-    board.generator = "stm32_auto_watering_hw_pcb_v1_1"
+    board.generator = "stm32_auto_watering_hw_pcb_v2_0"
     board.general.thickness = 1.6
 
     board.layers = [
@@ -546,7 +614,55 @@ def build_board() -> Board:
     board.nets = [Net(number=i, name=name) for i, name in enumerate(net_names)]
     net_map = {n.name: n for n in board.nets if n.name}
 
-    # 1. Four M3 NPTH corner mounting holes (3.2 mm drill, HW-022: r = 3.2 mm keepout >= M3 screw head OD)
+    def _add_tht(
+        ref: str,
+        value: str,
+        lib_name: str,
+        x: float,
+        y: float,
+        tht_part: dict[str, Any],
+        category: str,
+        *,
+        vertical: bool = False,
+        pad1_role: str = "",
+        pin1_dot: tuple[float, float] | None = None,
+        tht_family: str = "",
+        lead_range_mm: tuple[float, float] = (2.8, 3.8),
+        standoff_mm: float = 0.0,
+        margin_mm: float = 0.20,
+        silk_rect: tuple[float, float, float, float] | None = None,
+    ) -> None:
+        p, cy, sr, stored = _tht_to_kicad(
+            tht_part,
+            vertical=vertical,
+            silk_rect=silk_rect,
+            margin_mm=margin_mm,
+            tht_family=tht_family,
+            lead_range_mm=lead_range_mm,
+            standoff_mm=standoff_mm,
+        )
+        board.footprints.append(_make_footprint(ref, value, lib_name, x, y, p, net_map, cy, silk_rect=sr, pin1_dot=pin1_dot))
+        _reg_meta(
+            ref,
+            category,
+            "",
+            pad1_role,
+            height_mm=float(stored["height_mm"]),
+            standoff_mm=standoff_mm,
+            body_bbox_mm=stored["body_bbox_mm"],
+            tht_family=tht_family,
+            lead_range_mm=lead_range_mm,
+        )
+
+    def _add_smd_passive(
+        ref: str, value: str, lib_name: str, pkg: str, n1: str, n2: str, x: float, y: float, category: str, lcsc: str, *, vertical: bool = False
+    ) -> None:
+        p, cy, sr = _two_pad(pkg, n1, n2, vertical=vertical)
+        board.footprints.append(_make_footprint(ref, value, lib_name, x, y, p, net_map, cy, silk_rect=sr))
+        h = {"0603": 0.55, "0805": 0.65, "1206": 0.90}[pkg]
+        _reg_meta(ref, category, lcsc, "", height_mm=h, body_bbox_mm=(sr[0], sr[1], sr[2], sr[3]))
+
+    # 1. Four M3 NPTH corner mounting holes (3.2 mm drill, r = 3.2 mm keepout)
     for idx, (hx, hy) in enumerate(MOUNTING_HOLES_MM, start=1):
         r = M3_KEEPOUT_HALF_MM
         board.footprints.append(
@@ -563,10 +679,8 @@ def build_board() -> Board:
             )
         )
 
-    # 2. Zone A — Left Power Entry, Dual Per-Input Fuses, Dual SS34 OR-ing, SMBJ6.0A TVS, BCT2014EJR33-TR LDO
-    # HW-002: Exact HRO TYPE-C-31-M-12 (C165948) 18-pad edge-overhang footprint (KiCad official library rotated mouth-left)
-    # Transformation (x', y') = (-y, x) maps mouth (0, +3.65) -> (-3.65, 0) & SMD row (0, -4.045) -> (+4.045, 0).
-    # Placed at (3.20, 22.80): mouth overhangs x=-0.45mm, pegs sit at x=5.80mm (5.79mm datasheet!), SMD pads at x=7.245mm.
+    # 2. Zone A — Left Power Entry, THT PPTCs (RXEF150), DO-27 1N5822 OR-ing, DO-15 P6KE6.8A TVS, Electrolytics, SOT-89-3 LDO
+    # HRO TYPE-C-31-M-12 (C165948) 18-pad edge-overhang footprint (MIXED: 12 SMD + 4 oval PTH shield + 2 NPTH pegs)
     j_usb_pads = [
         {"num": "A1_B12", "x": 4.045, "y": -3.25, "w": 1.45, "h": 0.60, "net": "GND"},
         {"num": "A4_B9", "x": 4.045, "y": -2.45, "w": 1.45, "h": 0.60, "net": "USB_VBUS"},
@@ -593,58 +707,114 @@ def build_board() -> Board:
             "TYPE-C-31-M-12",
             "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
             3.20,
-            22.80,
+            20.00,
             j_usb_pads,
             net_map,
             (-3.80, -5.32, 5.27, 5.32),
             silk_rect=(-3.20, -4.47, 3.65, 4.47),
         )
     )
-    _reg_meta("J_USB", "usb_power", "C165948")
+    _reg_meta("J_USB", "usb_power", "C165948", height_mm=3.26, body_bbox_mm=(-3.20, -4.47, 3.65, 4.47))
 
-    p, cy, sr = _two_pad("0603", "CC1", "GND")
-    board.footprints.append(_make_footprint("R_CC1", "5.1k", "R_0603", 11.2, 21.4, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_CC1", "resistor", "C23186")
-    p, cy, sr = _two_pad("0603", "CC2", "GND")
-    board.footprints.append(_make_footprint("R_CC2", "5.1k", "R_0603", 11.2, 24.0, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_CC2", "resistor", "C23186")
+    _add_smd_passive("R_CC1", "5.1k", "R_0603", "0603", "CC1", "GND", 11.6, 18.6, "resistor", "C23186")
+    _add_smd_passive("R_CC2", "5.1k", "R_0603", "0603", "CC2", "GND", 11.6, 21.4, "resistor", "C23186")
 
-    # HW-015 & HW-003: Per-input PTC fuses (F1, F2) + dual SS34 OR-ing diodes (Pad 1 = Cathode = 5V_RAIL!)
-    p, cy, sr = _two_pad("1206", "USB_VBUS", "USB_FUSED")
-    board.footprints.append(_make_footprint("F1", "PTC_1.5A_1206", "F_1206", 11.6, 26.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("F1", "ptc", "")
-    p, cy, sr = _two_pad("sma", "5V_RAIL", "USB_FUSED")
-    board.footprints.append(_make_footprint("D_OR_USB", "SS34", "DO-214AC_SMA", 11.6, 29.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
-    _reg_meta("D_OR_USB", "schottky", "C8678", "cathode")
+    # Power LED (5mm radial green, Pin 1 = Cathode GND, Pin 2 = Anode LED_PWR_A)
+    _add_smd_passive("R_LED_PWR", "220R", "R_0603", "0603", "3V3", "LED_PWR_A", 10.2, 13.8, "resistor", "C22962")
+    _add_tht(
+        "LED_PWR", "LED_GREEN_5mm", "LED_D5.0mm_P2.54mm", 15.6, 13.6,
+        tht_footprint(
+            "radial", refdes="LED_PWR", columns=2, pitch_mm=2.54, drill_mm=0.90, land_mm=1.75,
+            lead_mm=(0.55, 0.55), min_fit_mm=0.05, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-2.9, -2.9, 2.9, 2.9), height_mm=8.7, nets=["GND", "LED_PWR_A"], value="LED_GREEN_5mm",
+        ),
+        "led", pad1_role="cathode", tht_family="led_5mm", lead_range_mm=(2.8, 3.8),
+    )
 
-    # HW-021: Keyed JST-XH 2.50mm 2-pin aux 5V input header
-    p, cy, sr = _jst_xh_2p_pads("AUX_5V", "GND", vertical=True)
-    board.footprints.append(_make_footprint("J_PWR_5V", "XH2.54-2P", "JST_XH_B2B-XH-A_1x02_P2.50mm", 4.6, 35.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("J_PWR_5V", "power_input", "")
-    p, cy, sr = _two_pad("1206", "AUX_5V", "AUX_FUSED")
-    board.footprints.append(_make_footprint("F2", "PTC_1.5A_1206", "F_1206", 11.6, 33.0, p, net_map, cy, silk_rect=sr))
-    _reg_meta("F2", "ptc", "")
-    p, cy, sr = _two_pad("sma", "5V_RAIL", "AUX_FUSED")
-    board.footprints.append(_make_footprint("D_OR_AUX", "SS34", "DO-214AC_SMA", 11.6, 36.0, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
-    _reg_meta("D_OR_AUX", "schottky", "C8678", "cathode")
+    # F1: RXEF150 radial PPTC (USB_VBUS -> USB_FUSED)
+    _add_tht(
+        "F1", "RXEF150", "PPTC_Radial_P5.08mm_RXEF150", 18.8, 26.2,
+        tht_footprint(
+            "radial", refdes="F1", columns=2, pitch_mm=5.08, drill_mm=0.90, land_mm=1.80,
+            lead_mm=0.65, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-7.5, -1.8, 7.5, 1.8), height_mm=19.0, nets=["USB_VBUS", "USB_FUSED"], value="RXEF150",
+        ),
+        "ptc", tht_family="pptc_radial", lead_range_mm=(2.8, 3.8),
+    )
+    # D_OR_USB: DO-27 1N5822 Schottky (Pin 1 = Cathode 5V_RAIL, Pin 2 = Anode USB_FUSED)
+    _add_tht(
+        "D_OR_USB", "1N5822", "D_DO-27_P10.16mm_Horizontal", 17.8, 32.0,
+        tht_footprint(
+            "radial", refdes="D_OR_USB", columns=2, pitch_mm=10.16, drill_mm=1.30, land_mm=2.30,
+            lead_mm=1.15, min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-6.0, -2.8, 6.0, 2.8), height_mm=5.5, nets=["5V_RAIL", "USB_FUSED"], value="1N5822",
+        ),
+        "schottky", pad1_role="cathode", tht_family="do27_axial", lead_range_mm=(2.8, 3.8),
+    )
 
-    # HW-015: SMBJ6.0A TVS (VRWM=6.0V, VC=10.3V < 16V U2 abs max). Pad 1 = Cathode = 5V_RAIL.
-    p, cy, sr = _two_pad("smb", "5V_RAIL", "GND")
-    board.footprints.append(_make_footprint("D_TVS", "SMBJ6.0A", "DO-214AA_SMB", 11.6, 40.0, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
-    _reg_meta("D_TVS", "tvs", "C19077560", "cathode")
+    # J_PWR_5V: KF301-2P 5.08mm screw terminal (vertical on left edge: 1=AUX_5V, 2=GND)
+    _add_tht(
+        "J_PWR_5V", "KF301-2P", "TerminalBlock_KF301-2P_P5.08mm", 5.2, 41.2,
+        tht_footprint(
+            "terminal", refdes="J_PWR_5V", columns=2, pitch_mm=5.08, drill_mm=1.30, land_mm=2.40,
+            lead_mm=(0.90, 0.50), min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-5.1, -3.8, 5.1, 3.8), height_mm=10.0, nets=["AUX_5V", "GND"], value="KF301-2P",
+        ),
+        "power_input", vertical=True, tht_family="terminal_kf301", lead_range_mm=(3.2, 3.8),
+    )
+    # D_OR_AUX: DO-27 1N5822 Schottky (Pin 1 = Cathode 5V_RAIL, Pin 2 = Anode AUX_FUSED)
+    _add_tht(
+        "D_OR_AUX", "1N5822", "D_DO-27_P10.16mm_Horizontal", 17.8, 38.6,
+        tht_footprint(
+            "radial", refdes="D_OR_AUX", columns=2, pitch_mm=10.16, drill_mm=1.30, land_mm=2.30,
+            lead_mm=1.15, min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-6.0, -2.8, 6.0, 2.8), height_mm=5.5, nets=["5V_RAIL", "AUX_FUSED"], value="1N5822",
+        ),
+        "schottky", pad1_role="cathode", tht_family="do27_axial", lead_range_mm=(2.8, 3.8),
+    )
+    # F2: RXEF150 radial PPTC (AUX_5V -> AUX_FUSED)
+    _add_tht(
+        "F2", "RXEF150", "PPTC_Radial_P5.08mm_RXEF150", 18.8, 44.4,
+        tht_footprint(
+            "radial", refdes="F2", columns=2, pitch_mm=5.08, drill_mm=0.90, land_mm=1.80,
+            lead_mm=0.65, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-7.5, -1.8, 7.5, 1.8), height_mm=19.0, nets=["AUX_5V", "AUX_FUSED"], value="RXEF150",
+        ),
+        "ptc", tht_family="pptc_radial", lead_range_mm=(2.8, 3.8),
+    )
+    # D_TVS: DO-15 unidirectional TVS P6KE6.8A (Pin 1 = Cathode 5V_RAIL, Pin 2 = Anode GND)
+    _add_tht(
+        "D_TVS", "P6KE6.8A", "D_DO-15_P10.16mm_Horizontal", 17.8, 49.8,
+        tht_footprint(
+            "radial", refdes="D_TVS", columns=2, pitch_mm=10.16, drill_mm=1.00, land_mm=2.00,
+            lead_mm=0.85, min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-6.0, -2.0, 6.0, 2.0), height_mm=3.8, nets=["5V_RAIL", "GND"], value="P6KE6.8A",
+        ),
+        "tvs", pad1_role="cathode", tht_family="do15_axial", lead_range_mm=(2.8, 3.8),
+    )
 
-    p, cy, sr = _two_pad("1206", "5V_RAIL", "GND", vertical=True)
-    board.footprints.append(_make_footprint("C_BULK1", "22uF", "C_1206", 17.6, 34.4, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_BULK1", "capacitor", "C12891")
-    p, cy, sr = _two_pad("1206", "5V_RAIL", "GND", vertical=True)
-    board.footprints.append(_make_footprint("C_BULK2", "22uF", "C_1206", 20.6, 34.4, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_BULK2", "capacitor", "C12891")
-    p, cy, sr = _two_pad("0603", "5V_RAIL", "GND", vertical=True)
-    board.footprints.append(_make_footprint("C_BULK_HF", "100nF", "C_0603", 17.6, 39.2, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_BULK_HF", "capacitor", "C14663")
+    # Bulk 47uF/16V radial electrolytics (5x11mm, P2.50mm, Pin 1 = + 5V_RAIL, Pin 2 = - GND)
+    _add_tht(
+        "C_BULK1", "47uF/16V", "CP_Radial_D5.0mm_P2.50mm", 13.0, 55.6,
+        tht_footprint(
+            "radial", refdes="C_BULK1", columns=2, pitch_mm=2.50, drill_mm=0.80, land_mm=1.65,
+            lead_mm=0.50, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-2.7, -2.7, 2.7, 2.7), height_mm=11.0, nets=["5V_RAIL", "GND"], value="47uF/16V",
+        ),
+        "cap_elec", pad1_role="anode", tht_family="electrolytic_5x11", lead_range_mm=(2.8, 3.8),
+    )
+    _add_tht(
+        "C_BULK2", "47uF/16V", "CP_Radial_D5.0mm_P2.50mm", 19.6, 55.6,
+        tht_footprint(
+            "radial", refdes="C_BULK2", columns=2, pitch_mm=2.50, drill_mm=0.80, land_mm=1.65,
+            lead_mm=0.50, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-2.7, -2.7, 2.7, 2.7), height_mm=11.0, nets=["5V_RAIL", "GND"], value="47uF/16V",
+        ),
+        "cap_elec", pad1_role="anode", tht_family="electrolytic_5x11", lead_range_mm=(2.8, 3.8),
+    )
+    _add_smd_passive("C_BULK_HF", "100nF", "C_0603", "0603", "5V_RAIL", "GND", 24.4, 55.6, "capacitor", "C14663", vertical=True)
 
-    # HW-005: U2 = BCT2014EJR33-TR (SOT-89-3): Pin 1=GND, Pin 2=IN (5V_RAIL + tab), Pin 3=OUT (3V3)
-    # Single large tab merges smoothly into center Pin 2 via short internal bridge added post-route.
+    # U2 = BCT2014EJR33-TR (SOT-89-3): Pin 1=GND, Pin 2=IN (5V_RAIL + tab), Pin 3=OUT (3V3)
     u2_pads = [
         {"num": "1", "x": -1.50, "y": 1.85, "w": 0.85, "h": 1.30, "net": "GND"},
         {"num": "2", "x": 0.0, "y": 1.85, "w": 0.85, "h": 1.30, "net": "5V_RAIL"},
@@ -653,70 +823,56 @@ def build_board() -> Board:
     ]
     board.footprints.append(
         _make_footprint(
-            "U2",
-            "BCT2014EJR33-TR",
-            "SOT-89-3",
-            17.8,
-            22.0,
-            u2_pads,
-            net_map,
-            (-2.55, -1.80, 2.55, 2.75),
-            silk_rect=(-2.30, -1.35, 2.30, 1.05),
-            pin1_dot=(-2.05, 0.70),
+            "U2", "BCT2014EJR33-TR", "SOT-89-3", 31.2, 42.6, u2_pads, net_map,
+            (-2.55, -1.80, 2.55, 2.75), silk_rect=(-2.30, -1.35, 2.30, 1.05), pin1_dot=(-2.05, 0.70),
         )
     )
-    _reg_meta("U2", "ldo", "C2887831", "pin1")
+    _reg_meta("U2", "ldo", "C2887831", "pin1", height_mm=1.60, body_bbox_mm=(-2.30, -1.35, 2.30, 1.05))
 
-    p, cy, sr = _two_pad("0805", "5V_RAIL", "GND", vertical=False)
-    board.footprints.append(_make_footprint("C_IN", "10uF", "C_0805", 17.8, 26.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_IN", "capacitor", "C15850")
-    p, cy, sr = _two_pad("0603", "5V_RAIL", "GND", vertical=False)
-    board.footprints.append(_make_footprint("C_IN_HF", "100nF", "C_0603", 17.8, 29.3, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_IN_HF", "capacitor", "C14663")
-    p, cy, sr = _two_pad("0805", "3V3", "GND", vertical=False)
-    board.footprints.append(_make_footprint("C_OUT", "10uF", "C_0805", 21.8, 17.4, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_OUT", "capacitor", "C15850")
-    p, cy, sr = _two_pad("0603", "3V3", "GND", vertical=False)
-    board.footprints.append(_make_footprint("C_OUT_HF", "100nF", "C_0603", 21.8, 19.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_OUT_HF", "capacitor", "C14663")
-
-    # HW-004 & HW-013: Power LED — Pad 1 = Cathode (GND), Pad 2 = Anode (LED_PWR_A), R = 220R
-    p, cy, sr = _two_pad("0603", "3V3", "LED_PWR_A")
-    board.footprints.append(_make_footprint("R_LED_PWR", "220R", "R_0603", 10.6, 15.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_LED_PWR", "resistor", "C22962")
-    p, cy, sr = _two_pad("0805", "GND", "LED_PWR_A")
-    board.footprints.append(_make_footprint("LED_PWR", "LED_GREEN", "LED_0805", 14.6, 15.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
-    _reg_meta("LED_PWR", "led", "C2297", "cathode")
+    _add_tht(
+        "C_IN", "22uF/16V", "CP_Radial_D5.0mm_P2.50mm", 29.8, 49.4,
+        tht_footprint(
+            "radial", refdes="C_IN", columns=2, pitch_mm=2.50, drill_mm=0.80, land_mm=1.65,
+            lead_mm=0.50, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-2.7, -2.7, 2.7, 2.7), height_mm=11.0, nets=["5V_RAIL", "GND"], value="22uF/16V",
+        ),
+        "cap_elec", pad1_role="anode", tht_family="electrolytic_5x11", lead_range_mm=(2.8, 3.8),
+    )
+    _add_smd_passive("C_IN_HF", "100nF", "C_0603", "0603", "5V_RAIL", "GND", 29.8, 54.4, "capacitor", "C14663")
+    _add_tht(
+        "C_OUT", "22uF/16V", "CP_Radial_D5.0mm_P2.50mm", 36.2, 49.4,
+        tht_footprint(
+            "radial", refdes="C_OUT", columns=2, pitch_mm=2.50, drill_mm=0.80, land_mm=1.65,
+            lead_mm=0.50, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-2.7, -2.7, 2.7, 2.7), height_mm=11.0, nets=["3V3", "GND"], value="22uF/16V",
+        ),
+        "cap_elec", pad1_role="anode", tht_family="electrolytic_5x11", lead_range_mm=(2.8, 3.8),
+    )
+    _add_smd_passive("C_OUT_HF", "100nF", "C_0603", "0603", "3V3", "GND", 36.2, 54.4, "capacitor", "C14663")
 
     # 3. Zone B — Top-Left Analog Soil Moisture Front-End + FW-004 1M Open-Detect Pull-Up
-    p, cy = _header_pads(["3V3", "SOIL_RAW", "GND"], vertical=False)
-    board.footprints.append(_make_footprint("J_SOIL", "HDR_1x03_SOIL", "PinHeader_1x03_P2.54mm", 13.0, 4.8, p, net_map, cy))
-    _reg_meta("J_SOIL", "connector", "")
-    p, cy, sr = _two_pad("0603", "3V3", "SOIL_RAW")
-    board.footprints.append(_make_footprint("R_SOIL_PU", "1M", "R_0603", 9.6, 9.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_SOIL_PU", "resistor", "C22935")
-    p, cy, sr = _two_pad("0603", "SOIL_RAW", "SOIL_ADC")
-    board.footprints.append(_make_footprint("R_ADC", "1k", "R_0603", 13.2, 9.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_ADC", "resistor", "C21190")
-    p, cy, sr = _two_pad("0603", "SOIL_ADC", "GND")
-    board.footprints.append(_make_footprint("C_ADC", "100nF", "C_0603", 17.2, 9.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_ADC", "capacitor", "C14663")
+    _add_tht(
+        "J_SOIL", "HDR_1x03_SOIL", "PinHeader_1x03_P2.54mm", 14.0, 4.2,
+        tht_footprint(
+            "header", refdes="J_SOIL", columns=3, pitch_mm=2.54, drill_mm=1.00, land_mm=1.75,
+            lead_mm=(0.64, 0.64), min_fit_mm=0.08, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-3.9, -1.35, 3.9, 1.35), height_mm=8.5, nets=["3V3", "SOIL_RAW", "GND"], value="HDR_1x03_SOIL",
+        ),
+        "connector", tht_family="pin_header_254", lead_range_mm=(2.8, 3.3),
+    )
+    _add_smd_passive("R_SOIL_PU", "1M", "R_0603", "0603", "3V3", "SOIL_RAW", 10.8, 9.2, "resistor", "C22935")
+    _add_smd_passive("R_ADC", "1k", "R_0603", "0603", "SOIL_RAW", "SOIL_ADC", 15.0, 9.2, "resistor", "C21190")
+    _add_smd_passive("C_ADC", "100nF", "C_0603", "0603", "SOIL_ADC", "GND", 19.2, 9.2, "capacitor", "C14663")
     p, cy, sr = _sot23_pads("GND", "3V3", "SOIL_ADC")
-    board.footprints.append(_make_footprint("D_CLAMP", "BAT54S", "SOT-23", 17.2, 12.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
-    _reg_meta("D_CLAMP", "ic", "C7420333", "pin1")
+    board.footprints.append(_make_footprint("D_CLAMP", "BAT54S", "SOT-23", 23.6, 9.6, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
+    _reg_meta("D_CLAMP", "ic", "C7420333", "pin1", height_mm=1.10, body_bbox_mm=(sr[0], sr[1], sr[2], sr[3]))
 
-    p, cy, sr = _two_pad("0603", "3V3", "3V3_A")
-    board.footprints.append(_make_footprint("FB1", "BLM18PG121SN1D", "FB_0603", 22.8, 11.4, p, net_map, cy, silk_rect=sr))
-    _reg_meta("FB1", "ferrite_bead", "C14709")
-    p, cy, sr = _two_pad("0603", "3V3_A", "GND")
-    board.footprints.append(_make_footprint("C_VDDA", "1uF", "C_0603", 26.8, 11.4, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_VDDA", "capacitor", "C15849")
-    p, cy, sr = _two_pad("0603", "3V3_A", "GND")
-    board.footprints.append(_make_footprint("C_VDDA_HF", "100nF", "C_0603", 26.8, 13.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_VDDA_HF", "capacitor", "C14663")
+    _add_smd_passive("FB1", "BLM18PG121SN1D", "FB_0603", "0603", "3V3", "3V3_A", 28.0, 9.6, "ferrite_bead", "C14709")
+    _add_smd_passive("C_VDDA", "1uF", "C_0603", "0603", "3V3_A", "GND", 28.0, 12.2, "capacitor", "C15849")
+    _add_smd_passive("C_VDDA_HF", "100nF", "C_0603", "0603", "3V3_A", "GND", 28.0, 14.8, "capacitor", "C14663")
 
-    # 4. Zone C — Center MCU (STM32F103C8T6 LQFP-48 @ (34.5, 24.5))
-    mcu_x, mcu_y = 34.5, 24.5
+    # 4. Zone C — Center MCU (STM32F103C8T6 LQFP-48 @ (41.0, 26.2))
+    mcu_x, mcu_y = 41.0, 26.2
     mcu_pads: list[dict[str, Any]] = []
     pin_net_lookup = {pin: net for pin, _, net, _ in STM32_PINOUT}
     coords_12 = [-2.75 + i * 0.50 for i in range(12)]
@@ -728,177 +884,193 @@ def build_board() -> Board:
         mcu_pads.append({"num": str(i), "x": 4.20, "y": py, "w": 1.35, "h": 0.28, "net": pin_net_lookup[i]})
     for i, px in enumerate(reversed(coords_12), start=37):
         mcu_pads.append({"num": str(i), "x": px, "y": -4.20, "w": 0.28, "h": 1.35, "net": pin_net_lookup[i]})
-
     board.footprints.append(
         _make_footprint(
-            "U1",
-            "STM32F103C8T6",
-            "LQFP-48_7x7mm_P0.5mm",
-            mcu_x,
-            mcu_y,
-            mcu_pads,
-            net_map,
-            (-5.10, -5.10, 5.10, 5.10),
-            silk_rect=(-3.40, -3.40, 3.40, 3.40),
-            pin1_dot=(-2.80, -2.80),
+            "U1", "STM32F103C8T6", "LQFP-48_7x7mm_P0.5mm", mcu_x, mcu_y, mcu_pads, net_map,
+            (-5.10, -5.10, 5.10, 5.10), silk_rect=(-3.40, -3.40, 3.40, 3.40), pin1_dot=(-2.80, -2.80),
         )
     )
-    _reg_meta("U1", "mcu", "C8734", "pin1")
+    _reg_meta("U1", "mcu", "C8734", "pin1", height_mm=1.60, body_bbox_mm=(-3.50, -3.50, 3.50, 3.50))
 
-    # HW-010: Crystal Y1 (CL=20pF) + C_HSE1/C_HSE2 = 33pF C0G (CL_eff = 20.5 pF)
-    y1_pads = [
-        {"num": "1", "x": 0.0, "y": -1.85, "w": 2.40, "h": 1.30, "net": "OSC_IN"},
-        {"num": "2", "x": 0.0, "y": 1.85, "w": 2.40, "h": 1.30, "net": "OSC_OUT"},
-    ]
-    board.footprints.append(
-        _make_footprint("Y1", "8MHz", "SMD5032-2P", 26.2, 24.4, y1_pads, net_map, (-1.75, -2.75, 1.75, 2.75), silk_rect=(-1.60, -1.00, 1.60, 1.00))
+    # Y1: HC-49S 8MHz THT crystal (vertical right next to PD0/PD1 OSC_IN/OSC_OUT)
+    _add_tht(
+        "Y1", "8MHz", "Crystal_HC49-U_Vertical_P4.88mm", 31.2, 26.2,
+        tht_footprint(
+            "radial", refdes="Y1", columns=2, pitch_mm=4.88, drill_mm=0.80, land_mm=1.65,
+            lead_mm=0.45, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-5.8, -2.4, 5.8, 2.4), height_mm=3.6, nets=["OSC_IN", "OSC_OUT"], value="8MHz",
+        ),
+        "crystal", vertical=True, tht_family="hc49s_crystal", lead_range_mm=(2.8, 3.8),
     )
-    _reg_meta("Y1", "crystal", "C115962")
-    p, cy, sr = _two_pad("0603", "OSC_IN", "GND")
-    board.footprints.append(_make_footprint("C_HSE1", "33pF", "C_0603", 26.4, 20.1, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_HSE1", "capacitor", "C1663")
-    p, cy, sr = _two_pad("0603", "OSC_OUT", "GND")
-    board.footprints.append(_make_footprint("C_HSE2", "33pF", "C_0603", 26.4, 28.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_HSE2", "capacitor", "C1663")
+    _add_smd_passive("C_HSE1", "33pF", "C_0603", "0603", "OSC_IN", "GND", 31.2, 18.8, "capacitor", "C1663")
+    _add_smd_passive("C_HSE2", "33pF", "C_0603", "0603", "OSC_OUT", "GND", 31.2, 33.8, "capacitor", "C1663")
 
-    p, cy, sr = _two_pad("0603", "3V3", "NRST")
-    board.footprints.append(_make_footprint("R_RST", "10k", "R_0603", 26.4, 31.2, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_RST", "resistor", "C25804")
-    p, cy, sr = _two_pad("0603", "NRST", "GND")
-    board.footprints.append(_make_footprint("C_RST", "100nF", "C_0603", 26.4, 33.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_RST", "capacitor", "C14663")
-    p, cy, sr = _tact_sw_pads("NRST", "GND")
-    board.footprints.append(_make_footprint("SW_RST", "TS-1187A-B-A-B", "SW-SMD-4P", 22.8, 43.2, p, net_map, cy, silk_rect=sr))
-    _reg_meta("SW_RST", "switch", "C318884")
+    _add_smd_passive("R_RST", "10k", "R_0603", "0603", "3V3", "NRST", 35.8, 34.4, "resistor", "C25804")
+    _add_smd_passive("C_RST", "100nF", "C_0603", "0603", "NRST", "GND", 35.8, 36.8, "capacitor", "C14663")
+    # SW_RST: 6x6x5mm 4-pin THT tactile switch (Pins 1+2=NRST, Pins 3+4=GND)
+    _add_tht(
+        "SW_RST", "SW_PUSH_6x6x5", "SW_PUSH_6mm_THT_P6.50x4.50mm", 22.8, 20.6,
+        tht_footprint(
+            "header", refdes="SW_RST", columns=2, pitch_mm=6.50, row_pitch_mm=4.50, numbering="row",
+            drill_mm=1.05, land_mm=1.90, lead_mm=(0.70, 0.30), min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-3.2, -3.2, 3.2, 3.2), height_mm=5.0, nets=["NRST", "NRST", "GND", "GND"], value="SW_PUSH_6x6x5",
+        ),
+        "switch", tht_family="tact_sw_6x6", lead_range_mm=(3.0, 3.8),
+    )
 
-    p, cy, sr = _two_pad("0603", "3V3", "GND")
-    board.footprints.append(_make_footprint("C_VDD1", "100nF", "C_0603", 39.2, 31.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_VDD1", "capacitor", "C14663")
-    p, cy, sr = _two_pad("0603", "3V3", "GND")
-    board.footprints.append(_make_footprint("C_VDD2", "100nF", "C_0603", 42.0, 21.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_VDD2", "capacitor", "C14663")
-    p, cy, sr = _two_pad("0603", "3V3", "GND")
-    board.footprints.append(_make_footprint("C_VDD3", "100nF", "C_0603", 31.4, 17.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_VDD3", "capacitor", "C14663")
-    p, cy, sr = _two_pad("0603", "BOOT0", "GND")
-    board.footprints.append(_make_footprint("R_BOOT0", "10k", "R_0603", 35.6, 17.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_BOOT0", "resistor", "C25804")
-    p, cy, sr = _two_pad("0603", "BOOT1", "GND")
-    board.footprints.append(_make_footprint("R_BOOT1", "10k", "R_0603", 34.5, 31.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_BOOT1", "resistor", "C25804")
+    _add_smd_passive("C_VDD1", "100nF", "C_0603", "0603", "3V3", "GND", 44.4, 33.4, "capacitor", "C14663")
+    _add_smd_passive("C_VDD2", "100nF", "C_0603", "0603", "3V3", "GND", 47.4, 22.6, "capacitor", "C14663", vertical=True)
+    _add_smd_passive("C_VDD3", "100nF", "C_0603", "0603", "3V3", "GND", 37.8, 19.2, "capacitor", "C14663")
+    _add_smd_passive("R_BOOT0", "10k", "R_0603", "0603", "BOOT0", "GND", 42.4, 19.2, "resistor", "C25804")
+    _add_smd_passive("R_BOOT1", "10k", "R_0603", "0603", "BOOT1", "GND", 40.2, 33.4, "resistor", "C25804")
 
-    # 5. Zone D — Top Edge: OLED I2C (4.7k pull-ups for 100kHz default), SWD, UART
-    p, cy = _header_pads(["GND", "3V3", "OLED_SCL", "OLED_SDA"], vertical=False)
-    board.footprints.append(_make_footprint("J_OLED", "HDR_1x04_OLED", "PinHeader_1x04_P2.54mm", 34.0, 4.8, p, net_map, cy))
-    _reg_meta("J_OLED", "connector", "")
-    p, cy, sr = _two_pad("0603", "3V3", "OLED_SCL")
-    board.footprints.append(_make_footprint("R_SCL", "4.7k", "R_0603", 33.0, 10.2, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_SCL", "resistor", "C23162")
-    p, cy, sr = _two_pad("0603", "3V3", "OLED_SDA")
-    board.footprints.append(_make_footprint("R_SDA", "4.7k", "R_0603", 37.2, 10.2, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_SDA", "resistor", "C23162")
+    # 5. Zone D — Top Edge: OLED 1x4P Female Socket, SWD 1x4P Header, UART 1x3P Header
+    _add_tht(
+        "J_OLED", "SOCKET_1x04_OLED", "PinSocket_1x04_P2.54mm", 34.0, 4.2,
+        tht_footprint(
+            "socket", refdes="J_OLED", columns=4, pitch_mm=2.54, drill_mm=1.00, land_mm=1.75,
+            lead_mm=(0.64, 0.40), min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-5.4, -1.5, 5.4, 1.5), height_mm=8.5, nets=["GND", "3V3", "OLED_SCL", "OLED_SDA"], value="SOCKET_1x04_OLED",
+        ),
+        "connector", tht_family="pin_socket_254", lead_range_mm=(2.9, 3.5),
+    )
+    _add_smd_passive("R_SCL", "4.7k", "R_0603", "0603", "3V3", "OLED_SCL", 32.8, 9.6, "resistor", "C23162")
+    _add_smd_passive("R_SDA", "4.7k", "R_0603", "0603", "3V3", "OLED_SDA", 37.2, 9.6, "resistor", "C23162")
 
-    p, cy = _header_pads(["3V3", "SWDIO", "SWCLK", "GND"], vertical=False)
-    board.footprints.append(_make_footprint("J_SWD", "HDR_1x04_SWD", "PinHeader_1x04_P2.54mm", 51.0, 4.8, p, net_map, cy))
-    _reg_meta("J_SWD", "connector", "")
-    p, cy = _header_pads(["UART_TX", "UART_RX", "GND"], vertical=True)
-    board.footprints.append(_make_footprint("J_UART", "HDR_1x03_UART", "PinHeader_1x03_P2.54mm", 65.2, 14.0, p, net_map, cy))
-    _reg_meta("J_UART", "connector", "")
+    _add_tht(
+        "J_SWD", "HDR_1x04_SWD", "PinHeader_1x04_P2.54mm", 52.0, 4.2,
+        tht_footprint(
+            "header", refdes="J_SWD", columns=4, pitch_mm=2.54, drill_mm=1.00, land_mm=1.75,
+            lead_mm=(0.64, 0.64), min_fit_mm=0.08, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-5.2, -1.35, 5.2, 1.35), height_mm=8.5, nets=["3V3", "SWDIO", "SWCLK", "GND"], value="HDR_1x04_SWD",
+        ),
+        "connector", tht_family="pin_header_254", lead_range_mm=(2.8, 3.3),
+    )
+    _add_tht(
+        "J_UART", "HDR_1x03_UART", "PinHeader_1x03_P2.54mm", 80.8, 16.0,
+        tht_footprint(
+            "header", refdes="J_UART", columns=3, pitch_mm=2.54, drill_mm=1.00, land_mm=1.75,
+            lead_mm=(0.64, 0.64), min_fit_mm=0.08, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-3.9, -1.35, 3.9, 1.35), height_mm=8.5, nets=["UART_TX", "UART_RX", "GND"], value="HDR_1x03_UART",
+        ),
+        "connector", vertical=True, tht_family="pin_header_254", lead_range_mm=(2.8, 3.3),
+    )
 
-    # 6. Zone E — Status LEDs (Pad 1 = Cathode, Pad 2 = Anode; HW-004/HW-013) + 4 User Tactile Switches
-    p, cy, sr = _two_pad("0603", "3V3", "LED_RUN_A")
-    board.footprints.append(_make_footprint("R_LED_RUN", "330R", "R_0603", 43.0, 11.4, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_LED_RUN", "resistor", "C23138")
-    p, cy, sr = _two_pad("0805", "LED_RUN", "LED_RUN_A")
-    board.footprints.append(_make_footprint("LED_RUN", "LED_GREEN", "LED_0805", 47.0, 11.4, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
-    _reg_meta("LED_RUN", "led", "C2297", "cathode")
-
-    p, cy, sr = _two_pad("0603", "3V3", "LED_AUTO_A")
-    board.footprints.append(_make_footprint("R_LED_AUTO", "220R", "R_0603", 43.0, 14.4, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_LED_AUTO", "resistor", "C22962")
-    p, cy, sr = _two_pad("0805", "LED_AUTO", "LED_AUTO_A")
-    board.footprints.append(_make_footprint("LED_AUTO", "LED_GREEN", "LED_0805", 47.0, 14.4, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
-    _reg_meta("LED_AUTO", "led", "C2297", "cathode")
-
-    p, cy, sr = _two_pad("0603", "3V3", "LED_DRY_A")
-    board.footprints.append(_make_footprint("R_LED_DRY", "1k", "R_0603", 52.8, 12.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_LED_DRY", "resistor", "C21190")
-    p, cy, sr = _two_pad("0603", "LED_DRY", "LED_DRY_A")
-    board.footprints.append(_make_footprint("LED_DRY", "LED_RED", "LED_0603", 56.6, 12.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-0.8, -0.6)))
-    _reg_meta("LED_DRY", "led", "C2286", "cathode")
+    # 6. Zone E — 5mm THT Status LEDs (Pin 1 = Cathode, Pin 2 = Anode) + 4 THT Tactile Switches (6x6x5mm)
+    for rref, rval, rlcsc, rn1, rn2, rx, ry, lref, lval, ln1, ln2, lx, ly in [
+        ("R_LED_RUN", "330R", "C23138", "3V3", "LED_RUN_A", 50.0, 9.6, "LED_RUN", "LED_GREEN_5mm", "LED_RUN", "LED_RUN_A", 50.0, 14.4),
+        ("R_LED_AUTO", "220R", "C22962", "3V3", "LED_AUTO_A", 58.0, 9.6, "LED_AUTO", "LED_GREEN_5mm", "LED_AUTO", "LED_AUTO_A", 58.0, 14.4),
+        ("R_LED_DRY", "1k", "C21190", "3V3", "LED_DRY_A", 66.0, 9.6, "LED_DRY", "LED_RED_5mm", "LED_DRY", "LED_DRY_A", 66.0, 14.4),
+    ]:
+        _add_smd_passive(rref, rval, "R_0603", "0603", rn1, rn2, rx, ry, "resistor", rlcsc)
+        _add_tht(
+            lref, lval, "LED_D5.0mm_P2.54mm", lx, ly,
+            tht_footprint(
+                "radial", refdes=lref, columns=2, pitch_mm=2.54, drill_mm=0.90, land_mm=1.75,
+                lead_mm=(0.55, 0.55), min_fit_mm=0.05, min_ring_mm=0.25, min_gap_mm=0.25,
+                body_bbox_mm=(-2.9, -2.9, 2.9, 2.9), height_mm=8.7, nets=[ln1, ln2], value=lval,
+            ),
+            "led", pad1_role="cathode", tht_family="led_5mm", lead_range_mm=(2.8, 3.8),
+        )
 
     key_specs = [
-        ("SET", "KEY_SET", 52.2, 21.8, 46.5, 20.6, 46.5, 23.0),
-        ("UP", "KEY_UP", 63.4, 21.8, 57.9, 20.6, 57.9, 23.0),
-        ("DOWN", "KEY_DOWN", 52.2, 29.8, 46.5, 28.6, 46.5, 31.0),
-        ("MANUAL", "KEY_MANUAL", 63.4, 29.8, 57.9, 28.6, 57.9, 31.0),
+        ("SET", "KEY_SET", 59.0, 22.0, 52.0, 20.6, 52.0, 23.2),
+        ("UP", "KEY_UP", 73.0, 22.0, 66.0, 20.6, 66.0, 23.2),
+        ("DOWN", "KEY_DOWN", 59.0, 30.8, 52.0, 29.4, 52.0, 32.0),
+        ("MANUAL", "KEY_MANUAL", 73.0, 30.8, 66.0, 29.4, 66.0, 32.0),
     ]
     for kname, knet, sx, sy, rx, ry, cx, c_y in key_specs:
-        p, cy, sr = _tact_sw_pads(knet, "GND")
-        board.footprints.append(_make_footprint(f"SW_{kname}", "TS-1187A-B-A-B", "SW-SMD-4P", sx, sy, p, net_map, cy, silk_rect=sr))
-        _reg_meta(f"SW_{kname}", "switch", "C318884")
-        p, cy, sr = _two_pad("0603", "3V3", knet)
-        board.footprints.append(_make_footprint(f"R_KEY_{kname}", "10k", "R_0603", rx, ry, p, net_map, cy, silk_rect=sr))
-        _reg_meta(f"R_KEY_{kname}", "resistor", "C25804")
-        p, cy, sr = _two_pad("0603", knet, "GND")
-        board.footprints.append(_make_footprint(f"C_KEY_{kname}", "100nF", "C_0603", cx, c_y, p, net_map, cy, silk_rect=sr))
-        _reg_meta(f"C_KEY_{kname}", "capacitor", "C14663")
+        _add_tht(
+            f"SW_{kname}", "SW_PUSH_6x6x5", "SW_PUSH_6mm_THT_P6.50x4.50mm", sx, sy,
+            tht_footprint(
+                "header", refdes=f"SW_{kname}", columns=2, pitch_mm=6.50, row_pitch_mm=4.50, numbering="row",
+                drill_mm=1.05, land_mm=1.90, lead_mm=(0.70, 0.30), min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+                body_bbox_mm=(-3.2, -3.2, 3.2, 3.2), height_mm=5.0, nets=[knet, knet, "GND", "GND"], value="SW_PUSH_6x6x5",
+            ),
+            "switch", tht_family="tact_sw_6x6", lead_range_mm=(3.0, 3.8),
+        )
+        _add_smd_passive(f"R_KEY_{kname}", "10k", "R_0603", "0603", "3V3", knet, rx, ry, "resistor", "C25804")
+        _add_smd_passive(f"C_KEY_{kname}", "100nF", "C_0603", "0603", knet, "GND", cx, c_y, "capacitor", "C14663")
 
-    # 7. Zone F — Bottom: Active 5V Buzzer Driver + Bottom-Right Pump MOSFET, RC Snubber & Keyed JST-XH
-    bz_pads = [
-        {"num": "1", "type": "thru_hole", "shape": "rect", "x": -3.8, "y": 0.0, "w": 1.80, "h": 1.80, "drill": 1.00, "net": "5V_RAIL"},
-        {"num": "2", "type": "thru_hole", "shape": "circle", "x": 3.8, "y": 0.0, "w": 1.80, "h": 1.80, "drill": 1.00, "net": "BZ_NEG"},
-    ]
-    board.footprints.append(
-        _make_footprint("BZ1", "BUZZER_5V_ACT", "Buzzer_12x9.5mm_P7.6mm", 38.0, 42.2, bz_pads, net_map, (-6.2, -6.2, 6.2, 6.2), silk_rect=(-5.8, -5.8, 5.8, 5.8))
+    # 7. Zone F — Bottom: THT Buzzer Driver (2N7000 + 1N5819 + TMB12A05) + Pump Driver (IRLZ44N + 1N5822 + RC Snubber + LED_PUMP + KF301-2P)
+    _add_tht(
+        "BZ1", "TMB12A05", "Buzzer_12x9.5mm_P7.60mm", 47.0, 51.6,
+        tht_footprint(
+            "radial", refdes="BZ1", columns=2, pitch_mm=7.60, drill_mm=1.00, land_mm=1.90,
+            lead_mm=0.65, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-6.2, -6.2, 6.2, 6.2), height_mm=9.5, nets=["5V_RAIL", "BZ_NEG"], value="TMB12A05",
+        ),
+        "inductive_buzzer", tht_family="buzzer_tmb12a05", lead_range_mm=(3.0, 4.0),
     )
-    _reg_meta("BZ1", "inductive_buzzer", "")
-    p, cy, sr = _two_pad("sma", "5V_RAIL", "BZ_NEG")
-    board.footprints.append(_make_footprint("D_BZ", "SS14", "DO-214AC_SMA", 40.2, 34.4, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
-    _reg_meta("D_BZ", "schottky", "C2480", "cathode")
-    p, cy, sr = _sot23_pads("BZ_GATE", "GND", "BZ_NEG")
-    board.footprints.append(_make_footprint("Q2", "AO3400A", "SOT-23", 29.8, 37.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
-    _reg_meta("Q2", "nmos", "C20917", "pin1")
-    p, cy, sr = _two_pad("0603", "BUZZER_CTRL", "BZ_GATE")
-    board.footprints.append(_make_footprint("R_BZ_G", "100R", "R_0603", 25.8, 37.2, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_BZ_G", "resistor", "C22775")
-    p, cy, sr = _two_pad("0603", "BZ_GATE", "GND")
-    board.footprints.append(_make_footprint("R_BZ_PD", "10k", "R_0603", 25.8, 39.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_BZ_PD", "resistor", "C25804")
+    # D_BZ: DO-41 1N5819 (Pin 1 = Cathode 5V_RAIL, Pin 2 = Anode BZ_NEG)
+    _add_tht(
+        "D_BZ", "1N5819", "D_DO-41_P10.16mm_Horizontal", 46.8, 42.6,
+        tht_footprint(
+            "radial", refdes="D_BZ", columns=2, pitch_mm=10.16, drill_mm=1.00, land_mm=2.00,
+            lead_mm=0.80, min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-5.8, -1.6, 5.8, 1.6), height_mm=3.0, nets=["5V_RAIL", "BZ_NEG"], value="1N5819",
+        ),
+        "schottky", pad1_role="cathode", tht_family="do41_axial", lead_range_mm=(2.8, 3.8),
+    )
+    # Q2: TO-92-3 inline-wide 2N7000 — CRITICAL PINOUT: Pin 1=Source(GND), Pin 2=Gate(BZ_GATE), Pin 3=Drain(BZ_NEG)
+    _add_tht(
+        "Q2", "2N7000", "TO-92-3_Inline_Wide_P2.54mm", 44.2, 37.8,
+        tht_footprint(
+            "header", refdes="Q2", columns=3, pitch_mm=2.54, drill_mm=0.85, land_mm=1.65,
+            lead_mm=(0.48, 0.38), min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-2.6, -2.2, 2.6, 1.8), height_mm=5.2, nets=["GND", "BZ_GATE", "BZ_NEG"], value="2N7000",
+        ),
+        "nmos", pad1_role="pin1", tht_family="to92_2n7000", lead_range_mm=(2.8, 3.5), standoff_mm=2.5,
+    )
+    _add_smd_passive("R_BZ_G", "100R", "R_0603", "0603", "BUZZER_CTRL", "BZ_GATE", 39.2, 38.2, "resistor", "C22775")
+    _add_smd_passive("R_BZ_PD", "10k", "R_0603", "0603", "BZ_GATE", "GND", 39.2, 40.6, "resistor", "C25804")
 
-    # Pump driver Q1 + D_FLY (SS34) + RC snubber (R_SNUB=10R + C_SNUB=10nF, HW-011) + LED_PUMP + keyed JST-XH J_PUMP
-    p, cy, sr = _two_pad("0603", "PUMP_CTRL", "PUMP_GATE")
-    board.footprints.append(_make_footprint("R_GATE", "100R", "R_0603", 46.8, 37.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_GATE", "resistor", "C22775")
-    p, cy, sr = _two_pad("0603", "PUMP_GATE", "GND")
-    board.footprints.append(_make_footprint("R_GPD", "10k", "R_0603", 46.8, 40.2, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_GPD", "resistor", "C25804")
-    p, cy, sr = _sot23_pads("PUMP_GATE", "GND", "PUMP_NEG")
-    board.footprints.append(_make_footprint("Q1", "AO3400A", "SOT-23", 50.8, 39.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.2, 0.8)))
-    _reg_meta("Q1", "nmos", "C20917", "pin1")
-    p, cy, sr = _two_pad("sma", "5V_RAIL", "PUMP_NEG")
-    board.footprints.append(_make_footprint("D_FLY", "SS34", "DO-214AC_SMA", 55.8, 35.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.7)))
-    _reg_meta("D_FLY", "schottky", "C8678", "cathode")
-    p, cy, sr = _two_pad("0805", "5V_RAIL", "SNUB_MID")
-    board.footprints.append(_make_footprint("R_SNUB", "10R", "R_0805", 55.8, 38.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_SNUB", "resistor", "C17415")
-    p, cy, sr = _two_pad("0603", "SNUB_MID", "PUMP_NEG")
-    board.footprints.append(_make_footprint("C_SNUB", "10nF", "C_0603", 55.8, 40.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("C_SNUB", "capacitor", "C57112")
-    p, cy, sr = _two_pad("0603", "5V_RAIL", "LED_PUMP_A")
-    board.footprints.append(_make_footprint("R_LED_PUMP", "1k", "R_0603", 48.8, 44.8, p, net_map, cy, silk_rect=sr))
-    _reg_meta("R_LED_PUMP", "resistor", "C21190")
-    p, cy, sr = _two_pad("0805", "PUMP_NEG", "LED_PUMP_A")
-    board.footprints.append(_make_footprint("LED_PUMP", "LED_YELLOW", "LED_0805", 53.0, 44.8, p, net_map, cy, silk_rect=sr, pin1_dot=(-1.0, -0.8)))
-    _reg_meta("LED_PUMP", "led", "C2296", "cathode")
-    # HW-021: Keyed JST-XH 2.50mm 2-pin pump header
-    p, cy, sr = _jst_xh_2p_pads("5V_RAIL", "PUMP_NEG", vertical=True)
-    board.footprints.append(_make_footprint("J_PUMP", "XH2.54-2P", "JST_XH_B2B-XH-A_1x02_P2.50mm", 63.6, 37.6, p, net_map, cy, silk_rect=sr))
-    _reg_meta("J_PUMP", "pump", "")
+    # Pump Driver: Q1 TO-220-3 IRLZ44N — CRITICAL PINOUT: Pin 1=Gate(PUMP_GATE), Pin 2=Drain(PUMP_NEG), Pin 3=Source(GND)
+    _add_smd_passive("R_GATE", "100R", "R_0603", "0603", "PUMP_CTRL", "PUMP_GATE", 55.6, 36.8, "resistor", "C22775")
+    _add_smd_passive("R_GPD", "10k", "R_0603", "0603", "PUMP_GATE", "GND", 60.2, 36.8, "resistor", "C25804")
+    _add_tht(
+        "Q1", "IRLZ44N", "TO-220-3_Vertical_P2.54mm", 60.8, 41.6,
+        tht_footprint(
+            "header", refdes="Q1", columns=3, pitch_mm=2.54, drill_mm=1.05, land_mm=1.95,
+            lead_mm=(0.81, 0.48), min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-5.2, -2.5, 5.2, 2.3), height_mm=15.5, nets=["PUMP_GATE", "PUMP_NEG", "GND"], value="IRLZ44N",
+        ),
+        "nmos", pad1_role="pin1", tht_family="to220_irlz44n", lead_range_mm=(2.8, 3.5), standoff_mm=3.5,
+    )
+    # D_FLY: DO-27 1N5822 Schottky (Pin 1 = Cathode 5V_RAIL, Pin 2 = Anode PUMP_NEG)
+    _add_tht(
+        "D_FLY", "1N5822", "D_DO-27_P10.16mm_Horizontal", 61.6, 48.0,
+        tht_footprint(
+            "radial", refdes="D_FLY", columns=2, pitch_mm=10.16, drill_mm=1.30, land_mm=2.30,
+            lead_mm=1.15, min_fit_mm=0.10, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-6.0, -2.8, 6.0, 2.8), height_mm=5.5, nets=["5V_RAIL", "PUMP_NEG"], value="1N5822",
+        ),
+        "schottky", pad1_role="cathode", tht_family="do27_axial", lead_range_mm=(2.8, 3.8),
+    )
+    _add_smd_passive("R_SNUB", "10R", "R_0805", "0805", "5V_RAIL", "SNUB_MID", 57.6, 53.0, "resistor", "C17415")
+    _add_smd_passive("C_SNUB", "10nF", "C_0603", "0603", "SNUB_MID", "PUMP_NEG", 61.8, 53.0, "capacitor", "C57112")
+    _add_smd_passive("R_LED_PUMP", "1k", "R_0603", "0603", "5V_RAIL", "LED_PUMP_A", 59.6, 56.2, "resistor", "C21190")
+    _add_tht(
+        "LED_PUMP", "LED_YELLOW_5mm", "LED_D5.0mm_P2.54mm", 66.8, 54.8,
+        tht_footprint(
+            "radial", refdes="LED_PUMP", columns=2, pitch_mm=2.54, drill_mm=0.90, land_mm=1.75,
+            lead_mm=(0.55, 0.55), min_fit_mm=0.05, min_ring_mm=0.25, min_gap_mm=0.25,
+            body_bbox_mm=(-2.9, -2.9, 2.9, 2.9), height_mm=8.7, nets=["PUMP_NEG", "LED_PUMP_A"], value="LED_YELLOW_5mm",
+        ),
+        "led", pad1_role="cathode", tht_family="led_5mm", lead_range_mm=(2.8, 3.8),
+    )
+    # J_PUMP: KF301-2P 5.08mm screw terminal (vertical on right edge: 1=5V_RAIL, 2=PUMP_NEG)
+    _add_tht(
+        "J_PUMP", "KF301-2P", "TerminalBlock_KF301-2P_P5.08mm", 78.8, 43.2,
+        tht_footprint(
+            "terminal", refdes="J_PUMP", columns=2, pitch_mm=5.08, drill_mm=1.30, land_mm=2.40,
+            lead_mm=(0.90, 0.50), min_fit_mm=0.15, min_ring_mm=0.25, min_gap_mm=0.50,
+            body_bbox_mm=(-5.1, -3.8, 5.1, 3.8), height_mm=10.0, nets=["5V_RAIL", "PUMP_NEG"], value="KF301-2P",
+        ),
+        "pump", vertical=True, tht_family="terminal_kf301", lead_range_mm=(3.2, 3.8),
+    )
 
-    # Pre-check SOT-89-3 internal tab bridge metadata (added to traceItems right after SES merge too)
     return board
-
 
 def check_courtyard_overlaps(board: Board) -> list[str]:
     """Verify zero courtyard overlaps and all footprints inside bounds (J_USB mouth may overhang x=0)."""
@@ -1053,7 +1225,7 @@ def add_pdn_stitching_vias(board: Board) -> dict[str, Any]:
     failed_pads: list[str] = []
 
     # High-current / surge pads get 2 parallel GND vias if space allows (D_TVS.2, Q1.2)
-    dual_via_refs = {("D_TVS", "2"), ("Q1", "2")}
+    dual_via_refs = set()
 
     # Dedicated axial fanout inside LQFP-48 U1 empty belly for VDD/VSS pins (0.5mm pitch)
     u1_fp = next((fp for fp in board.footprints if fp.properties.get("Reference") == "U1"), None)
@@ -1176,10 +1348,10 @@ def add_pdn_stitching_vias(board: Board) -> dict[str, Any]:
                         failed_pads.append(f"{ref}.{pnum}({nname}) d={best_d:.2f}mm")
 
     perimeter_pts = [
-        (24.0, 22.0), (24.0, 26.8), (28.5, 22.0), (28.5, 26.8),
-        (18.0, 2.0), (26.0, 2.0), (42.0, 2.0), (58.0, 2.0),
-        (14.0, 48.0), (30.0, 48.0), (46.0, 48.0), (58.0, 48.0),
-        (68.0, 20.0), (68.0, 32.0),
+        (26.0, 21.0), (26.0, 31.0), (35.0, 21.0), (35.0, 31.0),
+        (22.0, 2.0), (43.0, 2.0), (62.0, 2.0), (72.0, 2.0),
+        (24.0, 58.0), (42.0, 58.0), (55.0, 58.0), (72.0, 58.0),
+        (83.0, 26.0), (83.0, 36.0), (2.0, 31.0), (2.0, 49.0),
     ]
     perim_added = 0
     for vx, vy in perimeter_pts:
@@ -1409,8 +1581,8 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
         return kept
 
     # 1. Board title & rev block on top silk + mirrored info on bottom silk
-    _try_place_text("STM32 WATERING V1.1", 35.0, 48.8, h=0.90, w=0.14, offsets=[(0, 0), (-10, 0), (10, 0), (0, -0.4)])
-    _try_place_text("J_USB 5V", 6.0, 15.8, h=0.80, w=0.14, offsets=[(0, 0), (0, -1.0), (1.0, 0)])
+    _try_place_text("STM32 WATERING V2.0", 42.5, 58.6, h=0.90, w=0.14, offsets=[(0, 0), (-10, 0), (10, 0), (0, -0.4)])
+    _try_place_text("J_USB 5V", 5.5, 13.0, h=0.80, w=0.14, offsets=[(0, 0), (0, -1.0), (1.0, 0)])
 
     # 2. Polarity bars, Pin-1 dots & '+' marks on all polarized components, ICs & connectors
     polarity_counts = {"cathode_bars": 0, "pin1_dots": 0, "plus_marks": 0}
@@ -1453,17 +1625,21 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
                     polarity_counts["pin1_dots"] += 1
                     break
 
-        # '+' markers on BZ1, J_PWR_5V, J_PUMP
+        # '+' markers on BZ1, J_PWR_5V, J_PUMP, and all 4 radial electrolytic capacitors (Pin 1 = +)
         if ref == "BZ1":
             plus = build_plus_marker_segments(p1x - 2.2, p1y, size_mm=1.1, width_mm=0.18, layer="F.SilkS")
             _add_safe_segs(plus, f_segs)
             polarity_counts["plus_marks"] += 1
         elif ref == "J_PWR_5V":
-            plus = build_plus_marker_segments(p1x + 2.0, p1y, size_mm=0.9, width_mm=0.16, layer="F.SilkS")
+            plus = build_plus_marker_segments(p1x + 2.2, p1y, size_mm=1.0, width_mm=0.16, layer="F.SilkS")
             _add_safe_segs(plus, f_segs)
             polarity_counts["plus_marks"] += 1
         elif ref == "J_PUMP":
-            plus = build_plus_marker_segments(p1x - 1.9, p1y, size_mm=0.9, width_mm=0.16, layer="F.SilkS")
+            plus = build_plus_marker_segments(p1x - 2.2, p1y, size_mm=1.0, width_mm=0.16, layer="F.SilkS")
+            _add_safe_segs(plus, f_segs)
+            polarity_counts["plus_marks"] += 1
+        elif cat == "cap_elec":
+            plus = build_plus_marker_segments(p1x - 1.85, p1y - 1.4, size_mm=0.9, width_mm=0.16, layer="F.SilkS")
             _add_safe_segs(plus, f_segs)
             polarity_counts["plus_marks"] += 1
 
@@ -1477,21 +1653,23 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
     skipped_refs = []
     # Explicit curated label anchors for key parts (ensures readable, clean silkscreen!)
     curated: dict[str, tuple[float, float, float, float]] = {
-        "U1": (34.5, 24.5, 1.05, 0.0),
-        "U2": (17.8, 20.0, 0.85, 0.0),
-        "J_OLED": (34.0, 2.0, 0.85, 0.0),
-        "J_SOIL": (13.0, 2.0, 0.85, 0.0),
-        "J_SWD": (51.0, 2.0, 0.85, 0.0),
-        "J_UART": (65.2, 8.8, 0.80, 0.0),
-        "J_PWR_5V": (4.6, 30.8, 0.80, 0.0),
-        "J_PUMP": (63.6, 33.4, 0.80, 0.0),
-        "BZ1": (38.0, 39.2, 0.90, 0.0),
-        "Y1": (26.2, 24.4, 0.80, 0.0),
-        "SW_RST": (22.8, 43.2, 0.85, 0.0),
-        "SW_SET": (52.2, 21.8, 0.85, 0.0),
-        "SW_UP": (63.4, 21.8, 0.85, 0.0),
-        "SW_DOWN": (52.2, 29.8, 0.85, 0.0),
-        "SW_MANUAL": (63.4, 29.8, 0.85, 0.0),
+        "U1": (41.0, 26.2, 1.05, 0.0),
+        "U2": (31.2, 40.4, 0.85, 0.0),
+        "J_OLED": (34.0, 1.7, 0.85, 0.0),
+        "J_SOIL": (14.0, 1.7, 0.85, 0.0),
+        "J_SWD": (52.0, 1.7, 0.85, 0.0),
+        "J_UART": (80.8, 10.6, 0.80, 0.0),
+        "J_PWR_5V": (5.2, 34.4, 0.80, 0.0),
+        "J_PUMP": (78.8, 36.4, 0.80, 0.0),
+        "BZ1": (47.0, 48.0, 0.90, 0.0),
+        "Y1": (31.2, 26.2, 0.80, 0.0),
+        "SW_RST": (22.8, 20.6, 0.85, 0.0),
+        "SW_SET": (59.0, 22.0, 0.85, 0.0),
+        "SW_UP": (73.0, 22.0, 0.85, 0.0),
+        "SW_DOWN": (59.0, 30.8, 0.85, 0.0),
+        "SW_MANUAL": (73.0, 30.8, 0.85, 0.0),
+        "Q1": (60.8, 38.6, 0.85, 0.0),
+        "Q2": (44.2, 35.2, 0.80, 0.0),
     }
     for fp in fps_sorted:
         ref = fp.properties.get("Reference", "?")
@@ -1521,12 +1699,14 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
 
     # 4. Connector per-pin labels on F.SilkS (also mirrored on B.SilkS for crystal-clear assembly/wiring!)
     conn_labels = [
-        ("GND 3V3 SCL SDA", 34.0, 7.6, 0.80),
-        ("3V3 SIG GND", 13.0, 7.6, 0.80),
-        ("3V3 DIO CLK GND", 51.0, 7.6, 0.80),
-        ("+5V GND", 5.2, 41.0, 0.80),
-        ("+ P-", 63.6, 41.8, 0.80),
-        ("TX RX GND", 60.4, 14.0, 0.80),
+        ("GND 3V3 SCL SDA", 34.0, 7.1, 0.80),
+        ("3V3 SIG GND", 14.0, 7.1, 0.80),
+        ("3V3 DIO CLK GND", 52.0, 7.1, 0.80),
+        ("+5V GND", 5.2, 47.8, 0.80),
+        ("+ P-", 78.8, 50.0, 0.80),
+        ("TX RX GND", 75.0, 16.0, 0.80),
+        ("G D S", 60.8, 44.8, 0.80),
+        ("S G D", 44.2, 40.2, 0.80),
     ]
     for txt, cx, cy_pos, ch in conn_labels:
         _try_place_text(txt, cx, cy_pos, h=ch, w=0.13, offsets=[(0, 0), (0, 0.9), (0, -0.9), (-1.5, 0), (1.5, 0)])
@@ -1551,12 +1731,13 @@ def build_silkscreen_plan(board: Board) -> tuple[list[StrokeSegment], list[Strok
     b_mask_union = unary_union(b_mask_keepouts) if b_mask_keepouts else ShpPolygon()
 
     b_entries = [
-        ("STM32 AUTO WATERING V1.1  4L JLC04161H-7628", 35.0, 12.5, 1.30),
-        ("J_SOIL: 1=3V3 2=RAW 3=GND", 35.0, 19.5, 1.00),
-        ("J_OLED: 1=GND 2=3V3 3=SCL 4=SDA", 35.0, 24.5, 1.00),
-        ("J_SWD: 1=3V3 2=DIO 3=CLK 4=GND", 35.0, 29.5, 1.00),
-        ("J_UART: 1=TX 2=RX 3=GND  115200", 35.0, 34.5, 1.00),
-        ("J_PWR_5V: 1=+5V 2=GND  J_PUMP: 1=+5V 2=P-", 35.0, 39.5, 0.95),
+        ("STM32 AUTO WATERING V2.0  HIGH-THT 85x60", 42.5, 12.0, 1.25),
+        ("J_SOIL: 1=3V3 2=RAW 3=GND", 42.5, 19.0, 1.00),
+        ("J_OLED: 1=GND 2=3V3 3=SCL 4=SDA", 42.5, 24.0, 1.00),
+        ("J_SWD: 1=3V3 2=DIO 3=CLK 4=GND", 42.5, 29.0, 1.00),
+        ("J_UART: 1=TX 2=RX 3=GND  115200", 42.5, 34.0, 1.00),
+        ("Q1 IRLZ44N: 1=G 2=D 3=S  Q2 2N7000: 1=S 2=G 3=D", 42.5, 40.0, 0.90),
+        ("J_PWR_5V: 1=+5V 2=GND  J_PUMP: 1=+5V 2=P-", 42.5, 46.0, 0.95),
     ]
     for txt, bx, by, bh in b_entries:
         segs = render_text_segments(txt, bx, by, height_mm=bh, stroke_width_mm=0.16, layer="B.SilkS", align="center", valign="center", mirror_x=True, y_down=True)
@@ -1913,19 +2094,53 @@ def self_check_board(board: Board) -> dict[str, Any]:
     }
 
 
+def _board_to_assembly_parts(board: Board) -> list[dict[str, Any]]:
+    parts: list[dict[str, Any]] = []
+    for fp in board.footprints:
+        ref = fp.properties.get("Reference", "")
+        pads = []
+        for pd in fp.pads:
+            pads.append({
+                "num": str(pd.number),
+                "type": pd.type,
+                "shape": pd.shape,
+                "x_rel_mm": float(pd.position.X),
+                "y_rel_mm": float(pd.position.Y),
+                "w_mm": float(pd.size.X),
+                "h_mm": float(pd.size.Y),
+                "drill_mm": float(pd.drill.diameter) if (pd.drill and pd.drill.diameter) else 0.0,
+                "net": pd.net.name if pd.net else "",
+            })
+        bspec = BODY_SPECS.get(ref, {})
+        cy = next((g for g in fp.graphicItems if isinstance(g, FpRect) and g.layer == "F.CrtYd"), None)
+        body = bspec.get("body_bbox_mm")
+        if body is None and cy is not None:
+            body = (float(cy.start.X), float(cy.start.Y), float(cy.end.X), float(cy.end.Y))
+        parts.append({
+            "refdes": ref,
+            "value": fp.properties.get("Value", ""),
+            "footprint_name": fp.entryName,
+            "package": fp.entryName,
+            "pads": pads,
+            "dnp": False,
+            "side": "top",
+            "height_mm": float(bspec.get("height_mm", 0.85)),
+            "standoff_mm": float(bspec.get("standoff_mm", 0.0)),
+            "body_bbox_mm": body or (-0.5, -0.5, 0.5, 0.5),
+            "lcsc": COMPONENT_META.get(ref, {}).get("lcsc", ""),
+        })
+    return parts
+
+
 def write_cpl_csv(board: Board, out_path: Path) -> tuple[int, list[dict[str, Any]], dict[str, Any]]:
-    """Write JLCPCB Pick-and-Place CPL CSV w/ declarative vendor rotation offsets & orientation audit (HW-012 / UP-007)."""
-    skip_refs = {"H1", "H2", "H3", "H4"}
-    raw_rows: list[dict[str, Any]] = []
+    """Partition board via PR #76 split_assembly(); write SMT-only CPL CSV (no THT or MIXED rows)."""
+    parts = _board_to_assembly_parts(board)
+    all_rows: list[dict[str, Any]] = []
     meta_by_ref: dict[str, tuple[str, str]] = {}
     for fp in board.footprints:
         ref = fp.properties.get("Reference", "")
-        if ref in skip_refs:
-            continue
-        val = fp.properties.get("Value", "")
-        pkg = fp.entryName
-        meta_by_ref[ref] = (val, pkg)
-        raw_rows.append(
+        meta_by_ref[ref] = (fp.properties.get("Value", ""), fp.entryName)
+        all_rows.append(
             {
                 "Designator": ref,
                 "Mid X": f"{float(fp.position.X):.3f}mm",
@@ -1934,7 +2149,8 @@ def write_cpl_csv(board: Board, out_path: Path) -> tuple[int, list[dict[str, Any
                 "Layer": "Top",
             }
         )
-    adjusted = apply_cpl_rotation_offsets(raw_rows, COMPONENT_META, JLCPCB_ROTATION_OFFSETS)
+    groups, smt_rows = split_assembly(parts, all_rows)
+    adjusted = apply_cpl_rotation_offsets(smt_rows, COMPONENT_META, JLCPCB_ROTATION_OFFSETS)
     enriched: list[dict[str, Any]] = []
     with out_path.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
@@ -1944,7 +2160,27 @@ def write_cpl_csv(board: Board, out_path: Path) -> tuple[int, list[dict[str, Any
             val, pkg = meta_by_ref.get(ref, ("", ""))
             w.writerow([ref, val, pkg, f"{row['x']:.3f}mm", f"{row['y']:.3f}mm", f"{row['rotation_deg']:.1f}", "Top"])
             enriched.append({"refdes": ref, "val": val, "package": pkg, "x": row["x"], "y": row["y"], "rotation_deg": row["rotation_deg"], "layer": "Top", "applied_offset_deg": row.get("applied_offset_deg", 0.0), "offset_source": row.get("offset_source", "")})
-    return len(enriched), enriched, {"rotation_offset_table": JLCPCB_ROTATION_OFFSETS}
+
+    # Write separate SMT & THT assembly CSV inventories alongside CPL
+    smt_csv = out_path.parent / "bom_smt_jlcpcb.csv"
+    with smt_csv.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Designator", "Value", "Footprint", "Mount", "LCSC"])
+        for item in groups["SMD"] + groups["MIXED"]:
+            w.writerow([item["refdes"], item["value"], item["footprint_name"], mount_type(item), item.get("lcsc", "")])
+    tht_csv = out_path.parent / "bom_tht_hand_solder.csv"
+    with tht_csv.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Designator", "Value", "Footprint", "Mount", "PinCount"])
+        for item in groups["THT"]:
+            pcount = sum(1 for pd in item["pads"] if pd["type"] == "thru_hole")
+            w.writerow([item["refdes"], item["value"], item["footprint_name"], "THT", pcount])
+
+    return len(enriched), enriched, {
+        "rotation_offset_table": JLCPCB_ROTATION_OFFSETS,
+        "assembly_counts": {k: len(v) for k, v in groups.items()},
+        "assembly_groups": {k: [x["refdes"] for x in v] for k, v in groups.items()},
+    }
 
 
 def export_netlist_json(board: Board, out_path: Path) -> dict[str, Any]:
@@ -1971,15 +2207,15 @@ def export_netlist_json(board: Board, out_path: Path) -> dict[str, Any]:
     stm32_pins = [{"pin": pin, "stm32_signal": sig, "net": net, "function": desc} for pin, sig, net, desc in STM32_PINOUT]
     payload = {
         "project": "基于 STM32 的盆栽自动浇水系统设计",
-        "revision": "v1.1",
+        "revision": "v2.0",
         "mcu": "STM32F103C8T6",
         "package": "LQFP-48",
         "stm32_48pin_map": stm32_pins,
         "key_pin_summary": {
             "LED_RUN": "PC13 (Pin 2, active-low)",
             "SOIL_ADC": "PA0 / ADC1_IN0 (Pin 10)",
-            "PUMP_CTRL": "PA1 (Pin 11, active-high -> Q1 AO3400A)",
-            "BUZZER_CTRL": "PB0 (Pin 18, active-high -> Q2 AO3400A)",
+            "PUMP_CTRL": "PA1 (Pin 11, active-high -> Q1 IRLZ44N TO-220-3)",
+            "BUZZER_CTRL": "PB0 (Pin 18, active-high -> Q2 2N7000 TO-92-3)",
             "LED_DRY": "PB1 (Pin 19, active-low)",
             "LED_AUTO": "PB10 (Pin 21, active-low)",
             "KEY_SET": "PB12 (Pin 25, active-low)",
@@ -2056,12 +2292,18 @@ def generate_kicad_sch(board: Board, out_path: Path) -> dict[str, Any]:
                 side = "left" if int(pnum) <= 12 else ("bottom" if int(pnum) <= 24 else ("right" if int(pnum) <= 36 else "top"))
             elif ref == "U2":
                 pname, etype, side = {"1": ("GND", "power_in", "bottom"), "2": ("IN", "power_in", "left"), "3": ("OUT", "power_out", "right")}[pnum]
-            elif ref in ("Q1", "Q2"):
-                pname, etype, side = {"1": ("G", "input", "left"), "2": ("S", "passive", "bottom"), "3": ("D", "passive", "top")}[pnum]
+            elif ref == "Q1":
+                # IRLZ44N TO-220-3: Pin 1=Gate, Pin 2=Drain, Pin 3=Source
+                pname, etype, side = {"1": ("G", "input", "left"), "2": ("D", "passive", "top"), "3": ("S", "passive", "bottom")}[pnum]
+            elif ref == "Q2":
+                # 2N7000 TO-92-3: Pin 1=Source, Pin 2=Gate, Pin 3=Drain
+                pname, etype, side = {"1": ("S", "passive", "bottom"), "2": ("G", "input", "left"), "3": ("D", "passive", "top")}[pnum]
             elif ref == "D_CLAMP":
                 pname, etype, side = {"1": ("A1", "passive", "left"), "2": ("K2", "passive", "right"), "3": ("COM", "passive", "top")}[pnum]
             elif meta.get("category") in ("led", "schottky", "tvs", "diode"):
                 pname, etype, side = ("K", "passive", "left") if pnum == "1" else ("A", "passive", "right")
+            elif meta.get("category") == "cap_elec":
+                pname, etype, side = ("+", "passive", "top") if pnum == "1" else ("-", "passive", "bottom")
             else:
                 pname = pnum
                 etype = "passive" if nname is not None else "no_connect"
@@ -2100,8 +2342,8 @@ def generate_kicad_sch(board: Board, out_path: Path) -> dict[str, Any]:
         sch_comps,
         sch_nets,
         out_path,
-        title="STM32 Potted Plant Auto Watering System (Rev 1.1)",
-        rev="v1.1",
+        title="STM32 Potted Plant Auto Watering System (Rev 2.0 High-THT)",
+        rev="v2.0",
         date="2027-01-02",
         company="Changchun University of Science and Technology",
         project_name="stm32_watering",
@@ -2123,13 +2365,13 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
 
     # Outer title banner — generous clearance above top row y=28.2
     d += elm.Label().at((31.0, 31.6)).label(
-        "STM32F103C8T6 Automatic Potted-Plant Watering System — Complete Circuit Schematic (Rev 1.1)\n"
-        "70.0 × 50.0 mm  |  4-Layer JLC04161H-7628 ENIG  |  76 Electrical Parts  |  CUST Graduation Design (Advisor: Assoc. Prof. Liu Ying)",
+        "STM32F103C8T6 Automatic Potted-Plant Watering System — Complete Circuit Schematic (Rev 2.0 High-THT)\n"
+        "85.0 × 60.0 mm  |  4-Layer JLC04161H-7628 ENIG  |  44 SMD + 1 MIXED + 31 THT  |  CUST Graduation Design (Advisor: Assoc. Prof. Liu Ying)",
         fontsize=11.0, halign="center", valign="center", color="#0f172a",
     )
 
     # ===== [1] Power Input, Per-Input PTC Fuses, Dual SS34 OR-ing, TVS, Bulk (x: 0..20.8, y: 12.2..28.2) =====
-    _frame(d, 0.0, 12.2, 20.8, 28.2, "[1] Dual-5V Input, F1/F2 PTCs, SS34 OR-ing + TVS")
+    _frame(d, 0.0, 12.2, 20.8, 28.2, "[1] Dual-5V Input, RXEF150 PTCs, 1N5822 OR-ing + P6KE6.8A")
     # Order right-side pins bottom-to-top so VBUS sits at TOP, clear of R_CC1/R_CC2 below!
     j_usb = elm.Ic(
         pins=[
@@ -2145,7 +2387,7 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
     # VBUS branch (top) -> F1 -> D_OR_USB -> 5V_RAIL
     d += elm.Line().right(0.9).at(j_usb.VBUS)
     d += elm.Fuse().right(2.2).label("F1 1.5A", loc="top", fontsize=5.6, ofst=0.22)
-    d += elm.Schottky().right(2.2).label("D_OR_USB\nSS34", loc="top", fontsize=5.4, ofst=0.22)
+    d += elm.Schottky().right(2.2).label("D_OR_USB\n1N5822", loc="top", fontsize=5.4, ofst=0.22)
     d += elm.Line().right(0.9).dot()
     or_node = d.here
     # CC1 / CC2 pull-downs cleanly staggered below VBUS
@@ -2162,31 +2404,31 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
             elm.IcPin(name="GND", side="right", pin="2"),
             elm.IcPin(name="+5V", side="right", pin="1"),
         ],
-        pinspacing=1.15, edgepadW=1.15, edgepadH=0.55, label="J_PWR_5V\nXH-2P",
+        pinspacing=1.15, edgepadW=1.15, edgepadH=0.55, label="J_PWR_5V\nKF301-2P",
     ).at((0.8, 15.0)).right()
     d += j_pwr
     d += elm.Line().right(0.6).at(j_pwr.GND)
     d += elm.Ground()
     d += elm.Line().right(1.0).at(j_pwr.absanchors["+5V"])
     d += elm.Fuse().right(2.2).label("F2 1.5A", loc="top", fontsize=5.6, ofst=0.22)
-    d += elm.Schottky().right(2.2).label("D_OR_AUX\nSS34", loc="bot", fontsize=5.4, ofst=0.22)
+    d += elm.Schottky().right(2.2).label("D_OR_AUX\n1N5822", loc="bot", fontsize=5.4, ofst=0.22)
     d += elm.Line().right(0.9)
     d += elm.Line().up().to(or_node)
 
     # 5V_RAIL bus: D_TVS SMBJ6.0A, C_BULK1, C_BULK2, C_BULK_HF
     d += elm.Line().right(1.5).at(or_node).dot().label("5V_RAIL", loc="top", fontsize=6.0, ofst=0.22)
     d.push()
-    d += (tvs := elm.Zener().down(2.1).reverse().label("D_TVS\nSMBJ6.0A", loc="bot", fontsize=5.2, ofst=0.25))
+    d += (tvs := elm.Zener().down(2.1).reverse().label("D_TVS\nP6KE6.8A", loc="bot", fontsize=5.2, ofst=0.25))
     d += elm.Ground().at(tvs.end)
     d.pop()
     d += elm.Line().right(2.1).dot()
     d.push()
-    d += (cb1 := elm.Capacitor().down(2.1).label("C_BULK1\n22uF", loc="bot", fontsize=5.2, ofst=0.22))
+    d += (cb1 := elm.Capacitor().down(2.1).label("C_BULK1\n47uF/16V", loc="bot", fontsize=5.2, ofst=0.22))
     d += elm.Ground().at(cb1.end)
     d.pop()
     d += elm.Line().right(2.1).dot()
     d.push()
-    d += (cb2 := elm.Capacitor().down(2.1).label("C_BULK2\n22uF", loc="bot", fontsize=5.2, ofst=0.22))
+    d += (cb2 := elm.Capacitor().down(2.1).label("C_BULK2\n47uF/16V", loc="bot", fontsize=5.2, ofst=0.22))
     d += elm.Ground().at(cb2.end)
     d.pop()
     d += elm.Line().right(2.1).dot()
@@ -2200,7 +2442,7 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
     _frame(d, 0.0, 1.8, 20.8, 11.2, "[2] BCT2014EJR33-TR 3.3V LDO, VDDA Filter + PWR LED")
     d += elm.Line().at((1.2, 6.8)).right(1.0).label("5V_RAIL", loc="left", fontsize=5.6).dot()
     d.push()
-    d += (cin := elm.Capacitor().down(1.7).label("C_IN\n10uF", loc="bot", fontsize=5.1, ofst=0.2))
+    d += (cin := elm.Capacitor().down(1.7).label("C_IN\n22uF/16V", loc="bot", fontsize=5.1, ofst=0.2))
     d += elm.Ground().at(cin.end)
     d.pop()
     d += elm.Line().right(1.8).dot()
@@ -2221,7 +2463,7 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
     d += elm.Ground().at(u2.GND)
     d += elm.Line().right(1.4).at(u2.OUT).dot().label("3V3", loc="top", fontsize=5.8, ofst=0.22)
     d.push()
-    d += (co := elm.Capacitor().down(1.7).label("C_OUT\n10uF", loc="bot", fontsize=5.1, ofst=0.2))
+    d += (co := elm.Capacitor().down(1.7).label("C_OUT\n22uF/16V", loc="bot", fontsize=5.1, ofst=0.2))
     d += elm.Ground().at(co.end)
     d.pop()
     d += elm.Line().right(1.8).dot()
@@ -2281,7 +2523,7 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
     d += elm.Line().right(2.0).label("SOIL_ADC\n→PA0(10)", loc="right", fontsize=5.4)
 
     # ===== [4] Pump MOSFET Driver, SS34 Flyback, 10R+10nF RC Snubber, LED_PUMP, J_PUMP (x: 0..20.8, y: -17.2..-7.8) =====
-    _frame(d, 0.0, -17.2, 20.8, -7.8, "[4] Pump Driver + SS34 + RC Snubber + LED_PUMP")
+    _frame(d, 0.0, -17.2, 20.8, -7.8, "[4] IRLZ44N Pump Driver + 1N5822 + RC Snubber + LED_PUMP")
     d += elm.Line().at((1.9, -14.2)).right(0.8).label("PUMP_CTRL\nPA1(11)", loc="left", fontsize=5.2)
     d += elm.Resistor().right(2.4).label("R_GATE 100R", loc="top", fontsize=5.0, ofst=0.22)
     d.push()
@@ -2289,13 +2531,13 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
     d += elm.Ground().at(rgpd.end)
     d.pop()
     d += elm.Line().right(0.8)
-    q1 = elm.NFet().anchor("gate").label("Q1\nAO3400A", loc="right", fontsize=5.2)
+    q1 = elm.NFet().anchor("gate").label("Q1\nIRLZ44N", loc="right", fontsize=5.2)
     d += q1
     d += elm.Ground().at(q1.source)
     d += elm.Line().up(0.65).at(q1.drain).dot()
     d += elm.Line().right(2.9).dot().label("PUMP_NEG", loc="top", fontsize=5.0, ofst=0.18)
     d.push()
-    d += (dfly := elm.Schottky().up(1.65).label("D_FLY\nSS34", loc="bot", fontsize=5.0, ofst=0.18))
+    d += (dfly := elm.Schottky().up(1.65).label("D_FLY\n1N5822", loc="bot", fontsize=5.0, ofst=0.18))
     d += elm.Vdd().at(dfly.end).label("5V_RAIL", fontsize=5.2)
     d.pop()
     d += elm.Line().right(2.6).dot()
@@ -2316,7 +2558,7 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
             elm.IcPin(name="+5V", side="left", pin="1"),
             elm.IcPin(name="P-", side="left", pin="2"),
         ],
-        pinspacing=0.9, edgepadW=0.95, edgepadH=0.45, label="J_PUMP\nXH-2P",
+        pinspacing=0.9, edgepadW=0.95, edgepadH=0.45, label="J_PUMP\nKF301-2P",
     ).anchor("P-").right()
     d += j_pump
     d += elm.Line().left(0.6).at(j_pump.absanchors["+5V"]).label("5V_RAIL", loc="left", fontsize=5.1)
@@ -2386,7 +2628,7 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
     d += (ch1 := elm.Capacitor().down(1.5).label("C_HSE1\n33pF", loc="bot", fontsize=5.0, ofst=0.2))
     d += elm.Ground().at(ch1.end)
     d.pop()
-    d += elm.Crystal().right(2.0).label("Y1\n8MHz", loc="top", fontsize=5.3, ofst=0.2)
+    d += elm.Crystal().right(2.0).label("Y1 HC-49S\n8MHz", loc="top", fontsize=5.3, ofst=0.2)
     d.push()
     d += (ch2 := elm.Capacitor().down(1.5).label("C_HSE2\n33pF", loc="bot", fontsize=5.0, ofst=0.2))
     d += elm.Ground().at(ch2.end)
@@ -2415,8 +2657,8 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
         d += (cv := elm.Capacitor().down(1.8).label(f"{cname}\n100nF", loc="bot", fontsize=4.8, ofst=0.22))
         d += elm.Ground().at(cv.end)
 
-    # ===== [7] Active 5V Buzzer Driver + SS14 + BZ1 (x: 41.4..62.0, y: 19.6..28.2) =====
-    _frame(d, 41.4, 19.6, 62.0, 28.2, "[7] Active 5V Buzzer Driver + SS14 + BZ1")
+    # ===== [7] 2N7000 Active Buzzer Driver + 1N5819 + TMB12A05 (x: 41.4..62.0, y: 19.6..28.2) =====
+    _frame(d, 41.4, 19.6, 62.0, 28.2, "[7] 2N7000 Active Buzzer Driver + 1N5819 + TMB12A05")
     d += elm.Line().at((43.8, 22.8)).right(0.8).label("BUZZER_CTRL\nPB0(18)", loc="left", fontsize=5.1)
     d += elm.Resistor().right(2.4).label("R_BZ_G 100R", loc="top", fontsize=5.0, ofst=0.22)
     d.push()
@@ -2424,13 +2666,13 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
     d += elm.Ground().at(rbpd.end)
     d.pop()
     d += elm.Line().right(0.8)
-    q2 = elm.NFet().anchor("gate").label("Q2\nAO3400A", loc="right", fontsize=5.2)
+    q2 = elm.NFet().anchor("gate").label("Q2\n2N7000", loc="right", fontsize=5.2)
     d += q2
     d += elm.Ground().at(q2.source)
     d += elm.Line().up(0.65).at(q2.drain).dot()
     d += elm.Line().right(3.0).dot().label("BZ_NEG", loc="top", fontsize=5.0, ofst=0.18)
     d.push()
-    d += (dbz := elm.Schottky().up(1.65).label("D_BZ\nSS14", loc="bot", fontsize=5.0, ofst=0.18))
+    d += (dbz := elm.Schottky().up(1.65).label("D_BZ\n1N5819", loc="bot", fontsize=5.0, ofst=0.18))
     d += elm.Vdd().at(dbz.end).label("5V_RAIL", fontsize=5.2)
     d.pop()
     d += elm.Line().right(2.3)
@@ -2439,7 +2681,7 @@ def generate_schematic_svg_png(svg_path: Path, png_path: Path) -> None:
             elm.IcPin(name="+", side="left", pin="1"),
             elm.IcPin(name="-", side="left", pin="2"),
         ],
-        pinspacing=0.9, edgepadW=0.95, edgepadH=0.45, label="BZ1\n5V Act",
+        pinspacing=0.9, edgepadW=0.95, edgepadH=0.45, label="BZ1\nTMB12A05",
     ).anchor("-").right()
     d += bz
     d += elm.Line().left(0.6).at(bz.absanchors["+"]).label("5V_RAIL", loc="left", fontsize=5.1)
@@ -2579,7 +2821,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         fr_ok = (unr == 0 and viol == 0)
         fr_bench = RoutingBenchmark(
             engine="fastroute_v0.1.14",
-            board_name="stm32_watering_70x50_v1_1",
+            board_name="stm32_watering_85x60_v2_0",
             success=fr_ok,
             runtime_ms=fr_ms,
             total_nets=total_nets_est,
@@ -2592,7 +2834,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
     else:
         fr_bench = RoutingBenchmark(
             engine="fastroute_v0.1.14",
-            board_name="stm32_watering_70x50_v1_1",
+            board_name="stm32_watering_85x60_v2_0",
             success=False,
             runtime_ms=fr_ms,
             total_nets=total_nets_est,
@@ -2644,7 +2886,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
                     f_unr = max(f_unr, int(m.group(1)))
         free_bench = RoutingBenchmark(
             engine="freerouting_cli_v2.5.0",
-            board_name="stm32_watering_70x50_v1_1",
+            board_name="stm32_watering_85x60_v2_0",
             success=(f_unr == 0),
             runtime_ms=free_ms,
             total_nets=total_nets_est,
@@ -2657,7 +2899,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
     else:
         free_bench = RoutingBenchmark(
             engine="freerouting_cli_v2.5.0",
-            board_name="stm32_watering_70x50_v1_1",
+            board_name="stm32_watering_85x60_v2_0",
             success=False,
             runtime_ms=free_ms,
             total_nets=total_nets_est,
@@ -2678,7 +2920,7 @@ def _run_autorouter_bakeoff(board: Board, workdir: Path) -> tuple[dict[str, Any]
         winner_name, winner_ses = free_bench.engine, free_ses
 
     bakeoff = {
-        "board": "stm32_watering_70x50_v1_1",
+        "board": "stm32_watering_85x60_v2_0",
         "stackup": asdict(STACKUP),
         "selected_winner": winner_name,
         "benchmarks": [asdict(fr_bench), asdict(free_bench)],
@@ -2875,9 +3117,73 @@ def main() -> None:
         ),
     }
 
+    # 11. PR #76 THT assembly access (hand & wave) + lead-budget audit across all THT families
+    asm_parts = _board_to_assembly_parts(verified_board)
+    asm_poses = {
+        fp.properties.get("Reference", ""): (float(fp.position.X), float(fp.position.Y), float(fp.position.angle or 0.0))
+        for fp in verified_board.footprints
+        if not fp.properties.get("Reference", "").startswith("H")
+    }
+    non_mixed_parts = [pt for pt in asm_parts if mount_type(pt) != "MIXED"]
+    tht_hand = audit_access(
+        non_mixed_parts, asm_poses,
+        process="hand", height_limits_mm={"top": 25.0, "bottom": 4.0}, tip_radius_mm=1.2,
+    )
+    tht_wave = audit_access(
+        non_mixed_parts, asm_poses,
+        process="wave", height_limits_mm={"top": 25.0, "bottom": 4.0}, wave_vector_mm=(5.0, 0.0),
+    )
+    bottom_bodies = [pt for pt in asm_parts if pt.get("side") == "bottom" and mount_type(pt) != "NPTH"]
+    j_usb_shell_audit = {
+        "refdes": "J_USB",
+        "mount_type": "MIXED",
+        "pth_shield_tabs": 4,
+        "bottom_obstacles": len(bottom_bodies),
+        "status": "CLEAR" if len(bottom_bodies) == 0 else "REVIEW",
+    }
+
+    family_lead_budgets: dict[str, dict[str, Any]] = {}
+    seen_families: set[str] = set()
+    for ref, tspec in sorted(THT_SPECS.items()):
+        fam = tspec["tht_family"]
+        if fam in seen_families:
+            continue
+        seen_families.add(fam)
+        lb = lead_budget(
+            tspec,
+            board_range=(1.44, 1.76),
+            lead_range=tspec["lead_range_mm"],
+            standoff_range=(0.0, 0.50),
+            protrusion_range=(0.50, 3.00),
+            registration=0.075,
+            drill_plus=0.08,
+            land_loss=0.05,
+            ring_min=0.10,
+        )
+        family_lead_budgets[fam] = {
+            "sample_refdes": ref,
+            "ring_min_mm": round(lb["ring_min_mm"], 4),
+            "protrusion_mm": [round(lb["protrusion_mm"][0], 3), round(lb["protrusion_mm"][1], 3)],
+            "lead_range_mm": list(tspec["lead_range_mm"]),
+            "passed": bool(lb["passed"]),
+        }
+
+    tht_assembly_audit = {
+        "revision": "v2.0",
+        "assembly_counts": cpl_meta["assembly_counts"],
+        "assembly_groups": cpl_meta["assembly_groups"],
+        "mixed_note": "J_USB (TYPE-C-31-M-12) has 12 SMD pads + 4 oval PTH shield tabs + 2 NPTH pegs; excluded from pure-SMD CPL so cpl_orientation_audit passes PR #76 CPL_NON_SMT guard; listed in bom_smt_jlcpcb.csv as MIXED.",
+        "hand_access": tht_hand,
+        "wave_access_5_0": tht_wave,
+        "j_usb_shell_access": j_usb_shell_audit,
+        "lead_budgets": family_lead_budgets,
+        "all_lead_budgets_passed": all(v["passed"] for v in family_lead_budgets.values()),
+    }
+    save_json(OUTDIR / "tht_assembly_audit.json", tht_assembly_audit)
+
     manifest = {
         "project": "基于 STM32 的盆栽自动浇水系统设计",
-        "revision": "v1.1",
+        "revision": "v2.0",
         "board_name": "stm32_watering",
         "dimensions_mm": [BOARD_W, BOARD_H],
         "thickness_mm": 1.6,
@@ -2889,7 +3195,19 @@ def main() -> None:
             "L4_B_Cu": "Signal & return traces (1 oz Cu)",
         },
         "mounting_holes_npth_m3": {"count": 4, "drill_mm": M3_DRILL_MM, "keepout_radius_mm": M3_KEEPOUT_HALF_MM, "coords_mm": MOUNTING_HOLES_MM},
-        "component_count_electrical": cpl_count,
+        "component_count_electrical": cpl_meta["assembly_counts"]["SMD"] + cpl_meta["assembly_counts"]["MIXED"] + cpl_meta["assembly_counts"]["THT"],
+        "smd_count": cpl_meta["assembly_counts"]["SMD"],
+        "mixed_count": cpl_meta["assembly_counts"]["MIXED"],
+        "tht_count": cpl_meta["assembly_counts"]["THT"],
+        "npth_count": cpl_meta["assembly_counts"]["NPTH"],
+        "tht_assembly_summary": {
+            "hand_access_status": tht_hand["status"],
+            "hand_checked_joints": tht_hand["checked_joints"],
+            "hand_issues": len(tht_hand["issues"]),
+            "wave_access_status": tht_wave["status"],
+            "wave_issues": len(tht_wave["issues"]),
+            "all_lead_budgets_passed": tht_assembly_audit["all_lead_budgets_passed"],
+        },
         "component_count_total_footprints": len(verified_board.footprints),
         "net_count": len(netlist_data["nets"]),
         "router_winner": winner_name,
