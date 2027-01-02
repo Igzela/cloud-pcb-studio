@@ -1,5 +1,5 @@
 {
-  "board": "stm32_watering_70x50_v1_1",
+  "board": "stm32_watering_85x60_v2_0",
   "stackup": {
     "id": "JLC04161H-7628",
     "layers": 4,
@@ -25,26 +25,26 @@
   "benchmarks": [
     {
       "engine": "fastroute_v0.1.14",
-      "board_name": "stm32_watering_70x50_v1_1",
+      "board_name": "stm32_watering_85x60_v2_0",
       "success": true,
-      "runtime_ms": 14508.51,
+      "runtime_ms": 1126.73,
       "total_nets": 42,
       "routed_nets": 42,
       "unrouted_nets": 0,
-      "via_count": 32,
-      "total_wirelength_mm": 1272.9307,
+      "via_count": 29,
+      "total_wirelength_mm": 1460.9272,
       "notes": "violations=0, layers=['B.Cu', 'F.Cu'], no_neckdown=POWER_5V/POWER_PUMP"
     },
     {
       "engine": "freerouting_cli_v2.5.0",
-      "board_name": "stm32_watering_70x50_v1_1",
+      "board_name": "stm32_watering_85x60_v2_0",
       "success": false,
-      "runtime_ms": 5526.68,
+      "runtime_ms": 4203.53,
       "total_nets": 42,
-      "routed_nets": 33,
-      "unrouted_nets": 9,
-      "via_count": 30,
-      "total_wirelength_mm": 1177.525,
+      "routed_nets": 37,
+      "unrouted_nets": 5,
+      "via_count": 23,
+      "total_wirelength_mm": 1355.018,
       "notes": "layers=['B.Cu', 'F.Cu'], max_passes=1"
     }
   ]

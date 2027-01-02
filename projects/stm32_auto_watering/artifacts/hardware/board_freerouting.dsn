@@ -25,7 +25,7 @@
       (property (index 3))
     )
     (boundary
-      (rect pcb 0 -50000 70000 0)
+      (rect pcb 0 -60000 85000 0)
     )
     (via Via[0-3]_560:300_um)
     (rule
@@ -37,244 +37,244 @@
   )
   (placement
     (component IMG_H1
-      (place H1 4000 -4000 front 0)
+      (place H1 4500 -4500 front 0)
     )
     (component IMG_H2
-      (place H2 66000 -4000 front 0)
+      (place H2 80500 -4500 front 0)
     )
     (component IMG_H3
-      (place H3 4000 -46000 front 0)
+      (place H3 4500 -55500 front 0)
     )
     (component IMG_H4
-      (place H4 66000 -46000 front 0)
+      (place H4 80500 -55500 front 0)
     )
     (component IMG_J_USB
-      (place J_USB 3200 -22800 front 0)
+      (place J_USB 3200 -20000 front 0)
     )
     (component IMG_R_CC1
-      (place R_CC1 11200 -21400 front 0)
+      (place R_CC1 11600 -18600 front 0)
     )
     (component IMG_R_CC2
-      (place R_CC2 11200 -24000 front 0)
-    )
-    (component IMG_F1
-      (place F1 11600 -26800 front 0)
-    )
-    (component IMG_D_OR_USB
-      (place D_OR_USB 11600 -29800 front 0)
-    )
-    (component IMG_J_PWR_5V
-      (place J_PWR_5V 4600 -35600 front 0)
-    )
-    (component IMG_F2
-      (place F2 11600 -33000 front 0)
-    )
-    (component IMG_D_OR_AUX
-      (place D_OR_AUX 11600 -36000 front 0)
-    )
-    (component IMG_D_TVS
-      (place D_TVS 11600 -40000 front 0)
-    )
-    (component IMG_C_BULK1
-      (place C_BULK1 17600 -34400 front 0)
-    )
-    (component IMG_C_BULK2
-      (place C_BULK2 20600 -34400 front 0)
-    )
-    (component IMG_C_BULK_HF
-      (place C_BULK_HF 17600 -39200 front 0)
-    )
-    (component IMG_U2
-      (place U2 17800 -22000 front 0)
-    )
-    (component IMG_C_IN
-      (place C_IN 17800 -26800 front 0)
-    )
-    (component IMG_C_IN_HF
-      (place C_IN_HF 17800 -29300 front 0)
-    )
-    (component IMG_C_OUT
-      (place C_OUT 21800 -17400 front 0)
-    )
-    (component IMG_C_OUT_HF
-      (place C_OUT_HF 21800 -19800 front 0)
+      (place R_CC2 11600 -21400 front 0)
     )
     (component IMG_R_LED_PWR
-      (place R_LED_PWR 10600 -15800 front 0)
+      (place R_LED_PWR 10200 -13800 front 0)
     )
     (component IMG_LED_PWR
-      (place LED_PWR 14600 -15800 front 0)
+      (place LED_PWR 15600 -13600 front 0)
+    )
+    (component IMG_F1
+      (place F1 18800 -26200 front 0)
+    )
+    (component IMG_D_OR_USB
+      (place D_OR_USB 17800 -32000 front 0)
+    )
+    (component IMG_J_PWR_5V
+      (place J_PWR_5V 5200 -41200 front 0)
+    )
+    (component IMG_D_OR_AUX
+      (place D_OR_AUX 17800 -38600 front 0)
+    )
+    (component IMG_F2
+      (place F2 18800 -44400 front 0)
+    )
+    (component IMG_D_TVS
+      (place D_TVS 17800 -49800 front 0)
+    )
+    (component IMG_C_BULK1
+      (place C_BULK1 13000 -55600 front 0)
+    )
+    (component IMG_C_BULK2
+      (place C_BULK2 19600 -55600 front 0)
+    )
+    (component IMG_C_BULK_HF
+      (place C_BULK_HF 24400 -55600 front 0)
+    )
+    (component IMG_U2
+      (place U2 31200 -42600 front 0)
+    )
+    (component IMG_C_IN
+      (place C_IN 29800 -49400 front 0)
+    )
+    (component IMG_C_IN_HF
+      (place C_IN_HF 29800 -54400 front 0)
+    )
+    (component IMG_C_OUT
+      (place C_OUT 36200 -49400 front 0)
+    )
+    (component IMG_C_OUT_HF
+      (place C_OUT_HF 36200 -54400 front 0)
     )
     (component IMG_J_SOIL
-      (place J_SOIL 13000 -4800 front 0)
+      (place J_SOIL 14000 -4200 front 0)
     )
     (component IMG_R_SOIL_PU
-      (place R_SOIL_PU 9600 -9600 front 0)
+      (place R_SOIL_PU 10800 -9200 front 0)
     )
     (component IMG_R_ADC
-      (place R_ADC 13200 -9600 front 0)
+      (place R_ADC 15000 -9200 front 0)
     )
     (component IMG_C_ADC
-      (place C_ADC 17200 -9600 front 0)
+      (place C_ADC 19200 -9200 front 0)
     )
     (component IMG_D_CLAMP
-      (place D_CLAMP 17200 -12800 front 0)
+      (place D_CLAMP 23600 -9600 front 0)
     )
     (component IMG_FB1
-      (place FB1 22800 -11400 front 0)
+      (place FB1 28000 -9600 front 0)
     )
     (component IMG_C_VDDA
-      (place C_VDDA 26800 -11400 front 0)
+      (place C_VDDA 28000 -12200 front 0)
     )
     (component IMG_C_VDDA_HF
-      (place C_VDDA_HF 26800 -13800 front 0)
+      (place C_VDDA_HF 28000 -14800 front 0)
     )
     (component IMG_U1
-      (place U1 34500 -24500 front 0)
+      (place U1 41000 -26200 front 0)
     )
     (component IMG_Y1
-      (place Y1 26200 -24400 front 0)
+      (place Y1 31200 -26200 front 0)
     )
     (component IMG_C_HSE1
-      (place C_HSE1 26400 -20100 front 0)
+      (place C_HSE1 31200 -18800 front 0)
     )
     (component IMG_C_HSE2
-      (place C_HSE2 26400 -28600 front 0)
+      (place C_HSE2 31200 -33800 front 0)
     )
     (component IMG_R_RST
-      (place R_RST 26400 -31200 front 0)
+      (place R_RST 35800 -34400 front 0)
     )
     (component IMG_C_RST
-      (place C_RST 26400 -33600 front 0)
+      (place C_RST 35800 -36800 front 0)
     )
     (component IMG_SW_RST
-      (place SW_RST 22800 -43200 front 0)
+      (place SW_RST 22800 -20600 front 0)
     )
     (component IMG_C_VDD1
-      (place C_VDD1 39200 -31800 front 0)
+      (place C_VDD1 44400 -33400 front 0)
     )
     (component IMG_C_VDD2
-      (place C_VDD2 42000 -21600 front 0)
+      (place C_VDD2 47400 -22600 front 0)
     )
     (component IMG_C_VDD3
-      (place C_VDD3 31400 -17600 front 0)
+      (place C_VDD3 37800 -19200 front 0)
     )
     (component IMG_R_BOOT0
-      (place R_BOOT0 35600 -17600 front 0)
+      (place R_BOOT0 42400 -19200 front 0)
     )
     (component IMG_R_BOOT1
-      (place R_BOOT1 34500 -31800 front 0)
+      (place R_BOOT1 40200 -33400 front 0)
     )
     (component IMG_J_OLED
-      (place J_OLED 34000 -4800 front 0)
+      (place J_OLED 34000 -4200 front 0)
     )
     (component IMG_R_SCL
-      (place R_SCL 33000 -10200 front 0)
+      (place R_SCL 32800 -9600 front 0)
     )
     (component IMG_R_SDA
-      (place R_SDA 37200 -10200 front 0)
+      (place R_SDA 37200 -9600 front 0)
     )
     (component IMG_J_SWD
-      (place J_SWD 51000 -4800 front 0)
+      (place J_SWD 52000 -4200 front 0)
     )
     (component IMG_J_UART
-      (place J_UART 65200 -14000 front 0)
+      (place J_UART 80800 -16000 front 0)
     )
     (component IMG_R_LED_RUN
-      (place R_LED_RUN 43000 -11400 front 0)
+      (place R_LED_RUN 50000 -9600 front 0)
     )
     (component IMG_LED_RUN
-      (place LED_RUN 47000 -11400 front 0)
+      (place LED_RUN 50000 -14400 front 0)
     )
     (component IMG_R_LED_AUTO
-      (place R_LED_AUTO 43000 -14400 front 0)
+      (place R_LED_AUTO 58000 -9600 front 0)
     )
     (component IMG_LED_AUTO
-      (place LED_AUTO 47000 -14400 front 0)
+      (place LED_AUTO 58000 -14400 front 0)
     )
     (component IMG_R_LED_DRY
-      (place R_LED_DRY 52800 -12800 front 0)
+      (place R_LED_DRY 66000 -9600 front 0)
     )
     (component IMG_LED_DRY
-      (place LED_DRY 56600 -12800 front 0)
+      (place LED_DRY 66000 -14400 front 0)
     )
     (component IMG_SW_SET
-      (place SW_SET 52200 -21800 front 0)
+      (place SW_SET 59000 -22000 front 0)
     )
     (component IMG_R_KEY_SET
-      (place R_KEY_SET 46500 -20600 front 0)
+      (place R_KEY_SET 52000 -20600 front 0)
     )
     (component IMG_C_KEY_SET
-      (place C_KEY_SET 46500 -23000 front 0)
+      (place C_KEY_SET 52000 -23200 front 0)
     )
     (component IMG_SW_UP
-      (place SW_UP 63400 -21800 front 0)
+      (place SW_UP 73000 -22000 front 0)
     )
     (component IMG_R_KEY_UP
-      (place R_KEY_UP 57900 -20600 front 0)
+      (place R_KEY_UP 66000 -20600 front 0)
     )
     (component IMG_C_KEY_UP
-      (place C_KEY_UP 57900 -23000 front 0)
+      (place C_KEY_UP 66000 -23200 front 0)
     )
     (component IMG_SW_DOWN
-      (place SW_DOWN 52200 -29800 front 0)
+      (place SW_DOWN 59000 -30800 front 0)
     )
     (component IMG_R_KEY_DOWN
-      (place R_KEY_DOWN 46500 -28600 front 0)
+      (place R_KEY_DOWN 52000 -29400 front 0)
     )
     (component IMG_C_KEY_DOWN
-      (place C_KEY_DOWN 46500 -31000 front 0)
+      (place C_KEY_DOWN 52000 -32000 front 0)
     )
     (component IMG_SW_MANUAL
-      (place SW_MANUAL 63400 -29800 front 0)
+      (place SW_MANUAL 73000 -30800 front 0)
     )
     (component IMG_R_KEY_MANUAL
-      (place R_KEY_MANUAL 57900 -28600 front 0)
+      (place R_KEY_MANUAL 66000 -29400 front 0)
     )
     (component IMG_C_KEY_MANUAL
-      (place C_KEY_MANUAL 57900 -31000 front 0)
+      (place C_KEY_MANUAL 66000 -32000 front 0)
     )
     (component IMG_BZ1
-      (place BZ1 38000 -42200 front 0)
+      (place BZ1 47000 -51600 front 0)
     )
     (component IMG_D_BZ
-      (place D_BZ 40200 -34400 front 0)
+      (place D_BZ 46800 -42600 front 0)
     )
     (component IMG_Q2
-      (place Q2 29800 -37800 front 0)
+      (place Q2 44200 -37800 front 0)
     )
     (component IMG_R_BZ_G
-      (place R_BZ_G 25800 -37200 front 0)
+      (place R_BZ_G 39200 -38200 front 0)
     )
     (component IMG_R_BZ_PD
-      (place R_BZ_PD 25800 -39600 front 0)
+      (place R_BZ_PD 39200 -40600 front 0)
     )
     (component IMG_R_GATE
-      (place R_GATE 46800 -37600 front 0)
+      (place R_GATE 55600 -36800 front 0)
     )
     (component IMG_R_GPD
-      (place R_GPD 46800 -40200 front 0)
+      (place R_GPD 60200 -36800 front 0)
     )
     (component IMG_Q1
-      (place Q1 50800 -39800 front 0)
+      (place Q1 60800 -41600 front 0)
     )
     (component IMG_D_FLY
-      (place D_FLY 55800 -35800 front 0)
+      (place D_FLY 61600 -48000 front 0)
     )
     (component IMG_R_SNUB
-      (place R_SNUB 55800 -38600 front 0)
+      (place R_SNUB 57600 -53000 front 0)
     )
     (component IMG_C_SNUB
-      (place C_SNUB 55800 -40800 front 0)
+      (place C_SNUB 61800 -53000 front 0)
     )
     (component IMG_R_LED_PUMP
-      (place R_LED_PUMP 48800 -44800 front 0)
+      (place R_LED_PUMP 59600 -56200 front 0)
     )
     (component IMG_LED_PUMP
-      (place LED_PUMP 53000 -44800 front 0)
+      (place LED_PUMP 66800 -54800 front 0)
     )
     (component IMG_J_PUMP
-      (place J_PUMP 63600 -37600 front 0)
+      (place J_PUMP 78800 -43200 front 0)
     )
   )
   (library
@@ -304,37 +304,45 @@
       (pin Rect_T_800x820_um 1 -780 0)
       (pin Rect_T_800x820_um 2 780 0)
     )
+    (image IMG_R_LED_PWR
+      (pin Rect_T_800x820_um 1 -780 0)
+      (pin Rect_T_800x820_um 2 780 0)
+    )
+    (image IMG_LED_PWR
+      (pin Rect_TH_1750x1750_um 1 -1270 0)
+      (pin Circ_TH_1750_um 2 1270 0)
+    )
     (image IMG_F1
-      (pin Rect_T_1150x1650_um 1 -1500 0)
-      (pin Rect_T_1150x1650_um 2 1500 0)
+      (pin Rect_TH_1800x1800_um 1 -2540 0)
+      (pin Circ_TH_1800_um 2 2540 0)
     )
     (image IMG_D_OR_USB
-      (pin Rect_T_1500x1600_um 1 -2150 0)
-      (pin Rect_T_1500x1600_um 2 2150 0)
+      (pin Rect_TH_2300x2300_um 1 -5080 0)
+      (pin Circ_TH_2300_um 2 5080 0)
     )
     (image IMG_J_PWR_5V
-      (pin Rect_TH_1700x1700_um 1 0 1250)
-      (pin Circ_TH_1700_um 2 0 -1250)
-    )
-    (image IMG_F2
-      (pin Rect_T_1150x1650_um 1 -1500 0)
-      (pin Rect_T_1150x1650_um 2 1500 0)
+      (pin Rect_TH_2400x2400_um 1 0 2540)
+      (pin Circ_TH_2400_um 2 0 -2540)
     )
     (image IMG_D_OR_AUX
-      (pin Rect_T_1500x1600_um 1 -2150 0)
-      (pin Rect_T_1500x1600_um 2 2150 0)
+      (pin Rect_TH_2300x2300_um 1 -5080 0)
+      (pin Circ_TH_2300_um 2 5080 0)
+    )
+    (image IMG_F2
+      (pin Rect_TH_1800x1800_um 1 -2540 0)
+      (pin Circ_TH_1800_um 2 2540 0)
     )
     (image IMG_D_TVS
-      (pin Rect_T_1700x2200_um 1 -2250 0)
-      (pin Rect_T_1700x2200_um 2 2250 0)
+      (pin Rect_TH_2000x2000_um 1 -5080 0)
+      (pin Circ_TH_2000_um 2 5080 0)
     )
     (image IMG_C_BULK1
-      (pin Rect_T_1650x1150_um 1 0 1500)
-      (pin Rect_T_1650x1150_um 2 0 -1500)
+      (pin Rect_TH_1650x1650_um 1 -1250 0)
+      (pin Circ_TH_1650_um 2 1250 0)
     )
     (image IMG_C_BULK2
-      (pin Rect_T_1650x1150_um 1 0 1500)
-      (pin Rect_T_1650x1150_um 2 0 -1500)
+      (pin Rect_TH_1650x1650_um 1 -1250 0)
+      (pin Circ_TH_1650_um 2 1250 0)
     )
     (image IMG_C_BULK_HF
       (pin Rect_T_820x800_um 1 0 780)
@@ -347,33 +355,25 @@
       (pin Rect_T_1700x2200_um 2 0 350)
     )
     (image IMG_C_IN
-      (pin Rect_T_1050x1300_um 1 -980 0)
-      (pin Rect_T_1050x1300_um 2 980 0)
+      (pin Rect_TH_1650x1650_um 1 -1250 0)
+      (pin Circ_TH_1650_um 2 1250 0)
     )
     (image IMG_C_IN_HF
       (pin Rect_T_800x820_um 1 -780 0)
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_C_OUT
-      (pin Rect_T_1050x1300_um 1 -980 0)
-      (pin Rect_T_1050x1300_um 2 980 0)
+      (pin Rect_TH_1650x1650_um 1 -1250 0)
+      (pin Circ_TH_1650_um 2 1250 0)
     )
     (image IMG_C_OUT_HF
       (pin Rect_T_800x820_um 1 -780 0)
       (pin Rect_T_800x820_um 2 780 0)
     )
-    (image IMG_R_LED_PWR
-      (pin Rect_T_800x820_um 1 -780 0)
-      (pin Rect_T_800x820_um 2 780 0)
-    )
-    (image IMG_LED_PWR
-      (pin Rect_T_1050x1300_um 1 -980 0)
-      (pin Rect_T_1050x1300_um 2 980 0)
-    )
     (image IMG_J_SOIL
-      (pin Rect_TH_1700x1700_um 1 -2540 0)
-      (pin Circ_TH_1700_um 2 0 0)
-      (pin Circ_TH_1700_um 3 2540 0)
+      (pin Rect_TH_1750x1750_um 1 -2540 0)
+      (pin Circ_TH_1750_um 2 0 0)
+      (pin Circ_TH_1750_um 3 2540 0)
     )
     (image IMG_R_SOIL_PU
       (pin Rect_T_800x820_um 1 -780 0)
@@ -455,8 +455,8 @@
       (pin Rect_T_280x1350_um 48 -2750 4200)
     )
     (image IMG_Y1
-      (pin Rect_T_2400x1300_um 1 0 1850)
-      (pin Rect_T_2400x1300_um 2 0 -1850)
+      (pin Rect_TH_1650x1650_um 1 0 2440)
+      (pin Circ_TH_1650_um 2 0 -2440)
     )
     (image IMG_C_HSE1
       (pin Rect_T_800x820_um 1 -780 0)
@@ -475,18 +475,18 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_SW_RST
-      (pin Rect_T_1200x900_um 1 -2750 1850)
-      (pin Rect_T_1200x900_um 2 2750 1850)
-      (pin Rect_T_1200x900_um 3 -2750 -1850)
-      (pin Rect_T_1200x900_um 4 2750 -1850)
+      (pin Rect_TH_1900x1900_um 1 -3250 2250)
+      (pin Circ_TH_1900_um 2 3250 2250)
+      (pin Circ_TH_1900_um 3 -3250 -2250)
+      (pin Circ_TH_1900_um 4 3250 -2250)
     )
     (image IMG_C_VDD1
       (pin Rect_T_800x820_um 1 -780 0)
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_C_VDD2
-      (pin Rect_T_800x820_um 1 -780 0)
-      (pin Rect_T_800x820_um 2 780 0)
+      (pin Rect_T_820x800_um 1 0 780)
+      (pin Rect_T_820x800_um 2 0 -780)
     )
     (image IMG_C_VDD3
       (pin Rect_T_800x820_um 1 -780 0)
@@ -501,10 +501,10 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_J_OLED
-      (pin Rect_TH_1700x1700_um 1 -3810 0)
-      (pin Circ_TH_1700_um 2 -1270 0)
-      (pin Circ_TH_1700_um 3 1270 0)
-      (pin Circ_TH_1700_um 4 3810 0)
+      (pin Rect_TH_1750x1750_um 1 -3810 0)
+      (pin Circ_TH_1750_um 2 -1270 0)
+      (pin Circ_TH_1750_um 3 1270 0)
+      (pin Circ_TH_1750_um 4 3810 0)
     )
     (image IMG_R_SCL
       (pin Rect_T_800x820_um 1 -780 0)
@@ -515,45 +515,45 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_J_SWD
-      (pin Rect_TH_1700x1700_um 1 -3810 0)
-      (pin Circ_TH_1700_um 2 -1270 0)
-      (pin Circ_TH_1700_um 3 1270 0)
-      (pin Circ_TH_1700_um 4 3810 0)
+      (pin Rect_TH_1750x1750_um 1 -3810 0)
+      (pin Circ_TH_1750_um 2 -1270 0)
+      (pin Circ_TH_1750_um 3 1270 0)
+      (pin Circ_TH_1750_um 4 3810 0)
     )
     (image IMG_J_UART
-      (pin Rect_TH_1700x1700_um 1 0 2540)
-      (pin Circ_TH_1700_um 2 0 0)
-      (pin Circ_TH_1700_um 3 0 -2540)
+      (pin Rect_TH_1750x1750_um 1 0 2540)
+      (pin Circ_TH_1750_um 2 0 0)
+      (pin Circ_TH_1750_um 3 0 -2540)
     )
     (image IMG_R_LED_RUN
       (pin Rect_T_800x820_um 1 -780 0)
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_LED_RUN
-      (pin Rect_T_1050x1300_um 1 -980 0)
-      (pin Rect_T_1050x1300_um 2 980 0)
+      (pin Rect_TH_1750x1750_um 1 -1270 0)
+      (pin Circ_TH_1750_um 2 1270 0)
     )
     (image IMG_R_LED_AUTO
       (pin Rect_T_800x820_um 1 -780 0)
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_LED_AUTO
-      (pin Rect_T_1050x1300_um 1 -980 0)
-      (pin Rect_T_1050x1300_um 2 980 0)
+      (pin Rect_TH_1750x1750_um 1 -1270 0)
+      (pin Circ_TH_1750_um 2 1270 0)
     )
     (image IMG_R_LED_DRY
       (pin Rect_T_800x820_um 1 -780 0)
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_LED_DRY
-      (pin Rect_T_800x820_um 1 -780 0)
-      (pin Rect_T_800x820_um 2 780 0)
+      (pin Rect_TH_1750x1750_um 1 -1270 0)
+      (pin Circ_TH_1750_um 2 1270 0)
     )
     (image IMG_SW_SET
-      (pin Rect_T_1200x900_um 1 -2750 1850)
-      (pin Rect_T_1200x900_um 2 2750 1850)
-      (pin Rect_T_1200x900_um 3 -2750 -1850)
-      (pin Rect_T_1200x900_um 4 2750 -1850)
+      (pin Rect_TH_1900x1900_um 1 -3250 2250)
+      (pin Circ_TH_1900_um 2 3250 2250)
+      (pin Circ_TH_1900_um 3 -3250 -2250)
+      (pin Circ_TH_1900_um 4 3250 -2250)
     )
     (image IMG_R_KEY_SET
       (pin Rect_T_800x820_um 1 -780 0)
@@ -564,10 +564,10 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_SW_UP
-      (pin Rect_T_1200x900_um 1 -2750 1850)
-      (pin Rect_T_1200x900_um 2 2750 1850)
-      (pin Rect_T_1200x900_um 3 -2750 -1850)
-      (pin Rect_T_1200x900_um 4 2750 -1850)
+      (pin Rect_TH_1900x1900_um 1 -3250 2250)
+      (pin Circ_TH_1900_um 2 3250 2250)
+      (pin Circ_TH_1900_um 3 -3250 -2250)
+      (pin Circ_TH_1900_um 4 3250 -2250)
     )
     (image IMG_R_KEY_UP
       (pin Rect_T_800x820_um 1 -780 0)
@@ -578,10 +578,10 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_SW_DOWN
-      (pin Rect_T_1200x900_um 1 -2750 1850)
-      (pin Rect_T_1200x900_um 2 2750 1850)
-      (pin Rect_T_1200x900_um 3 -2750 -1850)
-      (pin Rect_T_1200x900_um 4 2750 -1850)
+      (pin Rect_TH_1900x1900_um 1 -3250 2250)
+      (pin Circ_TH_1900_um 2 3250 2250)
+      (pin Circ_TH_1900_um 3 -3250 -2250)
+      (pin Circ_TH_1900_um 4 3250 -2250)
     )
     (image IMG_R_KEY_DOWN
       (pin Rect_T_800x820_um 1 -780 0)
@@ -592,10 +592,10 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_SW_MANUAL
-      (pin Rect_T_1200x900_um 1 -2750 1850)
-      (pin Rect_T_1200x900_um 2 2750 1850)
-      (pin Rect_T_1200x900_um 3 -2750 -1850)
-      (pin Rect_T_1200x900_um 4 2750 -1850)
+      (pin Rect_TH_1900x1900_um 1 -3250 2250)
+      (pin Circ_TH_1900_um 2 3250 2250)
+      (pin Circ_TH_1900_um 3 -3250 -2250)
+      (pin Circ_TH_1900_um 4 3250 -2250)
     )
     (image IMG_R_KEY_MANUAL
       (pin Rect_T_800x820_um 1 -780 0)
@@ -606,17 +606,17 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_BZ1
-      (pin Rect_TH_1800x1800_um 1 -3800 0)
-      (pin Circ_TH_1800_um 2 3800 0)
+      (pin Rect_TH_1900x1900_um 1 -3800 0)
+      (pin Circ_TH_1900_um 2 3800 0)
     )
     (image IMG_D_BZ
-      (pin Rect_T_1500x1600_um 1 -2150 0)
-      (pin Rect_T_1500x1600_um 2 2150 0)
+      (pin Rect_TH_2000x2000_um 1 -5080 0)
+      (pin Circ_TH_2000_um 2 5080 0)
     )
     (image IMG_Q2
-      (pin Rect_T_850x800_um 1 -950 -1050)
-      (pin Rect_T_850x800_um 2 950 -1050)
-      (pin Rect_T_850x800_um 3 0 1050)
+      (pin Rect_TH_1650x1650_um 1 -2540 0)
+      (pin Circ_TH_1650_um 2 0 0)
+      (pin Circ_TH_1650_um 3 2540 0)
     )
     (image IMG_R_BZ_G
       (pin Rect_T_800x820_um 1 -780 0)
@@ -635,13 +635,13 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_Q1
-      (pin Rect_T_850x800_um 1 -950 -1050)
-      (pin Rect_T_850x800_um 2 950 -1050)
-      (pin Rect_T_850x800_um 3 0 1050)
+      (pin Rect_TH_1950x1950_um 1 -2540 0)
+      (pin Circ_TH_1950_um 2 0 0)
+      (pin Circ_TH_1950_um 3 2540 0)
     )
     (image IMG_D_FLY
-      (pin Rect_T_1500x1600_um 1 -2150 0)
-      (pin Rect_T_1500x1600_um 2 2150 0)
+      (pin Rect_TH_2300x2300_um 1 -5080 0)
+      (pin Circ_TH_2300_um 2 5080 0)
     )
     (image IMG_R_SNUB
       (pin Rect_T_1050x1300_um 1 -980 0)
@@ -656,12 +656,12 @@
       (pin Rect_T_800x820_um 2 780 0)
     )
     (image IMG_LED_PUMP
-      (pin Rect_T_1050x1300_um 1 -980 0)
-      (pin Rect_T_1050x1300_um 2 980 0)
+      (pin Rect_TH_1750x1750_um 1 -1270 0)
+      (pin Circ_TH_1750_um 2 1270 0)
     )
     (image IMG_J_PUMP
-      (pin Rect_TH_1700x1700_um 1 0 1250)
-      (pin Circ_TH_1700_um 2 0 -1250)
+      (pin Rect_TH_2400x2400_um 1 0 2540)
+      (pin Circ_TH_2400_um 2 0 -2540)
     )
     (padstack Via[0-3]_560:300_um
       (shape (circle F.Cu 560))
@@ -696,66 +696,18 @@
       (shape (rect F.Cu -400 -410 400 410))
       (attach off)
     )
-    (padstack Rect_T_1150x1650_um
-      (shape (rect F.Cu -575 -825 575 825))
+    (padstack Rect_TH_1750x1750_um
+      (shape (rect F.Cu -875 -875 875 875))
+      (shape (rect In1.Cu -875 -875 875 875))
+      (shape (rect In2.Cu -875 -875 875 875))
+      (shape (rect B.Cu -875 -875 875 875))
       (attach off)
     )
-    (padstack Rect_T_1500x1600_um
-      (shape (rect F.Cu -750 -800 750 800))
-      (attach off)
-    )
-    (padstack Rect_TH_1700x1700_um
-      (shape (rect F.Cu -850 -850 850 850))
-      (shape (rect In1.Cu -850 -850 850 850))
-      (shape (rect In2.Cu -850 -850 850 850))
-      (shape (rect B.Cu -850 -850 850 850))
-      (attach off)
-    )
-    (padstack Circ_TH_1700_um
-      (shape (circle F.Cu 1700))
-      (shape (circle In1.Cu 1700))
-      (shape (circle In2.Cu 1700))
-      (shape (circle B.Cu 1700))
-      (attach off)
-    )
-    (padstack Rect_T_1700x2200_um
-      (shape (rect F.Cu -850 -1100 850 1100))
-      (attach off)
-    )
-    (padstack Rect_T_1650x1150_um
-      (shape (rect F.Cu -825 -575 825 575))
-      (attach off)
-    )
-    (padstack Rect_T_820x800_um
-      (shape (rect F.Cu -410 -400 410 400))
-      (attach off)
-    )
-    (padstack Rect_T_850x1300_um
-      (shape (rect F.Cu -425 -650 425 650))
-      (attach off)
-    )
-    (padstack Rect_T_1050x1300_um
-      (shape (rect F.Cu -525 -650 525 650))
-      (attach off)
-    )
-    (padstack Rect_T_850x800_um
-      (shape (rect F.Cu -425 -400 425 400))
-      (attach off)
-    )
-    (padstack Rect_T_1350x280_um
-      (shape (rect F.Cu -675 -140 675 140))
-      (attach off)
-    )
-    (padstack Rect_T_280x1350_um
-      (shape (rect F.Cu -140 -675 140 675))
-      (attach off)
-    )
-    (padstack Rect_T_2400x1300_um
-      (shape (rect F.Cu -1200 -650 1200 650))
-      (attach off)
-    )
-    (padstack Rect_T_1200x900_um
-      (shape (rect F.Cu -600 -450 600 450))
+    (padstack Circ_TH_1750_um
+      (shape (circle F.Cu 1750))
+      (shape (circle In1.Cu 1750))
+      (shape (circle In2.Cu 1750))
+      (shape (circle B.Cu 1750))
       (attach off)
     )
     (padstack Rect_TH_1800x1800_um
@@ -772,10 +724,122 @@
       (shape (circle B.Cu 1800))
       (attach off)
     )
+    (padstack Rect_TH_2300x2300_um
+      (shape (rect F.Cu -1150 -1150 1150 1150))
+      (shape (rect In1.Cu -1150 -1150 1150 1150))
+      (shape (rect In2.Cu -1150 -1150 1150 1150))
+      (shape (rect B.Cu -1150 -1150 1150 1150))
+      (attach off)
+    )
+    (padstack Circ_TH_2300_um
+      (shape (circle F.Cu 2300))
+      (shape (circle In1.Cu 2300))
+      (shape (circle In2.Cu 2300))
+      (shape (circle B.Cu 2300))
+      (attach off)
+    )
+    (padstack Rect_TH_2400x2400_um
+      (shape (rect F.Cu -1200 -1200 1200 1200))
+      (shape (rect In1.Cu -1200 -1200 1200 1200))
+      (shape (rect In2.Cu -1200 -1200 1200 1200))
+      (shape (rect B.Cu -1200 -1200 1200 1200))
+      (attach off)
+    )
+    (padstack Circ_TH_2400_um
+      (shape (circle F.Cu 2400))
+      (shape (circle In1.Cu 2400))
+      (shape (circle In2.Cu 2400))
+      (shape (circle B.Cu 2400))
+      (attach off)
+    )
+    (padstack Rect_TH_2000x2000_um
+      (shape (rect F.Cu -1000 -1000 1000 1000))
+      (shape (rect In1.Cu -1000 -1000 1000 1000))
+      (shape (rect In2.Cu -1000 -1000 1000 1000))
+      (shape (rect B.Cu -1000 -1000 1000 1000))
+      (attach off)
+    )
+    (padstack Circ_TH_2000_um
+      (shape (circle F.Cu 2000))
+      (shape (circle In1.Cu 2000))
+      (shape (circle In2.Cu 2000))
+      (shape (circle B.Cu 2000))
+      (attach off)
+    )
+    (padstack Rect_TH_1650x1650_um
+      (shape (rect F.Cu -825 -825 825 825))
+      (shape (rect In1.Cu -825 -825 825 825))
+      (shape (rect In2.Cu -825 -825 825 825))
+      (shape (rect B.Cu -825 -825 825 825))
+      (attach off)
+    )
+    (padstack Circ_TH_1650_um
+      (shape (circle F.Cu 1650))
+      (shape (circle In1.Cu 1650))
+      (shape (circle In2.Cu 1650))
+      (shape (circle B.Cu 1650))
+      (attach off)
+    )
+    (padstack Rect_T_820x800_um
+      (shape (rect F.Cu -410 -400 410 400))
+      (attach off)
+    )
+    (padstack Rect_T_850x1300_um
+      (shape (rect F.Cu -425 -650 425 650))
+      (attach off)
+    )
+    (padstack Rect_T_1700x2200_um
+      (shape (rect F.Cu -850 -1100 850 1100))
+      (attach off)
+    )
+    (padstack Rect_T_850x800_um
+      (shape (rect F.Cu -425 -400 425 400))
+      (attach off)
+    )
+    (padstack Rect_T_1350x280_um
+      (shape (rect F.Cu -675 -140 675 140))
+      (attach off)
+    )
+    (padstack Rect_T_280x1350_um
+      (shape (rect F.Cu -140 -675 140 675))
+      (attach off)
+    )
+    (padstack Rect_TH_1900x1900_um
+      (shape (rect F.Cu -950 -950 950 950))
+      (shape (rect In1.Cu -950 -950 950 950))
+      (shape (rect In2.Cu -950 -950 950 950))
+      (shape (rect B.Cu -950 -950 950 950))
+      (attach off)
+    )
+    (padstack Circ_TH_1900_um
+      (shape (circle F.Cu 1900))
+      (shape (circle In1.Cu 1900))
+      (shape (circle In2.Cu 1900))
+      (shape (circle B.Cu 1900))
+      (attach off)
+    )
+    (padstack Rect_TH_1950x1950_um
+      (shape (rect F.Cu -975 -975 975 975))
+      (shape (rect In1.Cu -975 -975 975 975))
+      (shape (rect In2.Cu -975 -975 975 975))
+      (shape (rect B.Cu -975 -975 975 975))
+      (attach off)
+    )
+    (padstack Circ_TH_1950_um
+      (shape (circle F.Cu 1950))
+      (shape (circle In1.Cu 1950))
+      (shape (circle In2.Cu 1950))
+      (shape (circle B.Cu 1950))
+      (attach off)
+    )
+    (padstack Rect_T_1050x1300_um
+      (shape (rect F.Cu -525 -650 525 650))
+      (attach off)
+    )
   )
   (network
     (net 3V3
-      (pins U2-3 C_OUT-1 C_OUT_HF-1 R_LED_PWR-1 J_SOIL-1 R_SOIL_PU-1 D_CLAMP-2 FB1-1 U1-1 U1-24 U1-36 U1-48 R_RST-1 C_VDD1-1 C_VDD2-1 C_VDD3-1 J_OLED-2 R_SCL-1 R_SDA-1 J_SWD-1 R_LED_RUN-1 R_LED_AUTO-1 R_LED_DRY-1 R_KEY_SET-1 R_KEY_UP-1 R_KEY_DOWN-1 R_KEY_MANUAL-1)
+      (pins R_LED_PWR-1 U2-3 C_OUT-1 C_OUT_HF-1 J_SOIL-1 R_SOIL_PU-1 D_CLAMP-2 FB1-1 U1-1 U1-24 U1-36 U1-48 R_RST-1 C_VDD1-1 C_VDD2-1 C_VDD3-1 J_OLED-2 R_SCL-1 R_SDA-1 J_SWD-1 R_LED_RUN-1 R_LED_AUTO-1 R_LED_DRY-1 R_KEY_SET-1 R_KEY_UP-1 R_KEY_DOWN-1 R_KEY_MANUAL-1)
     )
     (net 3V3_A
       (pins FB1-2 C_VDDA-1 C_VDDA_HF-1 U1-9)
@@ -787,7 +851,7 @@
       (pins J_PWR_5V-1 F2-1)
     )
     (net AUX_FUSED
-      (pins F2-2 D_OR_AUX-2)
+      (pins D_OR_AUX-2 F2-2)
     )
     (net BOOT0
       (pins U1-44 R_BOOT0-1)
@@ -799,7 +863,7 @@
       (pins U1-18 R_BZ_G-1)
     )
     (net BZ_GATE
-      (pins Q2-1 R_BZ_G-2 R_BZ_PD-1)
+      (pins Q2-2 R_BZ_G-2 R_BZ_PD-1)
     )
     (net BZ_NEG
       (pins BZ1-2 D_BZ-2 Q2-3)
@@ -811,7 +875,7 @@
       (pins J_USB-B5 R_CC2-1)
     )
     (net GND
-      (pins J_USB-A1_B12 J_USB-B1_A12 J_USB-S1 J_USB-S2 J_USB-S3 J_USB-S4 R_CC1-2 R_CC2-2 J_PWR_5V-2 D_TVS-2 C_BULK1-2 C_BULK2-2 C_BULK_HF-2 U2-1 C_IN-2 C_IN_HF-2 C_OUT-2 C_OUT_HF-2 LED_PWR-1 J_SOIL-3 C_ADC-2 D_CLAMP-1 C_VDDA-2 C_VDDA_HF-2 U1-8 U1-23 U1-35 U1-47 C_HSE1-2 C_HSE2-2 C_RST-2 SW_RST-3 SW_RST-4 C_VDD1-2 C_VDD2-2 C_VDD3-2 R_BOOT0-2 R_BOOT1-2 J_OLED-1 J_SWD-4 J_UART-3 SW_SET-3 SW_SET-4 C_KEY_SET-2 SW_UP-3 SW_UP-4 C_KEY_UP-2 SW_DOWN-3 SW_DOWN-4 C_KEY_DOWN-2 SW_MANUAL-3 SW_MANUAL-4 C_KEY_MANUAL-2 Q2-2 R_BZ_PD-2 R_GPD-2 Q1-2)
+      (pins J_USB-A1_B12 J_USB-B1_A12 J_USB-S1 J_USB-S2 J_USB-S3 J_USB-S4 R_CC1-2 R_CC2-2 LED_PWR-1 J_PWR_5V-2 D_TVS-2 C_BULK1-2 C_BULK2-2 C_BULK_HF-2 U2-1 C_IN-2 C_IN_HF-2 C_OUT-2 C_OUT_HF-2 J_SOIL-3 C_ADC-2 D_CLAMP-1 C_VDDA-2 C_VDDA_HF-2 U1-8 U1-23 U1-35 U1-47 C_HSE1-2 C_HSE2-2 C_RST-2 SW_RST-3 SW_RST-4 C_VDD1-2 C_VDD2-2 C_VDD3-2 R_BOOT0-2 R_BOOT1-2 J_OLED-1 J_SWD-4 J_UART-3 SW_SET-3 SW_SET-4 C_KEY_SET-2 SW_UP-3 SW_UP-4 C_KEY_UP-2 SW_DOWN-3 SW_DOWN-4 C_KEY_DOWN-2 SW_MANUAL-3 SW_MANUAL-4 C_KEY_MANUAL-2 Q2-1 R_BZ_PD-2 R_GPD-2 Q1-3)
     )
     (net KEY_DOWN
       (pins U1-27 SW_DOWN-1 SW_DOWN-2 R_KEY_DOWN-2 C_KEY_DOWN-1)
@@ -871,7 +935,7 @@
       (pins R_GATE-2 R_GPD-1 Q1-1)
     )
     (net PUMP_NEG
-      (pins Q1-3 D_FLY-2 C_SNUB-2 LED_PUMP-1 J_PUMP-2)
+      (pins Q1-2 D_FLY-2 C_SNUB-2 LED_PUMP-1 J_PUMP-2)
     )
     (net SNUB_MID
       (pins R_SNUB-2 C_SNUB-1)

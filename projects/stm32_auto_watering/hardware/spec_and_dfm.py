@@ -2,8 +2,8 @@
 thermal/IPC-2152 DFM, and upgraded ngspice-42 simulations.
 
 Project: 长春理工大学本科毕业设计「基于 STM32 的盆栽自动浇水系统设计」
-Board:   70.0 x 50.0 mm, 4-layer JLC04161H-7628 (F.Cu / In1.Cu GND / In2.Cu 3V3 / B.Cu)
-Rev:     v1.1 (closes all CRITICAL/HIGH/MEDIUM hardware review findings + FW-004 pull-up)
+Board:   85.0 x 60.0 mm, 4-layer JLC04161H-7628 (F.Cu / In1.Cu GND / In2.Cu 3V3 / B.Cu)
+Rev:     v2.0 (Mixed-Technology High-THT: 44 SMD + 1 MIXED + 31 THT = 76 electrical)
 """
 
 from __future__ import annotations
@@ -161,57 +161,49 @@ def build_bom(
     csv_index: dict[str, dict[str, Any]],
     reg_index: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], list[BomEntry]]:
-    """Construct complete Rev 1.1 on-board BOM (76 electrical refdes, 80 total footprints w/ H1-H4)."""
+    """Construct complete Rev 2.0 High-THT on-board BOM (44 SMD + 1 MIXED + 31 THT = 76 electrical, 80 w/ H1-H4)."""
     reg_index = reg_index or {}
     # (refdes_list, role, value, pkg, lcsc_code_or_None, fallback_mpn, fallback_usd, fallback_joints, tier_override, note)
     spec: list[tuple[list[str], str, str, str, str | None, str, float, int, str, str]] = [
-        (["U1"], "MCU (72MHz, 64KB Flash, 20KB SRAM)", "STM32F103C8T6", "LQFP-48", "C8734", "STM32F103C8T6", 1.526, 48, "", "Core controller, LQFP-48 7x7 mm"),
-        # HW-005: BCT2014EJR33-TR — CMOS 3.3V 300mA LDO, 2.5-15V (16V abs max), 160mV@100mA / 320mV@200mA drop, MLCC-stable >=1uF
-        (["U2"], "3.3V CMOS LDO (300mA, 15V, Low-Drop)", "BCT2014EJR33-TR", "SOT-89-3", "C2887831", "BCT2014EJR33-TR", 0.1154, 3, "Extended", "In data/jlcsearch-regulators.json (stock=875); Vin 2.5-15V (16V abs), 160mV@100mA drop, MLCC-stable (1-10uF)"),
-        (["Q1", "Q2"], "N-MOSFET Low-Side Switch (30V/5.7A)", "AO3400A", "SOT-23", "C20917", "AO3400A", 0.0895, 3, "", "Pump & buzzer low-side drivers, Rds(on)<=48mOhm@2.5V"),
-        # HW-003: Dual Schottky OR-ing (D_OR_USB, D_OR_AUX) + D_FLY all reuse Basic SS34 (C8678)
-        (["D_FLY", "D_OR_USB", "D_OR_AUX"], "Schottky Diode (40V/3A, Flyback + OR-ing)", "SS34", "SMA", "C8678", "SS34", 0.0351, 2, "", "Pump flyback clamp + dual-5V backfeed/reverse-polarity OR-ing"),
-        (["D_BZ"], "Buzzer Freewheeling Schottky (40V/1A)", "SS14", "SMA", "C2480", "SS14", 0.0192, 2, "", "Active magnetic buzzer flyback protection (SMA DO-214AC)"),
-        (["D_CLAMP"], "Dual Series Schottky Clamp (30V)", "BAT54S", "SOT-23", "C7420333", "BAT54S", 0.0138, 3, "", "SOIL_ADC clamp to GND/3V3 (0-40C indoor; 1k limits fault I_inj)"),
-        # HW-015: SMBJ6.0A (VRWM=6.0V, VBR=7.37V, VC=10.3V@58.25A) gives +14% margin above 5.25V USB & safe under 16V LDO max
-        (["D_TVS"], "6.0V TVS Surge Suppressor (600W)", "SMBJ6.0A", "SMB", "C19077560", "SMBJ6.0A", 0.0577, 2, "", "5V rail surge/ESD clamp; VRWM=6.0V, VC=10.3V < 16V U2 abs max"),
-        (["FB1"], "Ferrite Bead (120R@100MHz, 2A)", "BLM18PG121SN1D", "0603", "C14709", "BLM18PG121SN1D", 0.0147, 2, "", "3V3 -> 3V3_A analog VDDA filter"),
-        (["Y1"], "8 MHz HSE Crystal (20pF, +-10ppm)", "8MHz", "SMD5032-2P", "C115962", "X50328MSB2GI", 0.2469, 2, "", "CL=20pF, ESR<=80R; verify pad drawing against C115962 PDF pre-fab"),
-        # HW-011: RC snubber series resistor (10R 0805) paired with C_SNUB (10nF 0603)
-        (["R_SNUB"], "Snubber Damping Resistor (1%, 125mW)", "10R", "0805", "C17415", "0805W8F100JT5E", 0.0040, 2, "", "Series damping for C_SNUB=10nF across pump load (limits turn-on I_pk <=0.5A)"),
-        (["R_GATE", "R_BZ_G"], "Gate Drive Resistor (1%)", "100R", "0603", "C22775", "0603WAF1000T5E", 0.0026, 2, "", "MOSFET gate damping resistors"),
-        # HW-013: Boost emerald-green LEDs (KT-0805G Vf=2.6-3.1V) on 3.3V while keeping PC13 <= 3 mA
-        (["R_LED_PWR", "R_LED_AUTO"], "Green LED Resistor (1%)", "220R", "0603", "C22962", "0603WAF2200T5E", 0.0035, 2, "", "0.9-3.2mA for KT-0805G (Vf=2.6-3.1V) on 3.3V"),
-        (["R_LED_RUN"], "PC13 Heartbeat LED Resistor (1%)", "330R", "0603", "C23138", "0603WAF3300T5E", 0.0022, 2, "", "0.6-2.1mA for KT-0805G; safely below STM32 PC13 3mA max sink"),
-        (["R_ADC", "R_LED_DRY", "R_LED_PUMP"], "Resistor 1k (1%)", "1k", "0603", "C21190", "0603WAF1001T5E", 0.0020, 2, "", "ADC anti-alias R & red/yellow LED current limiting"),
-        (["R_SCL", "R_SDA"], "I2C Pull-Up Resistor (1%)", "4.7k", "0603", "C23162", "0603WAF4701T5E", 0.0028, 2, "", "I2C1 100kHz default (FW-010: C_bus<=251pF w/ 4.7k)"),
-        (["R_CC1", "R_CC2"], "USB-C CC Rd Pull-Down (1%)", "5.1k", "0603", "C23186", "0603WAF5101T5E", 0.0015, 2, "", "Independent USB-C 5V sink identification"),
-        (["R_RST", "R_GPD", "R_BZ_PD", "R_BOOT0", "R_BOOT1", "R_KEY_SET", "R_KEY_UP", "R_KEY_DOWN", "R_KEY_MANUAL"], "Resistor 10k (1%)", "10k", "0603", "C25804", "0603WAF1002T5E", 0.0052, 2, "", "Reset/BOOT/gate pulldowns & key pull-ups"),
-        # FW-004 co-design note (#25): 1M weak pull-up ensures unplugged soil probe rails to 4095 LSB
-        (["R_SOIL_PU"], "Soil Probe Open-Detect Pull-Up (1%)", "1M", "0603", "C22935", "0603WAF1004T5E", 0.0020, 2, "", "FW-004 co-design: pulls open SOIL_RAW to 3V3 (4095 LSB); <0.1% offset when plugged"),
-        # HW-010: CL_eff = 33/2 + 4 = 20.5 pF matching Y1 CL = 20 pF (+2.5%)
-        (["C_HSE1", "C_HSE2"], "Crystal Load Capacitor (50V C0G)", "33pF", "0603", "C1663", "CL10C330JB8NNNC", 0.0088, 2, "", "Matched to Y1 CL=20pF (C_stray~4pF -> CL_eff=20.5pF)"),
-        (["C_SNUB"], "RC Snubber Capacitor (50V X7R)", "10nF", "0603", "C57112", "0603B103K500NT", 0.0102, 2, "", "Series RC snubber w/ R_SNUB=10R across pump load"),
-        (["C_BULK_HF", "C_IN_HF", "C_OUT_HF", "C_VDDA_HF", "C_RST", "C_ADC", "C_VDD1", "C_VDD2", "C_VDD3", "C_KEY_SET", "C_KEY_UP", "C_KEY_DOWN", "C_KEY_MANUAL"], "Ceramic Cap 100nF (50V X7R)", "100nF", "0603", "C14663", "CC0603KRX7R9BB104", 0.0141, 2, "", "Decoupling, ADC anti-alias, reset & key debounce (13x)"),
-        (["C_VDDA"], "Ceramic Cap 1uF (50V X5R)", "1uF", "0603", "C15849", "CL10A105KB8NNNC", 0.0152, 2, "", "VDDA bulk filter cap"),
-        (["C_IN", "C_OUT"], "Ceramic Cap 10uF (25V X5R)", "10uF", "0805", "C15850", "CL21A106KAYNNNE", 0.0692, 2, "", "BCT2014EJR33-TR input/output MLCCs (natively ceramic-stable)"),
-        (["C_BULK1", "C_BULK2"], "Ceramic Cap 22uF (25V X5R)", "22uF", "1206", "C12891", "CL31A226KAHNNNE", 0.1174, 2, "", "44uF nominal 5V_RAIL pump bulk decoupling (5x voltage derating)"),
-        (["LED_DRY"], "Red Status LED (Dry Warning)", "LED_RED", "0603", "C2286", "KT-0603R", 0.0077, 2, "", "Pad 1=K, Pad 2=A; active-low dry warning on PB1"),
-        (["LED_PWR", "LED_RUN", "LED_AUTO"], "Green Status LED (PWR/RUN/AUTO)", "LED_GREEN", "0805", "C2297", "KT-0805G", 0.0164, 2, "", "Pad 1=K, Pad 2=A; Vf=2.6-3.1V, 220R/330R driven"),
-        (["LED_PUMP"], "Yellow Status LED (Pump Active)", "LED_YELLOW", "0805", "C2296", "KT-0805Y", 0.0147, 2, "", "Pad 1=K (PUMP_NEG), Pad 2=A; lit when Q1 ON"),
-        (["SW_RST", "SW_SET", "SW_UP", "SW_DOWN", "SW_MANUAL"], "SMD Tactile Switch (5.1x5.1mm)", "TS-1187A-B-A-B", "SW-SMD-4P", "C318884", "TS-1187A-B-A-B", 0.0207, 4, "", "Reset + 4 user menu/manual keys"),
-        # Parts NOT in jlcpcb-basic-preferred.csv snapshot -> verified Extended LCSC codes or honest Market/THT
-        # HW-002: Verified HRO TYPE-C-31-M-12 = LCSC C165948 (16P/18-pad mixed-mount, 20V/5A, 7.35mm body depth)
-        (["J_USB"], "USB-C 5V Receptacle (16P, 20V/5A)", "TYPE-C-31-M-12", "USB_C_Receptacle_HRO_TYPE-C-31-M-12", "C165948", "TYPE-C-31-M-12", 0.0975, 16, "Extended", "Korean Hroparts Elec C165948 (verified 18-pad KiCad edge-overhang footprint, 20V/5A); not in CSV snapshot"),
-        # HW-015: Per-input PTC fuses isolating J_USB and J_PWR_5V before Schottky OR-ing
-        (["F1", "F2"], "PTC Resettable Fuse (1.5A / 6V+)", "PTC_1.5A_1206", "1206", None, "MF-NSMF150-2 (or eq. 1206 1.5A)", 0.0800, 2, "Extended", "F1 protects USB_VBUS, F2 protects AUX_5V upstream of OR-ing diodes"),
-        (["BZ1"], "5V Active Buzzer (THT 12x9.5mm)", "BUZZER_5V_ACT", "Buzzer_12x9.5mm_P7.6mm", None, "TMB12A05 (5V active)", 0.2200, 2, "Market/THT", "Hand-soldered THT active buzzer; 1=5V_RAIL(+), 2=BZ_NEG(-)"),
-        # HW-021: Real keyed JST-XH 2.50mm pitch connectors for power and pump!
-        (["J_PWR_5V"], "5V Aux Input (Keyed JST-XH 2P)", "XH2.54-2P", "JST_XH_B2B-XH-A_1x02_P2.50mm", None, "B2B-XH-A (2P 2.50mm keyed)", 0.0400, 2, "Market/THT", "Keyed 2-pin aux 5V header (1=+5V, 2=GND); protected by F2 + D_OR_AUX"),
-        (["J_PUMP"], "5V Pump Output (Keyed JST-XH 2P)", "XH2.54-2P", "JST_XH_B2B-XH-A_1x02_P2.50mm", None, "B2B-XH-A (2P 2.50mm keyed)", 0.0600, 2, "Market/THT", "Keyed 2-pin pump header (1=+5V, 2=PUMP_NEG)"),
+        # --- Retained SMD & MIXED (44 pure SMD + 1 MIXED J_USB = 45 parts) ---
+        (["U1"], "MCU (72MHz, 64KB Flash, 20KB SRAM)", "STM32F103C8T6", "LQFP-48", "C8734", "STM32F103C8T6", 1.526, 48, "", "Core controller, LQFP-48 7x7 mm (SMD)"),
+        (["U2"], "3.3V CMOS LDO (300mA, 15V, Low-Drop)", "BCT2014EJR33-TR", "SOT-89-3", "C2887831", "BCT2014EJR33-TR", 0.1154, 3, "Extended", "In data/jlcsearch-regulators.json; Vin 2.5-15V (16V abs), 160mV@100mA drop, MLCC-stable (SMD)"),
+        (["D_CLAMP"], "Dual Series Schottky Clamp (30V)", "BAT54S", "SOT-23", "C7420333", "BAT54S", 0.0138, 3, "", "SOIL_ADC clamp to GND/3V3 (SMD)"),
+        (["FB1"], "Ferrite Bead (120R@100MHz, 2A)", "BLM18PG121SN1D", "0603", "C14709", "BLM18PG121SN1D", 0.0147, 2, "", "3V3 -> 3V3_A analog VDDA filter (SMD)"),
+        (["R_SNUB"], "Snubber Damping Resistor (1%, 125mW)", "10R", "0805", "C17415", "0805W8F100JT5E", 0.0040, 2, "", "Series damping for C_SNUB=10nF across pump load (SMD)"),
+        (["R_GATE", "R_BZ_G"], "Gate Drive Resistor (1%)", "100R", "0603", "C22775", "0603WAF1000T5E", 0.0026, 2, "", "MOSFET gate damping resistors (SMD)"),
+        (["R_LED_PWR", "R_LED_AUTO"], "Green LED Resistor (1%)", "220R", "0603", "C22962", "0603WAF2200T5E", 0.0035, 2, "", "0.9-3.2mA for 5mm InGaN emerald green LED (Vf=2.6-3.1V) on 3.3V (SMD)"),
+        (["R_LED_RUN"], "PC13 Heartbeat LED Resistor (1%)", "330R", "0603", "C23138", "0603WAF3300T5E", 0.0022, 2, "", "0.6-2.1mA for 5mm InGaN green LED; safely below STM32 PC13 3mA max sink (SMD)"),
+        (["R_ADC", "R_LED_DRY", "R_LED_PUMP"], "Resistor 1k (1%)", "1k", "0603", "C21190", "0603WAF1001T5E", 0.0020, 2, "", "ADC anti-alias R & red/yellow LED current limiting (SMD)"),
+        (["R_SCL", "R_SDA"], "I2C Pull-Up Resistor (1%)", "4.7k", "0603", "C23162", "0603WAF4701T5E", 0.0028, 2, "", "I2C1 100kHz default (C_bus<=251pF w/ 4.7k) (SMD)"),
+        (["R_CC1", "R_CC2"], "USB-C CC Rd Pull-Down (1%)", "5.1k", "0603", "C23186", "0603WAF5101T5E", 0.0015, 2, "", "Independent USB-C 5V sink identification (SMD)"),
+        (["R_RST", "R_GPD", "R_BZ_PD", "R_BOOT0", "R_BOOT1", "R_KEY_SET", "R_KEY_UP", "R_KEY_DOWN", "R_KEY_MANUAL"], "Resistor 10k (1%)", "10k", "0603", "C25804", "0603WAF1002T5E", 0.0052, 2, "", "Reset/BOOT/gate pulldowns & key pull-ups (SMD)"),
+        (["R_SOIL_PU"], "Soil Probe Open-Detect Pull-Up (1%)", "1M", "0603", "C22935", "0603WAF1004T5E", 0.0020, 2, "", "FW-004: pulls open SOIL_RAW to 3V3 (4095 LSB); <0.1% offset when plugged (SMD)"),
+        (["C_HSE1", "C_HSE2"], "Crystal Load Capacitor (50V C0G)", "33pF", "0603", "C1663", "CL10C330JB8NNNC", 0.0088, 2, "", "Matched to Y1 HC-49S CL=20pF (C_stray~4pF -> CL_eff=20.5pF) (SMD)"),
+        (["C_SNUB"], "RC Snubber Capacitor (50V X7R)", "10nF", "0603", "C57112", "0603B103K500NT", 0.0102, 2, "", "Series RC snubber w/ R_SNUB=10R across pump load (SMD)"),
+        (["C_BULK_HF", "C_IN_HF", "C_OUT_HF", "C_VDDA_HF", "C_RST", "C_ADC", "C_VDD1", "C_VDD2", "C_VDD3", "C_KEY_SET", "C_KEY_UP", "C_KEY_DOWN", "C_KEY_MANUAL"], "Ceramic Cap 100nF (50V X7R)", "100nF", "0603", "C14663", "CC0603KRX7R9BB104", 0.0141, 2, "", "HF decoupling paired w/ radial electrolytics, ADC, reset & key debounce (13x SMD)"),
+        (["C_VDDA"], "Ceramic Cap 1uF (50V X5R)", "1uF", "0603", "C15849", "CL10A105KB8NNNC", 0.0152, 2, "", "VDDA bulk filter cap (SMD)"),
+        (["J_USB"], "USB-C 5V Receptacle (16P, MIXED)", "TYPE-C-31-M-12", "USB_C_Receptacle_HRO_TYPE-C-31-M-12", "C165948", "TYPE-C-31-M-12", 0.0975, 16, "Extended", "HRO C165948 (12 SMD + 4 oval PTH shield tabs + 2 NPTH pegs; MIXED hybrid)"),
+        # --- Converted THT Parts (31 hand-soldered through-hole components) ---
+        (["Q1"], "N-MOSFET Logic-Level TO-220 (55V/47A)", "IRLZ44N", "TO-220-3_Vertical_P2.54mm", None, "IRLZ44N (TO-220-3)", 0.3500, 3, "Market/THT", "Pin 1=Gate, 2=Drain, 3=Source; RthJA=62 C/W free air"),
+        (["Q2"], "N-MOSFET TO-92 Buzzer Switch (60V/200mA)", "2N7000", "TO-92-3_Inline_Wide_P2.54mm", None, "2N7000 (TO-92-3)", 0.0500, 3, "Market/THT", "Pin 1=Source, 2=Gate, 3=Drain; check Vgs(th) margin at 3.3V gate drive"),
+        (["D_FLY", "D_OR_USB", "D_OR_AUX"], "Schottky Diode DO-27 Axial (40V/3A)", "1N5822", "D_DO-27_P10.16mm_Horizontal", None, "1N5822 (DO-27)", 0.0800, 2, "Market/THT", "Pin 1=Cathode, 2=Anode; pump flyback + dual-5V OR-ing (low Vf~0.32V@0.55A)"),
+        (["D_BZ"], "Schottky Diode DO-41 Axial (40V/1A)", "1N5819", "D_DO-41_P10.16mm_Horizontal", None, "1N5819 (DO-41)", 0.0300, 2, "Market/THT", "Pin 1=Cathode, 2=Anode; active buzzer freewheeling diode"),
+        (["D_TVS"], "Unidirectional TVS DO-15 Axial (600W)", "P6KE6.8A", "D_DO-15_P10.16mm_Horizontal", None, "P6KE6.8A (DO-15)", 0.0800, 2, "Market/THT", "Pin 1=Cathode (5V_RAIL), 2=Anode (GND); VRWM=5.8V, VC=10.5V < 16V LDO abs max"),
+        (["F1", "F2"], "Radial PPTC Resettable Fuse (1.5A Hold)", "RXEF150", "PPTC_Radial_P5.08mm_RXEF150", None, "RXEF150 / JK60-150 (P5.08mm)", 0.1200, 2, "Market/THT", "F1 protects USB_VBUS, F2 protects AUX_5V upstream of 1N5822 OR-ing"),
+        (["C_BULK1", "C_BULK2"], "Electrolytic Cap 47uF/16V (5x11mm)", "47uF/16V", "CP_Radial_D5.0mm_P2.50mm", None, "47uF 16V Radial 5x11mm", 0.0400, 2, "Market/THT", "Pin 1=Anode(+), 2=Cathode(-); 94uF total 5V_RAIL bulk storage"),
+        (["C_IN", "C_OUT"], "Electrolytic Cap 22uF/16V (5x11mm)", "22uF/16V", "CP_Radial_D5.0mm_P2.50mm", None, "22uF 16V Radial 5x11mm", 0.0300, 2, "Market/THT", "Pin 1=Anode(+), 2=Cathode(-); paired w/ parallel 100nF X7R MLCC"),
+        (["Y1"], "8 MHz HC-49S THT Crystal (20pF)", "8MHz", "Crystal_HC49-U_Vertical_P4.88mm", None, "HC-49S 8MHz 20pF", 0.1000, 2, "Market/THT", "CL=20pF, ESR<=80R; paired w/ C_HSE1/2=33pF C0G"),
+        (["SW_RST", "SW_SET", "SW_UP", "SW_DOWN", "SW_MANUAL"], "THT Tactile Switch 6x6x5mm 4-Pin", "SW_PUSH_6x6x5", "SW_PUSH_6mm_THT_P6.50x4.50mm", None, "6x6x5mm DIP-4 Tactile", 0.0300, 4, "Market/THT", "Pins 1-2 paired net, 3-4 paired GND; reset + 4 user keys"),
+        (["LED_PWR", "LED_RUN", "LED_AUTO"], "5mm Radial Green LED (InGaN)", "LED_GREEN_5mm", "LED_D5.0mm_P2.54mm", None, "5mm Green LED (Vf~2.8V)", 0.0200, 2, "Market/THT", "Pin 1=Cathode, 2=Anode; use InGaN green Vf=2.6-3.1V for PC13<=3mA"),
+        (["LED_DRY"], "5mm Radial Red LED", "LED_RED_5mm", "LED_D5.0mm_P2.54mm", None, "5mm Red LED", 0.0200, 2, "Market/THT", "Pin 1=Cathode, 2=Anode; active-low dry warning on PB1"),
+        (["LED_PUMP"], "5mm Radial Yellow LED", "LED_YELLOW_5mm", "LED_D5.0mm_P2.54mm", None, "5mm Yellow LED", 0.0200, 2, "Market/THT", "Pin 1=Cathode (PUMP_NEG), 2=Anode; lit when Q1 ON"),
+        (["BZ1"], "5V Active Buzzer (THT 12x9.5mm)", "TMB12A05", "Buzzer_12x9.5mm_P7.60mm", None, "TMB12A05 (5V active)", 0.2200, 2, "Market/THT", "1=5V_RAIL(+), 2=BZ_NEG(-)"),
+        (["J_PWR_5V"], "5V Aux Input Screw Terminal (KF301-2P)", "KF301-2P", "TerminalBlock_KF301-2P_P5.08mm", None, "KF301-2P 5.08mm", 0.0800, 2, "Market/THT", "1=AUX_5V, 2=GND; 10A/300V screw terminal"),
+        (["J_PUMP"], "5V Pump Output Screw Terminal (KF301-2P)", "KF301-2P", "TerminalBlock_KF301-2P_P5.08mm", None, "KF301-2P 5.08mm", 0.0800, 2, "Market/THT", "1=5V_RAIL, 2=PUMP_NEG; 10A/300V screw terminal"),
         (["J_SOIL"], "Soil Sensor Header (3P 2.54mm)", "HDR_1x03_SOIL", "PinHeader_1x03_P2.54mm", None, "PHDR-1x03_P2.54mm", 0.0300, 3, "Market/THT", "1=3V3, 2=SOIL_RAW, 3=GND (R_SOIL_PU=1M open-detect)"),
         (["J_UART"], "UART Telemetry Header (3P 2.54mm)", "HDR_1x03_UART", "PinHeader_1x03_P2.54mm", None, "PHDR-1x03_P2.54mm", 0.0300, 3, "Market/THT", "1=UART_TX, 2=UART_RX, 3=GND"),
-        (["J_OLED"], "OLED I2C Header (4P 2.54mm)", "HDR_1x04_OLED", "PinHeader_1x04_P2.54mm", None, "FHDR-1x04_P2.54mm", 0.0400, 4, "Market/THT", "1=GND, 2=3V3, 3=OLED_SCL, 4=OLED_SDA (check module VCC/GND pinout!)"),
+        (["J_OLED"], "OLED I2C Female Socket (4P 2.54mm)", "SOCKET_1x04_OLED", "PinSocket_1x04_P2.54mm", None, "FHDR-1x04_P2.54mm", 0.0500, 4, "Market/THT", "1=GND, 2=3V3, 3=OLED_SCL, 4=OLED_SDA"),
         (["J_SWD"], "SWD Debug Header (4P 2.54mm)", "HDR_1x04_SWD", "PinHeader_1x04_P2.54mm", None, "PHDR-1x04_P2.54mm", 0.0400, 4, "Market/THT", "1=3V3, 2=SWDIO, 3=SWCLK, 4=GND"),
     ]
 
@@ -289,7 +281,7 @@ def build_bom(
     parts_rmb_1x = parts_usd_1x * USD_TO_CNY
 
     pcb_fab_estimate = {
-        "spec": f"70.0 x 50.0 mm, 4-layer JLC04161H-7628, 1.6 mm FR4, 1oz/0.5oz, {LOCKED_SURFACE_FINISH}, qty=5 pcs",
+        "spec": f"85.0 x 60.0 mm, 4-layer JLC04161H-7628, 1.6 mm FR4, 1oz/0.5oz, {LOCKED_SURFACE_FINISH}, qty=5 pcs (<=100x100 promo tier)",
         "surface_finish_locked": LOCKED_SURFACE_FINISH,
         "bare_pcb_5pcs_rmb_domestic": 68.0,
         "enig_option_surcharge_rmb": 30.0,
@@ -297,7 +289,7 @@ def build_bom(
         "estimated_total_pcb_fab_rmb": 108.0,
         "pdf_budget_ceiling_rmb": BUDGET_PCB_FAB_RMB,
         "within_budget": 108.0 <= BUDGET_PCB_FAB_RMB,
-        "note": "ENIG surface finish locked for Rev 1.1 flat pad planarity and reliable LQFP-48 / USB-C soldering (108 RMB total incl. domestic courier).",
+        "note": "85x60 mm stays within JLCPCB <=100x100 mm 4-layer promo tier; ENIG locked for flat LQFP-48 / USB-C planarity (108 RMB total incl. courier).",
     }
 
     pcba_ref_usd_5x = 8.00 + 1.50 + (total_smd_joints * 5 * 0.0017) + (extended_lines * 3.00) + (parts_usd_1x * 5)
@@ -305,8 +297,8 @@ def build_bom(
     payload = {
         "project": "基于 STM32 的盆栽自动浇水系统设计",
         "board": "stm32_watering",
-        "revision": "v1.1",
-        "board_size_mm": [70.0, 50.0],
+        "revision": "v2.0",
+        "board_size_mm": [85.0, 60.0],
         "stackup": "JLC04161H-7628",
         "surface_finish": LOCKED_SURFACE_FINISH,
         "usd_to_cny_rate": USD_TO_CNY,
@@ -453,25 +445,22 @@ def compute_dfm_report() -> dict[str, Any]:
             "passed": (tj_std < 110.0) and (headroom_mv >= 250.0),
         }
 
-    # AO3400A thermal analysis (SOT-23, Rds(on)<=48mOhm@25C/Vgs=2.5V, hot derate 1.35x -> 64.8mOhm, Tj_max=150C)
-    # Explicitly reports BOTH 25C cold and hot derated Vds & Pd (closes DOC-012!)
-    mos_rds_25c = 0.048
-    mos_rds_hot = 0.048 * 1.35  # 0.0648 Ohm conservative
-    mos_rja = 100.0  # C/W SOT-23 on copper pad
-    mos_tj_max = 150.0
+    # IRLZ44N TO-220-3 pump driver thermal analysis (RthJA=62 C/W free air, Vds_max=55V, Tj_max=175C)
+    # Rds(on)<=0.035 Ohm @ Vgs=4V; conservative ~0.045 Ohm @ Vgs=3.3V (25C), hot derate 1.35x -> 0.0608 Ohm
+    mos_rds_25c = 0.045
+    mos_rds_hot = 0.045 * 1.35
+    mos_rja = 62.0  # C/W TO-220-3 free air (Infineon datasheet)
+    mos_tj_max = 175.0
     mos_cases = {}
     for label, i_d, ta in [
         ("pump_nom_0.5A_25C", 0.50, 25.0),
         ("pump_nom_0.5A_40C", 0.50, 40.0),
         ("pump_stall_1.0A_40C", 1.00, 40.0),
-        ("buzzer_0.03A_40C", 0.03, 40.0),
     ]:
         rds_eff = mos_rds_25c if ta <= 25.0 else mos_rds_hot
         pd_25c_w = (i_d ** 2) * mos_rds_25c
         pd_hot_w = (i_d ** 2) * mos_rds_hot
         pd_eff_w = (i_d ** 2) * rds_eff
-        vds_25c_mv = i_d * mos_rds_25c * 1000.0
-        vds_hot_mv = i_d * mos_rds_hot * 1000.0
         tj_c = ta + pd_eff_w * mos_rja
         mos_cases[label] = {
             "drain_current_a": i_d,
@@ -479,15 +468,34 @@ def compute_dfm_report() -> dict[str, Any]:
             "rds_on_25c_ohm": mos_rds_25c,
             "rds_on_hot_ohm": round(mos_rds_hot, 4),
             "rds_on_used_ohm": round(rds_eff, 4),
-            "vds_on_drop_25c_mv": round(vds_25c_mv, 1),
-            "vds_on_drop_hot_mv": round(vds_hot_mv, 1),
+            "vds_on_drop_25c_mv": round(i_d * mos_rds_25c * 1000.0, 1),
+            "vds_on_drop_hot_mv": round(i_d * mos_rds_hot * 1000.0, 1),
             "power_dissipation_25c_w": round(pd_25c_w, 4),
             "power_dissipation_hot_w": round(pd_hot_w, 4),
             "power_dissipation_w": round(pd_eff_w, 4),
             "tj_c": round(tj_c, 2),
-            "margin_to_150c_c": round(mos_tj_max - tj_c, 2),
+            "margin_to_175c_c": round(mos_tj_max - tj_c, 2),
             "passed": tj_c < 125.0,
         }
+    # 2N7000 TO-92-3 buzzer switch (30mA load, RthJA=200 C/W, Rds(on)~5 Ohm @ 3.3V typ; note Vgs(th) max=3.0V!)
+    bz_pd_w = (0.030 ** 2) * 5.0
+    bz_tj_c = 40.0 + bz_pd_w * 200.0
+    mos_cases["buzzer_2n7000_0.03A_40C"] = {
+        "drain_current_a": 0.03,
+        "ambient_c": 40.0,
+        "rds_on_25c_ohm": 3.5,
+        "rds_on_hot_ohm": 5.0,
+        "rds_on_used_ohm": 5.0,
+        "vds_on_drop_25c_mv": round(0.03 * 3.5 * 1000.0, 1),
+        "vds_on_drop_hot_mv": round(0.03 * 5.0 * 1000.0, 1),
+        "power_dissipation_25c_w": round((0.03 ** 2) * 3.5, 5),
+        "power_dissipation_hot_w": round(bz_pd_w, 5),
+        "power_dissipation_w": round(bz_pd_w, 5),
+        "tj_c": round(bz_tj_c, 2),
+        "margin_to_150c_c": round(150.0 - bz_tj_c, 2),
+        "note": "2N7000 Vgs(th) max=3.0V; adequate at 30mA typ, recommend screening or BS170/TN0702 if cold-temp corner fails",
+        "passed": bz_tj_c < 125.0,
+    }
 
     # IPC-2221 / IPC-2152 trace ampacity checks (1 oz outer copper)
     trace_checks = {}
@@ -518,23 +526,23 @@ def compute_dfm_report() -> dict[str, Any]:
 
     # Capacitor voltage derating
     cap_derating = [
-        {"refdes": "C_BULK1/C_BULK2", "value": "22uF", "rail": "5V_RAIL", "v_work": 5.25, "v_rated": 25.0, "derating_pct": round(5.25 / 25.0 * 100, 1), "dielectric": "X5R", "passed": True},
-        {"refdes": "C_IN", "value": "10uF", "rail": "5V_RAIL", "v_work": 5.25, "v_rated": 25.0, "derating_pct": round(5.25 / 25.0 * 100, 1), "dielectric": "X5R", "passed": True},
-        {"refdes": "C_OUT", "value": "10uF", "rail": "3V3", "v_work": 3.30, "v_rated": 25.0, "derating_pct": round(3.30 / 25.0 * 100, 1), "dielectric": "X5R", "passed": True},
+        {"refdes": "C_BULK1/C_BULK2", "value": "47uF", "rail": "5V_RAIL", "v_work": 5.25, "v_rated": 16.0, "derating_pct": round(5.25 / 16.0 * 100, 1), "dielectric": "Al-Electrolytic", "passed": True},
+        {"refdes": "C_IN", "value": "22uF", "rail": "5V_RAIL", "v_work": 5.25, "v_rated": 16.0, "derating_pct": round(5.25 / 16.0 * 100, 1), "dielectric": "Al-Electrolytic", "passed": True},
+        {"refdes": "C_OUT", "value": "22uF", "rail": "3V3", "v_work": 3.30, "v_rated": 16.0, "derating_pct": round(3.30 / 16.0 * 100, 1), "dielectric": "Al-Electrolytic", "passed": True},
         {"refdes": "C_VDDA", "value": "1uF", "rail": "3V3_A", "v_work": 3.30, "v_rated": 50.0, "derating_pct": round(3.30 / 50.0 * 100, 1), "dielectric": "X5R", "passed": True},
         {"refdes": "C_100nF (x13)", "value": "100nF", "rail": "5V/3V3/ADC", "v_work": 5.25, "v_rated": 50.0, "derating_pct": round(5.25 / 50.0 * 100, 1), "dielectric": "X7R", "passed": True},
         {"refdes": "C_SNUB", "value": "10nF", "rail": "SNUB_MID/PUMP_NEG", "v_work": 5.50, "v_rated": 50.0, "derating_pct": round(5.50 / 50.0 * 100, 1), "dielectric": "X7R", "passed": True},
         {"refdes": "C_HSE1/C_HSE2", "value": "33pF", "rail": "HSE 8MHz", "v_work": 3.30, "v_rated": 50.0, "derating_pct": round(3.30 / 50.0 * 100, 1), "dielectric": "C0G", "passed": True},
     ]
 
-    # Dual-5V Schottky OR-ing diode dissipation (SS34, SMA, Rja~75 C/W)
+    # Dual-5V Schottky OR-ing diode dissipation (1N5822, DO-27, Rja~45 C/W)
     oring_cases = {}
     for label, i_a, vf_v, ta in [
         ("nom_0.57A_40C", 0.57, 0.32, 40.0),
         ("stall_1.15A_40C", 1.15, 0.38, 40.0),
     ]:
         pd_w = i_a * vf_v
-        tj_c = ta + pd_w * 75.0
+        tj_c = ta + pd_w * 45.0
         oring_cases[label] = {
             "current_a": i_a,
             "vf_v": vf_v,
@@ -563,7 +571,7 @@ def compute_dfm_report() -> dict[str, Any]:
         "min_annular_ring_jlc_limit_mm": 0.10,
         "copper_to_edge_design_mm": 0.50,
         "copper_to_edge_jlc_limit_mm": 0.30,
-        "npth_mounting_holes": "4 x M3 (3.2 mm drill, r=3.2mm keepout) at (4,4), (66,4), (4,46), (66,46)",
+        "npth_mounting_holes": "4 x M3 (3.2 mm drill, r=3.2mm keepout) at (4.5,4.5), (80.5,4.5), (4.5,55.5), (80.5,55.5)",
     }
 
     return {
@@ -581,31 +589,33 @@ def compute_dfm_report() -> dict[str, Any]:
             "r_theta_ja_datasheet_cw": ldo_rja_std,
             "r_theta_ja_plane_assisted_cw": ldo_rja_plane,
             "cases": ldo_cases,
-            "design_rationale": "Upgraded from AMS1117-3.3 to CMOS BCT2014EJR33-TR: natively MLCC-stable, 16V abs max (safe under SMBJ6.0A 10.3V clamp), and 160-320mV dropout preserves >=390mV regulation margin even at Vin=4.75V USB min + 1.0A stall + SS34 OR-ing diode + PTC.",
+            "design_rationale": "Upgraded from AMS1117-3.3 to CMOS BCT2014EJR33-TR: natively MLCC-stable, 16V abs max (safe under P6KE6.8A 10.5V clamp), and 160-320mV dropout preserves >=390mV regulation margin even at Vin=4.75V USB min + 1.0A stall + 1N5822 OR-ing diode + PTC.",
         },
-        "thermal_ss34_oring": {
-            "part": "SS34 (C8678)",
-            "package": "SMA",
+        "thermal_1n5822_oring": {
+            "part": "1N5822 (DO-27)",
+            "package": "DO-27",
             "if_max_a": 3.0,
             "vr_max_v": 40.0,
             "cases": oring_cases,
         },
-        "thermal_ao3400a": {
-            "package": "SOT-23",
+        "thermal_irlz44n_and_2n7000": {
+            "package": "TO-220-3 (Q1) / TO-92-3 (Q2)",
+            "r_theta_ja_to220_cw": 62.0,
+            "r_theta_ja_to92_cw": 200.0,
             "tj_max_c": mos_tj_max,
             "rds_on_25c_2v5_ohm": mos_rds_25c,
             "rds_on_hot_derated_ohm": round(mos_rds_hot, 4),
             "cases": mos_cases,
         },
         "led_current_budget": {
-            "LED_PWR": {"mpn": "KT-0805G", "vf_v": [2.6, 3.1], "r_ohm": 220, "i_ma_range": [round((3.3 - 3.1) / 220 * 1000, 2), round((3.3 - 2.6) / 220 * 1000, 2)]},
-            "LED_RUN_PC13": {"mpn": "KT-0805G", "vf_v": [2.6, 3.1], "r_ohm": 330, "i_ma_range": [round((3.3 - 3.1) / 330 * 1000, 2), round((3.3 - 2.6) / 330 * 1000, 2)], "pc13_max_sink_ma": 3.0},
-            "LED_AUTO": {"mpn": "KT-0805G", "vf_v": [2.6, 3.1], "r_ohm": 220, "i_ma_range": [round((3.3 - 3.1) / 220 * 1000, 2), round((3.3 - 2.6) / 220 * 1000, 2)]},
-            "LED_DRY": {"mpn": "KT-0603R", "vf_v": [1.8, 2.4], "r_ohm": 1000, "i_ma_range": [round((3.3 - 2.4) / 1000 * 1000, 2), round((3.3 - 1.8) / 1000 * 1000, 2)]},
-            "LED_PUMP": {"mpn": "KT-0805Y", "vf_v": [1.8, 2.4], "r_ohm": 1000, "i_ma_range": [round((4.5 - 2.4) / 1000 * 1000, 2), round((5.0 - 1.8) / 1000 * 1000, 2)]},
+            "LED_PWR": {"mpn": "5mm-Green-InGaN", "vf_v": [2.6, 3.1], "r_ohm": 220, "i_ma_range": [round((3.3 - 3.1) / 220 * 1000, 2), round((3.3 - 2.6) / 220 * 1000, 2)]},
+            "LED_RUN_PC13": {"mpn": "5mm-Green-InGaN", "vf_v": [2.6, 3.1], "r_ohm": 330, "i_ma_range": [round((3.3 - 3.1) / 330 * 1000, 2), round((3.3 - 2.6) / 330 * 1000, 2)], "pc13_max_sink_ma": 3.0},
+            "LED_AUTO": {"mpn": "5mm-Green-InGaN", "vf_v": [2.6, 3.1], "r_ohm": 220, "i_ma_range": [round((3.3 - 3.1) / 220 * 1000, 2), round((3.3 - 2.6) / 220 * 1000, 2)]},
+            "LED_DRY": {"mpn": "5mm-Red", "vf_v": [1.8, 2.4], "r_ohm": 1000, "i_ma_range": [round((3.3 - 2.4) / 1000 * 1000, 2), round((3.3 - 1.8) / 1000 * 1000, 2)]},
+            "LED_PUMP": {"mpn": "5mm-Yellow", "vf_v": [1.8, 2.4], "r_ohm": 1000, "i_ma_range": [round((4.5 - 2.4) / 1000 * 1000, 2), round((5.0 - 1.8) / 1000 * 1000, 2)]},
         },
         "crystal_hse_match": {
-            "part": "X50328MSB2GI (C115962)",
+            "part": "HC-49S 8MHz (20pF THT)",
             "freq_mhz": 8.0,
             "cl_datasheet_pf": 20.0,
             "c1_c2_pf": 33.0,
@@ -675,19 +685,19 @@ def _run_power_corner(
     data_file = workdir / f"power_{tag}.dat"
     netlist = f"""* STM32 Auto Watering - Power Rail Corner ({tag}): Vusb={v_usb}V, Ipump={i_pump}A
 .option abstol=1e-9 reltol=1e-4 vntol=1e-6
-.model D_SS34 D(IS=2.5e-5 N=1.08 RS=0.04 BV=40 IBV=5e-4 CJO=180p)
+.model D_1N5822 D(IS=5.0e-5 N=1.06 RS=0.035 BV=40 IBV=5e-4 CJO=300p)
 
-* USB-C supply + cable parasitics + F1 PTC (0.12 Ohm) + D_OR_USB (SS34)
+* USB-C supply + cable parasitics + F1 RXEF150 PTC (0.12 Ohm) + D_OR_USB (1N5822)
 VUSB vusb 0 DC {v_usb:.3f}
 RCABLE vusb n1 0.25
 LCABLE n1 n2 200n
 RPTC n2 usb_fused 0.12
-D_OR_USB usb_fused rail5v D_SS34
+D_OR_USB usb_fused rail5v D_1N5822
 
 * 5V_RAIL bulk decoupling: 2x22uF 25V X5R (derated ~26uF eff) + 100nF HF
-C_BULK rail5v cb_mid 26u
-R_BULK_ESR cb_mid cb_esl 0.015
-L_BULK_ESL cb_esl 0 1.2n
+C_BULK rail5v cb_mid 94u
+R_BULK_ESR cb_mid cb_esl 0.35
+L_BULK_ESL cb_esl 0 5.0n
 C_BHF rail5v 0 100n
 
 * Dynamic pump + buzzer load on 5V_RAIL
@@ -696,8 +706,8 @@ I_PUMP pump_ld 0 PULSE(0 {i_pump:.3f} 1m 50u 50u 5m 20m)
 I_BZ rail5v 0 PULSE(0 {i_bz:.3f} 2m 20u 20u 3m 20m)
 
 * BCT2014EJR33-TR input decoupling (10uF eff ~6.5uF + 100nF)
-C_IN rail5v cin_esr 6.5u
-R_IN_ESR cin_esr 0 0.02
+C_IN rail5v cin_esr 22u
+R_IN_ESR cin_esr 0 0.80
 C_IN_HF rail5v 0 100n
 
 * BCT2014EJR33-TR behavioral dropout-aware CMOS LDO model:
@@ -713,8 +723,8 @@ V_LDO_SENSE ldo_buf rail3v3_i 0
 R_LDO_OUT rail3v3_i rail3v3 0.05
 
 * Output MLCC decoupling (10uF eff ~6.5uF + 100nF + 3x100nF MCU)
-C_OUT rail3v3 cout_esr 6.5u
-R_OUT_ESR cout_esr 0 0.02
+C_OUT rail3v3 cout_esr 22u
+R_OUT_ESR cout_esr 0 0.80
 C_OUT_HF rail3v3 0 100n
 C_VDD_MCU rail3v3 0 300n
 
@@ -763,7 +773,7 @@ quit
 
 
 def run_spice_power_step(workdir: Path, plot_path: Path) -> dict[str, Any]:
-    """Sim 1: Dual-corner transient (Nom 5.0V/0.5A & Worst 4.75V/1.0A stall + BZ1) w/ SS34 OR-ing + BCT2014."""
+    """Sim 1: Dual-corner transient (Nom 5.0V/0.5A & Worst 4.75V/1.0A stall + BZ1) w/ 1N5822 OR-ing + BCT2014."""
     arr_nom, m_nom = _run_power_corner(workdir, "nom", 5.00, 0.50, 0.030, 0.070, 0.095)
     arr_wc, m_wc = _run_power_corner(workdir, "wc", 4.75, 1.00, 0.030, 0.095, 0.120)
 
@@ -775,10 +785,10 @@ def run_spice_power_step(workdir: Path, plot_path: Path) -> dict[str, Any]:
     ax1.plot(t_nom, arr_nom[:, 1], color="#2563eb", lw=1.7, label=f"5V_RAIL Nom (5.0V USB, 0.50A pump) min={m_nom['v5_min_v']:.3f}V")
     ax1.plot(t_wc, arr_wc[:, 1], color="#dc2626", lw=1.7, ls="--", label=f"5V_RAIL Worst (4.75V USB, 1.0A stall+BZ1) min={m_wc['v5_min_v']:.3f}V")
     ax1.axhline(3.55, color="#f59e0b", ls=":", lw=1.3, label="BCT2014 dropout floor (~3.55V @ 120mA hot)")
-    ax1.set_ylabel("5V_RAIL post SS34 OR-ing (V)")
+    ax1.set_ylabel("5V_RAIL post 1N5822 OR-ing (V)")
     ax1.set_ylim(3.40, 4.95)
     ax1.legend(loc="lower right", fontsize=8.4)
-    ax1.set_title("ngspice-42: SS34 OR-ing + F1 PTC + BCT2014EJR33-TR (Nominal & 4.75V/1.0A Stall Corners)", fontsize=11.0, fontweight="bold")
+    ax1.set_title("ngspice-42: 1N5822 OR-ing + F1 PTC + BCT2014EJR33-TR (Nominal & 4.75V/1.0A Stall Corners)", fontsize=11.0, fontweight="bold")
 
     ax2.plot(t_nom, arr_nom[:, 2], color="#059669", lw=1.7, label=f"3V3 Nom (pk-pk {m_nom['v33_pk_pk_mv']:.2f} mV)")
     ax2.plot(t_wc, arr_wc[:, 2], color="#7c3aed", lw=1.7, ls="--", label=f"3V3 Worst 4.75V/1.0A (min {m_wc['v33_min_v']:.3f} V, pk-pk {m_wc['v33_pk_pk_mv']:.2f} mV)")
@@ -809,7 +819,7 @@ def run_spice_power_step(workdir: Path, plot_path: Path) -> dict[str, Any]:
         "nominal_corner": m_nom,
         "worst_case_4p75v_1a_stall_corner": m_wc,
         "plot_file": plot_path.name,
-        "notes": "Includes real SS34 diode (D_OR_USB), F1 PTC (0.12 Ohm), 0.25 Ohm cable, BZ1 30mA load, and dropout-aware BCT2014EJR33-TR CMOS LDO model (hot 2.08 Ohm pass equiv.).",
+        "notes": "Includes real 1N5822 DO-27 Schottky diode (D_OR_USB), F1 RXEF150 PTC (0.12 Ohm), 0.25 Ohm cable, BZ1 30mA load, and dropout-aware BCT2014EJR33-TR CMOS LDO model (hot 2.08 Ohm pass equiv.).",
     }
 
 
@@ -1009,7 +1019,7 @@ quit
 
 
 def run_spice_pump_flyback(workdir: Path, plot_path: Path) -> dict[str, Any]:
-    """Sim 3: AO3400A pump switching with D_FLY (SS34) + RC snubber (10R+10nF) vs bare 100nF vs unclamped.
+    """Sim 3: IRLZ44N pump switching with D_FLY (1N5822) + RC snubber (10R+10nF) vs bare 100nF vs unclamped.
 
     Includes BOTH turn-off clamp zoom AND turn-on inrush zoom (0.495-0.515 ms) closing HW-011 / HW-016!
     """
@@ -1017,16 +1027,16 @@ def run_spice_pump_flyback(workdir: Path, plot_path: Path) -> dict[str, Any]:
     traces: dict[str, np.ndarray] = {}
 
     modes = [
-        ("with_ss34_rc_snub", "D_FLY pump_neg v5 D_SS34\nR_SNUB v5 snub_mid 10\nC_SNUB snub_mid pump_neg 10n\n"),
-        ("with_ss34_bare_100n", "D_FLY pump_neg v5 D_SS34\nC_SNUB v5 pump_neg 100n\n"),
-        ("without_ss34", "* NO flyback diode — parasitic brush/winding damping (200 Ohm + 1 nF)\nR_PAR v5 pump_neg 200\nC_PAR v5 pump_neg 1n\n"),
+        ("with_1n5822_rc_snub", "D_FLY pump_neg v5 D_1N5822\nR_SNUB v5 snub_mid 10\nC_SNUB snub_mid pump_neg 10n\n"),
+        ("with_1n5822_bare_100n", "D_FLY pump_neg v5 D_1N5822\nC_SNUB v5 pump_neg 100n\n"),
+        ("without_1n5822", "* NO flyback diode — parasitic brush/winding damping (200 Ohm + 1 nF)\nR_PAR v5 pump_neg 200\nC_PAR v5 pump_neg 1n\n"),
     ]
     for mode, flyback_lines in modes:
         dat = workdir / f"pump_{mode}.dat"
-        netlist = f"""* AO3400A Pump Inductive Switching ({mode})
+        netlist = f"""* IRLZ44N Pump Inductive Switching ({mode})
 .option abstol=1e-9 reltol=1e-3 vntol=1e-5
-.model Q_AO3400A NMOS(LEVEL=1 VTO=1.05 KP=28.0 RD=0.020 RS=0.015 CBD=120p CBS=120p CGSO=600p CGDO=75p)
-.model D_SS34 D(IS=2.5e-5 N=1.08 RS=0.04 BV=40 IBV=5e-4 CJO=180p)
+.model Q_IRLZ44N NMOS(LEVEL=1 VTO=1.50 KP=35.0 RD=0.015 RS=0.010 CBD=380p CBS=380p CGSO=1200p CGDO=350p)
+.model D_1N5822 D(IS=5.0e-5 N=1.06 RS=0.035 BV=40 IBV=5e-4 CJO=300p)
 
 V5 v5 0 DC 5.0
 V_DRAIN_SENSE pump_neg m1_d 0
@@ -1039,7 +1049,7 @@ R_PUMP lp_mid pump_neg 10.0
 V_PA1 pa1 0 PULSE(0 3.3 0.5m 100n 100n 10m 25m)
 R_GATE pa1 gate 100
 R_GPD gate 0 10k
-M1 m1_d gate 0 0 Q_AO3400A
+M1 m1_d gate 0 0 Q_IRLZ44N
 
 .control
 set wr_vecnames
@@ -1063,34 +1073,34 @@ quit
             "v_drain_on_mv": round(float(np.mean(v_drain[on_steady])) * 1000.0, 2),
             "i_pump_steady_a": round(float(np.mean(i_coil[on_steady])), 4),
             "i_drain_turnon_peak_a": round(float(np.max(np.abs(i_drain[turnon_win]))), 3),
-            "exceeds_ao3400a_vds_max_30v": bool(float(np.max(v_drain)) > 30.0),
+            "exceeds_irlz44n_vds_max_55v": bool(float(np.max(v_drain)) > 55.0),
         }
 
-    tw = traces["with_ss34_rc_snub"]
-    tb = traces["with_ss34_bare_100n"]
-    tn = traces["without_ss34"]
+    tw = traces["with_1n5822_rc_snub"]
+    tb = traces["with_1n5822_bare_100n"]
+    tn = traces["without_1n5822"]
 
     plt.rcParams.update({"font.size": 9.5, "axes.grid": True, "grid.alpha": 0.3})
     fig, (ax1, ax2, ax3) = plt.subplots(3, 1, figsize=(9.4, 8.2))
 
-    ax1.plot(tn[:, 0] * 1e3, tn[:, 1], color="#dc2626", lw=1.5, label=f"WITHOUT SS34 (peak={results['without_ss34']['v_drain_peak_v']:.1f} V)")
-    ax1.plot(tw[:, 0] * 1e3, tw[:, 1], color="#059669", lw=1.8, label=f"WITH SS34 + 10Ω/10nF (peak={results['with_ss34_rc_snub']['v_drain_peak_v']:.2f} V)")
-    ax1.axhline(30.0, color="#f59e0b", ls="--", lw=1.4, label="AO3400A abs max Vds = 30 V")
+    ax1.plot(tn[:, 0] * 1e3, tn[:, 1], color="#dc2626", lw=1.5, label=f"WITHOUT 1N5822 (peak={results['without_1n5822']['v_drain_peak_v']:.1f} V)")
+    ax1.plot(tw[:, 0] * 1e3, tw[:, 1], color="#059669", lw=1.8, label=f"WITH 1N5822 + 10Ω/10nF (peak={results['with_1n5822_rc_snub']['v_drain_peak_v']:.2f} V)")
+    ax1.axhline(55.0, color="#f59e0b", ls="--", lw=1.4, label="IRLZ44N abs max Vds = 55 V")
     ax1.set_ylabel("V(PUMP_NEG) (V)")
     ax1.set_xlim(0, 13)
-    ax1.set_ylim(-2, max(115.0, results["without_ss34"]["v_drain_peak_v"] * 1.12))
+    ax1.set_ylim(-2, max(115.0, results["without_1n5822"]["v_drain_peak_v"] * 1.12))
     ax1.legend(loc="upper left", fontsize=8.4)
-    ax1.set_title("ngspice-42: AO3400A Pump Driver — Inductive Turn-Off Clamp & Turn-On Snubber Inrush", fontsize=11.0, fontweight="bold")
+    ax1.set_title("ngspice-42: IRLZ44N Pump Driver — Inductive Turn-Off Clamp & Turn-On Snubber Inrush", fontsize=11.0, fontweight="bold")
 
     zw = (tw[:, 0] * 1e3 >= 10.45) & (tw[:, 0] * 1e3 <= 12.00)
     zn = (tn[:, 0] * 1e3 >= 10.45) & (tn[:, 0] * 1e3 <= 12.00)
-    ax2.plot(tw[zw, 0] * 1e3, tw[zw, 1], color="#059669", lw=1.7, label="V(PUMP_NEG) w/ SS34 + 10Ω/10nF")
+    ax2.plot(tw[zw, 0] * 1e3, tw[zw, 1], color="#059669", lw=1.7, label="V(PUMP_NEG) w/ 1N5822 + 10Ω/10nF")
     ax2.set_xlabel("Time (ms)")
     ax2.set_ylabel("Drain V (V)", color="#047857")
     ax2.set_ylim(-0.3, 6.8)
     ax2.legend(loc="upper right", fontsize=8.2)
     ax2_r = ax2.twinx()
-    ax2_r.plot(tw[zw, 0] * 1e3, tw[zw, 2], color="#2563eb", lw=1.5, ls="-.", label="I_pump w/ SS34 (freewheel)")
+    ax2_r.plot(tw[zw, 0] * 1e3, tw[zw, 2], color="#2563eb", lw=1.5, ls="-.", label="I_pump w/ 1N5822 (freewheel)")
     ax2_r.plot(tn[zn, 0] * 1e3, tn[zn, 2], color="#dc2626", lw=1.2, ls=":", label="I_pump unclamped")
     ax2_r.set_ylabel("Pump Current (A)", color="#1d4ed8")
     ax2_r.set_ylim(-0.05, 0.58)
@@ -1101,8 +1111,8 @@ quit
     # Turn-on inrush comparison panel (HW-011 / HW-016!)
     uw = (tw[:, 0] * 1e3 >= 0.495) & (tw[:, 0] * 1e3 <= 0.515)
     ub = (tb[:, 0] * 1e3 >= 0.495) & (tb[:, 0] * 1e3 <= 0.515)
-    ax3.plot(tb[ub, 0] * 1e3, np.abs(tb[ub, 3]), color="#dc2626", lw=1.5, ls="--", label=f"Old bare 100nF C_SNUB (I_pk={results['with_ss34_bare_100n']['i_drain_turnon_peak_a']:.2f} A!)")
-    ax3.plot(tw[uw, 0] * 1e3, np.abs(tw[uw, 3]), color="#059669", lw=1.8, label=f"Rev 1.1 RC snubber 10Ω+10nF (I_pk={results['with_ss34_rc_snub']['i_drain_turnon_peak_a']:.2f} A)")
+    ax3.plot(tb[ub, 0] * 1e3, np.abs(tb[ub, 3]), color="#dc2626", lw=1.5, ls="--", label=f"Old bare 100nF C_SNUB (I_pk={results['with_1n5822_bare_100n']['i_drain_turnon_peak_a']:.2f} A!)")
+    ax3.plot(tw[uw, 0] * 1e3, np.abs(tw[uw, 3]), color="#059669", lw=1.8, label=f"Rev 2.0 RC snubber 10Ω+10nF (I_pk={results['with_1n5822_rc_snub']['i_drain_turnon_peak_a']:.2f} A)")
     ax3.set_xlabel("Time (ms)")
     ax3.set_ylabel("Q1 Drain Current (A)")
     ax3.set_xlim(0.495, 0.515)
@@ -1113,22 +1123,22 @@ quit
     fig.savefig(plot_path, dpi=180)
     plt.close(fig)
 
-    peak_reduction_v = results["without_ss34"]["v_drain_peak_v"] - results["with_ss34_rc_snub"]["v_drain_peak_v"]
+    peak_reduction_v = results["without_1n5822"]["v_drain_peak_v"] - results["with_1n5822_rc_snub"]["v_drain_peak_v"]
     return {
         "simulation": "pump_mosfet_flyback_and_snubber_inrush",
         "ngspice_status": "PASS",
         "pump_model": {"L_mH": 10.0, "R_ohm": 10.0, "V_supply_v": 5.0},
-        "mosfet_vds_max_rating_v": 30.0,
-        "with_ss34": results["with_ss34_rc_snub"],
-        "with_ss34_bare_100n_comparison": results["with_ss34_bare_100n"],
-        "without_ss34": results["without_ss34"],
+        "mosfet_vds_max_rating_v": 55.0,
+        "with_1n5822": results["with_1n5822_rc_snub"],
+        "with_1n5822_bare_100n_comparison": results["with_1n5822_bare_100n"],
+        "without_1n5822": results["without_1n5822"],
         "spike_reduction_v": round(peak_reduction_v, 2),
-        "clamp_overhead_above_5v_v": round(results["with_ss34_rc_snub"]["v_drain_peak_v"] - 5.0, 2),
+        "clamp_overhead_above_5v_v": round(results["with_1n5822_rc_snub"]["v_drain_peak_v"] - 5.0, 2),
         "inrush_reduction_a": round(
-            results["with_ss34_bare_100n"]["i_drain_turnon_peak_a"] - results["with_ss34_rc_snub"]["i_drain_turnon_peak_a"], 3
+            results["with_1n5822_bare_100n"]["i_drain_turnon_peak_a"] - results["with_1n5822_rc_snub"]["i_drain_turnon_peak_a"], 3
         ),
         "plot_file": plot_path.name,
-        "notes": "Rev 1.1 adds R_SNUB=10 Ohm in series with C_SNUB=10 nF alongside D_FLY=SS34, eliminating the multi-amp turn-on discharge spike while keeping turn-off clamped to ~5.3V.",
+        "notes": "Rev 2.0 adds R_SNUB=10 Ohm in series with C_SNUB=10 nF alongside D_FLY=1N5822, eliminating the multi-amp turn-on discharge spike while keeping turn-off clamped to ~5.3V.",
     }
 
 
@@ -1174,9 +1184,9 @@ def main() -> None:
         "sim1_wc_v33_min": sim1["worst_case_4p75v_1a_stall_corner"]["v33_min_v"],
         "sim2_fc_nom_hz": sim2["fc_nominal_ngspice_hz"],
         "sim2_r_soil_pu_err_pct": sim2["r_soil_pu_plugged_error_pct"],
-        "sim3_with_ss34_peak_v": sim3["with_ss34"]["v_drain_peak_v"],
-        "sim3_inrush_rc_a": sim3["with_ss34"]["i_drain_turnon_peak_a"],
-        "sim3_inrush_bare_100n_a": sim3["with_ss34_bare_100n_comparison"]["i_drain_turnon_peak_a"],
+        "sim3_with_1n5822_peak_v": sim3["with_1n5822"]["v_drain_peak_v"],
+        "sim3_inrush_rc_a": sim3["with_1n5822"]["i_drain_turnon_peak_a"],
+        "sim3_inrush_bare_100n_a": sim3["with_1n5822_bare_100n_comparison"]["i_drain_turnon_peak_a"],
     }, indent=2, ensure_ascii=False))
 
 

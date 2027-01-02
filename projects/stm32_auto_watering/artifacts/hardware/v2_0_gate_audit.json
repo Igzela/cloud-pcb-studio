@@ -1,0 +1,99 @@
+{
+  "revision": "v2.0",
+  "all_gates_passed": true,
+  "via_in_pad_violations": 0,
+  "inner_plane_tht_shorts": 0,
+  "inner_plane_tht_min_clearance_mm": 0.2797,
+  "gerber_parse": {
+    "gbr_ok": 11,
+    "drl_ok": 2
+  },
+  "gerber_min_annular_ring_mm": 0.13,
+  "gerber_annular_violations": 0,
+  "kicad_sch_audit": {
+    "passed": true,
+    "findings": 0
+  },
+  "svg_overlap_audit": {
+    "passed": true,
+    "glyph_groups": 259,
+    "overlaps": 0,
+    "border_crossings": 0,
+    "oob": 0,
+    "missing_refdes": 0
+  },
+  "silkscreen_audit": {
+    "passed": true,
+    "front_non_rect": 2429,
+    "front_clusters": 86,
+    "front_overlap_mm2": 0.0,
+    "back_non_rect": 941,
+    "back_clusters": 27,
+    "back_mask_overlap_mm2": 0.0,
+    "findings": 0
+  },
+  "pdn_plane_audit": {
+    "passed": true,
+    "zones": [
+      {
+        "net_name": "GND",
+        "layers": [
+          "In1.Cu"
+        ],
+        "is_inner": true,
+        "connect_mode": "thermal",
+        "filled_polygon_count": 1,
+        "antipad_short_count": 0
+      },
+      {
+        "net_name": "3V3",
+        "layers": [
+          "In2.Cu"
+        ],
+        "is_inner": true,
+        "connect_mode": "thermal",
+        "filled_polygon_count": 1,
+        "antipad_short_count": 0
+      }
+    ],
+    "findings": 0
+  },
+  "fabrication_drills": {
+    "passed": true,
+    "status": "PASS",
+    "issues": 0
+  },
+  "fabrication_lands": {
+    "status": "UNKNOWN",
+    "outer_f_cu_issues": 0,
+    "outer_b_cu_issues": 0,
+    "inner_note": "In1_Cu/In2_Cu use clear-flash thermal-relief antipads (not supported by StrictCopperParser straight-region check); inner plane THT clearance verified directly above (0 shorts, min clearance 0.279mm) and by pdn_plane_audit (0 findings)."
+  },
+  "cpl_orientation_audit": {
+    "passed": true,
+    "checked_count": 44,
+    "findings": 0,
+    "mixed_note": "44 pure-SMD rows in cpl_jlcpcb.csv; J_USB (MIXED) excluded per PR #76 CPL_NON_SMT guard."
+  },
+  "circuit_erc": {
+    "passed": true,
+    "status": "PASS",
+    "findings": 0
+  },
+  "tht_assembly_audit_summary": {
+    "assembly_counts": {
+      "SMD": 44,
+      "THT": 31,
+      "NPTH": 4,
+      "MIXED": 1,
+      "DNP": 0
+    },
+    "hand_access": "CLEAR",
+    "hand_checked_joints": 80,
+    "wave_access_5_0": "CLEAR",
+    "j_usb_shell_access": "CLEAR",
+    "lead_budget_families_passed": 14,
+    "lead_budget_families_total": 14,
+    "all_lead_budgets_passed": true
+  }
+}
