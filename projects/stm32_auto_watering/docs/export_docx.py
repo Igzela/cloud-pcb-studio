@@ -1,86 +1,159 @@
 #!/usr/bin/env python3
-"""Export graduation design Markdown documents to formatted academic DOCX files.
+"""Export graduation design Markdown documents to CUST-compliant academic DOCX & PDF.
 
-Converts:
-  - 01_开题报告.md -> docs/docx/01_开题报告.docx
-  - 02_文献综述.md -> docs/docx/02_文献综述.docx
-  - 03_外文翻译.md -> docs/docx/03_外文翻译.docx
-  - 04_毕业设计论文.md -> docs/docx/04_毕业设计论文.docx
-
-Upgraded features:
-  - Real recursive-descent LaTeX parser with balanced-brace \\frac/\\sqrt,
-    whole-word command tokenization (prevents \\le corrupting \\left),
-    complete Greek/operator dictionary, and true Word subscript/superscript runs.
-  - Recursive inline Markdown parser supporting nested bold/italic/code/math
-    with currency-safe '$' detection (never mangles '$3.80' / '$36.21').
-  - Proper Heading 1 pagination using page_break_before=True (never post-heading
-    add_page_break()) and whitespace-tolerant Chinese chapter matching.
-  - Native Word TOC complex field with w:updateFields=true for the thesis.
-  - Fixed-layout tables (w:tblLayout="fixed", explicit tblGrid/tcW summing to
-    16.0 cm printable width), adaptive font sizing for >=8-col tables, and
-    w:vMerge vertical merging for grouped continuation rows.
-  - Mermaid fence guard (never dumps raw Mermaid DSL into DOCX).
-  - Built-in post-export OOXML leak & structure audit (--check runs audit only).
+Follows 长春理工大学《长理工教字〔2021〕18号》and BEM800 academic typography:
+  - A4 (21.0 x 29.7 cm), Top/Bottom 2.54 cm (1440 dxa), Left/Right 3.17 cm (1797 dxa),
+    Gutter 0 cm, Header/Footer 1.27 cm (720 dxa), Printable width 14.66 cm (8312 dxa).
+  - Pure monochrome (#000000) academic palette, snapToGrid disabled, 1.25x line spacing.
+  - Fonts: CJK 宋体 (and 黑体 for 关键词 label), Latin/digits Times New Roman.
+  - Body: 小四 (12 pt), justified, 2-char (24 pt) first-line indent.
+  - H1: 三号 (16 pt) bold centered; H2: 四号 (14 pt) bold left indent 2 chars (28 pt);
+    H3/H4: 小四 (12 pt) bold left indent 2 chars (24 pt).
+  - 04_毕业设计论文.docx uses exact 3-section Word architecture:
+      * Section 1 (no hdr/ftr): Cover Page + Originality Commitment reservation page.
+      * Section 2 (upperRoman I, II, III...): 摘  要, Abstract, native TOC + PAGEREF.
+      * Section 3 (decimal 1, 2, 3...): Body chapters + continuous 参考文献/致谢/附录.
+  - Standard three-line tables (三线表): 1.5 pt top/bottom, 0.75 pt header bottom, no fill.
+  - Centered equations with right-aligned tags at 14.66 cm; superscript Times New Roman
+    小五 (9 pt) in-text citations (preserving inline 文献[n]).
+  - Optional --pdf flag exports docs/pdf/*.pdf via headless LibreOffice (isolated profile).
+  - Built-in --check OOXML, margin, pagination, three-line table, font, and leak audit.
 """
 
 from __future__ import annotations
 
+import os
 import pathlib
+import pwd
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import zipfile
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 from xml.etree import ElementTree as ET
 
 from docx import Document
+from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
-from docx.shared import Cm, Inches, Pt, RGBColor
+from docx.shared import Cm, Pt, RGBColor
 
 DOCS_DIR = pathlib.Path(__file__).resolve().parent
 OUT_DIR = DOCS_DIR / "docx"
+PDF_DIR = DOCS_DIR / "pdf"
 
+# (src_md, dst_docx, running_header_text)
 TARGETS: List[Tuple[str, str, str]] = [
-    ("01_开题报告.md", "01_开题报告.docx", "长春理工大学本科毕业设计开题报告"),
-    ("02_文献综述.md", "02_文献综述.docx", "基于 STM32 的盆栽自动浇水系统设计 — 文献综述"),
-    ("03_外文翻译.md", "03_外文翻译.docx", "基于 STM32 的盆栽自动浇水系统设计 — 外文翻译"),
-    ("04_毕业设计论文.md", "04_毕业设计论文.docx", "长春理工大学本科毕业设计论文"),
+    ("01_开题报告.md", "01_开题报告.docx", "长春理工大学本科生毕业设计开题报告"),
+    ("02_文献综述.md", "02_文献综述.docx", "长春理工大学本科生毕业设计文献综述"),
+    ("03_外文翻译.md", "03_外文翻译.docx", "长春理工大学本科生毕业设计外文翻译"),
+    ("04_毕业设计论文.md", "04_毕业设计论文.docx", "长春理工大学本科生毕业设计"),
 ]
 
-# A4 printable width with 2.5 cm L/R margins = 16.0 cm
-PRINTABLE_WIDTH_CM = 16.0
-PRINTABLE_WIDTH_DXA = int(round(PRINTABLE_WIDTH_CM * 566.929133858))  # 9071 dxa
+# A4 & CUST (长理工教字〔2021〕18号 表 3.1) geometry in twips (dxa)
+PAGE_WIDTH_DXA = 11906    # 21.0 cm
+PAGE_HEIGHT_DXA = 16838   # 29.7 cm
+MARGIN_TB_DXA = 1440      # 2.54 cm
+MARGIN_LR_DXA = 1797      # 3.17 cm
+HEADER_DIST_DXA = 720     # 1.27 cm
+FOOTER_DIST_DXA = 720     # 1.27 cm
+GUTTER_DXA = 0            # 0 cm
 
-# Academic palette
-COLOR_PRIMARY = RGBColor(0x1B, 0x36, 0x5D)   # Deep navy
-COLOR_ACCENT = RGBColor(0x2B, 0x6C, 0xB0)    # Steel blue
-COLOR_TEXT = RGBColor(0x1F, 0x29, 0x37)      # Charcoal body
-COLOR_MUTED = RGBColor(0x5A, 0x65, 0x77)     # Captions / headers
-COLOR_CODE = RGBColor(0x0F, 0x4C, 0x5C)
+PRINTABLE_WIDTH_DXA = PAGE_WIDTH_DXA - 2 * MARGIN_LR_DXA  # 8312 dxa
+PRINTABLE_WIDTH_CM = 14.66
+MAX_IMAGE_WIDTH_CM = 13.8
 
-HEADER_BG = "1B365D"
-ALT_ROW_BG = "F4F7FA"
-BORDER_COLOR = "CBD5E1"
-CODE_BG = "F1F5F9"
-QUOTE_BG = "EFF6FF"
-QUOTE_BORDER = "2B6CB0"
+# Pure monochrome academic palette (BEM800 style)
+COLOR_BLACK = RGBColor(0x00, 0x00, 0x00)
+COLOR_PRIMARY = COLOR_BLACK
+COLOR_ACCENT = COLOR_BLACK
+COLOR_TEXT = COLOR_BLACK
+COLOR_MUTED = COLOR_BLACK
+COLOR_CODE = COLOR_BLACK
+
+CODE_BG = "F5F5F5"
+CODE_BORDER = "666666"
+QUOTE_BORDER = "666666"
+
+FONT_CJK_BODY = "宋体"
+FONT_CJK_HEI = "黑体"
+FONT_LATIN = "Times New Roman"
+FONT_MONO = "DejaVu Sans Mono"
+
+# Thesis metadata for cover page
+THESIS_UNIVERSITY = "长 春 理 工 大 学"
+THESIS_DOC_TYPE = "本科生毕业设计说明书"
+THESIS_TITLE_ZH = "基于 STM32 的盆栽自动浇水系统设计"
+THESIS_TITLE_EN = "Design of an Automatic Potted-Plant Watering System Based on STM32"
+THESIS_DATE = "二〇二七届"
+THESIS_COVER_ROWS: List[Tuple[str, str]] = [
+    ("学院：", "电子信息工程学院"),
+    ("专业：", "电子信息工程"),
+    ("学生姓名：", "\u00a0"),
+    ("学号：", "\u00a0"),
+    ("指导教师：", "刘颖  副教授"),
+    ("设计地点：", "电子信息工程系专业实验室"),
+]
+ORIGINALITY_TITLE = "本科生毕业设计（论文）原创承诺书"
+ORIGINALITY_BODY = (
+    "本页预留。正式承诺书以学校发布版本为准，"
+    "由学生本人核对学术规范及辅助工具使用说明后填写。"
+)
+
+# Headings control
+CHAPTER_BREAK_RE = re.compile(r"^第\s*[0-9一二三四五六七八九十]+\s*章|^结论$")
+CONTINUOUS_H1_RE = re.compile(r"^(参考文献|致谢|附录)")
+CITE_RE = re.compile(r"^\[([1-9]\d{0,2}(?:\s*[,，\-–—]\s*[1-9]\d{0,2})*)\]")
+TRAILING_PUNCT_RE = re.compile(r"[。，；：、.,;:]+$")
+
+# Valid OOXML sectPr child order for placing w:pgNumType safely
+_SECTPR_AFTER_PGNUM = (
+    qn("w:cols"),
+    qn("w:formProt"),
+    qn("w:vAlign"),
+    qn("w:noEndnote"),
+    qn("w:titlePg"),
+    qn("w:textDirection"),
+    qn("w:bidi"),
+    qn("w:rtlGutter"),
+    qn("w:docGrid"),
+    qn("w:printerSettings"),
+    qn("w:sectPrChange"),
+)
+
+
+def strip_trailing_punct(text: str) -> str:
+    return TRAILING_PUNCT_RE.sub("", text.strip())
 
 
 # ---------------------------------------------------------------------------
-# Font & XML helpers
+# Font & OOXML helpers
 # ---------------------------------------------------------------------------
+
+def set_element_fonts(rpr, latin_font: str, cjk_font: str) -> None:
+    rfonts = rpr.find(qn("w:rFonts"))
+    if rfonts is None:
+        rfonts = OxmlElement("w:rFonts")
+        rpr.insert(0, rfonts)
+    rfonts.set(qn("w:ascii"), latin_font)
+    rfonts.set(qn("w:hAnsi"), latin_font)
+    rfonts.set(qn("w:eastAsia"), cjk_font)
+    rfonts.set(qn("w:cs"), latin_font)
+
 
 def set_run_font(
     run,
-    latin_font: str = "Times New Roman",
-    cjk_font: str = "Noto Serif CJK SC",
-    size_pt: float = 10.5,
+    latin_font: str = FONT_LATIN,
+    cjk_font: str = FONT_CJK_BODY,
+    size_pt: float = 12.0,
     bold: bool = False,
     italic: bool = False,
-    color: RGBColor = COLOR_TEXT,
+    color: RGBColor = COLOR_BLACK,
     subscript: bool = False,
     superscript: bool = False,
 ) -> None:
@@ -94,22 +167,66 @@ def set_run_font(
     if superscript:
         run.font.superscript = True
     rpr = run._r.get_or_add_rPr()
-    rfonts = rpr.find(qn("w:rFonts"))
-    if rfonts is None:
-        rfonts = OxmlElement("w:rFonts")
-        rpr.insert(0, rfonts)
-    rfonts.set(qn("w:ascii"), latin_font)
-    rfonts.set(qn("w:hAnsi"), latin_font)
-    rfonts.set(qn("w:eastAsia"), cjk_font)
-    rfonts.set(qn("w:cs"), latin_font)
+    set_element_fonts(rpr, latin_font, cjk_font)
 
 
-def set_cell_shading(cell, fill_hex: str) -> None:
+def disable_snap_to_grid(paragraph_or_style) -> None:
+    """Disable East Asian document grid snapping so 1.25x line spacing is exact."""
+    el = paragraph_or_style._p if hasattr(paragraph_or_style, "_p") else paragraph_or_style.element
+    ppr = el.find(qn("w:pPr"))
+    if ppr is None:
+        ppr = OxmlElement("w:pPr")
+        el.insert(0, ppr)
+    stg = ppr.find(qn("w:snapToGrid"))
+    if stg is None:
+        stg = OxmlElement("w:snapToGrid")
+        ppr.append(stg)
+    stg.set(qn("w:val"), "0")
+
+
+def set_paragraph_outline_level(paragraph, level: int) -> None:
+    """Set OOXML w:outlineLvl (0=H1, 1=H2, 2=H3) without changing visual style."""
+    ppr = paragraph._p.get_or_add_pPr()
+    for old in ppr.findall(qn("w:outlineLvl")):
+        ppr.remove(old)
+    ol = OxmlElement("w:outlineLvl")
+    ol.set(qn("w:val"), str(level))
+    ppr.append(ol)
+
+
+def set_paragraph_bottom_border(paragraph, color: str = "000000", sz: str = "6", space: str = "3") -> None:
+    ppr = paragraph._p.get_or_add_pPr()
+    for old in ppr.findall(qn("w:pBdr")):
+        ppr.remove(old)
+    pbdr = parse_xml(
+        f'<w:pBdr {nsdecls("w")}>'
+        f'  <w:bottom w:val="single" w:sz="{sz}" w:space="{space}" w:color="{color}"/>'
+        f'</w:pBdr>'
+    )
+    ppr.append(pbdr)
+
+
+def set_paragraph_shading(paragraph, fill_hex: Optional[str] = None, left_border_hex: Optional[str] = None) -> None:
+    ppr = paragraph._p.get_or_add_pPr()
+    if fill_hex:
+        for old in ppr.findall(qn("w:shd")):
+            ppr.remove(old)
+        ppr.append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{fill_hex}"/>'))
+    if left_border_hex:
+        for old in ppr.findall(qn("w:pBdr")):
+            ppr.remove(old)
+        pbdr = parse_xml(
+            f'<w:pBdr {nsdecls("w")}>'
+            f'  <w:left w:val="single" w:sz="12" w:space="6" w:color="{left_border_hex}"/>'
+            f'</w:pBdr>'
+        )
+        ppr.append(pbdr)
+
+
+def clear_cell_shading(cell) -> None:
     tcPr = cell._tc.get_or_add_tcPr()
     for old in tcPr.findall(qn("w:shd")):
         tcPr.remove(old)
-    shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
-    tcPr.append(shd)
 
 
 def set_cell_width_dxa(cell, width_dxa: int) -> None:
@@ -123,7 +240,6 @@ def set_cell_width_dxa(cell, width_dxa: int) -> None:
 
 
 def set_cell_vmerge(cell, val: Optional[str]) -> None:
-    """Set vertical merge on a cell: 'restart' for top cell, None for continuation."""
     tcPr = cell._tc.get_or_add_tcPr()
     for old in tcPr.findall(qn("w:vMerge")):
         tcPr.remove(old)
@@ -133,7 +249,7 @@ def set_cell_vmerge(cell, val: Optional[str]) -> None:
     tcPr.append(vMerge)
 
 
-def set_cell_margins(cell, top=65, bottom=65, left=80, right=80) -> None:
+def set_cell_margins(cell, top: int = 55, bottom: int = 55, left: int = 60, right: int = 60) -> None:
     tcPr = cell._tc.get_or_add_tcPr()
     for old in tcPr.findall(qn("w:tcMar")):
         tcPr.remove(old)
@@ -146,18 +262,61 @@ def set_cell_margins(cell, top=65, bottom=65, left=80, right=80) -> None:
     tcPr.append(tcMar)
 
 
-def set_table_borders(table, color: str = BORDER_COLOR, sz: str = "4") -> None:
+def set_cell_borders(
+    cell,
+    *,
+    top: Optional[Tuple[str, str, str]] = None,
+    bottom: Optional[Tuple[str, str, str]] = None,
+    left: Optional[Tuple[str, str, str]] = None,
+    right: Optional[Tuple[str, str, str]] = None,
+) -> None:
+    """Set explicit cell borders. Each side is (val, sz, color) or None to omit."""
+    tcPr = cell._tc.get_or_add_tcPr()
+    for old in tcPr.findall(qn("w:tcBorders")):
+        tcPr.remove(old)
+    parts = [f'<w:tcBorders {nsdecls("w")}>']
+    for name, spec in (("top", top), ("left", left), ("bottom", bottom), ("right", right)):
+        if spec is None:
+            continue
+        val, sz, color = spec
+        if val == "nil":
+            parts.append(f'<w:{name} w:val="nil"/>')
+        else:
+            parts.append(f'<w:{name} w:val="{val}" w:sz="{sz}" w:space="0" w:color="{color}"/>')
+    parts.append("</w:tcBorders>")
+    tcPr.append(parse_xml("".join(parts)))
+
+
+def set_table_three_line_borders(table) -> None:
+    """Standard academic three-line table (三线表): 1.5 pt top/bottom, no vertical/inner lines."""
     tblPr = table._tbl.tblPr
     for old in tblPr.findall(qn("w:tblBorders")):
         tblPr.remove(old)
     borders = parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
-        f'  <w:top w:val="single" w:sz="8" w:space="0" w:color="{HEADER_BG}"/>'
-        f'  <w:bottom w:val="single" w:sz="8" w:space="0" w:color="{HEADER_BG}"/>'
-        f'  <w:left w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
-        f'  <w:right w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
-        f'  <w:insideH w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
-        f'  <w:insideV w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
+        f'  <w:top w:val="single" w:sz="12" w:space="0" w:color="000000"/>'
+        f'  <w:bottom w:val="single" w:sz="12" w:space="0" w:color="000000"/>'
+        f'  <w:left w:val="nil"/>'
+        f'  <w:right w:val="nil"/>'
+        f'  <w:insideH w:val="nil"/>'
+        f'  <w:insideV w:val="nil"/>'
+        f'</w:tblBorders>'
+    )
+    tblPr.append(borders)
+
+
+def set_table_borderless(table) -> None:
+    tblPr = table._tbl.tblPr
+    for old in tblPr.findall(qn("w:tblBorders")):
+        tblPr.remove(old)
+    borders = parse_xml(
+        f'<w:tblBorders {nsdecls("w")}>'
+        f'  <w:top w:val="nil"/>'
+        f'  <w:bottom w:val="nil"/>'
+        f'  <w:left w:val="nil"/>'
+        f'  <w:right w:val="nil"/>'
+        f'  <w:insideH w:val="nil"/>'
+        f'  <w:insideV w:val="nil"/>'
         f'</w:tblBorders>'
     )
     tblPr.append(borders)
@@ -178,7 +337,6 @@ def set_table_fixed_layout(table, col_widths_dxa: List[int]) -> None:
     tblLayout.set(qn("w:type"), "fixed")
     tblPr.append(tblLayout)
 
-    # Rebuild w:tblGrid cleanly
     old_grid = tbl.find(qn("w:tblGrid"))
     if old_grid is not None:
         tbl.remove(old_grid)
@@ -190,190 +348,193 @@ def set_table_fixed_layout(table, col_widths_dxa: List[int]) -> None:
     tblPr.addnext(new_grid)
 
 
-def set_paragraph_shading(paragraph, fill_hex: str, left_border_hex: Optional[str] = None) -> None:
-    pPr = paragraph._p.get_or_add_pPr()
-    shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>')
-    pPr.append(shd)
-    if left_border_hex:
-        pBdr = parse_xml(
-            f'<w:pBdr {nsdecls("w")}>'
-            f'  <w:left w:val="single" w:sz="18" w:space="8" w:color="{left_border_hex}"/>'
-            f'</w:pBdr>'
-        )
-        pPr.append(pBdr)
+def apply_section_geometry(section) -> None:
+    sectPr = section._sectPr
+    # Page size: A4 (11906 x 16838 dxa)
+    pgSz = sectPr.find(qn("w:pgSz"))
+    if pgSz is None:
+        pgSz = OxmlElement("w:pgSz")
+        sectPr.append(pgSz)
+    pgSz.set(qn("w:w"), str(PAGE_WIDTH_DXA))
+    pgSz.set(qn("w:h"), str(PAGE_HEIGHT_DXA))
+
+    # Margins: Top/Bottom 2.54 cm (1440), Left/Right 3.17 cm (1797), Header/Footer 1.27 cm (720)
+    pgMar = sectPr.find(qn("w:pgMar"))
+    if pgMar is None:
+        pgMar = OxmlElement("w:pgMar")
+        sectPr.append(pgMar)
+    pgMar.set(qn("w:top"), str(MARGIN_TB_DXA))
+    pgMar.set(qn("w:bottom"), str(MARGIN_TB_DXA))
+    pgMar.set(qn("w:left"), str(MARGIN_LR_DXA))
+    pgMar.set(qn("w:right"), str(MARGIN_LR_DXA))
+    pgMar.set(qn("w:header"), str(HEADER_DIST_DXA))
+    pgMar.set(qn("w:footer"), str(FOOTER_DIST_DXA))
+    pgMar.set(qn("w:gutter"), str(GUTTER_DXA))
+
+    # Disable East Asian grid line-pitch enforcement where possible
+    docGrid = sectPr.find(qn("w:docGrid"))
+    if docGrid is not None:
+        docGrid.set(qn("w:type"), "default")
 
 
-def set_paragraph_bottom_border(paragraph, color: str = "CBD5E1", sz: str = "6") -> None:
-    pPr = paragraph._p.get_or_add_pPr()
-    pBdr = parse_xml(
-        f'<w:pBdr {nsdecls("w")}>'
-        f'  <w:bottom w:val="single" w:sz="{sz}" w:space="4" w:color="{color}"/>'
-        f'</w:pBdr>'
-    )
-    pPr.append(pBdr)
+def set_section_page_num_type(section, fmt: str = "decimal", start: int = 1) -> None:
+    """Insert or update w:pgNumType in valid OOXML CT_SectPr child order."""
+    sectPr = section._sectPr
+    for old in sectPr.findall(qn("w:pgNumType")):
+        sectPr.remove(old)
+    el = OxmlElement("w:pgNumType")
+    el.set(qn("w:fmt"), fmt)
+    el.set(qn("w:start"), str(start))
+    inserted = False
+    for idx, child in enumerate(list(sectPr)):
+        if child.tag in _SECTPR_AFTER_PGNUM:
+            sectPr.insert(idx, el)
+            inserted = True
+            break
+    if not inserted:
+        sectPr.append(el)
+
+
+def clear_header_footer(section) -> None:
+    section.different_first_page_header_footer = False
+    section.header.is_linked_to_previous = False
+    section.footer.is_linked_to_previous = False
+    for container in (section.header, section.footer):
+        for p in list(container.paragraphs):
+            p.text = ""
+            pPr = p._p.find(qn("w:pPr"))
+            if pPr is not None:
+                for bdr in pPr.findall(qn("w:pBdr")):
+                    pPr.remove(bdr)
+
+
+def configure_header_footer(
+    section,
+    header_text: str,
+    *,
+    num_fmt: str = "decimal",
+    num_start: Optional[int] = None,
+) -> None:
+    section.different_first_page_header_footer = False
+    section.header.is_linked_to_previous = False
+    section.footer.is_linked_to_previous = False
+
+    hp = section.header.paragraphs[0]
+    hp.text = ""
+    hp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    hp.paragraph_format.space_before = Pt(0)
+    hp.paragraph_format.space_after = Pt(2)
+    hp.paragraph_format.line_spacing = 1.0
+    disable_snap_to_grid(hp)
+    hrun = hp.add_run(header_text)
+    set_run_font(hrun, latin_font=FONT_LATIN, cjk_font=FONT_CJK_BODY, size_pt=10.5, color=COLOR_BLACK)
+    set_paragraph_bottom_border(hp, color="000000", sz="6", space="2")
+
+    fp = section.footer.paragraphs[0]
+    fp.text = ""
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    fp.paragraph_format.space_before = Pt(0)
+    fp.paragraph_format.space_after = Pt(0)
+    fp.paragraph_format.line_spacing = 1.0
+    disable_snap_to_grid(fp)
+    add_page_number_field(fp, preview=("I" if num_fmt == "upperRoman" else "1"))
+
+    if num_start is not None:
+        set_section_page_num_type(section, fmt=num_fmt, start=num_start)
 
 
 def enable_update_fields_on_open(doc: Document) -> None:
     settings_el = doc.settings.element
-    if settings_el.find(qn("w:updateFields")) is None:
+    uf = settings_el.find(qn("w:updateFields"))
+    if uf is None:
         uf = OxmlElement("w:updateFields")
-        uf.set(qn("w:val"), "true")
         settings_el.append(uf)
+    uf.set(qn("w:val"), "true")
 
 
-def add_page_number_field(paragraph) -> None:
-    run1 = paragraph.add_run("— ")
-    set_run_font(run1, size_pt=9, color=COLOR_MUTED)
-    fld = OxmlElement("w:fldSimple")
-    fld.set(qn("w:instr"), "PAGE")
+def _append_fld_char(paragraph, ftype: str) -> None:
     r = OxmlElement("w:r")
-    t = OxmlElement("w:t")
-    t.text = "1"
-    r.append(t)
-    fld.append(r)
-    paragraph._p.append(fld)
-    run2 = paragraph.add_run(" —")
-    set_run_font(run2, size_pt=9, color=COLOR_MUTED)
+    fc = OxmlElement("w:fldChar")
+    fc.set(qn("w:fldCharType"), ftype)
+    r.append(fc)
+    paragraph._p.append(r)
 
 
-def add_toc_field(doc: Document, cached_entries: List[Tuple[int, str]]) -> None:
-    """Insert native Word TOC field with cached static outline entries."""
-    enable_update_fields_on_open(doc)
-
-    # First paragraph holds field begin / instrText / separate
-    p0 = doc.add_paragraph()
-    p0.paragraph_format.space_before = Pt(2)
-    p0.paragraph_format.space_after = Pt(2)
-    p0.paragraph_format.line_spacing = 1.25
-
-    def fld_char(parent_p, ftype: str) -> None:
-        r = OxmlElement("w:r")
-        fc = OxmlElement("w:fldChar")
-        fc.set(qn("w:fldCharType"), ftype)
-        r.append(fc)
-        parent_p._p.append(r)
-
-    fld_char(p0, "begin")
-    r_instr = OxmlElement("w:r")
+def _append_instr_text(paragraph, instr_str: str) -> None:
+    r = OxmlElement("w:r")
     instr = OxmlElement("w:instrText")
     instr.set(qn("xml:space"), "preserve")
-    instr.text = ' TOC \\o "1-3" \\h \\z \\u '
-    r_instr.append(instr)
-    p0._p.append(r_instr)
-    fld_char(p0, "separate")
-
-    # Cached preview entries inside the field result (updated automatically by Word/LibreOffice)
-    if not cached_entries:
-        r_hint = p0.add_run("（在 Microsoft Word 或 LibreOffice 中打开后按 F9 更新域即可生成页码目录）")
-        set_run_font(r_hint, cjk_font="Noto Sans CJK SC", size_pt=9.5, italic=True, color=COLOR_MUTED)
-        fld_char(p0, "end")
-        return
-
-    first_lvl, first_txt = cached_entries[0]
-    p0.paragraph_format.left_indent = Cm(0.0 if first_lvl == 0 else 0.65)
-    add_rich_runs(
-        p0,
-        first_txt,
-        base_size=10.5 if first_lvl == 0 else 9.5,
-        base_color=COLOR_PRIMARY if first_lvl == 0 else COLOR_TEXT,
-        base_bold=(first_lvl == 0),
-        cjk_font="Noto Sans CJK SC" if first_lvl == 0 else "Noto Serif CJK SC",
-    )
-
-    last_p = p0
-    for lvl, entry in cached_entries[1:]:
-        p = doc.add_paragraph()
-        p.paragraph_format.left_indent = Cm(0.0 if lvl == 0 else 0.65)
-        p.paragraph_format.space_before = Pt(2.5 if lvl == 0 else 0.8)
-        p.paragraph_format.space_after = Pt(1.5 if lvl == 0 else 0.8)
-        p.paragraph_format.line_spacing = 1.25
-        add_rich_runs(
-            p,
-            entry,
-            base_size=10.5 if lvl == 0 else 9.5,
-            base_color=COLOR_PRIMARY if lvl == 0 else COLOR_TEXT,
-            base_bold=(lvl == 0),
-            cjk_font="Noto Sans CJK SC" if lvl == 0 else "Noto Serif CJK SC",
-        )
-        last_p = p
-
-    fld_char(last_p, "end")
-
-    note_p = doc.add_paragraph()
-    note_p.paragraph_format.space_before = Pt(8)
-    note_p.paragraph_format.space_after = Pt(4)
-    nr = note_p.add_run("注：本目录为 Word 原生 TOC 域（已启用打开时自动更新域），打印前请在 Microsoft Word 或 LibreOffice Writer 中右键“更新域”以生成精确页码。")
-    set_run_font(nr, cjk_font="Noto Sans CJK SC", size_pt=8.5, italic=True, color=COLOR_MUTED)
+    instr.text = instr_str
+    r.append(instr)
+    paragraph._p.append(r)
 
 
-def configure_document(doc: Document, header_text: str) -> None:
-    section = doc.sections[0]
-    section.page_width = Cm(21.0)
-    section.page_height = Cm(29.7)
-    section.top_margin = Cm(2.4)
-    section.bottom_margin = Cm(2.2)
-    section.left_margin = Cm(2.5)
-    section.right_margin = Cm(2.5)
-    section.header_distance = Cm(1.3)
-    section.footer_distance = Cm(1.2)
-    section.different_first_page_header_footer = True
+def add_page_number_field(paragraph, preview: str = "1") -> None:
+    _append_fld_char(paragraph, "begin")
+    _append_instr_text(paragraph, " PAGE ")
+    _append_fld_char(paragraph, "separate")
+    r_val = paragraph.add_run(preview)
+    set_run_font(r_val, latin_font=FONT_LATIN, cjk_font=FONT_CJK_BODY, size_pt=10.5, color=COLOR_BLACK)
+    _append_fld_char(paragraph, "end")
 
-    normal = doc.styles["Normal"]
-    normal.font.name = "Times New Roman"
-    normal.font.size = Pt(10.5)
-    normal.font.color.rgb = COLOR_TEXT
-    rpr = normal.element.get_or_add_rPr()
-    rfonts = rpr.find(qn("w:rFonts"))
-    if rfonts is None:
-        rfonts = OxmlElement("w:rFonts")
-        rpr.insert(0, rfonts)
-    rfonts.set(qn("w:ascii"), "Times New Roman")
-    rfonts.set(qn("w:hAnsi"), "Times New Roman")
-    rfonts.set(qn("w:eastAsia"), "Noto Serif CJK SC")
-    rfonts.set(qn("w:cs"), "Times New Roman")
 
-    # Configure running header / footer (subsequent pages)
-    hdr = section.header
-    hp = hdr.paragraphs[0]
-    hp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    hrun = hp.add_run(header_text)
-    set_run_font(hrun, cjk_font="Noto Sans CJK SC", size_pt=9, color=COLOR_MUTED)
-    set_paragraph_bottom_border(hp, color="CBD5E1", sz="4")
+def add_pageref_field(paragraph, bm_name: str, preview: str = "") -> None:
+    _append_fld_char(paragraph, "begin")
+    _append_instr_text(paragraph, f" PAGEREF {bm_name} \\h ")
+    _append_fld_char(paragraph, "separate")
+    r_val = paragraph.add_run(preview)
+    set_run_font(r_val, latin_font=FONT_LATIN, cjk_font=FONT_CJK_BODY, size_pt=12.0, color=COLOR_BLACK)
+    _append_fld_char(paragraph, "end")
 
-    ftr = section.footer
-    fp = ftr.paragraphs[0]
-    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    add_page_number_field(fp)
 
-    # First page footer disabled for thesis cover feel
-    fp0 = section.first_page_footer.paragraphs[0]
-    if "论文" in header_text:
-        fp0.text = ""
+def add_bookmark(paragraph, bm_id: int, bm_name: str) -> None:
+    """Wrap paragraph content inside a unique OOXML bookmark for PAGEREF/TOC."""
+    p = paragraph._p
+    start = OxmlElement("w:bookmarkStart")
+    start.set(qn("w:id"), str(bm_id))
+    start.set(qn("w:name"), bm_name)
+    end = OxmlElement("w:bookmarkEnd")
+    end.set(qn("w:id"), str(bm_id))
+    ppr = p.find(qn("w:pPr"))
+    if ppr is not None:
+        ppr.addnext(start)
     else:
-        fp0.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        add_page_number_field(fp0)
+        p.insert(0, start)
+    p.append(end)
 
-    # Heading styles
-    for level, (sz, cjk, color) in {
-        "Heading 1": (16, "Noto Sans CJK SC", COLOR_PRIMARY),
-        "Heading 2": (13.5, "Noto Sans CJK SC", COLOR_PRIMARY),
-        "Heading 3": (12, "Noto Sans CJK SC", COLOR_ACCENT),
-        "Heading 4": (11, "Noto Sans CJK SC", COLOR_TEXT),
-    }.items():
-        st = doc.styles[level]
-        st.font.name = "Arial"
+
+def configure_base_styles(doc: Document) -> None:
+    normal = doc.styles["Normal"]
+    normal.font.name = FONT_LATIN
+    normal.font.size = Pt(12.0)
+    normal.font.color.rgb = COLOR_BLACK
+    normal.paragraph_format.space_before = Pt(0)
+    normal.paragraph_format.space_after = Pt(0)
+    normal.paragraph_format.line_spacing = 1.25
+    set_element_fonts(normal.element.get_or_add_rPr(), FONT_LATIN, FONT_CJK_BODY)
+    disable_snap_to_grid(normal)
+
+    # Configure Heading 1..4 styles matching 长理工教字〔2021〕18号
+    specs = {
+        "Heading 1": (16.0, WD_ALIGN_PARAGRAPH.CENTER, Pt(0), Pt(12), Pt(12)),
+        "Heading 2": (14.0, WD_ALIGN_PARAGRAPH.LEFT, Pt(28), Pt(10), Pt(4)),
+        "Heading 3": (12.0, WD_ALIGN_PARAGRAPH.LEFT, Pt(24), Pt(6), Pt(2)),
+        "Heading 4": (12.0, WD_ALIGN_PARAGRAPH.LEFT, Pt(24), Pt(4), Pt(2)),
+    }
+    for name, (sz, align, fli, sb, sa) in specs.items():
+        st = doc.styles[name]
+        st.font.name = FONT_LATIN
         st.font.size = Pt(sz)
         st.font.bold = True
-        st.font.color.rgb = color
-        srpr = st.element.get_or_add_rPr()
-        srfonts = srpr.find(qn("w:rFonts"))
-        if srfonts is None:
-            srfonts = OxmlElement("w:rFonts")
-            srpr.insert(0, srfonts)
-        srfonts.set(qn("w:ascii"), "Arial")
-        srfonts.set(qn("w:hAnsi"), "Arial")
-        srfonts.set(qn("w:eastAsia"), cjk)
-        srfonts.set(qn("w:cs"), "Arial")
+        st.font.color.rgb = COLOR_BLACK
+        st.paragraph_format.alignment = align
+        st.paragraph_format.first_line_indent = fli
+        st.paragraph_format.space_before = sb
+        st.paragraph_format.space_after = sa
+        st.paragraph_format.line_spacing = 1.25
+        st.paragraph_format.keep_with_next = True
+        set_element_fonts(st.element.get_or_add_rPr(), FONT_LATIN, FONT_CJK_BODY)
+        disable_snap_to_grid(st)
 
 
 # ---------------------------------------------------------------------------
@@ -389,6 +550,7 @@ class RunSeg:
     sub: bool = False
     sup: bool = False
     color: Optional[RGBColor] = None
+    size_pt: Optional[float] = None
 
 
 LATEX_SYMBOLS: Dict[str, str] = {
@@ -486,9 +648,6 @@ class LatexParser:
         self.n = len(src)
         self.i = 0
 
-    def peek(self) -> str:
-        return self.src[self.i] if self.i < self.n else ""
-
     def skip_ws(self) -> None:
         while self.i < self.n and self.src[self.i] in " \t\r\n":
             self.i += 1
@@ -550,6 +709,7 @@ class LatexParser:
                 and out[-1].sup == sp
                 and not out[-1].mono
                 and out[-1].color is None
+                and out[-1].size_pt is None
             ):
                 out[-1].text += txt
             else:
@@ -576,7 +736,14 @@ class LatexParser:
             if ch == "^":
                 self.i += 1
                 arg = self.read_group()
-                out.extend(LatexParser(arg).parse(italic=False if arg.strip("+-0123456789") == "" else italic, bold=bold, sub=sub, sup=True))
+                out.extend(
+                    LatexParser(arg).parse(
+                        italic=False if arg.strip("+-0123456789") == "" else italic,
+                        bold=bold,
+                        sub=sub,
+                        sup=True,
+                    )
+                )
                 continue
             if ch == "\\":
                 self.i += 1
@@ -617,7 +784,6 @@ class LatexParser:
                     continue
                 if cmd in ("text", "mathrm", "operatorname", "textrm"):
                     arg = self.read_group()
-                    # Text inside \text{...} is upright; preserve literal spaces
                     out.extend(LatexParser(arg).parse(italic=False, bold=bold, sub=sub, sup=sup))
                     continue
                 if cmd in ("mathbf", "boldsymbol"):
@@ -679,29 +845,25 @@ class LatexParser:
                         emit(")", it=False)
                     continue
                 raise ValueError(f"Unmapped LaTeX command: \\{cmd!r} in {self.src!r}")
-            # Ordinary characters
             self.i += 1
             if ch == "-":
-                emit("−", it=False)  # Unicode minus sign
+                emit("−", it=False)
             elif ch.isdigit() or ch in "=+()[]{}.,:;/|<>!%":
                 emit(ch, it=False)
             else:
                 emit(ch, it=italic)
 
-        # Collapse multiple adjacent spaces in text runs while keeping \quad spacing sensible
         return out
 
 
 def parse_latex_math(expr: str, *, base_bold: bool = False) -> Tuple[List[RunSeg], Optional[str]]:
-    """Parse LaTeX math into rich Word RunSeg list plus optional trailing \\tag label."""
     s = expr.strip()
     tag: Optional[str] = None
     m_tag = re.search(r"\\tag\{([^{}]+)\}\s*$", s)
     if m_tag:
-        tag = m_tag.group(1).strip()
+        tag = strip_trailing_punct(m_tag.group(1).strip())
         s = s[: m_tag.start()].strip()
     segs = LatexParser(s).parse(italic=True, bold=base_bold)
-    # Trim leading/trailing pure whitespace
     if segs:
         segs[0].text = segs[0].text.lstrip(" ")
         segs[-1].text = segs[-1].text.rstrip(" ")
@@ -710,21 +872,17 @@ def parse_latex_math(expr: str, *, base_bold: bool = False) -> Tuple[List[RunSeg
 
 
 # ---------------------------------------------------------------------------
-# Recursive inline Markdown parser (currency-safe '$' + nested bold/code/math)
+# Recursive inline Markdown parser (currency-safe '$', superscript citations)
 # ---------------------------------------------------------------------------
 
 def _is_currency_dollar(text: str, pos: int) -> bool:
-    """Return True if '$' at pos opens a currency price (e.g. '$3.80') rather than math."""
-    # Find candidate closing '$' on the same line
     if pos + 1 >= len(text):
         return True
     nxt = text[pos + 1]
     if nxt.isspace():
         return True
-    # Must match digits at start to even possibly be currency
     if not nxt.isdigit():
         return False
-    # Scan for closing unescaped '$'
     j = pos + 1
     while j < len(text) and text[j] != "\n":
         if text[j] == "\\" and j + 1 < len(text):
@@ -738,10 +896,8 @@ def _is_currency_dollar(text: str, pos: int) -> bool:
     inner = text[pos + 1 : j]
     if not inner or inner[-1].isspace():
         return True
-    # Strong math evidence inside $...$ overrides currency heuristic
     if any(tok in inner for tok in ("\\", "^", "_", "=", "+", "×", "·", "<", ">")):
         return False
-    # Price followed by CJK / Chinese parens / prose punctuation = currency
     if re.match(r"^\d+(?:[.,]\d{1,2})?(?:\D|$)", inner):
         if re.search(r"[\u4e00-\u9fff（）()、；，：元人民币]|(?:USD|CNY|RMB)", inner):
             return True
@@ -749,8 +905,6 @@ def _is_currency_dollar(text: str, pos: int) -> bool:
 
 
 def _find_closing_delim(text: str, start: int, delim: str) -> int:
-    """Find closing delimiter index respecting backtick spans and backslash escapes."""
-    dlen = len(delim)
     i = start
     in_code = False
     while i < len(text):
@@ -773,12 +927,21 @@ def parse_inline_md(
     *,
     bold: bool = False,
     italic: bool = False,
+    allow_citations: bool = True,
 ) -> List[RunSeg]:
     segs: List[RunSeg] = []
     i = 0
     n = len(text)
 
-    def push(txt: str, b: bool = bold, it: bool = italic, mono: bool = False, color: Optional[RGBColor] = None) -> None:
+    def push(
+        txt: str,
+        b: bool = bold,
+        it: bool = italic,
+        mono: bool = False,
+        sup: bool = False,
+        color: Optional[RGBColor] = None,
+        size_pt: Optional[float] = None,
+    ) -> None:
         if not txt:
             return
         if (
@@ -787,34 +950,39 @@ def parse_inline_md(
             and segs[-1].italic == it
             and segs[-1].mono == mono
             and not segs[-1].sub
-            and not segs[-1].sup
+            and segs[-1].sup == sup
             and segs[-1].color == color
+            and segs[-1].size_pt == size_pt
         ):
             segs[-1].text += txt
         else:
-            segs.append(RunSeg(txt, bold=b, italic=it, mono=mono, color=color))
+            segs.append(RunSeg(txt, bold=b, italic=it, mono=mono, sup=sup, color=color, size_pt=size_pt))
 
     while i < n:
         ch = text[i]
 
-        # Backslash escape for Markdown/currency specials
         if ch == "\\" and i + 1 < n and text[i + 1] in "$*`\\[]":
             push(text[i + 1])
             i += 2
             continue
 
-        # Bold **...**
         if text.startswith("**", i):
             end = _find_closing_delim(text, i + 2, "**")
             if end != -1 and end > i + 2:
-                segs.extend(parse_inline_md(text[i + 2 : end], bold=True, italic=italic))
+                segs.extend(
+                    parse_inline_md(
+                        text[i + 2 : end],
+                        bold=True,
+                        italic=italic,
+                        allow_citations=allow_citations,
+                    )
+                )
                 i = end + 2
                 continue
             push("**")
             i += 2
             continue
 
-        # Inline code `...`
         if ch == "`":
             end = text.find("`", i + 1)
             if end != -1 and end > i + 1:
@@ -825,7 +993,6 @@ def parse_inline_md(
             i += 1
             continue
 
-        # Inline LaTeX $...$ (currency-safe)
         if ch == "$" and not text.startswith("$$", i):
             if _is_currency_dollar(text, i):
                 push("$")
@@ -849,28 +1016,44 @@ def parse_inline_md(
             i += 1
             continue
 
-        # Italic *...*
         if ch == "*" and (i + 1 < n and not text[i + 1].isspace()):
             end = _find_closing_delim(text, i + 1, "*")
             if end != -1 and end > i + 1 and not text[end - 1].isspace():
-                segs.extend(parse_inline_md(text[i + 1 : end], bold=bold, italic=True))
+                segs.extend(
+                    parse_inline_md(
+                        text[i + 1 : end],
+                        bold=bold,
+                        italic=True,
+                        allow_citations=allow_citations,
+                    )
+                )
                 i = end + 1
                 continue
             push("*")
             i += 1
             continue
 
-        # Markdown link [label](url)
         if ch == "[":
-            m = re.match(r"^\[([^\]]+)\]\(([^)]+)\)", text[i:])
-            if m:
-                inner_segs = parse_inline_md(m.group(1), bold=bold, italic=italic)
-                for sg in inner_segs:
-                    if sg.color is None:
-                        sg.color = COLOR_ACCENT
+            # Markdown link [label](url)
+            m_link = re.match(r"^\[([^\]]+)\]\(([^)]+)\)", text[i:])
+            if m_link:
+                inner_segs = parse_inline_md(
+                    m_link.group(1),
+                    bold=bold,
+                    italic=italic,
+                    allow_citations=False,
+                )
                 segs.extend(inner_segs)
-                i += m.end()
+                i += m_link.end()
                 continue
+            # Superscript numeric citation [1], [6-11], [1,3] unless preceded by 文献
+            if allow_citations:
+                m_cite = CITE_RE.match(text[i:])
+                if m_cite and not re.search(r"文献\s*$", text[:i]):
+                    # Keep GB/T 7714-2015 superscript citations as Times New Roman 小五 (9 pt)
+                    push(m_cite.group(0), b=False, it=False, sup=True, color=COLOR_BLACK, size_pt=9.0)
+                    i += m_cite.end()
+                    continue
             push("[")
             i += 1
             continue
@@ -884,26 +1067,27 @@ def parse_inline_md(
 def add_rich_runs(
     paragraph,
     text: str,
-    base_size: float = 10.5,
-    base_color: RGBColor = COLOR_TEXT,
+    base_size: float = 12.0,
+    base_color: RGBColor = COLOR_BLACK,
     base_bold: bool = False,
     base_italic: bool = False,
-    cjk_font: str = "Noto Serif CJK SC",
-    latin_font: str = "Times New Roman",
+    cjk_font: str = FONT_CJK_BODY,
+    latin_font: str = FONT_LATIN,
+    allow_citations: bool = True,
 ) -> None:
-    segs = parse_inline_md(text, bold=base_bold, italic=base_italic)
+    segs = parse_inline_md(text, bold=base_bold, italic=base_italic, allow_citations=allow_citations)
     for sg in segs:
         r = paragraph.add_run(sg.text)
+        sz = sg.size_pt if sg.size_pt is not None else base_size
         if sg.mono:
-            col = sg.color if (base_color != RGBColor(0xFF, 0xFF, 0xFF)) else base_color
             set_run_font(
                 r,
-                "DejaVu Sans Mono",
-                "Noto Sans Mono CJK SC",
-                max(base_size - 0.9, 6.8),
+                FONT_MONO,
+                cjk_font,
+                max(base_size - 1.5, 7.0),
                 bold=sg.bold,
                 italic=False,
-                color=col or COLOR_CODE,
+                color=base_color,
                 subscript=sg.sub,
                 superscript=sg.sup,
             )
@@ -913,7 +1097,7 @@ def add_rich_runs(
                 r,
                 latin_font,
                 cjk_font,
-                base_size,
+                sz,
                 bold=sg.bold,
                 italic=sg.italic,
                 color=col,
@@ -925,40 +1109,43 @@ def add_rich_runs(
 def add_display_equation(doc: Document, expr: str) -> None:
     segs, tag = parse_latex_math(expr, base_bold=False)
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(5)
-    p.paragraph_format.space_after = Pt(5)
+    p.paragraph_format.space_before = Pt(4)
+    p.paragraph_format.space_after = Pt(4)
     p.paragraph_format.line_spacing = 1.25
+    disable_snap_to_grid(p)
     if tag:
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.tab_stops.add_tab_stop(Cm(PRINTABLE_WIDTH_CM / 2.0), WD_TAB_ALIGNMENT.CENTER)
         p.paragraph_format.tab_stops.add_tab_stop(Cm(PRINTABLE_WIDTH_CM), WD_TAB_ALIGNMENT.RIGHT)
         t_lead = p.add_run("\t")
-        set_run_font(t_lead, size_pt=10.5)
+        set_run_font(t_lead, latin_font=FONT_LATIN, cjk_font=FONT_CJK_BODY, size_pt=12.0)
     else:
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
+    plain_len = sum(len(sg.text) for sg in segs)
+    eq_pt = 10.5 if (tag and plain_len > 36) else 12.0
     for sg in segs:
         r = p.add_run(sg.text)
         set_run_font(
             r,
-            "Times New Roman",
-            "Noto Serif CJK SC",
-            10.5,
+            FONT_LATIN,
+            FONT_CJK_BODY,
+            eq_pt,
             bold=sg.bold,
             italic=sg.italic,
-            color=COLOR_PRIMARY,
+            color=COLOR_BLACK,
             subscript=sg.sub,
             superscript=sg.sup,
         )
     if tag:
         r_tab = p.add_run("\t")
-        set_run_font(r_tab, size_pt=10.5)
+        set_run_font(r_tab, latin_font=FONT_LATIN, cjk_font=FONT_CJK_BODY, size_pt=12.0)
         r_tag = p.add_run(f"({tag})")
-        set_run_font(r_tag, "Times New Roman", "Noto Serif CJK SC", 10.0, italic=False, color=COLOR_PRIMARY)
+        set_run_font(r_tag, FONT_LATIN, FONT_CJK_BODY, 10.5, italic=False, color=COLOR_BLACK)
 
 
 # ---------------------------------------------------------------------------
-# Table layout, proportional widths & vMerge support
+# Standard three-line tables (三线表), proportional widths & vMerge
 # ---------------------------------------------------------------------------
 
 def is_table_sep(line: str) -> bool:
@@ -991,14 +1178,13 @@ def parse_alignments(sep_line: str) -> List[WD_ALIGN_PARAGRAPH]:
 
 
 def _visual_width(text: str) -> float:
-    # Strip markdown markers lightly for width estimation
     t = re.sub(r"\*\*|`|\$", "", text)
     w = 0.0
     for ch in t:
         if "\u4e00" <= ch <= "\u9fff" or "\u3000" <= ch <= "\u303f" or "\uff00" <= ch <= "\uffef":
             w += 1.85
         else:
-            w += 0.95
+            w += 1.05
     return w
 
 
@@ -1013,20 +1199,17 @@ def compute_col_widths_dxa(rows: List[List[str]], ncols: int) -> List[int]:
             raw = max(min(hdr_w, 16.0), min(p75, 28.0) * 0.75 + min(max_w, 34.0) * 0.25)
         else:
             raw = max(hdr_w, 4.0)
-        # Keep short numeric/index columns compact
         scores.append(max(raw, 3.2))
 
     min_col_dxa = max(480, int(PRINTABLE_WIDTH_DXA * (0.06 if ncols >= 8 else 0.075)))
     total_score = sum(scores)
     widths = [max(min_col_dxa, int(round(PRINTABLE_WIDTH_DXA * s / total_score))) for s in scores]
 
-    # Rescale excess proportionally back to exact PRINTABLE_WIDTH_DXA
     diff = PRINTABLE_WIDTH_DXA - sum(widths)
     if diff != 0:
         adjustable = [i for i, w in enumerate(widths) if w + diff >= min_col_dxa or diff > 0]
         if not adjustable:
             adjustable = list(range(ncols))
-        # Adjust widest columns smoothly
         order = sorted(adjustable, key=lambda idx: widths[idx], reverse=(diff < 0))
         idx_k = 0
         step = 1 if diff > 0 else -1
@@ -1053,86 +1236,85 @@ def add_table(doc: Document, rows: List[List[str]], aligns: List[WD_ALIGN_PARAGR
 
     col_widths = compute_col_widths_dxa(rows, ncols)
     set_table_fixed_layout(table, col_widths)
-    set_table_borders(table)
+    set_table_three_line_borders(table)
 
-    # Adaptive typography for dense tables
-    if ncols >= 8:
-        hdr_pt, body_pt, pad_lr, pad_tb = 7.6, 7.3, 40, 50
-    elif ncols >= 6:
-        hdr_pt, body_pt, pad_lr, pad_tb = 8.6, 8.2, 60, 58
+    # 五号 (10.5 pt) default; adaptive 小五 (9.0 pt) or smaller for >=7-col dense tables
+    if ncols >= 9:
+        hdr_pt, body_pt, pad_lr, pad_tb = 7.5, 7.5, 20, 40
+    elif ncols == 8:
+        hdr_pt, body_pt, pad_lr, pad_tb = 8.0, 8.0, 26, 42
+    elif ncols == 7:
+        hdr_pt, body_pt, pad_lr, pad_tb = 9.0, 9.0, 28, 45
     else:
-        hdr_pt, body_pt, pad_lr, pad_tb = 9.2, 8.8, 80, 62
+        hdr_pt, body_pt, pad_lr, pad_tb = 10.5, 10.5, 52, 50
 
-    # Repeat header row across page breaks
     hdr_trPr = table.rows[0]._tr.get_or_add_trPr()
     hdr_trPr.append(OxmlElement("w:tblHeader"))
 
     # Detect vertical-merge continuation rows in col 0 (e.g., 03_外文翻译 Table 1)
     vmerge_state: Dict[int, str] = {}
-    has_vmerge_col0 = False
     for ri in range(1, len(rows)):
         c0 = rows[ri][0].strip() if len(rows[ri]) > 0 else ""
         has_other = any((rows[ri][c].strip() if c < len(rows[ri]) else "") for c in range(1, ncols))
         if c0 == "" and has_other and ri >= 2:
             vmerge_state[ri] = "continue"
-            has_vmerge_col0 = True
             if (ri - 1) not in vmerge_state:
                 vmerge_state[ri - 1] = "restart"
 
-    # Alternate shading by row-group when col 0 uses vMerge
-    group_idx = 0
     for ri, row in enumerate(rows):
         tr = table.rows[ri]
         trPr = tr._tr.get_or_add_trPr()
         trPr.append(OxmlElement("w:cantSplit"))
-        if ri >= 1 and vmerge_state.get(ri) != "continue":
-            group_idx += 1
 
         for ci in range(ncols):
             txt = row[ci] if ci < len(row) else ""
             cell = tr.cells[ci]
             cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
+            clear_cell_shading(cell)
             set_cell_width_dxa(cell, col_widths[ci])
             set_cell_margins(cell, top=pad_tb, bottom=pad_tb, left=pad_lr, right=pad_lr)
 
+            if ri == 0:
+                set_cell_borders(cell, bottom=("single", "6", "000000"))
             if ci == 0 and ri in vmerge_state:
                 set_cell_vmerge(cell, "restart" if vmerge_state[ri] == "restart" else None)
 
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = Pt(0)
             p.paragraph_format.space_after = Pt(0)
-            p.paragraph_format.line_spacing = 1.12
+            p.paragraph_format.line_spacing = 1.15
+            disable_snap_to_grid(p)
             p.alignment = aligns[ci] if ci < len(aligns) else WD_ALIGN_PARAGRAPH.LEFT
 
             if ri == 0:
-                set_cell_shading(cell, HEADER_BG)
                 add_rich_runs(
                     p,
                     txt,
                     base_size=hdr_pt,
-                    base_color=RGBColor(0xFF, 0xFF, 0xFF),
+                    base_color=COLOR_BLACK,
                     base_bold=True,
-                    cjk_font="Noto Sans CJK SC",
-                    latin_font="Arial",
+                    cjk_font=FONT_CJK_BODY,
+                    latin_font=FONT_LATIN,
+                    allow_citations=False,
                 )
             else:
-                use_alt = (group_idx % 2 == 0) if has_vmerge_col0 else (ri % 2 == 0)
-                if use_alt:
-                    set_cell_shading(cell, ALT_ROW_BG)
                 if ci == 0 and vmerge_state.get(ri) == "continue":
                     continue
                 add_rich_runs(
                     p,
                     txt,
                     base_size=body_pt,
-                    base_color=COLOR_TEXT,
-                    cjk_font="Noto Sans CJK SC",
-                    latin_font="Times New Roman",
+                    base_color=COLOR_BLACK,
+                    cjk_font=FONT_CJK_BODY,
+                    latin_font=FONT_LATIN,
+                    allow_citations=True,
                 )
 
     spacer = doc.add_paragraph()
     spacer.paragraph_format.space_before = Pt(0)
-    spacer.paragraph_format.space_after = Pt(4)
+    spacer.paragraph_format.space_after = Pt(0)
+    spacer.paragraph_format.line_spacing = 0.5
+    disable_snap_to_grid(spacer)
 
 
 def add_figure(doc: Document, md_path: pathlib.Path, alt: str, img_ref: str) -> None:
@@ -1141,54 +1323,296 @@ def add_figure(doc: Document, md_path: pathlib.Path, alt: str, img_ref: str) -> 
     if not img_path.exists():
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        disable_snap_to_grid(p)
         r = p.add_run(f"[图件缺失: {clean_ref}]")
-        set_run_font(r, size_pt=9.5, color=RGBColor(0xDC, 0x26, 0x26))
+        set_run_font(r, size_pt=10.5, color=COLOR_BLACK)
         return
 
     p_img = doc.add_paragraph()
     p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_img.paragraph_format.space_before = Pt(6)
     p_img.paragraph_format.space_after = Pt(2)
+    p_img.paragraph_format.line_spacing = 1.0
     p_img.paragraph_format.keep_with_next = True
+    disable_snap_to_grid(p_img)
     run = p_img.add_run()
-    run.add_picture(str(img_path), width=Inches(5.9))
+    run.add_picture(str(img_path), width=Cm(MAX_IMAGE_WIDTH_CM))
 
-    if alt.strip():
+    cap_txt = strip_trailing_punct(alt.strip())
+    if cap_txt:
         p_cap = doc.add_paragraph()
         p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p_cap.paragraph_format.space_before = Pt(2)
-        p_cap.paragraph_format.space_after = Pt(8)
+        p_cap.paragraph_format.space_after = Pt(6)
+        p_cap.paragraph_format.line_spacing = 1.25
+        disable_snap_to_grid(p_cap)
         add_rich_runs(
             p_cap,
-            alt.strip(),
-            base_size=9.5,
-            base_color=COLOR_MUTED,
-            base_bold=True,
-            cjk_font="Noto Sans CJK SC",
-            latin_font="Arial",
+            cap_txt,
+            base_size=10.5,
+            base_color=COLOR_BLACK,
+            base_bold=False,
+            cjk_font=FONT_CJK_BODY,
+            latin_font=FONT_LATIN,
+            allow_citations=False,
         )
 
 
 # ---------------------------------------------------------------------------
-# Main Markdown -> DOCX converter
+# Thesis front matter (Section 1 cover + originality, Section 2 abstracts + TOC)
 # ---------------------------------------------------------------------------
 
-CHAPTER_RE = re.compile(r"^第\s*[0-9一二三四五六七八九十]+\s*章|^(参考文献|致谢|附录)")
+def _add_cover_page(doc: Document) -> None:
+    p_univ = doc.add_paragraph()
+    p_univ.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_univ.paragraph_format.space_before = Pt(42)
+    p_univ.paragraph_format.space_after = Pt(18)
+    p_univ.paragraph_format.line_spacing = 1.25
+    disable_snap_to_grid(p_univ)
+    r = p_univ.add_run(THESIS_UNIVERSITY)
+    set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 22.0, bold=True, color=COLOR_BLACK)
+
+    p_type = doc.add_paragraph()
+    p_type.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_type.paragraph_format.space_before = Pt(6)
+    p_type.paragraph_format.space_after = Pt(54)
+    p_type.paragraph_format.line_spacing = 1.25
+    disable_snap_to_grid(p_type)
+    r = p_type.add_run(THESIS_DOC_TYPE)
+    set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 22.0, bold=True, color=COLOR_BLACK)
+
+    p_zh = doc.add_paragraph()
+    p_zh.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_zh.paragraph_format.space_before = Pt(18)
+    p_zh.paragraph_format.space_after = Pt(12)
+    p_zh.paragraph_format.line_spacing = 1.35
+    disable_snap_to_grid(p_zh)
+    r = p_zh.add_run(THESIS_TITLE_ZH)
+    set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 18.0, bold=True, color=COLOR_BLACK)
+
+    p_en = doc.add_paragraph()
+    p_en.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_en.paragraph_format.space_before = Pt(6)
+    p_en.paragraph_format.space_after = Pt(96)
+    p_en.paragraph_format.line_spacing = 1.35
+    disable_snap_to_grid(p_en)
+    r = p_en.add_run(THESIS_TITLE_EN)
+    set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 14.0, bold=True, color=COLOR_BLACK)
+
+    # 6-row borderless-label / bottom-underlined-value metadata table
+    meta_tbl = doc.add_table(rows=len(THESIS_COVER_ROWS), cols=2)
+    meta_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    meta_tbl.autofit = False
+    col_widths = [int(round(3.6 * 566.929133858)), int(round(7.8 * 566.929133858))]
+    set_table_fixed_layout(meta_tbl, col_widths)
+    set_table_borderless(meta_tbl)
+
+    for ri, (lbl, val) in enumerate(THESIS_COVER_ROWS):
+        tr = meta_tbl.rows[ri]
+        trPr = tr._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+        trHeight = OxmlElement("w:trHeight")
+        trHeight.set(qn("w:val"), "520")
+        trHeight.set(qn("w:hRule"), "atLeast")
+        trPr.append(trHeight)
+
+        c0, c1 = tr.cells[0], tr.cells[1]
+        for ci, cell in enumerate((c0, c1)):
+            clear_cell_shading(cell)
+            set_cell_width_dxa(cell, col_widths[ci])
+            set_cell_margins(cell, top=60, bottom=40, left=80, right=80)
+            cell.vertical_alignment = WD_ALIGN_VERTICAL.BOTTOM
+
+        set_cell_borders(c0)
+        set_cell_borders(c1, bottom=("single", "6", "000000"))
+
+        p0 = c0.paragraphs[0]
+        p0.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        p0.paragraph_format.space_before = Pt(0)
+        p0.paragraph_format.space_after = Pt(0)
+        p0.paragraph_format.line_spacing = 1.15
+        disable_snap_to_grid(p0)
+        r0 = p0.add_run(lbl)
+        set_run_font(r0, FONT_LATIN, FONT_CJK_BODY, 14.0, bold=True, color=COLOR_BLACK)
+
+        p1 = c1.paragraphs[0]
+        p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p1.paragraph_format.space_before = Pt(0)
+        p1.paragraph_format.space_after = Pt(0)
+        p1.paragraph_format.line_spacing = 1.15
+        disable_snap_to_grid(p1)
+        r1 = p1.add_run(val)
+        set_run_font(r1, FONT_LATIN, FONT_CJK_BODY, 14.0, bold=False, color=COLOR_BLACK)
+
+    p_date = doc.add_paragraph()
+    p_date.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_date.paragraph_format.space_before = Pt(78)
+    p_date.paragraph_format.space_after = Pt(0)
+    p_date.paragraph_format.line_spacing = 1.25
+    disable_snap_to_grid(p_date)
+    r = p_date.add_run(THESIS_DATE)
+    set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 14.0, bold=True, color=COLOR_BLACK)
 
 
-def convert_markdown_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, header_text: str) -> None:
-    text = md_path.read_text(encoding="utf-8")
-    lines = text.splitlines()
-    doc = Document()
-    configure_document(doc, header_text)
+def _add_originality_page(doc: Document) -> None:
+    p_t = doc.add_paragraph()
+    p_t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_t.paragraph_format.page_break_before = True
+    p_t.paragraph_format.space_before = Pt(36)
+    p_t.paragraph_format.space_after = Pt(24)
+    p_t.paragraph_format.line_spacing = 1.25
+    p_t.paragraph_format.keep_with_next = True
+    disable_snap_to_grid(p_t)
+    rt = p_t.add_run(ORIGINALITY_TITLE)
+    set_run_font(rt, FONT_LATIN, FONT_CJK_BODY, 16.0, bold=True, color=COLOR_BLACK)
 
-    i = 0
+    p_b = doc.add_paragraph()
+    p_b.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p_b.paragraph_format.first_line_indent = Pt(24)
+    p_b.paragraph_format.space_before = Pt(0)
+    p_b.paragraph_format.space_after = Pt(0)
+    p_b.paragraph_format.line_spacing = 1.25
+    disable_snap_to_grid(p_b)
+    rb = p_b.add_run(ORIGINALITY_BODY)
+    set_run_font(rb, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
+
+
+def _extract_thesis_parts(lines: List[str]) -> Tuple[List[str], str, List[str], str, int]:
+    """Parse 摘  要 body/keywords, Abstract body/keywords, and body start line index."""
+    zh_body: List[str] = []
+    zh_kw = ""
+    en_body: List[str] = []
+    en_kw = ""
+    mode = ""
+    body_start = 0
+
+    for idx, line in enumerate(lines):
+        s = line.strip()
+        if re.match(r"^#\s+第\s*1\s*章", s):
+            body_start = idx
+            break
+        if re.match(r"^##\s*摘\s*要$", s):
+            mode = "zh"
+            continue
+        if re.match(r"^##\s*Abstract$", s, re.IGNORECASE):
+            mode = "en"
+            continue
+        if re.match(r"^##\s*目\s*录$", s):
+            mode = "toc"
+            continue
+        if not s or s == "---" or s.lower() == "<!-- pagebreak -->":
+            continue
+        if mode == "zh":
+            m_kw = re.match(r"^\*\*关键词\*\*\s*[：:]\s*(.+)$", s)
+            if m_kw:
+                zh_kw = m_kw.group(1).strip()
+            else:
+                zh_body.append(s)
+        elif mode == "en":
+            m_kw = re.match(r"^\*\*(?:Key\s*words|Keywords)\*\*\s*[：:]\s*(.+)$", s, re.IGNORECASE)
+            if m_kw:
+                en_kw = m_kw.group(1).strip()
+            else:
+                en_body.append(s)
+
+    return zh_body, zh_kw, en_body, en_kw, body_start
+
+
+def _scan_body_headings(lines: List[str], start_idx: int) -> List[Tuple[int, str]]:
+    """Collect (level 1..3, stripped_heading_text) outside fenced code blocks."""
+    out: List[Tuple[int, str]] = []
+    in_code = False
+    for line in lines[start_idx:]:
+        s = line.strip()
+        if s.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        m = re.match(r"^(#{1,3})\s+(.+)$", s)
+        if m:
+            lvl = len(m.group(1))
+            htxt = strip_trailing_punct(m.group(2).strip())
+            out.append((lvl, htxt))
+    return out
+
+
+def _add_toc_page(doc: Document, toc_items: List[Tuple[int, str, str]]) -> None:
+    """Add independent 目  录 page with native Word TOC field & PAGEREF entries."""
+    enable_update_fields_on_open(doc)
+
+    p_title = doc.add_paragraph()
+    p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_title.paragraph_format.page_break_before = True
+    p_title.paragraph_format.space_before = Pt(0)
+    p_title.paragraph_format.space_after = Pt(12)
+    p_title.paragraph_format.line_spacing = 1.25
+    p_title.paragraph_format.keep_with_next = True
+    disable_snap_to_grid(p_title)
+    rt = p_title.add_run("目  录")
+    set_run_font(rt, FONT_LATIN, FONT_CJK_BODY, 16.0, bold=True, color=COLOR_BLACK)
+
+    if not toc_items:
+        return
+
+    for idx, (lvl, title_txt, bm_name) in enumerate(toc_items):
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        p.paragraph_format.left_indent = Cm(0.0 if lvl == 1 else (0.5 if lvl == 2 else 1.0))
+        p.paragraph_format.first_line_indent = Pt(0)
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.25
+        p.paragraph_format.tab_stops.add_tab_stop(
+            Cm(PRINTABLE_WIDTH_CM),
+            WD_TAB_ALIGNMENT.RIGHT,
+            WD_TAB_LEADER.DOTS,
+        )
+        disable_snap_to_grid(p)
+
+        if idx == 0:
+            _append_fld_char(p, "begin")
+            _append_instr_text(p, ' TOC \\o "1-3" \\h \\z \\u ')
+            _append_fld_char(p, "separate")
+
+        add_rich_runs(
+            p,
+            title_txt,
+            base_size=12.0,
+            base_color=COLOR_BLACK,
+            base_bold=(lvl == 1),
+            cjk_font=FONT_CJK_BODY,
+            latin_font=FONT_LATIN,
+            allow_citations=False,
+        )
+        r_tab = p.add_run("\t")
+        set_run_font(r_tab, FONT_LATIN, FONT_CJK_BODY, 12.0, color=COLOR_BLACK)
+        add_pageref_field(p, bm_name, preview=" ")
+
+        if idx == len(toc_items) - 1:
+            _append_fld_char(p, "end")
+
+
+# ---------------------------------------------------------------------------
+# Block parser for Markdown body (shared by thesis Section 3 and 01/02/03)
+# ---------------------------------------------------------------------------
+
+def _render_markdown_blocks(
+    doc: Document,
+    md_path: pathlib.Path,
+    lines: List[str],
+    start_idx: int,
+    *,
+    is_thesis: bool,
+    body_bookmarks: Optional[List[Tuple[int, str]]] = None,
+) -> None:
+    i = start_idx
     first_h1_seen = False
-    is_thesis = "论文" in md_path.name
     in_code = False
     code_lang = ""
     code_buf: List[str] = []
     pending_page_break = False
+    bm_cursor = 0
 
     def apply_pending_break(paragraph) -> None:
         nonlocal pending_page_break
@@ -1212,23 +1636,26 @@ def convert_markdown_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, hea
                     p = doc.add_paragraph()
                     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                     p.paragraph_format.space_before = Pt(4)
-                    p.paragraph_format.space_after = Pt(6)
+                    p.paragraph_format.space_after = Pt(4)
+                    p.paragraph_format.line_spacing = 1.25
+                    disable_snap_to_grid(p)
                     apply_pending_break(p)
                     r = p.add_run("[结构示意图请参见配套高清 PNG 图件]")
-                    set_run_font(r, cjk_font="Noto Sans CJK SC", size_pt=9.5, italic=True, color=COLOR_MUTED)
+                    set_run_font(r, FONT_LATIN, FONT_CJK_BODY, 10.5, italic=True, color=COLOR_BLACK)
                     print(f"[WARN] Mermaid block replaced with placeholder in {md_path.name}", file=sys.stderr)
                 elif code_buf:
                     p = doc.add_paragraph()
                     p.paragraph_format.space_before = Pt(4)
-                    p.paragraph_format.space_after = Pt(6)
+                    p.paragraph_format.space_after = Pt(4)
                     p.paragraph_format.left_indent = Cm(0.4)
                     p.paragraph_format.right_indent = Cm(0.4)
-                    p.paragraph_format.line_spacing = 1.1
+                    p.paragraph_format.line_spacing = 1.15
+                    disable_snap_to_grid(p)
                     apply_pending_break(p)
-                    set_paragraph_shading(p, CODE_BG, left_border_hex=BORDER_COLOR)
+                    set_paragraph_shading(p, CODE_BG, left_border_hex=CODE_BORDER)
                     label = f"[{code_lang}] " if code_lang else ""
                     r = p.add_run(label + "\n".join(code_buf))
-                    set_run_font(r, "DejaVu Sans Mono", "Noto Sans Mono CJK SC", 8.2, color=COLOR_TEXT)
+                    set_run_font(r, FONT_MONO, FONT_CJK_BODY, 8.5, color=COLOR_BLACK)
                 code_buf = []
                 code_lang = ""
             i += 1
@@ -1265,16 +1692,12 @@ def convert_markdown_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, hea
             i += 1
             continue
 
-        # Horizontal rule
+        # Skip decorative Markdown horizontal rules (pure monochrome academic layout)
         if re.match(r"^-{3,}$|^\*{3,}$", stripped):
-            p = doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(3)
-            p.paragraph_format.space_after = Pt(3)
-            set_paragraph_bottom_border(p, color="CBD5E1", sz="6")
             i += 1
             continue
 
-        # Page break hint <!-- pagebreak --> attaches to the NEXT real block
+        # Page break hint attaches to the next real block
         if stripped.lower() == "<!-- pagebreak -->":
             pending_page_break = True
             i += 1
@@ -1294,73 +1717,91 @@ def convert_markdown_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, hea
         m_h = re.match(r"^(#{1,4})\s+(.+)$", stripped)
         if m_h:
             lvl = len(m_h.group(1))
-            htxt = m_h.group(2).strip()
-            if lvl == 1 and not first_h1_seen:
-                first_h1_seen = True
-                p = doc.add_paragraph()
+            htxt = strip_trailing_punct(m_h.group(2).strip())
+
+            p = doc.add_paragraph(style=f"Heading {lvl}")
+            disable_snap_to_grid(p)
+            p.paragraph_format.keep_with_next = True
+            p.paragraph_format.line_spacing = 1.25
+
+            if lvl == 1:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                p.paragraph_format.space_before = Pt(6 if not is_thesis else 20)
+                p.paragraph_format.first_line_indent = Pt(0)
+                p.paragraph_format.space_before = Pt(12 if first_h1_seen else 0)
                 p.paragraph_format.space_after = Pt(12)
-                p.paragraph_format.keep_with_next = True
+                if is_thesis:
+                    if CONTINUOUS_H1_RE.search(htxt):
+                        p.paragraph_format.page_break_before = False
+                        pending_page_break = False
+                    elif CHAPTER_BREAK_RE.search(htxt) and first_h1_seen:
+                        p.paragraph_format.page_break_before = True
+                        pending_page_break = False
+                    elif not first_h1_seen:
+                        # Immediately follows Section 3 next-page section break
+                        p.paragraph_format.page_break_before = False
+                        pending_page_break = False
+                    else:
+                        apply_pending_break(p)
+                else:
+                    apply_pending_break(p)
+                first_h1_seen = True
+                add_rich_runs(
+                    p,
+                    htxt,
+                    base_size=16.0,
+                    base_color=COLOR_BLACK,
+                    base_bold=True,
+                    cjk_font=FONT_CJK_BODY,
+                    latin_font=FONT_LATIN,
+                    allow_citations=False,
+                )
+            elif lvl == 2:
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                p.paragraph_format.first_line_indent = Pt(28)
+                p.paragraph_format.space_before = Pt(10)
+                p.paragraph_format.space_after = Pt(4)
                 apply_pending_break(p)
                 add_rich_runs(
                     p,
                     htxt,
-                    base_size=20 if is_thesis else 18,
-                    base_color=COLOR_PRIMARY,
+                    base_size=14.0,
+                    base_color=COLOR_BLACK,
                     base_bold=True,
-                    cjk_font="Noto Sans CJK SC",
-                    latin_font="Arial",
+                    cjk_font=FONT_CJK_BODY,
+                    latin_font=FONT_LATIN,
+                    allow_citations=False,
                 )
-                set_paragraph_bottom_border(p, color=HEADER_BG, sz="12")
             else:
-                p = doc.add_paragraph(style=f"Heading {lvl}")
-                p.paragraph_format.space_before = Pt({1: 14, 2: 11, 3: 8, 4: 6}[lvl])
-                p.paragraph_format.space_after = Pt({1: 6, 2: 4, 3: 3, 4: 2}[lvl])
-                p.paragraph_format.keep_with_next = True
-                if lvl == 1 and is_thesis and CHAPTER_RE.search(htxt):
-                    p.paragraph_format.page_break_before = True
-                    pending_page_break = False
-                else:
-                    apply_pending_break(p)
+                p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                p.paragraph_format.first_line_indent = Pt(24)
+                p.paragraph_format.space_before = Pt(6 if lvl == 3 else 4)
+                p.paragraph_format.space_after = Pt(2)
+                apply_pending_break(p)
                 add_rich_runs(
                     p,
                     htxt,
-                    base_size={1: 15.5, 2: 13.0, 3: 11.5, 4: 10.5}[lvl],
-                    base_color=COLOR_PRIMARY if lvl <= 2 else (COLOR_ACCENT if lvl == 3 else COLOR_TEXT),
+                    base_size=12.0,
+                    base_color=COLOR_BLACK,
                     base_bold=True,
-                    cjk_font="Noto Sans CJK SC",
-                    latin_font="Arial",
+                    cjk_font=FONT_CJK_BODY,
+                    latin_font=FONT_LATIN,
+                    allow_citations=False,
                 )
-                # Replace static Markdown bullet list under thesis "## 目录" with native Word TOC field
-                if is_thesis and lvl == 2 and htxt == "目录":
-                    i += 1
-                    toc_entries: List[Tuple[int, str]] = []
-                    while i < len(lines):
-                        s_t = lines[i].strip()
-                        if not s_t:
-                            i += 1
-                            continue
-                        if s_t == "---" or s_t.startswith("#"):
-                            break
-                        m_b = re.match(r"^(\s*)[-*]\s+(.+)$", lines[i])
-                        if m_b:
-                            indent_lvl = 1 if len(m_b.group(1)) >= 2 else 0
-                            toc_entries.append((indent_lvl, m_b.group(2).strip()))
-                            i += 1
-                            continue
-                        break
-                    add_toc_field(doc, toc_entries)
-                    continue
+
+            if body_bookmarks is not None and lvl <= 3 and bm_cursor < len(body_bookmarks):
+                bm_id, bm_name = body_bookmarks[bm_cursor]
+                add_bookmark(p, bm_id, bm_name)
+                bm_cursor += 1
+
             i += 1
             continue
 
         # Markdown table
         if "|" in stripped and i + 1 < len(lines) and is_table_sep(lines[i + 1]):
-            rows = [split_table_row(lines[i])]
+            rows: List[List[str]] = [split_table_row(line)]
             aligns = parse_alignments(lines[i + 1])
             i += 2
-            while i < len(lines) and lines[i].strip() and "|" in lines[i]:
+            while i < len(lines) and lines[i].strip().startswith("|"):
                 rows.append(split_table_row(lines[i]))
                 i += 1
             add_table(doc, rows, aligns)
@@ -1370,14 +1811,16 @@ def convert_markdown_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, hea
         if stripped.startswith(">"):
             qtxt = re.sub(r"^>\s?", "", stripped)
             p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             p.paragraph_format.left_indent = Cm(0.5)
-            p.paragraph_format.right_indent = Cm(0.4)
-            p.paragraph_format.space_before = Pt(3)
-            p.paragraph_format.space_after = Pt(4)
+            p.paragraph_format.right_indent = Cm(0.3)
+            p.paragraph_format.space_before = Pt(2)
+            p.paragraph_format.space_after = Pt(2)
             p.paragraph_format.line_spacing = 1.25
+            disable_snap_to_grid(p)
             apply_pending_break(p)
-            set_paragraph_shading(p, QUOTE_BG, left_border_hex=QUOTE_BORDER)
-            add_rich_runs(p, qtxt, base_size=9.5, base_color=COLOR_MUTED)
+            set_paragraph_shading(p, None, left_border_hex=QUOTE_BORDER)
+            add_rich_runs(p, qtxt, base_size=10.5, base_color=COLOR_BLACK)
             i += 1
             continue
 
@@ -1386,93 +1829,453 @@ def convert_markdown_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, hea
         m_ol = re.match(r"^(\d+)[.、]\s+(.+)$", stripped)
         if m_ul:
             p = doc.add_paragraph()
-            p.paragraph_format.left_indent = Cm(0.75)
-            p.paragraph_format.first_line_indent = Cm(-0.35)
-            p.paragraph_format.space_before = Pt(1.5)
-            p.paragraph_format.space_after = Pt(2)
-            p.paragraph_format.line_spacing = 1.35
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.paragraph_format.left_indent = Pt(24)
+            p.paragraph_format.first_line_indent = Pt(-12)
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 1.25
+            disable_snap_to_grid(p)
             apply_pending_break(p)
-            rb = p.add_run("•  ")
-            set_run_font(rb, size_pt=10.0, bold=True, color=COLOR_ACCENT)
-            add_rich_runs(p, m_ul.group(1), base_size=10.2)
+            rb = p.add_run("• ")
+            set_run_font(rb, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
+            add_rich_runs(p, m_ul.group(1), base_size=12.0)
             i += 1
             continue
         if m_ol:
             p = doc.add_paragraph()
-            p.paragraph_format.left_indent = Cm(0.85)
-            p.paragraph_format.first_line_indent = Cm(-0.5)
-            p.paragraph_format.space_before = Pt(1.5)
-            p.paragraph_format.space_after = Pt(2)
-            p.paragraph_format.line_spacing = 1.35
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            p.paragraph_format.left_indent = Pt(24)
+            p.paragraph_format.first_line_indent = Pt(-14)
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
+            p.paragraph_format.line_spacing = 1.25
+            disable_snap_to_grid(p)
             apply_pending_break(p)
             rn = p.add_run(f"{m_ol.group(1)}. ")
-            set_run_font(rn, "Times New Roman", "Noto Serif CJK SC", 10.2, bold=True, color=COLOR_PRIMARY)
-            add_rich_runs(p, m_ol.group(2), base_size=10.2)
+            set_run_font(rn, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
+            add_rich_runs(p, m_ol.group(2), base_size=12.0)
             i += 1
             continue
 
-        # Reference entry [n] ...
+        # Reference entry [n] ... (no superscript citation conversion inside refs!)
         if re.match(r"^\[\d+\]\s+", stripped):
             p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             p.paragraph_format.left_indent = Cm(0.85)
             p.paragraph_format.first_line_indent = Cm(-0.85)
-            p.paragraph_format.space_before = Pt(1)
-            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(0)
             p.paragraph_format.line_spacing = 1.25
+            disable_snap_to_grid(p)
             apply_pending_break(p)
-            add_rich_runs(p, stripped, base_size=9.5, base_color=COLOR_TEXT)
+            add_rich_runs(p, stripped, base_size=10.5, base_color=COLOR_BLACK, allow_citations=False)
             i += 1
             continue
 
-        # Caption-like bold paragraph (**表 1 ...** or **图 1 ...**)
+        # Table / Figure caption paragraph (**表 ...** or **图 ...**)
         if re.match(r"^\*\*(表|图)\s*\d+", stripped):
+            clean_cap = stripped
+            if clean_cap.startswith("**") and clean_cap.endswith("**") and clean_cap.count("**") == 2:
+                clean_cap = clean_cap[2:-2]
+            clean_cap = strip_trailing_punct(clean_cap)
+            is_table_cap = stripped.startswith("**表")
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            p.paragraph_format.space_before = Pt(6)
-            p.paragraph_format.space_after = Pt(3)
-            p.paragraph_format.keep_with_next = stripped.startswith("**表")
+            p.paragraph_format.first_line_indent = Pt(0)
+            p.paragraph_format.space_before = Pt(6 if is_table_cap else 2)
+            p.paragraph_format.space_after = Pt(3 if is_table_cap else 6)
+            p.paragraph_format.line_spacing = 1.25
+            p.paragraph_format.keep_with_next = is_table_cap
+            disable_snap_to_grid(p)
             apply_pending_break(p)
             add_rich_runs(
                 p,
-                stripped,
-                base_size=9.5,
-                base_color=COLOR_PRIMARY,
-                cjk_font="Noto Sans CJK SC",
-                latin_font="Arial",
+                clean_cap,
+                base_size=10.5,
+                base_color=COLOR_BLACK,
+                base_bold=False,
+                cjk_font=FONT_CJK_BODY,
+                latin_font=FONT_LATIN,
+                allow_citations=False,
             )
             i += 1
             continue
 
-        # Normal paragraph
+        # Companion doc keywords line (**关键词**：...)
+        m_kw_zh = re.match(r"^\*\*关键词\*\*\s*[：:]\s*(.+)$", stripped)
+        if m_kw_zh and not is_thesis:
+            kws = [k.strip() for k in re.split(r"[；;，,、]\s*", m_kw_zh.group(1)) if k.strip()]
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.first_line_indent = Pt(0)
+            p.paragraph_format.space_before = Pt(4)
+            p.paragraph_format.space_after = Pt(4)
+            p.paragraph_format.line_spacing = 1.25
+            disable_snap_to_grid(p)
+            apply_pending_break(p)
+            rk = p.add_run("关键词")
+            set_run_font(rk, FONT_LATIN, FONT_CJK_HEI, 12.0, bold=False, color=COLOR_BLACK)
+            rv = p.add_run("  " + "  ".join(kws))
+            set_run_font(rv, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
+            i += 1
+            continue
+
+        # Normal body paragraph (宋体/Times New Roman 小四 12 pt, justified, 2-char 24 pt indent)
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-        p.paragraph_format.space_before = Pt(1.5)
-        p.paragraph_format.space_after = Pt(4)
-        p.paragraph_format.line_spacing = 1.42
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.25
+        disable_snap_to_grid(p)
         apply_pending_break(p)
-        if (
-            re.search(r"[\u4e00-\u9fff]", stripped)
-            and not stripped.startswith("**摘要")
-            and not stripped.startswith("**关键词")
-            and not stripped.startswith("**学校")
-            and not stripped.startswith("**题目")
-            and not stripped.startswith("**英文题目")
-            and not stripped.startswith("**Abstract")
-            and not stripped.startswith("**Keywords")
-            and not stripped.startswith("注：")
-            and not stripped.startswith("|")
-        ):
-            p.paragraph_format.first_line_indent = Cm(0.74)
-        add_rich_runs(p, stripped, base_size=10.5)
+        no_indent = (
+            stripped.startswith("**摘要")
+            or stripped.startswith("**关键词")
+            or stripped.startswith("**学校")
+            or stripped.startswith("**题目")
+            or stripped.startswith("**英文题目")
+            or stripped.startswith("**Abstract")
+            or stripped.startswith("**Keywords")
+            or stripped.startswith("注：")
+            or stripped.startswith("Note:")
+            or stripped.startswith("|")
+        )
+        if not no_indent:
+            p.paragraph_format.first_line_indent = Pt(24)
+        else:
+            p.paragraph_format.first_line_indent = Pt(0)
+        add_rich_runs(p, stripped, base_size=12.0, base_color=COLOR_BLACK)
         i += 1
+
+
+# ---------------------------------------------------------------------------
+# Converters: Thesis (3-section BEM800) & Companion docs (01/02/03)
+# ---------------------------------------------------------------------------
+
+def convert_thesis_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, header_text: str) -> None:
+    lines = md_path.read_text(encoding="utf-8").splitlines()
+    zh_body, zh_kw, en_body, en_kw, body_start = _extract_thesis_parts(lines)
+    body_headings = _scan_body_headings(lines, body_start)
+
+    doc = Document()
+    configure_base_styles(doc)
+
+    # ---- Section 1: Cover page + Originality Commitment (NO hdr/ftr) ----
+    sec1 = doc.sections[0]
+    apply_section_geometry(sec1)
+    clear_header_footer(sec1)
+    _add_cover_page(doc)
+    _add_originality_page(doc)
+
+    # ---- Section 2: Front matter (upperRoman I, II, III...) ----
+    sec2 = doc.add_section(WD_SECTION.NEW_PAGE)
+    apply_section_geometry(sec2)
+    configure_header_footer(sec2, header_text, num_fmt="upperRoman", num_start=1)
+
+    # Prepare bookmarks for 摘  要, Abstract, and all body H1..H3
+    bm_id = 1
+    zh_bm = (bm_id, f"_Toc_{bm_id:04d}")
+    bm_id += 1
+    en_bm = (bm_id, f"_Toc_{bm_id:04d}")
+    bm_id += 1
+    body_bms: List[Tuple[int, str]] = []
+    toc_items: List[Tuple[int, str, str]] = [
+        (1, "摘  要", zh_bm[1]),
+        (1, "Abstract", en_bm[1]),
+    ]
+    for lvl, htxt in body_headings:
+        bname = f"_Toc_{bm_id:04d}"
+        body_bms.append((bm_id, bname))
+        toc_items.append((lvl, htxt, bname))
+        bm_id += 1
+
+    # Page I: 摘  要
+    p_zh_t = doc.add_paragraph()
+    p_zh_t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_zh_t.paragraph_format.first_line_indent = Pt(0)
+    p_zh_t.paragraph_format.space_before = Pt(0)
+    p_zh_t.paragraph_format.space_after = Pt(12)
+    p_zh_t.paragraph_format.line_spacing = 1.25
+    p_zh_t.paragraph_format.keep_with_next = True
+    disable_snap_to_grid(p_zh_t)
+    set_paragraph_outline_level(p_zh_t, 0)
+    r_zht = p_zh_t.add_run("摘  要")
+    set_run_font(r_zht, FONT_LATIN, FONT_CJK_BODY, 16.0, bold=True, color=COLOR_BLACK)
+    add_bookmark(p_zh_t, zh_bm[0], zh_bm[1])
+
+    for para_txt in zh_body:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.first_line_indent = Pt(24)
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.25
+        disable_snap_to_grid(p)
+        add_rich_runs(p, para_txt, base_size=12.0, base_color=COLOR_BLACK)
+
+    blank_zh = doc.add_paragraph()
+    blank_zh.paragraph_format.space_before = Pt(0)
+    blank_zh.paragraph_format.space_after = Pt(0)
+    blank_zh.paragraph_format.line_spacing = 1.25
+    disable_snap_to_grid(blank_zh)
+
+    if zh_kw:
+        kws = [k.strip() for k in re.split(r"[；;，,、]\s*", zh_kw) if k.strip()]
+        p_kw = doc.add_paragraph()
+        p_kw.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        p_kw.paragraph_format.first_line_indent = Pt(0)
+        p_kw.paragraph_format.space_before = Pt(0)
+        p_kw.paragraph_format.space_after = Pt(0)
+        p_kw.paragraph_format.line_spacing = 1.25
+        disable_snap_to_grid(p_kw)
+        rk = p_kw.add_run("关键词")
+        set_run_font(rk, FONT_LATIN, FONT_CJK_HEI, 12.0, bold=False, color=COLOR_BLACK)
+        rv = p_kw.add_run("  " + "  ".join(kws))
+        set_run_font(rv, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
+
+    # Independent page: Abstract
+    p_en_t = doc.add_paragraph()
+    p_en_t.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_en_t.paragraph_format.page_break_before = True
+    p_en_t.paragraph_format.first_line_indent = Pt(0)
+    p_en_t.paragraph_format.space_before = Pt(0)
+    p_en_t.paragraph_format.space_after = Pt(12)
+    p_en_t.paragraph_format.line_spacing = 1.25
+    p_en_t.paragraph_format.keep_with_next = True
+    disable_snap_to_grid(p_en_t)
+    set_paragraph_outline_level(p_en_t, 0)
+    r_ent = p_en_t.add_run("Abstract")
+    set_run_font(r_ent, FONT_LATIN, FONT_CJK_BODY, 16.0, bold=True, color=COLOR_BLACK)
+    add_bookmark(p_en_t, en_bm[0], en_bm[1])
+
+    for para_txt in en_body:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        p.paragraph_format.first_line_indent = Pt(24)
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(0)
+        p.paragraph_format.line_spacing = 1.25
+        disable_snap_to_grid(p)
+        add_rich_runs(p, para_txt, base_size=12.0, base_color=COLOR_BLACK)
+
+    if en_kw:
+        en_kws = [k.strip() for k in re.split(r"[；;]\s*", en_kw) if k.strip()]
+        p_ekw = doc.add_paragraph()
+        p_ekw.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        p_ekw.paragraph_format.first_line_indent = Pt(0)
+        p_ekw.paragraph_format.space_before = Pt(12)
+        p_ekw.paragraph_format.space_after = Pt(0)
+        p_ekw.paragraph_format.line_spacing = 1.25
+        disable_snap_to_grid(p_ekw)
+        rk = p_ekw.add_run("Key words")
+        set_run_font(rk, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=True, color=COLOR_BLACK)
+        rv = p_ekw.add_run("  " + "; ".join(en_kws))
+        set_run_font(rv, FONT_LATIN, FONT_CJK_BODY, 12.0, bold=False, color=COLOR_BLACK)
+
+    # Independent page: 目  录
+    _add_toc_page(doc, toc_items)
+
+    # ---- Section 3: Main body (decimal 1, 2, 3...) ----
+    sec3 = doc.add_section(WD_SECTION.NEW_PAGE)
+    apply_section_geometry(sec3)
+    configure_header_footer(sec3, header_text, num_fmt="decimal", num_start=1)
+
+    _render_markdown_blocks(
+        doc,
+        md_path,
+        lines,
+        body_start,
+        is_thesis=True,
+        body_bookmarks=body_bms,
+    )
+
+    docx_path.parent.mkdir(parents=True, exist_ok=True)
+    doc.save(str(docx_path))
+
+
+def convert_markdown_to_docx(md_path: pathlib.Path, docx_path: pathlib.Path, header_text: str) -> None:
+    if "论文" in md_path.name:
+        convert_thesis_to_docx(md_path, docx_path, header_text)
+        return
+
+    lines = md_path.read_text(encoding="utf-8").splitlines()
+    doc = Document()
+    configure_base_styles(doc)
+    sec = doc.sections[0]
+    apply_section_geometry(sec)
+    configure_header_footer(sec, header_text, num_fmt="decimal", num_start=1)
+
+    _render_markdown_blocks(doc, md_path, lines, 0, is_thesis=False, body_bookmarks=None)
 
     docx_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(docx_path))
 
 
 # ---------------------------------------------------------------------------
-# Automated OOXML leak & structural self-check
+# Headless LibreOffice PDF export (isolated temp profile)
 # ---------------------------------------------------------------------------
+
+def _build_libreoffice_env() -> Dict[str, str]:
+    """Preserve user fontconfig (~/.config/fontconfig/fonts.conf) even after env.sh overrides HOME."""
+    env = os.environ.copy()
+    xdg = env.get("XDG_CONFIG_HOME", "")
+    if not (xdg and (pathlib.Path(xdg) / "fontconfig" / "fonts.conf").exists()):
+        real_cfg = pathlib.Path(pwd.getpwuid(os.getuid()).pw_dir) / ".config"
+        if (real_cfg / "fontconfig" / "fonts.conf").exists():
+            env["XDG_CONFIG_HOME"] = str(real_cfg)
+    return env
+
+
+def _run_libreoffice_pdf(docx_path: pathlib.Path, out_dir: pathlib.Path) -> pathlib.Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_pdf = out_dir / f"{docx_path.stem}.pdf"
+    if out_pdf.exists():
+        out_pdf.unlink()
+    with tempfile.TemporaryDirectory(prefix="lo_cust_") as tmp_prof:
+        cmd = [
+            "libreoffice",
+            "--headless",
+            f"-env:UserInstallation=file://{tmp_prof}",
+            "--convert-to",
+            "pdf",
+            "--outdir",
+            str(out_dir),
+            str(docx_path),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=180, env=_build_libreoffice_env())
+        if res.returncode != 0 or not out_pdf.exists():
+            raise RuntimeError(
+                f"LibreOffice PDF export failed for {docx_path.name} (rc={res.returncode}):\n"
+                f"{res.stdout}\n{res.stderr}"
+            )
+    return out_pdf
+
+
+def _norm_match_text(s: str) -> str:
+    # Strip inline markdown/latex wrappers lightly and all whitespace for reliable PDF line matching
+    t = re.sub(r"\$[^$]+\$", "", s)
+    t = t.replace("**", "").replace("`", "").replace("*", "")
+    t = re.sub(r"\s+", "", t)
+    return t
+
+
+def _extract_toc_bookmark_targets(md_path: pathlib.Path) -> List[Tuple[str, str]]:
+    lines = md_path.read_text(encoding="utf-8").splitlines()
+    _, _, _, _, body_start = _extract_thesis_parts(lines)
+    body_headings = _scan_body_headings(lines, body_start)
+    targets: List[Tuple[str, str]] = [("_Toc_0001", "摘要"), ("_Toc_0002", "Abstract")]
+    for idx, (_, htxt) in enumerate(body_headings, start=3):
+        targets.append((f"_Toc_{idx:04d}", htxt))
+    return targets
+
+
+def _resolve_toc_pages_from_pdf(pdf_path: pathlib.Path, targets: List[Tuple[str, str]]) -> Dict[str, str]:
+    raw = subprocess.check_output(["pdftotext", "-layout", str(pdf_path), "-"]).decode("utf-8", errors="ignore")
+    pages_raw = raw.split("\x0c")
+    if pages_raw and not pages_raw[-1].strip():
+        pages_raw = pages_raw[:-1]
+
+    page_info: List[Tuple[str, List[str], str]] = []
+    for pg in pages_raw:
+        nonempty = [ln.strip() for ln in pg.splitlines() if ln.strip()]
+        label = nonempty[-1] if nonempty else ""
+        # Skip header (line 0) and footer (last line) when scanning for heading starts
+        body_lines = [re.sub(r"\s+", "", ln) for ln in nonempty[1:-1]] if len(nonempty) >= 3 else []
+        joined = "".join(body_lines)
+        page_info.append((label, body_lines, joined))
+
+    # Locate the first Arabic body page ("1") to anchor chapter headings and skip TOC pages
+    first_arabic_idx = 0
+    for idx, (lbl, _, _) in enumerate(page_info):
+        if lbl == "1":
+            first_arabic_idx = idx
+            break
+
+    mapping: Dict[str, str] = {}
+    body_cursor = first_arabic_idx
+    for bm_name, raw_title in targets:
+        key = _norm_match_text(raw_title)
+        if not key:
+            continue
+        prefix = key[: min(len(key), 14)]
+        if bm_name in ("_Toc_0001", "_Toc_0002"):
+            for idx in range(0, first_arabic_idx):
+                lbl, body_lines, _ = page_info[idx]
+                if not re.match(r"^[IVXLCDM]+$", lbl):
+                    continue
+                if any(ln == key or (len(ln) <= len(key) + 4 and ln.startswith(prefix)) for ln in body_lines):
+                    mapping[bm_name] = lbl
+                    break
+        else:
+            for idx in range(body_cursor, len(page_info)):
+                lbl, body_lines, joined = page_info[idx]
+                if not lbl.isdigit():
+                    continue
+                # Require line-start match (heading text, ignoring body cross-references)
+                hit = any(ln.startswith(prefix) and ("." not in ln[:3] or key.startswith(ln[:3])) for ln in body_lines)
+                if not hit and len(prefix) >= 6:
+                    # Fallback for wrapped long headings
+                    hit = any(ln.startswith(prefix[:8]) for ln in body_lines) and (prefix[:10] in joined)
+                if hit:
+                    mapping[bm_name] = lbl
+                    body_cursor = idx
+                    break
+    return mapping
+
+
+def _patch_docx_pageref_values(docx_path: pathlib.Path, page_map: Dict[str, str]) -> int:
+    """Populate cached display values inside PAGEREF _Toc_XXXX complex fields."""
+    if not page_map:
+        return 0
+    tmp_zip = docx_path.with_suffix(".docx.tmp")
+    updated = 0
+    pat = re.compile(
+        r'(PAGEREF\s+(_Toc_\d{4})\s+\\h.*?<w:fldChar\s+w:fldCharType="separate"\s*/>(?:(?!</w:p>).)*?)(?:<w:t\s*/>|<w:t[^>]*>[^<]*</w:t>)',
+        re.DOTALL,
+    )
+
+    def repl(m: re.Match) -> str:
+        nonlocal updated
+        bm = m.group(2)
+        if bm not in page_map:
+            return m.group(0)
+        updated += 1
+        return f"{m.group(1)}<w:t>{page_map[bm]}</w:t>"
+
+    with zipfile.ZipFile(docx_path, "r") as zin, zipfile.ZipFile(tmp_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename == "word/document.xml":
+                xml_str = data.decode("utf-8")
+                xml_str = pat.sub(repl, xml_str)
+                data = xml_str.encode("utf-8")
+            zout.writestr(item, data)
+    shutil.move(str(tmp_zip), str(docx_path))
+    return updated
+
+def export_docx_to_pdf(docx_path: pathlib.Path, pdf_dir: pathlib.Path, *, md_path: Optional[pathlib.Path] = None) -> pathlib.Path:
+    if "论文" in docx_path.name and md_path is not None and md_path.exists():
+        with tempfile.TemporaryDirectory(prefix="lo_pass1_") as tmp_dir:
+            p1_pdf = _run_libreoffice_pdf(docx_path, pathlib.Path(tmp_dir))
+            targets = _extract_toc_bookmark_targets(md_path)
+            page_map = _resolve_toc_pages_from_pdf(p1_pdf, targets)
+            n_upd = _patch_docx_pageref_values(docx_path, page_map)
+            print(f"[TOC]  populated {n_upd}/{len(targets)} PAGEREF cached page numbers in {docx_path.name}")
+    return _run_libreoffice_pdf(docx_path, pdf_dir)
+
+
+# ---------------------------------------------------------------------------
+# Automated OOXML, CUST layout, table, font & leak self-check
+# ---------------------------------------------------------------------------
+
+def _is_cover_meta_table(table) -> bool:
+    """Identify Section 1's 6x2 borderless-label / underlined-value cover table."""
+    if len(table.rows) != len(THESIS_COVER_ROWS) or len(table.columns) != 2:
+        return False
+    first_txt = table.cell(0, 0).text.strip()
+    return first_txt.startswith("学院")
+
 
 def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
     doc = Document(str(docx_path))
@@ -1502,7 +2305,6 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
         if "```mermaid" in txt.lower():
             raw_mermaid += 1
             samples.append(f"{loc}: mermaid")
-        # Allow legitimate currency values like $3.80 or $36.21
         stripped_currency = re.sub(r"\$\d+(?:[.,]\d{2})\b", "", txt)
         if "$" in stripped_currency:
             math_dollars += stripped_currency.count("$")
@@ -1531,15 +2333,40 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
                 check_run(r.text, is_mono_run(r), f"P{pi}")
 
     unmerged_empty = 0
+    bad_tables = 0
     for ti, t in enumerate(doc.tables):
+        is_cover_meta = is_thesis and ti == 0 and _is_cover_meta_table(t)
+        tbl_borders = t._tbl.tblPr.find(qn("w:tblBorders"))
+        if not is_cover_meta:
+            if tbl_borders is None:
+                bad_tables += 1
+                samples.append(f"T{ti}: missing tblBorders")
+            else:
+                top_el = tbl_borders.find(qn("w:top"))
+                bot_el = tbl_borders.find(qn("w:bottom"))
+                inh_el = tbl_borders.find(qn("w:insideH"))
+                inv_el = tbl_borders.find(qn("w:insideV"))
+                if (
+                    top_el is None or top_el.get(qn("w:sz")) != "12"
+                    or bot_el is None or bot_el.get(qn("w:sz")) != "12"
+                    or inh_el is None or inh_el.get(qn("w:val")) != "nil"
+                    or inv_el is None or inv_el.get(qn("w:val")) != "nil"
+                ):
+                    bad_tables += 1
+                    samples.append(f"T{ti}: not standard three-line border")
+
         for ri, tr in enumerate(t._tbl.findall(qn("w:tr"))):
             tcs = tr.findall(qn("w:tc"))
             for ci, tc in enumerate(tcs):
                 tcPr = tc.find(qn("w:tcPr"))
+                shd = tcPr.find(qn("w:shd")) if tcPr is not None else None
+                if shd is not None and (shd.get(qn("w:fill")) or "").upper() == "1B365D":
+                    bad_tables += 1
+                    samples.append(f"T{ti}R{ri}C{ci}: legacy navy shading #1B365D")
                 vm = tcPr.find(qn("w:vMerge")) if tcPr is not None else None
                 is_vm_cont = vm is not None and vm.get(qn("w:val")) is None
                 cell_txt = "".join(t_el.text or "" for t_el in tc.iter(qn("w:t"))).strip()
-                if ri >= 1 and not cell_txt and not is_vm_cont:
+                if (not is_cover_meta) and ri >= 1 and not cell_txt and not is_vm_cont:
                     unmerged_empty += 1
                     samples.append(f"T{ti}R{ri}C{ci}: empty unmerged cell")
                 for r in tc.iter(qn("w:r")):
@@ -1550,11 +2377,54 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
                         mono = rf is not None and "Mono" in (rf.get(qn("w:ascii")) or "")
                         check_run(txt, mono, f"T{ti}R{ri}C{ci}")
 
-    # Check orphaned headings before page breaks & chapter pageBreakBefore
+    # Margins & section architecture check
+    n_sections = len(doc.sections)
+    margins_ok = True
+    for si, sec in enumerate(doc.sections):
+        pgMar = sec._sectPr.find(qn("w:pgMar"))
+        if pgMar is None:
+            margins_ok = False
+            samples.append(f"S{si}: missing pgMar")
+            continue
+        t = int(pgMar.get(qn("w:top"), "0"))
+        b = int(pgMar.get(qn("w:bottom"), "0"))
+        l = int(pgMar.get(qn("w:left"), "0"))
+        r = int(pgMar.get(qn("w:right"), "0"))
+        if abs(t - MARGIN_TB_DXA) > 2 or abs(b - MARGIN_TB_DXA) > 2 or abs(l - MARGIN_LR_DXA) > 2 or abs(r - MARGIN_LR_DXA) > 2:
+            margins_ok = False
+            samples.append(f"S{si}: bad margins t={t} b={b} l={l} r={r}")
+
+    sec1_empty_hf = True
+    sec2_roman = False
+    sec3_arabic = False
+    if is_thesis:
+        if n_sections == 3:
+            s0 = doc.sections[0]
+            h0 = "".join(p.text for p in s0.header.paragraphs).strip()
+            f0 = "".join(p.text for p in s0.footer.paragraphs).strip()
+            sec1_empty_hf = (h0 == "" and f0 == "")
+            if not sec1_empty_hf:
+                samples.append(f"S0: non-empty hdr/ftr hdr={h0!r} ftr={f0!r}")
+            pn1 = doc.sections[1]._sectPr.find(qn("w:pgNumType"))
+            sec2_roman = pn1 is not None and pn1.get(qn("w:fmt")) == "upperRoman" and pn1.get(qn("w:start")) == "1"
+            pn2 = doc.sections[2]._sectPr.find(qn("w:pgNumType"))
+            sec3_arabic = pn2 is not None and pn2.get(qn("w:fmt")) == "decimal" and pn2.get(qn("w:start")) == "1"
+            if not sec2_roman:
+                samples.append("S1: missing pgNumType upperRoman start=1")
+            if not sec3_arabic:
+                samples.append("S2: missing pgNumType decimal start=1")
+        else:
+            sec1_empty_hf = False
+            samples.append(f"Expected 3 sections in thesis, got {n_sections}")
+
+    # Headings pagination check
     orphans = 0
     chapter_pb_ok = 0
     chapter_pb_expected = 0
+    cont_pb_ok = 0
+    cont_pb_expected = 0
     paras = doc.paragraphs
+    first_body_ch_seen = False
     for pi, p in enumerate(paras):
         style_name = p.style.name if p.style else ""
         if style_name.startswith("Heading"):
@@ -1567,20 +2437,61 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
                 if not paras[pi + 1].text.strip() and 'type="page"' in nxt_xml:
                     orphans += 1
                     samples.append(f"P{pi}->P{pi+1}: orphan heading before page break")
-            if is_thesis and style_name == "Heading 1" and CHAPTER_RE.search(p.text.strip()):
-                chapter_pb_expected += 1
-                if p.paragraph_format.page_break_before:
-                    chapter_pb_ok += 1
-                else:
-                    samples.append(f"P{pi}: missing pageBreakBefore on {p.text.strip()!r}")
+            if is_thesis and style_name == "Heading 1":
+                htxt = p.text.strip()
+                if CHAPTER_BREAK_RE.search(htxt):
+                    if not first_body_ch_seen:
+                        first_body_ch_seen = True
+                    else:
+                        chapter_pb_expected += 1
+                        if p.paragraph_format.page_break_before:
+                            chapter_pb_ok += 1
+                        else:
+                            samples.append(f"P{pi}: missing pageBreakBefore on {htxt!r}")
+                elif CONTINUOUS_H1_RE.search(htxt):
+                    cont_pb_expected += 1
+                    if not p.paragraph_format.page_break_before:
+                        cont_pb_ok += 1
+                    else:
+                        samples.append(f"P{pi}: unexpected pageBreakBefore on continuous {htxt!r}")
 
-    # Check TOC field presence on thesis
+    # OOXML well-formedness, font, TOC, navy-color check
+    xml_ok = True
+    navy_leaks = 0
+    has_song = False
+    has_tnr = False
+    has_toc = False
+    has_pageref = False
+    has_update_fields = False
+    media: List[str] = []
+
     with zipfile.ZipFile(docx_path) as zf:
-        doc_xml = zf.read("word/document.xml").decode("utf-8")
         media = [n for n in zf.namelist() if n.startswith("word/media/")]
-        has_toc = "TOC \\o" in doc_xml
+        for name in zf.namelist():
+            if name.startswith("word/") and name.endswith(".xml"):
+                raw = zf.read(name)
+                try:
+                    ET.fromstring(raw)
+                except ET.ParseError as exc:
+                    xml_ok = False
+                    samples.append(f"{name}: XML ParseError {exc}")
+                txt = raw.decode("utf-8", errors="ignore")
+                if "1B365D" in txt.upper():
+                    navy_leaks += txt.upper().count("1B365D")
+                    samples.append(f"{name}: contains legacy #1B365D")
+        doc_xml = zf.read("word/document.xml").decode("utf-8")
+        styles_xml = zf.read("word/styles.xml").decode("utf-8") if "word/styles.xml" in zf.namelist() else ""
         settings_xml = zf.read("word/settings.xml").decode("utf-8") if "word/settings.xml" in zf.namelist() else ""
+        has_song = (FONT_CJK_BODY in doc_xml) and (FONT_CJK_BODY in styles_xml)
+        has_tnr = (FONT_LATIN in doc_xml) and (FONT_LATIN in styles_xml)
+        has_toc = "TOC \\o" in doc_xml
+        has_pageref = "PAGEREF _Toc_" in doc_xml
         has_update_fields = "updateFields" in settings_xml
+
+    if not has_song:
+        samples.append("Missing 宋体 in document/styles XML")
+    if not has_tnr:
+        samples.append("Missing Times New Roman in document/styles XML")
 
     return {
         "file": docx_path.name,
@@ -1588,6 +2499,15 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
         "paras": len(doc.paragraphs),
         "tables": len(doc.tables),
         "media": len(media),
+        "sections": n_sections,
+        "margins_ok": margins_ok,
+        "sec1_empty_hf": sec1_empty_hf if is_thesis else "n/a",
+        "sec2_roman": sec2_roman if is_thesis else "n/a",
+        "sec3_arabic": sec3_arabic if is_thesis else "n/a",
+        "xml_ok": xml_ok,
+        "navy_leaks": navy_leaks,
+        "bad_tables": bad_tables,
+        "fonts_ok": has_song and has_tnr,
         "backticks": backticks,
         "math_dollars": math_dollars,
         "raw_cmds": raw_cmds,
@@ -1599,14 +2519,17 @@ def audit_docx(docx_path: pathlib.Path) -> Dict[str, object]:
         "unmerged_empty": unmerged_empty,
         "orphans": orphans,
         "chapter_pb": f"{chapter_pb_ok}/{chapter_pb_expected}" if is_thesis else "n/a",
+        "cont_pb": f"{cont_pb_ok}/{cont_pb_expected}" if is_thesis else "n/a",
         "toc_field": has_toc if is_thesis else "n/a",
+        "pageref": has_pageref if is_thesis else "n/a",
         "update_fields": has_update_fields if is_thesis else "n/a",
-        "samples": samples[:10],
+        "samples": samples[:12],
     }
 
 
 def main() -> int:
     check_only = "--check" in sys.argv
+    export_pdf = "--pdf" in sys.argv
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     ok = 0
     failed_audit = 0
@@ -1623,6 +2546,10 @@ def main() -> int:
             print(f"[FAIL] missing {dst}", file=sys.stderr)
             failed_audit += 1
             continue
+        if export_pdf and not check_only:
+            pdf_path = export_docx_to_pdf(dst, PDF_DIR, md_path=src)
+            print(f"[PDF]  {pdf_path.name}: {pdf_path.stat().st_size} B")
+
         rep = audit_docx(dst)
         leaks = (
             int(rep["backticks"])
@@ -1635,20 +2562,36 @@ def main() -> int:
             + int(rep["raw_brace_sub"])
             + int(rep["unmerged_empty"])
             + int(rep["orphans"])
+            + int(rep["navy_leaks"])
+            + int(rep["bad_tables"])
         )
-        pb_fail = False
+        struct_fail = (not rep["xml_ok"]) or (not rep["margins_ok"]) or (not rep["fonts_ok"])
         if "论文" in dst_name:
-            pb_ok, pb_exp = rep["chapter_pb"].split("/")
-            pb_fail = (pb_ok != pb_exp) or (not rep["toc_field"]) or (not rep["update_fields"])
-        status = "PASS" if (leaks == 0 and not pb_fail) else "FAIL"
+            pb_ok, pb_exp = str(rep["chapter_pb"]).split("/")
+            cp_ok, cp_exp = str(rep["cont_pb"]).split("/")
+            struct_fail = struct_fail or (
+                rep["sections"] != 3
+                or (not rep["sec1_empty_hf"])
+                or (not rep["sec2_roman"])
+                or (not rep["sec3_arabic"])
+                or pb_ok != pb_exp
+                or cp_ok != cp_exp
+                or (not rep["toc_field"])
+                or (not rep["pageref"])
+                or (not rep["update_fields"])
+            )
+        status = "PASS" if (leaks == 0 and not struct_fail) else "FAIL"
         if status == "FAIL":
             failed_audit += 1
         print(
-            f"[{status}] {rep['file']}: {rep['bytes']} B, P={rep['paras']}, T={rep['tables']}, "
-            f"img={rep['media']} | `={rep['backticks']} $={rep['math_dollars']} \\cmd={rep['raw_cmds']} "
+            f"[{status}] {rep['file']}: {rep['bytes']} B, sec={rep['sections']}, P={rep['paras']}, "
+            f"T={rep['tables']}, img={rep['media']} | mar={rep['margins_ok']} xml={rep['xml_ok']} "
+            f"fonts={rep['fonts_ok']} navy={rep['navy_leaks']} badT={rep['bad_tables']} | "
+            f"`={rep['backticks']} $={rep['math_dollars']} \\cmd={rep['raw_cmds']} "
             f"≤ft={rep['corrupted_left']} **={rep['raw_bold']} ^={rep['raw_caret']} "
-            f"empty={rep['unmerged_empty']} orphan={rep['orphans']} "
-            f"ch_pb={rep['chapter_pb']} toc={rep['toc_field']}"
+            f"empty={rep['unmerged_empty']} orphan={rep['orphans']} | "
+            f"s1hf={rep['sec1_empty_hf']} s2R={rep['sec2_roman']} s3A={rep['sec3_arabic']} "
+            f"ch_pb={rep['chapter_pb']} cont_pb={rep['cont_pb']} toc={rep['toc_field']} pr={rep['pageref']}"
         )
         for s in rep["samples"]:
             print(f"    -> {s}")
