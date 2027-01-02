@@ -1,0 +1,304 @@
+{
+  "revision": "v2.0",
+  "assembly_counts": {
+    "SMD": 44,
+    "THT": 31,
+    "NPTH": 4,
+    "MIXED": 1,
+    "DNP": 0
+  },
+  "assembly_groups": {
+    "SMD": [
+      "R_CC1",
+      "R_CC2",
+      "R_LED_PWR",
+      "C_BULK_HF",
+      "U2",
+      "C_IN_HF",
+      "C_OUT_HF",
+      "R_SOIL_PU",
+      "R_ADC",
+      "C_ADC",
+      "D_CLAMP",
+      "FB1",
+      "C_VDDA",
+      "C_VDDA_HF",
+      "U1",
+      "C_HSE1",
+      "C_HSE2",
+      "R_RST",
+      "C_RST",
+      "C_VDD1",
+      "C_VDD2",
+      "C_VDD3",
+      "R_BOOT0",
+      "R_BOOT1",
+      "R_SCL",
+      "R_SDA",
+      "R_LED_RUN",
+      "R_LED_AUTO",
+      "R_LED_DRY",
+      "R_KEY_SET",
+      "C_KEY_SET",
+      "R_KEY_UP",
+      "C_KEY_UP",
+      "R_KEY_DOWN",
+      "C_KEY_DOWN",
+      "R_KEY_MANUAL",
+      "C_KEY_MANUAL",
+      "R_BZ_G",
+      "R_BZ_PD",
+      "R_GATE",
+      "R_GPD",
+      "R_SNUB",
+      "C_SNUB",
+      "R_LED_PUMP"
+    ],
+    "THT": [
+      "LED_PWR",
+      "F1",
+      "D_OR_USB",
+      "J_PWR_5V",
+      "D_OR_AUX",
+      "F2",
+      "D_TVS",
+      "C_BULK1",
+      "C_BULK2",
+      "C_IN",
+      "C_OUT",
+      "J_SOIL",
+      "Y1",
+      "SW_RST",
+      "J_OLED",
+      "J_SWD",
+      "J_UART",
+      "LED_RUN",
+      "LED_AUTO",
+      "LED_DRY",
+      "SW_SET",
+      "SW_UP",
+      "SW_DOWN",
+      "SW_MANUAL",
+      "BZ1",
+      "D_BZ",
+      "Q2",
+      "Q1",
+      "D_FLY",
+      "LED_PUMP",
+      "J_PUMP"
+    ],
+    "NPTH": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "MIXED": [
+      "J_USB"
+    ],
+    "DNP": []
+  },
+  "mixed_note": "J_USB (TYPE-C-31-M-12) has 12 SMD pads + 4 oval PTH shield tabs + 2 NPTH pegs; excluded from pure-SMD CPL so cpl_orientation_audit passes PR #76 CPL_NON_SMT guard; listed in bom_smt_jlcpcb.csv as MIXED.",
+  "hand_access": {
+    "status": "CLEAR",
+    "checked_joints": 80,
+    "issues": []
+  },
+  "wave_access_5_0": {
+    "status": "CLEAR",
+    "checked_joints": 80,
+    "issues": []
+  },
+  "j_usb_shell_access": {
+    "refdes": "J_USB",
+    "mount_type": "MIXED",
+    "pth_shield_tabs": 4,
+    "bottom_obstacles": 0,
+    "status": "CLEAR"
+  },
+  "lead_budgets": {
+    "buzzer_tmb12a05": {
+      "sample_refdes": "BZ1",
+      "ring_min_mm": 0.31,
+      "protrusion_mm": [
+        0.74,
+        2.56
+      ],
+      "lead_range_mm": [
+        3.0,
+        4.0
+      ],
+      "passed": true
+    },
+    "electrolytic_5x11": {
+      "sample_refdes": "C_BULK1",
+      "ring_min_mm": 0.285,
+      "protrusion_mm": [
+        0.54,
+        2.36
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.8
+      ],
+      "passed": true
+    },
+    "do41_axial": {
+      "sample_refdes": "D_BZ",
+      "ring_min_mm": 0.36,
+      "protrusion_mm": [
+        0.54,
+        2.36
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.8
+      ],
+      "passed": true
+    },
+    "do27_axial": {
+      "sample_refdes": "D_FLY",
+      "ring_min_mm": 0.36,
+      "protrusion_mm": [
+        0.54,
+        2.36
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.8
+      ],
+      "passed": true
+    },
+    "do15_axial": {
+      "sample_refdes": "D_TVS",
+      "ring_min_mm": 0.36,
+      "protrusion_mm": [
+        0.54,
+        2.36
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.8
+      ],
+      "passed": true
+    },
+    "pptc_radial": {
+      "sample_refdes": "F1",
+      "ring_min_mm": 0.31,
+      "protrusion_mm": [
+        0.54,
+        2.36
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.8
+      ],
+      "passed": true
+    },
+    "pin_socket_254": {
+      "sample_refdes": "J_OLED",
+      "ring_min_mm": 0.235,
+      "protrusion_mm": [
+        0.64,
+        2.06
+      ],
+      "lead_range_mm": [
+        2.9,
+        3.5
+      ],
+      "passed": true
+    },
+    "terminal_kf301": {
+      "sample_refdes": "J_PUMP",
+      "ring_min_mm": 0.41,
+      "protrusion_mm": [
+        0.94,
+        2.36
+      ],
+      "lead_range_mm": [
+        3.2,
+        3.8
+      ],
+      "passed": true
+    },
+    "pin_header_254": {
+      "sample_refdes": "J_SOIL",
+      "ring_min_mm": 0.235,
+      "protrusion_mm": [
+        0.54,
+        1.86
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.3
+      ],
+      "passed": true
+    },
+    "led_5mm": {
+      "sample_refdes": "LED_AUTO",
+      "ring_min_mm": 0.285,
+      "protrusion_mm": [
+        0.54,
+        2.36
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.8
+      ],
+      "passed": true
+    },
+    "to220_irlz44n": {
+      "sample_refdes": "Q1",
+      "ring_min_mm": 0.31,
+      "protrusion_mm": [
+        0.54,
+        2.06
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.5
+      ],
+      "passed": true
+    },
+    "to92_2n7000": {
+      "sample_refdes": "Q2",
+      "ring_min_mm": 0.26,
+      "protrusion_mm": [
+        0.54,
+        2.06
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.5
+      ],
+      "passed": true
+    },
+    "tact_sw_6x6": {
+      "sample_refdes": "SW_DOWN",
+      "ring_min_mm": 0.285,
+      "protrusion_mm": [
+        0.74,
+        2.36
+      ],
+      "lead_range_mm": [
+        3.0,
+        3.8
+      ],
+      "passed": true
+    },
+    "hc49s_crystal": {
+      "sample_refdes": "Y1",
+      "ring_min_mm": 0.285,
+      "protrusion_mm": [
+        0.54,
+        2.36
+      ],
+      "lead_range_mm": [
+        2.8,
+        3.8
+      ],
+      "passed": true
+    }
+  },
+  "all_lead_budgets_passed": true
+}

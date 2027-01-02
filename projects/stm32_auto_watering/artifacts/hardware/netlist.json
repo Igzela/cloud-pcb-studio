@@ -1,6 +1,6 @@
 {
   "project": "\u57fa\u4e8e STM32 \u7684\u76c6\u683d\u81ea\u52a8\u6d47\u6c34\u7cfb\u7edf\u8bbe\u8ba1",
-  "revision": "v1.1",
+  "revision": "v2.0",
   "mcu": "STM32F103C8T6",
   "package": "LQFP-48",
   "stm32_48pin_map": [
@@ -296,8 +296,8 @@
   "key_pin_summary": {
     "LED_RUN": "PC13 (Pin 2, active-low)",
     "SOIL_ADC": "PA0 / ADC1_IN0 (Pin 10)",
-    "PUMP_CTRL": "PA1 (Pin 11, active-high -> Q1 AO3400A)",
-    "BUZZER_CTRL": "PB0 (Pin 18, active-high -> Q2 AO3400A)",
+    "PUMP_CTRL": "PA1 (Pin 11, active-high -> Q1 IRLZ44N TO-220-3)",
+    "BUZZER_CTRL": "PB0 (Pin 18, active-high -> Q2 2N7000 TO-92-3)",
     "LED_DRY": "PB1 (Pin 19, active-low)",
     "LED_AUTO": "PB10 (Pin 21, active-low)",
     "KEY_SET": "PB12 (Pin 25, active-low)",
@@ -391,7 +391,7 @@
       "U1.18"
     ],
     "BZ_GATE": [
-      "Q2.1",
+      "Q2.2",
       "R_BZ_G.2",
       "R_BZ_PD.1"
     ],
@@ -443,8 +443,8 @@
       "J_USB.S3",
       "J_USB.S4",
       "LED_PWR.1",
-      "Q1.2",
-      "Q2.2",
+      "Q1.3",
+      "Q2.1",
       "R_BOOT0.2",
       "R_BOOT1.2",
       "R_BZ_PD.2",
@@ -568,7 +568,7 @@
       "D_FLY.2",
       "J_PUMP.2",
       "LED_PUMP.1",
-      "Q1.3"
+      "Q1.2"
     ],
     "SNUB_MID": [
       "C_SNUB.1",
@@ -616,8 +616,8 @@
       "value": "MountHole_M3_3.2mm",
       "footprint": "MountingHole_3.2mm_M3_NPTH",
       "position_mm": [
-        4.0,
-        4.0
+        4.5,
+        4.5
       ],
       "pins": {}
     },
@@ -625,8 +625,8 @@
       "value": "MountHole_M3_3.2mm",
       "footprint": "MountingHole_3.2mm_M3_NPTH",
       "position_mm": [
-        66.0,
-        4.0
+        80.5,
+        4.5
       ],
       "pins": {}
     },
@@ -634,8 +634,8 @@
       "value": "MountHole_M3_3.2mm",
       "footprint": "MountingHole_3.2mm_M3_NPTH",
       "position_mm": [
-        4.0,
-        46.0
+        4.5,
+        55.5
       ],
       "pins": {}
     },
@@ -643,8 +643,8 @@
       "value": "MountHole_M3_3.2mm",
       "footprint": "MountingHole_3.2mm_M3_NPTH",
       "position_mm": [
-        66.0,
-        46.0
+        80.5,
+        55.5
       ],
       "pins": {}
     },
@@ -653,7 +653,7 @@
       "footprint": "USB_C_Receptacle_HRO_TYPE-C-31-M-12",
       "position_mm": [
         3.2,
-        22.8
+        20.0
       ],
       "pins": {
         "A1_B12": "GND",
@@ -678,8 +678,8 @@
       "value": "5.1k",
       "footprint": "R_0603",
       "position_mm": [
-        11.2,
-        21.4
+        11.6,
+        18.6
       ],
       "pins": {
         "1": "CC1",
@@ -690,20 +690,44 @@
       "value": "5.1k",
       "footprint": "R_0603",
       "position_mm": [
-        11.2,
-        24.0
+        11.6,
+        21.4
       ],
       "pins": {
         "1": "CC2",
         "2": "GND"
       }
     },
-    "F1": {
-      "value": "PTC_1.5A_1206",
-      "footprint": "F_1206",
+    "R_LED_PWR": {
+      "value": "220R",
+      "footprint": "R_0603",
       "position_mm": [
-        11.6,
-        26.8
+        10.2,
+        13.8
+      ],
+      "pins": {
+        "1": "3V3",
+        "2": "LED_PWR_A"
+      }
+    },
+    "LED_PWR": {
+      "value": "LED_GREEN_5mm",
+      "footprint": "LED_D5.0mm_P2.54mm",
+      "position_mm": [
+        15.6,
+        13.6
+      ],
+      "pins": {
+        "1": "GND",
+        "2": "LED_PWR_A"
+      }
+    },
+    "F1": {
+      "value": "RXEF150",
+      "footprint": "PPTC_Radial_P5.08mm_RXEF150",
+      "position_mm": [
+        18.8,
+        26.2
       ],
       "pins": {
         "1": "USB_VBUS",
@@ -711,11 +735,11 @@
       }
     },
     "D_OR_USB": {
-      "value": "SS34",
-      "footprint": "DO-214AC_SMA",
+      "value": "1N5822",
+      "footprint": "D_DO-27_P10.16mm_Horizontal",
       "position_mm": [
-        11.6,
-        29.8
+        17.8,
+        32.0
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -723,47 +747,47 @@
       }
     },
     "J_PWR_5V": {
-      "value": "XH2.54-2P",
-      "footprint": "JST_XH_B2B-XH-A_1x02_P2.50mm",
+      "value": "KF301-2P",
+      "footprint": "TerminalBlock_KF301-2P_P5.08mm",
       "position_mm": [
-        4.6,
-        35.6
+        5.2,
+        41.2
       ],
       "pins": {
         "1": "AUX_5V",
         "2": "GND"
       }
     },
-    "F2": {
-      "value": "PTC_1.5A_1206",
-      "footprint": "F_1206",
-      "position_mm": [
-        11.6,
-        33.0
-      ],
-      "pins": {
-        "1": "AUX_5V",
-        "2": "AUX_FUSED"
-      }
-    },
     "D_OR_AUX": {
-      "value": "SS34",
-      "footprint": "DO-214AC_SMA",
+      "value": "1N5822",
+      "footprint": "D_DO-27_P10.16mm_Horizontal",
       "position_mm": [
-        11.6,
-        36.0
+        17.8,
+        38.6
       ],
       "pins": {
         "1": "5V_RAIL",
         "2": "AUX_FUSED"
       }
     },
-    "D_TVS": {
-      "value": "SMBJ6.0A",
-      "footprint": "DO-214AA_SMB",
+    "F2": {
+      "value": "RXEF150",
+      "footprint": "PPTC_Radial_P5.08mm_RXEF150",
       "position_mm": [
-        11.6,
-        40.0
+        18.8,
+        44.4
+      ],
+      "pins": {
+        "1": "AUX_5V",
+        "2": "AUX_FUSED"
+      }
+    },
+    "D_TVS": {
+      "value": "P6KE6.8A",
+      "footprint": "D_DO-15_P10.16mm_Horizontal",
+      "position_mm": [
+        17.8,
+        49.8
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -771,11 +795,11 @@
       }
     },
     "C_BULK1": {
-      "value": "22uF",
-      "footprint": "C_1206",
+      "value": "47uF/16V",
+      "footprint": "CP_Radial_D5.0mm_P2.50mm",
       "position_mm": [
-        17.6,
-        34.4
+        13.0,
+        55.6
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -783,11 +807,11 @@
       }
     },
     "C_BULK2": {
-      "value": "22uF",
-      "footprint": "C_1206",
+      "value": "47uF/16V",
+      "footprint": "CP_Radial_D5.0mm_P2.50mm",
       "position_mm": [
-        20.6,
-        34.4
+        19.6,
+        55.6
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -798,8 +822,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        17.6,
-        39.2
+        24.4,
+        55.6
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -810,8 +834,8 @@
       "value": "BCT2014EJR33-TR",
       "footprint": "SOT-89-3",
       "position_mm": [
-        17.8,
-        22.0
+        31.2,
+        42.6
       ],
       "pins": {
         "1": "GND",
@@ -820,11 +844,11 @@
       }
     },
     "C_IN": {
-      "value": "10uF",
-      "footprint": "C_0805",
+      "value": "22uF/16V",
+      "footprint": "CP_Radial_D5.0mm_P2.50mm",
       "position_mm": [
-        17.8,
-        26.8
+        29.8,
+        49.4
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -835,8 +859,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        17.8,
-        29.3
+        29.8,
+        54.4
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -844,11 +868,11 @@
       }
     },
     "C_OUT": {
-      "value": "10uF",
-      "footprint": "C_0805",
+      "value": "22uF/16V",
+      "footprint": "CP_Radial_D5.0mm_P2.50mm",
       "position_mm": [
-        21.8,
-        17.4
+        36.2,
+        49.4
       ],
       "pins": {
         "1": "3V3",
@@ -859,44 +883,20 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        21.8,
-        19.8
+        36.2,
+        54.4
       ],
       "pins": {
         "1": "3V3",
         "2": "GND"
       }
     },
-    "R_LED_PWR": {
-      "value": "220R",
-      "footprint": "R_0603",
-      "position_mm": [
-        10.6,
-        15.8
-      ],
-      "pins": {
-        "1": "3V3",
-        "2": "LED_PWR_A"
-      }
-    },
-    "LED_PWR": {
-      "value": "LED_GREEN",
-      "footprint": "LED_0805",
-      "position_mm": [
-        14.6,
-        15.8
-      ],
-      "pins": {
-        "1": "GND",
-        "2": "LED_PWR_A"
-      }
-    },
     "J_SOIL": {
       "value": "HDR_1x03_SOIL",
       "footprint": "PinHeader_1x03_P2.54mm",
       "position_mm": [
-        13.0,
-        4.8
+        14.0,
+        4.2
       ],
       "pins": {
         "1": "3V3",
@@ -908,8 +908,8 @@
       "value": "1M",
       "footprint": "R_0603",
       "position_mm": [
-        9.6,
-        9.6
+        10.8,
+        9.2
       ],
       "pins": {
         "1": "3V3",
@@ -920,8 +920,8 @@
       "value": "1k",
       "footprint": "R_0603",
       "position_mm": [
-        13.2,
-        9.6
+        15.0,
+        9.2
       ],
       "pins": {
         "1": "SOIL_RAW",
@@ -932,8 +932,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        17.2,
-        9.6
+        19.2,
+        9.2
       ],
       "pins": {
         "1": "SOIL_ADC",
@@ -944,8 +944,8 @@
       "value": "BAT54S",
       "footprint": "SOT-23",
       "position_mm": [
-        17.2,
-        12.8
+        23.6,
+        9.6
       ],
       "pins": {
         "1": "GND",
@@ -957,8 +957,8 @@
       "value": "BLM18PG121SN1D",
       "footprint": "FB_0603",
       "position_mm": [
-        22.8,
-        11.4
+        28.0,
+        9.6
       ],
       "pins": {
         "1": "3V3",
@@ -969,8 +969,8 @@
       "value": "1uF",
       "footprint": "C_0603",
       "position_mm": [
-        26.8,
-        11.4
+        28.0,
+        12.2
       ],
       "pins": {
         "1": "3V3_A",
@@ -981,8 +981,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        26.8,
-        13.8
+        28.0,
+        14.8
       ],
       "pins": {
         "1": "3V3_A",
@@ -993,8 +993,8 @@
       "value": "STM32F103C8T6",
       "footprint": "LQFP-48_7x7mm_P0.5mm",
       "position_mm": [
-        34.5,
-        24.5
+        41.0,
+        26.2
       ],
       "pins": {
         "1": "3V3",
@@ -1049,10 +1049,10 @@
     },
     "Y1": {
       "value": "8MHz",
-      "footprint": "SMD5032-2P",
+      "footprint": "Crystal_HC49-U_Vertical_P4.88mm",
       "position_mm": [
-        26.2,
-        24.4
+        31.2,
+        26.2
       ],
       "pins": {
         "1": "OSC_IN",
@@ -1063,8 +1063,8 @@
       "value": "33pF",
       "footprint": "C_0603",
       "position_mm": [
-        26.4,
-        20.1
+        31.2,
+        18.8
       ],
       "pins": {
         "1": "OSC_IN",
@@ -1075,8 +1075,8 @@
       "value": "33pF",
       "footprint": "C_0603",
       "position_mm": [
-        26.4,
-        28.6
+        31.2,
+        33.8
       ],
       "pins": {
         "1": "OSC_OUT",
@@ -1087,8 +1087,8 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        26.4,
-        31.2
+        35.8,
+        34.4
       ],
       "pins": {
         "1": "3V3",
@@ -1099,8 +1099,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        26.4,
-        33.6
+        35.8,
+        36.8
       ],
       "pins": {
         "1": "NRST",
@@ -1108,11 +1108,11 @@
       }
     },
     "SW_RST": {
-      "value": "TS-1187A-B-A-B",
-      "footprint": "SW-SMD-4P",
+      "value": "SW_PUSH_6x6x5",
+      "footprint": "SW_PUSH_6mm_THT_P6.50x4.50mm",
       "position_mm": [
         22.8,
-        43.2
+        20.6
       ],
       "pins": {
         "1": "NRST",
@@ -1125,8 +1125,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        39.2,
-        31.8
+        44.4,
+        33.4
       ],
       "pins": {
         "1": "3V3",
@@ -1137,8 +1137,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        42.0,
-        21.6
+        47.4,
+        22.6
       ],
       "pins": {
         "1": "3V3",
@@ -1149,8 +1149,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        31.4,
-        17.6
+        37.8,
+        19.2
       ],
       "pins": {
         "1": "3V3",
@@ -1161,8 +1161,8 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        35.6,
-        17.6
+        42.4,
+        19.2
       ],
       "pins": {
         "1": "BOOT0",
@@ -1173,8 +1173,8 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        34.5,
-        31.8
+        40.2,
+        33.4
       ],
       "pins": {
         "1": "BOOT1",
@@ -1182,11 +1182,11 @@
       }
     },
     "J_OLED": {
-      "value": "HDR_1x04_OLED",
-      "footprint": "PinHeader_1x04_P2.54mm",
+      "value": "SOCKET_1x04_OLED",
+      "footprint": "PinSocket_1x04_P2.54mm",
       "position_mm": [
         34.0,
-        4.8
+        4.2
       ],
       "pins": {
         "1": "GND",
@@ -1199,8 +1199,8 @@
       "value": "4.7k",
       "footprint": "R_0603",
       "position_mm": [
-        33.0,
-        10.2
+        32.8,
+        9.6
       ],
       "pins": {
         "1": "3V3",
@@ -1212,7 +1212,7 @@
       "footprint": "R_0603",
       "position_mm": [
         37.2,
-        10.2
+        9.6
       ],
       "pins": {
         "1": "3V3",
@@ -1223,8 +1223,8 @@
       "value": "HDR_1x04_SWD",
       "footprint": "PinHeader_1x04_P2.54mm",
       "position_mm": [
-        51.0,
-        4.8
+        52.0,
+        4.2
       ],
       "pins": {
         "1": "3V3",
@@ -1237,8 +1237,8 @@
       "value": "HDR_1x03_UART",
       "footprint": "PinHeader_1x03_P2.54mm",
       "position_mm": [
-        65.2,
-        14.0
+        80.8,
+        16.0
       ],
       "pins": {
         "1": "UART_TX",
@@ -1250,8 +1250,8 @@
       "value": "330R",
       "footprint": "R_0603",
       "position_mm": [
-        43.0,
-        11.4
+        50.0,
+        9.6
       ],
       "pins": {
         "1": "3V3",
@@ -1259,11 +1259,11 @@
       }
     },
     "LED_RUN": {
-      "value": "LED_GREEN",
-      "footprint": "LED_0805",
+      "value": "LED_GREEN_5mm",
+      "footprint": "LED_D5.0mm_P2.54mm",
       "position_mm": [
-        47.0,
-        11.4
+        50.0,
+        14.4
       ],
       "pins": {
         "1": "LED_RUN",
@@ -1274,8 +1274,8 @@
       "value": "220R",
       "footprint": "R_0603",
       "position_mm": [
-        43.0,
-        14.4
+        58.0,
+        9.6
       ],
       "pins": {
         "1": "3V3",
@@ -1283,10 +1283,10 @@
       }
     },
     "LED_AUTO": {
-      "value": "LED_GREEN",
-      "footprint": "LED_0805",
+      "value": "LED_GREEN_5mm",
+      "footprint": "LED_D5.0mm_P2.54mm",
       "position_mm": [
-        47.0,
+        58.0,
         14.4
       ],
       "pins": {
@@ -1298,8 +1298,8 @@
       "value": "1k",
       "footprint": "R_0603",
       "position_mm": [
-        52.8,
-        12.8
+        66.0,
+        9.6
       ],
       "pins": {
         "1": "3V3",
@@ -1307,11 +1307,11 @@
       }
     },
     "LED_DRY": {
-      "value": "LED_RED",
-      "footprint": "LED_0603",
+      "value": "LED_RED_5mm",
+      "footprint": "LED_D5.0mm_P2.54mm",
       "position_mm": [
-        56.6,
-        12.8
+        66.0,
+        14.4
       ],
       "pins": {
         "1": "LED_DRY",
@@ -1319,11 +1319,11 @@
       }
     },
     "SW_SET": {
-      "value": "TS-1187A-B-A-B",
-      "footprint": "SW-SMD-4P",
+      "value": "SW_PUSH_6x6x5",
+      "footprint": "SW_PUSH_6mm_THT_P6.50x4.50mm",
       "position_mm": [
-        52.2,
-        21.8
+        59.0,
+        22.0
       ],
       "pins": {
         "1": "KEY_SET",
@@ -1336,7 +1336,7 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        46.5,
+        52.0,
         20.6
       ],
       "pins": {
@@ -1348,8 +1348,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        46.5,
-        23.0
+        52.0,
+        23.2
       ],
       "pins": {
         "1": "KEY_SET",
@@ -1357,11 +1357,11 @@
       }
     },
     "SW_UP": {
-      "value": "TS-1187A-B-A-B",
-      "footprint": "SW-SMD-4P",
+      "value": "SW_PUSH_6x6x5",
+      "footprint": "SW_PUSH_6mm_THT_P6.50x4.50mm",
       "position_mm": [
-        63.4,
-        21.8
+        73.0,
+        22.0
       ],
       "pins": {
         "1": "KEY_UP",
@@ -1374,7 +1374,7 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        57.9,
+        66.0,
         20.6
       ],
       "pins": {
@@ -1386,8 +1386,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        57.9,
-        23.0
+        66.0,
+        23.2
       ],
       "pins": {
         "1": "KEY_UP",
@@ -1395,11 +1395,11 @@
       }
     },
     "SW_DOWN": {
-      "value": "TS-1187A-B-A-B",
-      "footprint": "SW-SMD-4P",
+      "value": "SW_PUSH_6x6x5",
+      "footprint": "SW_PUSH_6mm_THT_P6.50x4.50mm",
       "position_mm": [
-        52.2,
-        29.8
+        59.0,
+        30.8
       ],
       "pins": {
         "1": "KEY_DOWN",
@@ -1412,8 +1412,8 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        46.5,
-        28.6
+        52.0,
+        29.4
       ],
       "pins": {
         "1": "3V3",
@@ -1424,8 +1424,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        46.5,
-        31.0
+        52.0,
+        32.0
       ],
       "pins": {
         "1": "KEY_DOWN",
@@ -1433,11 +1433,11 @@
       }
     },
     "SW_MANUAL": {
-      "value": "TS-1187A-B-A-B",
-      "footprint": "SW-SMD-4P",
+      "value": "SW_PUSH_6x6x5",
+      "footprint": "SW_PUSH_6mm_THT_P6.50x4.50mm",
       "position_mm": [
-        63.4,
-        29.8
+        73.0,
+        30.8
       ],
       "pins": {
         "1": "KEY_MANUAL",
@@ -1450,8 +1450,8 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        57.9,
-        28.6
+        66.0,
+        29.4
       ],
       "pins": {
         "1": "3V3",
@@ -1462,8 +1462,8 @@
       "value": "100nF",
       "footprint": "C_0603",
       "position_mm": [
-        57.9,
-        31.0
+        66.0,
+        32.0
       ],
       "pins": {
         "1": "KEY_MANUAL",
@@ -1471,11 +1471,11 @@
       }
     },
     "BZ1": {
-      "value": "BUZZER_5V_ACT",
-      "footprint": "Buzzer_12x9.5mm_P7.6mm",
+      "value": "TMB12A05",
+      "footprint": "Buzzer_12x9.5mm_P7.60mm",
       "position_mm": [
-        38.0,
-        42.2
+        47.0,
+        51.6
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -1483,11 +1483,11 @@
       }
     },
     "D_BZ": {
-      "value": "SS14",
-      "footprint": "DO-214AC_SMA",
+      "value": "1N5819",
+      "footprint": "D_DO-41_P10.16mm_Horizontal",
       "position_mm": [
-        40.2,
-        34.4
+        46.8,
+        42.6
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -1495,15 +1495,15 @@
       }
     },
     "Q2": {
-      "value": "AO3400A",
-      "footprint": "SOT-23",
+      "value": "2N7000",
+      "footprint": "TO-92-3_Inline_Wide_P2.54mm",
       "position_mm": [
-        29.8,
+        44.2,
         37.8
       ],
       "pins": {
-        "1": "BZ_GATE",
-        "2": "GND",
+        "1": "GND",
+        "2": "BZ_GATE",
         "3": "BZ_NEG"
       }
     },
@@ -1511,8 +1511,8 @@
       "value": "100R",
       "footprint": "R_0603",
       "position_mm": [
-        25.8,
-        37.2
+        39.2,
+        38.2
       ],
       "pins": {
         "1": "BUZZER_CTRL",
@@ -1523,8 +1523,8 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        25.8,
-        39.6
+        39.2,
+        40.6
       ],
       "pins": {
         "1": "BZ_GATE",
@@ -1535,8 +1535,8 @@
       "value": "100R",
       "footprint": "R_0603",
       "position_mm": [
-        46.8,
-        37.6
+        55.6,
+        36.8
       ],
       "pins": {
         "1": "PUMP_CTRL",
@@ -1547,8 +1547,8 @@
       "value": "10k",
       "footprint": "R_0603",
       "position_mm": [
-        46.8,
-        40.2
+        60.2,
+        36.8
       ],
       "pins": {
         "1": "PUMP_GATE",
@@ -1556,24 +1556,24 @@
       }
     },
     "Q1": {
-      "value": "AO3400A",
-      "footprint": "SOT-23",
+      "value": "IRLZ44N",
+      "footprint": "TO-220-3_Vertical_P2.54mm",
       "position_mm": [
-        50.8,
-        39.8
+        60.8,
+        41.6
       ],
       "pins": {
         "1": "PUMP_GATE",
-        "2": "GND",
-        "3": "PUMP_NEG"
+        "2": "PUMP_NEG",
+        "3": "GND"
       }
     },
     "D_FLY": {
-      "value": "SS34",
-      "footprint": "DO-214AC_SMA",
+      "value": "1N5822",
+      "footprint": "D_DO-27_P10.16mm_Horizontal",
       "position_mm": [
-        55.8,
-        35.8
+        61.6,
+        48.0
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -1584,8 +1584,8 @@
       "value": "10R",
       "footprint": "R_0805",
       "position_mm": [
-        55.8,
-        38.6
+        57.6,
+        53.0
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -1596,8 +1596,8 @@
       "value": "10nF",
       "footprint": "C_0603",
       "position_mm": [
-        55.8,
-        40.8
+        61.8,
+        53.0
       ],
       "pins": {
         "1": "SNUB_MID",
@@ -1608,8 +1608,8 @@
       "value": "1k",
       "footprint": "R_0603",
       "position_mm": [
-        48.8,
-        44.8
+        59.6,
+        56.2
       ],
       "pins": {
         "1": "5V_RAIL",
@@ -1617,11 +1617,11 @@
       }
     },
     "LED_PUMP": {
-      "value": "LED_YELLOW",
-      "footprint": "LED_0805",
+      "value": "LED_YELLOW_5mm",
+      "footprint": "LED_D5.0mm_P2.54mm",
       "position_mm": [
-        53.0,
-        44.8
+        66.8,
+        54.8
       ],
       "pins": {
         "1": "PUMP_NEG",
@@ -1629,11 +1629,11 @@
       }
     },
     "J_PUMP": {
-      "value": "XH2.54-2P",
-      "footprint": "JST_XH_B2B-XH-A_1x02_P2.50mm",
+      "value": "KF301-2P",
+      "footprint": "TerminalBlock_KF301-2P_P5.08mm",
       "position_mm": [
-        63.6,
-        37.6
+        78.8,
+        43.2
       ],
       "pins": {
         "1": "5V_RAIL",
